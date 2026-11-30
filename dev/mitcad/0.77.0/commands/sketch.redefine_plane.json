@@ -1,0 +1,98 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.redefine_plane",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Moves the sketch to another plane or face and places it there. Its reference: model_reference {\"command\": \"sketch.redefine_plane\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.redefine_plane",
+          "offset": 5,
+          "plane": "xz",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "angle": {
+          "description": "The turn on the plane; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "cmd": {
+          "const": "sketch.redefine_plane"
+        },
+        "context": {
+          "description": "As in sketch.create",
+          "type": "string"
+        },
+        "flip": {
+          "description": "Flipped",
+          "type": "boolean"
+        },
+        "occurrence": {
+          "description": "As in sketch.create",
+          "type": "string"
+        },
+        "offset": {
+          "description": "The offset from the plane; left out: kept, a plain zero: none: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "plane": {
+          "description": "The new plane, as sketch.create takes it; the sketch's own when left out",
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "upright": {
+          "default": false,
+          "description": "On a new plane: the frame that shows the design upright",
+          "type": "boolean"
+        },
+        "x": {
+          "description": "The place along x; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "y": {
+          "description": "The place along y; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch"
+      ],
+      "title": "sketch.redefine_plane",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.redefine_plane` | `plane` (optional, as `sketch.create`), `occurrence`, `context`, `offset`, `x`, `y`, `angle` (values; left out: kept, a plain zero: none), `flip`, `upright` | the sketch moved to another plane or face and placed there; a plane after the sketch is refused; undo step `Redefine Plane of Sketch1` (see [Redefine Sketch Plane](commands-2.md#redefine-sketch-plane)) |\n\n### Sketch commands > The face's outline in a sketch on a face\n\nA sketch on a planar face of a body can start with the face's outline,\nand a profile can be converted whole (mitcad#2051):\n\n- `sketch.create` with `\"project_face\": true` on a planar face\n  (`{\"face\": …, \"body\": …}`, also another component's with `occurrence`)\n  projects the face's outline into the new sketch as `sketch.project`\n  with the face as `source` and `\"linked\": true` does, in the undo step\n  that adds the sketch (`Add Sketch2`). The result lists the outline's\n  entities in `projected`; a projection that fails leaves the sketch\n  empty, with the reason in `warnings`. Origin planes, construction\n  planes and curved faces get nothing, and so does every call without\n  the field (scripts, imports). Create Sketch in the application sets it\n  from its Sketch preference. The outline is a linked projection of the\n  face marked `\"automatic\": true` in the sketch's `projections` (saved\n  with the design, mitcad#2197): like the face's own edges, its curves do\n  not split an area the sketch's own curves close (see\n  [Profile selections](#profile-selections)); a face outline the user\n  projects with `sketch.project` has no mark and splits as any\n  projection does. Project Again keeps the mark, Convert to Sketch\n  Geometry (which takes the projection away) drops it, and the converted\n  curves are the user's from then on. `sketch.redefine_plane` keeps the\n  projection (it stays a projection of the old face, which\n  `sketch.clean_up_stale_projections` handles once that face is gone).\n\n### Sketch commands > An upright sketch frame\n\n- The frame is stored only when it differs from the plane's: a sketch on\n  XY or a top face has none. The sketch keeps it as any own frame, also\n  when its plane moves later; existing and imported sketches keep theirs\n  (an XZ sketch with the earlier upright frame, x = -X, opens from BACK\n  as before, and its extrudes keep their direction). The command stays\n  one undo step (`Add Sketch2`). `sketch.redefine_plane` with `upright`\n  gives a sketch moved to a new plane the same frame, XZ's seen from\n  FRONT too.\n\n### Sketch commands > Sketches on cylindrical and conical faces\n\n`plane` in `sketch.create` (and `sketch.redefine_plane`) takes\n`{\"face\": \"F2:side(c1)\", \"body\": \"F2.b0\", \"developed\": {\"angle\": 0.5}}`\n(`body` optional, `angle` radians, default 0) for a cylindrical or conical\nface of the bodies before the sketch:\n\n- **Where the sketch lies** is found again from the face at every\n  evaluation, so it follows the face's radius, length, place and angle as\n  a sketch on a planar face follows its face. The sketch's y axis runs\n  along the face's axis, counted towards the design's +Z (else +Y, else\n  +X, as Emboss's Along Axis counts); its origin is at the face's low end\n  along that direction (a cone's at its other end when the low end is\n  the apex), at `angle` about the axis from the reference direction\n  across it (the design's X axis across the axis, else its Y axis),\n  turned right-handed about the sketch's y axis. Its x axis runs to the\n  right as the face is seen from outside the material (from the axis for\n  a bore's wall), so a text reads the right way on the face.\n\n- `upright` is ignored (the sketch is upright on the face); a `frame`, a\n  `placement` (`offset`, `x`, `y`, `angle`, `flip`) and a plane of\n  another component (`occurrence`) are refused. A face that is neither\n  cylindrical nor conical fails the sketch, its place the face.\n\n- The `sketch` query has `surface` (null on a plane): `kind`\n  (`cylinder`, `cone`), `axis` (`origin`, `direction`: a cylinder's at\n  the sketch's y = 0 and along its y axis, a cone's at its apex where its\n  radius grows), `radius` (a cone's at the sketch's origin), `half_angle`\n  and `apex` (a cone), `internal` (the material outside: a bore's wall)\n  and `frame`, the *carrier plane*: the sketch's frame (the query's\n  `frame` too) is a plane parallel to the axis through the sketch's\n  origin, the face's outward normal its normal; a sketch point is wrapped\n  from it onto the face as Emboss wraps a sketch (the `emboss` section).\n  The `profiles` query's regions and the sketch's own geometry are in\n  these flat coordinates.\n\n- **Projections** (`sketch.project`, linked or not) of edges and faces\n  are their developments in the sketch: each point of the curve goes to\n  the sketch point of the face's point nearest to it (the angle followed\n  along the curve). A circle around a cylinder's axis, a helix on it and\n  a line along it are lines; other curves are B-splines through their\n  points (within 1e-7 of the radius); a point a point.\n\n## Redefine Sketch Plane\n\n(mitcad#787.) `sketch.redefine_plane` moves a sketch to another plane or\nplanar face and places it there: an offset along the plane's normal, a\nmove in the plane, a rotation about the normal and a flip. The sketch's\ngeometry keeps its own 2D coordinates; only its frame moves, and the\nfeatures built on it (extrudes, revolves, holes, sweeps, …) follow at the\nrecompute. One undo step, `Redefine Plane of Sketch1`.\n\n```json\n{\"cmd\": \"sketch.redefine_plane\", \"sketch\": \"F1\",\n \"plane\": {\"face\": \"F2:end(r{c1})\", \"body\": \"F2.b0\"}, \"occurrence\": \"\",\n \"offset\": \"5 mm\", \"x\": 10, \"y\": \"Gap * 2\", \"angle\": \"30 deg\", \"flip\": false,\n \"upright\": true}\n```\n\n- `offset`, `x`, `y` and `angle` are values (numbers or expressions with\n  units, parameters by name): the sketch keeps them as its own parameters\n  in `placement` (slots `placement.offset`, `placement.x`, `placement.y`,\n  `placement.angle`), so a parameter moves the sketch and a later\n  `sketch.redefine_plane` or the parameters table changes them. A value\n  left out stays; a plain zero (`0`, `\"0 mm\"`, an expression without\n  parameters that is zero) takes it away with its parameter. `flip` (left\n  out: kept) turns the sketch over.\n",
+    "truncated": false
+  }
+]

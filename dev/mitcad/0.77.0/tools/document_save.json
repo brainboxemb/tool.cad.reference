@@ -1,0 +1,54 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Save a document as a MitCad project inside the workspace. An existing file requires overwrite:true.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "document": {
+        "description": "Explicit document handle returned by document_create or document_open",
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "effort": {
+        "default": 100,
+        "description": "URDF: the effort limit of revolute (N m) and prismatic (N) joints",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "overwrite": {
+        "default": false,
+        "description": "Explicitly allow replacement of an existing file",
+        "type": "boolean"
+      },
+      "package": {
+        "description": "URDF: the ROS package's name (lower-case letters, digits and single underscores, starting with a letter); the file's name made one by default",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "path": {
+        "description": "Path within the configured workspace",
+        "maxLength": 4096,
+        "minLength": 1,
+        "type": "string"
+      },
+      "velocity": {
+        "default": 1,
+        "description": "URDF: the velocity limit of revolute (rad/s) and prismatic (m/s) joints",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [
+      "document",
+      "path"
+    ],
+    "type": "object"
+  },
+  "name": "document_save"
+}

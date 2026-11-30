@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>set_parameter – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Commands &gt; Timeline and parameters
+Schema-only JSON Native command JSON Schema Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {“command”: “set_parameter”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints cmd &#34;set_parameter&#34; Yes name string Yes The parameter minLength: 1 comment string No Its comment expression string No Instead of value: an expression favorite boolean No A favourite group string No A user parameter’s group: a path nested with / (Cabinet/Doors), made when it does not exist; &#34;&#34; takes it out of its group max number | string | null No The greatest value (a value or an expression; null or &#34;&#34; removes it; model_reference {“section”: “Parameter limits”}) min number | string | null No The least value (a value or an expression; null or &#34;&#34; removes it; model_reference {“section”: “Parameter limits”}) step number | string | null No The step between allowed values (a value or an expression; null or &#34;&#34; removes it; model_reference {“section”: “Parameter limits”}) strict boolean No Refuse values outside the limits instead of warning unit string No Its unit value number | string No Its new value, written in the parameter’s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) values array | null No The allowed values; null or [] removes them Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;name&#34;: &#34;w&#34;, &#34;value&#34;: 50 }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;expression&#34;: &#34;2 * h&#34;, &#34;name&#34;: &#34;w&#34; }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;group&#34;: &#34;Cabinet&#34;, &#34;name&#34;: &#34;w&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_parameter\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;name&#34;: &#34;w&#34;, &#34;value&#34;: 50 }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;expression&#34;: &#34;2 * h&#34;, &#34;name&#34;: &#34;w&#34; }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;group&#34;: &#34;Cabinet&#34;, &#34;name&#34;: &#34;w&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_parameter&#34; }, &#34;comment&#34;: { &#34;description&#34;: &#34;Its comment&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;expression&#34;: { &#34;description&#34;: &#34;Instead of value: an expression&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;favorite&#34;: { &#34;description&#34;: &#34;A favourite&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;group&#34;: { &#34;description&#34;: &#34;A user parameter&#39;s group: a path nested with / (Cabinet/Doors), made when it does not exist; \&#34;\&#34; takes it out of its group&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;max&#34;: { &#34;description&#34;: &#34;The greatest value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;min&#34;: { &#34;description&#34;: &#34;The least value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;step&#34;: { &#34;description&#34;: &#34;The step between allowed values (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;strict&#34;: { &#34;description&#34;: &#34;Refuse values outside the limits instead of warning&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;Its unit&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;Its new value, written in the parameter&#39;s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;values&#34;: { &#34;description&#34;: &#34;The allowed values; null or [] removes them&#34;, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34; ], &#34;title&#34;: &#34;set_parameter&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.77.0/commands/set_parameter.html" itemprop="url" />
+
+<meta property="og:title" content="set_parameter">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Commands &gt; Timeline and parameters
+Schema-only JSON
+
+Native command JSON Schema
+    Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_parameter&rdquo;}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description
+					Constraints
+			
+	
+	
+			
+					cmd
+					&quot;set_parameter&quot;
+					Yes
+					
+					
+			
+			
+					name
+					string
+					Yes
+					The parameter
+					minLength: 1
+			
+			
+					comment
+					string
+					No
+					Its comment
+					
+			
+			
+					expression
+					string
+					No
+					Instead of value: an expression
+					
+			
+			
+					favorite
+					boolean
+					No
+					A favourite
+					
+			
+			
+					group
+					string
+					No
+					A user parameter&rsquo;s group: a path nested with / (Cabinet/Doors), made when it does not exist; &quot;&quot; takes it out of its group
+					
+			
+			
+					max
+					number | string | null
+					No
+					The greatest value (a value or an expression; null or &quot;&quot; removes it; model_reference {&ldquo;section&rdquo;: &ldquo;Parameter limits&rdquo;})
+					
+			
+			
+					min
+					number | string | null
+					No
+					The least value (a value or an expression; null or &quot;&quot; removes it; model_reference {&ldquo;section&rdquo;: &ldquo;Parameter limits&rdquo;})
+					
+			
+			
+					step
+					number | string | null
+					No
+					The step between allowed values (a value or an expression; null or &quot;&quot; removes it; model_reference {&ldquo;section&rdquo;: &ldquo;Parameter limits&rdquo;})
+					
+			
+			
+					strict
+					boolean
+					No
+					Refuse values outside the limits instead of warning
+					
+			
+			
+					unit
+					string
+					No
+					Its unit
+					
+			
+			
+					value
+					number | string
+					No
+					Its new value, written in the parameter&rsquo;s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)
+					
+			
+			
+					values
+					array | null
+					No
+					The allowed values; null or [] removes them
+					
+			
+	
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;cmd&#34;: &#34;set_parameter&#34;,
+    &#34;name&#34;: &#34;w&#34;,
+    &#34;value&#34;: 50
+  },
+  {
+    &#34;cmd&#34;: &#34;set_parameter&#34;,
+    &#34;expression&#34;: &#34;2 * h&#34;,
+    &#34;name&#34;: &#34;w&#34;
+  },
+  {
+    &#34;cmd&#34;: &#34;set_parameter&#34;,
+    &#34;group&#34;: &#34;Cabinet&#34;,
+    &#34;name&#34;: &#34;w&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_parameter\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;cmd&#34;: &#34;set_parameter&#34;,
+      &#34;name&#34;: &#34;w&#34;,
+      &#34;value&#34;: 50
+    },
+    {
+      &#34;cmd&#34;: &#34;set_parameter&#34;,
+      &#34;expression&#34;: &#34;2 * h&#34;,
+      &#34;name&#34;: &#34;w&#34;
+    },
+    {
+      &#34;cmd&#34;: &#34;set_parameter&#34;,
+      &#34;group&#34;: &#34;Cabinet&#34;,
+      &#34;name&#34;: &#34;w&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;set_parameter&#34;
+    },
+    &#34;comment&#34;: {
+      &#34;description&#34;: &#34;Its comment&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;expression&#34;: {
+      &#34;description&#34;: &#34;Instead of value: an expression&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;favorite&#34;: {
+      &#34;description&#34;: &#34;A favourite&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;group&#34;: {
+      &#34;description&#34;: &#34;A user parameter&#39;s group: a path nested with / (Cabinet/Doors), made when it does not exist; \&#34;\&#34; takes it out of its group&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;max&#34;: {
+      &#34;description&#34;: &#34;The greatest value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;min&#34;: {
+      &#34;description&#34;: &#34;The least value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;name&#34;: {
+      &#34;description&#34;: &#34;The parameter&#34;,
+      &#34;minLength&#34;: 1,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;step&#34;: {
+      &#34;description&#34;: &#34;The step between allowed values (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;strict&#34;: {
+      &#34;description&#34;: &#34;Refuse values outside the limits instead of warning&#34;,
+      &#34;type&#34;: &#34;boolean&#34;
+    },
+    &#34;unit&#34;: {
+      &#34;description&#34;: &#34;Its unit&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;value&#34;: {
+      &#34;description&#34;: &#34;Its new value, written in the parameter&#39;s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;string&#34;
+      ]
+    },
+    &#34;values&#34;: {
+      &#34;description&#34;: &#34;The allowed values; null or [] removes them&#34;,
+      &#34;type&#34;: [
+        &#34;array&#34;,
+        &#34;null&#34;
+      ]
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;name&#34;
+  ],
+  &#34;title&#34;: &#34;set_parameter&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.77.0/commands/set_parameter.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="set_parameter">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Commands &gt; Timeline and parameters
+Schema-only JSON Native command JSON Schema Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {“command”: “set_parameter”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints cmd &#34;set_parameter&#34; Yes name string Yes The parameter minLength: 1 comment string No Its comment expression string No Instead of value: an expression favorite boolean No A favourite group string No A user parameter’s group: a path nested with / (Cabinet/Doors), made when it does not exist; &#34;&#34; takes it out of its group max number | string | null No The greatest value (a value or an expression; null or &#34;&#34; removes it; model_reference {“section”: “Parameter limits”}) min number | string | null No The least value (a value or an expression; null or &#34;&#34; removes it; model_reference {“section”: “Parameter limits”}) step number | string | null No The step between allowed values (a value or an expression; null or &#34;&#34; removes it; model_reference {“section”: “Parameter limits”}) strict boolean No Refuse values outside the limits instead of warning unit string No Its unit value number | string No Its new value, written in the parameter’s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) values array | null No The allowed values; null or [] removes them Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;name&#34;: &#34;w&#34;, &#34;value&#34;: 50 }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;expression&#34;: &#34;2 * h&#34;, &#34;name&#34;: &#34;w&#34; }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;group&#34;: &#34;Cabinet&#34;, &#34;name&#34;: &#34;w&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_parameter\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;name&#34;: &#34;w&#34;, &#34;value&#34;: 50 }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;expression&#34;: &#34;2 * h&#34;, &#34;name&#34;: &#34;w&#34; }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;group&#34;: &#34;Cabinet&#34;, &#34;name&#34;: &#34;w&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_parameter&#34; }, &#34;comment&#34;: { &#34;description&#34;: &#34;Its comment&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;expression&#34;: { &#34;description&#34;: &#34;Instead of value: an expression&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;favorite&#34;: { &#34;description&#34;: &#34;A favourite&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;group&#34;: { &#34;description&#34;: &#34;A user parameter&#39;s group: a path nested with / (Cabinet/Doors), made when it does not exist; \&#34;\&#34; takes it out of its group&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;max&#34;: { &#34;description&#34;: &#34;The greatest value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;min&#34;: { &#34;description&#34;: &#34;The least value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;step&#34;: { &#34;description&#34;: &#34;The step between allowed values (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;strict&#34;: { &#34;description&#34;: &#34;Refuse values outside the limits instead of warning&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;Its unit&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;Its new value, written in the parameter&#39;s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;values&#34;: { &#34;description&#34;: &#34;The allowed values; null or [] removes them&#34;, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34; ], &#34;title&#34;: &#34;set_parameter&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="3023">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="set_parameter">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Commands &gt; Timeline and parameters
+Schema-only JSON Native command JSON Schema Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {“command”: “set_parameter”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints cmd &#34;set_parameter&#34; Yes name string Yes The parameter minLength: 1 comment string No Its comment expression string No Instead of value: an expression favorite boolean No A favourite group string No A user parameter’s group: a path nested with / (Cabinet/Doors), made when it does not exist; &#34;&#34; takes it out of its group max number | string | null No The greatest value (a value or an expression; null or &#34;&#34; removes it; model_reference {“section”: “Parameter limits”}) min number | string | null No The least value (a value or an expression; null or &#34;&#34; removes it; model_reference {“section”: “Parameter limits”}) step number | string | null No The step between allowed values (a value or an expression; null or &#34;&#34; removes it; model_reference {“section”: “Parameter limits”}) strict boolean No Refuse values outside the limits instead of warning unit string No Its unit value number | string No Its new value, written in the parameter’s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) values array | null No The allowed values; null or [] removes them Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;name&#34;: &#34;w&#34;, &#34;value&#34;: 50 }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;expression&#34;: &#34;2 * h&#34;, &#34;name&#34;: &#34;w&#34; }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;group&#34;: &#34;Cabinet&#34;, &#34;name&#34;: &#34;w&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_parameter\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;name&#34;: &#34;w&#34;, &#34;value&#34;: 50 }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;expression&#34;: &#34;2 * h&#34;, &#34;name&#34;: &#34;w&#34; }, { &#34;cmd&#34;: &#34;set_parameter&#34;, &#34;group&#34;: &#34;Cabinet&#34;, &#34;name&#34;: &#34;w&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;set_parameter&#34; }, &#34;comment&#34;: { &#34;description&#34;: &#34;Its comment&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;expression&#34;: { &#34;description&#34;: &#34;Instead of value: an expression&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;favorite&#34;: { &#34;description&#34;: &#34;A favourite&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;group&#34;: { &#34;description&#34;: &#34;A user parameter&#39;s group: a path nested with / (Cabinet/Doors), made when it does not exist; \&#34;\&#34; takes it out of its group&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;max&#34;: { &#34;description&#34;: &#34;The greatest value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;min&#34;: { &#34;description&#34;: &#34;The least value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;step&#34;: { &#34;description&#34;: &#34;The step between allowed values (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;strict&#34;: { &#34;description&#34;: &#34;Refuse values outside the limits instead of warning&#34;, &#34;type&#34;: &#34;boolean&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;Its unit&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;Its new value, written in the parameter&#39;s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;values&#34;: { &#34;description&#34;: &#34;The allowed values; null or [] removes them&#34;, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34; ], &#34;title&#34;: &#34;set_parameter&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.77.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/" aria-current="true">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/#category-commands" aria-current="true"><span>commands</span><small>378</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/#category-queries"><span>queries</span><small>201</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a></nav>
+  <h1>set_parameter</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.77.0/commands/set_parameter.json">Native JSON</a>
+</p>
+<p>Commands &gt; Timeline and parameters</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.77.0/schemas/set_parameter.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_parameter&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;set_parameter&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The parameter</td>
+					<td>minLength: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>comment</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its comment</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>expression</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Instead of value: an expression</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>favorite</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>A favourite</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>group</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A user parameter&rsquo;s group: a path nested with / (Cabinet/Doors), made when it does not exist; &quot;&quot; takes it out of its group</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>max</code></td>
+					<td><code>number | string | null</code></td>
+					<td>No</td>
+					<td>The greatest value (a value or an expression; null or &quot;&quot; removes it; model_reference {&ldquo;section&rdquo;: &ldquo;Parameter limits&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>min</code></td>
+					<td><code>number | string | null</code></td>
+					<td>No</td>
+					<td>The least value (a value or an expression; null or &quot;&quot; removes it; model_reference {&ldquo;section&rdquo;: &ldquo;Parameter limits&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>step</code></td>
+					<td><code>number | string | null</code></td>
+					<td>No</td>
+					<td>The step between allowed values (a value or an expression; null or &quot;&quot; removes it; model_reference {&ldquo;section&rdquo;: &ldquo;Parameter limits&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>strict</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Refuse values outside the limits instead of warning</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>unit</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its unit</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>value</code></td>
+					<td><code>number | string</code></td>
+					<td>No</td>
+					<td>Its new value, written in the parameter&rsquo;s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>The allowed values; null or [] removes them</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">50</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;expression&#34;</span>: <span style="color:#e6db74">&#34;2 * h&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;group&#34;</span>: <span style="color:#e6db74">&#34;Cabinet&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes a parameter. Result: changed (the parameters whose values changed). Its reference: model_reference {\&#34;command\&#34;: \&#34;set_parameter\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">50</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;expression&#34;</span>: <span style="color:#e6db74">&#34;2 * h&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;group&#34;</span>: <span style="color:#e6db74">&#34;Cabinet&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;w&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;comment&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its comment&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;expression&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Instead of value: an expression&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;favorite&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A favourite&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;group&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A user parameter&#39;s group: a path nested with / (Cabinet/Doors), made when it does not exist; \&#34;\&#34; takes it out of its group&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;max&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The greatest value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;min&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The least value (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The parameter&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;step&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The step between allowed values (a value or an expression; null or \&#34;\&#34; removes it; model_reference {\&#34;section\&#34;: \&#34;Parameter limits\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;strict&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Refuse values outside the limits instead of warning&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;unit&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its unit&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its new value, written in the parameter&#39;s unit: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;values&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The allowed values; null or [] removes them&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;set_parameter&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Commands &gt; Timeline and parameters</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_parameter</code></td>
+					<td><code>name</code>, and any of: <code>value</code> (number in mm or rad, written in the parameter&rsquo;s unit, or an expression) or <code>expression</code>, <code>unit</code>, <code>comment</code>, <code>favorite</code>, <code>min</code>, <code>max</code>, <code>step</code>, <code>strict</code> (<a href="commands-2.md#parameter-limits">Parameter limits</a>
+), <code>group</code> (a user parameter&rsquo;s; <code>&quot;&quot;</code> takes it out of its group, <a href="#parameter-groups-mitcad2180">Parameter groups</a>
+)</td>
+					<td><code>changed</code>: parameters whose values changed, the text parameters whose texts changed among them, whether <code>value</code> or <code>expression</code> was given</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="values">Values<span class="hx:absolute hx:-mt-20" id="values"></span>
+    <a href="#values" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong>A sketch dimension&rsquo;s value that uses the dimension&rsquo;s own parameter</strong>
+(mitcad#1535), by its name or through other parameters
+(<code>BuckleDiameter * 2</code> in the dimension of <code>BuckleDiameter</code>), keeps
+that parameter, with its name, expression and value, as a user
+parameter, and the dimension takes the value as a new parameter of its
+own (the next free <code>d&lt;n&gt;</code>; <code>Slot = BuckleDiameter * 2</code> names it <code>Slot</code>),
+in the same <code>sketch.set_dimension</code> and undo step. Every expression,
+configuration and comment that names the parameter keeps it. The bare
+name (<code>BuckleDiameter</code>) only moves the parameter to the user parameters
+and makes the dimension use it, at the same value. The result&rsquo;s
+<code>user_parameters</code> lists what moved (<code>name</code>, <code>dimension</code>, and the
+<code>parameter</code> the dimension uses now) and its <code>notes</code> say it
+(<code>BuckleDiameter is now a user parameter (5 mm); dimension k3 is d7 = BuckleDiameter * 2</code>), and its <code>note_messages</code> in plain words for a
+person (<code>…; the dimension is d7 = BuckleDiameter * 2</code>, mitcad#1612: a
+sketch command&rsquo;s <code>warnings</code> and <code>notes</code> are the agents&rsquo;, with ids, and
+<code>warning_messages</code> and <code>note_messages</code> beside them what the application
+shows). A parameter that another dimension of the sketch
+uses as well stays the sketch&rsquo;s: the dimension only gets a parameter of
+its own. <code>BuckleDiameter = BuckleDiameter * 2</code> (the own name on the
+left) names and sets the own parameter as before, so it is refused as a
+circular reference, as any parameter&rsquo;s own name in its own expression
+is (<code>set_parameter</code>). A 3D sketch&rsquo;s dimensions follow the same rule in
+<code>sketch3d.set_dimension</code>, with the same result fields (mitcad#1550).</p>
+</li>
+<li>
+<p>A driven sketch dimension has a read-only <strong>reference parameter</strong>
+(mitcad#231): the next free <code>d&lt;n&gt;</code>, commented <code>Sketch1 length (driven)</code>,
+kind <code>reference</code> in the <code>parameters</code> query, owned by the sketch. Its
+value is what the dimension measures, set each time the sketch solves;
+its expression is that value as a number. It can be renamed and used in
+expressions; <code>set_parameter</code> with a value, an expression or a unit is
+refused. <code>sketch.set_dimension</code> on the dimension makes it driving, and
+the reference becomes its model parameter under the same name;
+<code>sketch.set_driven</code> makes a driving dimension&rsquo;s own parameter its
+reference, keeping the name.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="commands">Commands<span class="hx:absolute hx:-mt-20" id="commands"></span>
+    <a href="#commands" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A command that brings a warning to a feature that was there before it
+says so in its result (mitcad#1729): <code>&quot;warnings&quot;</code> lists each warning such
+a feature has now and did not have before the command, as
+<code>&quot;&lt;feature's name&gt;: &lt;warning&gt;&quot;</code> in timeline order, the text the <code>feature</code>
+query gives (with the names, for agents), and <code>&quot;warning_messages&quot;</code> says
+the same in plain words. So <code>set_parameter</code>, <code>suppress_feature</code>,
+<code>set_marker</code>, <code>undo</code> and the others tell, for example, that a driven
+dimension split an extruded profile and the extrude kept its region as
+the pieces (<code>&quot;Extrude1: region r{…} found as r{…} + r{…} after a change in Sketch1&quot;</code>), without a look at the timeline; a warning that stays as it
+was is not repeated, and one that goes brings nothing. In <code>add_feature</code>
+and <code>edit_feature</code> they come after the feature&rsquo;s own warnings (which are
+without its name; no <code>&quot;warning_messages&quot;</code> there); in a sketch command
+after its own, in both lists. A feature the command added is left out
+(<code>add_feature</code> gives its own, an import reports its items). A command
+whose <code>&quot;warnings&quot;</code> say something else (an export&rsquo;s, a count) keeps them
+as they are. In every case each is also a warning among the result&rsquo;s
+<code>&quot;notices&quot;</code>, with the feature&rsquo;s uid as its <code>target</code> and its places.
+Tests: <code>core.model.sketch-refs</code> (<code>profile_selection_tests.rs</code>), <code>cli.mcp</code>
+(<code>mcp-test.py</code>, with <code>&quot;timeline&quot;: &quot;none&quot;</code>).</p>
+<h3 data-hextra-search-id="commands--timeline-and-parameters">Commands &gt; Timeline and parameters<span class="hx:absolute hx:-mt-20" id="commands--timeline-and-parameters"></span>
+    <a href="#commands--timeline-and-parameters" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>add_parameter</code> and <code>set_parameter</code> reject commands containing both
+<code>value</code> and <code>expression</code>. <code>set_parameter</code> also accepts only <code>unit</code>,
+<code>comment</code>, <code>favorite</code> or <code>group</code>; a unit-only edit keeps the existing expression.</li>
+</ul>
+<h2 data-hextra-search-id="a-parameters-range-tried-on-a-copy">A parameter&rsquo;s range tried on a copy<span class="hx:absolute hx:-mt-20" id="a-parameters-range-tried-on-a-copy"></span>
+    <a href="#a-parameters-range-tried-on-a-copy" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>parameter_range</code> query (mitcad#1730) evaluates the design at values
+of one parameter, by default its min and its max (<a href="commands-2.md#parameter-limits">Parameter
+limits</a>
+), without changing the document: each value
+is set with <code>set_parameter</code> on a copy of the document that recomputes
+from its cached results, and the answer compares the design there with
+the design at the current value. The document, its undo history, its
+results and its revision stay as they were. One parameter at a time.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>parameter_range</code></td>
+					<td><code>parameter</code> (name); optional <code>values</code> (1 to 50 numbers in mm, radians or plain numbers, as <code>set_parameter</code>&rsquo;s <code>value</code>) or <code>steps</code> (2 to 50 values evenly from its min to its max, both included; 2 when neither is given), <code>time_limit_s</code> (1 to 600 seconds for all values together, default 30)</td>
+					<td><code>parameter</code>; <code>current</code> (<code>value</code>, <code>text</code>, <code>body_count</code>, <code>bodies</code>, <code>failed_features</code>, <code>feature_warnings</code>); <code>values</code>, one per value: <code>value</code>, <code>text</code>, then <code>changed</code>, <code>body_count</code>, <code>body_count_change</code>, <code>bodies</code> (<code>uid</code>, <code>name</code>, <code>volume</code>, <code>bbox</code> {<code>min</code>, <code>max</code>}, and <code>volume_change</code> and <code>bbox_change</code> {<code>min</code>, <code>max</code>} against the same body now, or <code>new</code>; <code>changed</code>), <code>removed_bodies</code> (<code>uid</code>, <code>name</code>), <code>failed_features</code> (<code>feature</code>, <code>name</code>, <code>error</code>, <code>new</code> when it does not fail now), <code>new_warnings</code> (<code>feature</code>, <code>name</code>, <code>warning</code> as the feature gives it, <code>message</code> as a person reads it), <code>applied</code>, <code>applied_text</code> and <code>limited</code> when the limits held the parameter at another value; or <code>error</code> when <code>set_parameter</code> refused the value; or <code>timed_out</code>; <code>timing_ms</code> each; <code>timed_out</code>, <code>timing_ms</code> and <code>time_limit_s</code> of the whole query; changes nothing</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>A value is set as <code>set_parameter</code>&rsquo;s <code>value</code> sets it: limits that are
+not strict hold it at the min, the max or the step (<code>applied</code>,
+<code>limited</code>), a strict limit refuses it (<code>error</code>), and the
+configurations&rsquo; rules follow it.</li>
+</ul>
+<h2 data-hextra-search-id="build-a-parts-automatic-name">BUILD: a part&rsquo;s automatic name<span class="hx:absolute hx:-mt-20" id="build-a-parts-automatic-name"></span>
+    <a href="#build-a-parts-automatic-name" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A placed BUILD part is named after its designation (<code>Profile 30x30 B8 L=1000</code>, the library&rsquo;s pattern with the part&rsquo;s values; a second part of
+the same designation <code>… L=1000 (1)</code>, as a free component name). The name
+follows the designation while it is automatic:</p>
+<ul>
+<li><strong>When:</strong> every command whose step changes what a part&rsquo;s designation is
+made of: a typed length (<code>build_edit</code>&rsquo;s <code>length</code>, Derived Component&rsquo;s
+Length, Press Pull&rsquo;s Edit Instead on its free end), a bound length that
+follows its face (the face&rsquo;s part edited), an along-edge member&rsquo;s edge or
+offsets (or the face it lies on moving), a length formula&rsquo;s parameters
+(<code>set_parameter</code>), a row or the options (<code>build_edit</code>&rsquo;s <code>config</code>,
+<code>parameters</code>). The part takes the new designation, made unique among the
+components (when two parts trade designations in one step, each takes
+the plain name the other leaves).</li>
+</ul>
+<h2 data-hextra-search-id="parameter-groups">Parameter groups<span class="hx:absolute hx:-mt-20" id="parameter-groups"></span>
+    <a href="#parameter-groups" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>A parameter is in at most one group.</strong> <code>add_parameter</code> takes <code>group</code>
+(in the same undo step; the group is made when it does not exist), and
+<code>set_parameter</code>&rsquo;s <code>group</code> moves a parameter (<code>&quot;&quot;</code> takes it out of its
+group). <code>set_parameter_group</code> moves several in one undo step
+(<code>{&quot;cmd&quot;: &quot;set_parameter_group&quot;, &quot;names&quot;: [&quot;width&quot;, &quot;depth&quot;], &quot;group&quot;: &quot;Cabinet&quot;}</code>, <code>Move 2 Parameters to Group Cabinet</code>). Only user
+parameters have groups: a dimension&rsquo;s or a feature&rsquo;s parameter is
+refused (<code>d1 is not a user parameter: only user parameters go in groups</code>). A parameter that is deleted, or that a feature adopts, leaves
+its group; a renamed one keeps it.</li>
+</ul>
+<h2 data-hextra-search-id="refused-expressions-in-words">Refused expressions in words<span class="hx:absolute hx:-mt-20" id="refused-expressions-in-words"></span>
+    <a href="#refused-expressions-in-words" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A parameter command refused for its expression or a limit (<code>add_parameter</code>,
+<code>set_parameter</code>: a syntax error, a name that is no parameter, a value of
+another kind, a division by zero) says what is wrong and where in words,
+without the parser&rsquo;s byte offset and without a <code>parameter X:</code> before it;
+the model&rsquo;s own text, with the offset, is the agents&rsquo; detail, in the
+refusal&rsquo;s last line (<a href="commands-2.md#errors-message-places-and-detail">Errors: message, places and
+detail</a>
+):</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_parameter&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;cabinet_lenght&#34;</span>, <span style="color:#f92672">&#34;expression&#34;</span>: <span style="color:#e6db74">&#34;table_lenght+sheet_thickness&#34;</span>, <span style="color:#f92672">&#34;unit&#34;</span>: <span style="color:#e6db74">&#34;mm&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="parameters-in-drawings-texts">Parameters in drawings&rsquo; texts<span class="hx:absolute hx:-mt-20" id="parameters-in-drawings-texts"></span>
+    <a href="#parameters-in-drawings-texts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Code: <code>core/model/src/drawing/parameter_text.rs</code> (<code>fill_references</code>,
+<code>references</code>, <code>rename_references</code>, <code>Drawing::rename_parameter</code>, called
+from <code>Document::apply_inner</code> with the configurations&rsquo; renames),
+<code>DrawingTemplatesOps::parameter_text</code>, <code>with_parameters</code> and
+<code>missing_title_parameters</code> and the title block&rsquo;s <code>param:</code> names
+(<code>core/model-api/src/drawing_templates.rs</code>), the notes and texts laid out
+with their values in <code>annotate_sheet</code> (<code>drawing_annotations.rs</code>) and the
+title block&rsquo;s warning in <code>draw_sheet</code> (<code>drawings.rs</code>). Tests:
+<code>core.model.drawing</code> (<code>core/model-tests/drawing/src/parameter_reference_tests.rs</code>):
+a text note, a leader note, a text in a view and a title block field show
+a number with its unit, an angle in degrees and a text parameter, follow
+<code>set_parameter</code> on the sheet and in the PDF, SVG, DXF and DWG files and a
+rename; two drawings follow their own parameters and keep them through
+saving and opening; a template saved with references opens in a design
+that lacks one, shows it as written with the warning and can be edited;
+and the reading rules in <code>parameter_text.rs</code>&rsquo;s own tests.</p>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--the-table">Configurations: options, rows and rules &gt; The table<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--the-table"></span>
+    <a href="#configurations-options-rows-and-rules--the-table" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>configurations</code> in the design file and in <code>set_configurations</code>:</p>
+<ul>
+<li><strong>The row of a combination.</strong> The row whose option values the
+parameters have (all its values in a table without options) is the
+combination&rsquo;s row; it gives the designation, the part
+number and the supplier URL. Any other combination of an open table
+takes the library&rsquo;s designation pattern with the option values in
+braces (<code>ISO 4762 M{Size}x{Length}</code>: a text option&rsquo;s text, a number
+option&rsquo;s number in its unit without the unit, <code>16</code>), as BUILD writes
+<code>{L}</code>. A closed table refuses a combination that is no row, and a
+command that chooses its options (<code>configure</code>, <code>set_parameter</code> of an
+option, the cascade) also sets the row&rsquo;s other <code>parameters</code>, except
+those the command sets itself.</li>
+</ul>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--allowed-values">Configurations: options, rows and rules &gt; Allowed values<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--allowed-values"></span>
+    <a href="#configurations-options-rows-and-rules--allowed-values" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>add_parameter</code> and <code>set_parameter</code> take <code>values</code> as a list of
+expression texts or numbers (in the parameter&rsquo;s unit); <code>null</code> or <code>[]</code>
+removes it in <code>set_parameter</code>. The <code>parameters</code> query&rsquo;s <code>limits</code> has
+<code>values</code> (as written, or null), <code>values_value</code> (evaluated: mm or rad for
+a number, the texts for a text) and <code>values_text</code> (<code>[&quot;300 mm&quot;, …]</code>).
+The design file stores <code>values</code> with the parameter; undo, copies and
+renames treat it as the other limits; the parameters CSV has a <code>values</code>
+column (the list as a JSON array of expression texts, <code>[&quot;300 mm&quot;,&quot;500 mm&quot;]</code>; empty for none).</li>
+</ul>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--the-cascade">Configurations: options, rows and rules &gt; The cascade<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--the-cascade"></span>
+    <a href="#configurations-options-rows-and-rules--the-cascade" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>After every change of parameters (<code>set_parameter</code>, <code>apply_configuration</code>,
+<code>configure</code>, the parameters CSV import, <code>set_configurations</code>, and so MCP
+and the CLI, which send those commands), the model goes through the
+options in order:</p>
+<ol>
+<li>
+<p>An option keeps its value when it is allowed.</p>
+</li>
+<li>
+<p>Otherwise it <strong>moves</strong>: a number with a range to the nearest allowed
+value by the step rule of <a href="#parameter-limits">Parameter limits</a>
+; a list
+to the nearest listed value (a number), else to the default row&rsquo;s value
+when it is allowed, else to the first allowed value; a single allowed
+value is chosen by itself.</p>
+</li>
+<li>
+<p>An option the change itself set, an option before the first of those
+(only the later options move; all may when the change set no option),
+and a driven option, is never moved.</p>
+</li>
+</ol>
+<p><code>set_parameter</code>, <code>apply_configuration</code> and <code>import_parameters_csv</code> add
+<code>moves</code> to their answers (left out when empty for the first and the
+last). Rust: <code>Document::configuration_moves()</code> gives the moves of the
+last command.</p>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--commands-and-queries">Configurations: options, rows and rules &gt; Commands and queries<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--commands-and-queries"></span>
+    <a href="#configurations-options-rows-and-rules--commands-and-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A <strong>value</strong> in <code>configure</code> and in the <code>configure</code> query is a text
+option&rsquo;s text (<code>&quot;Black&quot;</code>), or for a number option a number in mm or rad
+(as <code>set_parameter</code>&rsquo;s <code>value</code>) or a constant expression (<code>&quot;800 mm&quot;</code>);
+<code>configure</code> writes the constant (<code>'Black'</code>, <code>800 mm</code>). An expression with
+parameter references, a driven option and a parameter that is no option
+are refused.</p>
+<p>Tests: <code>core/model-tests/api/src/configurations_tests.rs</code> (<code>values</code> on
+numbers and texts with save, load, undo, renames and the CSV; the
+<code>configure</code> query on list, range and driven options; <code>configure</code>; open
+and closed tables; an old table opened and written new; the design
+note&rsquo;s rules and moves, opposite rules, an empty intersection, refusals
+of <code>set_parameter</code>, driven options and the CSV, renames and deletes,
+Check Rules), <code>expr::limits::tests</code> (snapping to the allowed values),
+<code>library::tests</code> (the designation of a combination that is no row),
+<code>core/model-tests/links/src/library_tests.rs</code> (old tables through
+<code>set_configurations</code> and library parts).</p>
+<h2 data-hextra-search-id="options-of-inserted-components">Options of inserted components<span class="hx:absolute hx:-mt-20" id="options-of-inserted-components"></span>
+    <a href="#options-of-inserted-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>The source&rsquo;s rules hold.</strong> A <strong>bound</strong> value (its expression names
+this design&rsquo;s parameters, or it is one) is never moved; a <strong>constant</strong>
+is. The cascade runs when the options are set (insert,
+<code>set_component_parameters</code>, <code>update_library_parts</code>, <code>update_links</code>):
+the constants it moves are written into the part and listed in <code>moves</code>
+(<code>option</code>, <code>from</code>, <code>to</code>, <code>from_expression</code>, <code>to_expression</code>, <code>rule</code>,
+<code>text</code>: <code>Length 1500 mm → 1000 mm: Black is short</code>). When a bound value
+breaks a rule, the part fails with the rule (<code>the rule Black is short: …</code>): the component has the error status of a failed feature, the answers
+give it as <code>refused</code> (<code>rule</code>, <code>message</code>, <code>text</code>), and the design&rsquo;s own
+change (<code>set_parameter</code> of the bound parameter) goes through. A constant
+that a later change of a bound value no longer allows is moved in the
+evaluation, with a warning on the part.</li>
+</ul>
+<h2 data-hextra-search-id="configurations-and-tables">Configurations and tables<span class="hx:absolute hx:-mt-20" id="configurations-and-tables"></span>
+    <a href="#configurations-and-tables" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Option values from a column.</strong> A parameter&rsquo;s <code>values</code> limit
+(<a href="#allowed-values">Allowed values</a>
+) can be a table column instead of a
+list: <code>&quot;values&quot;: &quot;Screws.Size&quot;</code> in <code>add_parameter</code>, <code>set_parameter</code>, the
+<code>parameters</code> query and the design file (which also reads the list of that
+one entry, <code>[&quot;Screws.Size&quot;]</code>; a column is a whole list, never mixed with
+listed values).</p>
+<h2 data-hextra-search-id="parameter-limits">Parameter limits<span class="hx:absolute hx:-mt-20" id="parameter-limits"></span>
+    <a href="#parameter-limits" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>add_parameter</code> and <code>set_parameter</code> take <code>min</code>, <code>max</code> and <code>step</code> as an
+expression text or a number (in the parameter&rsquo;s unit), <code>null</code> or <code>&quot;&quot;</code>
+removing one in <code>set_parameter</code>, and <code>strict</code> as a boolean; fields left out
+keep what the parameter has. <code>set_parameter</code> with limits and an
+<code>expression</code> (or <code>value</code>, <code>unit</code>) changes them in one undo step (<code>Change Limits of Width</code>), so that a new expression is checked against the new
+limits; the same limits and expression again are no command.</p>
+<h2 data-hextra-search-id="text-parameters">Text parameters<span class="hx:absolute hx:-mt-20" id="text-parameters"></span>
+    <a href="#text-parameters" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Commands.</strong> <code>add_parameter</code> with a text expression and no <code>unit</code> makes
+a text parameter (<code>{&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;Label&quot;, &quot;expression&quot;: &quot;'6qt'&quot;}</code>), as does <code>&quot;unit&quot;: &quot;Text&quot;</code>. <code>set_parameter</code> with
+<code>unit</code> <code>Text</code> makes a parameter a text one (its expression must give a
+text), and another unit a number again; a parameter a sketch text
+follows keeps its unit (<code>… Sketch1 uses it as a text</code>). A text
+parameter has no limits: <code>min</code>, <code>max</code> or <code>step</code> for one is refused (&ldquo;a
+text parameter has no minimum, maximum or step&rdquo;).</li>
+</ul>
+<h2 data-hextra-search-id="formula-assistance">Formula assistance<span class="hx:absolute hx:-mt-20" id="formula-assistance"></span>
+    <a href="#formula-assistance" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The editor&rsquo;s templates are ordinary expression text. Limits continue to use
+<code>set_parameter</code> with <code>min</code>, <code>max</code>, <code>step</code> and <code>strict</code>; setting a formula and its
+limits together remains one undoable parameter command.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

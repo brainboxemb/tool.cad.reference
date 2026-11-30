@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a node to a Flex item, at an end or between two nodes. Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {\"section\": \"Flex (mitcad#1713)\"}. Its reference: model_reference {\"command\": \"flex.add_node\"}.",
+  "examples": [
+    {
+      "at": [
+        90,
+        40,
+        0
+      ],
+      "cmd": "flex.add_node",
+      "flex": "F7"
+    },
+    {
+      "at": [
+        30,
+        10,
+        20
+      ],
+      "cmd": "flex.add_node",
+      "flex": "F7",
+      "on": {
+        "body": "F3.b0",
+        "face": "F3:top"
+      },
+      "place": {
+        "after": "n1"
+      }
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "Where the node goes, [x, y, z] in mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "flex.add_node"
+    },
+    "flex": {
+      "description": "The Flex item (the feature's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "on": {
+      "description": "What the node is attached to, a reference: a face ({\"body\", \"face\"}), an edge, a vertex, a sketch point, a construction point or the origin; with occurrence and context for geometry of another component",
+      "type": "object"
+    },
+    "place": {
+      "default": "end",
+      "description": "Where it goes in the order: \"end\" (after the last node), \"start\" (before the first) or {\"after\": \"<node>\"} (between that node and the next)",
+      "oneOf": [
+        {
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "after"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "port": {
+      "description": "The cap face of a Pipe or another Flex item ({\"body\", \"face\"} with a face <F>:start or <F>:end; the end_ports query lists them), at the first or the last node only; with occurrence and context for geometry of another component",
+      "type": "object"
+    },
+    "twist": {
+      "default": 0,
+      "description": "Radians the section is turned about the route at the node",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "flex",
+    "at"
+  ],
+  "title": "flex.add_node",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

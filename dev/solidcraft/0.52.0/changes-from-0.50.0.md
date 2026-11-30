@@ -1,0 +1,162 @@
+# 0.50.0 → 0.52.0
+
+Registry comparison; not a runtime compatibility guarantee.
+
+## Added (64)
+
+- `body.edge_lines`
+- `component.activate.parent`
+- `document.close`
+- `drawing.hole_callout.planned`
+- `file.stl_to_step`
+- `form.blend.export`
+- `form.blend.import`
+- `form.edit`
+- `form.pipe`
+- `form.prototype.close`
+- `form.prototype.commit`
+- `form.prototype.create`
+- `form.prototype.extrude_drag`
+- `form.prototype.finish_options`
+- `form.prototype.insert_edge`
+- `form.prototype.insert_loop`
+- `form.prototype.insert_points`
+- `form.prototype.inspect`
+- `form.prototype.match`
+- `form.prototype.parameters`
+- `form.prototype.project`
+- `form.prototype.quality`
+- `form.prototype.redo`
+- `form.prototype.refine`
+- `form.prototype.set_surface_vertices`
+- `form.prototype.set_vertices`
+- `form.prototype.symmetry`
+- `form.prototype.tool.apply`
+- `form.prototype.tool.begin`
+- `form.prototype.tool.cancel`
+- `form.prototype.tool.preview`
+- `form.prototype.topology`
+- `form.prototype.transform`
+- `form.prototype.undo`
+- `form.prototype.unweld`
+- `form.prototype.validate`
+- `form.prototype.weld`
+- `form.refined_weld`
+- `form.refined_weld.remove`
+- `form.repair`
+- `form.surface`
+- `frame.cope`
+- `frame.export_cope_dxf`
+- `inspect.socket_reach`
+- `mesh.section_stack`
+- `plugin.preview`
+- `scan.align`
+- `shaft_spline.insert`
+- `sheet.corner_join`
+- `sheet.hardware`
+- `sketch.constraint.horizontal`
+- `sketch.constraint.vertical`
+- `sketch.crosshairs`
+- `sketch.detach_point`
+- `sketch.unlink_curve_group`
+- `solid.dogbone`
+- `solid.finger_joint`
+- `solid.transform_face`
+- `surface.chamfer`
+- `surface.morph`
+- `tab.view.collapse`
+- `view.frame`
+- `weld.create`
+- `weld.delete`
+
+## Removed (0)
+
+None.
+
+## Changed (83)
+
+- `appearance.list`: params
+- `assembly.bom`: params
+- `assembly.constraint.create`: params
+- `browser.visibility`: params
+- `canvas.to_sketch`: params
+- `component.links`: params
+- `component.list`: params
+- `component.metadata`: params
+- `component.metadata.set`: params
+- `component.relink`: params
+- `component.update_links`: params
+- `config.column`: params
+- `config.configure`: params
+- `config.table`: params
+- `construct.axis.normal_to_face`: label, params
+- `construct.plane.at_angle`: params
+- `doc.open`: params
+- `drawing.balloon.add`: params
+- `drawing.balloon.inspect`: params
+- `drawing.create`: params
+- `drawing.export`: params
+- `drawing.hole_callout`: disabled_reason, enabled, icon, panel, params, planned, tab
+- `drawing.note.add`: params
+- `drawing.print`: params
+- `drawing.status`: params
+- `drawing.template.save`: params
+- `drawing.view.base`: params
+- `drawing.view.edit`: params
+- `drawing.view.inspect`: params
+- `drawing.view.section`: params
+- `drawing.view.snapshot`: params
+- `edit.checkpoint`: params
+- `expr.evaluate`: params
+- `file.export`: params
+- `file.export_view_dxf`: params
+- `file.send_to_slicer`: params
+- `inspect.clearance`: params
+- `inspect.measure`: params
+- `joint.create`: params
+- `joint.origin`: params
+- `mesh.convert`: params
+- `occurrence.properties`: params
+- `parameters.change`: params
+- `parameters.list`: params
+- `parts.seats`: params
+- `plugin.install`: params
+- `pointcloud.edit`: params
+- `pointcloud.insert`: params
+- `pointcloud.list`: params
+- `pointcloud.reload`: params
+- `sheet.export_dxf`: params
+- `sheet.flange`: params
+- `sheet.manage_rules`: params
+- `sketch.constraint.coincident`: params
+- `sketch.drawing_bounds`: params
+- `sketch.edit_text`: params
+- `sketch.insert_dxf`: params
+- `sketch.insert_svg`: params
+- `sketch.rectangle.center`: params
+- `sketch.rectangle.two_point`: params
+- `sketch.text`: params
+- `solid.cell_grid`: params
+- `solid.coil`: params
+- `solid.emboss`: params
+- `solid.extrude`: params
+- `solid.fillet`: params
+- `solid.mirror`: params
+- `solid.move`: params
+- `solid.pattern.circular`: params
+- `solid.pattern.path`: params
+- `solid.pattern.rectangular`: params
+- `solid.pipe`: params
+- `solid.split_body`: params
+- `solid.split_face`: params
+- `solid.thread`: params
+- `surface.extend`: params
+- `surface.extrude`: params
+- `surface.fillet`: disabled_reason, enabled, params, planned
+- `surface.loft`: params
+- `tab.view.list`: params
+- `timeline.move_many`: params
+- `view.apply`: params
+- `view.ground_shadow`: params
+
+Unchanged: 847. See JSON for exact before/after values.

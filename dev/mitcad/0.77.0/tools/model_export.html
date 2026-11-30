@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>model_export – CAD Reference</title>
+  <meta name="description" content="Tools · headless MCP
+Native JSON Export geometry to a new file inside the workspace. Defaults are metric. Files: an existing file is replaced only with overwrite: true (each file the export writes, checked before any is written). Bodies and mesh: optionally select bodies; refinement sets the mesh of STL, OBJ, 3MF, USDZ and URDF (low, medium by default, high, or {“deviation”: mm, “angle”: radians}; model_reference {“section”: “Mesh refinement”}). DXF: a sketch handle, or a sheet-metal body whose Flat Pattern is written, instead of bodies, unless drawing or cut_sheet is given; cut_sheet writes a cut sheet kept in the design (DXF or SVG at 1:1; model_reference {“section”: “Cut sheets”}). Drawings: PDF and SVG (and DXF with drawing) draw the bodies: views with hidden lines removed, overall dimensions, hole diameters, a hole table and a title block; drawing holds the export_drawing options (sheet, orientation, scale, projection, views, section, hidden_lines, …; model_reference {“section”: “Drawings”}). 3MF for a slicer: plates writes the design’s print plates (one_file: every plate in one file, for Bambu Studio, OrcaSlicer, QIDI Studio and PrusaSlicer 2.9&#43;; file_per_plate: a file per plate beside path, for Cura and older PrusaSlicer; model_reference {“section”: “Print plates”}), plate one of them, dialect the slicer whose settings go with the bodies (bambu_studio, orcaslicer, qidi_studio, prusaslicer, cura); on_bed, center, drop, auto_orient, bed_face and spacing lay the pieces on the print bed (also STL and OBJ; model_reference {“section”: “Print bed faces”}), occurrences and whole pick placements. USDZ: animation writes a mechanism’s motion as time-sampled placements (poses per occurrence or body, or a motion study; model_reference {“section”: “Animated USDZ”}). URDF: a ROS 2 package folder beside path (links, joints, an STL per body; package, effort, velocity; model_reference {“section”: “URDF”}). Result: the export command’s (plates with each plate’s path, origin, bed and warnings, and files)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.77.0/tools/model_export.html" itemprop="url" />
+
+<meta property="og:title" content="model_export">
+<meta
+  property="og:description"
+  content="
+    
+      Tools · headless MCP
+Native JSON
+
+Export geometry to a new file inside the workspace. Defaults are metric. Files: an existing file is replaced only with overwrite: true (each file the export writes, checked before any is written). Bodies and mesh: optionally select bodies; refinement sets the mesh of STL, OBJ, 3MF, USDZ and URDF (low, medium by default, high, or {&ldquo;deviation&rdquo;: mm, &ldquo;angle&rdquo;: radians}; model_reference {&ldquo;section&rdquo;: &ldquo;Mesh refinement&rdquo;}). DXF: a sketch handle, or a sheet-metal body whose Flat Pattern is written, instead of bodies, unless drawing or cut_sheet is given; cut_sheet writes a cut sheet kept in the design (DXF or SVG at 1:1; model_reference {&ldquo;section&rdquo;: &ldquo;Cut sheets&rdquo;}). Drawings: PDF and SVG (and DXF with drawing) draw the bodies: views with hidden lines removed, overall dimensions, hole diameters, a hole table and a title block; drawing holds the export_drawing options (sheet, orientation, scale, projection, views, section, hidden_lines, &hellip;; model_reference {&ldquo;section&rdquo;: &ldquo;Drawings&rdquo;}). 3MF for a slicer: plates writes the design&rsquo;s print plates (one_file: every plate in one file, for Bambu Studio, OrcaSlicer, QIDI Studio and PrusaSlicer 2.9&#43;; file_per_plate: a file per plate beside path, for Cura and older PrusaSlicer; model_reference {&ldquo;section&rdquo;: &ldquo;Print plates&rdquo;}), plate one of them, dialect the slicer whose settings go with the bodies (bambu_studio, orcaslicer, qidi_studio, prusaslicer, cura); on_bed, center, drop, auto_orient, bed_face and spacing lay the pieces on the print bed (also STL and OBJ; model_reference {&ldquo;section&rdquo;: &ldquo;Print bed faces&rdquo;}), occurrences and whole pick placements. USDZ: animation writes a mechanism&rsquo;s motion as time-sampled placements (poses per occurrence or body, or a motion study; model_reference {&ldquo;section&rdquo;: &ldquo;Animated USDZ&rdquo;}). URDF: a ROS 2 package folder beside path (links, joints, an STL per body; package, effort, velocity; model_reference {&ldquo;section&rdquo;: &ldquo;URDF&rdquo;}). Result: the export command&rsquo;s (plates with each plate&rsquo;s path, origin, bed and warnings, and files).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.77.0/tools/model_export.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="model_export">
+	<meta itemprop="description" content="Tools · headless MCP
+Native JSON Export geometry to a new file inside the workspace. Defaults are metric. Files: an existing file is replaced only with overwrite: true (each file the export writes, checked before any is written). Bodies and mesh: optionally select bodies; refinement sets the mesh of STL, OBJ, 3MF, USDZ and URDF (low, medium by default, high, or {“deviation”: mm, “angle”: radians}; model_reference {“section”: “Mesh refinement”}). DXF: a sketch handle, or a sheet-metal body whose Flat Pattern is written, instead of bodies, unless drawing or cut_sheet is given; cut_sheet writes a cut sheet kept in the design (DXF or SVG at 1:1; model_reference {“section”: “Cut sheets”}). Drawings: PDF and SVG (and DXF with drawing) draw the bodies: views with hidden lines removed, overall dimensions, hole diameters, a hole table and a title block; drawing holds the export_drawing options (sheet, orientation, scale, projection, views, section, hidden_lines, …; model_reference {“section”: “Drawings”}). 3MF for a slicer: plates writes the design’s print plates (one_file: every plate in one file, for Bambu Studio, OrcaSlicer, QIDI Studio and PrusaSlicer 2.9&#43;; file_per_plate: a file per plate beside path, for Cura and older PrusaSlicer; model_reference {“section”: “Print plates”}), plate one of them, dialect the slicer whose settings go with the bodies (bambu_studio, orcaslicer, qidi_studio, prusaslicer, cura); on_bed, center, drop, auto_orient, bed_face and spacing lay the pieces on the print bed (also STL and OBJ; model_reference {“section”: “Print bed faces”}), occurrences and whole pick placements. USDZ: animation writes a mechanism’s motion as time-sampled placements (poses per occurrence or body, or a motion study; model_reference {“section”: “Animated USDZ”}). URDF: a ROS 2 package folder beside path (links, joints, an STL per body; package, effort, velocity; model_reference {“section”: “URDF”}). Result: the export command’s (plates with each plate’s path, origin, bed and warnings, and files).">
+	<meta itemprop="wordCount" content="2754">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="model_export">
+	<meta name="twitter:description" content="Tools · headless MCP
+Native JSON Export geometry to a new file inside the workspace. Defaults are metric. Files: an existing file is replaced only with overwrite: true (each file the export writes, checked before any is written). Bodies and mesh: optionally select bodies; refinement sets the mesh of STL, OBJ, 3MF, USDZ and URDF (low, medium by default, high, or {“deviation”: mm, “angle”: radians}; model_reference {“section”: “Mesh refinement”}). DXF: a sketch handle, or a sheet-metal body whose Flat Pattern is written, instead of bodies, unless drawing or cut_sheet is given; cut_sheet writes a cut sheet kept in the design (DXF or SVG at 1:1; model_reference {“section”: “Cut sheets”}). Drawings: PDF and SVG (and DXF with drawing) draw the bodies: views with hidden lines removed, overall dimensions, hole diameters, a hole table and a title block; drawing holds the export_drawing options (sheet, orientation, scale, projection, views, section, hidden_lines, …; model_reference {“section”: “Drawings”}). 3MF for a slicer: plates writes the design’s print plates (one_file: every plate in one file, for Bambu Studio, OrcaSlicer, QIDI Studio and PrusaSlicer 2.9&#43;; file_per_plate: a file per plate beside path, for Cura and older PrusaSlicer; model_reference {“section”: “Print plates”}), plate one of them, dialect the slicer whose settings go with the bodies (bambu_studio, orcaslicer, qidi_studio, prusaslicer, cura); on_bed, center, drop, auto_orient, bed_face and spacing lay the pieces on the print bed (also STL and OBJ; model_reference {“section”: “Print bed faces”}), occurrences and whole pick placements. USDZ: animation writes a mechanism’s motion as time-sampled placements (poses per occurrence or body, or a motion study; model_reference {“section”: “Animated USDZ”}). URDF: a ROS 2 package folder beside path (links, joints, an STL per body; package, effort, velocity; model_reference {“section”: “URDF”}). Result: the export command’s (plates with each plate’s path, origin, bed and warnings, and files).">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.77.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/" aria-current="true">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/#category-commands"><span>commands</span><small>378</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/#category-queries"><span>queries</span><small>201</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.77.0/#category-tools" aria-current="true"><span>tools</span><small>10</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a></nav>
+  <h1>model_export</h1>
+  
+  
+  <div class="reference-markdown"><p>Tools · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.77.0/tools/model_export.json">Native JSON</a>
+</p>
+<p>Export geometry to a new file inside the workspace. Defaults are metric. Files: an existing file is replaced only with overwrite: true (each file the export writes, checked before any is written). Bodies and mesh: optionally select bodies; refinement sets the mesh of STL, OBJ, 3MF, USDZ and URDF (low, medium by default, high, or {&ldquo;deviation&rdquo;: mm, &ldquo;angle&rdquo;: radians}; model_reference {&ldquo;section&rdquo;: &ldquo;Mesh refinement&rdquo;}). DXF: a sketch handle, or a sheet-metal body whose Flat Pattern is written, instead of bodies, unless drawing or cut_sheet is given; cut_sheet writes a cut sheet kept in the design (DXF or SVG at 1:1; model_reference {&ldquo;section&rdquo;: &ldquo;Cut sheets&rdquo;}). Drawings: PDF and SVG (and DXF with drawing) draw the bodies: views with hidden lines removed, overall dimensions, hole diameters, a hole table and a title block; drawing holds the export_drawing options (sheet, orientation, scale, projection, views, section, hidden_lines, &hellip;; model_reference {&ldquo;section&rdquo;: &ldquo;Drawings&rdquo;}). 3MF for a slicer: plates writes the design&rsquo;s print plates (one_file: every plate in one file, for Bambu Studio, OrcaSlicer, QIDI Studio and PrusaSlicer 2.9+; file_per_plate: a file per plate beside path, for Cura and older PrusaSlicer; model_reference {&ldquo;section&rdquo;: &ldquo;Print plates&rdquo;}), plate one of them, dialect the slicer whose settings go with the bodies (bambu_studio, orcaslicer, qidi_studio, prusaslicer, cura); on_bed, center, drop, auto_orient, bed_face and spacing lay the pieces on the print bed (also STL and OBJ; model_reference {&ldquo;section&rdquo;: &ldquo;Print bed faces&rdquo;}), occurrences and whole pick placements. USDZ: animation writes a mechanism&rsquo;s motion as time-sampled placements (poses per occurrence or body, or a motion study; model_reference {&ldquo;section&rdquo;: &ldquo;Animated USDZ&rdquo;}). URDF: a ROS 2 package folder beside path (links, joints, an STL per body; package, effort, velocity; model_reference {&ldquo;section&rdquo;: &ldquo;URDF&rdquo;}). Result: the export command&rsquo;s (plates with each plate&rsquo;s path, origin, bed and warnings, and files).</p>
+<h2 data-hextra-search-id="mcp-inputschema">MCP inputSchema<span class="hx:absolute hx:-mt-20" id="mcp-inputschema"></span>
+    <a href="#mcp-inputschema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>document</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Explicit document handle returned by document_create or document_open</td>
+					<td>minLength: <code>1</code>; maxLength: <code>256</code></td>
+			</tr>
+			<tr>
+					<td><code>format</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td>enum: <code>[&quot;step&quot;, &quot;iges&quot;, &quot;brep&quot;, &quot;stl&quot;, &quot;obj&quot;, &quot;3mf&quot;, &quot;usdz&quot;, &quot;urdf&quot;, &quot;dxf&quot;, &quot;pdf&quot;, &quot;svg&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>path</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Path within the configured workspace</td>
+					<td>minLength: <code>1</code>; maxLength: <code>4096</code></td>
+			</tr>
+			<tr>
+					<td><code>animation</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>USDZ: a mechanism&rsquo;s motion as time-sampled placements of the occurrences and bodies; the meshes and materials are written once and the design does not change. Either tracks (poses given, one per frame) or study (a saved motion study&rsquo;s placements). model_reference {&ldquo;section&rdquo;: &ldquo;Animated USDZ&rdquo;}</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>auto_orient</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>On the print bed: a piece without a usable print bed face turned onto the face the automatic orientation finds</td>
+					<td>default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>bed_face</code></td>
+					<td><code>object | array</code></td>
+					<td>No</td>
+					<td>On the print bed: the print bed face that turns the piece it is in, {&ldquo;body&rdquo;: &ldquo;F2.b0&rdquo;, &ldquo;occurrence&rdquo;: &ldquo;Arm:1&rdquo;} (occurrence &quot;&quot; or left out for the design itself), or a list of them, one per piece</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>bodies</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td>Optional body identities, for example F7.b0</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>center</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>On the print bed: each piece&rsquo;s middle over the plate&rsquo;s centre; a 3MF with a dialect without on_bed: the whole build&rsquo;s middle over it (false keeps the design&rsquo;s X and Y)</td>
+					<td>default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>construction</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>With sketch: also write its construction curves and center lines, on the layer construction (left out by default)</td>
+					<td>default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>cut_sheet</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A cut sheet kept in the design (its id like D2, or its name) written as DXF or SVG: its parts&rsquo; outlines at 1:1 on the layers CUT_OUTER and CUT_INNER</td>
+					<td>minLength: <code>1</code>; maxLength: <code>1024</code></td>
+			</tr>
+			<tr>
+					<td><code>dialect</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>3MF: the slicer whose print settings go with the bodies (model_reference {&ldquo;section&rdquo;: &ldquo;Print profiles&rdquo;})</td>
+					<td>enum: <code>[&quot;bambu_studio&quot;, &quot;orcaslicer&quot;, &quot;qidi_studio&quot;, &quot;prusaslicer&quot;, &quot;cura&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>drawing</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Drawing options (export_drawing without cmd, path and bodies), for example {&ldquo;sheet&rdquo;: &ldquo;A3&rdquo;, &ldquo;views&rdquo;: [&ldquo;front&rdquo;, &ldquo;top&rdquo;, &ldquo;right&rdquo;, &ldquo;iso&rdquo;], &ldquo;hidden_lines&rdquo;: true}</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>drop</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>On the print bed: each piece&rsquo;s lowest point on the bed</td>
+					<td>default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>flat_pattern</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Sheet-metal body identity for a Flat Pattern DXF, for example F3.b0</td>
+					<td>minLength: <code>1</code>; maxLength: <code>1024</code></td>
+			</tr>
+			<tr>
+					<td><code>labels</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>With cut_sheet: each part&rsquo;s name as text on the layer LABEL</td>
+					<td>default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>occurrence</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Only the placements by this occurrence (&ldquo;O1/O4&rdquo; or &ldquo;Arm:1/Pin:2&rdquo;)</td>
+					<td>maxLength: <code>1024</code></td>
+			</tr>
+			<tr>
+					<td><code>occurrences</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>3MF: per body (uid or name), the occurrences whose placements are written, e.g. {&ldquo;F2.b0&rdquo;: [&ldquo;Nuts:1&rdquo;]} (&quot;&quot; the design itself; [] all of them)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>on_bed</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>3MF, STL, OBJ: the bodies on the print bed by their print bed faces, centred on the plate (implied by plates and plate)</td>
+					<td>default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>overwrite</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Explicitly allow replacement of existing files: path, and the other files the export writes (an OBJ&rsquo;s .mtl, a drawing&rsquo;s further sheets, file_per_plate&rsquo;s plate files)</td>
+					<td>default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>plate</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>3MF: one print plate (its id like plate2, or its name) alone, in path, on the print bed</td>
+					<td>minLength: <code>1</code>; maxLength: <code>1024</code></td>
+			</tr>
+			<tr>
+					<td><code>plates</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>3MF: the design&rsquo;s print plates instead of bodies, on the print bed: one_file every plate in path (Bambu Studio, OrcaSlicer, QIDI Studio, PrusaSlicer 2.9+), file_per_plate a file per plate beside path, &lsquo;&lt;name&gt; - &lt;plate name&gt;.3mf&rsquo; (Cura, older PrusaSlicer); no bodies, occurrence, occurrences, whole or bed_face with it (model_reference {&ldquo;section&rdquo;: &ldquo;Print plates&rdquo;})</td>
+					<td>enum: <code>[&quot;one_file&quot;, &quot;file_per_plate&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>points</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>With sketch: also write its free-standing points (not curve ends or centres) as POINT entities on the layer POINTS, for example hole marks; false leaves them out</td>
+					<td>default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>print_colors</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>USDZ: each placement in the colours of the filaments it prints with by height (the filament changes, set_filament_changes), as model_render&rsquo;s print_colors draws it, in place of the appearances; a 3MF for a slicer gets the changes themselves with dialect</td>
+					<td>default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>refinement</code></td>
+					<td><code>string | object</code></td>
+					<td>No</td>
+					<td>STL, OBJ, 3MF, USDZ: the mesh&rsquo;s tolerances, a preset (low, medium the default, high) or {&ldquo;deviation&rdquo;: mm, &ldquo;angle&rdquo;: radians} with optional face_triangles (a face&rsquo;s most triangles, 0 none) and max_edge (mm, a triangle&rsquo;s longest edge, 0 none); deviation or angle left out is medium&rsquo;s (0.03 mm, 15 degrees), e.g. {&ldquo;deviation&rdquo;: 0.03, &ldquo;angle&rdquo;: 0.052} for a small printed part</td>
+					<td>minLength: <code>1</code>; maxLength: <code>16</code></td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Sketch feature identity for DXF, for example F2</td>
+					<td>minLength: <code>1</code>; maxLength: <code>1024</code></td>
+			</tr>
+			<tr>
+					<td><code>spacing</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>On the print bed: mm between neighbouring pieces beyond their brims (model_reference {&ldquo;section&rdquo;: &ldquo;Spacing beyond the brims&rdquo;})</td>
+					<td>default: <code>5</code>; minimum: <code>0</code>; maximum: <code>1000</code></td>
+			</tr>
+			<tr>
+					<td><code>whole</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td>3MF on the print bed: occurrences sent whole, each one object as assembled</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-animation">Structure: <code>animation</code><span class="hx:absolute hx:-mt-20" id="structure-animation"></span>
+    <a href="#structure-animation" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>fps</code> — <code>number</code> (required in this object): Frames per second (&gt; 0): the file&rsquo;s timeCodesPerSecond; minimum: <code>0</code></li>
+<li><code>frames</code> — <code>integer</code>: study: the number of frames from from to to (default one per step); minimum: <code>1</code>; maximum: <code>100000</code></li>
+<li><code>from</code> — <code>number</code>: study: the first frame&rsquo;s step (default 0)</li>
+<li><code>space</code> — <code>string</code>: tracks: parent (an occurrence&rsquo;s placement in its parent occurrence, a body&rsquo;s motion in its component) or design (where it is in the design); default: <code>&quot;parent&quot;</code>; enum: <code>[&quot;parent&quot;, &quot;design&quot;]</code></li>
+<li><code>start</code> — <code>number</code>: The first frame&rsquo;s time code (default 0); the others follow one apart</li>
+<li><code>study</code> — <code>string</code>: A saved motion study&rsquo;s name: its keyed joints solved at each frame&rsquo;s step, as play_study solves them; minLength: <code>1</code>; maxLength: <code>1024</code></li>
+<li><code>times</code> — <code>array</code> of (<code>number</code>): Each frame&rsquo;s time code, increasing (instead of start); minItems: <code>1</code>; maxItems: <code>100000</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+<li><code>to</code> — <code>number</code>: study: the last frame&rsquo;s step (default the study&rsquo;s steps)</li>
+<li><code>tracks</code> — <code>array</code> of (<code>object</code>): Poses given: each an occurrence or a body and its transforms; minItems: <code>1</code>; maxItems: <code>10000</code>
+<ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>body</code> — <code>string</code>: A body (uid or name) written by one placement; one written by several is refused: name the occurrence; minLength: <code>1</code>; maxLength: <code>1024</code></li>
+<li><code>occurrence</code> — <code>string</code>: An occurrence path (&ldquo;O1/O4&rdquo; or &ldquo;Arm:1/Pin:2&rdquo;): each placement of a repeated or nested component moves on its own; minLength: <code>1</code>; maxLength: <code>1024</code></li>
+<li><code>transforms</code> — <code>array</code> of (<code>array</code> of (<code>array \| number</code>)) (required in this object): One pose per frame; every track has as many; minItems: <code>1</code>; maxItems: <code>100000</code>
+<ul>
+<li><code>Array item</code> — <code>array</code> of (<code>array \| number</code>): Rows of the rotation with the translation last, [[r00, r01, r02, tx], [r10, r11, r12, ty], [r20, r21, r22, tz]] (a fourth row [0, 0, 0, 1] optional; p&rsquo; = M p), or the same 12 or 16 numbers row by row; a rotation and a translation only; minItems: <code>3</code>; maxItems: <code>16</code>
+<ul>
+<li>Further nesting: see exact JSON Schema.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-bodies">Structure: <code>bodies</code><span class="hx:absolute hx:-mt-20" id="structure-bodies"></span>
+    <a href="#structure-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>1024</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-refinement">Structure: <code>refinement</code><span class="hx:absolute hx:-mt-20" id="structure-refinement"></span>
+    <a href="#structure-refinement" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>angle</code> — <code>number</code>: The largest angle between neighbouring facets&rsquo; normals in radians</li>
+<li><code>deviation</code> — <code>number</code>: The surface&rsquo;s largest distance from the mesh in mm</li>
+<li><code>face_triangles</code> — <code>integer</code>: A face&rsquo;s most triangles (about); 0, the default: no bound; minimum: <code>0</code></li>
+<li><code>max_edge</code> — <code>number</code>: STL, OBJ, 3MF: a triangle&rsquo;s longest edge in mm; 0, the default: none</li>
+</ul>
+<h3 data-hextra-search-id="structure-whole">Structure: <code>whole</code><span class="hx:absolute hx:-mt-20" id="structure-whole"></span>
+    <a href="#structure-whole" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code>: maxLength: <code>1024</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-mcp-inputschema">Exact MCP inputSchema<span class="hx:absolute hx:-mt-20" id="exact-mcp-inputschema"></span>
+    <a href="#exact-mcp-inputschema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;animation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;USDZ: a mechanism&#39;s motion as time-sampled placements of the occurrences and bodies; the meshes and materials are written once and the design does not change. Either tracks (poses given, one per frame) or study (a saved motion study&#39;s placements). model_reference {\&#34;section\&#34;: \&#34;Animated USDZ\&#34;}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;fps&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Frames per second (&gt; 0): the file&#39;s timeCodesPerSecond&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;frames&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;study: the number of frames from from to to (default one per step)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">100000</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;from&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;study: the first frame&#39;s step (default 0)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;space&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#e6db74">&#34;parent&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;tracks: parent (an occurrence&#39;s placement in its parent occurrence, a body&#39;s motion in its component) or design (where it is in the design)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;parent&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;design&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;start&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The first frame&#39;s time code (default 0); the others follow one apart&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;study&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A saved motion study&#39;s name: its keyed joints solved at each frame&#39;s step, as play_study solves them&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;times&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Each frame&#39;s time code, increasing (instead of start)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">100000</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;to&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;study: the last frame&#39;s step (default the study&#39;s steps)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;tracks&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Poses given: each an occurrence or a body and its transforms&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A body (uid or name) written by one placement; one written by several is refused: name the occurrence&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An occurrence path (\&#34;O1/O4\&#34; or \&#34;Arm:1/Pin:2\&#34;): each placement of a repeated or nested component moves on its own&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>              },
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;transforms&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One pose per frame; every track has as many&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Rows of the rotation with the translation last, [[r00, r01, r02, tx], [r10, r11, r12, ty], [r20, r21, r22, tz]] (a fourth row [0, 0, 0, 1] optional; p&#39; = M p), or the same 12 or 16 numbers row by row; a rotation and a translation only&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>                      <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>                      <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>                    ]
+</span></span><span style="display:flex;"><span>                  },
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">16</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">100000</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>              }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>              <span style="color:#e6db74">&#34;transforms&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">10000</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fps&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;auto_orient&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On the print bed: a piece without a usable print bed face turned onto the face the automatic orientation finds&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bed_face&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On the print bed: the print bed face that turns the piece it is in, {\&#34;body\&#34;: \&#34;F2.b0\&#34;, \&#34;occurrence\&#34;: \&#34;Arm:1\&#34;} (occurrence \&#34;\&#34; or left out for the design itself), or a list of them, one per piece&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;bodies&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Optional body identities, for example F7.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;center&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On the print bed: each piece&#39;s middle over the plate&#39;s centre; a 3MF with a dialect without on_bed: the whole build&#39;s middle over it (false keeps the design&#39;s X and Y)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;construction&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With sketch: also write its construction curves and center lines, on the layer construction (left out by default)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cut_sheet&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A cut sheet kept in the design (its id like D2, or its name) written as DXF or SVG: its parts&#39; outlines at 1:1 on the layers CUT_OUTER and CUT_INNER&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;dialect&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;3MF: the slicer whose print settings go with the bodies (model_reference {\&#34;section\&#34;: \&#34;Print profiles\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;bambu_studio&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;orcaslicer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;qidi_studio&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;prusaslicer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;cura&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;document&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Explicit document handle returned by document_create or document_open&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">256</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Drawing options (export_drawing without cmd, path and bodies), for example {\&#34;sheet\&#34;: \&#34;A3\&#34;, \&#34;views\&#34;: [\&#34;front\&#34;, \&#34;top\&#34;, \&#34;right\&#34;, \&#34;iso\&#34;], \&#34;hidden_lines\&#34;: true}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drop&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On the print bed: each piece&#39;s lowest point on the bed&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;flat_pattern&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Sheet-metal body identity for a Flat Pattern DXF, for example F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;step&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;iges&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;brep&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;stl&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;obj&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;3mf&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;usdz&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;urdf&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dxf&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;pdf&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;svg&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;labels&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With cut_sheet: each part&#39;s name as text on the layer LABEL&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Only the placements by this occurrence (\&#34;O1/O4\&#34; or \&#34;Arm:1/Pin:2\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;occurrences&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;3MF: per body (uid or name), the occurrences whose placements are written, e.g. {\&#34;F2.b0\&#34;: [\&#34;Nuts:1\&#34;]} (\&#34;\&#34; the design itself; [] all of them)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;on_bed&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;3MF, STL, OBJ: the bodies on the print bed by their print bed faces, centred on the plate (implied by plates and plate)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;overwrite&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Explicitly allow replacement of existing files: path, and the other files the export writes (an OBJ&#39;s .mtl, a drawing&#39;s further sheets, file_per_plate&#39;s plate files)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Path within the configured workspace&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">4096</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;plate&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;3MF: one print plate (its id like plate2, or its name) alone, in path, on the print bed&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;plates&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;3MF: the design&#39;s print plates instead of bodies, on the print bed: one_file every plate in path (Bambu Studio, OrcaSlicer, QIDI Studio, PrusaSlicer 2.9+), file_per_plate a file per plate beside path, &#39;&lt;name&gt; - &lt;plate name&gt;.3mf&#39; (Cura, older PrusaSlicer); no bodies, occurrence, occurrences, whole or bed_face with it (model_reference {\&#34;section\&#34;: \&#34;Print plates\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;one_file&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;file_per_plate&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;points&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With sketch: also write its free-standing points (not curve ends or centres) as POINT entities on the layer POINTS, for example hole marks; false leaves them out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;print_colors&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;USDZ: each placement in the colours of the filaments it prints with by height (the filament changes, set_filament_changes), as model_render&#39;s print_colors draws it, in place of the appearances; a 3MF for a slicer gets the changes themselves with dialect&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;refinement&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;STL, OBJ, 3MF, USDZ: the mesh&#39;s tolerances, a preset (low, medium the default, high) or {\&#34;deviation\&#34;: mm, \&#34;angle\&#34;: radians} with optional face_triangles (a face&#39;s most triangles, 0 none) and max_edge (mm, a triangle&#39;s longest edge, 0 none); deviation or angle left out is medium&#39;s (0.03 mm, 15 degrees), e.g. {\&#34;deviation\&#34;: 0.03, \&#34;angle\&#34;: 0.052} for a small printed part&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">16</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The largest angle between neighbouring facets&#39; normals in radians&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;deviation&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The surface&#39;s largest distance from the mesh in mm&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face_triangles&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A face&#39;s most triangles (about); 0, the default: no bound&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;max_edge&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;STL, OBJ, 3MF: a triangle&#39;s longest edge in mm; 0, the default: none&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Sketch feature identity for DXF, for example F2&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;spacing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">5</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On the print bed: mm between neighbouring pieces beyond their brims (model_reference {\&#34;section\&#34;: \&#34;Spacing beyond the brims\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">1000</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;whole&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;3MF on the print bed: occurrences sent whole, each one object as assembled&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">1024</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;document&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;path&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;format&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

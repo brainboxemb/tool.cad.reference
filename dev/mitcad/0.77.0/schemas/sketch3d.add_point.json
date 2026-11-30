@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A new point. Result: made. Its reference: model_reference {\"command\": \"sketch3d.add_point\"}.",
+  "examples": [
+    {
+      "at": [
+        "w",
+        0,
+        "h"
+      ],
+      "cmd": "sketch3d.add_point",
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "Where: [x, y, z]; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "items": {
+        "type": [
+          "number",
+          "string"
+        ]
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "sketch3d.add_point"
+    },
+    "fixed": {
+      "default": false,
+      "description": "Fixed where it is",
+      "type": "boolean"
+    },
+    "sketch": {
+      "description": "The 3D sketch (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "source": {
+      "description": "Attached to a source point, or put on a source curve or face: \"origin\", or an object that names its kind by its keys ({\"body\", \"vertex\"}, {\"body\", \"edge\", \"at\"}, {\"body\", \"face\"}, {\"sketch\", \"point\"}, {\"sketch\", \"curve\", \"at\"}, {\"feature\"}), with \"occurrence\" (and \"context\") for another component's geometry",
+      "type": [
+        "string",
+        "object"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "at"
+  ],
+  "title": "sketch3d.add_point",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

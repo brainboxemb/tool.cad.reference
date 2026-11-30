@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A regular polygon of joined lines on a construction circle. Its reference: model_reference {\"command\": \"sketch.polygon\"}.",
+  "examples": [
+    {
+      "center": [
+        0,
+        0
+      ],
+      "cmd": "sketch.polygon",
+      "sides": 6,
+      "sketch": "F1",
+      "vertex": [
+        10,
+        0
+      ]
+    }
+  ],
+  "properties": {
+    "center": {
+      "description": "Its centre: an existing point \"p<n>\", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "cmd": {
+      "const": "sketch.polygon"
+    },
+    "construction": {
+      "default": false,
+      "description": "Construction lines",
+      "type": "boolean"
+    },
+    "inscribed": {
+      "default": true,
+      "description": "Inscribed (vertex is a corner) or circumscribed",
+      "type": "boolean"
+    },
+    "sides": {
+      "description": "Its number of sides",
+      "maximum": 256,
+      "minimum": 3,
+      "type": "integer"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "vertex": {
+      "description": "Its first corner (inscribed), or a side's middle (circumscribed: a position of numbers): an existing point \"p<n>\", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "center",
+    "vertex",
+    "sides"
+  ],
+  "title": "sketch.polygon",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets the planar face of a body that lies on the print bed, or takes it away. Its reference: model_reference {\"command\": \"set_print_bed_face\"}.",
+  "examples": [
+    {
+      "cmd": "set_print_bed_face",
+      "face": "F1:top",
+      "uid": "F2.b0"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_print_bed_face"
+    },
+    "face": {
+      "description": "A planar face of the body at the marker by its topological name; null or left out takes it away",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uid": {
+      "description": "The body (its uid, F2.b0)",
+      "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "uid"
+  ],
+  "title": "set_print_bed_face",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
