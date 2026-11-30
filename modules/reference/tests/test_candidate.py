@@ -69,3 +69,22 @@ class CandidateTests(unittest.TestCase):
                     candidate.capture("mitcad", "0.70.0", "v0.3.8", SHA, out)
             self.assertFalse(out.exists())
             self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_verify_recapture_allows_digest_provenance_only(self):
+        with tempfile.TemporaryDirectory() as temp:
+            accepted = Path(temp) / "accepted"
+            actual = Path(temp) / "candidate"
+            for root, image in ((accepted, "tag"), (actual, IMAGE)):
+                (root / "describe").mkdir(parents=True)
+                (root / "commands.json").write_text("[]")
+                (root / "describe" / "solid.box.json").write_text("{}")
+                (root / "DESCRIBE_SOURCE.json").write_text(json.dumps({
+                    "runtime_image": image, "command_count": 1,
+                }))
+            self.assertEqual(candidate.verify_recapture(actual, accepted, "solidcraft"), 2)
+            (actual / "describe" / "solid.box.json").write_text('{"different": true}')
+            with self.assertRaisesRegex(ValueError, "Native recapture differs"):
+                candidate.verify_recapture(actual, accepted, "solidcraft")
+            (actual / "describe" / "solid.box.json").unlink()
+            with self.assertRaisesRegex(ValueError, "coverage differs"):
+                candidate.verify_recapture(actual, accepted, "solidcraft")
