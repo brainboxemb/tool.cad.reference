@@ -89,6 +89,32 @@ def field_table(schema, refs=None):
     return table(("Field", "Type", "Required here", "Description", "Constraints"), rows) if rows else []
 
 
+def composed_field_tables(schema, refs=None):
+    """Render object-only schema compositions with the normal field-table layout."""
+    if not isinstance(schema, dict):
+        return []
+    for keyword in ("anyOf", "oneOf", "allOf"):
+        variants = schema.get(keyword)
+        if not isinstance(variants, list) or not variants:
+            continue
+        tables = [field_table(variant, refs or {}) for variant in variants]
+        if not all(tables):
+            return []
+        lines = [
+            "This schema is composed with " + code(keyword) + ". Each object variant is shown separately; "
+            "the exact JSON Schema below remains authoritative.",
+            "",
+        ]
+        for index, (variant, rows) in enumerate(zip(variants, tables), 1):
+            lines.extend(["### " + keyword + " variant " + str(index), ""])
+            if description(variant):
+                lines.extend([description(variant), ""])
+            lines.extend(rows)
+            lines.append("")
+        return lines
+    return []
+
+
 def children(schema):
     if not isinstance(schema, dict):
         return
@@ -136,10 +162,11 @@ def schema_markdown(schema, title):
             lines.extend([text(schema["description"]), ""])
         refs = local_references(schema, title)
         fields = field_table(schema, refs)
-        if fields:
+        composed = composed_field_tables(schema, refs)
+        if fields or composed:
             lines.extend(["Required refers to presence in the current object, not whether the value may be null. "
                           "Defaults are native schema declarations, not inferred runtime behavior.", ""])
-        lines.extend(fields or structure(schema, refs=refs))
+        lines.extend(fields or composed or structure(schema, refs=refs))
         lines.append("")
         nested = [(name, structure(child, refs=refs)) for name, child in sorted(schema.get("properties", {}).items())]
         for name, rows in nested:
