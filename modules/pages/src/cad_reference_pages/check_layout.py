@@ -95,6 +95,24 @@ def verify(site, out):
                         assert "mitcad://reference/commands" in page.locator(".reference-markdown").inner_text()
                         explanation.scroll_into_view_if_needed()
                         page.screenshot(path=str(out / f"{size}-{scope}-mitcad-sources.png"), animations="disabled")
+                    for lane in ("", "dev/"):
+                        for backend, version, record in (
+                            ("solidcraft", "0.50.0", "describe/solid.box.json"),
+                            ("mitcad", "0.70.0", "features/box.json"),
+                        ):
+                            visit(lane + backend + "/", f"{lane.replace('/', '')}-{backend}-research-index")
+                            note = page.locator(f'.reference-markdown a[href$="/research/{version}-box-dimensions.html"]')
+                            assert note.count() == 1
+                            note.click()
+                            page.wait_for_url(f"**/{backend}/research/{version}-box-dimensions.html")
+                            assert page.locator('.reference-body[data-kind="research"]').count() == 1
+                            assert page.get_by_role("heading", name="Interpretation and limitations").count() == 1
+                            evidence = page.locator(f'.reference-markdown a[href$="/{version}/{record}"]')
+                            assert evidence.count() == 1
+                            assert evidence.evaluate("(e) => e.href") == base + lane + backend + "/" + version + "/" + record
+                            assert page.request.get(evidence.evaluate("(e) => e.href")).ok
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+                            page.screenshot(path=str(out / f"{size}-{lane.replace('/', '')}-{backend}-research.png"), animations="disabled")
                     visit("solidcraft/0.50.0/?namespace=appearance", "appearance-catalog")
                     page.locator("#filter").fill("appearance.assign")
                     appearance = page.locator(".command:visible").filter(has=page.locator('a[href$="/commands/appearance.assign.html"]'))
