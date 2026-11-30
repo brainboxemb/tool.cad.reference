@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>solid.coil – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a coil: a section swept along a helix. Give two of `revolutions` (or `turns`), `height` and `pitch`. The section is either made from `diameter` and `section_size`, or taken from `sketch`. One undo step.
-Field Type Required here Description Constraints axis AxisDir No The direction the helix climbs. Default: Z. base PointExpr3 No A point on the helix’s axis, where it starts. Default: the origin. body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. clockwise boolean | null No A left-handed coil, turning the other way while still climbing along `axis`. Default: false. default: null diameter LengthExpr | null No The helix’s diameter, greater than zero. Required without `sketch`; refused with it. height LengthExpr | null No The height of the helix along `axis`. Not used when `revolutions` (or `turns`) and `pitch` are both given. name string | null No The feature’s name in the timeline. default: null operation Operation | null No How the coil combines with existing bodies. Default: new. participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. pitch LengthExpr | null No The distance along `axis` between one turn and the next. profiles Profiles No Which profile of `sketch` to sweep: exactly one closed profile without holes must result. Default: all of them. Needs `sketch`. revolutions NumberExpr | null No The number of turns, greater than zero; it may be fractional. section CoilSectionParam | null No Refused with `sketch`. section_position CoilSectionPositionParam | null No Refused with `sketch`. section_size LengthExpr | null No The section’s diameter when circular, or its side when square, greater than zero. The section must stay clear of the coil’s axis. Required without `sketch`; refused with it. sketch SketchRef | null No A sketch whose profile is the section. Its plane is the section plane, so its placement sets the radius and the start phase. start_angle AngleExpr | null No Where around the axis the section starts. Default: 0. Refused with `sketch`. targets StringList | null No The bodies a join, cut or intersect works on. Default: every body in the active component. Ignored when `participants` lists bodies. turns NumberExpr | null No The number of turns, when `revolutions` is not given. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: diameter anyOf 1 — LengthExpr anyOf 2 — null Structure: height anyOf 1 — LengthExpr anyOf 2 — null Structure: operation anyOf 1 — Operation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: pitch anyOf 1 — LengthExpr anyOf 2 — null Structure: revolutions anyOf 1 — NumberExpr anyOf 2 — null Structure: section anyOf 1 — CoilSectionParam anyOf 2 — null Structure: section_position anyOf 1 — CoilSectionPositionParam anyOf 2 — null Structure: section_size anyOf 1 — LengthExpr anyOf 2 — null Structure: sketch anyOf 1 — SketchRef anyOf 2 — null Structure: start_angle anyOf 1 — AngleExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: turns anyOf 1 — NumberExpr anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.43.0/commands/solid.coil.html" itemprop="url" />
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.43.0/commands/solid.coil.html" itemprop="url" />
 
 <meta property="og:title" content="solid.coil">
 <meta
@@ -22,263 +22,7 @@ Field Type Required here Description Constraints axis AxisDir No The direction t
 
 Input JSON Schema
     Add a coil: a section swept along a helix. Give two of `revolutions` (or `turns`), `height` and `pitch`. The section is either made from `diameter` and `section_size`, or taken from `sketch`. One undo step.
-
-	
-			
-					Field
-					Type
-					Required here
-					Description
-					Constraints
-			
-	
-	
-			
-					axis
-					AxisDir
-
-					No
-					The direction the helix climbs. Default: Z.
-					
-			
-			
-					base
-					PointExpr3
-
-					No
-					A point on the helix&rsquo;s axis, where it starts. Default: the origin.
-					
-			
-			
-					body_name
-					string | null
-					No
-					The new body&rsquo;s name.
-					default: null
-			
-			
-					body_names
-					StringList
- | null
-					No
-					Names for the new bodies, in order.
-					
-			
-			
-					clockwise
-					boolean | null
-					No
-					A left-handed coil, turning the other way while still climbing along `axis`. Default: false.
-					default: null
-			
-			
-					diameter
-					LengthExpr
- | null
-					No
-					The helix&rsquo;s diameter, greater than zero. Required without `sketch`; refused with it.
-					
-			
-			
-					height
-					LengthExpr
- | null
-					No
-					The height of the helix along `axis`. Not used when `revolutions` (or `turns`) and `pitch` are both given.
-					
-			
-			
-					name
-					string | null
-					No
-					The feature&rsquo;s name in the timeline.
-					default: null
-			
-			
-					operation
-					Operation
- | null
-					No
-					How the coil combines with existing bodies. Default: new.
-					
-			
-			
-					participants
-					StringList
- | null
-					No
-					The bodies taking part, each an existing body or `*`; what that changes depends on the feature.
-					
-			
-			
-					pitch
-					LengthExpr
- | null
-					No
-					The distance along `axis` between one turn and the next.
-					
-			
-			
-					profiles
-					Profiles
-
-					No
-					Which profile of `sketch` to sweep: exactly one closed profile without holes must result. Default: all of them. Needs `sketch`.
-					
-			
-			
-					revolutions
-					NumberExpr
- | null
-					No
-					The number of turns, greater than zero; it may be fractional.
-					
-			
-			
-					section
-					CoilSectionParam
- | null
-					No
-					Refused with `sketch`.
-					
-			
-			
-					section_position
-					CoilSectionPositionParam
- | null
-					No
-					Refused with `sketch`.
-					
-			
-			
-					section_size
-					LengthExpr
- | null
-					No
-					The section&rsquo;s diameter when circular, or its side when square, greater than zero. The section must stay clear of the coil&rsquo;s axis. Required without `sketch`; refused with it.
-					
-			
-			
-					sketch
-					SketchRef
- | null
-					No
-					A sketch whose profile is the section. Its plane is the section plane, so its placement sets the radius and the start phase.
-					
-			
-			
-					start_angle
-					AngleExpr
- | null
-					No
-					Where around the axis the section starts. Default: 0. Refused with `sketch`.
-					
-			
-			
-					targets
-					StringList
- | null
-					No
-					The bodies a join, cut or intersect works on. Default: every body in the active component. Ignored when `participants` lists bodies.
-					
-			
-			
-					turns
-					NumberExpr
- | null
-					No
-					The number of turns, when `revolutions` is not given.
-					
-			
-	
-
-Structure: body_names
-    
-anyOf 1 — StringList
-
-anyOf 2 — null
-
-Structure: diameter
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: height
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: operation
-    
-anyOf 1 — Operation
-
-anyOf 2 — null
-
-Structure: participants
-    
-anyOf 1 — StringList
-
-anyOf 2 — null
-
-Structure: pitch
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: revolutions
-    
-anyOf 1 — NumberExpr
-
-anyOf 2 — null
-
-Structure: section
-    
-anyOf 1 — CoilSectionParam
-
-anyOf 2 — null
-
-Structure: section_position
-    
-anyOf 1 — CoilSectionPositionParam
-
-anyOf 2 — null
-
-Structure: section_size
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: sketch
-    
-anyOf 1 — SketchRef
-
-anyOf 2 — null
-
-Structure: start_angle
-    
-anyOf 1 — AngleExpr
-
-anyOf 2 — null
-
-Structure: targets
-    
-anyOf 1 — StringList
-
-anyOf 2 — null
-
-Structure: turns
-    
-anyOf 1 — NumberExpr
-
-anyOf 2 — null
-
-Referenced types
-    Input JSON Schema type AngleExpr
-    number | string
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
     
   ">
 <meta
@@ -293,15 +37,15 @@ Referenced types
 
 	<meta itemprop="name" content="solid.coil">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a coil: a section swept along a helix. Give two of `revolutions` (or `turns`), `height` and `pitch`. The section is either made from `diameter` and `section_size`, or taken from `sketch`. One undo step.
-Field Type Required here Description Constraints axis AxisDir No The direction the helix climbs. Default: Z. base PointExpr3 No A point on the helix’s axis, where it starts. Default: the origin. body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. clockwise boolean | null No A left-handed coil, turning the other way while still climbing along `axis`. Default: false. default: null diameter LengthExpr | null No The helix’s diameter, greater than zero. Required without `sketch`; refused with it. height LengthExpr | null No The height of the helix along `axis`. Not used when `revolutions` (or `turns`) and `pitch` are both given. name string | null No The feature’s name in the timeline. default: null operation Operation | null No How the coil combines with existing bodies. Default: new. participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. pitch LengthExpr | null No The distance along `axis` between one turn and the next. profiles Profiles No Which profile of `sketch` to sweep: exactly one closed profile without holes must result. Default: all of them. Needs `sketch`. revolutions NumberExpr | null No The number of turns, greater than zero; it may be fractional. section CoilSectionParam | null No Refused with `sketch`. section_position CoilSectionPositionParam | null No Refused with `sketch`. section_size LengthExpr | null No The section’s diameter when circular, or its side when square, greater than zero. The section must stay clear of the coil’s axis. Required without `sketch`; refused with it. sketch SketchRef | null No A sketch whose profile is the section. Its plane is the section plane, so its placement sets the radius and the start phase. start_angle AngleExpr | null No Where around the axis the section starts. Default: 0. Refused with `sketch`. targets StringList | null No The bodies a join, cut or intersect works on. Default: every body in the active component. Ignored when `participants` lists bodies. turns NumberExpr | null No The number of turns, when `revolutions` is not given. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: diameter anyOf 1 — LengthExpr anyOf 2 — null Structure: height anyOf 1 — LengthExpr anyOf 2 — null Structure: operation anyOf 1 — Operation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: pitch anyOf 1 — LengthExpr anyOf 2 — null Structure: revolutions anyOf 1 — NumberExpr anyOf 2 — null Structure: section anyOf 1 — CoilSectionParam anyOf 2 — null Structure: section_position anyOf 1 — CoilSectionPositionParam anyOf 2 — null Structure: section_size anyOf 1 — LengthExpr anyOf 2 — null Structure: sketch anyOf 1 — SketchRef anyOf 2 — null Structure: start_angle anyOf 1 — AngleExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: turns anyOf 1 — NumberExpr anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
-	<meta itemprop="wordCount" content="3762">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+	<meta itemprop="wordCount" content="3810">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="solid.coil">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a coil: a section swept along a helix. Give two of `revolutions` (or `turns`), `height` and `pitch`. The section is either made from `diameter` and `section_size`, or taken from `sketch`. One undo step.
-Field Type Required here Description Constraints axis AxisDir No The direction the helix climbs. Default: Z. base PointExpr3 No A point on the helix’s axis, where it starts. Default: the origin. body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. clockwise boolean | null No A left-handed coil, turning the other way while still climbing along `axis`. Default: false. default: null diameter LengthExpr | null No The helix’s diameter, greater than zero. Required without `sketch`; refused with it. height LengthExpr | null No The height of the helix along `axis`. Not used when `revolutions` (or `turns`) and `pitch` are both given. name string | null No The feature’s name in the timeline. default: null operation Operation | null No How the coil combines with existing bodies. Default: new. participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. pitch LengthExpr | null No The distance along `axis` between one turn and the next. profiles Profiles No Which profile of `sketch` to sweep: exactly one closed profile without holes must result. Default: all of them. Needs `sketch`. revolutions NumberExpr | null No The number of turns, greater than zero; it may be fractional. section CoilSectionParam | null No Refused with `sketch`. section_position CoilSectionPositionParam | null No Refused with `sketch`. section_size LengthExpr | null No The section’s diameter when circular, or its side when square, greater than zero. The section must stay clear of the coil’s axis. Required without `sketch`; refused with it. sketch SketchRef | null No A sketch whose profile is the section. Its plane is the section plane, so its placement sets the radius and the start phase. start_angle AngleExpr | null No Where around the axis the section starts. Default: 0. Refused with `sketch`. targets StringList | null No The bodies a join, cut or intersect works on. Default: every body in the active component. Ignored when `participants` lists bodies. turns NumberExpr | null No The number of turns, when `revolutions` is not given. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: diameter anyOf 1 — LengthExpr anyOf 2 — null Structure: height anyOf 1 — LengthExpr anyOf 2 — null Structure: operation anyOf 1 — Operation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: pitch anyOf 1 — LengthExpr anyOf 2 — null Structure: revolutions anyOf 1 — NumberExpr anyOf 2 — null Structure: section anyOf 1 — CoilSectionParam anyOf 2 — null Structure: section_position anyOf 1 — CoilSectionPositionParam anyOf 2 — null Structure: section_size anyOf 1 — LengthExpr anyOf 2 — null Structure: sketch anyOf 1 — SketchRef anyOf 2 — null Structure: start_angle anyOf 1 — AngleExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: turns anyOf 1 — NumberExpr anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
 
   
 
@@ -650,6 +394,7 @@ Field Type Required here Description Constraints axis AxisDir No The direction t
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Add a coil: a section swept along a helix. Give two of `revolutions` (or `turns`), `height` and `pitch`. The section is either made from `diameter` and `section_size`, or taken from `sketch`. One undo step.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>
@@ -1747,6 +1492,7 @@ Field Type Required here Description Constraints axis AxisDir No The direction t
 <p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What a feature command returns.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>

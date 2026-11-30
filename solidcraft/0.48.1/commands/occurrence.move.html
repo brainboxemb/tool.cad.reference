@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>occurrence.move – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-Field Type Required here Description Constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/occurrence.move.html" itemprop="url" />
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/occurrence.move.html" itemprop="url" />
 
 <meta property="og:title" content="occurrence.move">
 <meta
@@ -22,144 +22,7 @@ Field Type Required here Description Constraints occurrence OccurrenceRef Yes Th
 
 Input JSON Schema
     Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences&rsquo; definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-
-	
-			
-					Field
-					Type
-					Required here
-					Description
-					Constraints
-			
-	
-	
-			
-					occurrence
-					OccurrenceRef
-
-					Yes
-					The occurrence, by id or name.
-					
-			
-			
-					angle
-					MoveAngle
-
-					No
-					The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`.
-					
-			
-			
-					axis
-					Point3
-
-					No
-					The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`.
-					
-			
-			
-					base_transform
-					BaseTransform
-
-					No
-					The transform the move starts from, in place of the occurrence&rsquo;s current one (what a drag in the Browser passes).
-					
-			
-			
-					capture
-					boolean | null
-					No
-					`true` makes the move the occurrence&rsquo;s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`.
-					default: null
-			
-			
-					matrix
-					MoveMatrixExprs
-
-					No
-					A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192).
-					
-			
-			
-					move_grounded
-					boolean | null
-					No
-					`true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses.
-					default: null
-			
-			
-					origin
-					PointExpr3
-
-					No
-					The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`&rsquo;s are). Default: the origin. Not with `matrix`.
-					
-			
-			
-					path
-					OccurrencePath
-
-					No
-					The occurrence&rsquo;s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once.
-					
-			
-			
-					space
-					MoveSpace
-
-					No
-					The frame of the move: `local` is the parent&rsquo;s (the placement&rsquo;s own), `world` is world coordinates. Default: `local`.
-					
-			
-			
-					to
-					MoveTo
- | null
-					No
-					Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`.
-					
-			
-			
-					to_matrix
-					MoveMatrix
-
-					No
-					Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`.
-					
-			
-			
-					tolerance
-					MatrixTolerance
- | null
-					No
-					With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those.
-					
-			
-			
-					translate
-					PointExpr3
-
-					No
-					Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`.
-					
-			
-	
-
-Structure: to
-    
-anyOf 1 — MoveTo
-
-anyOf 2 — null
-
-Structure: tolerance
-    
-anyOf 1 — MatrixTolerance
-
-anyOf 2 — null
-
-Referenced types
-    Input JSON Schema type BaseTransform
-    array of (array of (number))
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
     
   ">
 <meta
@@ -174,15 +37,15 @@ Referenced types
 
 	<meta itemprop="name" content="occurrence.move">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-Field Type Required here Description Constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))">
-	<meta itemprop="wordCount" content="3711">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+	<meta itemprop="wordCount" content="3759">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="occurrence.move">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-Field Type Required here Description Constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
 
   
 
@@ -543,6 +406,7 @@ Field Type Required here Description Constraints occurrence OccurrenceRef Yes Th
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences&rsquo; definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>
@@ -1546,6 +1410,7 @@ Field Type Required here Description Constraints occurrence OccurrenceRef Yes Th
 <p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `occurrence.move` returns.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>

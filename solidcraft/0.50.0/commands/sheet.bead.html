@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>sheet.bead – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Press formed beads (stiffening ribs) into a sheet along straight sketch lines on a face of one of its planar panels: each keeps the sheet’s thickness, is in the folded solid, and is listed in the flat pattern and drawn in its DXF (the flat blank stays flat).
-Field Type Required here Description Constraints curves StringList Yes The centrelines: straight sketch lines (curve ids), 1 to 200; each makes one bead from end to end (its ends are where the end ramps meet the face). depth LengthExpr Yes From the face the bead stands out of to its crown on that side, more than 0. width LengthExpr Yes Across, between the flanks’ virtual sharps on the face it stands out of, more than 0. angle AngleExpr | null No The flanks’ angle to the face, between 0 and 90 deg. Give it or `crown_width`, not both. Default: 45 deg. base_radius LengthExpr | null No The inner radius of the bends at the base. Default: the rule’s bend radius. body string | null No The sheet metal body. Default: the one sheet with a planar panel the first centreline lies on. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. crown_radius LengthExpr | null No The inner radius of the bends at the crown. Default: the rule’s bend radius. crown_width LengthExpr | null No Across the crown, between the flanks’ virtual sharps there: sets the angle instead. end_length LengthExpr | null No Along the centreline, how long each end’s ramp is between its virtual sharps. Default: 3 × the depth. flip boolean | null No The bead stands out of the other face of the sheet. Default: false (out of the face the sketch is on). default: null margin LengthExpr | null No How near the bead may come to edges, cut-outs, bends and other beads before the feature warns. Default: 3 × the thickness. name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. shape string | null No The cross-section: trapezoid (the only one so far). Default: trapezoid. default: null sketch IdOrName No The sketch holding the centrelines, by id or name: on a face of a planar panel of the sheet. Default: the active sketch, else the last one. Structure: angle anyOf 1 — AngleExpr anyOf 2 — null Structure: base_radius anyOf 1 — LengthExpr anyOf 2 — null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: crown_radius anyOf 1 — LengthExpr anyOf 2 — null Structure: crown_width anyOf 1 — LengthExpr anyOf 2 — null Structure: end_length anyOf 1 — LengthExpr anyOf 2 — null Structure: margin anyOf 1 — LengthExpr anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/sheet.bead.html" itemprop="url" />
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/sheet.bead.html" itemprop="url" />
 
 <meta property="og:title" content="sheet.bead">
 <meta
@@ -22,201 +22,7 @@ Field Type Required here Description Constraints curves StringList Yes The centr
 
 Input JSON Schema
     Press formed beads (stiffening ribs) into a sheet along straight sketch lines on a face of one of its planar panels: each keeps the sheet&rsquo;s thickness, is in the folded solid, and is listed in the flat pattern and drawn in its DXF (the flat blank stays flat).
-
-	
-			
-					Field
-					Type
-					Required here
-					Description
-					Constraints
-			
-	
-	
-			
-					curves
-					StringList
-
-					Yes
-					The centrelines: straight sketch lines (curve ids), 1 to 200; each makes one bead from end to end (its ends are where the end ramps meet the face).
-					
-			
-			
-					depth
-					LengthExpr
-
-					Yes
-					From the face the bead stands out of to its crown on that side, more than 0.
-					
-			
-			
-					width
-					LengthExpr
-
-					Yes
-					Across, between the flanks&rsquo; virtual sharps on the face it stands out of, more than 0.
-					
-			
-			
-					angle
-					AngleExpr
- | null
-					No
-					The flanks&rsquo; angle to the face, between 0 and 90 deg. Give it or `crown_width`, not both. Default: 45 deg.
-					
-			
-			
-					base_radius
-					LengthExpr
- | null
-					No
-					The inner radius of the bends at the base. Default: the rule&rsquo;s bend radius.
-					
-			
-			
-					body
-					string | null
-					No
-					The sheet metal body. Default: the one sheet with a planar panel the first centreline lies on.
-					default: null
-			
-			
-					body_name
-					string | null
-					No
-					The new body&rsquo;s name.
-					default: null
-			
-			
-					body_names
-					StringList
- | null
-					No
-					Names for the new bodies, in order.
-					
-			
-			
-					crown_radius
-					LengthExpr
- | null
-					No
-					The inner radius of the bends at the crown. Default: the rule&rsquo;s bend radius.
-					
-			
-			
-					crown_width
-					LengthExpr
- | null
-					No
-					Across the crown, between the flanks&rsquo; virtual sharps there: sets the angle instead.
-					
-			
-			
-					end_length
-					LengthExpr
- | null
-					No
-					Along the centreline, how long each end&rsquo;s ramp is between its virtual sharps. Default: 3 × the depth.
-					
-			
-			
-					flip
-					boolean | null
-					No
-					The bead stands out of the other face of the sheet. Default: false (out of the face the sketch is on).
-					default: null
-			
-			
-					margin
-					LengthExpr
- | null
-					No
-					How near the bead may come to edges, cut-outs, bends and other beads before the feature warns. Default: 3 × the thickness.
-					
-			
-			
-					name
-					string | null
-					No
-					The feature&rsquo;s name in the timeline.
-					default: null
-			
-			
-					participants
-					StringList
- | null
-					No
-					The bodies taking part, each an existing body or `*`; what that changes depends on the feature.
-					
-			
-			
-					shape
-					string | null
-					No
-					The cross-section: trapezoid (the only one so far). Default: trapezoid.
-					default: null
-			
-			
-					sketch
-					IdOrName
-
-					No
-					The sketch holding the centrelines, by id or name: on a face of a planar panel of the sheet. Default: the active sketch, else the last one.
-					
-			
-	
-
-Structure: angle
-    
-anyOf 1 — AngleExpr
-
-anyOf 2 — null
-
-Structure: base_radius
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: body_names
-    
-anyOf 1 — StringList
-
-anyOf 2 — null
-
-Structure: crown_radius
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: crown_width
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: end_length
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: margin
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: participants
-    
-anyOf 1 — StringList
-
-anyOf 2 — null
-
-Referenced types
-    Input JSON Schema type AngleExpr
-    number | string
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
     
   ">
 <meta
@@ -231,15 +37,15 @@ Referenced types
 
 	<meta itemprop="name" content="sheet.bead">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Press formed beads (stiffening ribs) into a sheet along straight sketch lines on a face of one of its planar panels: each keeps the sheet’s thickness, is in the folded solid, and is listed in the flat pattern and drawn in its DXF (the flat blank stays flat).
-Field Type Required here Description Constraints curves StringList Yes The centrelines: straight sketch lines (curve ids), 1 to 200; each makes one bead from end to end (its ends are where the end ramps meet the face). depth LengthExpr Yes From the face the bead stands out of to its crown on that side, more than 0. width LengthExpr Yes Across, between the flanks’ virtual sharps on the face it stands out of, more than 0. angle AngleExpr | null No The flanks’ angle to the face, between 0 and 90 deg. Give it or `crown_width`, not both. Default: 45 deg. base_radius LengthExpr | null No The inner radius of the bends at the base. Default: the rule’s bend radius. body string | null No The sheet metal body. Default: the one sheet with a planar panel the first centreline lies on. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. crown_radius LengthExpr | null No The inner radius of the bends at the crown. Default: the rule’s bend radius. crown_width LengthExpr | null No Across the crown, between the flanks’ virtual sharps there: sets the angle instead. end_length LengthExpr | null No Along the centreline, how long each end’s ramp is between its virtual sharps. Default: 3 × the depth. flip boolean | null No The bead stands out of the other face of the sheet. Default: false (out of the face the sketch is on). default: null margin LengthExpr | null No How near the bead may come to edges, cut-outs, bends and other beads before the feature warns. Default: 3 × the thickness. name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. shape string | null No The cross-section: trapezoid (the only one so far). Default: trapezoid. default: null sketch IdOrName No The sketch holding the centrelines, by id or name: on a face of a planar panel of the sheet. Default: the active sketch, else the last one. Structure: angle anyOf 1 — AngleExpr anyOf 2 — null Structure: base_radius anyOf 1 — LengthExpr anyOf 2 — null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: crown_radius anyOf 1 — LengthExpr anyOf 2 — null Structure: crown_width anyOf 1 — LengthExpr anyOf 2 — null Structure: end_length anyOf 1 — LengthExpr anyOf 2 — null Structure: margin anyOf 1 — LengthExpr anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
-	<meta itemprop="wordCount" content="2492">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+	<meta itemprop="wordCount" content="2540">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.bead">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Press formed beads (stiffening ribs) into a sheet along straight sketch lines on a face of one of its planar panels: each keeps the sheet’s thickness, is in the folded solid, and is listed in the flat pattern and drawn in its DXF (the flat blank stays flat).
-Field Type Required here Description Constraints curves StringList Yes The centrelines: straight sketch lines (curve ids), 1 to 200; each makes one bead from end to end (its ends are where the end ramps meet the face). depth LengthExpr Yes From the face the bead stands out of to its crown on that side, more than 0. width LengthExpr Yes Across, between the flanks’ virtual sharps on the face it stands out of, more than 0. angle AngleExpr | null No The flanks’ angle to the face, between 0 and 90 deg. Give it or `crown_width`, not both. Default: 45 deg. base_radius LengthExpr | null No The inner radius of the bends at the base. Default: the rule’s bend radius. body string | null No The sheet metal body. Default: the one sheet with a planar panel the first centreline lies on. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. crown_radius LengthExpr | null No The inner radius of the bends at the crown. Default: the rule’s bend radius. crown_width LengthExpr | null No Across the crown, between the flanks’ virtual sharps there: sets the angle instead. end_length LengthExpr | null No Along the centreline, how long each end’s ramp is between its virtual sharps. Default: 3 × the depth. flip boolean | null No The bead stands out of the other face of the sheet. Default: false (out of the face the sketch is on). default: null margin LengthExpr | null No How near the bead may come to edges, cut-outs, bends and other beads before the feature warns. Default: 3 × the thickness. name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. shape string | null No The cross-section: trapezoid (the only one so far). Default: trapezoid. default: null sketch IdOrName No The sketch holding the centrelines, by id or name: on a face of a planar panel of the sheet. Default: the active sketch, else the last one. Structure: angle anyOf 1 — AngleExpr anyOf 2 — null Structure: base_radius anyOf 1 — LengthExpr anyOf 2 — null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: crown_radius anyOf 1 — LengthExpr anyOf 2 — null Structure: crown_width anyOf 1 — LengthExpr anyOf 2 — null Structure: end_length anyOf 1 — LengthExpr anyOf 2 — null Structure: margin anyOf 1 — LengthExpr anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
 
   
 
@@ -604,6 +410,7 @@ Field Type Required here Description Constraints curves StringList Yes The centr
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Press formed beads (stiffening ribs) into a sheet along straight sketch lines on a face of one of its planar panels: each keeps the sheet&rsquo;s thickness, is in the folded solid, and is listed in the flat pattern and drawn in its DXF (the flat blank stays flat).</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>
@@ -1056,6 +863,7 @@ Field Type Required here Description Constraints curves StringList Yes The centr
 <p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What a feature command returns.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>

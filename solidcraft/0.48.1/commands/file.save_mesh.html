@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>file.save_mesh – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.
-Field Type Required here Description Constraints path MeshPath Yes The file to write: not blank, fewer than 4096 UTF-8 bytes. ascii not specified No STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false. bodies MeshBodies | null No The bodies to save, by name. Default: every body. format MeshFormat | null No The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl. lay_on_print_faces boolean | null No True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false. default: null objects MeshObjects | null No 3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body. quality MeshQualityParam | null No How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body’s size. Default: standard. single_instance not specified No Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true. slicer string | null No A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none. default: null Structure: bodies anyOf 1 — MeshBodies anyOf 2 — null Structure: format anyOf 1 — MeshFormat anyOf 2 — null Structure: objects anyOf 1 — MeshObjects anyOf 2 — null Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshBodies string | array of (string)" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/file.save_mesh.html" itemprop="url" />
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/file.save_mesh.html" itemprop="url" />
 
 <meta property="og:title" content="file.save_mesh">
 <meta
@@ -22,114 +22,7 @@ Field Type Required here Description Constraints path MeshPath Yes The file to w
 
 Input JSON Schema
     Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.
-
-	
-			
-					Field
-					Type
-					Required here
-					Description
-					Constraints
-			
-	
-	
-			
-					path
-					MeshPath
-
-					Yes
-					The file to write: not blank, fewer than 4096 UTF-8 bytes.
-					
-			
-			
-					ascii
-					not specified
-					No
-					STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false.
-					
-			
-			
-					bodies
-					MeshBodies
- | null
-					No
-					The bodies to save, by name. Default: every body.
-					
-			
-			
-					format
-					MeshFormat
- | null
-					No
-					The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl.
-					
-			
-			
-					lay_on_print_faces
-					boolean | null
-					No
-					True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false.
-					default: null
-			
-			
-					objects
-					MeshObjects
- | null
-					No
-					3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body.
-					
-			
-			
-					quality
-					MeshQualityParam
- | null
-					No
-					How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&rsquo;s size. Default: standard.
-					
-			
-			
-					single_instance
-					not specified
-					No
-					Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true.
-					
-			
-			
-					slicer
-					string | null
-					No
-					A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none.
-					default: null
-			
-	
-
-Structure: bodies
-    
-anyOf 1 — MeshBodies
-
-anyOf 2 — null
-
-Structure: format
-    
-anyOf 1 — MeshFormat
-
-anyOf 2 — null
-
-Structure: objects
-    
-anyOf 1 — MeshObjects
-
-anyOf 2 — null
-
-Structure: quality
-    
-anyOf 1 — MeshQualityParam
-
-anyOf 2 — null
-
-Referenced types
-    Input JSON Schema type MeshBodies
-    string | array of (string)
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
     
   ">
 <meta
@@ -144,15 +37,15 @@ Referenced types
 
 	<meta itemprop="name" content="file.save_mesh">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.
-Field Type Required here Description Constraints path MeshPath Yes The file to write: not blank, fewer than 4096 UTF-8 bytes. ascii not specified No STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false. bodies MeshBodies | null No The bodies to save, by name. Default: every body. format MeshFormat | null No The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl. lay_on_print_faces boolean | null No True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false. default: null objects MeshObjects | null No 3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body. quality MeshQualityParam | null No How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body’s size. Default: standard. single_instance not specified No Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true. slicer string | null No A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none. default: null Structure: bodies anyOf 1 — MeshBodies anyOf 2 — null Structure: format anyOf 1 — MeshFormat anyOf 2 — null Structure: objects anyOf 1 — MeshObjects anyOf 2 — null Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshBodies string | array of (string)">
-	<meta itemprop="wordCount" content="2312">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+	<meta itemprop="wordCount" content="2360">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="file.save_mesh">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.
-Field Type Required here Description Constraints path MeshPath Yes The file to write: not blank, fewer than 4096 UTF-8 bytes. ascii not specified No STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false. bodies MeshBodies | null No The bodies to save, by name. Default: every body. format MeshFormat | null No The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl. lay_on_print_faces boolean | null No True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false. default: null objects MeshObjects | null No 3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body. quality MeshQualityParam | null No How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body’s size. Default: standard. single_instance not specified No Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true. slicer string | null No A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none. default: null Structure: bodies anyOf 1 — MeshBodies anyOf 2 — null Structure: format anyOf 1 — MeshFormat anyOf 2 — null Structure: objects anyOf 1 — MeshObjects anyOf 2 — null Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshBodies string | array of (string)">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
 
   
 
@@ -513,6 +406,7 @@ Field Type Required here Description Constraints path MeshPath Yes The file to w
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>
@@ -849,6 +743,7 @@ Field Type Required here Description Constraints path MeshPath Yes The file to w
 <p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `file.save_mesh` returns.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>
