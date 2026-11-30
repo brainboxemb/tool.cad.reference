@@ -212,10 +212,29 @@ def verify(site, out):
                     if size == "mobile":
                         assert page.locator("#input > .table-scroll").evaluate("(e) => e.scrollWidth <= e.clientWidth + 2")
                     rule = page.locator("#input .nested-schema").filter(has=page.locator("summary", has_text="Structure: rule")).first
-                    rule.locator("summary").click()
+                    rule_link = page.locator("#input > .table-scroll .field-structure-link[aria-label='View structure of rule']")
+                    assert rule_link.count() == 1
+                    rule_link.click()
                     assert rule.evaluate("(e) => e.open")
+                    rules_input = page.locator("#input > .table-scroll .field-structure-link[aria-label='View structure of rules']")
+                    rules_output = page.locator("#output > .table-scroll .field-structure-link[aria-label='View structure of rules']")
+                    assert rules_input.count() == rules_output.count() == 1
+                    assert rules_input.get_attribute("href") != rules_output.get_attribute("href")
+                    for section, target_link in (("input", rules_input), ("output", rules_output)):
+                        target = target_link.get_attribute("href")
+                        assert page.locator(f"#{section} > {target}").count() == 1
+                        target_link.click()
+                        assert page.locator(target).evaluate("(e) => e.open")
                     page.screenshot(path=str(out / f"{size}-nested-rule.png"), animations="disabled")
                     visit("dev/mitcad/0.70.0/commands/add_feature.html", "mitcad-command")
+                    assert page.locator('.section-links a[href="#native-schema"]').count() == 1
+                    assert page.locator('.section-links a[href="#native-reference"]').count() == 1
+                    definition = page.locator("#native-schema > .table-scroll .field-structure-link[aria-label='View structure of def']")
+                    assert definition.count() == 1
+                    target = definition.get_attribute("href")
+                    definition.click()
+                    assert page.locator(target).evaluate("(e) => e.open")
+                    page.screenshot(path=str(out / f"{size}-mitcad-nested-definition.png"), animations="disabled")
                     if size == "mobile":
                         page.locator(".reference-sidebar summary").click()
                     page.locator('.reference-sidebar a[href$="#category-features"]').click()
