@@ -22,6 +22,7 @@ Changes compare captured native metadata, not verified compatibility. Baseline m
 Version-scoped research notes. Read each note's scope and limitations; native API declarations are not runtime verification.
 
 - [Box placement and length expressions — SolidCraft 0.50.0](research/0.50.0-box-dimensions.md)
+- [Sketch-to-solid profile selection — SolidCraft 0.52.0](research/0.52.0-sketch-to-solid.md)
 
 ## Where does this information come from?
 
