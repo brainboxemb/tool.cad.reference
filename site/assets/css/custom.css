@@ -268,3 +268,21 @@ html:not(.dark) .hextra-max-navbar-width > a:not(:first-of-type) {
 .reference-body .parameter-name { font-family: var(--cad-font-mono); color: var(--cad-accent-strong); font-weight: 600; }
 .reference-body .parameter-reading { background: var(--cad-soft-2); border: 1px solid var(--cad-line); border-radius: 8px; padding: .65rem .85rem; }
 .reference-body .raw-parameter-summary { font-size: .85rem; }
+
+/* Schema declarations have their own reading area, separate from native prose. */
+.reference-body .field-table-separated { table-layout: fixed; }
+.reference-body .field-table-separated th:nth-child(1),
+.reference-body .field-table-separated td:nth-child(1) { width: 19%; }
+.reference-body .field-table-separated th:nth-child(2),
+.reference-body .field-table-separated td:nth-child(2) { width: 21%; }
+.reference-body .field-table-separated th:nth-child(4),
+.reference-body .field-table-separated td:nth-child(4) { width: 22%; }
+.reference-body .field-table-separated td { overflow-wrap: anywhere; }
+.reference-body .field-constraints { font-size: .82rem; color: var(--cad-muted); }
+.reference-body .field-constraints code { color: var(--cad-ink); white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .reference-body .field-table-separated td:nth-child(n) { width: auto; }
+  .reference-body .field-table-separated td:nth-child(4) { grid-column: 1 / -1; }
+  .reference-body .field-table-separated .field-constraints:not(.field-constraints-empty) { border-left: 2px solid var(--cad-line); padding-left: .55rem; }
+  .reference-body .field-table-separated .field-constraints-empty { display: none; }
+}
