@@ -562,6 +562,7 @@ dimension: its id, one that reads lost or ambiguous; slot: which of its referenc
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/drawing.dimension.repair.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.dimension.repair.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.dimension.repair.md) | metadata changed | input: modified, output: modified |
 | [0.48.1](../../0.48.1/commands/drawing.dimension.repair.md) | unchanged | output: modified |

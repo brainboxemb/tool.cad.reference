@@ -111,6 +111,7 @@ on?: bool (omitted: toggle) → on?; continuous orbit until the next click or ke
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.spin.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.spin.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/view.spin.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/view.spin.md) | unchanged | output: modified |

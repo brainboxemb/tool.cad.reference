@@ -123,6 +123,7 @@ path: a .json file → {path, bytes}. Writes the drawing open as a template: its
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/drawing.template.save.md) | metadata changed | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.template.save.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.template.save.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/drawing.template.save.md) | metadata changed | output: modified |

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Makes constraints and dimensions inactive (kept, left out of the solve) or active again. Its reference: model_reference {\"command\": \"sketch.set_active\"}.",
+  "examples": [
+    {
+      "active": false,
+      "cmd": "sketch.set_active",
+      "items": [
+        "k4"
+      ],
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "active": {
+      "default": true,
+      "description": "Active",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "sketch.set_active"
+    },
+    "items": {
+      "description": "The constraints and dimensions (k<n>)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reason": {
+      "description": "Why inactive (with active false)",
+      "type": "string"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "items"
+  ],
+  "title": "sketch.set_active",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -108,6 +108,7 @@ no parameters → step: 1; the window shows the design tab to the right of the s
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.next_tab.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.next_tab.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/view.next_tab.md) | unchanged | output: modified |

@@ -357,6 +357,7 @@ view: saved view id; a and b: model point picks; overshoot_mm: extension on pape
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/drawing.center_line.add.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "CAM: setups, operations and machines",
+    "permitted": true,
+    "purpose": "Lists the G-code dialects a CAM setup can be posted in.",
+    "query": "cam_dialects",
+    "section": "CAM: setups, operations and machines",
+    "sections": [],
+    "text": "CAM: setups, operations and machines\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_dialects` | | `dialects`: `[{id, label, extension}]` |\n\n## CAM: turning on a lathe\n\n- **A lathe** (`cam_machine_put`): a machine with `\"lathe\":\n  {\"turret_stations\", \"chuck_diameter\", \"chuck_length\", \"axes\"}` and a\n  turning dialect as its `controller` (`fanuc_turning`, `linuxcnc_turning`\n  ([mitcad#2425](#cam-linuxcnc-on-a-lathe-mitcad2425)); a milling\n  dialect is refused, as a turning dialect on a mill is, in words that\n  name the kind the dialect writes for). Its `travel`\n  and `zones` are in the lathe's axes: X the controlled point's distance\n  from the spindle axis (a radius; Y unused), Z along the spindle. `axes`\n  `c` and `live_tools` give it live tools on a C axis ([CAM: live tools\n  on a lathe's C axis](#cam-live-tools-on-a-lathes-c-axis-mitcad2067));\n  `y` and `b` are kept for later work and unused.\n  `cam_dialects` lists the turning dialects with `\"lathe\": true`.\n\n## CAM: LinuxCNC on a lathe\n\nA lathe's `controller` may be `linuxcnc_turning` (\"LinuxCNC (turning)\",\n`.ngc`; GitHub mitcad/Mitcad#669), listed by `cam_dialects` with\n`\"lathe\": true` after `fanuc_turning`; a setup's `dialect` and\n`cam_post`'s `dialect` take it too. The milling dialect `linuxcnc` still\ndoes not post a lathe setup (\"MitCad does not write lathe G-code for that\ncontroller.\"), and `linuxcnc_turning` on a mill is refused as a turning\ndialect (\"The machine Router is a milling machine; LinuxCNC (turning)\nwrites for lathes.\").\n",
+    "truncated": false
+  }
+]

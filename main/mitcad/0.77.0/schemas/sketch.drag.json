@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Pulls geometry as far as the constraints allow. Its reference: model_reference {\"command\": \"sketch.drag\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.drag",
+      "entity": "p3",
+      "sketch": "F1",
+      "to": [
+        12,
+        4
+      ]
+    }
+  ],
+  "properties": {
+    "by": {
+      "description": "An offset [dx, dy]: [x, y] in mm, sketch coordinates (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "sketch.drag"
+    },
+    "entities": {
+      "description": "Instead of entity: a selection dragged together by by",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "entity": {
+      "description": "A point (with to) or a curve (with by or radius)",
+      "type": "string"
+    },
+    "radius": {
+      "description": "A circle's or arc's target radius, mm",
+      "type": "number"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "to": {
+      "description": "A point's target: [x, y] in mm, sketch coordinates (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch"
+  ],
+  "title": "sketch.drag",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

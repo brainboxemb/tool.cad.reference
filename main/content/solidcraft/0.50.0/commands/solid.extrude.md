@@ -1248,6 +1248,7 @@ distance: expr (or through_all: true); taper?: angle expr (positive: outward, so
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.extrude.md) | metadata changed | input: modified |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/solid.extrude.md) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/solid.extrude.md) | metadata changed | input: modified, output: modified |

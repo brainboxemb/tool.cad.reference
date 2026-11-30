@@ -349,6 +349,7 @@ detail?: bool (default true: resolve each item's geometry) → {count, items: [{
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/selection.get.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/selection.get.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/selection.get.md) | unchanged | output: modified |
 | 0.48.1 (current) | unchanged | output: modified |

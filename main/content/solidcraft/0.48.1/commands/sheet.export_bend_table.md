@@ -233,6 +233,7 @@ body?, format?: csv|json (default csv), path? → bend table in mm and degrees, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sheet.export_bend_table.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sheet.export_bend_table.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sheet.export_bend_table.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

@@ -249,6 +249,7 @@ What the user approved for each plugin (command groups, folders, memory, input_f
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/plugin.grants.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/plugin.grants.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/plugin.grants.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/plugin.grants.md) | unchanged | output: modified |

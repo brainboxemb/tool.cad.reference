@@ -322,6 +322,7 @@ points: [[x,y,z]…] world points (2 or more): one 3D line per segment, joined e
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.line3d.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.line3d.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.line3d.md) | unchanged | output: modified |
 | [0.48.1](../../0.48.1/commands/sketch.line3d.md) | unchanged | output: modified |

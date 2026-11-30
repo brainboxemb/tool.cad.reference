@@ -385,6 +385,7 @@ bodies: [names] (removed from here on in the timeline)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.remove.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.remove.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/solid.remove.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/solid.remove.md) | unchanged | output: modified |

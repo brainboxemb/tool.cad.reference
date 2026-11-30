@@ -1,0 +1,578 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "features",
+  "referenceKind": "command",
+  "referenceVersion": "0.77.0",
+  "title": "split_face",
+  "type": "reference",
+  "url": "/mitcad/0.77.0/features/split_face.html"
+}
+
+Features · headless MCP
+
+[Native JSON](../../../../mitcad/0.77.0/features/split_face.json)
+
+Feature definitions \> Face features: shell, draft, offset\_face, delete\_face, replace\_face, split\_body, split\_face
+
+## Native reference text
+
+### Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face
+
+These work on named faces of one body (`body`, `faces`). The plane, face,
+body or sketch curves a feature works against (`plane`, `target`, `tool`)
+is a [reference](#references-to-geometry): a plane (`"yz"`, `"F5"`, a
+fixed plane), a face `{"body": "F2.b0", "face": "F2:end(…)"}`, a body
+`{"body": "F4.b0"}` or sketch curves `{"sketch": "F6", "curves": ["c1",
+"c3"]}`. Two fields go with it: `offset` (optional, a slot) moves a plane,
+not a face, along its normal; `direction` (split body and split face,
+optional) is the direction sketch curves are swept along, the sketch
+normal by default.
+
+```json
+{"type": "shell", "body": "F2.b0", "faces": ["F2:end(…)"], "inside": 2, "outside": 0,
+ "tangent_chain": true, "rounded": false}
+```
+
+Shell: the `faces` are removed (none: a closed void); the wall runs
+`inside` into and `outside` out of the surface (at least one, not
+negative). `tangent_chain` (default true) also removes faces tangent to a
+removed one; `rounded` rounds the outer corners. The outside of the wall
+keeps the face names; the inside is `<shell>:offset(<face>)` and the end
+of the wall where a removed face was `<shell>:offset_cap(<face>)`. A face
+whose surface is only C0 continuous (a B-spline with a crease in its
+parametrisation, as imported bodies have them) is split at the creases
+first, so its wall comes in pieces (`#k`) under the face's name. A face
+that vanishes at the wall's thickness (a strip narrower, or a convex
+rounding tighter, than the wall) has no inside face: the insides of the
+faces beside it meet (mitcad#172, the OCCT port's patch 0100). A wall
+the kernel cannot close (an open face ending smoothly in a kept one,
+without the tangent chain), which before came back as the body itself,
+makes the shell fail. A crease split into several edges, by notches cut
+through a wall along it or by a face's seam (the foot of a revolved cone
+whose notches are cut up from the face it stands on), gets the inside of
+its wall Sharp as well as Rounded (mitcad#2383, the OCCT port's patch
+2383); before, Sharp failed with `the offset faces do not close up` at any
+thickness. So does a flat face tangent to a cylinder along the line of the
+cylinder's seam (an arm whose sides are tangent to a disk, the disk's seam
+on one of them; mitcad#2415, the OCCT port's patch 2415), and the closed
+offset of a body whose wall's offset along an edge comes in several pieces
+(a loft cut to a slot with a round end), which failed at any thickness.
+So, Sharp, does a body whose edges turn from concave to convex along
+their length (a loft from a circle to a smaller one off its axis meeting a
+cylinder on each end; GitHub #641's three-way pipe, the loft mirrored and
+joined), whose edges fade to tangency at both ends (the crease between the
+loft and its mirror image), or whose rounding vanishes to a point where a
+further face meets it only there (that pipe's crotch rounded; mitcad#2418,
+the OCCT port's patch 2418): before, Sharp failed with `the offset faces do
+not close up`, and without the rounding the cavity came out empty, the
+body left solid with a note that the wall did not fit under five faces.
+A rounding narrower than the wall beside a removed face (a box with its
+top edges rounded, shelled with its top open by a wall thicker than the
+rounding) no longer makes Sharp fail (mitcad#2433, the OCCT port's patch
+2433), nor Rounded (mitcad#2463, the OCCT port's patch 2463). A removed
+face that every face round it meets tangentially, with the wall no
+thicker than their rounding (the same box shelled 1 mm; GitHub #645's
+loft with its rounded top open, 1 and 2 mm), opens Sharp and Rounded: the
+wall ends in strips along the normal from the removed face's edges to
+their offsets, named `<shell>:offset_cap(<face>)` (mitcad#2462, the OCCT
+port's patch 2462). A wall exactly as thick as a circular rounding there
+(its inside a rim of no width) the geometry kernel's thick solid cannot
+build; its failure says so, with the rounding and the removed face as its
+places ("the wall is exactly as thick as a rounding beside the removed
+face …"; mitcad#2494). The shell then builds the body less a cavity, the roundings
+left solid, with a note; where that cavity cannot be built either, the
+worded failure is the shell's error.
+
+A rounding beside a removed face whose boundary other faces cut into many
+edges (four sides that are chains of edges, as GitHub #645's loft has where
+its top's rounding was split at its crease) vanishes like one of four edges
+where the wall is thicker than it: #645's loft with its rounded top open
+builds by 3 mm, Sharp (mitcad#2494, the OCCT port's patch 2494) and
+Rounded (mitcad#2535, the OCCT port's patch 2535: a wall whose edges to
+such a rounding are a chain is extended to the removed face as one run with
+one section). The same loft with its top rounding suppressed opens by
+1 to 3 mm, Sharp and Rounded: Rounded failed where the section of a wall
+with the removed face came in pieces split at a seam (patch 2494).
+
+A sharp inside wall (mitcad#2699, GitHub #803) needs a point where the
+surfaces of the faces at each corner of the body, moved the wall's
+thickness into the material, meet. Where they have none (the point where
+the three domes of three overlapping domed rods meet: moved 2 mm in, the
+domes' spheres of radius 9 about centres 9.35 mm from that point's axis
+never meet), the kernel's thick solid and the cavity fail, and the shell's
+error says so in words ("the faces that meet at a corner have inside walls
+that do not meet there at this thickness, so the wall cannot keep that
+corner sharp"), adding "with the Rounded shell type the wall rounds that
+corner" where the Rounded wall builds; its places are the faces at the
+corner, its detail how far apart their moved surfaces stay. A wall the
+kernel builds with a face whose wire does not close because two vertices
+for one corner lie at most 1 µm apart (the same body with its valleys
+rounded 5 mm: at the offset of the corner patch where the three valleys'
+roundings meet, 0.14 µm) has those vertices joined by shape healing, the
+names carried, where the healed wall is one valid solid of the same volume
+(within 1e-6); a wider gap (a wall built wrong) is never healed.
+
+Parts no thicker than the wall stay solid (mitcad#1233). Where the
+kernel's thick solid (or closed offset) fails, the inside of the wall is
+the body less a cavity: the body's inward offset with the removed faces
+moved out past the body, so that it opens through them. Left out of the
+cavity, and solid with their own faces: the part under a face no further
+from a removed face than the wall (a 2 mm flange shelled 2 or 3 mm from
+its removed bottom; the exact coincident case is no special one), a
+plate between two opposite planar faces no further apart than twice the
+wall (cut off the body before the offset), and a curved or tapered part
+(a conical skirt, a cylindrical sleeve, a wedge-shaped fin, mitcad#1237):
+a kept face no further than twice the wall from another kept face across
+the body under at least half of it, together with the faces it turns
+away from convexly (up to the concave edges where the part stands on the
+rest of the body), taken away before the offset with the faces round it
+extended over its root. Where no face round such a part can be extended
+over its root (a fin whose ends continue the body's sides, mitcad#1240)
+and the offset fails, the part is cut off at its root instead: the body
+is split by the surfaces the faces its thin faces stand on concavely lie
+on (each reaching past the body; several where it stands in a corner, a
+whole cylinder where its root is curved, mitcad#1241), and the pieces the thin faces bound are cut off before the offset,
+unless they hold more volume than the wall times their area, are the
+whole body or hold all of a removed face. Where the offset still fails, convex roundings
+tighter than the wall (and the curved faces round them, such as a
+chamfer's cone round a rounded corner) are taken away before it: the
+inside of the wall runs past them. Where the cavity then comes nearer
+than the wall to a face it runs past or leaves out, the faces the
+nearest part of it is offset from go deeper by the difference, so that
+the wall keeps its thickness; where that does not help, the feature
+warns "the wall is thinner than <t> mm beside face(s) …: down to <d> mm
+(<t - d> mm less)". A cavity that would cut into a kept face is refused. The outside keeps every face's name; the inside is
+`<shell>:offset(<face>)` and what is left of a removed face
+`<shell>:offset_cap(<face>)`, as above. The feature warns, naming the
+named faces without an inside of the wall (the first four, then "and N
+more"), whichever way the shell was built: "the wall does not fit under
+face(s) …; it is (the body is) left solid there" where some of the face
+is further than twice the wall from the inside of the wall, else "the
+inside of the wall runs past face(s) …, which is (are) too small or too
+tightly curved for it to follow". Where the wall fits under no face, the
+shell fails: "shell failed; the wall does not fit under faces …: nothing
+can be hollowed". A loft from a polygon to a circle, whose corners'
+creases flatten to tangency at the circle, shells and offsets where the
+walls lean out towards the circle (the OCCT port's patch 1130,
+mitcad#1184) and where they lean in (patch 1190, mitcad#1193). Leaning
+in, a removed end's walls are extended to it along the corners' creases;
+the slivers, hundredths of a millimetre wide, by which the exact extended
+walls cross beside a corner are left out. With the circle's seam on a
+side of the polygon (the loft splits that side into two faces tangent
+along the edge between them), its closed inward offsets are valid too
+(patch 1160, mitcad#1199). For a crease that flattens to tangency where
+its faces go on smoothly into a further face (a Y tube's crotch, where the
+arms leave the common straight part), the offset keeps the branch along
+the crease alone, cut where the crease fades, each of the crease's edges
+with its own piece, and a mirrored body's reversed faces meet their seams
+on the right side of the period (patch 2140, mitcad#2140): such a tube
+shells inside with its ends open, Sharp. After the crease is rounded, the
+rounding's pointed ends (degenerated edges where its section vanishes) are
+no apex for the offset (patch 2143), and the shell is built too. Where the
+kernel's offset fails without saying why and the cavity cannot be built
+either, the shell fails in words instead of "the geometry kernel's offset
+raised an error" (which stays in the error's detail): "shell failed; the
+geometry kernel cannot offset the faces along an edge (edges) where their
+angle fades out to a smooth join at an end of it", the edges as the
+error's places, where the body has such creases between kept faces, else
+"shell failed; the geometry kernel cannot join the offsets of the faces
+into the inside of the wall at this thickness". Tests make both refuse
+with the environment variable `MITCAD_TEST_OCCT_REFUSES=shell`.
+
+#### Shell: faces with their own thickness
+
+```json
+{"type": "shell", "body": "F2.b0", "faces": ["F2:end(…)"], "inside": 2,
+ "face_thicknesses": [{"faces": ["F2:start(…)"], "inside": 5}]}
+```
+
+`face_thicknesses` (optional) gives faces of the body a wall of their own
+thickness: each entry's `faces` get its `inside` and `outside` (slots,
+`face_thicknesses[i].own_inside` and `.own_outside`, named "<shell> own_inside" and so on, greater than zero) in place of
+the shell's; a side an entry leaves out keeps the shell's. An entry gives at
+least one side, and only the sides the shell's wall has (`inside` only for
+a shell with `inside`, and so on). A face is listed once over all entries,
+and a removed face cannot have its own thickness. The faces are references
+like `faces`: one a sketch change renamed is found again with a warning
+(Auto Fix writes the new name), one that is gone fails the shell with the
+usual explanation. Works with a closed void (no `faces`), Inside, Outside
+and Both, Sharp and Rounded, with and without `tangent_chain`. The names
+are the shell's (the inside of a face's wall is `<shell>:offset(<face>)`).
+
+The geometry kernel's offset takes a thickness for each face; it offsets
+faces that meet smoothly as one. So: with `tangent_chain` the faces tangent
+to a face with its own thickness take that thickness; without it, such a
+face of another thickness is refused ("shell failed; a face with its own
+thickness meets a face of another thickness smoothly, … turn on Tangent
+Chain"), and two tangent faces with different own thicknesses are refused
+either way.
+
+In a Rounded shell the wall is rounded along the edges where the offset
+pulls away from the body (convex edges for the outside of the wall, concave
+ones for the inside; a box's walls shelled Inside have no rounding, Outside
+they have). Where a rounding joins walls of different thicknesses
+(mitcad#2488), it runs from the one wall's outer face to the other's,
+tangent to both: its section is a quarter ellipse for walls square to each
+other (a box shelled Outside 2 mm with its bottom at 5 mm: 2 mm across and
+5 mm down along the bottom's edges), in general the conic tangent to both
+walls that is a circle where the thicknesses are equal; a corner where three
+such walls meet is an eighth of an ellipsoid. The kernel builds such a
+rounding along a straight edge where neither wall turns (flat faces, or a
+cylinder along its length), along a circle about whose axis both walls turn
+(a cylinder's or a cone's rim on a flat end), and a corner only where three
+walls meet square to each other. Elsewhere it would round the walls at one
+thickness, so a face with its own thickness joined so to a face of another
+is refused, the two faces its places: "shell failed; a rounding of the wall
+would join a face with its own thickness to a face of another thickness,
+and the geometry kernel rounds between walls of different thicknesses only
+along a straight edge where neither wall turns or along a circle about
+whose axis both walls turn: …", or for a corner (a wedge's leaning side on
+its bottom) "… a rounded corner of the wall would join … only where three
+walls meet square to each other: give them one thickness or choose the
+Sharp shell type". The topological names of the walls are the shell's as
+for one thickness.
+
+Such a shell is not built by the cavity above (that has one thickness):
+where the kernel's offset fails, the shell fails. When the shell builds at
+the shell's own thickness without the faces' own, the faces are tried one
+by one, and the error paints those whose own thickness the walls around
+them cannot meet: "shell failed; the wall of a face cannot be built at its
+own thickness: the walls of the faces around it do not meet it" (the
+kernel's message in the detail); otherwise the shell's own failure stands.
+The notes of faces without an inside of the wall measure against the
+largest inside thickness.
+
+```json
+{"type": "draft", "body": "F2.b0", "faces": ["F2:side(c1[c4,c2])"],
+ "plane": {"body": "F2.b0", "face": "F2:start(…)"}, "angle": 0.0873,
+ "symmetric": false, "angle2": null, "flip": false, "tangent_chain": true}
+```
+
+Draft with a fixed plane (a plane or a planar face): the faces turn about
+their intersection with it by `angle` (|a| < π/2, not zero). The pull
+direction is the plane's normal, or from a face into its material; `flip`
+reverses it. A positive angle removes material on the pull side, so a
+side face drafted about the bottom face leans in towards the top.
+`symmetric` drafts both sides of the plane by `angle`, `angle2` sets the
+other side's angle: the faces are split at the plane (pieces `#k`) and
+each side narrows away from it. Without `tangent_chain`, a face tangent
+to a drafted one is unsupported. Parting line drafts are not modelled.
+The drafted faces keep their names wherever the fixed plane lies, and
+every face of the result has a name (mitcad#2351): where the geometry
+kernel copies faces after the draft (a drafted cylinder's cone, whose
+seam crosses another of its wires), the copies take the names of the
+drafted faces they lie in, so that a sketch on a drafted face, and a pick
+of it, find it after the plane, the angle or the pull direction changed.
+A slot's planar floor drafted about a plane across it (a reported design,
+mitcad#2408, `cli.draft_neutral_plane_reported`) keeps its name when the
+fixed plane moves to an offset plane and back: the sketch on it follows
+it, its linked projections of the floor's outline and of the cone's
+section (elliptical arcs) follow them, and Redefine Sketch Plane takes
+it. Before, those elliptical arcs kept the end parameters of where they
+were stored while their ends moved, and the sketch failed with "the
+projected geometry contradicts itself".
+
+```json
+{"type": "offset_face", "body": "F2.b0", "faces": ["F2:end(…)"], "distance": 5}
+{"type": "offset_face", "body": "F2.b0", "faces": ["F2:side(…)"], "distance": 2, "tangent_chain": true}
+{"type": "delete_face", "body": "F2.b0", "faces": ["F3:fillet(E{…})"]}
+{"type": "replace_face", "body": "F2.b0", "faces": ["F2:end(…)"],
+ "target": {"origin": [0, 0, 25], "normal": [0, 0, 1]}, "tangent_chain": true}
+{"type": "replace_face", "body": "F2.b0", "faces": ["F2:end(…)"], "target": {"body": "F4.b0"}}
+```
+
+Offset face (also Press Pull on a face): the faces move along their
+normals, positive out of the material; the neighbouring faces extend or
+shorten along their own surfaces; the faces keep their names.
+`tangent_chain` (mitcad#2438; default false, so offsets stored before
+it keep their faces) also moves the faces joined to a listed one through
+smooth edges, grown as replace face grows its faces (the faces the
+`tangent_chains` query groups): the front of a block with a rounded
+corner takes the rounding and the side beyond it, and all three move by
+the distance. The Offset Face and Press Pull panels write it on by
+default. Without it, a face
+that continues smoothly into a face that stays, such as one piece of a
+face split by `split_face` (mitcad#1928, mitcad#1947), moves alone, flat
+or curved: the chosen faces that share edges are thickened together by
+the distance along their normals, and that cell is cut from the body
+(inward) or added to it (outward). So only the chosen pieces move, never
+the rest of the faces they were cut from:
+
+- the seam becomes a step along the moved face's normal, named
+  `<feature>:step(<moved face>)` (`#k` for several; steps in one plane
+  are one face), and the other piece stays where it is;
+- where two moved pieces meet, their new positions are extended or
+  trimmed to each other, so convex and concave corners at any angle close
+  (two pieces at a corner by `d` in: the body loses `d·(A1 + A2)` less
+  `d²·L·tan(θ/2)`, `L` the corner's length and `θ` the angle between the
+  pieces' normals);
+- a face that stays and meets a moved piece at a sharp edge, at any
+  angle, flat or curved, extends or trims along its own surface to the
+  piece's new position, as for whole faces (mitcad#1973): the cell's wall
+  there is removed and the faces around it close the gap. So a pocket,
+  hole or boss inside a moved piece keeps its walls on their surfaces and
+  gets shallower or deeper by the distance. The walls are removed one
+  group (walls that share edges) at a time;
+- where the two faces turn tangent somewhere along their edge (an end of
+  a mitre between roundings, mitcad#1974), the face that stays can be
+  trimmed but not extended: past the tangent point it turns tangent to
+  the faces it blends and has no surface to extend along. Where the face
+  that stays curves towards the piece's new position (a convex rounding
+  beside a rounding piece moved in, a concave one beside one moved out),
+  it is trimmed back along its surface to that position, up to the
+  tangent point, where the step along the piece's tangent edge closes
+  against it, and no wall remains. Where it would have to extend (a
+  convex rounding beside a piece moved out, a concave one beside one
+  moved in), that side is a step along the piece's normal over the whole
+  edge: a ruled face from the edge to the piece's new position, named as
+  a step. `test_offset_split_mitre` (geometry tests) and
+  `cli.offset_split_reported` state both results.
+
+Planar faces in one plane cross a step as Move Face's do (mitcad#2548,
+[move face](commands-2.md#move-face)): a raised block's end offset flush with the side
+of the base it stands on, or past it, where the offset of the body
+cannot keep the body's faces, adds (or removes) the region the faces
+sweep, closed by the neighbours continued along their surfaces; flush,
+the moved face and the base's side are one face with both names, past
+it the overhang's underside is `<feature>:step(<moved face>)`. A distance
+that ends within 1e-6 mm of another planar face's level ends on it.
+Press Pull's Straight and Along the walls along the face's normal (no
+taper) end on such a level alike; their prism is joined or cut as
+before. Tests: `test_end_offset_and_pulled_across_a_step` (geometry).
+
+Where it cannot be built, the feature fails with the cause in words and
+the faces as its places: "a curved face would shrink to nothing: the
+distance is as large as its radius or larger", "the faces cannot be moved
+by this distance: …" (the reason: a face narrower than the distance that
+would vanish, new positions that cannot be extended or trimmed to meet
+each other, …), "the moved faces' new positions could not be cut into
+the body" (`joined to` outward), or "the faces around the moved faces
+cannot be extended or trimmed along their surfaces to meet their new
+positions".
+
+Whole faces (no face that stays continues smoothly from them) move by the
+geometry kernel's offset of the body, which rebuilds every face of the
+body, also those far from the moved ones. Where its rebuilt faces leave
+gaps anywhere on the body, it gives no shape (OCCT port patch 2457 makes
+that an error of the kernel instead of an empty success); the feature then
+fails with "the faces cannot be moved: the body rebuilt around them does
+not close up (the geometry kernel's offset leaves gaps between the body's
+faces)", the moved faces as its places, and the body stays as it was
+(before, Linux said "the offset produced no solid" and the reported 0.72.0
+on Windows crashed). Replace Face moving faces onto a target says the
+same. On the reported body of GitHub #678 (mitcad#2457: a shelled block's
+inner roundings and top plane moved 2 mm) the gaps came from a spindle
+torus at a corner of small blends far from the moved faces, whose enlarged
+face ran past its apex; patch 2457 stops it there and the body closes up,
+and with patch 2418 the tangent edge between two faces that stay at that
+corner comes out right too: the four faces move, a valid body of the sum
+of their moves (23801.198 mm3). Test: `cli.offset_face_shell_roundings_reported`
+on the reported design.
+
+A drafted boss's wall moved out beside ribs whose tops stand below the
+boss's top (mitcad#2631, GitHub #767: Boss1 with three ribs on a shelled
+box's floor, 0.6 mm out) said the same in 0.75.0: a rib's side, a plane
+parallel to the boss's axis, meets the moved cone in a curve on both sides
+of the axis, in two pieces where it crosses the half-plane of the cone's
+seam, and the kernel kept the piece on the far side of the boss, trimming
+the rib there. OCCT port patch 2631 keeps the piece near the rib: the boss
+gets wider, its hole keeps its size and draft and the ribs stay joined, the
+volume of the same design with Boss1 as wide as the moved wall; inward was
+right before and is the same. Test: `cli.offset_face_boss_ribs_reported` on
+the reported design, `geometry.port.2631` with OCCT alone.
+
+The kernel's offset refuses a body with a face whose surface is only C0
+continuous (a crease inside the face). A B-spline surface whose knots
+repeat as often as its degree is C0 by its knots even where its pieces
+meet with one tangent, as the inner sections of a smooth loft through four
+or more sections do (its piecewise cubic Hermite side): the offset's
+working copy takes each such knot once less where that leaves the surface
+as it is within 1e-9 mm, and the input stays as it was (mitcad#2509). A
+face with a true crease fails with "the neighbouring faces cannot follow
+the moved faces: a face of the body has a crease inside it …", the creased
+faces as its places. The side of a loft through three or four circles
+offsets by plus and minus 0.2 mm to one valid solid, its caps kept, of the
+volume of the side's profile so moved (`test_offset_loft_side_through_sections`
+in `geometry.suite.press_pull`).
+
+A face on the offset of a surface continuous in its first derivative,
+which the kernel counts as C0 though it is tangent-continuous, is split at
+its creases into pieces continuous in their first derivative, as Shell
+splits its input, and each piece moves by its face's offset or stays
+(mitcad#2546, GitHub #723), where every face still C0 is such an offset: the
+inside wall of a shelled loft whose sections were merged into one smooth
+edge each (a slot to a circle) is the offset of the loft's side, which is
+continuous only in its first derivative along the slot's former joins of
+lines and arcs, and the kernel counts the offset of such a surface as C0.
+Offset Face on the outer wall of such a hollow loft refused the whole body
+("the neighbouring faces cannot follow the moved faces"); the inside wall
+now stays on its surface in those pieces (`<face>#k`; a reference to the
+face finds them all), the rims extend to the moved wall and both ends stay
+open. A B-spline face still C0 by its knots fails as above, unsplit.
+Tests: `cli.offset_face_loft_slot_circle` (the reported design rebuilt:
+the outer wall +2 mm), `geometry.offset_face_loft_slot_circle` (the same
+wall as thick as the loft shelled 2 mm inside and 2 mm outside) and
+`cli.offset_face_loft_reported` (mitcad#2637,
+`tools/cli/offset-face-loft-reported-test.cmake`: the reporter's design,
+found by its content id under `MITCAD_MITCAD_REPORTED` in `github-723/`
+and opened by `mitcad-cli run --open` with
+`tools/cli/tests/offset_face_reported723.json`, skipped without it): the
+outer wall +2 mm with Tangent Chain, previewed and committed, one body
+2 mm larger round both ends, open at both ends with its two planar rims
+grown from the shell's wall to the moved wall, the inner wall where it
+was, 4 mm from the moved outer wall (within 0.001 mm: Shell1's offset of
+the lofted surface leaves the walls 0.000583 mm short of 2 mm already
+before the move). On a failure the test prints where the walls come
+closest and writes the body, before and after the move, as BRep files in
+its build folder.
+
+Delete face removes the faces and extends the neighbours until they close
+the gap, failing when they cannot.
+
+Replace face replaces faces of any surface type with a target: a plane, a
+face of a body (any surface type; a face of the body itself works too) or
+a body (all its faces, such as a surface body; not the body itself).
+
+- The neighbours extend or shorten along their own surfaces to it; the
+  new face is `<feature>:replace(<face>)` (pieces `#k`) and the
+  neighbours keep their names.
+- Planar faces onto a plane or a planar face move there. One tilted to
+  the target moves past it everywhere, its whole outline (a round top's
+  circle, not only its vertices, mitcad#2382), and is cut back to it, so
+  a cylinder's top onto a slanted plane becomes the ellipse where they
+  meet. Otherwise the
+  region between the faces and the target, closed by the neighbours
+  continued along their surfaces and by the target (when it is one face)
+  continued along its own, is added to or removed from the body;
+  B-splines continue by extrapolation, so their results are close, not
+  exact.
+- MitCad's own rules: the target need not cover the faces' neighbourhood
+  (it is continued); a face with the target on both sides goes to the
+  nearer side (the smaller region).
+- Through the body (mitcad#2381): faces replaced into the material up to
+  the body's far side or past it (a pocket's floor onto the outside face
+  under it, or onto a plane beyond that face) remove the region between
+  them and the target as far as the body goes: the wall between goes and
+  the opening is open, with no face of no thickness across it. Planar
+  faces onto a plane or a planar face take this region too where the
+  region they sweep reaches the body's surface. Of a face with the target
+  on both sides, a region through the body counts only when the other
+  side has none. A region that would add material past the body's other
+  faces does not count (`the target passes beyond the other faces of the
+  body`).
+- Past a face beside them (mitcad#2541, GitHub #717): planar faces onto a
+  plane or a planar face whose move passes over a face that stays beside
+  them (one sharing an edge with a moved face and lying wholly between
+  its place and its new one along its normal, so that it would shrink to
+  nothing or turn inside out) take the region between them and the target
+  too, and that face goes with it; the geometry kernel's offset extends
+  and shortens the faces beside the moved ones but cannot remove one.
+  So a pocket's floor onto the top fills the pocket, and a shell's inner
+  ceiling onto the rim 3 mm below it (or the rim onto the ceiling)
+  removes the wall between them and joins the two in one face. Before,
+  the reported shelled body's ceiling onto its rim failed with
+  `replace faces: NCollection_DataMap::Find`. Tests:
+  `test_replace_past_a_wall` (`geometry.suite.faceops`) and
+  `cli.replace_face_shell_rim_reported` on the reported design.
+- The tangent chain also replaces faces tangent to the replaced ones,
+  such as the straight sides of a slot with its round end; replacing only
+  the round end needs `"tangent_chain": false`.
+- Other failures: `the target does not meet the body where the faces
+  are`, `the target splits the body`, `face … could not be replaced` (the
+  target does not reach all of it) and, for planar faces onto a plane,
+  `the target is perpendicular to face …`.
+
+```json
+{"type": "split_body", "bodies": ["F2.b0"], "tool": "yz", "offset": 20, "extend": true}
+{"type": "split_face", "body": "F2.b0", "faces": ["F2:end(…)"], "tool": {"sketch": "F6"},
+ "direction": [0, 0, 1], "extend": true}
+```
+
+Split body cuts each body with a plane, a face (with `extend`, the
+default, grown along its surface: planes, cylinders, cones and spheres),
+a body or sketch curves; a body the tool does not divide fails it. The
+pieces come in order along a planar tool's normal (else in geometric
+order): the first keeps the body (uid and name), the others are new
+bodies of the split (`<split>.b0`, …, named `Body<n>`); later evaluations
+keep the pieces' ids ([Body ids of a split's pieces](#body-ids-of-a-splits-pieces)). The cut faces are
+`<split>:split` (`<split>:split(<tool face>)` for a face or body tool)
+and faces cut in two get `#k`. Split Face makes one face of a region that
+crosses a cylinder's or a cone's seam (mitcad#1853): the pieces the split
+leaves on either side of the seam are joined, every other edge kept.
+
+`more_tools` (a list of tools like `tool`) divides the bodies by further
+tools as well, one after another: each divides the pieces it reaches and
+leaves the others, and one that reaches none fails. The cells are those of
+all the tools at once; `offset` and `direction` belong to `tool`.
+
+#### Keeping only some pieces (`keep`, mitcad#2504)
+
+`keep` lists the pieces to keep; the split removes the others itself, in
+the same command (one undo step). Without it (or empty) every piece
+stays. Each entry picks pieces again at every evaluation:
+
+```json
+{"type": "split_body", "bodies": ["F1.b0"], "tool": "yz", "offset": "cut",
+ "keep": [{"side": "front"}]}
+{"type": "split_body", "bodies": ["F1.b0"], "tool": {"body": "F2.b0"},
+ "keep": [{"point": [5, 10, 5]}, {"point": [25, 10, 5]}]}
+```
+
+- `{"point": [x, y, z]}` (the split's component coordinates) keeps the
+  piece that holds the point inside it; a point on a piece's faces holds
+  nothing.
+- `{"side": "front"}` or `{"side": "back"}` keeps the pieces on that side
+  of the plane tool as the plane is now (`front`: where its normal points,
+  `offset` included), so moving the plane keeps the same side. Only with a
+  single tool that is a plane: with `more_tools` the definition's check
+  says so, with another kind of tool the split fails saying so.
+
+The kept pieces get their ids among themselves as above: the first kept
+piece keeps the body's id and name, so keeping one piece trims the body.
+A body none of whose pieces is kept is removed. An entry that picks no
+piece warns `a piece to keep is gone (no piece holds point 2 (100, 10,
+5)): the others are kept` (`no piece lies in front of the plane`, `no
+piece lies behind the plane` for a side); when no piece is kept at all the
+split fails: `none of the pieces to keep is left (…): pick the pieces to
+keep again`. Reorient Design turns the points with the design.
+
+A preview of a split body lists every piece before keeping, also when
+the split kept none, as `piece_choices`: `[{"body", "point", "keep",
+"kept"}]`, one per piece in the order of the bodies and of their pieces
+along the tool: `point` lies inside the piece (its centre of mass when
+that is inside, else, of the inside points of a grid over its box, the
+one farthest from its faces among the 16 nearest the centre), `keep` is
+the entry that keeps it (its side when it is
+the only piece on that side of a single plane tool and one body is split,
+else its point) and `kept` says whether the split keeps it. A piece the
+kernel finds no inside point of is not listed. The Split Body panel draws
+a dot at each `point` and writes the `keep` of the dots clicked
+(app/COMMANDS.md, "Split Body's Keep").
+
+A body tool, or the body of a face tool, may be a body of another
+component when `tool_links` names where it is seen, as a combine's tools
+do ([combine](#combine)); it is read there, moved into the split's
+coordinates and left as it is:
+
+```json
+{"type": "split_body", "bodies": ["F7.b0"], "tool": {"body": "F2.b0"},
+ "tool_links": {"F2.b0": {"source": "O1", "target": "O2"}}}
+```
+
+The Split Body panel writes `tool_links` for a face or body picked in an
+occurrence of another component (mitcad#2299, app/COMMANDS.md "Split
+Body's tools of other components"); the `.f3d` import writes them too.
+Without its link such a tool fails the split in words, without the body's
+id: `the splitting tool is in A, another component, and the split does
+not say where that component is placed: pick the tool again in the view,
+where that component is seen` (activating A would not help: the split
+belongs to the component of the bodies it splits). The ctest
+`cli.split_body_other_component_reported` (mitcad#2318) builds such a
+split of a reported design with the real kernel: a body cut by a planar
+face of another component's body, linked as the panel writes it, gives
+two solids of the body's volume at the face's height, and the other
+components stay as they were.
+
+Split face splits the faces along the tool (the same kinds; sketch curves
+swept along `direction`); the shape does not change and the pieces keep
+the face's name with `#k`. Every face must be split.

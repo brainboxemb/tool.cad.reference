@@ -1183,6 +1183,7 @@ type: mate|flush|distance|concentric|insert|parallel|perpendicular|angle|tangent
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/assembly.constraint.create.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/assembly.constraint.create.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/assembly.constraint.create.md) | metadata changed | input: modified |
 | 0.48.1 (current) | unchanged | input: modified, output: modified |

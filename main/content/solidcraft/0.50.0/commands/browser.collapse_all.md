@@ -182,6 +182,7 @@ path?: [occurrence ids] (that placement's branch); component?: id; omit both for
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/browser.collapse_all.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/browser.collapse_all.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/browser.collapse_all.md) | unchanged | output: modified |

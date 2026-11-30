@@ -323,6 +323,7 @@ view: id → {view, enabled, exclusions: [{reference, status, why?, exact, candi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -426,6 +426,7 @@ param? | feature? | material? | appearance? (target name); delete?: bool
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/config.column.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/config.column.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/config.column.md) | unchanged | output: modified |

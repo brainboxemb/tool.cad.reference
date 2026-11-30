@@ -325,6 +325,7 @@ target?: appearance.chain target; returns its resolved look, or requests the UI 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/appearance.pick_up.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/appearance.pick_up.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/appearance.pick_up.md) | unchanged | output: modified |

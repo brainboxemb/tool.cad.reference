@@ -207,6 +207,7 @@ sketch?: exact encoded id, else the active sheet sketch. Reports resolved paper-
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/drawing.sketch.inspect.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.sketch.inspect.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.sketch.inspect.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/drawing.sketch.inspect.md) | metadata changed | output: modified |

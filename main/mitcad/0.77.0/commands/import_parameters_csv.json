@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "import_parameters_csv",
+    "path": "Parameters as CSV",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Imports parameters from CSV text. Result: what it did (as the parameters_csv_preview query), moves. Its reference: model_reference {\"command\": \"import_parameters_csv\"}.",
+      "examples": [
+        {
+          "cmd": "import_parameters_csv",
+          "csv": "name,unit,expression\r\nw,mm,40 mm\r\n"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "import_parameters_csv"
+        },
+        "csv": {
+          "description": "The CSV text: MitCad's table (name,kind,unit,expression,value,comment,favorite,min,max,step,strict; name and expression needed) or the .f3d application's parameter table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "csv"
+      ],
+      "title": "import_parameters_csv",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Parameters as CSV",
+    "sections": [],
+    "text": "Parameters as CSV\n\n| | Fields | Result |\n|---|---|---|\n| command `import_parameters_csv` | `csv` | what it did, as the preview; one undo step `Import Parameters`, none when nothing changes |\n\n### Configurations: options, rows and rules > The cascade\n\n`set_parameter`, `apply_configuration` and `import_parameters_csv` add\n`moves` to their answers (left out when empty for the first and the\nlast). Rust: `Document::configuration_moves()` gives the moves of the\nlast command.\n",
+    "truncated": false
+  }
+]

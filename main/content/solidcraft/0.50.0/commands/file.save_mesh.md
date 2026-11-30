@@ -444,6 +444,7 @@ path; format?: stl|3mf|3mf-tagged (default from the extension, else stl; 3mf-tag
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.save_mesh.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/file.save_mesh.md) | unchanged | output: modified |
 | [0.48.1](../../0.48.1/commands/file.save_mesh.md) | unchanged | output: modified |

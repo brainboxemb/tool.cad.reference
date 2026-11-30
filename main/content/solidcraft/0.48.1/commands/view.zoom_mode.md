@@ -116,6 +116,7 @@ on?: bool (omitted: toggle) → on?; moving the pointer up over the view zooms i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.zoom_mode.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.zoom_mode.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/view.zoom_mode.md) | unchanged | unchanged |
 | 0.48.1 (current) | added | not compared |

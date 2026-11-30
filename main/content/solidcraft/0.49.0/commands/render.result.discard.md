@@ -115,6 +115,7 @@ index: integer 0..7, oldest first; must be retained. Drops only that transient r
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/render.result.discard.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.result.discard.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/render.result.discard.md) | unchanged | output: modified |

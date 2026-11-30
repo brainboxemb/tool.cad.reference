@@ -1,0 +1,116 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "edit",
+  "referenceKind": "command",
+  "referenceVersion": "0.52.0",
+  "title": "edit.undo",
+  "type": "reference",
+  "url": "/solidcraft/0.52.0/commands/edit.undo.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.52.0/commands/edit.undo.json) · [Exact engine.describe JSON](../../../../solidcraft/0.52.0/describe/edit.undo.json)
+
+## Input JSON Schema
+
+\`edit.undo\` takes no parameters: it takes back the last step of the undo history.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`edit.undo` takes no parameters: it takes back the last step of the undo history.",
+  "title": "UndoParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`edit.undo\` returns. With nothing to undo it is refused.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` undone ` | ` string ` | Yes | The name of the step taken back, as the undo history labels it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `edit.undo` returns. With nothing to undo it is refused.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "undone": {
+      "description": "The name of the step taken back, as the undo history labels it.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "undone"
+  ],
+  "title": "UndoResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "undo",
+  "id": "edit.undo",
+  "label": "Undo",
+  "panel": "",
+  "params": "",
+  "shortcut": "Ctrl+Z",
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.52.0 (current) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/edit.undo.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/edit.undo.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/edit.undo.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/edit.undo.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/edit.undo.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/edit.undo.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

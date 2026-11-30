@@ -664,6 +664,7 @@ id: Q-*; variant:fixed_samples_png for the existing GPU projection, or cpu_progr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/render.quality.prepare.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.quality.prepare.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/render.quality.prepare.md) | unchanged | output: modified |

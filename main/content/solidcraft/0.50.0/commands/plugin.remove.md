@@ -124,6 +124,7 @@ id: installed plugin id, remove_user_data: optional bool (omitted or false keeps
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/plugin.remove.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/plugin.remove.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/plugin.remove.md) | unchanged | output: modified |

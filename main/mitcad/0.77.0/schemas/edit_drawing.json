@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Renames a drawing and sets the defaults of its dimensions and annotations. Result: drawing. Its reference: model_reference {\"command\": \"edit_drawing\"}.",
+  "examples": [
+    {
+      "cmd": "edit_drawing",
+      "decimals": 1,
+      "drawing": "D1",
+      "name": "Bracket"
+    },
+    {
+      "cmd": "edit_drawing",
+      "drawing": "D1",
+      "standard": "asme"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "edit_drawing"
+    },
+    "decimals": {
+      "description": "The decimals of its dimensions and annotations without their own; null sets it back to its default",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "name": {
+      "description": "Its new name",
+      "type": "string"
+    },
+    "standard": {
+      "description": "The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); every dimension of the drawing follows",
+      "enum": [
+        "iso",
+        "asme"
+      ],
+      "type": "string"
+    },
+    "text_height": {
+      "description": "The letters' height of its annotations without their own, mm; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "edit_drawing",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

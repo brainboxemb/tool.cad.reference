@@ -192,6 +192,7 @@ mode?: each_step | each_feature | off (default: leave it). When the kernel's ful
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/diagnostics.validation.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/diagnostics.validation.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/diagnostics.validation.md) | unchanged | output: modified |

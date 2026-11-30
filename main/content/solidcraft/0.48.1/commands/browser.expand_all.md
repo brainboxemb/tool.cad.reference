@@ -182,6 +182,7 @@ path?: [occurrence ids] (that placement and its descendants); component?: id (th
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/browser.expand_all.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/browser.expand_all.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/browser.expand_all.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

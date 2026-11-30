@@ -117,6 +117,7 @@ visible?: bool (omitted: toggle) → visible?; show or hide the Browser tree pan
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.browser.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.browser.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/view.browser.md) | added | not compared |

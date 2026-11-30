@@ -1,0 +1,244 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.52.0",
+  "title": "drawing.sketch.inspect",
+  "type": "reference",
+  "url": "/solidcraft/0.52.0/commands/drawing.sketch.inspect.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.52.0/commands/drawing.sketch.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.52.0/describe/drawing.sketch.inspect.json)
+
+Inspect Sheet Sketch
+
+## Input JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketch ` | ` string \| null ` | No |  |  |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "sketch": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "Inspect",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes |  |  |
+| ` curves ` | ` array ` of (` string `) | Yes |  |  |
+| ` dof ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` drawing ` | ` string ` | Yes |  |  |
+| ` editing ` | ` boolean ` | Yes |  |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` points ` | ` array ` of ([` Point `](#output-json-schema-type-point)) | Yes |  |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` sketch ` | ` string ` | Yes |  |  |
+| ` solved ` | ` boolean ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` sketching_view ` | ` integer \| null ` | No | Stable host Sheet tile; distinct from the drawing view owning the geometry. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` view ` | ` string \| null ` | No | The view it belongs to; left out for a sheet's own sketch. |  |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` points `
+
+- ` Array item ` — [` Point `](#output-json-schema-type-point)
+
+### Referenced types
+
+#### Output JSON Schema type Point
+
+` object `
+
+
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` fixed ` | ` boolean ` | Yes |  |  |
+| ` id ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point": {
+      "properties": {
+        "at": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fixed": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "fixed"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "constraints": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "curves": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "dof": {
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "drawing": {
+      "type": "string"
+    },
+    "editing": {
+      "type": "boolean"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "points": {
+      "items": {
+        "$ref": "#/$defs/Point"
+      },
+      "type": "array"
+    },
+    "sheet": {
+      "type": "string"
+    },
+    "sketch": {
+      "type": "string"
+    },
+    "sketching_view": {
+      "description": "Stable host Sheet tile; distinct from the drawing view owning the geometry.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "solved": {
+      "type": "boolean"
+    },
+    "view": {
+      "description": "The view it belongs to; left out for a sheet's own sketch.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "drawing",
+    "sheet",
+    "sketch",
+    "name",
+    "editing",
+    "solved",
+    "dof",
+    "points",
+    "curves",
+    "constraints"
+  ],
+  "title": "Reading",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sketch?: exact encoded id, else the active sheet sketch. Reports resolved points in its owner's frame (paper millimetres for a sheet's sketch, model millimetres in the view's plane for a view's) and local entity ids without adopting the solution.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "inspect",
+  "id": "drawing.sketch.inspect",
+  "label": "Inspect Sheet Sketch",
+  "panel": "",
+  "params": "sketch?: exact encoded id, else the active sheet sketch. Reports resolved points in its owner's frame (paper millimetres for a sheet's sketch, model millimetres in the view's plane for a view's) and local entity ids without adopting the solution.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.52.0 (current) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/drawing.sketch.inspect.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.sketch.inspect.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/drawing.sketch.inspect.md) | metadata changed | output: modified |
+| [0.45.0](../../0.45.0/commands/drawing.sketch.inspect.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

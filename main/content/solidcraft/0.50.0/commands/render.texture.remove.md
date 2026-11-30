@@ -107,6 +107,7 @@ sha256: exact embedded image digest. Refuses while any saved setup uses the imag
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/render.texture.remove.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/render.texture.remove.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/render.texture.remove.md) | unchanged | output: modified |

@@ -1488,6 +1488,7 @@ a: the cam's joint (revolute); b: the follower's joint, a slider (a translating 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/joint.cam.md) | unchanged | input: modified |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/joint.cam.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/joint.cam.md) | unchanged | input: modified, output: modified |

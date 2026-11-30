@@ -335,6 +335,7 @@ p0, p1: diameter ends; construction?: bool; connect?: bool (default true: a new 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.circle.two_point.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.circle.two_point.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.circle.two_point.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.circle.two_point.md) | unchanged | output: modified |

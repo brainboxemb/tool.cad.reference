@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, ...), a text note on a sheet (type text without view), or a line, arc or text drawn on the sheet or in a view. Result: the annotation's id (ids for a series). Its reference: model_reference {\"command\": \"add_drawing_annotation\"}.",
+  "examples": [
+    {
+      "at": [
+        20,
+        30
+      ],
+      "cmd": "add_drawing_annotation",
+      "drawing": "D1",
+      "text": "Break sharp edges",
+      "type": "text"
+    },
+    {
+      "along": "horizontal",
+      "at": [
+        120,
+        170
+      ],
+      "cmd": "add_drawing_annotation",
+      "drawing": "D1",
+      "picks": [
+        [
+          100,
+          150
+        ],
+        [
+          140,
+          150
+        ]
+      ],
+      "type": "linear",
+      "view": 1
+    },
+    {
+      "cmd": "add_drawing_annotation",
+      "drawing": "D1",
+      "points": [
+        [
+          10,
+          10
+        ],
+        [
+          60,
+          10
+        ]
+      ],
+      "type": "line",
+      "width": "thick"
+    }
+  ],
+  "properties": {
+    "along": {
+      "description": "A linear dimension's direction",
+      "enum": [
+        "horizontal",
+        "vertical",
+        "aligned"
+      ],
+      "type": "string"
+    },
+    "at": {
+      "description": "Where its dimension line or text goes; a text note's place: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "balloons": {
+      "default": false,
+      "description": "A parts list's balloons, one on each row's bodies the view shows",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "add_drawing_annotation"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "finish": {
+      "description": "A surface finish symbol (model_reference {\"section\": \"Annotations on drawing views\"})",
+      "type": "object"
+    },
+    "format": {
+      "description": "Its value's format: prefix, decimals, own text, fit (model_reference {\"section\": \"Annotations on drawing views\"})",
+      "type": "object"
+    },
+    "frame": {
+      "description": "A feature control frame (model_reference {\"section\": \"Annotations on drawing views\"})",
+      "type": "object"
+    },
+    "height": {
+      "description": "Its letters' height, mm",
+      "type": "number"
+    },
+    "letter": {
+      "description": "A datum label's letter",
+      "type": "string"
+    },
+    "pattern": {
+      "description": "A line's or an arc's pattern (over pen)",
+      "enum": [
+        "continuous",
+        "dashed",
+        "chain",
+        "phantom"
+      ],
+      "type": "string"
+    },
+    "pen": {
+      "description": "A line's or an arc's pen by its older name",
+      "enum": [
+        "thin",
+        "thick",
+        "extra_thick",
+        "hidden",
+        "chain"
+      ],
+      "type": "string"
+    },
+    "picks": {
+      "description": "What it is attached to: picks of model topology seen in the view ({\"body\", \"occurrence\", \"edge\" or \"face\", \"point\": start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found",
+      "items": {
+        "type": [
+          "object",
+          "array"
+        ]
+      },
+      "type": "array"
+    },
+    "points": {
+      "description": "A line's two ends, an arc's centre, start and end, sheet mm",
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "series": {
+      "description": "Linear dimensions made at once: from the first pick to each other one (baseline) or from each to the next (chain)",
+      "enum": [
+        "baseline",
+        "chain"
+      ],
+      "type": "string"
+    },
+    "sheet": {
+      "description": "A text note's, a line's or an arc's sheet, from 0 (default 0)",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "table": {
+      "description": "A hole table's or a parts list's settings (at: its place) (model_reference {\"section\": \"Tables on drawing views\"})",
+      "type": "object"
+    },
+    "terminator": {
+      "description": "A datum label's terminator; by its pick when left out",
+      "enum": [
+        "triangle",
+        "dot"
+      ],
+      "type": "string"
+    },
+    "text": {
+      "description": "A note's or a text's words",
+      "type": "string"
+    },
+    "tolerance": {
+      "description": "Its tolerance (model_reference {\"section\": \"Annotations on drawing views\"})",
+      "type": "object"
+    },
+    "type": {
+      "description": "Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, dimension (its picks choose the type), text, line or arc",
+      "type": "string"
+    },
+    "view": {
+      "description": "The view it is on (every type but a sheet's text note, line and arc)",
+      "type": "integer"
+    },
+    "weld": {
+      "description": "A weld symbol's welds, sizes and tail; a fillet on the arrow side when left out (model_reference {\"section\": \"Weld symbols on drawing views\"})",
+      "type": "object"
+    },
+    "width": {
+      "description": "A line's or an arc's width (over pen)",
+      "enum": [
+        "thin",
+        "thick",
+        "extra_thick"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "type"
+  ],
+  "title": "add_drawing_annotation",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

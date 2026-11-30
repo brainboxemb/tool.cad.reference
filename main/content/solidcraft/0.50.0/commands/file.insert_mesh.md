@@ -434,6 +434,7 @@ path: .3mf, .stl, .obj, .ply (with faces), .glb or .gltf file (its meshes join t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.insert_mesh.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/file.insert_mesh.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/file.insert_mesh.md) | metadata changed | input: modified, output: modified |

@@ -179,6 +179,7 @@ canvas: id or name; name?: the new sketch's name. Draws a construction rectangle
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/canvas.frame_sketch.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/canvas.frame_sketch.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/canvas.frame_sketch.md) | unchanged | output: modified |

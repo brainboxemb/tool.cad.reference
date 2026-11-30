@@ -248,6 +248,7 @@ name: CPU or GPU setup; set?: setup patch; surface: same input as render.library
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/render.library.surface.bind.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.library.surface.bind.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/render.library.surface.bind.md) | unchanged | output: modified |

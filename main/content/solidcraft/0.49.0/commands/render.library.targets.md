@@ -425,6 +425,7 @@ query?: exact-name substring; offset?:0; limit?:128 (1..128). Returns a bounded 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/render.library.targets.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.library.targets.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/render.library.targets.md) | unchanged | output: modified |

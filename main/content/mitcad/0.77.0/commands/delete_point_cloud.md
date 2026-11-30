@@ -1,0 +1,87 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "commands",
+  "referenceKind": "command",
+  "referenceVersion": "0.77.0",
+  "title": "delete_point_cloud",
+  "type": "reference",
+  "url": "/mitcad/0.77.0/commands/delete_point_cloud.html"
+}
+
+Commands · headless MCP
+
+[Native JSON](../../../../mitcad/0.77.0/commands/delete_point_cloud.json)
+
+Point clouds
+
+[Schema-only JSON](../../../../mitcad/0.77.0/schemas/delete_point_cloud.json)
+
+## Native command JSON Schema
+
+Deletes a point cloud; a deviation of it then says it is gone. Its reference: model\_reference \{"command": "delete\_point\_cloud"\}.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "delete_point_cloud" ` | Yes |  |  |
+| ` name ` | ` string ` | Yes | The point cloud by its name (PointCloud1; point\_clouds query) | minLength: ` 1 ` |
+
+
+### Upstream examples (not replay-verified)
+
+```json
+[
+  {
+    "cmd": "delete_point_cloud",
+    "name": "PointCloud1"
+  }
+]
+```
+
+### Exact Native command JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes a point cloud; a deviation of it then says it is gone. Its reference: model_reference {\"command\": \"delete_point_cloud\"}.",
+  "examples": [
+    {
+      "cmd": "delete_point_cloud",
+      "name": "PointCloud1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "delete_point_cloud"
+    },
+    "name": {
+      "description": "The point cloud by its name (PointCloud1; point_clouds query)",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "delete_point_cloud",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Native reference text
+
+Point clouds
+
+| Command | Fields | Result |
+|---|---|---|
+| `delete_point_cloud` | `name` | `{}`. A deviation of it then says that it is gone |

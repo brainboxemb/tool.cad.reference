@@ -585,6 +585,7 @@ visible: bool; items?: [sketch id or name | body name | construction name | join
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/browser.visibility.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/browser.visibility.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/browser.visibility.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

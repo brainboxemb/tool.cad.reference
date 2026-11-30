@@ -358,6 +358,7 @@ center, radius (to edge midpoints), sides, angle?: deg; connect?: bool (default 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.polygon.circumscribed.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.polygon.circumscribed.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.polygon.circumscribed.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.polygon.circumscribed.md) | metadata changed | input: modified, output: modified |

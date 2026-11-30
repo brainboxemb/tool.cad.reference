@@ -624,6 +624,7 @@ parameter: name; values: [number | expression] (at most 200) | from, to: numbers
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/inspect.parameter_sweep.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.parameter_sweep.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/inspect.parameter_sweep.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/inspect.parameter_sweep.md) | unchanged | output: modified |

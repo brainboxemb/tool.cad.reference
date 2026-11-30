@@ -1,0 +1,76 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.offset",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Offsets a chain of joined curves, or a closed curve, to its right (a closed curve: positive is out). Its reference: model_reference {\"command\": \"sketch.offset\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.offset",
+          "curves": [
+            "c1",
+            "c2",
+            "c3",
+            "c4"
+          ],
+          "distance": 2,
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.offset"
+        },
+        "corners": {
+          "default": "sharp",
+          "description": "The outer corners",
+          "enum": [
+            "sharp",
+            "round"
+          ],
+          "type": "string"
+        },
+        "curves": {
+          "description": "The chain (c<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "distance": {
+          "description": "The distance: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "curves",
+        "distance"
+      ],
+      "title": "sketch.offset",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.offset` | `curves` (a chain of joined curves, or one closed curve), `distance` (value), `corners` (`\"sharp\"`, default, or `\"round\"`: see [Rounded corners of offsets](#rounded-corners-of-offsets-and-partly-implied-constraints)) | to the right of the chain direction (a closed curve: positive is out); one parameter for the distance; an `offsets` record (derived with ellipses and splines); result `constraints` [the offset's id] and `warnings`; a curve the same as another counts once, see [Projected outlines and their offsets](#projected-outlines-and-their-offsets); curves that vanish at the distance are left out and their neighbors trimmed to meet, named in the record's `dropped` and the result's `notes` (mitcad#1234, see `offsets` in the sketch definition); lines on one line across them are one result (`merged`), and a closed chain may fall into several outlines in one record (`outlines`, mitcad#1244); `sketch.trim`, `sketch.extend`, `sketch.fillet`, `sketch.chamfer` or `sketch.convert_projected` on one of its curves, or `sketch.remove` of the offset, frees its curves from the source as plain sketch geometry (mitcad#1755) |\n\n### Sketch commands > Rounded corners of offsets and partly implied constraints\n\n- **Corners: Round** (`sketch.offset` and `sketch.edit_offset` with\n  `\"corners\": \"round\"`, the record's `round`): at each corner where two\n  curves of the chain meet at an angle, two lines, a line and an arc, or\n  two arcs (mitcad#1786), and the chain turns away from the offset (it\n  turns left there for an offset to its right, a positive distance; the\n  ends of the two results lie apart by more than 1e-7 of the chain's\n  size, as a derived offset's outer corners are judged), the two results\n  no longer meet; an arc about the source's corner point (its centre is\n  that point, so it follows the source) joins their ends,\n  counter-clockwise, and is listed in the record's `corners`\n  (`{\"join\": 0, \"arc\": \"c12\"}`, `join` the result before it). Its radius\n  is the distance: a line's result lies at the distance from the corner,\n  an arc's result ends at the distance from it along the arc's radius, so\n  that the corner arc touches both. It has no dimension: the solve holds\n  it tangent to both results at their ends (`offset::tangent_corners`,\n  the offset's own, not stored), and leaves out the own dimension of the\n  curve after each arc (`offset::independent`: the arc places it, its\n  radius that of the curve before it): a line's distance, an arc's helper\n  length. So the outline is fully defined by the offset and its arcs\n  follow a new distance. Of an outline whose every result is so placed\n  (a closed chain rounded at every corner, or rounded and tangent all\n  round), the first result keeps its own dimension, and the loop of\n  tangencies that closes on it is the offset's own, not listed in\n  `redundant` (`Extra::restating`). The offsets of a line and an arc, or\n  of two arcs, need not cross at an outer corner: with Round they are not\n  sought there, and what vanishes at the distance is found with the\n  outer corners round, as for a derived offset (`exact_vanishing`'s\n  `sharp`). Corners the chain turns toward the offset at (inner corners)\n  stay trimmed, and tangent joins stay one shared point. A changed\n  `corners` makes the offset again (`SketchEdit::set_offset_corners`), the\n  user's constraints on its curves kept. Freed from its source, a corner\n  arc gets a centre of its own and its tangencies become `tangent`\n  constraints, as an offset's tangent corners do.\n\n### Sketch commands > Projected outlines and their offsets\n\nAn edge projected again, or a face projected after one of its edges,\nused to add a second curve on the edge with points of its own, so the\noutline was no chain for `sketch.offset` (mitcad#741). Now:\n\n- `sketch.project` joins the new entities to the projected geometry\n  already in the sketch (`sketch/project.rs`, `join_existing`): a curve\n  the same as one there is not added again (the result's `warnings`\n  name it), and ends and loose points where an end or a loose point is\n  are that point. A linked projection joins only the entities of linked\n  projections of the same body and link, an unlinked one only projected\n  entities in no projection, so a static curve never ends on a point\n  that follows a source. Points of arcs are never shared between linked\n  projections (a line takes either place when two sources part, an arc\n  would no longer fit its centre); an arc the same as one there is left\n  out only when no other new curve ends on it. A join that would make\n  three non-construction curves end at one point is not made: a face\n  projected beside one it shares an edge with keeps its own line on that\n  edge, so that each outline stays a chain (Chain Selection stops where\n  three curves meet). A projection that adds nothing gets no record. Within one projection, ends closer than half\n  of 1e-7 of its size share a point (a model's edges meet within its\n  tolerance), as following allows.\n\n- `sketch.offset` counts curves that are the same (within 1e-7 of the\n  sketch's size, a line or a spline either way round) once: of such a\n  pair, picked or not, it takes the one that shares its ends with more of\n  the other listed curves, the listed one when that is as good, and\n  `warnings` says so (\"c3 lies on c9 (the same curve twice): c9 is\n  offset\"). Curves that are no chain are refused with the reason: where\n  they branch, or the curve that does not join and how far its nearest\n  end is from theirs (two ends within 0.01 mm that are two points: a\n  Coincident constraint joins them). An open chain whose free end lies\n  within 0.01 mm of another curve's end on a point of its own (of the\n  same construction kind) warns. The exact offset's refusal at a corner\n  names the two curves.\n\n- A sweep's or a pipe's sketch path (`path.rs`) takes a curve the same as\n  an earlier one once, chained or listed.\n\n- Chain Selection in the application (Offset) starts from the curve a\n  picked one lies on when the picked one joins nothing and that one\n  does.\n",
+    "truncated": false
+  }
+]

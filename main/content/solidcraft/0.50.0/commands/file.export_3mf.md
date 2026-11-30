@@ -336,6 +336,7 @@ path; bodies?: [names] (default: every body); quality?: standard|fine|finest (de
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.export_3mf.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/file.export_3mf.md) | metadata changed | unchanged |
 | [0.48.1](../../0.48.1/commands/file.export_3mf.md) | unchanged | output: modified |

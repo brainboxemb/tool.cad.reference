@@ -280,6 +280,7 @@ left, right: live or retained result index 0..7 (oldest first), distinct and ret
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/render.compare.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.compare.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/render.compare.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

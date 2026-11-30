@@ -368,6 +368,7 @@ body? (default: the last sheet body) — all bends
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sheet.unfold.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sheet.unfold.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sheet.unfold.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sheet.unfold.md) | metadata changed | input: modified, output: modified |

@@ -119,6 +119,7 @@ visible: bool → {visible}; Render Shots strip UI preference. Headless echo onl
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/view.shots_strip.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/view.shots_strip.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/view.shots_strip.md) | unchanged | output: modified |

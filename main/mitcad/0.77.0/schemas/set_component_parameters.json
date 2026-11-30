@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets an inserted (library or linked) component's options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {\"command\": \"set_component_parameters\"}.",
+  "examples": [
+    {
+      "cmd": "set_component_parameters",
+      "component": "Shelf board",
+      "parameters": {
+        "holes": null,
+        "length": "600 mm"
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_component_parameters"
+    },
+    "component": {
+      "description": "The component: its uid (C2; C0 the root) or name",
+      "type": "string"
+    },
+    "config": {
+      "description": "Another configuration row to start from (not for a BUILD part: build_edit sets its row)",
+      "type": "string"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "type": [
+          "number",
+          "string",
+          "null"
+        ]
+      },
+      "default": {},
+      "description": "{option: an expression of this design's parameters or a number}; null removes the component's own value, so the configuration row's holds",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "component"
+  ],
+  "title": "set_component_parameters",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

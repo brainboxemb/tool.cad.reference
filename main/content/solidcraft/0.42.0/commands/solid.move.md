@@ -826,6 +826,7 @@ bodies: [names]; translate?: [x,y,z] (length exprs or numbers, applied after rot
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.move.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.move.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/solid.move.md) | metadata changed | input: modified |
 | [0.48.1](../../0.48.1/commands/solid.move.md) | unchanged | output: modified |

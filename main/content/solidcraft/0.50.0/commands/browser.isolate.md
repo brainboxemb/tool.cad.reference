@@ -338,6 +338,7 @@ clear?: bool. Without it, hides everything except the selection: the selected co
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/browser.isolate.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

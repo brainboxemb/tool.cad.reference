@@ -736,6 +736,7 @@ body: surface name; plane: XY|XZ|YZ|plane name|{origin, normal} or tool: {body} 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/surface.trim.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/surface.trim.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/surface.trim.md) | metadata changed | input: modified, output: modified |

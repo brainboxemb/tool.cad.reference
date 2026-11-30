@@ -13,14 +13,16 @@ Versioned engineering reference for SolidCraft and Mitcad.
 
 | Version | Commands / schemas | Queries | Features | MCP tools | Native changes |
 | --- | --- | --- | --- | --- | --- |
+| [0.77.0](mitcad/0.77.0/_index.md) | 378 / 376 | 201 | 132 | 10 | [0.70.0: +71 / −0 / 387 changed](mitcad/0.77.0/_index.md) |
 | [0.70.0](mitcad/0.70.0/_index.md) | 345 / 343 | 177 | 118 | 10 | Baseline |
 
-Native headless MCP coverage; baseline means no earlier captured release.
+Native headless MCP coverage; changes count commands, queries, features and MCP tools together, including documentation changes. Baseline means no earlier captured release.
 
 ## [SolidCraft](solidcraft/_index.md)
 
 | Version | Commands | Schemas (in / out) | Registry changes from | Typed changes from |
 | --- | --- | --- | --- | --- |
+| [0.52.0](solidcraft/0.52.0/_index.md) | 994 | 929 / 927 | [0.50.0: +64 / −0 / 83 changed](solidcraft/0.52.0/changes.md) | [0.50.0: +64 / −0 / 151 changed](solidcraft/0.52.0/changes.md) |
 | [0.50.0](solidcraft/0.50.0/_index.md) | 930 | 864 / 862 | [0.49.0: +44 / −0 / 72 changed](solidcraft/0.50.0/changes.md) | [0.49.0: +44 / −0 / 81 changed](solidcraft/0.50.0/changes.md) |
 | [0.49.0](solidcraft/0.49.0/_index.md) | 886 | 821 / 819 | [0.48.1: +20 / −0 / 35 changed](solidcraft/0.49.0/changes.md) | [0.48.1: +20 / −0 / 46 changed](solidcraft/0.49.0/changes.md) |
 | [0.48.1](solidcraft/0.48.1/_index.md) | 866 | 801 / 799 | [0.45.0: +50 / −3 / 78 changed](solidcraft/0.48.1/changes.md) | [0.45.0: +50 / −3 / 751 changed](solidcraft/0.48.1/changes.md) |

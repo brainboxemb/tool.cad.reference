@@ -129,6 +129,7 @@ window?: id (default: last focused); on?: bool (default: toggle) → window, on;
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/tab.window.clean.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/tab.window.clean.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/tab.window.clean.md) | unchanged | unchanged |
 | 0.48.1 (current) | added | not compared |

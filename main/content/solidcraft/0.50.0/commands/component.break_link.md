@@ -146,6 +146,7 @@ component: id or name of a linked component — keeps its bodies as they are and
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/component.break_link.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | unchanged |
 | [0.49.0](../../0.49.0/commands/component.break_link.md) | metadata changed | unchanged |
 | [0.48.1](../../0.48.1/commands/component.break_link.md) | unchanged | output: modified |

@@ -214,6 +214,7 @@ curve: fit point spline id, at: [x,y]: a fit point is inserted where the curve p
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.spline.insert_point.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.spline.insert_point.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.spline.insert_point.md) | unchanged | output: modified |

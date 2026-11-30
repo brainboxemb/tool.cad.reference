@@ -109,6 +109,7 @@ name: 1 to 64 characters after trimming, no control characters → name; saves t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/tab.layout.save.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/tab.layout.save.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/tab.layout.save.md) | added | not compared |

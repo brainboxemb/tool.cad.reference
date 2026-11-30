@@ -169,6 +169,7 @@ window?: id (default: last focused); mode: off|orientation|zoom|both → window,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/tab.view.link.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/tab.view.link.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/tab.view.link.md) | unchanged | unchanged |
 | 0.48.1 (current) | added | not compared |

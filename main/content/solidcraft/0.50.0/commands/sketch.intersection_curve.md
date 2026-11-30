@@ -360,6 +360,7 @@ a, b: {body} | {face: [x,y,z], body?} | {sketch, curve} (a curve of another sket
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.intersection_curve.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.intersection_curve.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/sketch.intersection_curve.md) | unchanged | output: modified |

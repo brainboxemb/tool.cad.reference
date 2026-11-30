@@ -498,6 +498,7 @@ target: body; tools: [body]; operation?: join|cut|intersect; touching?: separate
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.combine.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.combine.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/solid.combine.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/solid.combine.md) | unchanged | output: modified |

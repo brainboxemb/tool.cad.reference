@@ -292,6 +292,7 @@ path: plugin .zip, replace?: bool (required to replace an installed plugin of th
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/plugin.install.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/plugin.install.md) | unchanged | output: modified |
 | [0.49.0](../../0.49.0/commands/plugin.install.md) | unchanged | output: modified |
 | [0.48.1](../../0.48.1/commands/plugin.install.md) | metadata changed | input: modified, output: modified |

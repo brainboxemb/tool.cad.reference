@@ -291,6 +291,7 @@ expression, kind?: length|angle|unitless (or unit?: mm|in|deg…; text: the text
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/expr.evaluate.md) | metadata changed | input: modified, output: modified |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/expr.evaluate.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/expr.evaluate.md) | unchanged | output: modified |

@@ -1,0 +1,390 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.52.0",
+  "title": "drawing.view.projected",
+  "type": "reference",
+  "url": "/solidcraft/0.52.0/commands/drawing.view.projected.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.52.0/commands/drawing.view.projected.json) · [Exact engine.describe JSON](../../../../solidcraft/0.52.0/describe/drawing.view.projected.json)
+
+## Input JSON Schema
+
+What \`drawing.view.projected\` takes: its parent, the side of it it sits on, and where.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` parent ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |  |
+| ` side ` | [` ProjectedSide `](#input-json-schema-type-projectedside) | Yes |  |  |
+| ` place ` | [` PlaceParam `](#input-json-schema-type-placeparam) | No | Where it sits (when not given, lined up with its parent, a gap past the parent's boundary). |  |
+
+
+### Referenced types
+
+#### Input JSON Schema type DrawingViewId
+
+` string `
+
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+
+
+#### Input JSON Schema type PlaceParam
+
+` object ` \| ` object `
+
+Where a saved view's centre sits on its sheet, in paper millimetres.
+
+- ` oneOf 1 ` — ` object `: At this point of the sheet, from its lower-left corner.
+    - ` at ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+        - ` Array item ` — ` number `: format: ` "double" `
+- ` oneOf 2 ` — ` object `: Lined up with its parent, this far along the free axis (a projected view only).
+    - ` aligned ` — ` number ` (required in this object): format: ` "double" `
+
+#### Input JSON Schema type ProjectedSide
+
+` string `
+
+Where it sits by its parent: left, right, above or below for a projected view (the drawing's projection says which side of the model it shows), or above\_right, above\_left, below\_right or below\_left for an isometric (pictorial) view on that diagonal. enum: ` ["left", "right", "above", "below", "above_right", "above_left", "below_right", "below_left"] `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawingViewId": {
+      "description": "A view's id: 13 characters of lowercase Crockford base32.",
+      "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+      "type": "string"
+    },
+    "PlaceParam": {
+      "description": "Where a saved view's centre sits on its sheet, in paper millimetres.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "At this point of the sheet, from its lower-left corner.",
+          "properties": {
+            "at": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "at"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Lined up with its parent, this far along the free axis (a projected view only).",
+          "properties": {
+            "aligned": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "aligned"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ProjectedSide": {
+      "description": "Where it sits by its parent: left, right, above or below for a projected view (the drawing's projection says which side of the model it shows), or above_right, above_left, below_right or below_left for an isometric (pictorial) view on that diagonal.",
+      "enum": [
+        "left",
+        "right",
+        "above",
+        "below",
+        "above_right",
+        "above_left",
+        "below_right",
+        "below_left"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What `drawing.view.projected` takes: its parent, the side of it it sits on, and where.",
+  "properties": {
+    "parent": {
+      "$ref": "#/$defs/DrawingViewId"
+    },
+    "place": {
+      "$ref": "#/$defs/PlaceParam",
+      "description": "Where it sits (when not given, lined up with its parent, a gap past the parent's boundary)."
+    },
+    "side": {
+      "$ref": "#/$defs/ProjectedSide"
+    }
+  },
+  "required": [
+    "parent",
+    "side"
+  ],
+  "title": "ProjectedParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary\`, \`drawing.view.flat\` and \`drawing.view.section\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |  |
+| ` sheet ` | ` string ` | Yes |  |  |
+| ` view ` | ` string ` | Yes | The new view. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+
+
+### Structure: ` outside `
+
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### Output JSON Schema type BoxResult
+
+` object `
+
+A box on the sheet, in paper millimetres.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` max ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+#### Output JSON Schema type OutsideResult
+
+` object `
+
+A view whose boundary leaves its sheet's drawing space, and where it sits.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |  |
+
+
+#### Output JSON Schema type ScaleResult
+
+` object `
+
+The scale the view was drawn at.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` factor ` | ` number ` | Yes |  | format: ` "double" ` |
+| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |  |
+| ` text ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BoxResult": {
+      "description": "A box on the sheet, in paper millimetres.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "max": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "min": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "type": "object"
+    },
+    "OutsideResult": {
+      "description": "A view whose boundary leaves its sheet's drawing space, and where it sits.",
+      "properties": {
+        "boundary_mm": {
+          "$ref": "#/$defs/BoxResult"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "unmeasured": {
+          "description": "With nothing to measure, why its boundary is the placeholder's, as `extents.provenance`\nnames it in `drawing.view.inspect`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "view": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "view",
+        "boundary_mm"
+      ],
+      "type": "object"
+    },
+    "ScaleResult": {
+      "description": "The scale the view was drawn at.",
+      "properties": {
+        "factor": {
+          "format": "double",
+          "type": "number"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fitted": {
+          "description": "Whether the scale was worked out to fit the sheet rather than given.",
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "factor",
+        "fitted"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `drawing.view.base`, `drawing.view.projected`, `drawing.view.auxiliary`, `drawing.view.flat` and\n`drawing.view.section` return.",
+  "properties": {
+    "boundary_mm": {
+      "$ref": "#/$defs/BoxResult"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "letter": {
+      "description": "The letter it was given, placed apart from its projection place.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "outside": {
+      "description": "It, when its boundary leaves the sheet's drawing space; it isn't moved back in.",
+      "items": {
+        "$ref": "#/$defs/OutsideResult"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "scale": {
+      "$ref": "#/$defs/ScaleResult",
+      "description": "The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a\nprojected one."
+    },
+    "sheet": {
+      "type": "string"
+    },
+    "view": {
+      "description": "The new view.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "view",
+    "sheet",
+    "scale",
+    "boundary_mm"
+  ],
+  "title": "CreateResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+parent: a saved view's id; side: left, right, above or below, where it sits (the drawing's projection says which side of the model it shows), or above_right, above_left, below_right or below_left for an isometric (pictorial) view on that diagonal, which shows what its two neighbours show and is never lined up; place?: {at: [x, y]} or {aligned: n} (a side's default: lined up with its parent, its boundary 20 mm past the parent's; a diagonal's: at the point that puts its boundary 20 mm past the parent's on both axes; a diagonal takes {at} only) → {view, sheet: its parent's, scale: its parent's, boundary_mm, outside?}. Its scale and display settings follow its parent; drawing.view.edit sets its own. No view is made from a pictorial or flat pattern view yet. One undo step; a view of another configuration evaluates a copy of the design; the design is unchanged.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "new",
+  "id": "drawing.view.projected",
+  "label": "Projected View",
+  "panel": "",
+  "params": "parent: a saved view's id; side: left, right, above or below, where it sits (the drawing's projection says which side of the model it shows), or above_right, above_left, below_right or below_left for an isometric (pictorial) view on that diagonal, which shows what its two neighbours show and is never lined up; place?: {at: [x, y]} or {aligned: n} (a side's default: lined up with its parent, its boundary 20 mm past the parent's; a diagonal's: at the point that puts its boundary 20 mm past the parent's on both axes; a diagonal takes {at} only) → {view, sheet: its parent's, scale: its parent's, boundary_mm, outside?}. Its scale and display settings follow its parent; drawing.view.edit sets its own. No view is made from a pictorial or flat pattern view yet. One undo step; a view of another configuration evaluates a copy of the design; the design is unchanged.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.52.0 (current) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/drawing.view.projected.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.view.projected.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/drawing.view.projected.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/drawing.view.projected.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

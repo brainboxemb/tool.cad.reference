@@ -1231,6 +1231,7 @@ sketch: profile sketch; profiles?; face?: [x,y,z] (a planar body face as the pro
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.sweep.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.sweep.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/solid.sweep.md) | metadata changed | input: modified, output: modified |

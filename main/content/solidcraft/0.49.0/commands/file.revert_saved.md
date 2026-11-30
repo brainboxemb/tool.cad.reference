@@ -1053,6 +1053,7 @@ Native parameter summary:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/file.revert_saved.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.revert_saved.md) | unchanged | unchanged |
 | 0.49.0 (current) | added | not compared |
 

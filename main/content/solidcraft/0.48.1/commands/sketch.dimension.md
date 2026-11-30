@@ -494,6 +494,7 @@ entities: [refs] (3D sketch geometry too, #10608: a drawn 3D line for its length
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.dimension.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/sketch.dimension.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/sketch.dimension.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

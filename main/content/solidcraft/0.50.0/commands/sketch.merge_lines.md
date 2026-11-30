@@ -314,6 +314,7 @@ curves: [line ids] (at least two, joined end to end on one straight line). The f
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.merge_lines.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

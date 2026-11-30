@@ -482,6 +482,7 @@ keeps pending occurrence moves and saves every moving joint's values → capture
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/component.capture_position.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | input: modified, output: modified |
 | [0.49.0](../../0.49.0/commands/component.capture_position.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/component.capture_position.md) | unchanged | output: modified |

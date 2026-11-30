@@ -188,6 +188,7 @@ component: id or name (0 or "root" for the design); occurrence?, path?: exact pl
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/component.activate.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/component.activate.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/component.activate.md) | unchanged | unchanged |
 | 0.48.1 (current) | unchanged | output: modified |

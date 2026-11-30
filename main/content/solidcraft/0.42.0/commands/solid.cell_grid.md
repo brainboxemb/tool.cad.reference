@@ -1104,6 +1104,7 @@ size: expr (a cell's inscribed diameter); web: expr (the wall between cells); de
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/solid.cell_grid.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.cell_grid.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/solid.cell_grid.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/solid.cell_grid.md) | metadata changed | input: modified, output: modified |

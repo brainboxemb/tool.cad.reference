@@ -169,6 +169,7 @@ feature: id|name, set: {fields to change, merged into the feature's definition a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/timeline.edit.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/timeline.edit.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/timeline.edit.md) | unchanged | unchanged |
 | [0.48.1](../../0.48.1/commands/timeline.edit.md) | unchanged | output: modified |

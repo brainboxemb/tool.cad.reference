@@ -319,6 +319,7 @@ curves: [ids], value?: bool (default: construction unless all of them already ar
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/sketch.construction.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.construction.md) | unchanged | input: modified |
 | [0.48.1](../../0.48.1/commands/sketch.construction.md) | unchanged | output: modified |

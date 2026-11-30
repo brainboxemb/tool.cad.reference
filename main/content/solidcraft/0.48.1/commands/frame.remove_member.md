@@ -371,6 +371,7 @@ members: [{feature: id|name, line: the tube's line or pair id}] (1…1000, all o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.52.0](../../0.52.0/commands/frame.remove_member.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/frame.remove_member.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/frame.remove_member.md) | unchanged | unchanged |
 | 0.48.1 (current) | added | not compared |
