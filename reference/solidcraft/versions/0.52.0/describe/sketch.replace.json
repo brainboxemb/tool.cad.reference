@@ -1,0 +1,132 @@
+[
+  {
+    "id": "sketch.replace",
+    "input": {
+      "$defs": {
+        "SketchRef": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Replace the contents of a sketch with a copy of another sketch's, in one undo step. The sketch\nkeeps its plane, its place in the timeline and the features built on it. Its new curves and\npoints get new ids, so a feature that names an old curve or point (such as an extrude side\nface `<Extrude>:side:l6`) must be reselected, unless `keep_ids` is true.",
+      "properties": {
+        "file": {
+          "default": null,
+          "description": "A design file `from` is in (default: this design).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/SketchRef",
+          "description": "The sketch whose curves, points, constraints, dimensions and texts take its place."
+        },
+        "keep_ids": {
+          "default": false,
+          "description": "Give the new curves and points the ids they have in `from` (default: new ids, so nothing\nthat named the old contents finds a new, unrelated curve). Use it to bring an edited copy\nof the same sketch back, so the features built on its curves still find them.",
+          "type": "boolean"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch to replace (default: the one being edited)."
+        }
+      },
+      "required": [
+        "from"
+      ],
+      "title": "ReplaceParams",
+      "type": "object"
+    },
+    "label": "Replace Sketch",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.replace` returns.",
+      "properties": {
+        "constraints": {
+          "description": "Its new constraints' and dimensions' ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "description": "The sketch's new curves' ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "file": {
+          "description": "The design file it is in, when not this design.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "from": {
+          "description": "The sketch the contents came from.",
+          "type": "string"
+        },
+        "ids": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Each curve and point id of `from` with the id its copy has in this sketch.",
+          "type": "object"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "points": {
+          "description": "Its new lone points' ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        },
+        "sketch_id": {
+          "description": "The replaced sketch's feature id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sketch_id",
+        "from",
+        "curves",
+        "points",
+        "constraints",
+        "ids",
+        "sketch"
+      ],
+      "title": "Replaced",
+      "type": "object"
+    },
+    "params": "sketch?: the sketch to replace (default: the active sketch); from: the sketch whose contents take its place (id or name); file?: a design file `from` is in (default: this design); keep_ids?: true gives the new curves and points `from`'s ids (default false: new ids, so a feature that names an old curve or point, such as an extrude side face `<Extrude>:side:l6`, must be reselected). The sketch keeps its plane, place in the timeline and the features built on it; its curves, points, constraints, dimensions and texts become a copy of `from`'s, at the same sketch coordinates (one undo step). `ids` maps each of `from`'s curve and point ids to the id it has now"
+  }
+]

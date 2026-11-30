@@ -47,14 +47,18 @@ def release_overview(backend, versions, categories, *, prefix=""):
             counts = {group["name"]: group["count"] for group in categories[version]}
             old = item.get("native_compared_to")
             # Link to the catalog, which exposes the existing exact native diff and category totals.
-            comparison = (link(f"From {old}", f"{prefix}{version}/_index.md")
-                          if old else "Baseline" if version == first else "Not compared")
+            if old:
+                totals = {key: sum(delta[key] for delta in item["native_changes"].values())
+                          for key in ("added", "removed", "changed")}
+                comparison = link(f"{old}: {comparison_label(totals)}", f"{prefix}{version}/_index.md")
+            else:
+                comparison = "Baseline" if version == first else "Not compared"
             rows.append((
                 link(version, f"{prefix}{version}/_index.md"),
                 f"{counts['commands']} / {manifest['command_schema_count']}",
                 str(counts["queries"]), str(counts["features"]), str(counts["tools"]), comparison,
             ))
-        note = "Native headless MCP coverage; baseline means no earlier captured release."
+        note = "Native headless MCP coverage; changes count commands, queries, features and MCP tools together, including documentation changes. Baseline means no earlier captured release."
     else:
         raise ValueError(f"Unknown reference backend: {backend}")
     return [*table(headers, rows), note, ""]

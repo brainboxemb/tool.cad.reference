@@ -1,0 +1,169 @@
+[
+  {
+    "id": "sheet.rule_library",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The standard library of sheet metal materials and gauges, each value with its sources.",
+      "properties": {
+        "material": {
+          "description": "Only this material's gauges (ignoring case). Default: every material.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "RuleLibraryParams",
+      "type": "object"
+    },
+    "label": "Sheet Metal Standard Library",
+    "output": {
+      "$defs": {
+        "LibraryRule": {
+          "description": "One material in one gauge: the rule `sheet.manage_rules` makes from `material` and `gauge`.",
+          "properties": {
+            "chart": {
+              "description": "Whose gauge chart `gauge` is from.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "gauge": {
+              "type": "string"
+            },
+            "hardness": {
+              "description": "The column of the generic K-factor chart the material reads: soft, medium or hard.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "material": {
+              "type": "string"
+            },
+            "min_bend_radius": {
+              "description": "The material's published minimum inside radius at this thickness (an expression, and in\nmillimetres), when there is one. The working radius is the tooling's.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "min_bend_radius_mm": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "sources": {
+              "description": "Ids of the sources of these values.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "thickness": {
+              "description": "The thickness as the rule takes it, and in millimetres.",
+              "type": "string"
+            },
+            "thickness_mm": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "name",
+            "material",
+            "gauge",
+            "chart",
+            "thickness",
+            "thickness_mm",
+            "hardness",
+            "min_bend_radius",
+            "min_bend_radius_mm",
+            "sources"
+          ],
+          "type": "object"
+        },
+        "LibrarySource": {
+          "description": "A source of the library's values.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "url"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "The library and where its values come from.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "materials": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/LibraryRule"
+          },
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/LibrarySource"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "note",
+        "materials",
+        "sources",
+        "rules"
+      ],
+      "title": "RuleLibraryResult",
+      "type": "object"
+    },
+    "params": "material? \u2192 the standard library: common materials in standard gauges, each with its thickness (expression and mm), the gauge's chart, the material's hardness for the generic K-factor chart, its published minimum inside radius where there is one, and the ids of the published tables they come from (sources). The working radius is the tooling's. sheet.manage_rules {name, material, gauge} makes a rule of one"
+  }
+]

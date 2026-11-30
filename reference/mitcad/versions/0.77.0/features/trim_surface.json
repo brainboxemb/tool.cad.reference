@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"trim_surface\", \"body\": \"F3.b0\", \"tool\": \"F4\", \"offset\": 2, \"extend\": true,\n \"keep\": [[50, -1, 4]]}\n{\"type\": \"trim_surface\", \"body\": \"F3.b0\", \"tool\": {\"sketch\": \"F5\", \"curves\": [\"c1\", \"c4\"]},\n \"direction\": [0, 0, 1], \"keep\": [[10, 5, 0]]}",
+    "feature": "trim_surface",
+    "path": "Surface modelling > trim_surface",
+    "permitted": true,
+    "section": "trim_surface",
+    "text": "### trim_surface\n\n```json\n{\"type\": \"trim_surface\", \"body\": \"F3.b0\", \"tool\": \"F4\", \"offset\": 2, \"extend\": true,\n \"keep\": [[50, -1, 4]]}\n{\"type\": \"trim_surface\", \"body\": \"F3.b0\", \"tool\": {\"sketch\": \"F5\", \"curves\": [\"c1\", \"c4\"]},\n \"direction\": [0, 0, 1], \"keep\": [[10, 5, 0]]}\n```\n\nA surface body cut by `tool` and only the pieces kept that the `keep`\npoints (mm, the component's coordinates; at least one) pick, the piece\nnearest each. The tool is `split_face`'s\n([Face features](commands.md#face-features-shell-draft-offset_face-delete_face-replace_face-split_body-split_face)):\na plane (moved `offset` along its normal), a face of any body (continued along its\nsurface with `extend`, the default), a body, or sketch curves, open or\nclosed, swept both ways along `direction` (the sketch's normal when left\nout). Pieces are the faces cut apart and joined again where their edges\nmeet away from the tool. The body keeps its id and its faces their names\n(`#k` for the pieces of one face). Refused: a solid (`Split Body divides\nsolids`), the body as its own tool, no keep point; the kernel fails a\ntool that does not cut the surface apart.\n",
+    "truncated": false
+  }
+]
