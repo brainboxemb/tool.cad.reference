@@ -76,12 +76,25 @@ def verify(site, out):
                             diff = rows.first.locator('a[href$="/0.50.0/changes.html"]').first
                             assert diff.evaluate("(e) => e.href") == href
                             assert page.request.get(href).ok
+                            if route:
+                                explanation = page.get_by_role("heading", name="Where does this information come from?")
+                                assert explanation.count() == 1
+                                assert page.locator('.reference-markdown a[href="https://docs.solidcraft.io/reference/commands.html"]').count() == 1
+                                assert page.locator(".reference-markdown pre").filter(has_text="engine.describe").count() >= 1
+                                explanation.scroll_into_view_if_needed()
+                                page.screenshot(path=str(out / f"{size}-{scope}-solidcraft-sources.png"), animations="disabled")
                             if not lane and not route:
                                 check_palette("family-home")
                         visit(lane + "mitcad/", scope + "-mitcad-overview")
                         native = page.locator(".release-table tbody tr").first
                         assert "345 / 343" in native.inner_text()
                         assert "Baseline" in native.inner_text()
+                        explanation = page.get_by_role("heading", name="Where does this information come from?")
+                        assert explanation.count() == 1
+                        assert page.locator('.reference-markdown a[href="https://github.com/mitcad/Mitcad/blob/main/docs/mcp.md"]').count() == 1
+                        assert "mitcad://reference/commands" in page.locator(".reference-markdown").inner_text()
+                        explanation.scroll_into_view_if_needed()
+                        page.screenshot(path=str(out / f"{size}-{scope}-mitcad-sources.png"), animations="disabled")
                     visit("solidcraft/0.50.0/?namespace=appearance", "appearance-catalog")
                     page.locator("#filter").fill("appearance.assign")
                     appearance = page.locator(".command:visible").filter(has=page.locator('a[href$="/commands/appearance.assign.html"]'))
