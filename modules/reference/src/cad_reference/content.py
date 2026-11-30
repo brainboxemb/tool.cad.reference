@@ -242,7 +242,40 @@ def mitcad_content(out, content, item):
     return [{"name": category, "count": len(names)} for category, names in sorted(index.items())]
 
 
-def generate_content(out):
+def research_pages(source, out, content, backend, releases):
+    """Publish version-prefixed research notes using the existing Markdown renderer."""
+    links = []
+    for path in sorted((source / backend / "research").glob("*.md")):
+        match = re.fullmatch(r"([0-9]+\.[0-9]+\.[0-9]+)-[a-z0-9-]+\.md", path.name)
+        if not match:
+            continue
+        version = match.group(1)
+        if version not in releases:
+            raise ValueError(f"Research version has no reference catalog: {path}")
+        heading, _, body = path.read_text(encoding="utf-8").partition("\n")
+        if not heading.startswith("# "):
+            raise ValueError(f"Research note needs a title: {path}")
+        relative = Path(backend) / "research" / path.name
+
+        def evidence_link(match):
+            target = Path(backend) / match.group(1)
+            if ".." in target.parts or not (out / target).is_file():
+                raise ValueError(f"Missing or invalid research evidence: {target}")
+            return "](" + native_link(relative, target) + ")"
+
+        # Rebase source-relative version links; keep all prose and other links.
+        body = re.sub(r"\]\(\.\./versions/([a-zA-Z0-9_./-]+)\)", evidence_link, body)
+        write_page(content, relative, heading[2:], body.splitlines(),
+                   referenceBackend=backend, referenceVersion=version, referenceKind="research")
+        links.append("- " + link(heading[2:], "research/" + path.name))
+    if not links:
+        return []
+    return ["## Engineering reference", "",
+            "Version-scoped research notes. Read each note's scope and limitations; "
+            "native API declarations are not runtime verification.", "", *links, ""]
+
+
+def generate_content(out, source):
     index = read(out / "index.json")
     content = out / "content"
     navigation = {}
@@ -262,7 +295,8 @@ def generate_content(out):
             releases.append(version)
         navigation[backend] = {"versions": releases, "categories": categories}
         write_page(content, Path(backend) / "_index.md", title(backend),
-                   release_overview(backend, versions, categories) + source_notes(backend), referenceKind="overview")
+                   release_overview(backend, versions, categories) + research_pages(source, out, content, backend, releases)
+                   + source_notes(backend), referenceKind="overview")
         home.extend(["## " + link(title(backend), f"{backend}/_index.md"), "",
                      *release_overview(backend, versions, categories, prefix=f"{backend}/")])
     write_page(content, Path("_index.md"), "CAD reference", home, referenceKind="overview")
