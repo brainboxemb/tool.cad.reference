@@ -14,6 +14,8 @@
 
 Add a construction plane parallel to \`base\`: \`offset\` away along its normal, or through a point.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` base ` | [` PlaneOrFace `](#input-json-schema-type-planeorface) | Yes | The plane it is parallel to. |  |
@@ -707,6 +709,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

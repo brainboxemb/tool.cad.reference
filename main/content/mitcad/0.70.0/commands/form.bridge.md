@@ -20,6 +20,8 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Joins two openings, or two runs of open edges of as many edges each, with a strip of quads. On a symmetric cage the mirror image is bridged too. Result: faces, vertices (the new ones), closed; undo step Bridge in \<Form\>. Its reference: model\_reference \{"command": "form.bridge"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "form.bridge" ` | Yes |  |  |

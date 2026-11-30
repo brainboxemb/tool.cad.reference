@@ -14,6 +14,8 @@
 
 Make two points coincident, put a point on a curve or a sketch axis, join the closest ends of two lines, or put one circle or arc on another (concentric and equal).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` CoincidentOperand `](#input-json-schema-type-coincidentoperand) | Yes | A point, a curve or axis (\`x\` / \`y\`: the sketch's own axes, unless a curve has that id; an axis becomes a linked construction line on it, reported in \`created\`), a line's middle \`\{midpoint: line\_id\}\` or a model edge or vertex. |  |
@@ -216,6 +218,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.constraint.coincident\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

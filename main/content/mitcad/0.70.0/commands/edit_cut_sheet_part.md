@@ -20,6 +20,8 @@ Cut sheets
 
 Moves, turns or reorients a part; what is given changes. Its reference: model\_reference \{"command": "edit\_cut\_sheet\_part"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_cut_sheet_part" ` | Yes |  |  |

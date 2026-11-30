@@ -14,6 +14,8 @@
 
 Regrade Linear Master (\`render.result.regrade\`).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` presentation ` | [` RenderPresentation `](#input-json-schema-type-renderpresentation) | Yes |  |  |
@@ -249,6 +251,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 A render job's status: what Render Progress gives for a job, and what Cancel Render and Regrade Linear Master return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

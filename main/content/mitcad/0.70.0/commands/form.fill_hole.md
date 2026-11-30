@@ -20,6 +20,8 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Fills the opening a boundary edge of the cage lies on, so that the cage closes there: one face, or with quads and an even number of edges round it a grid of quads. On a symmetric cage the mirrored opening is filled too; an opening across the symmetry plane is refused. Result: faces, vertices (the new ones), closed; undo step Fill Hole in \<Form\>. Its reference: model\_reference \{"command": "form.fill\_hole"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "form.fill_hole" ` | Yes |  |  |

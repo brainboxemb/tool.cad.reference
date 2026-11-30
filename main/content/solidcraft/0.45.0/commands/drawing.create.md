@@ -14,6 +14,8 @@
 
 Make a drawing of the design from a template, with ids of its own, and open it.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` first_sheet_name ` | ` string ` | No | The first sheet's name, overriding the template's name when supplied. |  |

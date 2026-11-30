@@ -20,6 +20,8 @@ Measurement objects
 
 Changes what a measurement shows of its picks. Its reference: model\_reference \{"command": "set\_measurement\_kind"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_measurement_kind" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 Fill the closed profiles of a sketch with cells of one shape and cut them out of the bodies: vents, speaker grilles, weight-saving pockets. A profile's outer loop is the field to fill; a loop inside it is a keep-out that no cell crosses. The cells are cut in one operation, a few hundred at most (the command help names the limit); a sheet metal body is refused (use \`sheet.perforate\`). The faces cut have no stable names yet.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` size ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | A cell's inscribed diameter, at least 0.001 mm. |  |
@@ -863,6 +865,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

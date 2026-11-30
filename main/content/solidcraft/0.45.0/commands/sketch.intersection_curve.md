@@ -14,6 +14,8 @@
 
 Add where two pieces of model geometry meet to the active sketch, as a linked 3D curve. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` IntersectionSideA `](#input-json-schema-type-intersectionsidea) | Yes | The first side: a body, a face or a curve of another sketch. |  |
@@ -242,6 +244,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isoparametric\_curve\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

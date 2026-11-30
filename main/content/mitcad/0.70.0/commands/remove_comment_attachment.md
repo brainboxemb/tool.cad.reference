@@ -20,6 +20,8 @@ Comments
 
 Removes an image from a comment or one of its replies; its id is not given again. Its reference: model\_reference \{"command": "remove\_comment\_attachment"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "remove_comment_attachment" ` | Yes |  |  |

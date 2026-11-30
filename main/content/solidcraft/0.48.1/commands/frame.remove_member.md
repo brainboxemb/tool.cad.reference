@@ -14,6 +14,8 @@
 
 Take tubes out of a Frame Member, as one undo step: a pair goes from its \`pairs\`, a sketch line from its \`lines\` (the line stays in its sketch). Taking out its last tube deletes the Frame Member. Returns the edited feature, or \`\{deleted\}\` with the deleted feature's name.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` members ` | [` RemovedMembers `](#input-json-schema-type-removedmembers) | Yes | The tubes to take out. |  |

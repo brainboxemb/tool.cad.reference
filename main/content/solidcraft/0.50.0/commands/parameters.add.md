@@ -14,6 +14,8 @@
 
 Add a user parameter: a named number with a unit, or a named text. Features, sketches and other parameters can use it by name. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The new parameter's name: a letter or \`\_\`, then letters, digits or \`\_\`; not a unit's, function's or constant's name, nor another parameter's. | minLength: ` 1 ` |
@@ -121,6 +123,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`parameters.add\` returns: the new parameter.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

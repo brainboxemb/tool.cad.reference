@@ -20,6 +20,8 @@ Flex \> Commands
 
 Adds a node to a Flex item, at an end or between two nodes. Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model\_reference \{"section": "Flex (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.add\_node"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | ` array ` of (` number `) | Yes | Where the node goes, \[x, y, z\] in mm | minItems: ` 3 `; maxItems: ` 3 ` |

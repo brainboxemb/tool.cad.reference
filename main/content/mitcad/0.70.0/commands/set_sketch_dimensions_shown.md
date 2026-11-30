@@ -20,6 +20,8 @@ Show Dimensions of a sketch
 
 Show Dimensions of a sketch: its dimensions drawn while it is shown and not edited. Its reference: model\_reference \{"command": "set\_sketch\_dimensions\_shown"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_sketch_dimensions_shown" ` | Yes |  |  |

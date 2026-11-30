@@ -14,6 +14,8 @@
 
 Press Pull a face or round edges. A flat face moves along its normal: a positive distance joins material outward, a negative one cuts inward. A curved face offsets. A fillet's or chamfer's face changes that feature's size by the distance. Edges are rounded with the distance as the radius. \`edges\` is read before \`face\`. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | Yes | How far the face moves, positive outward; the radius for \`edges\`. |  |

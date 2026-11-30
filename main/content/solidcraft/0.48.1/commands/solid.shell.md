@@ -14,6 +14,8 @@
 
 Hollow a solid into walls of a thickness, opening the faces picked (none: a closed hollow body). One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` faces ` | ` array<not specified> ` \| [` FaceRefs `](#input-json-schema-type-facerefs) | Yes | The faces to open, 1 to 1000 points or face names; or an empty list for a closed hollow body, its void sealed inside. |  |
@@ -309,6 +311,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

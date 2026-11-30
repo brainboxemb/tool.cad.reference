@@ -14,6 +14,8 @@
 
 Put an image on a planar face of the model, like a sticker, kept in the design. Give the image as \`path\` or as base64 \`data\`; only PNG and JPEG are taken, up to 16 MiB. The image goes into the active component. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` face ` | [` DecalFace `](#input-json-schema-type-decalface) | Yes | The face: a point \[x, y, z\] in mm on a planar face, where the image is centred, or a picked face as \`sketch.create\`'s \`plane\` takes it: \`\{face: \[x, y, z\], body?, index?, path?, fixed?\}\` (\`body\` and \`index\` go together). |  |
@@ -377,6 +379,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`canvas.insert\` and \`canvas.decal\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

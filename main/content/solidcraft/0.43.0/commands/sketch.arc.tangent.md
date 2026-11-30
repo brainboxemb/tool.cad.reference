@@ -14,6 +14,8 @@
 
 Draw an arc that leaves the end of a line, arc or spline tangent to it, and ends at \`end\`, held by a tangent constraint.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` end ` | [` ArcEnd `](#input-json-schema-type-arcend) | Yes | Where it ends. |  |
@@ -253,6 +255,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

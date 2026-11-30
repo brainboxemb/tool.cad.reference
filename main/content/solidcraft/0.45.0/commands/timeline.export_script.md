@@ -14,6 +14,8 @@
 
 Write the design's history as a command script that rebuilds it (\`solidcraft-cli eval\` and \`run\` replay it): one step per setting and feature, and a list of what the script leaves out. A design with components or joints is refused for now. The design is not changed.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string \| null ` | No | A file to write the script to, as JSON. Default: none, the script is only returned. |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`timeline.export\_script\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

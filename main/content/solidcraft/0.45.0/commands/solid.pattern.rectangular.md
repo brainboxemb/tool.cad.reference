@@ -14,6 +14,8 @@
 
 Copy features, bodies or components in a row, or a grid with a second direction. Give one of \`features\`, \`bodies\` or \`components\`. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` count1 ` | [` NumberExpr `](#input-json-schema-type-numberexpr) | Yes | How many along the first direction, the original included: a whole number or an expression that gives one. |  |

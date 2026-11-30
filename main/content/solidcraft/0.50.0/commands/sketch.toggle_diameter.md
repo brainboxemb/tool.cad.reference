@@ -14,6 +14,8 @@
 
 Switch a circle's or an arc's dimension between its radius and its diameter, or a distance from a construction line, centreline or axis between the distance and the diameter (twice it).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` constraint ` | ` string ` | Yes | The radius, diameter or distance dimension's constraint id. |  |
@@ -77,6 +79,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.toggle\_diameter\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

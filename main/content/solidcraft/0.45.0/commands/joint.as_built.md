@@ -14,6 +14,8 @@
 
 Add a joint between two occurrences that stay where they are: its frame is a joint origin (\`at\`, default b's origin), and the joint starts with the origins coinciding as they are. An origin on a or b is kept on its face or hole there, so the joint follows it as the design changes. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | Occurrence a, by id or name; it stays where it is. |  |
@@ -659,6 +661,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint is added.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

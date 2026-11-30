@@ -14,6 +14,8 @@
 
 Copy features or bodies across a plane: the features replayed mirrored, or the bodies copied mirrored, each copy a body of its own unless \`combine\` joins it to its original. Give \`features\` or \`bodies\`: a call with neither is the handler's to refuse, with its message. Whether each name exists is the handler's to check.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` plane ` | [` Plane `](#input-json-schema-type-plane) | Yes | The plane to mirror across. The mirror follows a construction plane, and an explicit plane's origin given as length expressions. |  |
@@ -412,6 +414,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Move or copy bodies, rotating about an origin before translating, in world coordinates.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` about ` | [` GeoRef `](#input-json-schema-type-georef) | No | The edge or round face of the model the turn was picked on, \`\{edge\|face: \[x,y,z\], body?\}\`: the move keeps turning about it where it is, when an earlier step moves the body (#17974). \`axis\` and \`origin\` give the line where it is now and the turn's sense. |  |

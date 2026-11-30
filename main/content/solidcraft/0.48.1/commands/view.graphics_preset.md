@@ -14,6 +14,8 @@
 
 \`view.graphics\_preset\`: one preset for ambient occlusion, tessellation and supersampling. Quality: ambient occlusion on, Fine, adaptive 2x supersampling. Performance: no ambient occlusion, Normal, no supersampling. MSAA stays independent. A display setting the app keeps; the design is not changed.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` preset ` | [` GraphicsPreset `](#input-json-schema-type-graphicspreset) | Yes | \`performance\` or \`quality\`. |  |
@@ -64,6 +66,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.graphics\_preset\` returns: the preset and the settings it stands for.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

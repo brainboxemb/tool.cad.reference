@@ -16,6 +16,8 @@ Look up the model API reference: commands, queries, feature definitions, values 
 
 ## MCP inputSchema
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` command ` | ` string ` | No | A command's name (its cmd), e.g. "add\_feature" or "sketch.add\_line": its entry, and its JSON Schema where one exists | minLength: ` 1 `; maxLength: ` 1024 ` |

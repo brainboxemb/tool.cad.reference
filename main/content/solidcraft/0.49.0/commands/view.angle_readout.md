@@ -14,6 +14,8 @@
 
 Show or hide the View angles readout under the orientation gizmo (#6032): the view's pitch, yaw and roll in degrees (the angles of \`view.apply\`'s camera, which takes them in radians) and Ortho or Persp for the projection. A display setting the app keeps: not saved with the design, not an undo step, and it never opens a dialog.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes | True shows the readout, false hides it. |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.angle\_readout\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

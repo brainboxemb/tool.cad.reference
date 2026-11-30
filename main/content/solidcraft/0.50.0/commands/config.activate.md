@@ -14,6 +14,8 @@
 
 Switch to a configuration row: its parameter values, suppressions, materials and appearances are set, and its rules run. Refused, with nothing changed, when a feature that builds now would fail in it.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` row ` | [` RowRef `](#input-json-schema-type-rowref) | Yes | The row, by name or by id. |  |
@@ -70,6 +72,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`config.activate\` and \`config.preview\` return: the table after the switch, and what the switch did.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Draw an axis-aligned rectangle from its centre and one corner, with construction diagonals that hold the centre.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` center ` | [` CornerOrSnap `](#input-json-schema-type-cornerorsnap) | Yes | The centre. A coordinate typed as an expression holds the centre where the parameters put it; a snap holds it on the curve, midpoint, crossing or model vertex it names. |  |
@@ -292,6 +294,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.rectangle.two\_point\` and \`sketch.rectangle.center\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

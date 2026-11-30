@@ -20,6 +20,8 @@ Gravity \> Commands
 
 Takes the design's direction of gravity away; an item that hangs is let go (put back as it was). Result: as the gravity query. model\_reference \{"section": "Gravity (mitcad#1713)"\}. Its reference: model\_reference \{"command": "gravity.clear"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "gravity.clear" ` | Yes |  |  |

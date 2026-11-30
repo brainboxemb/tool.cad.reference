@@ -14,6 +14,8 @@
 
 Copy an HDR file's bytes into the design and save a render setup that lights the product with them, in one undo step. The design keeps the bytes, so the setup still renders when the file is gone. No render device is needed.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
@@ -138,6 +140,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.settings.capture\_hdr\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

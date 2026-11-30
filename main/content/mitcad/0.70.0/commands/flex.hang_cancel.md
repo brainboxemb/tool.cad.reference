@@ -20,6 +20,8 @@ Hanging cables
 
 Ends the hanging session and puts the item back as it was; the design does not change. Result: cancelled (whether an item hung). model\_reference \{"section": "Hanging cables (mitcad#1713)"\}. Its reference: model\_reference \{"command": "flex.hang\_cancel"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "flex.hang_cancel" ` | Yes |  |  |

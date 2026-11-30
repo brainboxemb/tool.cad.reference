@@ -14,6 +14,8 @@
 
 Point a link of the sketch being edited at a new source. Its curves and points keep their ids, and the constraints on them, where the new geometry has the same shape.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` link ` | [` RepairLinkId `](#input-json-schema-type-repairlinkid) | Yes | The link to repair. |  |
@@ -74,6 +76,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.repair\_link\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

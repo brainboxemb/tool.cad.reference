@@ -14,6 +14,8 @@
 
 Fit lines and arcs to the section of a mesh or solid body with the sketch plane, and add them to the active sketch as normal (unlinked) geometry. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | [` BodyName `](#input-json-schema-type-bodyname) | Yes | The body to cut with the sketch plane. |  |
@@ -60,6 +62,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.fit\_curves\_to\_section\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

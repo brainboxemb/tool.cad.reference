@@ -14,6 +14,8 @@
 
 What \`drawing.view.projection\_for\` takes: the parent, and a point by its offset from the parent's centre.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` offset_mm ` | ` array ` of (` number `) | Yes | The point, in paper millimetres from the parent's centre: \`\[dx, dy\]\`, each at most 10000 either way. | minItems: ` 2 `; maxItems: ` 2 ` |
@@ -76,6 +78,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`drawing.view.projection\_for\` returns: the view \`drawing.view.projected\` would make there.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ The sketch's axes and origin as entities
 
 The sketch's own axis or origin as an entity: the one there is, or a new one. Its reference: model\_reference \{"command": "sketch.axis"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` axis ` | ` string ` | Yes | Which | enum: ` ["x", "y", "origin"] ` |

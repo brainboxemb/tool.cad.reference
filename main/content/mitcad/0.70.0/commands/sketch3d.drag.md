@@ -20,6 +20,8 @@ Commands · headless MCP
 
 Pulls points and spline end tangents toward targets as far as the relations allow. Its reference: model\_reference \{"command": "sketch3d.drag"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.drag" ` | Yes |  |  |

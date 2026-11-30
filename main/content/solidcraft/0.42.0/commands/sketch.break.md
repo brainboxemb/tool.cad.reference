@@ -14,6 +14,8 @@
 
 Split a curve in two or more, at the places other curves cross it (\`at\`) or at given positions (\`points\`). At a point where the curve ends and another curve meets, the curve gets its own end there and the two are no longer joined. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The curve to break, by id. |  |
@@ -163,6 +165,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.break\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

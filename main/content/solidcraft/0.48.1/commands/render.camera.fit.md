@@ -14,6 +14,8 @@
 
 Fit the camera in the view to the visible product, keeping its direction: for a picture taller than wide it moves back, so the picture's sides hold the product too.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` aspect ` | ` number ` | No | The picture's width over its height: 0.000001 to 1000000. Default: 1. | default: ` 1.0 `; minimum: ` 1e-06 `; maximum: ` 1000000.0 ` |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.camera.fit\` returns: the fitted camera, now in the view.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

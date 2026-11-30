@@ -20,6 +20,8 @@ Sheet Unfold, Refold and Flat Pattern \> Flat Pattern
 
 Removes a body's Flat Pattern. Its reference: model\_reference \{"command": "remove\_flat\_pattern"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The sheet-metal body (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |

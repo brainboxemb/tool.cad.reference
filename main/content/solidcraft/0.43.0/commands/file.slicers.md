@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`file.slicers\` returns: the slicers found on this machine, known ones in a fixed order (empty in the browser). Pass an entry's \`id\`, its \`name\` or its \`program\` as \`file.send\_to\_slicer\`'s or \`file.save\_mesh\`'s \`slicer\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` slicers ` | ` array ` of ([` SlicerInfo `](#output-json-schema-type-slicerinfo)) | Yes | The slicers installed on this machine. |  |

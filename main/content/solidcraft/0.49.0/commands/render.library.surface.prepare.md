@@ -14,6 +14,8 @@
 
 Prepare a library surface's original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source \`render.library.surface.bind\` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body_index ` | ` integer ` | Yes | The body's place in the render scene, as \`render.library.targets\` gives it, from 0. | minimum: ` 0 `; format: ` "uint" ` |
@@ -143,6 +145,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.surface.prepare\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

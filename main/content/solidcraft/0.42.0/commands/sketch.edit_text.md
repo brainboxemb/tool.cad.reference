@@ -14,6 +14,8 @@
 
 Change texts: one by \`link\` (or \`entity\`, one of its curves) with the keys to change, or several at once by \`edits\`, the design rebuilt once, all or nothing. What is left out stays; a number replaces an expression, and so does moving the text. With \`edits\`, the other keys of the call (but \`live\`) are not read.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` align ` | ` string ` | No | The lines against \`at\`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out. | pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]\|[Cc][Ee][Nn][Tt][Ee][Rr]\|[Cc][Ee][Nn][Tt][Rr][Ee]\|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" ` |

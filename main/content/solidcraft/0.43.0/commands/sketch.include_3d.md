@@ -14,6 +14,8 @@
 
 Include model edges, vertices, and other sketches' curves and points in the active sketch as linked geometry; curves out of the sketch plane are flattened onto it. Takes the references of \`sketch.project\`, and always keeps the link. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` construction ` | ` boolean ` | No | Make the created curves construction geometry (dashed, left out of profiles; they stay linked). Default: the "Project references as construction geometry" preference, off. |  |
@@ -304,6 +306,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

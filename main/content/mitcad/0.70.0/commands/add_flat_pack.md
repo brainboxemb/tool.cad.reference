@@ -20,6 +20,8 @@ Sheet process profiles \> Flat Pack
 
 Turns a box body into the six finger-jointed plates of a laser-cut box (a flat\_pack feature) and lays them out on a new cut sheet, nested, in one undo step (mitcad#1939). Result: uid, bodies, drawing, warnings. Its reference: model\_reference \{"command": "add\_flat\_pack"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The box: a rectangular block along the component's axes (its uid, F2.b0) | pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |

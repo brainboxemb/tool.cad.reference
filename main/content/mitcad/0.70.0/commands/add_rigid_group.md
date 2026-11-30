@@ -20,6 +20,8 @@ Joints \> Commands and queries
 
 Adds a rigid group: occurrences that move as one. Result: uid, name. Its reference: model\_reference \{"command": "add\_rigid\_group"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_rigid_group" ` | Yes |  |  |

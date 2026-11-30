@@ -14,6 +14,8 @@
 
 Make components that are not linked, and build the same bodies as a linked component, more placements of it: each one's history goes and its placements become placements of the linked component. One is refused when its bodies are not the same as the link's. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | One component to replace, by id or name. |  |
@@ -122,6 +124,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.replace\_with\_link\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

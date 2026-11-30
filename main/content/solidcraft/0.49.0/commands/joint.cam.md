@@ -14,6 +14,8 @@
 
 Drive a follower from a cam: the cam's turn sets the follower's travel (a slider, a translating follower) or turn (a revolute, an oscillating one) from the cam's outline, and the follower keeps where it is. The link is read again whenever the design changes.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The cam's joint, a revolute one, by id or name. |  |
@@ -1160,6 +1162,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.cam\` returns: the solve, then the motion link made and the follower's travel.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

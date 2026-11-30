@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 An independent copy of an occurrence's component (Paste New) as a new component with one occurrence. Result: component, occurrence, name. Its reference: model\_reference \{"command": "paste\_new"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "paste_new" ` | Yes |  |  |

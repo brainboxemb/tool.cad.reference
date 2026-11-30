@@ -20,6 +20,8 @@ Sketch commands
 
 Projects anew a linked projection that stopped following its source. Its reference: model\_reference \{"command": "sketch.project\_again"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.project_again" ` | Yes |  |  |

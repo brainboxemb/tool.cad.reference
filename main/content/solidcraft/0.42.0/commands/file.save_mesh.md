@@ -14,6 +14,8 @@
 
 Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is \`format\`, else the extension of \`path\`, else STL. With \`slicer\`, the saved file is then sent to that program. Nothing is added to undo.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | [` MeshPath `](#input-json-schema-type-meshpath) | Yes | The file to write: not blank, fewer than 4096 UTF-8 bytes. |  |
@@ -287,6 +289,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`file.save\_mesh\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

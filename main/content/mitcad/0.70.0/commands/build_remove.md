@@ -20,6 +20,8 @@ BUILD: profile assemblies \> Commands
 
 Removes a placed part and what it adds. Result: removed (components, features, detached, freed), notices. model\_reference \{"section": "BUILD: profile assemblies"\} (its Commands and Placement). Its reference: model\_reference \{"command": "build\_remove"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "build_remove" ` | Yes |  |  |

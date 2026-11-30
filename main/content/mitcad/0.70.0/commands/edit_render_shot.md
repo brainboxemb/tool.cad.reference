@@ -20,6 +20,8 @@ Commands \> Render shots
 
 Changes the given fields of a shot: name renames it, the camera's fields move it (null: the field's default). Result: changed. Its reference: model\_reference \{"command": "edit\_render\_shot"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_render_shot" ` | Yes |  |  |

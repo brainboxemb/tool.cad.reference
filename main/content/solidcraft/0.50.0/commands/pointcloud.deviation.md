@@ -14,6 +14,8 @@
 
 Measure how far each point of a point cloud lies from a body, on the body's exact faces as they are trimmed (their edges and vertices included), never on a mesh. The cloud and the body are measured where they are placed now; nothing in the design changes. Distances are sampled at the points only: they say nothing about parts of the body that no point lies near.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body to measure against, by name. A mesh body is refused: its triangles are not exact faces. |  |
@@ -138,6 +140,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`pointcloud.deviation\` returns. The statistics cover the measured points only, each point counted once (not weighted by area). Each is \`null\` when no point was measured, never 0.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

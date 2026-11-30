@@ -14,6 +14,8 @@
 
 Suppress features (and the joints of the folders given), or bring them back, as one undo step. A suppressed feature is skipped when the design is built. Give at least one of \`feature\`, \`features\` and \`groups\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) \| ` null ` | No | One feature, by id or name. \`null\` is read as absent. |  |
@@ -162,6 +164,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`timeline.suppress\` returns: one feature given alone is named by \`feature\`; folders add \`joints\` and \`groups\`.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

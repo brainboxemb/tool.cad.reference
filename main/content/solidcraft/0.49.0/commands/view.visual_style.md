@@ -14,6 +14,8 @@
 
 \`view.visual\_style\`: how the model is drawn in the viewport. A display setting the window applies; the design and the camera are not changed, and it never opens a dialog.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) | Yes | \`shaded\_with\_edges\`, \`shaded\`, \`wireframe\` or \`shaded\_with\_hidden\_edges\`. |  |
@@ -66,6 +68,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.visual\_style\` returns: the style asked for and the index the window uses for it.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

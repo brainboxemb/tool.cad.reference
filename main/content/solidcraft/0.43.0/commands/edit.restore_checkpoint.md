@@ -14,6 +14,8 @@
 
 Go back to a checkpoint, undo history included; or, with \`forget\`, drop it without going back. Going back uses it up and every later checkpoint with it: take a new one to go back again. Forgetting drops only this one.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` checkpoint ` | [` CheckpointId `](#input-json-schema-type-checkpointid) | Yes | The checkpoint, by the id \`edit.checkpoint\` returned. |  |
@@ -70,6 +72,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`edit.checkpoint\` and \`edit.restore\_checkpoint\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

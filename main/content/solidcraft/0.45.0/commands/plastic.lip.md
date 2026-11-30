@@ -14,6 +14,8 @@
 
 Add a lip or a groove: a band along one edge of a shelled body's rim face, raised for a lip and cut for a groove, so two halves of a case fit together. A lip joins the body and a groove cuts it. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point in mm on the planar rim face of a shelled body, round its opening: \[x, y, z\] or \{"x", "y", "z"\}. |  |
@@ -345,6 +347,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

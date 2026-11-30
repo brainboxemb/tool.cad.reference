@@ -14,6 +14,8 @@
 
 The isoparametric curves of faces, u = const and v = const of each face's surface, cut to its trims; \`faces\` unless \`clear\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` add ` | ` boolean \| null ` | No | Keep the faces already shown. | default: ` null ` |

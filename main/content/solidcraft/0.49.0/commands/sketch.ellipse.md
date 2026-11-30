@@ -14,6 +14,8 @@
 
 Draw an ellipse from its centre, the end of its major axis and its minor radius or a point on its minor side. By default it also gets its major and minor axes as construction lines, held by midpoint, perpendicular and point-on-curve constraints.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` center ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The ellipse's centre, \[x, y\] in mm. A coordinate typed as an expression holds it where the parameters put it. |  |
@@ -251,6 +253,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

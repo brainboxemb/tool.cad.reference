@@ -14,6 +14,8 @@
 
 Move or copy bodies, rotating about an origin before translating, in world coordinates.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) | No | Angle expression; default zero. |  |

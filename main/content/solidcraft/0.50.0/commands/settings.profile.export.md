@@ -14,6 +14,8 @@
 
 \`settings.profile.export\`: a profile's document, written to a file when one is given.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to export. |  |
@@ -79,6 +81,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`settings.profile.export\` returns: the name, and the path when one was given. The app answers with the \`profile\` document too, as its \`params\` text says.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

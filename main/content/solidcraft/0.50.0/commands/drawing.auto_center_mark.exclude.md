@@ -14,6 +14,8 @@ Exclude Automatic Center Mark
 
 ## Input JSON Schema
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` edge ` | [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) | Yes |  |  |
@@ -88,6 +90,8 @@ A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjk
 Required flags describe the current object only. The exact JSON Schema remains authoritative.
 
 ## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

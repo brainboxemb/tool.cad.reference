@@ -14,6 +14,8 @@
 
 List the standard part families, or one family's sizes with their dimensions (mm).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` family ` | ` string \| null ` | No | One family, as the list names it (default: every family). | default: ` null ` |
@@ -46,6 +48,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`parts.library\` returns: every family, or the one asked for.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

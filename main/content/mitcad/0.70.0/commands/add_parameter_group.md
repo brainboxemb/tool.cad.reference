@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Makes a group of user parameters, with the parent groups it lacks; a group may hold no parameter. Result: group (its path). Its reference: model\_reference \{"command": "add\_parameter\_group"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_parameter_group" ` | Yes |  |  |

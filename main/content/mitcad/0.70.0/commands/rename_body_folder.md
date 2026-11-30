@@ -20,6 +20,8 @@ Folders of a component's occurrences
 
 Renames a folder of a component's Bodies folder in the browser: every body of the component in it takes the new name. Refused when another of its folders has the name. Result: folder. Its reference: model\_reference \{"command": "rename\_body\_folder"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_body_folder" ` | Yes |  |  |

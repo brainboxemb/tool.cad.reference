@@ -20,6 +20,8 @@ Design policy
 
 Sets a component's design policy: a preset first, then settings changed (the others stay). Result: component, policy. Its reference: model\_reference \{"command": "set\_policy"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_policy" ` | Yes |  |  |

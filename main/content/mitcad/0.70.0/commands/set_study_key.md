@@ -20,6 +20,8 @@ Motion studies and contact sets
 
 Keys a joint's motion at a step of a study (Add Key). Result: joint, motion, step, value. Its reference: model\_reference \{"command": "set\_study\_key"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_study_key" ` | Yes |  |  |

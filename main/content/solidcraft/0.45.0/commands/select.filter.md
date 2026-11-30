@@ -14,6 +14,8 @@
 
 \`select.filter\`: the pick granularity the window uses. \`mode\` is optional in the type, so the check leaves its refusal to the handler, and required in the schema, because the handler refuses a call without it. The headless engine only echoes the mode; the window keeps it as its own state.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` mode ` | [` SelectMode `](#input-json-schema-type-selectmode) | Yes | How fine a click picks: a whole body, one of its faces, or one placed component. |  |
@@ -79,6 +81,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`select.filter\` returns: the mode it was given.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

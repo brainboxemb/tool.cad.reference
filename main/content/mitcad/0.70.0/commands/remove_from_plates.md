@@ -20,6 +20,8 @@ Print plates
 
 Takes plate items (bodies and occurrences) off their print plates, back to the first plate; a target that is no item is refused (hide a body to keep it off the plates). Its reference: model\_reference \{"command": "remove\_from\_plates"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "remove_from_plates" ` | Yes |  |  |

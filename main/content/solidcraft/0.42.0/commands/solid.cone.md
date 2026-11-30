@@ -14,6 +14,8 @@
 
 Add a cone or truncated cone: the base circle and, \`height\` along \`axis\`, the top circle (a point when its radius is 1e-6 mm or less). Its radii, height and base are within 1e7 mm.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The top's distance from the base along \`axis\`, more than 1e-6 mm either way; a negative height goes the other way. |  |
@@ -408,6 +410,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Keep the Section Analysis on show as a named one of the design (\`inspect.section.save\`). One undo step. A saved section of the same name is replaced.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The name, 1 to 128 characters once surrounding spaces are cut. |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`inspect.section.save\` and \`inspect.section.rename\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

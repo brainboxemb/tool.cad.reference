@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`contact.check\` returns.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` collisions ` | ` array ` of ([` ContactCollision `](#output-json-schema-type-contactcollision)) | Yes | The pairs of occurrences in one contact set whose bodies pass through each other now; none while contact is off. |  |

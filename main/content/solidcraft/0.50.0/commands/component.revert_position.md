@@ -14,6 +14,8 @@
 
 Drop pending occurrence moves, putting the occurrences back where they were captured. Without \`occurrences\`, the joints also go back to the values Capture Position saved, clamped to their limits. One undo step, not a history step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` occurrences ` | [` OccurrenceIds `](#input-json-schema-type-occurrenceids) | No | The occurrences to put back, by id. Default: every one with a pending move. |  |
@@ -65,6 +67,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.revert\_position\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

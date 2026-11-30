@@ -20,6 +20,8 @@ Cut sheets
 
 Renames a cut sheet and changes its material's size. Its reference: model\_reference \{"command": "edit\_cut\_sheet"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_cut_sheet" ` | Yes |  |  |

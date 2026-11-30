@@ -14,6 +14,8 @@
 
 Infer the constraints the sketch's geometry nearly has (coincident points, horizontal and vertical lines, tangent joints), then dimension what is left until it is fully constrained. A constraint that removes no freedom or that the sketch could not solve with is dropped.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` angle_tolerance ` | ` number \| null ` | No | How far a line may be from horizontal or vertical, or a joint from tangent, in degrees (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 1. | default: ` null `; format: ` "double" ` |
@@ -117,6 +119,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the Auto Constrain commands return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

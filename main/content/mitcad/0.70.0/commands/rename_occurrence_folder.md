@@ -20,6 +20,8 @@ Folders of a component's occurrences
 
 Renames a folder of a component's occurrences in the browser: every occurrence in it takes the new name. Refused when another of the component's folders has the name. Result: folder. Its reference: model\_reference \{"command": "rename\_occurrence\_folder"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_occurrence_folder" ` | Yes |  |  |

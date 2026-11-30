@@ -14,6 +14,8 @@
 
 Add a point to a fit point spline, where the curve passes nearest to it, between its neighbours; or make it the spline's new first or last point with \`end\`. The curve still runs through the new point and all its old ones, and the constraints on those stay. Refused for a control point spline, and for an \`end\` joined to other geometry.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Where the curve is to run through the new point: \`\[x, y\]\` or \`\{x, y\}\` in mm. Without \`end\`, the nearest place along the curve; with it, the new end's place. |  |
@@ -128,6 +130,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.spline.insert\_point\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

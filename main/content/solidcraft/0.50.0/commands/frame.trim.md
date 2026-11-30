@@ -14,6 +14,8 @@
 
 Trim or extend frame members to member sides, planes or planar faces.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` members ` | [` Members `](#input-json-schema-type-members) | Yes | Members to rebuild, by body name or \{feature, line\}. Between 1 and 1000 members. |  |
@@ -384,6 +386,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

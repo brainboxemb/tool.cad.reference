@@ -20,6 +20,8 @@ Drawing templates and revisions
 
 Adds a revision to a drawing's revision table. Its reference: model\_reference \{"command": "add\_drawing\_revision"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_drawing_revision" ` | Yes |  |  |

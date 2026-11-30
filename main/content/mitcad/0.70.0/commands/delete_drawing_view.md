@@ -20,6 +20,8 @@ Drawings in the design
 
 Deletes a view with the views that come from it (on a cut sheet: a part). Result: drawing, deleted (the views' ids). Its reference: model\_reference \{"command": "delete\_drawing\_view"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_drawing_view" ` | Yes |  |  |

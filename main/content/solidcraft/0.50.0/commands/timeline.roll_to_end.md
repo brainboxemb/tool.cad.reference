@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`timeline.rollback\` and \`timeline.roll\_to\` return.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` features ` | ` integer ` | Yes | How many features the timeline holds. | minimum: ` 0 `; format: ` "uint" ` |

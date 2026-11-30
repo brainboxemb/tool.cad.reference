@@ -14,6 +14,8 @@
 
 Give bodies, faces or components a look, or clear theirs: a library appearance or a starter recipe by \`appearance\`, or a \`color\`. With neither (or \`color: null\`) the targets' own looks are cleared, so a face follows its body, a body its component and a component its material. One undo step; no dialogs.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. A recipe that needs refraction (the glass ones) is refused. | default: ` null ` |
@@ -369,6 +371,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`appearance.assign\` returns: the targets, and the look they got (\`null\`: cleared).
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

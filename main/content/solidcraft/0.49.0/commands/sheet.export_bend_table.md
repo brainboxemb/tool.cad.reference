@@ -14,6 +14,8 @@
 
 Export a sheet's bend table: a row per bend, in mm and degrees, with the rule and the bend's centre line in flat coordinates. A bend that cut-outs split has a row for each piece.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. | default: ` null ` |

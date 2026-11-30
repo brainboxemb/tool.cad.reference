@@ -14,6 +14,8 @@
 
 Describe one resource of a catalog of the built-in render library: the resource as its source holds it, and what the app can do with it. A described concept is not a preset the app can run.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The resource's exact id, as \`render.library.list\` gives it: 1 to 128 ASCII letters, digits, hyphens or underscores. |  |

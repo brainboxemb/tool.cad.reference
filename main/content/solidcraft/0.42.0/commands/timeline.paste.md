@@ -14,6 +14,8 @@
 
 Paste the copied features as independent copies at the timeline marker: sketches get their own dimension parameters, features their own names, and references inside the copied set point at the copies. Body transfers are left out. One undo step. With \`from\_design\`, only sketch features are pasted, from the snapshot another design's copy left. Every key reads the same either way.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component the copies go into, by id or name. Default: the active one. |  |
@@ -145,6 +147,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`timeline.paste\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

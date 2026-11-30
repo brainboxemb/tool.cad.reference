@@ -14,6 +14,8 @@
 
 Work out the GPU path tracer's fixed sampling budget for a quality profile: the image size, samples, depth and seed it asks for. Nothing is saved, and the design doesn't change. A profile the GPU path tracer can't meet whole is refused, never silently reduced.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` acknowledge_omissions ` | ` boolean ` | Yes | Agree that the budget leaves out what the profile asks for beyond a fixed budget (see \`omitted\` in the reply). Required as true. |  |

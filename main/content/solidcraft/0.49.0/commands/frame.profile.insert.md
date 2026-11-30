@@ -14,6 +14,8 @@
 
 Draw a built-in profile into a sketch as lines and arcs, placed by its anchor and turned about it. A tube's inside is drawn too, so the wall is one profile. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` profile ` | [` ProfileParam `](#input-json-schema-type-profileparam) | Yes | The profile, as \`frame.profile.list\` describes the kinds. |  |
@@ -850,6 +852,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`frame.profile.insert\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

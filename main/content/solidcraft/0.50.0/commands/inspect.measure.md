@@ -14,6 +14,8 @@
 
 How \`inspect.measure\` selects: bodies, or one or two picked items. With \`items\`, \`bodies\` and \`names\_only\` are not read, so the check leaves them alone.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | ` string ` \| ` array ` of (` string `) \| ` null ` | No | The bodies to measure, by name. Default: all. Not read with \`items\`. |  |
@@ -197,6 +199,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`inspect.measure\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

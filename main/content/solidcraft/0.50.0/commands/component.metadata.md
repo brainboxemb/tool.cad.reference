@@ -14,6 +14,8 @@
 
 Read the part properties of a component, or of the design itself (\`0\` or \`root\`): part number, description, revision, bill of materials type, the \`metadata\` object as saved and the free properties.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | ` number \| string ` | Yes | The component, by id or name (0 or "root": the design itself). |  |
@@ -48,6 +50,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.metadata\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 List a page of one catalog of the built-in render library: each resource's id and name, its family, its source's status, and what the app can do with it. Nothing is changed, read from a file or rendered.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` availability ` | ` string \| null ` | No | Which resources: \`all\`, \`usable\` (the app can use them now), \`specification\` (described, not usable) or \`blocked\`. Physical profiles take only \`all\`, \`usable\` or \`null\`; the other catalogs don't take \`null\`. Default: all. | default: ` null `; enum: ` ["all", "usable", "specification", "blocked", null] ` |
@@ -149,6 +151,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.list\` returns: a page of one catalog.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

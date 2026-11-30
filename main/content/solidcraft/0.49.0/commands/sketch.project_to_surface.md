@@ -14,6 +14,8 @@
 
 Project curves of other sketches along the active sketch's normal onto a face of the model, as linked 3D curves. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | [` SurfaceCurves `](#input-json-schema-type-surfacecurves) | Yes | The curves to project: 1 to 500 of \`\{"sketch": id or name, "curve": id\}\`, curves of other sketches. |  |
@@ -151,6 +153,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.project\_to\_surface\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

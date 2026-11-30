@@ -14,6 +14,8 @@
 
 Make a contact set: occurrences whose bodies may touch but not pass through each other while joints move. Contact sets are turned on. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` occurrences ` | [` OccurrenceKeys `](#input-json-schema-type-occurrencekeys) | Yes |  |  |
@@ -77,6 +79,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`contact.create\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

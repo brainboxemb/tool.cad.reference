@@ -14,6 +14,8 @@
 
 Lay structural members along the lines of a frame sketch: one body per line, from its start to its end, its cross-section square to the line. The section is a built-in \`profile\` or the profiles of a \`profile\_sketch\`, one of them. Each member keeps its name when other lines are added or deleted. Returns the feature and the bodies it made.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | Yes | The frame sketch, 2D or 3D, by id or name. |  |
@@ -1275,6 +1277,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Drive one value of a joint from \`from\` toward \`to\` on a copy of the design, and stop at the first contact between the parts checked (bisected to \`refine\`), where a closed loop can't close, or at a limit. Closed loops follow; contact sets don't stop it. The design is not changed unless \`apply\` is true.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` from ` | [` JointValue `](#input-json-schema-type-jointvalue) | Yes | Where the sweep starts. |  |
@@ -223,6 +225,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.sweep\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

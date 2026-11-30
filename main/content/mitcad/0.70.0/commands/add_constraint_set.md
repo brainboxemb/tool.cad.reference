@@ -20,6 +20,8 @@ Assembly constraints
 
 Adds a constraint set: rows that hold occurrences against each other. Result: uid, name, parameters, state, solved. Its reference: model\_reference \{"command": "add\_constraint\_set"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_constraint_set" ` | Yes |  |  |

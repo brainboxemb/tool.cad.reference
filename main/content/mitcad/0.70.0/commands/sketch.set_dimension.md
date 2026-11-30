@@ -20,6 +20,8 @@ Sketch commands
 
 Changes a dimension's value; a driven one becomes driving. Its reference: model\_reference \{"command": "sketch.set\_dimension"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.set_dimension" ` | Yes |  |  |

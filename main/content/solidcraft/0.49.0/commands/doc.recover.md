@@ -14,6 +14,8 @@
 
 Open an autosaved design, replacing the open design, with its file path and as unsaved.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The entry to open: an \`id\` from \`doc.recovery\_list\`. |  |
@@ -72,6 +74,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`doc.recover\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

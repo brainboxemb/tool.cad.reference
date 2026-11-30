@@ -20,6 +20,8 @@ The order of occurrences among their siblings
 
 Moves an occurrence (with \`with\`, several of the same parent, in that order) to a place among the occurrences of its parent: the order the browser and the queries list them in, kept in the design. Nothing is recomputed; placements, joints and the timeline stay. Refused: an index past the end, a parent linked from another file. Result: index. Its reference: model\_reference \{"command": "reorder\_occurrence"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "reorder_occurrence" ` | Yes |  |  |

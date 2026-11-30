@@ -14,6 +14,8 @@
 
 Take the design's current values into a configuration row: each of its cells becomes what the design has now for that column. Only the table's columns are taken; changes to features and parameters the table has no column for are listed, not added. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` row ` | [` RowRef `](#input-json-schema-type-rowref) \| ` null ` | No | The row, by name or id; the active row when left out. |  |
@@ -79,6 +81,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`config.update\_from\_design\` returns: the table after the update, and what it took.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

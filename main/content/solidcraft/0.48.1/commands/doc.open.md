@@ -14,6 +14,8 @@
 
 Open a file as the design: a SolidCraft design (\`.sc\`, or a \`.solidcraft\` design from an earlier release), a \`.dxf\` or \`.svg\` drawing (a new, unsaved design with an XY sketch, with the units and defaults of \`sketch.insert\_dxf\` and \`sketch.insert\_svg\`), a STEP, IGES, FreeCAD, Rhino, 3MF, STL, OBJ or glTF file (a new design holding the file as a component named after it, as \`file.insert\_step\` and \`file.insert\_mesh\` make), or a \`.ply\`, \`.pcd\`, \`.e57\`, \`.xyz\`, \`.pts\` or \`.asc\` point cloud (a new design holding it, as \`pointcloud.insert\` makes). The open design is replaced, unless it is not empty: the window opens the file in a tab of its own then, and with \`new\_tab\` it always does.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | [` OpenPath `](#input-json-schema-type-openpath) | Yes | The file to open; the kind of file is read from its extension. |  |

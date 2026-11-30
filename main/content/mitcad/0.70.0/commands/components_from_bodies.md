@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 Makes a component of each body, the body moved into it. Result: components (feature, component, name each). Its reference: model\_reference \{"command": "components\_from\_bodies"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | ` array ` of (` string `) | Yes | The bodies (body uids, F2.b0) |  |

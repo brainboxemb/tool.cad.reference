@@ -14,6 +14,8 @@
 
 Recognize Sheet Metal (#6748): a body that is sheet metal already (a shell, a plate, an imported part) becomes the rule's sheet with no picks: its surface is the side of \`face\`, or of its largest face; its bends modelled with their radius are bends, its other cylinders and cones rolls, and its sharp edges are cut open but the \`bends\`. A body of walls of more than one thickness is refused. \`new\_rule\` first makes a rule from the body (its thickness and the radius most of its modelled bends have; the rest the active rule's), and the sheet takes it. \`participants\` changes nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body that is sheet metal already. |  |
@@ -335,6 +337,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

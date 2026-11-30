@@ -20,6 +20,8 @@ Commands \> Appearances of faces
 
 Sets the appearance of faces of a body. Its reference: model\_reference \{"command": "set\_face\_appearance"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_face_appearance" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 Remove the piece between the nearest boundaries around the pick. Crossings with other curves and points constrained onto the curve are boundaries. With no boundaries the whole curve goes. Trimming a curve that has offsets, or a piece of an offset's copy, releases the offset into the dimensions that held it (#8074). One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point on the piece to remove, in mm. |  |
@@ -139,6 +141,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.trim\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

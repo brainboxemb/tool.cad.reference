@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Groups a run of features on the timeline. Result: name. Its reference: model\_reference \{"command": "group\_features"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "group_features" ` | Yes |  |  |

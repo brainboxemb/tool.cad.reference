@@ -20,6 +20,8 @@ Measurement objects
 
 Renames a measurement. Its reference: model\_reference \{"command": "rename\_measurement"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_measurement" ` | Yes |  |  |

@@ -20,6 +20,8 @@ Commands \> Render lights
 
 Changes the given fields of a light (null: the field's default). Result: changed. Its reference: model\_reference \{"command": "edit\_render\_light"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_render_light" ` | Yes |  |  |

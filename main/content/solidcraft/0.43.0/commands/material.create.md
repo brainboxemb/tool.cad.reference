@@ -14,6 +14,8 @@
 
 Define a physical material in this design: a name, a density and an optional default look and physical card. Assign it with \`material.assign\`. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` density_g_cm3 ` | [` Density `](#input-json-schema-type-density) | Yes |  |  |
@@ -216,6 +218,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`material.create\` and \`material.edit\` return: the material as the design now defines it.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

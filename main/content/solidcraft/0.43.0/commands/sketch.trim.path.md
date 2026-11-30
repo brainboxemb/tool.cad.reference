@@ -14,6 +14,8 @@
 
 Trim every piece a path drawn across the sketch crosses, as \`sketch.trim\` removes the piece at each crossing, in the order the path crosses them. A piece crossed again after it is gone is not trimmed twice. Projected geometry, infinite lines, offset outputs other than a single line's, and pieces \`sketch.trim\` refuses are passed over (the reply's \`skipped\` says why). One undo step; with \`dry\_run\`, nothing changes.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` points ` | ` array ` of ([` Point2 `](#input-json-schema-type-point2)) | Yes | The path: 2 to 2000 positions in mm. | minItems: ` 2 `; maxItems: ` 2000 ` |
@@ -151,6 +153,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.trim.path\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

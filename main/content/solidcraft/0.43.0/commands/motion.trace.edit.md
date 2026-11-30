@@ -14,6 +14,8 @@
 
 Change a kept associative trace's motion or sample count, or detach it, in one undo step. \`study\` or \`joint\` replaces the motion; \`from\`, \`to\` and \`index\` alone change a joint motion's.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` sketch ` | ` number \| string ` | Yes | The sketch Keep Motion Trace made, by id (a number) or name, which must still have its associative trace. |  |
@@ -138,6 +140,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`motion.trace.edit\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

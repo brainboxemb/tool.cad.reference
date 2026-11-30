@@ -14,6 +14,8 @@
 
 Draw a motion as an animation, frame by frame with the headless renderer: a motion study played (\`study\`), one joint driven from \`from\` to \`to\` (\`joint\`), or an exploded view coming apart (\`view\`, and back together with \`back\`). Written as an animated GIF, or as a folder of PNG frames. The design is not changed, nor its placements.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | A .gif file, or a folder for the PNG frames (frame-0001.png, frame-0002.png, …), made where missing; frames of an earlier export there are removed first. Not one .png file. At most 4096 bytes (the schema counts characters), with no control characters. | minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
@@ -250,6 +252,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`motion.export\_animation\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

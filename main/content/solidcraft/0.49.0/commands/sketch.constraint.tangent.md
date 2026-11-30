@@ -14,6 +14,8 @@
 
 Make two curves, a curve and a sketch axis, or a curve's end point and another curve, tangent. Two different curves are needed.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | A curve's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`), or a model edge, or the end point of a line or an arc (such as \`l1.end\`): that end then lies on the other curve, and its curve is tangent there (\`constraints\` lists both). |  |
@@ -203,6 +205,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.constraint.tangent\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

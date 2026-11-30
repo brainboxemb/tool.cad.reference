@@ -14,6 +14,8 @@
 
 Create or edit a sheet metal rule, activate it, or delete it. Expressions may use design parameters; \`Thickness\` inside a rule's other expressions is that rule's thickness. The handler evaluates dimensions and ranges against the design after checking the contract.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | [` SheetRuleName `](#input-json-schema-type-sheetrulename) | Yes | The rule's name (trimmed, nonempty, at most 128 bytes). A new rule inherits the active rule's fields; an existing rule keeps fields not given here. |  |

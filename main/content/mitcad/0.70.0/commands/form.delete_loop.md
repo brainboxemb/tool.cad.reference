@@ -20,6 +20,8 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Deletes the edge loop through an edge. Result: removed\_vertices, removed\_faces. Its reference: model\_reference \{"command": "form.delete\_loop"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "form.delete_loop" ` | Yes |  |  |

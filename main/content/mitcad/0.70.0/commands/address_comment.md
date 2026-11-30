@@ -20,6 +20,8 @@ Comments
 
 Marks an open comment addressed, saying what was done; put it in the same model\_command array as the change. Resolving is left to the user. Its reference: model\_reference \{"command": "address\_comment"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "address_comment" ` | Yes |  |  |

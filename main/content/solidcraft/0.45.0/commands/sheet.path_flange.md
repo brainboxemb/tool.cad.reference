@@ -14,6 +14,8 @@
 
 Add a path flange: flanges along an open chain of sketch lines drawn on a plane across a sheet edge, from the edge out. Each line is one flange as long as the line (to the outer face from the virtual sharp) and each corner one bend, turning the way the lines turn. One feature, one body. \`participants\` changes nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The path's lines: 1 to 64 lines of \`sketch\`, by id, in one open chain, in any order. Arcs are refused. |  |
@@ -256,6 +258,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Move the history marker: the features after it are not built, as if rolled back, and the selection is cleared. Give \`position\`, the number of features to keep active (or "end"), or \`feature\` to put the marker right after one. \`timeline.roll\_to\` does the same.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | Put the marker right after this feature, by id or name. When given, \`position\` is ignored; \`null\` is refused. |  |
@@ -100,6 +102,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`timeline.rollback\` and \`timeline.roll\_to\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

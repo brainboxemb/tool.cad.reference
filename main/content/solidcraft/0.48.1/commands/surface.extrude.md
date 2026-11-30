@@ -14,6 +14,8 @@
 
 Extrude a sketch's curves or profiles into a surface body: walls only, no caps. The extent keys \`solid.extrude\` has beyond these (\`through\_all\`, \`extent\`, \`taper\`, \`corner\`, \`to\`, \`to\_offset\` and \`from\`) are left out: a surface extrude refuses the first ones as "not supported yet" and does nothing with the others.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far: the length one way; with \`direction: symmetric\`, the total (per side with \`convention: legacy\_per\_side\`); with \`distance2\`, the first side's length. |  |
@@ -603,6 +605,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

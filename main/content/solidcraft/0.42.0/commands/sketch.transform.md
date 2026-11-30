@@ -14,6 +14,8 @@
 
 Scale, turn and move sketch curves and points in one step: the selection is scaled about \`center\`, then turned about it, then moved by \`translate\`. Circles and arcs scale their radii, an ellipse takes its axis lines along, and a fixed or projected point cannot move. The constraints tied to the sketch axes turn with the geometry, and the driving lengths wholly inside the selection scale with it. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to transform, by id (one id is taken as a list of one). |  |
@@ -202,6 +204,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.transform\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

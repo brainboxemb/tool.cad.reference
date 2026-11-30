@@ -14,6 +14,8 @@
 
 What is under a point of one sheet of the open drawing. Read-only.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` point_mm ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The point, in paper millimetres from the sheet's lower-left corner. |  |
@@ -108,6 +110,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`drawing.scene.hit\` returns: the object, or null when the point hits nothing.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

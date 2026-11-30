@@ -14,6 +14,8 @@
 
 Add a point to the sketch, or a point made by a snap that holds it.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` point ` | [` PointOrSnap `](#input-json-schema-type-pointorsnap) | Yes | Where the point goes, or the snap that makes it. |  |
@@ -305,6 +307,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.point\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

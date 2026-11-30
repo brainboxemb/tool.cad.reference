@@ -20,6 +20,8 @@ Sketch commands
 
 A dimensioned rectangle: a fixed first corner, horizontal and vertical sides, width and height dimensions. Its reference: model\_reference \{"command": "sketch.add\_rectangle"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.add_rectangle" ` | Yes |  |  |

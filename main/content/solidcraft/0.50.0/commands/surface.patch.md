@@ -14,6 +14,8 @@
 
 A planar face on a sketch's regions or on its planar 3D-sketch loops, or one face on a closed loop of a body's edges. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | The body whose edges \`edges\` picks. Default: the only body, else the last one. | default: ` null ` |
@@ -624,6 +626,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`surface.patch\` returns: \[\`FeatureResult\`\]'s fields, plus the crown and continuity the patch was built with.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

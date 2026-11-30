@@ -20,6 +20,8 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Extrudes cage faces along their normals. Result: vertices, faces (the side faces); the faces moved keep their ids. Its reference: model\_reference \{"command": "form.extrude"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "form.extrude" ` | Yes |  |  |

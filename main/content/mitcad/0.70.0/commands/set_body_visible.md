@@ -20,6 +20,8 @@ Commands \> Visibility and display
 
 Shows or hides a body, or makes its visibility follow a condition; one of visible and expression. Its reference: model\_reference \{"command": "set\_body\_visible"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_body_visible" ` | Yes |  |  |

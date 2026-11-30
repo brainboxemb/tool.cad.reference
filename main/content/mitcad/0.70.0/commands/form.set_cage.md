@@ -20,6 +20,8 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Replaces the cage whole (an editor's own edit, an import), keeping the earlier cage's next ids; undo step Edit Cage in \<Form\>. Its reference: model\_reference \{"command": "form.set\_cage"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cage ` | ` object ` | Yes | The new cage: vertices \[\{id, at \[x, y, z\] mm\}\], faces \[\{id, vertices (counter-clockwise from outside, three or more)\}\], creases \[\{edge \[a, b\], sharpness\}\], corners, symmetry \{origin, normal\}, next\_vertex, next\_face (model\_reference \{"feature": "form"\}) |  |

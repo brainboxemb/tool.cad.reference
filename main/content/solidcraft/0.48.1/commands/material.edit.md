@@ -14,6 +14,8 @@
 
 Change a physical material this design defines: its name (its bodies and configuration cells follow), its density, its look or its card. A key left out keeps what the material has; with no look key at all, the whole look is kept. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` material ` | [` MaterialRef `](#input-json-schema-type-materialref) | Yes | The material, one this design defines; built-in materials can't be changed. |  |
@@ -236,6 +238,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`material.create\` and \`material.edit\` return: the material as the design now defines it.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

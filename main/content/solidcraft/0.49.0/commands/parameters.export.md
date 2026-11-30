@@ -14,6 +14,8 @@
 
 Export the user parameters as CSV or JSON text, and write it to a file when a path is given. Changes nothing in the design.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` format ` | ` string \| null ` | No | \`csv\` or \`json\`, ignoring case. Default: \`json\` when \`path\` ends in \`.json\`, else \`csv\`. | default: ` null ` |
@@ -55,6 +57,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`parameters.export\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

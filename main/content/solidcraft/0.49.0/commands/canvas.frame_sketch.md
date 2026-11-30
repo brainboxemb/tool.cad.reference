@@ -14,6 +14,8 @@
 
 Draw a construction rectangle exactly around a canvas or decal image and anchor the image's corners to it, so the sketch's dimensions and constraints place, turn and size the image. The rectangle goes into the sketch being edited, which the image must lie on (it can then be tied to that sketch's own geometry), or, with no sketch being edited, into a new sketch on the image's plane. The canvas must belong to the active component and follow no sketch yet. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |  |
@@ -72,6 +74,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`canvas.frame\_sketch\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

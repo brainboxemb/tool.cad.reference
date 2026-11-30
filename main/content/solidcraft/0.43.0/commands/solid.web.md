@@ -14,6 +14,8 @@
 
 Add a rib or a web, thin walls from open sketch curves grown until they meet the part. A rib (\`solid.rib\`) is one wall along a chain of curves, in order; a web (\`solid.web\`) is one wall along each curve. It joins the part. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | ` string ` \| ` array ` of (` string `) | Yes | The sketch's open curves, by id: 1 to 1000. |  |
@@ -284,6 +286,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

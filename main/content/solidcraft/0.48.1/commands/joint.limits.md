@@ -14,6 +14,8 @@
 
 Set one of a joint's value limits, or clear it. A value already past the new limit moves to it. Give \`min\` and \`max\` together, or neither to clear.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The joint, by id or name. |  |
@@ -122,6 +124,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.limits\` and \`joint.solve\` return: the solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

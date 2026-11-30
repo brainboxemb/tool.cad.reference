@@ -20,6 +20,8 @@ Selection sets
 
 Changes a selection set's members: members replaces them all, then add adds those not in it yet and remove takes those out. Result: name, members (the count). Its reference: model\_reference \{"command": "set\_selection\_set\_members"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_selection_set_members" ` | Yes |  |  |

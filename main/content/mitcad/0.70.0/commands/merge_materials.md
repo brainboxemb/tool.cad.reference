@@ -20,6 +20,8 @@ A filament's variants per printer and nozzle
 
 Merges one filament's separate materials into one with variants: the first takes the others. Result: id, warnings. Its reference: model\_reference \{"command": "merge\_materials"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "merge_materials" ` | Yes |  |  |

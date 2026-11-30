@@ -14,6 +14,8 @@
 
 Turn contact sets on or off: while on, driving a joint or playing a motion study stops where bodies in one contact set would pass through each other. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` enabled ` | ` boolean \| null ` | No | Whether contact sets are on. Default: true. | default: ` null ` |
@@ -46,6 +48,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`contact.enable\_sets\`, \`contact.enable\_all\` and \`contact.disable\_all\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

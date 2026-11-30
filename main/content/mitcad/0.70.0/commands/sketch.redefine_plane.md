@@ -20,6 +20,8 @@ Sketch commands
 
 Moves the sketch to another plane or face and places it there. Its reference: model\_reference \{"command": "sketch.redefine\_plane"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.redefine_plane" ` | Yes |  |  |

@@ -20,6 +20,8 @@ Annotations on drawing views
 
 Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, ...), a text note on a sheet (type text without view), or a line, arc or text drawn on the sheet or in a view. Result: the annotation's id (ids for a series). Its reference: model\_reference \{"command": "add\_drawing\_annotation"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_drawing_annotation" ` | Yes |  |  |

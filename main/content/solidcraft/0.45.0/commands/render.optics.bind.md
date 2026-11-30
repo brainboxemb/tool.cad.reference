@@ -14,6 +14,8 @@
 
 Bind a body of a render setup to optical numbers (glass, tinted media, subsurface scattering), for the CPU or GPU renderer, in one undo step. The design's geometry and engineering materials don't change. The setup may render on the CPU or GPU.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body_index ` | ` integer ` | Yes | The body's place in the render scene, from 0, as \`render.library.targets\` gives it. | minimum: ` 0 `; format: ` "uint" ` |
@@ -270,6 +272,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.optics.bind\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

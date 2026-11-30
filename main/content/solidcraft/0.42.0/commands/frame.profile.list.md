@@ -14,6 +14,8 @@
 
 List the built-in profiles and the standard steel sizes.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` family ` | [` FamilyParam `](#input-json-schema-type-familyparam) \| ` null ` | No | List only this family's sizes. Default: every family. |  |
@@ -77,6 +79,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`frame.profile.list\` returns: the built-in profiles, each SolidCraft's own parametric definition, and the standard steel sizes by name.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

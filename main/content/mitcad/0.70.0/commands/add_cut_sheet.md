@@ -20,6 +20,8 @@ Cut sheets
 
 Adds a cut sheet to a component's Drawings folder (the root's when left out): its material's size and the parts it starts with, laid out. Result: drawing, name, component, parts (their ids), warnings. Its reference: model\_reference \{"command": "add\_cut\_sheet"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_cut_sheet" ` | Yes |  |  |

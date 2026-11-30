@@ -20,6 +20,8 @@ Joints \> Commands and queries
 
 Drives a joint's free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model\_reference \{"command": "drive\_joint"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "drive_joint" ` | Yes |  |  |

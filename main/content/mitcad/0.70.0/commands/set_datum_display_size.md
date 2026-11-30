@@ -20,6 +20,8 @@ Commands \> Visibility and display \> Display size of construction planes and ax
 
 How large a construction plane (its square's side) or axis (its line) is drawn; only the drawing changes. Its reference: model\_reference \{"command": "set\_datum\_display\_size"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_datum_display_size" ` | Yes |  |  |

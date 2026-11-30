@@ -14,6 +14,8 @@
 
 Show or hide the navigation bar. A window setting the app keeps, not saved with the design; the same optional flag as the other viewport toggles, under the key this command uses.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` visible ` | ` boolean ` | No | True shows the bar, false hides it; omitted toggles it. |  |
@@ -42,6 +44,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.navigation\_bar\` answers: the flag it was given, and nothing when the call asked for a toggle.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

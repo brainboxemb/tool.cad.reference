@@ -20,6 +20,8 @@ Drawings in the design
 
 Adds a sheet with the last sheet's setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model\_reference \{"command": "add\_drawing\_sheet"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_drawing_sheet" ` | Yes |  |  |

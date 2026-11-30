@@ -20,6 +20,8 @@ Tables
 
 Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model\_reference \{"command": "set\_table"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_table" ` | Yes |  |  |

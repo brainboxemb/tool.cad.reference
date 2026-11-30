@@ -14,6 +14,8 @@
 
 End a drag made of \`sketch.drag\` frames with \`live: true\`: add the constraint it let go on (not kept if it over-constrains the sketch), then evaluate the whole model once. Returns the constraint's result and the sketch's solved state and degrees of freedom. It reads only the design, not the evaluated model.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` constraint ` | [` DragConstraint `](#input-json-schema-type-dragconstraint) \| ` null ` | No | The constraint to add, \`\{command, params\}\`. Default: none. |  |
@@ -125,6 +127,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.drag\_end\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ CAM: setups, operations and machines
 
 Puts a machine with its tool library into the design, replacing the machine of its id. Result: machine (its id). Its reference: model\_reference \{"command": "cam\_machine\_put"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "cam_machine_put" ` | Yes |  |  |

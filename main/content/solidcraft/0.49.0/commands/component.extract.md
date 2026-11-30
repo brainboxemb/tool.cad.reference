@@ -14,6 +14,8 @@
 
 Move a component's history, subcomponents and their joints into a design file of its own and link the component to that file, as \`component.insert\_design\` would have made it. The component must not be linked already. Anything that crosses the component's boundary is refused. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to extract, by id or name. |  |
@@ -71,6 +73,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.extract\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

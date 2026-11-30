@@ -20,6 +20,8 @@ Motion studies and contact sets
 
 Adds a contact set: occurrences whose bodies stop each other's motion. Result: name. Its reference: model\_reference \{"command": "add\_contact\_set"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_contact_set" ` | Yes |  |  |

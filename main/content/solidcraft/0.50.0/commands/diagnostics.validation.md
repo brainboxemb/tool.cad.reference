@@ -14,6 +14,8 @@
 
 Read, or set, when SMLib's full check runs on the features computed from now on.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` mode ` | [` ValidationMode `](#input-json-schema-type-validationmode) \| ` null ` | No | The mode to compute features under from now on. Default: leave it as it is. The results already there stand until their features are computed again (\`timeline.compute\_all\`). | default: ` null ` |
@@ -89,6 +91,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 The reply of \`diagnostics.validation\`.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

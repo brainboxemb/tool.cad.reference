@@ -14,6 +14,8 @@
 
 Add a joint between two occurrences, mated at two joint origins, and re-solve. A relation type (parallel, perpendicular, angle, point\_on\_plane, point\_on\_line, line\_on\_plane) ties only some directions or points and is made where the parts are. An expression given for \`offset\`, \`angle\` or a value is kept with the joint and worked out again whenever the design changes. The joint starts at its values inside its limits, and a part moved to a limit is said so in \`warnings\`. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side a: a joint origin, as an object in world coordinates or a joint origin's name. The two sides must be on different occurrences. |  |
@@ -696,6 +698,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint is added.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

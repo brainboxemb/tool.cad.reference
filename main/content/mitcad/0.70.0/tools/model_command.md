@@ -16,6 +16,8 @@ Apply a JSON model command, or an array of them, to a document. Look up its fiel
 
 ## MCP inputSchema
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` command ` | ` object \| array ` | Yes | One JSON command object \{"cmd": "\<name\>", ...its fields\}, for example \{"cmd": "add\_feature", "def": \{...\}\}, or an array of them run in order. JSON numbers are millimeters and radians; write "90 deg" for degrees. They are millimeters in a design in any length unit (the document query's units.length): convert a length the user gives in the design's unit, or write it as text, which is read in that unit ("0.875", "0.875 in"). model\_reference gives each command's fields. | minItems: ` 1 `; maxItems: ` 1000 ` |

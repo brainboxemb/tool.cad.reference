@@ -14,6 +14,8 @@
 
 List the installed, enabled plugins' entries as tools for agents (\`plugin.tools\`).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | ` string \| null ` | No | Only this tool (\`\<plugin\>.\<entry\>\`), with its \`approval\`. Without it every tool is listed, without approvals, and no component is read. | default: ` null ` |
@@ -44,6 +46,8 @@ List the installed, enabled plugins' entries as tools for agents (\`plugin.tools
 Required flags describe the current object only. The exact JSON Schema remains authoritative.
 
 ## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Press formed beads (stiffening ribs) into a sheet along straight sketch lines on a face of one of its planar panels: each keeps the sheet's thickness, is in the folded solid, and is listed in the flat pattern and drawn in its DXF (the flat blank stays flat).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curves ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The centrelines: straight sketch lines (curve ids), 1 to 200; each makes one bead from end to end (its ends are where the end ramps meet the face). |  |
@@ -336,6 +338,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

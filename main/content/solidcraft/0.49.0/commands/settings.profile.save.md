@@ -14,6 +14,8 @@
 
 \`settings.profile.save\`: keep the current input and interface settings under a name, and make that profile the active one.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to save under, replacing one of that name. |  |
@@ -60,6 +62,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`settings.profile.save\` returns: the name as it is kept.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

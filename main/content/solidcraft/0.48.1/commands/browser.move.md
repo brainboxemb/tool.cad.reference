@@ -14,6 +14,8 @@
 
 Move items and groups in a Browser folder: into a group or to the folder's top level, before an item or group or at the end. A group can't go into itself or past 8 levels. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` folder ` | [` BrowserFolder `](#input-json-schema-type-browserfolder) | Yes |  |  |
@@ -177,6 +179,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`browser.move\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

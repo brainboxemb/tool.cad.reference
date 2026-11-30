@@ -14,6 +14,8 @@
 
 \`view.browser\`: show or hide the Browser tree panel, the design's tree of components, bodies and sketches. A window setting the app keeps: not saved with the design, not an undo step, and it never opens a dialog.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` visible ` | ` boolean ` | No | True shows the Browser tree panel, false hides it; omitted toggles it. |  |
@@ -42,6 +44,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.browser\` returns: the request echoed. The window applies it to the Browser tree panel and the design is not changed.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Commands · headless MCP
 
 Removes points' attachments and their relations with reference curves. Its reference: model\_reference \{"command": "sketch3d.detach"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.detach" ` | Yes |  |  |

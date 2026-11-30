@@ -33,6 +33,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.next\_tab\` and \`view.previous\_tab\` return. The window shows the design tab \`step\` places along the strip, going round at either end; the design is not changed and nothing is added to undo.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` step ` | ` integer ` | Yes | 1: the tab to the right; -1: the tab to the left. | minimum: ` -128 `; maximum: ` 127 `; format: ` "int8" ` |

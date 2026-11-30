@@ -14,6 +14,8 @@
 
 Look straight at the first selected planar face or plane, centred on the point it was picked at (a plane: its origin); asked again while already facing it, look from the other side. Keeps the camera's distance, projection and up axis. Needs a planar face or plane in the selection. Display only: the design isn't changed and nothing is added to undo.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` camera ` | [` Camera `](#input-json-schema-type-camera) | No | The camera to turn. Default: the session's camera, or the home view when there is none. Its yaw and roll must also be within ±1e6 and its pitch within ±π/2. |  |
@@ -117,6 +119,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the standard views and \`view.normal\_to\` return: the camera after the turn, which the session keeps as its view.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

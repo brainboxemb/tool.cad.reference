@@ -14,6 +14,8 @@
 
 Curvature combs: teeth along each curve, edge or face isocurve, each as long as the curvature there times \`scale\`, standing out on the convex side. Give \`curves\`, \`edges\` or \`faces\`, or more than one.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` add ` | ` boolean \| null ` | No | Keep the combs shown and add these, every comb again at one scale. With nothing picked it draws those shown again with this call's options. | default: ` null ` |

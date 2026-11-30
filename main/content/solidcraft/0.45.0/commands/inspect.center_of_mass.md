@@ -14,6 +14,8 @@
 
 The centre of mass of bodies, at uniform density, each and all together, where the bodies are placed in the assembly.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies, by name (default: all). A body whose volume can't be measured is left out. |  |
@@ -83,6 +85,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`inspect.center\_of\_mass\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

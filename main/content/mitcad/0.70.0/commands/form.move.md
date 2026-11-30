@@ -20,6 +20,8 @@ Form: subdivision surfaces from a control cage: \`form\` and \`form.\*\`
 
 Moves cage vertices, edges and faces by an offset. Result: moved (the stored vertices that moved); undo step Move in \<Form\>. Its reference: model\_reference \{"command": "form.move"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` by ` | ` array ` of (` number `) | Yes | The offset \[x, y, z\], mm | minItems: ` 3 `; maxItems: ` 3 ` |

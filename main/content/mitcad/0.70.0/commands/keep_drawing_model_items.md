@@ -20,6 +20,8 @@ The model's items in drawing views
 
 Keeps the model's annotations a view draws as the drawing's own annotations of that view, to be moved and edited without changing the model (the design's drawings only). One undo step. Its reference: model\_reference \{"command": "keep\_drawing\_model\_items"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "keep_drawing_model_items" ` | Yes |  |  |

@@ -14,6 +14,8 @@
 
 The keys \`features::add\_feature\` reads for every feature command, whatever else it takes: the feature's name, the new bodies' names and the bodies taking part. A feature command's parameters include it with \`\`\`ignore #\[serde(flatten, deserialize\_with = "feature\_common")\] pub common: FeatureCommon, \`\`\` Two keys \`add\_feature\` also reads aren't here. \`targets\` it reads only for primitives; the other commands that read it are the ones that combine bodies. \`operation\` it reads for every feature (a cut where the active component has no bodies takes part in all of them), but only the commands that combine bodies take one; those declare it with their own type (\[\`OperationParam\`\] or \[\`ExtrudeOperation\`\]), and for the rest it is a caller's mistake.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` leg1 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes |  |  |
@@ -344,6 +346,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

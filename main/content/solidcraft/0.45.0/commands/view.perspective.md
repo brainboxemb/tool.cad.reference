@@ -14,6 +14,8 @@
 
 \`view.perspective\`: draw the view in perspective or orthographic. A display setting the app keeps, not saved with the design; a sketch being edited is always drawn orthographic.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes | True draws the view in perspective, false orthographic. |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`view.perspective\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

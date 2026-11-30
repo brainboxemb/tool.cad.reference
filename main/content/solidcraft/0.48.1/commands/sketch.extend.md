@@ -14,6 +14,8 @@
 
 Extend a line or arc to the nearest curve in its way (\`curve\` and \`at\`), or grow two lines or arcs until they meet and join them there (\`curves\`). A line with nothing in its way runs on to the reach the preview shows; an arc grows along its circle and closes into a whole circle when nothing stops it. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | [` ExtendAt `](#input-json-schema-type-extendat) | No | With \`curve\`: a point near the end to extend. With \`curves\`: one point per curve, the end to grow (default: the end of each nearest the meeting point). |  |
@@ -194,6 +196,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.extend\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

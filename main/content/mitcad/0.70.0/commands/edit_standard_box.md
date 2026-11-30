@@ -20,6 +20,8 @@ Sheet process profiles \> Standard boxes
 
 Changes a standard box's options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model\_reference \{"command": "edit\_standard\_box"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_standard_box" ` | Yes |  |  |

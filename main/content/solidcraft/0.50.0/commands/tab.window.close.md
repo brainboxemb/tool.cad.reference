@@ -14,6 +14,8 @@
 
 A request naming a window of the active design. The main window has id 0.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` window ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint32" ` |

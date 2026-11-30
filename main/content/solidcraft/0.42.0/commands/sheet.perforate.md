@@ -14,6 +14,8 @@
 
 Add a field of round perforations over a whole flat sheet, or inside a sketch's outline: holes in the flat pattern, the DXF (layer PERFORATION) and the measured volume, not cut into the solid. \`participants\` changes nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The holes' diameter, more than 0. |  |
@@ -525,6 +527,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Draw a rectangle from one edge and a point on the opposite edge, at any angle.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` p0 ` | [` Point2 `](#input-json-schema-type-point2) | Yes | One end of the first edge, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |  |
@@ -163,6 +165,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a drawing command returns for a line, a circle, an arc or a slot.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

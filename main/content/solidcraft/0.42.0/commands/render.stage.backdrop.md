@@ -14,6 +14,8 @@
 
 Fit a floor and a wall, or a curved cyclorama of 24 flat strips, behind the visible product, facing the setup's camera, and save it with the render setup in one undo step. The setup must render with the CPU raytracer or the GPU path tracer. World +Z is up. This is a finite background, not an infinite floor or a smooth CAD face.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. | minimum: ` 0 `; format: ` "uint64" ` |
@@ -119,6 +121,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.stage.ground\`, \`render.stage.backdrop\` and \`render.stage.clear\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Delete what is selected, in one undo step: sketch entities (while sketching), timeline features and sketches (with the features that depend on them), construction planes and axes, bodies (a Remove feature from here on in the timeline), occurrences and components, canvases, point clouds and joints. \`dry\_run\` reports what would go and what would fail without changing anything. Give something to delete in \`items\` or one of the lists; otherwise the call is refused.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` canvases ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Canvases and decals to delete, by id or name. Only the first 10000 are read. |  |
@@ -631,6 +633,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`selection.delete\` returns. With \`dry\_run\` it says what would happen.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

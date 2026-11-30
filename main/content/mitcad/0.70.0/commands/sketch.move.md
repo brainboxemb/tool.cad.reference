@@ -20,6 +20,8 @@ Sketch commands
 
 Moves, rotates or copies geometry once; the constraints are kept. Result: made (the copies). Its reference: model\_reference \{"command": "sketch.move"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.move" ` | Yes |  |  |

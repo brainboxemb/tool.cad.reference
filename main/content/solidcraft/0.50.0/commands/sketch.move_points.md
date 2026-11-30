@@ -14,6 +14,8 @@
 
 Move several sketch points, each to its own target, in one edit (one undo step), and solve the sketch within its constraints: every point goes as far toward its target as they allow. A point that parameters place is refused, naming them.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` moves ` | ` array ` of ([` MoveOne `](#input-json-schema-type-moveone)) | Yes | The points to move, each \`\{point \| near, to\}\`. | minItems: ` 1 ` |
@@ -195,6 +197,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.move\_points\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

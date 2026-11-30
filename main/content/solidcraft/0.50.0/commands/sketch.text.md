@@ -14,6 +14,8 @@
 
 Make text in the sketch being edited: outlines that stay linked to their words and style, so a later sketch.edit\_text can change them. Give \`text\` or \`text\_expression\`, and \`at\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| [` Point2 `](#input-json-schema-type-point2) | Yes | The baseline start, \[x, y\] in mm, or \{x, y\}; in \`\[x, y\]\` each is a number or an expression over the design's parameters as a string (\`"plate\_width / 2"\`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a \`path\`. |  |
@@ -259,6 +261,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.text\` returns, and \`sketch.edit\_text\` for one text.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

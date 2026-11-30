@@ -14,6 +14,8 @@
 
 \`appearance.favorite\` takes the look to mark and the preference: \`look\` is read as \`appearance.assign\` reads one, \`favorite\` says whether to mark it. It writes nothing to the design (its \`doc\_only\`), so the reply is what the call described.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` favorite ` | ` boolean ` | Yes | \`true\` to mark it as a favourite, \`false\` to clear the mark. |  |
@@ -209,6 +211,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a favourite request answers: the look the call described, resolved as \`appearance.assign\` resolves one, and the preference back. Nothing was written to the design.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

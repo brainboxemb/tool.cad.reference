@@ -14,6 +14,8 @@
 
 What \`drawing.view.snapshot\` takes: the view's settings, the page it fits on, and where its centre goes.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` chord_mm ` | [` ViewChord `](#input-json-schema-type-viewchord) | No |  |  |
@@ -731,6 +733,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`drawing.view.snapshot\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Commands · headless MCP
 
 Turns a planar sketch into a 3D sketch in place. Its reference: model\_reference \{"command": "sketch3d.convert"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.convert" ` | Yes |  |  |

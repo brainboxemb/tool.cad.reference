@@ -20,6 +20,8 @@ Configurations and tables
 
 One configuration row per key of a table's column, setting an option to it. Result: rows, added, updated, created, moves. Its reference: model\_reference \{"command": "generate\_configuration\_rows"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "generate_configuration_rows" ` | Yes |  |  |

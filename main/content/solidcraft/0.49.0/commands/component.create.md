@@ -14,6 +14,8 @@
 
 Make a new component, in the active component unless \`parent\` says another, and make it the active one unless \`activate\` is false. The design's first part is grounded; the others are not. Bodies are not moved here (\`component.move\_bodies\`, \`component.from\_bodies\`).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` activate ` | ` boolean \| null ` | No | Make it the active component. Default: \`true\`. | default: ` null ` |
@@ -124,6 +126,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.create\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

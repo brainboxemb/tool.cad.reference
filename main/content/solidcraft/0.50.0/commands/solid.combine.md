@@ -14,6 +14,8 @@
 
 Combine bodies: join the tool bodies to the target, cut them from it, or keep only the space the target shares with them. Whether each body exists stays the handler's to check.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` target ` | ` string ` | Yes | The body the tools combine with, by name. |  |
@@ -460,6 +462,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`solid.combine\` returns: a feature command's reply, with the new component's id when \`new\_component\` moved the result into one.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

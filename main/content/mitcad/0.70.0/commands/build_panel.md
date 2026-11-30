@@ -20,6 +20,8 @@ BUILD: profile assemblies \> Commands
 
 Places a panel on a face or a slot frame of the frame's profiles. Result: component, occurrence, bound, fits, adds. model\_reference \{"section": "BUILD: profile assemblies"\} (its Commands and Placement). Its reference: model\_reference \{"command": "build\_panel"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | ` object ` | Yes | Where it goes: a face or a slot frame of one of the frame's profiles; the fields are in the reference's Placement |  |

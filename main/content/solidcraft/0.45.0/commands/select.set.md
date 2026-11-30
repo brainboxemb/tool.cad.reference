@@ -14,6 +14,8 @@
 
 Make what is selected the given items, or add them to it. Nothing changes when an item is refused. A body, face or edge must exist in the design; a body or occurrence that isn't there is refused. At most 10,000 items. Not an undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Items already selected are not added twice. Default: false. | default: ` null ` |
@@ -483,6 +485,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`select.set\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

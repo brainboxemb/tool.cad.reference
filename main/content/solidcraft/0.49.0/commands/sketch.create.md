@@ -14,6 +14,8 @@
 
 The keys of a \`sketch.create\` call.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` activate_part ` | ` boolean \| null ` | No | Only on a face of a body of another component than the active one: activate that component at the picked placement first, as \`component.activate\` would, and make the sketch there. It stays active afterwards and the reply's \`activated\` names it. Default: false. | default: ` null ` |
@@ -424,6 +426,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.create\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

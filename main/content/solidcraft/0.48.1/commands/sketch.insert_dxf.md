@@ -14,6 +14,8 @@
 
 Insert an ASCII DXF drawing into a sketch as curves: the active sketch, or a new one when none is being edited. Give the drawing as \`path\` or as \`text\`. Blocks are expanded. It can be sized, turned and placed. Text in the drawing becomes sketch text. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` align ` | [` DrawingAlign `](#input-json-schema-type-drawingalign) \| ` null ` | No | What \`at\` places: the file's origin ("origin") or the drawing's middle ("center", which it then also turns and scales about). Default: origin. |  |
@@ -370,6 +372,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.insert\_dxf\` and \`sketch.insert\_svg\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

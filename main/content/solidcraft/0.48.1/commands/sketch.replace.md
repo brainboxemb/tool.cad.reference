@@ -14,6 +14,8 @@
 
 Replace the contents of a sketch with a copy of another sketch's, in one undo step. The sketch keeps its plane, its place in the timeline and the features built on it.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` from ` | [` SketchRef `](#input-json-schema-type-sketchref) | Yes | The sketch whose curves, points, constraints, dimensions and texts take its place. |  |
@@ -89,6 +91,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.replace\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

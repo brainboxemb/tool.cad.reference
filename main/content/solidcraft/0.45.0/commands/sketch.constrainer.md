@@ -14,6 +14,8 @@
 
 Apply the constraint one or two sketch entities nearly have already: horizontal or vertical for one line; for two, coincident, point on curve, collinear, parallel, perpendicular, equal, concentric or tangent, whichever the geometry is closest to.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` entities ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | Yes | One or two sketch entity ids (curves or points): one line, or two entities. |  |
@@ -133,6 +135,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.constrainer\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

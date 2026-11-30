@@ -14,6 +14,8 @@
 
 Assign a plastic rule to bodies, or take theirs away. Plastic features on those bodies take the rule's draft and clearance as defaults.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | ` string ` \| ` array ` of (` string `) | Yes | The bodies, by name: 1 to 10 000. |  |
@@ -71,6 +73,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`plastic.assign\_rule\` returns: the bodies and the rule they now have, or \`null\` for none.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

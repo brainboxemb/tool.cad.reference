@@ -14,6 +14,8 @@
 
 Write the design to a new file (a design file name, \`.sc\` as a rule) and make that file the design's own. A name that opens as another kind of file (\`.step\`, \`.stl\`, \`.dxf\` and the like) is refused: \`file.export\` writes those. A design with no name of its own, or one borrowed from the file it was saved as before, takes the new file's name. Not an undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The design file to write: text, not blank, under 4096 bytes. | maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
@@ -118,6 +120,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`file.save\` and \`file.save\_as\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

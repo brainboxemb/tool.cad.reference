@@ -14,6 +14,8 @@
 
 Find the pairs of solid bodies that share volume, in world placement, and how much. Pairs are ruled out by their boxes, then by their meshes; the pairs left are intersected exactly, slowest first, within \`budget\_s\`. Mesh bodies aren't intersected: each is listed in \`unchecked\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` bodies ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The bodies to check, by name. Default (or \`null\`): every body. A name that is no body is refused. |  |
@@ -138,6 +140,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`inspect.interference\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

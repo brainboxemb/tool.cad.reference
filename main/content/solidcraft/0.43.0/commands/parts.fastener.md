@@ -14,6 +14,8 @@
 
 Insert a standard part as a new component: seated in holes with a rigid joint each (\`at\`), placed at a point (\`point\`), or at the origin. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` family ` | ` string ` | Yes | The family, as \`parts.library\` lists it: socket\_head\_cap\_screw, button\_head\_cap\_screw, countersunk\_socket\_screw, hex\_bolt, hex\_nut, washer, set\_screw, dowel\_pin, bearing, hex\_bolt\_gost, socket\_head\_cap\_screw\_gost, set\_screw\_gost, hex\_nut\_gost, hex\_nut\_thin\_gost, washer\_gost, washer\_large\_gost, dowel\_pin\_gost, hex\_cap\_screw\_inch, hex\_nut\_inch, washer\_sae or washer\_uss. |  |
@@ -217,6 +219,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`parts.insert\` and \`parts.fastener\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

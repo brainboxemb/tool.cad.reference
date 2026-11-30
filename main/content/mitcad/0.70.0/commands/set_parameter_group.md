@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Moves user parameters into a group in one undo step (the group made when it does not exist), or out of their groups with "". Result: group. Its reference: model\_reference \{"command": "set\_parameter\_group"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_parameter_group" ` | Yes |  |  |

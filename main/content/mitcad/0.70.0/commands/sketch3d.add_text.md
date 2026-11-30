@@ -20,6 +20,8 @@ Commands · headless MCP
 
 A plane-bound text. Its reference: model\_reference \{"command": "sketch3d.add\_text"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | ` array ` of (` number `) | Yes | Its anchor (a text has no point there): \[x, y, z\] in the sketch's frame (numbers only) | minItems: ` 3 `; maxItems: ` 3 ` |

@@ -14,6 +14,8 @@
 
 \`render.result.view\`: which view of the render result to show. The name is read as text and looked up by \[\`ResultViewName::parse\`\] in the handler, so a name that is not one of the five is refused the same way with the parameter check off and in strict. A value that is not text is serde's to refuse: the handler gives its message, the check its own (\`view\` must be text).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` view ` | [` ResultViewName `](#input-json-schema-type-resultviewname) | Yes | One of \`model\`, \`image\`, \`fit\`, \`actual\`, \`denoise\_mask\`. \`denoise\_mask\` needs a selected completed result that was captured with denoising diagnostics. |  |
@@ -91,6 +93,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.result.view\` and \`render.result.close\` answer with: the view the workspace shows now. The same JSON the handlers built by hand before they built their reply from this type.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

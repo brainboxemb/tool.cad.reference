@@ -14,6 +14,8 @@
 
 Mark the flat face of a body at a point as the body's print face, or clear it. A slicer export (\`file.send\_to\_slicer\`, \`file.save\_mesh\` with \`slicer\`, \`file.open\_in\_easyprint\`), and an STL or 3MF export with \`lay\_on\_print\_faces\` (\`file.export\`, \`file.export\_stl\`, \`file.export\_3mf\`, \`file.save\_mesh\`), lays the body on its print face: turned so the face points down and lies at Z = 0, the centre of mass over the origin. A body has one print face at most; marking another replaces it.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body, by name. Solid bodies only: a mesh body can't have a print face yet. |  |
@@ -119,6 +121,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`body.print\_face\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

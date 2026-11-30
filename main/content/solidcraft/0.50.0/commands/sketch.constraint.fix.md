@@ -14,6 +14,8 @@
 
 Fix points and curves where they are, or release them (a curve keeps its radius too; the origin and projected geometry are left as they are; a point placed by parameter expressions is released where they come to now, as plain numbers).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` entities ` | [` SketchNames `](#input-json-schema-type-sketchnames) \| ` null ` | No | Points and curves (ids): one, or a list of up to 10000. \`entity\` or \`entities\` must name at least one. |  |
@@ -151,6 +153,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.constraint.fix\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

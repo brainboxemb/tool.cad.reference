@@ -14,6 +14,8 @@
 
 Add a column to the configuration table, or delete one: give exactly one of \`param\`, \`feature\`, \`material\`, \`appearance\`, \`component\_appearance\` and \`face\_appearance\`. An added column is filled in every row with the design's current value; the rows are checked against the table's rules afterwards. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` appearance ` | ` string ` | No | A body, by name: its look in each row. |  |
@@ -181,6 +183,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`config.table\` and \`config.rules\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

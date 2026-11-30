@@ -14,6 +14,8 @@
 
 \`appearance.replace\` rewrites the saved overrides that match \`from\` exactly — label, colour, opacity and PBR alike — with \`to\`, in \`scope\` or in the whole design. One undo step; a call that matches nothing changes neither the design nor its history. Physical-material defaults are outside its scope.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` from ` | [` ReplaceLook `](#input-json-schema-type-replacelook) | Yes | The look to replace: a library appearance or starter recipe by name, or a look object. |  |
@@ -282,6 +284,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a replacement answers: how many saved overrides it rewrote. \`0\` means nothing matched — \`from\` and \`to\` the same look, or no override in scope — which leaves the design and its history unchanged.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

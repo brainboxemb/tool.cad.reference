@@ -14,6 +14,8 @@
 
 Unfold every bend of a sheet (\`sheet.unfold\`), or fold an unfolded sheet back (\`sheet.refold\`). \`participants\` changes nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last folded sheet (unfold) or the last unfolded one (refold). | default: ` null ` |
@@ -185,6 +187,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

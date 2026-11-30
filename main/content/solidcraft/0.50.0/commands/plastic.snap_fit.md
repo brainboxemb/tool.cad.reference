@@ -14,6 +14,8 @@
 
 Add a snap fit: a cantilever arm standing on a face with a catch at its tip, which clips into another part. It joins the body it stands on, or makes a body of its own. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` catch_depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far the catch sticks out of the arm, at least 0.01 mm. |  |
@@ -312,6 +314,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

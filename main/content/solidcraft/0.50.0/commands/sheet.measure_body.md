@@ -14,6 +14,8 @@
 
 Measure a body as sheet metal (#6748), as Recognize reads it. Reads only.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body to measure. |  |
@@ -154,6 +156,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 A body measured as sheet metal (#6748): its own thickness, the inside radius of each bend modelled with its radius, and a point on a face of its surface side.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

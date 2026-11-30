@@ -14,6 +14,8 @@
 
 Make an exploded view: occurrences moved apart, shown with \`explode.show\`. The design keeps its placements. One undo step. With \`moves\`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly's centre by \`scale\` times its offset.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` moves ` | ` array ` of (` object `) | No | The moves, instead of the automatic view (at most 10 000): each an \`occurrence\` (by id or name, or a component's name for its first occurrence) and its \`translate\`, in mm, as \[x, y, z\] or \{x, y, z\}, less than 1e7 in length. An occurrence named twice is moved by the last. | maxItems: ` 10000 ` |
@@ -125,6 +127,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`explode.create\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Bind a body of a render setup to a library surface's authored maps, for the CPU or GPU renderer, in one undo step. The binding keeps the maps' exact source hashes and the body's identity, mapped in the body's own millimetres, so it follows the body when it moves. Needs a build with the bundled render library and a CPU or GPU setup.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |  |
@@ -156,6 +158,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.surface.bind\` and \`render.library.surface.unbind\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Make a component the active one: new sketches and features go into it, authored in its frame. With \`occurrence\` (and \`path\`), the placement that shared geometry is authored through. A change of what is active, not an undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to make active, by id or name (0 or \`"root"\` for the design). |  |
@@ -111,6 +113,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.activate\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

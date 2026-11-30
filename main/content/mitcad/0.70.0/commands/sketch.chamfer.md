@@ -20,6 +20,8 @@ Sketch commands
 
 A line across a corner with its distance (and distance or angle) dimensions. Its reference: model\_reference \{"command": "sketch.chamfer"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | ` string ` | Yes | A line of the corner (c\<n\>) |  |

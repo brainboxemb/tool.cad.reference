@@ -20,6 +20,8 @@ Moving features into components
 
 Allows components beside modelled bodies in the root (a hybrid assembly) without asking again, or asks again. Its reference: model\_reference \{"command": "set\_hybrid\_assembly"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_hybrid_assembly" ` | Yes |  |  |

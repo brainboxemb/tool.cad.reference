@@ -14,6 +14,8 @@
 
 Join the end points of two curves with a blend curve: a tangent spline (g1), or one Bézier that also matches the curves' curvature and more (g2 to g4).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` SketchPoint `](#input-json-schema-type-sketchpoint) | Yes | The end point of the first curve, by id (\`l1.end\`). |  |
@@ -253,6 +255,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

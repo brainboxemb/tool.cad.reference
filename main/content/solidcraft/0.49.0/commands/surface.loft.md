@@ -14,6 +14,8 @@
 
 A surface body through sections in order, ruled between two and smooth through three or more, with no caps. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` sections ` | ` array ` of (` object ` \| ` object `) | Yes | The sections in order, 2 to 50, all open or all closed. Each is one chain: \{"sketch", "curves"?, "profiles"?\} (a profile without holes, or curves meeting end to end) or \{"body", "edges"\} (points on a chain of a body's edges; the face the chain bounds is the surface that end repeats). | minItems: ` 2 `; maxItems: ` 50 ` |
@@ -692,6 +694,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

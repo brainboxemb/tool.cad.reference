@@ -14,6 +14,8 @@
 
 Remove the piece of a curve between the nearest crossings around a point (a curve nothing crosses goes whole). The cut ends are joined to the curve that cut them. Trimming a line that has single-line offsets, or one that is such an offset, releases their linked extents into the dimensions that held them. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point on the piece to remove, in mm. |  |
@@ -139,6 +141,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.trim\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

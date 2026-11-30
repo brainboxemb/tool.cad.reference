@@ -14,6 +14,8 @@
 
 Change the calling plugin's main document with an RFC 7396 merge patch: one undoable edit.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` patch ` | ` not specified ` | Yes | The merge patch: objects merge key by key, \`null\` removes a key, anything else replaces. |  |
@@ -44,6 +46,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a write left.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

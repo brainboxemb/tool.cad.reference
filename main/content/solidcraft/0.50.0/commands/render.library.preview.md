@@ -14,6 +14,8 @@
 
 Read a library surface's original base-colour map, as PNG bytes checked against their recorded hash. This is the source picture, not a render of the material. It needs a build with the bundled render library.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The surface's id: \`SURF-\` and its number, as \`render.library.list\` gives it. |  |
@@ -45,6 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.library.preview\` returns: a surface's original base-colour map.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

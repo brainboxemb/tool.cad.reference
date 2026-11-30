@@ -20,6 +20,8 @@ Center of Mass
 
 Shows or hides the Center of Mass marker. Its reference: model\_reference \{"command": "set\_center\_of\_mass\_visible"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_center_of_mass_visible" ` | Yes |  |  |

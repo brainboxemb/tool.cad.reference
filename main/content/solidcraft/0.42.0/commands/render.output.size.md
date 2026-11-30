@@ -14,6 +14,8 @@
 
 \`render.output.size\`: the Render workspace's output-size draft. The command answers with what it was given, so this one type describes the call and the answer, as \[\`ResultIndex\`\] does for the retained-result commands. The range is what the command accepts and refuses; it is stated here for the caller, and the handler keeps its own message for a size outside it, in both parameter-check modes, because the check does not read ranges.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` height ` | ` integer ` | Yes | Output height in pixels, 1..16384, with the same limits as the width. | minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
@@ -62,6 +64,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 \`render.output.size\`: the Render workspace's output-size draft. The command answers with what it was given, so this one type describes the call and the answer, as \[\`ResultIndex\`\] does for the retained-result commands. The range is what the command accepts and refuses; it is stated here for the caller, and the handler keeps its own message for a size outside it, in both parameter-check modes, because the check does not read ranges.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

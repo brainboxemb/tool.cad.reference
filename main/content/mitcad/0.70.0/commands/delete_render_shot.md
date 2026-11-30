@@ -20,6 +20,8 @@ Commands \> Render shots
 
 Deletes a shot of the Render workspace. Its reference: model\_reference \{"command": "delete\_render\_shot"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_render_shot" ` | Yes |  |  |

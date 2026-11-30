@@ -14,6 +14,8 @@
 
 Draw a line through two or more points, or a closed polyline.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` points ` | [` LinePoints `](#input-json-schema-type-linepoints) | Yes | The points to run through, in order: one segment between each two. A point that is an existing point's id (or \`\{ref\}\`) shares that point, so the line starts or ends there. |  |
@@ -394,6 +396,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a drawing command returns for a line, a circle, an arc or a slot.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

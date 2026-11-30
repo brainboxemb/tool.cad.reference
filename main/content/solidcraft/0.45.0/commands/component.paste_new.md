@@ -14,6 +14,8 @@
 
 Paste New: an independent copy of a component, with its nested components, features, bodies, materials, styles, joints and motion, placed at the source placement's transform (pending moves included) moved by \`translate\`. Unlike \`occurrence.copy\`, the copy shares nothing with the original. A body reassigned from outside becomes base geometry; links kept to outside things and joints omitted at the boundary are listed in \`notices\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to copy, by id or name (not the design). |  |
@@ -201,6 +203,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.paste\_new\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

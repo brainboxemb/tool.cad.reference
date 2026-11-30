@@ -14,6 +14,8 @@
 
 Gear one turning joint to another: b turns the other way from a by the ratio of the pitch radii (the same way for an internal gear), and keeps where it is, so the teeth mesh at the pose they are in. The ratio follows the radii (an expression or a round face) as the design changes.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The driving joint, a revolute one, by id or name. |  |
@@ -212,6 +214,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the coupling commands return: the solve, then the motion link made and its ratio.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Commands \> Appearances
 
 Changes the given parameters of a document appearance (id). Its reference: model\_reference \{"command": "edit\_appearance"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_appearance" ` | Yes |  |  |

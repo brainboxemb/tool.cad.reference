@@ -14,6 +14,8 @@
 
 Fit a native studio to the visible product: its HDR environment, a ground, its light rig when it has one, and its exposure. \`render.preset.resolve\` reports what would be saved, without changing the design. \`render.preset.apply\` saves it, in one undo step, after that review. The camera, the output size, sampling, optical bindings and the design itself are kept. Needs a build with the bundled render library.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The native studio: \`NATIVE-STUDIO-\` and its number, as \`render.library.list\` with \`kind: native\_scenes\` gives it. |  |
@@ -117,6 +119,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`render.preset.resolve\` and \`render.preset.apply\` return: the fitted studio.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

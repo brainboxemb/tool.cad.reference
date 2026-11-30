@@ -20,6 +20,8 @@ Placement by picked geometry \> Gear Pair
 
 Adds two gears in one undo step, the second meshing with the first; when either is refused, neither. Result: uids, names. Its reference: model\_reference \{"command": "add\_gear\_pair"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "add_gear_pair" ` | Yes |  |  |

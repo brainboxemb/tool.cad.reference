@@ -14,6 +14,8 @@
 
 Open a file with an installed importer plugin, as a new, unsaved design. Never opens a dialog.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` path ` | [` OpenPath `](#input-json-schema-type-openpath) | Yes | The file to import; subject to the caller's file scope. |  |
@@ -83,6 +85,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What an importer made: the new design, and what it could not carry over.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

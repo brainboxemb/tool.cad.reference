@@ -14,6 +14,8 @@
 
 Draw a control point spline: a cubic one (\`sketch.spline.control\_point\`) or one of degree 5 (\`sketch.spline.control\_point\_5\`), shaped by its control points.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` points ` | [` SplinePoints `](#input-json-schema-type-splinepoints) | Yes | The control points. |  |
@@ -341,6 +343,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What the creation commands return: what they made and the sketch's solve.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

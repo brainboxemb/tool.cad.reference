@@ -14,6 +14,8 @@
 
 Add a construction axis along the axis of a cylinder, cone or torus face, or of a circular edge.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` face ` | [` GeoRef `](#input-json-schema-type-georef) | Yes | The face or circular edge whose axis it is. Any line works: a straight edge or sketch line, X, Y, Z or a construction axis gives itself. |  |
@@ -563,6 +565,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

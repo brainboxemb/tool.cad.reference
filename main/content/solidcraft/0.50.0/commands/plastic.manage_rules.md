@@ -14,6 +14,8 @@
 
 Make or edit a plastic rule, make it the active rule (the one for bodies without a rule of their own), or delete it. A new rule starts from \`from\`; an existing one keeps the values not given. Each value is a number or an expression, and may use the design's parameters; in a rule's other values, \`Thickness\` is that rule's thickness.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The rule, by name: a library rule (to edit it in this design) or a new one. Trimmed, 1 to 128 bytes. | minLength: ` 1 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |

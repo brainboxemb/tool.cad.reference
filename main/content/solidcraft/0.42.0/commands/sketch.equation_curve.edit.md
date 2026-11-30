@@ -14,6 +14,8 @@
 
 Change an equation curve's formulas, range or tolerance.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curve ` | [` EquationCurveId `](#input-json-schema-type-equationcurveid) \| ` null ` | No | The equation curve. Required. |  |
@@ -252,6 +254,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.equation\_curve.edit\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

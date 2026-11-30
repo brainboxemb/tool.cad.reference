@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Renames a feature. Its reference: model\_reference \{"command": "rename\_feature"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_feature" ` | Yes |  |  |

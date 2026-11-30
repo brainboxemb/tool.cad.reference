@@ -20,6 +20,8 @@ Commands \> Timeline and parameters
 
 Renames a body. Its reference: model\_reference \{"command": "rename\_body"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_body" ` | Yes |  |  |

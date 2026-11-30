@@ -14,6 +14,8 @@
 
 Set the view navigator at the view's corner: its type, and for the custom one the body it draws, its texture and the controls around it. The navigator is the app's, kept with the preferences and settings profiles, never in the design; without an app the call only checks its parameters. Never opens a dialog.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` arrows ` | ` boolean \| null ` | No | The cube's orbit and roll arrows around the custom navigator. Default: unchanged. |  |
@@ -130,6 +132,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 Set the view navigator at the view's corner: its type, and for the custom one the body it draws, its texture and the controls around it. The navigator is the app's, kept with the preferences and settings profiles, never in the design; without an app the call only checks its parameters. Never opens a dialog.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

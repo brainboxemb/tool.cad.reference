@@ -14,6 +14,8 @@
 
 Revolve sketch profiles (or a planar body face) about an axis into a solid.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` axis ` | [` RevolveAxis `](#input-json-schema-type-revolveaxis) | Yes | The axis to turn about. |  |
@@ -1072,6 +1074,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Copy features, bodies or components along a chain of sketch curves. Give one of \`features\`, \`bodies\` or \`components\`, and \`spacing\` or \`distance\`. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` count ` | [` NumberExpr `](#input-json-schema-type-numberexpr) | Yes | How many, the original included: a whole number or an expression that gives one. |  |

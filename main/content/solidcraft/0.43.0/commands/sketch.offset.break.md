@@ -14,6 +14,8 @@
 
 Break the association of an offset: its curves stay as ordinary geometry, with their points free to edit, and the dimension that drove them goes. Downstream features that used the offset's boundary keep that exact boundary. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | A curve the offset made, by id. |  |
@@ -87,6 +89,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.offset.break\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 Place a component again (Paste as an instance): a new occurrence of the same component, which shares its contents, at the selected placement's transform (pending moves included) moved by \`translate\`. Give the \`occurrence\` to copy, or the \`component\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component to place again, by id or name: its first placement is copied. Read only without \`occurrence\`. |  |
@@ -210,6 +212,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`occurrence.copy\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

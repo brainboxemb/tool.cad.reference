@@ -14,6 +14,8 @@
 
 Turn linked sketch geometry into normal sketch geometry, by its link or by any of its curves and points. Give \`link\` or \`entities\`. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` entities ` | [` EntityIds `](#input-json-schema-type-entityids) \| ` null ` | No | The ids of linked curves or points: each one's whole link is broken. Default: none. |  |
@@ -104,6 +106,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.break\_link\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

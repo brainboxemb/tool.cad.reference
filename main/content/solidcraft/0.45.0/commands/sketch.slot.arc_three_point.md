@@ -14,6 +14,8 @@
 
 Draw a slot along an arc through three points on its centre arc. Returns \`centre\_arc\`: the construction arc along the slot's middle.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` end ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's end, \[x, y\] in mm. |  |
@@ -176,6 +178,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.slot.arc\_three\_point\` and \`sketch.slot.arc\_center\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

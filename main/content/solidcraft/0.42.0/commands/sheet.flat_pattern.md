@@ -14,6 +14,8 @@
 
 Read a sheet's flat pattern: its size, outline, cut-outs, pockets, bends and perforations, in flat coordinates (mm, on the base panel's bottom face). Refused while a feature that is not sheet metal (a fillet, a join) has changed the body.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. | default: ` null ` |
@@ -46,6 +48,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sheet.flat\_pattern\` returns: the sheet's flat pattern in flat coordinates (mm, on the base panel's bottom face). The \`json\` form of \`sheet.export\_bend\_table\` is this as text.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 Deletes an occurrence (with its component when it was the last). Result: deleted (features); notices for the cut-scope exclusions it dropped. Its reference: model\_reference \{"command": "delete\_occurrence"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_occurrence" ` | Yes |  |  |

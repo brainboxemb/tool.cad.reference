@@ -14,6 +14,8 @@
 
 Add a construction plane containing an axis and a point off that axis.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` axis ` | [` GeoRef `](#input-json-schema-type-georef) | Yes | An origin axis, construction axis, straight edge or sketch line reference. |  |
@@ -587,6 +589,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

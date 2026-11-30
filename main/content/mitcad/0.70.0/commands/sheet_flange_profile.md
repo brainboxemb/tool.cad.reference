@@ -20,6 +20,8 @@ Folded sheet features \> A flange's profile sketch
 
 Makes a flange's profile sketch on the wall where the flange puts it (a flange\_wall construction plane and a sketch on it, at the marker, one undo step), or moves the plane of the profile the definition names onto the wall. Result: sketch, plane, added. Its reference: model\_reference \{"command": "sheet\_flange\_profile"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sheet_flange_profile" ` | Yes |  |  |

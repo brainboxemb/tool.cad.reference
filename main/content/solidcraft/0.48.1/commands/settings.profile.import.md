@@ -14,6 +14,8 @@
 
 \`settings.profile.import\`: add a profile from a file or a document, without switching to it. One of \`path\` or \`profile\` is needed; the handler refuses giving both, in its own words.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | [` ProfileNameOrNull `](#input-json-schema-type-profilenameornull) | No | What to call the new profile. The app makes the name it uses unique. Default: the name the profile document carries. |  |
@@ -100,6 +102,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`settings.profile.import\` returns: the source it read, and the name when one was given. The app answers with the name it added the profile under, as its \`params\` text says.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

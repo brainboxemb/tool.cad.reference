@@ -20,6 +20,8 @@ Commands · headless MCP
 
 An arc, counter-clockwise about its normal. Result: made, center, start, end. Its reference: model\_reference \{"command": "sketch3d.add\_arc"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.add_arc" ` | Yes |  |  |

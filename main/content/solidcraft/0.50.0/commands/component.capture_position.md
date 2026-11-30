@@ -14,6 +14,8 @@
 
 Make every pending occurrence move a timeline \`CapturePosition\` feature and save every moving joint's current values for Revert Position, or record explicit moves and joints (\`timeline.redefine\`). The exploded view is shown, never captured: it stays shown, and the design keeps its placements.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` joints ` | ` array \| null ` | No | Explicit non-rigid joint snapshots to record instead of reading current joints. |  |
@@ -387,6 +389,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.capture\_position\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

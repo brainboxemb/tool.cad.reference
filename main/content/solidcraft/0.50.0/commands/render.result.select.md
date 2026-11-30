@@ -14,6 +14,8 @@
 
 Select or discard a retained result without editing a design.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained. | minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
@@ -48,6 +50,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 Select or discard a retained result without editing a design.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

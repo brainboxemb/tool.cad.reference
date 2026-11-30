@@ -20,6 +20,8 @@ Commands \> Undo, revisions and the saved state
 
 Redoes the last undone step. Result: label (null when there was none). Its reference: model\_reference \{"command": "redo"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "redo" ` | Yes |  |  |

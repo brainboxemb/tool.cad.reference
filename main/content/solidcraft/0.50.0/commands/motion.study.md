@@ -14,6 +14,8 @@
 
 Make a motion study, which drives joints along a timeline of steps: each key gives one value of one joint at some steps, linear in between and held before the first and after the last. With \`study\`, change that study instead. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` keys ` | ` array ` of (` object `) | No | The study's keys, replacing any it has (at most 1000). Each drives one value of one joint: \`joint\` by id or name, \`index\` the value (0 for a revolute's angle; default 0), and \`points\` as \[step, value\] pairs (1 to 10 000), a value being degrees for an angle and mm for a distance, or an expression. | maxItems: ` 1000 ` |
@@ -126,6 +128,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`motion.study\` returns: the study made or changed.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

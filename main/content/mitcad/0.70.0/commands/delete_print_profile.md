@@ -20,6 +20,8 @@ Print profiles
 
 Deletes the design's profile (or, with library, that library's item). Result: owners (the components, occurrences and bodies that chose it; with library: path, kept, removed). Its reference: model\_reference \{"command": "delete\_print\_profile"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_print_profile" ` | Yes |  |  |

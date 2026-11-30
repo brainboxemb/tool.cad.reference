@@ -20,6 +20,8 @@ Purge volumes
 
 Sets the purge volumes of pairs of materials by hand, or resets pairs to their computed volumes. Its reference: model\_reference \{"command": "set\_purge\_volumes"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_purge_volumes" ` | Yes |  |  |

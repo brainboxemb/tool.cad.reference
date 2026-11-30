@@ -14,6 +14,8 @@
 
 Tie a point to the middle of a line or of an arc (halfway along the arc, not the middle of its chord), or make two lines' middles meet (the first stays, the second moves), by \`point\` and \`line\` or by \`a\` and \`b\`.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | A point or a line or arc, in pick order (a point and a line or arc either way round, or two lines). When \`a\` or \`b\` is given (\`null\` too), \`point\` and \`line\` are ignored. |  |
@@ -223,6 +225,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.constraint.horizontal\_vertical\`, \`parallel\`, \`perpendicular\`, \`collinear\`, \`concentric\` and \`midpoint\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

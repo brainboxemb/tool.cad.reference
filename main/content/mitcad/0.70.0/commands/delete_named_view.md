@@ -20,6 +20,8 @@ Commands \> Named views
 
 Deletes a named view. Its reference: model\_reference \{"command": "delete\_named\_view"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_named_view" ` | Yes |  |  |

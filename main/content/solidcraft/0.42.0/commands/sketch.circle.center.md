@@ -14,6 +14,8 @@
 
 Draw a circle from its centre and its radius or diameter.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` center ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The centre. A point's id or \`\{ref\}\` makes that point the centre, so the circle follows it. |  |
@@ -384,6 +386,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a drawing command returns for a line, a circle, an arc or a slot.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

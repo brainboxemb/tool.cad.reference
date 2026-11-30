@@ -20,6 +20,8 @@ Components and occurrences \> Component commands and queries
 
 Renames a component; its only body, default-named, is renamed with it. Result: renamed\_body (uid, name) or null. Its reference: model\_reference \{"command": "rename\_component"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_component" ` | Yes |  |  |

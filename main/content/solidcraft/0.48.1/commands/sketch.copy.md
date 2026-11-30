@@ -14,6 +14,8 @@
 
 Copy sketch curves and points, with the constraints and dimensions among them, to the sketch clipboard. The design is unchanged.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` entities ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Curve or point ids (default: the selected sketch geometry). |  |
@@ -114,6 +116,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.copy\` and \`sketch.cut\` return: what is on the clipboard.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

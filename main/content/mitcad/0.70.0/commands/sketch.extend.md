@@ -20,6 +20,8 @@ Sketch commands
 
 Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model\_reference \{"command": "sketch.extend"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | ` array ` of (` number `) | Yes | Near the end to extend: \[x, y\] in mm, sketch coordinates (numbers only) | minItems: ` 2 `; maxItems: ` 2 ` |

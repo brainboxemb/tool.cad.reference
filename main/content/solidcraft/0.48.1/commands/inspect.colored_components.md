@@ -14,6 +14,8 @@
 
 Show or hide the temporary component colours (\`inspect.colored\_components\`): the one flag the command reads, as its handler reads it (\`cmd/inspect.rs\`'s \`colored\_components\`).
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | No | True shows the colours, false hides them; left out, the command toggles them. |  |
@@ -42,6 +44,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`inspect.colored\_components\` returns: whether the colours are shown now.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

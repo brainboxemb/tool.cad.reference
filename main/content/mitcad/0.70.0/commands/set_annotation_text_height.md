@@ -20,6 +20,8 @@ Annotations' look: text height, Auto colour and placement
 
 Sets the height of the annotations' texts in the design. Its reference: model\_reference \{"command": "set\_annotation\_text\_height"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_annotation_text_height" ` | Yes |  |  |

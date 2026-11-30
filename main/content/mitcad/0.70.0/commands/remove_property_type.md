@@ -20,6 +20,8 @@ Properties
 
 Removes an own property type. Result: converted (how many properties keep their values under its base type). Its reference: model\_reference \{"command": "remove\_property\_type"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "remove_property_type" ` | Yes |  |  |

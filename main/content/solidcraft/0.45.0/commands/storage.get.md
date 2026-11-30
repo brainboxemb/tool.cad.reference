@@ -14,6 +14,8 @@
 
 Read a plugin's data in the open design. A plugin reads its own and leaves \`plugin\` out.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` len ` | ` integer \| null ` | No | The most document bytes to return, 1 to 524288 (512 KiB). Default 524288. | default: ` null `; minimum: ` 0 `; format: ` "uint32" ` |

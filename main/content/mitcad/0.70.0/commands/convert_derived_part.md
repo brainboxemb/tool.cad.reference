@@ -20,6 +20,8 @@ Convert to Features
 
 Convert to Features: a derived part becomes features of its own. Result: check, component, features (uid, name), history, bodies, rewritten. Its reference: model\_reference \{"command": "convert\_derived\_part"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "convert_derived_part" ` | Yes |  |  |

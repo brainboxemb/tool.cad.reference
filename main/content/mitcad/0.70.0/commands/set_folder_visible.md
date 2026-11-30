@@ -20,6 +20,8 @@ The eyes of a component's folders
 
 The eye of a component's Bodies, Sketches or Construction folder, or of the root's Annotations folder: a hidden folder hides all it holds. Its reference: model\_reference \{"command": "set\_folder\_visible"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "set_folder_visible" ` | Yes |  |  |

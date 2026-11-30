@@ -14,6 +14,8 @@
 
 Edit a linked component's design in place. In the app window: open the design it links in a tab of its own, with the rest of the assembly drawn faded around it as the placement \`path\` puts it; \`component.finish\_edit\` goes back. It fails when the component is not linked, the assembly has no file yet, something is open or running in it, or the linked file is missing, on a network location not allowed yet or open in another SolidCraft. Asked while the assembly's agent is in its turn, the part opens once the turn ends (\`queued\`). Outside the window it only checks the component and the placement.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` component ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The linked component, by id or name. |  |
@@ -81,6 +83,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`component.edit\_in\_place\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

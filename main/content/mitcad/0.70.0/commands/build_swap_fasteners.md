@@ -20,6 +20,8 @@ BUILD: choosing and swapping fasteners
 
 Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model\_reference \{"section": "BUILD: choosing and swapping fasteners"\}. Its reference: model\_reference \{"command": "build\_swap\_fasteners"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "build_swap_fasteners" ` | Yes |  |  |

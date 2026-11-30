@@ -20,6 +20,8 @@ Selection sets
 
 Renames a selection set; a name another set has is refused. Result: name. Its reference: model\_reference \{"command": "rename\_selection\_set"\}.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` cmd ` | ` "rename_selection_set" ` | Yes |  |  |

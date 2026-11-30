@@ -14,6 +14,8 @@
 
 Constrain two parts by a geometric rule between a reference on each: the rule is kept as a joint of the kind it needs (a mate is planar), made where the parts are, so b moves no further than the rule needs and keeps every motion it leaves free. Several constraints between one pair add up. One undo step.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` a ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | Yes | Side a's reference: a joint origin, as joint.create takes it (a face for a plane, a circle for an axis, a point). |  |
@@ -578,6 +580,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint is added.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

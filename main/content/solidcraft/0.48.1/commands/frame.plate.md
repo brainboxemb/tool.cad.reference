@@ -14,6 +14,8 @@
 
 Create a separate mounting plate centred on a persistently identified planar face. The member is not modified. \`participants\` has no effect on the result.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A world-space point on the planar support face, in millimetres. |  |
@@ -516,6 +518,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

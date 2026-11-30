@@ -14,6 +14,8 @@
 
 \`settings.profile.rename\`: call a profile something else.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to rename. |  |
@@ -66,6 +68,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`settings.profile.rename\` returns: the old name and the new one. The app answers with the new name under \`name\`, as its \`params\` text says.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |

@@ -14,6 +14,8 @@
 
 What a click at a point in the sketch being edited would snap to or infer, best first: a point, a line's midpoint, a point on a curve, and horizontal or vertical alignment with the previous click. Changes nothing.
 
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
 | ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | Yes | The click, \[x, y\] in the sketch's coordinates, in mm. |  |
@@ -134,6 +136,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 ## Output JSON Schema
 
 What \`sketch.snap\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 
 | Field | Type | Required here | Description | Constraints |
 | --- | --- | --- | --- | --- |
