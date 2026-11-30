@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>sketch.dimension – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Dimension one or two sketch entities: a length, distance, radius, diameter, angle or ellipse half-axis, driving the sketch (it adds a parameter) or only measuring (`driven: true`). The kind follows from the entities, `type` and where `text_at` is. One undo step.
-Field Type Required here Description Constraints entities DimensionEntities Yes The entities to dimension, one or two. driven boolean No True to place a driven (reference) dimension: it measures, has no parameter and does not constrain. Default: false. half_axes boolean No For an ellipse with type auto: true gives the half-axis `text_at` picks, false the minor radius wherever `text_at` is. Default: true. if_redundant string No `driven` (any case): when the sketch already determines the dimension, place it as a driven (reference) dimension instead of refusing it; the reply then has `redundant` and `determined_by`. Any other text refuses it. Read only when the dimension turns out to be determined, and not for a driven dimension. orientation string No With type auto or distance: `horizontal` or `vertical` measures along that axis, as type does. Any other text is ignored. previous_axis string No For an ellipse with type auto: `major` or `minor`, the half-axis an earlier placement chose, kept while `text_at` is near the boundary between them (any case; other text is ignored). scale_about_origin boolean No Scale about the sketch origin even when the drawing is free. Default: false. Not read for a driven dimension. scale_sketch boolean No When this is the sketch’s first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), scale the whole sketch to the value instead of distorting it (the reply’s `scaled` is the factor). A free drawing uses its own centre. A drawing tied to the origin scales about the origin. Default: false. Not read for a driven dimension. sketch SketchTarget No The sketch (default: the one being edited). text_at Point2 No Where the dimension’s text goes, in sketch coordinates [x, y] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle’s sector, an ellipse’s half-axis). type string No What to measure, in any case: auto (the default: from the entities and where `text_at` is), distance, horizontal (or distance_x), vertical (or distance_y), length, radius, diameter, major or minor (an ellipse’s half-axis), angle, sweep (an arc’s angle), arc_length (arclength), overall_length (a slot’s overall length), offset. Other text is no known type: the entities’ default measure (a length or a radius), with no choice by `text_at`. value LengthExpr No The dimension’s value: a number (in the design’s units, or degrees for an angle) or an expression such as `“width / 2”` or `“50 mm”`; or `name = expression` (also `#name = expression`), which adds the user parameter `name` and dimensions with it (refused when the name is taken or reserved; the reply’s `defined` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there). Referenced types Input JSON Schema type DimensionEntities string | array of (string | object | object)" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/sketch.dimension.html" itemprop="url" />
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/sketch.dimension.html" itemprop="url" />
 
 <meta property="og:title" content="sketch.dimension">
 <meta
@@ -22,110 +22,7 @@ Field Type Required here Description Constraints entities DimensionEntities Yes 
 
 Input JSON Schema
     Dimension one or two sketch entities: a length, distance, radius, diameter, angle or ellipse half-axis, driving the sketch (it adds a parameter) or only measuring (`driven: true`). The kind follows from the entities, `type` and where `text_at` is. One undo step.
-
-	
-			
-					Field
-					Type
-					Required here
-					Description
-					Constraints
-			
-	
-	
-			
-					entities
-					DimensionEntities
-
-					Yes
-					The entities to dimension, one or two.
-					
-			
-			
-					driven
-					boolean
-					No
-					True to place a driven (reference) dimension: it measures, has no parameter and does not constrain. Default: false.
-					
-			
-			
-					half_axes
-					boolean
-					No
-					For an ellipse with type auto: true gives the half-axis `text_at` picks, false the minor radius wherever `text_at` is. Default: true.
-					
-			
-			
-					if_redundant
-					string
-					No
-					`driven` (any case): when the sketch already determines the dimension, place it as a driven (reference) dimension instead of refusing it; the reply then has `redundant` and `determined_by`. Any other text refuses it. Read only when the dimension turns out to be determined, and not for a driven dimension.
-					
-			
-			
-					orientation
-					string
-					No
-					With type auto or distance: `horizontal` or `vertical` measures along that axis, as type does. Any other text is ignored.
-					
-			
-			
-					previous_axis
-					string
-					No
-					For an ellipse with type auto: `major` or `minor`, the half-axis an earlier placement chose, kept while `text_at` is near the boundary between them (any case; other text is ignored).
-					
-			
-			
-					scale_about_origin
-					boolean
-					No
-					Scale about the sketch origin even when the drawing is free. Default: false. Not read for a driven dimension.
-					
-			
-			
-					scale_sketch
-					boolean
-					No
-					When this is the sketch&rsquo;s first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), scale the whole sketch to the value instead of distorting it (the reply&rsquo;s `scaled` is the factor). A free drawing uses its own centre. A drawing tied to the origin scales about the origin. Default: false. Not read for a driven dimension.
-					
-			
-			
-					sketch
-					SketchTarget
-
-					No
-					The sketch (default: the one being edited).
-					
-			
-			
-					text_at
-					Point2
-
-					No
-					Where the dimension&rsquo;s text goes, in sketch coordinates [x, y] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle&rsquo;s sector, an ellipse&rsquo;s half-axis).
-					
-			
-			
-					type
-					string
-					No
-					What to measure, in any case: auto (the default: from the entities and where `text_at` is), distance, horizontal (or distance_x), vertical (or distance_y), length, radius, diameter, major or minor (an ellipse&rsquo;s half-axis), angle, sweep (an arc&rsquo;s angle), arc_length (arclength), overall_length (a slot&rsquo;s overall length), offset. Other text is no known type: the entities&rsquo; default measure (a length or a radius), with no choice by `text_at`.
-					
-			
-			
-					value
-					LengthExpr
-
-					No
-					The dimension&rsquo;s value: a number (in the design&rsquo;s units, or degrees for an angle) or an expression such as `&ldquo;width / 2&rdquo;` or `&ldquo;50 mm&rdquo;`; or `name = expression` (also `#name = expression`), which adds the user parameter `name` and dimensions with it (refused when the name is taken or reserved; the reply&rsquo;s `defined` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there).
-					
-			
-	
-
-Referenced types
-    Input JSON Schema type DimensionEntities
-    string | array of (string | object | object)
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
     
   ">
 <meta
@@ -140,15 +37,15 @@ Referenced types
 
 	<meta itemprop="name" content="sketch.dimension">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Dimension one or two sketch entities: a length, distance, radius, diameter, angle or ellipse half-axis, driving the sketch (it adds a parameter) or only measuring (`driven: true`). The kind follows from the entities, `type` and where `text_at` is. One undo step.
-Field Type Required here Description Constraints entities DimensionEntities Yes The entities to dimension, one or two. driven boolean No True to place a driven (reference) dimension: it measures, has no parameter and does not constrain. Default: false. half_axes boolean No For an ellipse with type auto: true gives the half-axis `text_at` picks, false the minor radius wherever `text_at` is. Default: true. if_redundant string No `driven` (any case): when the sketch already determines the dimension, place it as a driven (reference) dimension instead of refusing it; the reply then has `redundant` and `determined_by`. Any other text refuses it. Read only when the dimension turns out to be determined, and not for a driven dimension. orientation string No With type auto or distance: `horizontal` or `vertical` measures along that axis, as type does. Any other text is ignored. previous_axis string No For an ellipse with type auto: `major` or `minor`, the half-axis an earlier placement chose, kept while `text_at` is near the boundary between them (any case; other text is ignored). scale_about_origin boolean No Scale about the sketch origin even when the drawing is free. Default: false. Not read for a driven dimension. scale_sketch boolean No When this is the sketch’s first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), scale the whole sketch to the value instead of distorting it (the reply’s `scaled` is the factor). A free drawing uses its own centre. A drawing tied to the origin scales about the origin. Default: false. Not read for a driven dimension. sketch SketchTarget No The sketch (default: the one being edited). text_at Point2 No Where the dimension’s text goes, in sketch coordinates [x, y] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle’s sector, an ellipse’s half-axis). type string No What to measure, in any case: auto (the default: from the entities and where `text_at` is), distance, horizontal (or distance_x), vertical (or distance_y), length, radius, diameter, major or minor (an ellipse’s half-axis), angle, sweep (an arc’s angle), arc_length (arclength), overall_length (a slot’s overall length), offset. Other text is no known type: the entities’ default measure (a length or a radius), with no choice by `text_at`. value LengthExpr No The dimension’s value: a number (in the design’s units, or degrees for an angle) or an expression such as `“width / 2”` or `“50 mm”`; or `name = expression` (also `#name = expression`), which adds the user parameter `name` and dimensions with it (refused when the name is taken or reserved; the reply’s `defined` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there). Referenced types Input JSON Schema type DimensionEntities string | array of (string | object | object)">
-	<meta itemprop="wordCount" content="3779">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+	<meta itemprop="wordCount" content="3827">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.dimension">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Dimension one or two sketch entities: a length, distance, radius, diameter, angle or ellipse half-axis, driving the sketch (it adds a parameter) or only measuring (`driven: true`). The kind follows from the entities, `type` and where `text_at` is. One undo step.
-Field Type Required here Description Constraints entities DimensionEntities Yes The entities to dimension, one or two. driven boolean No True to place a driven (reference) dimension: it measures, has no parameter and does not constrain. Default: false. half_axes boolean No For an ellipse with type auto: true gives the half-axis `text_at` picks, false the minor radius wherever `text_at` is. Default: true. if_redundant string No `driven` (any case): when the sketch already determines the dimension, place it as a driven (reference) dimension instead of refusing it; the reply then has `redundant` and `determined_by`. Any other text refuses it. Read only when the dimension turns out to be determined, and not for a driven dimension. orientation string No With type auto or distance: `horizontal` or `vertical` measures along that axis, as type does. Any other text is ignored. previous_axis string No For an ellipse with type auto: `major` or `minor`, the half-axis an earlier placement chose, kept while `text_at` is near the boundary between them (any case; other text is ignored). scale_about_origin boolean No Scale about the sketch origin even when the drawing is free. Default: false. Not read for a driven dimension. scale_sketch boolean No When this is the sketch’s first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), scale the whole sketch to the value instead of distorting it (the reply’s `scaled` is the factor). A free drawing uses its own centre. A drawing tied to the origin scales about the origin. Default: false. Not read for a driven dimension. sketch SketchTarget No The sketch (default: the one being edited). text_at Point2 No Where the dimension’s text goes, in sketch coordinates [x, y] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle’s sector, an ellipse’s half-axis). type string No What to measure, in any case: auto (the default: from the entities and where `text_at` is), distance, horizontal (or distance_x), vertical (or distance_y), length, radius, diameter, major or minor (an ellipse’s half-axis), angle, sweep (an arc’s angle), arc_length (arclength), overall_length (a slot’s overall length), offset. Other text is no known type: the entities’ default measure (a length or a radius), with no choice by `text_at`. value LengthExpr No The dimension’s value: a number (in the design’s units, or degrees for an angle) or an expression such as `“width / 2”` or `“50 mm”`; or `name = expression` (also `#name = expression`), which adds the user parameter `name` and dimensions with it (refused when the name is taken or reserved; the reply’s `defined` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there). Referenced types Input JSON Schema type DimensionEntities string | array of (string | object | object)">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
 
   
 
@@ -497,6 +394,7 @@ Field Type Required here Description Constraints entities DimensionEntities Yes 
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Dimension one or two sketch entities: a length, distance, radius, diameter, angle or ellipse half-axis, driving the sketch (it adds a parameter) or only measuring (`driven: true`). The kind follows from the entities, `type` and where `text_at` is. One undo step.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>
@@ -906,6 +804,7 @@ Field Type Required here Description Constraints entities DimensionEntities Yes 
 <p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `sketch.dimension` returns.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>

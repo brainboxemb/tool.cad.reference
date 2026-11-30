@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>sheet.fold – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Fold a sheet along a line on its top or bottom face: a sketch line (followed when the sketch changes) or two points. The bend zone comes out of the sheet, so the flat pattern keeps its size. `participants` changes nothing.
-Field Type Required here Description Constraints angle AngleExpr | null No The bend angle. Default: 90 deg. body string | null No The sheet metal body. Default: the sheet with an edge nearest the line’s middle. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. curve string | null No The fold line: a line of `sketch`, by id. Required unless `points` is given; ignored then. default: null fixed FixedPoint No A point on the side that stays, on the sheet. The fold is made with the side it lies on, kept in `stays`: the point is converted, so a later edit that moves the line past it keeps that side. Ignored where `stays` is given: neither checked against the sheet nor kept. flip boolean | null No Fold the other way. Default: false. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. points FoldPoints No The fold line’s two ends, instead of `sketch` and `curve`. position FoldPosition | null No Where the line sits in the bend zone: its centre (centerline), its start or end, from the side that stays, or the mould line (mould: where the outer faces meet). Default: centerline. radius LengthExpr | null No The inner bend radius. Default: the sheet’s rule’s. sketch SketchRef No The sketch holding the fold line, by id or name. Required unless `points` is given; ignored then. stays FoldStays | null No The side of the fold line that stays put: left or right of the line as drawn (from its first point to its second, or along the sketch line), seen from the sheet’s surface. Decided once, as the fold is made, and kept with it: every rebuild folds the other side, wherever the line moves. Default: the side `fixed` lies on, else the side with more of the sheet joined to it (on a panel bent from another, the side toward that bend; on a lone panel, the larger side). Structure: angle anyOf 1 — AngleExpr anyOf 2 — null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: position anyOf 1 — FoldPosition anyOf 2 — null Structure: radius anyOf 1 — LengthExpr anyOf 2 — null Structure: stays anyOf 1 — FoldStays anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.45.0/commands/sheet.fold.html" itemprop="url" />
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.45.0/commands/sheet.fold.html" itemprop="url" />
 
 <meta property="og:title" content="sheet.fold">
 <meta
@@ -22,165 +22,7 @@ Field Type Required here Description Constraints angle AngleExpr | null No The b
 
 Input JSON Schema
     Fold a sheet along a line on its top or bottom face: a sketch line (followed when the sketch changes) or two points. The bend zone comes out of the sheet, so the flat pattern keeps its size. `participants` changes nothing.
-
-	
-			
-					Field
-					Type
-					Required here
-					Description
-					Constraints
-			
-	
-	
-			
-					angle
-					AngleExpr
- | null
-					No
-					The bend angle. Default: 90 deg.
-					
-			
-			
-					body
-					string | null
-					No
-					The sheet metal body. Default: the sheet with an edge nearest the line&rsquo;s middle.
-					default: null
-			
-			
-					body_name
-					string | null
-					No
-					The new body&rsquo;s name.
-					default: null
-			
-			
-					body_names
-					StringList
- | null
-					No
-					Names for the new bodies, in order.
-					
-			
-			
-					curve
-					string | null
-					No
-					The fold line: a line of `sketch`, by id. Required unless `points` is given; ignored then.
-					default: null
-			
-			
-					fixed
-					FixedPoint
-
-					No
-					A point on the side that stays, on the sheet. The fold is made with the side it lies on, kept in `stays`: the point is converted, so a later edit that moves the line past it keeps that side. Ignored where `stays` is given: neither checked against the sheet nor kept.
-					
-			
-			
-					flip
-					boolean | null
-					No
-					Fold the other way. Default: false.
-					default: null
-			
-			
-					name
-					string | null
-					No
-					The feature&rsquo;s name in the timeline.
-					default: null
-			
-			
-					participants
-					StringList
- | null
-					No
-					The bodies taking part, each an existing body or `*`; what that changes depends on the feature.
-					
-			
-			
-					points
-					FoldPoints
-
-					No
-					The fold line&rsquo;s two ends, instead of `sketch` and `curve`.
-					
-			
-			
-					position
-					FoldPosition
- | null
-					No
-					Where the line sits in the bend zone: its centre (centerline), its start or end, from the side that stays, or the mould line (mould: where the outer faces meet). Default: centerline.
-					
-			
-			
-					radius
-					LengthExpr
- | null
-					No
-					The inner bend radius. Default: the sheet&rsquo;s rule&rsquo;s.
-					
-			
-			
-					sketch
-					SketchRef
-
-					No
-					The sketch holding the fold line, by id or name. Required unless `points` is given; ignored then.
-					
-			
-			
-					stays
-					FoldStays
- | null
-					No
-					The side of the fold line that stays put: left or right of the line as drawn (from its first point to its second, or along the sketch line), seen from the sheet&rsquo;s surface. Decided once, as the fold is made, and kept with it: every rebuild folds the other side, wherever the line moves. Default: the side `fixed` lies on, else the side with more of the sheet joined to it (on a panel bent from another, the side toward that bend; on a lone panel, the larger side).
-					
-			
-	
-
-Structure: angle
-    
-anyOf 1 — AngleExpr
-
-anyOf 2 — null
-
-Structure: body_names
-    
-anyOf 1 — StringList
-
-anyOf 2 — null
-
-Structure: participants
-    
-anyOf 1 — StringList
-
-anyOf 2 — null
-
-Structure: position
-    
-anyOf 1 — FoldPosition
-
-anyOf 2 — null
-
-Structure: radius
-    
-anyOf 1 — LengthExpr
-
-anyOf 2 — null
-
-Structure: stays
-    
-anyOf 1 — FoldStays
-
-anyOf 2 — null
-
-Referenced types
-    Input JSON Schema type AngleExpr
-    number | string
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
     
   ">
 <meta
@@ -195,15 +37,15 @@ Referenced types
 
 	<meta itemprop="name" content="sheet.fold">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Fold a sheet along a line on its top or bottom face: a sketch line (followed when the sketch changes) or two points. The bend zone comes out of the sheet, so the flat pattern keeps its size. `participants` changes nothing.
-Field Type Required here Description Constraints angle AngleExpr | null No The bend angle. Default: 90 deg. body string | null No The sheet metal body. Default: the sheet with an edge nearest the line’s middle. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. curve string | null No The fold line: a line of `sketch`, by id. Required unless `points` is given; ignored then. default: null fixed FixedPoint No A point on the side that stays, on the sheet. The fold is made with the side it lies on, kept in `stays`: the point is converted, so a later edit that moves the line past it keeps that side. Ignored where `stays` is given: neither checked against the sheet nor kept. flip boolean | null No Fold the other way. Default: false. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. points FoldPoints No The fold line’s two ends, instead of `sketch` and `curve`. position FoldPosition | null No Where the line sits in the bend zone: its centre (centerline), its start or end, from the side that stays, or the mould line (mould: where the outer faces meet). Default: centerline. radius LengthExpr | null No The inner bend radius. Default: the sheet’s rule’s. sketch SketchRef No The sketch holding the fold line, by id or name. Required unless `points` is given; ignored then. stays FoldStays | null No The side of the fold line that stays put: left or right of the line as drawn (from its first point to its second, or along the sketch line), seen from the sheet’s surface. Decided once, as the fold is made, and kept with it: every rebuild folds the other side, wherever the line moves. Default: the side `fixed` lies on, else the side with more of the sheet joined to it (on a panel bent from another, the side toward that bend; on a lone panel, the larger side). Structure: angle anyOf 1 — AngleExpr anyOf 2 — null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: position anyOf 1 — FoldPosition anyOf 2 — null Structure: radius anyOf 1 — LengthExpr anyOf 2 — null Structure: stays anyOf 1 — FoldStays anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
-	<meta itemprop="wordCount" content="2677">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+	<meta itemprop="wordCount" content="2725">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.fold">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Fold a sheet along a line on its top or bottom face: a sketch line (followed when the sketch changes) or two points. The bend zone comes out of the sheet, so the flat pattern keeps its size. `participants` changes nothing.
-Field Type Required here Description Constraints angle AngleExpr | null No The bend angle. Default: 90 deg. body string | null No The sheet metal body. Default: the sheet with an edge nearest the line’s middle. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. curve string | null No The fold line: a line of `sketch`, by id. Required unless `points` is given; ignored then. default: null fixed FixedPoint No A point on the side that stays, on the sheet. The fold is made with the side it lies on, kept in `stays`: the point is converted, so a later edit that moves the line past it keeps that side. Ignored where `stays` is given: neither checked against the sheet nor kept. flip boolean | null No Fold the other way. Default: false. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. points FoldPoints No The fold line’s two ends, instead of `sketch` and `curve`. position FoldPosition | null No Where the line sits in the bend zone: its centre (centerline), its start or end, from the side that stays, or the mould line (mould: where the outer faces meet). Default: centerline. radius LengthExpr | null No The inner bend radius. Default: the sheet’s rule’s. sketch SketchRef No The sketch holding the fold line, by id or name. Required unless `points` is given; ignored then. stays FoldStays | null No The side of the fold line that stays put: left or right of the line as drawn (from its first point to its second, or along the sketch line), seen from the sheet’s surface. Decided once, as the fold is made, and kept with it: every rebuild folds the other side, wherever the line moves. Default: the side `fixed` lies on, else the side with more of the sheet joined to it (on a panel bent from another, the side toward that bend; on a lone panel, the larger side). Structure: angle anyOf 1 — AngleExpr anyOf 2 — null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: position anyOf 1 — FoldPosition anyOf 2 — null Structure: radius anyOf 1 — LengthExpr anyOf 2 — null Structure: stays anyOf 1 — FoldStays anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
 
   
 
@@ -560,6 +402,7 @@ Field Type Required here Description Constraints angle AngleExpr | null No The b
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Fold a sheet along a line on its top or bottom face: a sketch line (followed when the sketch changes) or two points. The bend zone comes out of the sheet, so the flat pattern keeps its size. `participants` changes nothing.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>
@@ -1092,6 +935,7 @@ Field Type Required here Description Constraints angle AngleExpr | null No The b
 <p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What a feature command returns.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
 <table>
 	<thead>
 			<tr>
