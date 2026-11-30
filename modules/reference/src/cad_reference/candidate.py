@@ -76,6 +76,29 @@ def capture(backend, version, runtime_release, upstream_commit, out):
     return manifest
 
 
+def verify_recapture(candidate_dir, accepted_dir, backend):
+    """Compare native JSON and capture metadata without replacing accepted evidence."""
+    candidate_dir, accepted_dir = Path(candidate_dir), Path(accepted_dir)
+    manifest_name = "DESCRIBE_SOURCE.json" if backend == "solidcraft" else "SOURCE.json"
+    def records(directory):
+        return {p.relative_to(directory): p for p in directory.rglob("*.json")
+                if p.relative_to(directory).as_posix() != manifest_name}
+    before, after = records(accepted_dir), records(candidate_dir)
+    if not before or before.keys() != after.keys():
+        raise ValueError("Recapture JSON coverage differs from accepted evidence")
+    for path in sorted(before):
+        if before[path].read_bytes() != after[path].read_bytes():
+            raise ValueError(f"Native recapture differs: {path}")
+    old = json.loads((accepted_dir / manifest_name).read_text(encoding="utf-8"))
+    new = json.loads((candidate_dir / manifest_name).read_text(encoding="utf-8"))
+    # Accepted snapshots used a tag; the candidate uses a resolved digest.
+    old.pop("runtime_image")
+    new.pop("runtime_image")
+    if old != new:
+        raise ValueError("Recapture metadata differs from accepted evidence")
+    return len(before)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=sorted(REPOSITORIES), required=True)
@@ -83,8 +106,14 @@ def main():
     parser.add_argument("--runtime-release", required=True)
     parser.add_argument("--upstream-commit", required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--verify-against", type=Path,
+                        help="Compare a recapture with an existing accepted version directory")
     args = parser.parse_args()
-    print(json.dumps(capture(args.backend, args.version, args.runtime_release, args.upstream_commit, args.out), indent=2))
+    manifest = capture(args.backend, args.version, args.runtime_release, args.upstream_commit, args.out)
+    if args.verify_against is not None:
+        count = verify_recapture(args.out / manifest["snapshot"], args.verify_against, args.backend)
+        print(f"Verified {count} native JSON files against accepted evidence")
+    print(json.dumps(manifest, indent=2))
 
 
 if __name__ == "__main__":
