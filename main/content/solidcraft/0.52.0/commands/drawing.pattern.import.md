@@ -14,14 +14,28 @@ Import Fill Pattern
 
 ## Input JSON Schema
 
-- ` oneOf 1 ` — ` object `
-    - ` kind ` — ` "pat" ` (required in this object)
-    - ` scale ` — ` number `: default: ` 1.0 `; format: ` "double" `
-    - ` source ` — ` string ` (required in this object)
-    - ` units ` — [` Units `](#input-json-schema-type-units)
-- ` oneOf 2 ` — ` object `
-    - ` kind ` — ` "builtin" ` (required in this object)
-    - ` pattern ` — [` Builtin `](#input-json-schema-type-builtin) (required in this object)
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` oneOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### oneOf variant 1
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | ` "pat" ` | Yes |  |  |
+| ` source ` | ` string ` | Yes |  |  |
+| ` scale ` | ` number ` | No |  | default: ` 1.0 `; format: ` "double" ` |
+| ` units ` | [` Units `](#input-json-schema-type-units) | No |  |  |
+
+
+### oneOf variant 2
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` kind ` | ` "builtin" ` | Yes |  |  |
+| ` pattern ` | [` Builtin `](#input-json-schema-type-builtin) | Yes |  |  |
+
+
 
 ### Referenced types
 

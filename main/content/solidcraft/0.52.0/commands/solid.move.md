@@ -818,40 +818,48 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Body features, component copies, or repeated placements moved together.
 
-- ` anyOf 1 ` — ` object `: What a feature command returns.
-    - ` bodies ` — ` array ` of (` string `) (required in this object): Every body after the feature.
-        - ` Array item ` — ` string `
-    - ` changed_bodies ` — ` array ` of (` string `) (required in this object): Bodies that were there before and now have other geometry.
-        - ` Array item ` — ` string `
-    - ` created_bodies ` — ` array ` of (` string `) (required in this object): The bodies the feature made.
-        - ` Array item ` — ` string `
-    - ` feature ` — ` integer ` (required in this object): The new feature's id. minimum: ` 0 `; format: ` "uint64" `
-    - ` features ` — ` array \| null `
-        - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` ms ` — ` number \| null ` (required in this object): How long the feature took to evaluate, in milliseconds. format: ` "double" `
-    - ` name ` — ` string ` (required in this object): The new feature's name.
-    - ` notice ` — [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null `: A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.
-        - ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
-        - ` anyOf 2 ` — ` null `
-    - ` occurrences ` — ` array \| null `
-        - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
-    - ` removed_bodies ` — ` array ` of (` string `) (required in this object): Bodies that are gone.
-        - ` Array item ` — ` string `
-    - ` warning ` — ` string \| null ` (required in this object): A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`.
-- ` anyOf 2 ` — ` object `
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` occurrences ` — ` array ` of (` integer `) (required in this object)
-        - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
-- ` anyOf 3 ` — ` object `
-    - ` bodies ` — [` FeatureResult `](#output-json-schema-type-featureresult) \| ` null `
-        - ` anyOf 1 ` — [` FeatureResult `](#output-json-schema-type-featureresult)
-        - ` anyOf 2 ` — ` null `
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` placements ` — ` array ` of (` integer `) (required in this object)
-        - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` anyOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### anyOf variant 1
+
+What a feature command returns.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` features ` | ` array \| null ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` occurrences ` | ` array \| null ` | No |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### anyOf variant 2
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` occurrences ` | ` array ` of (` integer `) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### anyOf variant 3
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` placements ` | ` array ` of (` integer `) | Yes |  |  |
+| ` bodies ` | [` FeatureResult `](#output-json-schema-type-featureresult) \| ` null ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
 
 ### Referenced types
 

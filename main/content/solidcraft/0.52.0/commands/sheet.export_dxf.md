@@ -294,24 +294,45 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sheet.export\_dxf\` returns: the file it wrote, the DXF text, or one of each per sheet body.
 
-- ` anyOf 1 ` — ` object `: The DXF went to \`path\`.
-    - ` bends ` — ` integer ` (required in this object): How many bend lines the drawing has, which its notes and bend layers describe. minimum: ` 0 `; format: ` "uint" `
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
-    - ` path ` — ` string ` (required in this object)
-- ` anyOf 2 ` — ` object `: No \`path\`: the DXF text.
-    - ` bends ` — ` integer ` (required in this object): How many bend lines the drawing has. minimum: ` 0 `; format: ` "uint" `
-    - ` dxf ` — ` string ` (required in this object)
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
-- ` anyOf 3 ` — ` object `: \`per\_body\`: one entry per sheet body, in the order the design lists them.
-    - ` files ` — ` array ` of ([` DxfFile `](#output-json-schema-type-dxffile)) (required in this object)
-        - ` Array item ` — [` DxfFile `](#output-json-schema-type-dxffile)
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` anyOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### anyOf variant 1
+
+The DXF went to \`path\`.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bends ` | ` integer ` | Yes | How many bend lines the drawing has, which its notes and bend layers describe. | minimum: ` 0 `; format: ` "uint" ` |
+| ` path ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### anyOf variant 2
+
+No \`path\`: the DXF text.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bends ` | ` integer ` | Yes | How many bend lines the drawing has. | minimum: ` 0 `; format: ` "uint" ` |
+| ` dxf ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### anyOf variant 3
+
+\`per\_body\`: one entry per sheet body, in the order the design lists them.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` files ` | ` array ` of ([` DxfFile `](#output-json-schema-type-dxffile)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
 
 ### Referenced types
 

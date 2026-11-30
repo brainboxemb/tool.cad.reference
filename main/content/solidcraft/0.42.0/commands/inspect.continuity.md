@@ -195,20 +195,31 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-- ` anyOf 1 ` — ` object `
-    - ` analysis ` — ` string ` (required in this object)
-    - ` cleared ` — ` boolean ` (required in this object)
-    - ` param_warnings ` — ` array ` of (` string `)
-        - ` Array item ` — ` string `
-- ` anyOf 2 ` — ` object `
-    - ` analysis ` — ` string ` (required in this object)
-    - ` bodies ` — ` array ` of ([` BodyReport `](#output-json-schema-type-bodyreport)) (required in this object)
-        - ` Array item ` — [` BodyReport `](#output-json-schema-type-bodyreport)
-    - ` param_warnings ` — ` array ` of (` string `)
-        - ` Array item ` — ` string `
-    - ` samples ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
-    - ` summary ` — [` Summary `](#output-json-schema-type-summary) (required in this object)
-    - ` tolerances ` — [` Tolerances `](#output-json-schema-type-tolerances) (required in this object)
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` anyOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### anyOf variant 1
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` analysis ` | ` string ` | Yes |  |  |
+| ` cleared ` | ` boolean ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+
+
+### anyOf variant 2
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` analysis ` | ` string ` | Yes |  |  |
+| ` bodies ` | ` array ` of ([` BodyReport `](#output-json-schema-type-bodyreport)) | Yes |  |  |
+| ` samples ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` summary ` | [` Summary `](#output-json-schema-type-summary) | Yes |  |  |
+| ` tolerances ` | [` Tolerances `](#output-json-schema-type-tolerances) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+
+
 
 ### Referenced types
 

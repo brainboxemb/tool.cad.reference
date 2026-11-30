@@ -91,20 +91,36 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`sheet.export\_bend\_table\` returns: the file it wrote, or the table's text.
 
-- ` anyOf 1 ` — ` object `: The table went to \`path\`.
-    - ` bends ` — ` integer ` (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. minimum: ` 0 `; format: ` "uint" `
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` format ` — [` BendTableFormat `](#output-json-schema-type-bendtableformat) (required in this object)
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
-    - ` path ` — ` string ` (required in this object)
-- ` anyOf 2 ` — ` object `: No \`path\`: the table's text.
-    - ` bends ` — ` integer ` (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. minimum: ` 0 `; format: ` "uint" `
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` format ` — [` BendTableFormat `](#output-json-schema-type-bendtableformat) (required in this object)
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
-    - ` text ` — ` string ` (required in this object)
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` anyOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### anyOf variant 1
+
+The table went to \`path\`.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bends ` | ` integer ` | Yes | How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. | minimum: ` 0 `; format: ` "uint" ` |
+| ` format ` | [` BendTableFormat `](#output-json-schema-type-bendtableformat) | Yes |  |  |
+| ` path ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### anyOf variant 2
+
+No \`path\`: the table's text.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bends ` | ` integer ` | Yes | How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. | minimum: ` 0 `; format: ` "uint" ` |
+| ` format ` | [` BendTableFormat `](#output-json-schema-type-bendtableformat) | Yes |  |  |
+| ` text ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
 
 ### Referenced types
 

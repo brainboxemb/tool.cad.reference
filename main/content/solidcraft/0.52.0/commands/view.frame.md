@@ -168,21 +168,35 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`view.frame\` returns: the design's frame now, and the camera the viewport turned to.
 
-- ` anyOf 1 ` — ` object `: After \`set\`: the design's own frame.
-    - ` camera ` — [` Camera `](#output-json-schema-type-camera) (required in this object): The camera now, looking at the face that was set.
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` front ` — ` array ` of (` number `) (required in this object): Out of the FRONT face, a world axis: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 `
-        - ` Array item ` — ` number `: format: ` "double" `
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
-    - ` top ` — ` array ` of (` number `) (required in this object): Out of the TOP face, a world axis: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 `
-        - ` Array item ` — ` number `: format: ` "double" `
-- ` anyOf 2 ` — ` object `: After \`reset\`: no frame of its own.
-    - ` camera ` — [` Camera `](#output-json-schema-type-camera) (required in this object): The camera now, at Home.
-    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` frame ` — ` null ` (required in this object): Always null: the design follows the up axis preference.
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` anyOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### anyOf variant 1
+
+After \`set\`: the design's own frame.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` camera ` | [` Camera `](#output-json-schema-type-camera) | Yes | The camera now, looking at the face that was set. |  |
+| ` front ` | ` array ` of (` number `) | Yes | Out of the FRONT face, a world axis: \[x, y, z\]. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` top ` | ` array ` of (` number `) | Yes | Out of the TOP face, a world axis: \[x, y, z\]. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### anyOf variant 2
+
+After \`reset\`: no frame of its own.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` camera ` | [` Camera `](#output-json-schema-type-camera) | Yes | The camera now, at Home. |  |
+| ` frame ` | ` null ` | Yes | Always null: the design follows the up axis preference. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
 
 ### Referenced types
 

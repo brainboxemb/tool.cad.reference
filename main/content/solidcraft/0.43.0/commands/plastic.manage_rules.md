@@ -304,15 +304,27 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`plastic.manage\_rules\` returns: the rule made or edited, with the active rule, or the rule deleted.
 
-- ` anyOf 1 ` — ` object `
-    - ` active ` — ` string \| null ` (required in this object): The active rule, if any.
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
-    - ` rule ` — [` RuleInfo `](#output-json-schema-type-ruleinfo) (required in this object)
-- ` anyOf 2 ` — ` object `
-    - ` deleted ` — ` string ` (required in this object)
-    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
-        - ` Array item ` — ` string `
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+This schema is composed with ` anyOf `. Each object variant is shown separately; the exact JSON Schema below remains authoritative.
+
+### anyOf variant 1
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` active ` | ` string \| null ` | Yes | The active rule, if any. |  |
+| ` rule ` | [` RuleInfo `](#output-json-schema-type-ruleinfo) | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### anyOf variant 2
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` string ` | Yes |  |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
 
 ### Referenced types
 
