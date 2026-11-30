@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="pointcloud.insert">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a point cloud: the points of a `.ply`, `.pcd`, `.e57`, `.xyz`, `.pts` or `.asc` file join the design as a reference to model from. They are drawn as points and never become a body; a PLY’s red, green and blue, a PCD’s packed `rgb` or an E57 file’s colours become the cloud’s colours, the other properties of a PLY or PCD and an E57 file’s intensity can colour and filter the points, every scan of an E57 file is read and moved by its pose, and a PLY’s edge and face elements become segments and triangles.">
-	<meta itemprop="wordCount" content="2609">
+	<meta itemprop="wordCount" content="2606">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="pointcloud.insert">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a point cloud: the points of a `.ply`, `.pcd`, `.e57`, `.xyz`, `.pts` or `.asc` file join the design as a reference to model from. They are drawn as points and never become a body; a PLY’s red, green and blue, a PCD’s packed `rgb` or an E57 file’s colours become the cloud’s colours, the other properties of a PLY or PCD and an E57 file’s intensity can colour and filter the points, every scan of an E57 file is read and moved by its pose, and a PLY’s edge and face elements become segments and triangles.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -408,7 +408,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -418,12 +419,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The file to read: a `.ply`, `.pcd`, `.e57`, `.xyz`, `.pts` or `.asc` file. Any other file is refused.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>center</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>`true` moves the cloud so the middle of its base sits at the origin. Default: false. default: <code>null</code></td>
+					<td>`true` moves the cloud so the middle of its base sits at the origin. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>color</code></td>
@@ -431,6 +434,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The one colour of every point. Given on its own it colours the points with it; `null` means the file&rsquo;s colours.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>color_by</code></td>
@@ -438,6 +442,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>How the points are coloured. Default: the file&rsquo;s colours.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>color_range</code></td>
@@ -445,6 +450,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The range the colour ramp runs between. `null` works the range out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>filters</code></td>
@@ -452,6 +458,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Which elements are shown: only what every filter keeps. `null` means no filters.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>height_range</code></td>
@@ -459,6 +466,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The same as `color_range`, which is read first when both are given.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>max_points</code></td>
@@ -466,12 +474,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The most points kept; a file with more is thinned evenly. Default: 5000000.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The cloud&rsquo;s name in the design. Default: the file&rsquo;s name without its extension, with ` (2)` and so on added when another cloud already has that name. default: <code>null</code></td>
+					<td>The cloud&rsquo;s name in the design. Default: the file&rsquo;s name without its extension, with ` (2)` and so on added when another cloud already has that name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>point_size</code></td>
@@ -479,6 +489,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The size of a point on screen, in pixels. Default: 2.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>units</code></td>
@@ -486,6 +497,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The file&rsquo;s length unit: the points are scaled from the unit they came in as to mm. Default: mm, and m for an E57 file (the format is always in metres).</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -582,7 +594,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -591,6 +604,7 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The property it filters.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -850,7 +864,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -858,61 +873,71 @@ Input JSON Schema
 					<td><code>bounds</code></td>
 					<td><code>array | null</code></td>
 					<td>Yes</td>
-					<td>The box round the cloud in the design, `[[x, y, z], [x, y, z]]` in mm; null for no points. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>The box round the cloud in the design, `[[x, y, z], [x, y, z]]` in mm; null for no points.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>cloud</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The cloud&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The cloud&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Its name in the design.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>points</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many points it has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many points it has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>segments</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many segments it has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many segments it has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>source_points</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many points the file had (more than `points` when the cloud was thinned coming in). minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>How many points the file had (more than `points` when the cloud was thinned coming in).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>triangles</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many triangles it has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many triangles it has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What could not be read from the file, or was thinned out of it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

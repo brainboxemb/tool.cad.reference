@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sketch.pattern.circular">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make copies of sketch curves and points evenly round a centre, as an associative pattern: the copies follow the originals, and the pattern keeps its own constraints. The quantity includes the original. With `pattern`, edit the pattern that id names instead of making a new one: keys left out keep their values, surviving instance ids are kept, and the pattern’s type cannot change. A changed `entities` list rebuilds every copy with fresh ids. One undo step.">
-	<meta itemprop="wordCount" content="1810">
+	<meta itemprop="wordCount" content="1807">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.pattern.circular">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make copies of sketch curves and points evenly round a centre, as an associative pattern: the copies follow the originals, and the pattern keeps its own constraints. The quantity includes the original. With `pattern`, edit the pattern that id names instead of making a new one: keys left out keep their values, surviving instance ids are kept, and the pattern’s type cannot change. A changed `entities` list rebuilds every copy with fresh ids. One undo step.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -390,7 +390,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -398,13 +399,15 @@ Input JSON Schema
 					<td><code>alignment</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>Where the original stands among the copies: `left`, `center` or `right`. Center balances the copies round it. Default: right. enum: <code>[&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]</code></td>
+					<td>Where the original stands among the copies: `left`, `center` or `right`. Center balances the copies round it. Default: right.</td>
+					<td>enum: <code>[&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
 					<td><code>number</code> | <code>string</code></td>
 					<td>No</td>
 					<td>The total angle, in degrees: a number or an expression, nonzero and at most 360 in size. A full turn spaces the copies angle/count apart; a partial one angle/(count-1). Default: 360.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>center</code></td>
@@ -412,12 +415,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The centre: a point [x, y] in mm (it makes a point you can constrain) or an existing point&rsquo;s id. Left out only with `pattern`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>count</code></td>
 					<td><code>number</code> | <code>string</code></td>
 					<td>No</td>
 					<td>How many, the original included: a whole number from 2 to 500 or a unitless expression (kept as an expression). Left out only with `pattern`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>entities</code></td>
@@ -425,18 +430,21 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The curves and points to copy, by id (one id is taken as a list of one). Left out only with `pattern`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>pattern</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The id of an existing circular pattern to edit instead of making a new one. default: <code>null</code></td>
+					<td>The id of an existing circular pattern to edit instead of making a new one.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>reversed</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>Flip the direction, and the extra side for an even total with `center`. Default: false.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -444,6 +452,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The sketch (default: the one being edited).</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -693,7 +702,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -702,30 +712,35 @@ Input JSON Schema
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A circular pattern&rsquo;s centre point id; `null` for a rectangular one.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>constraints</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The constraints of every instance.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The curves of every instance.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>pattern</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The pattern&rsquo;s id: give it as `pattern` to edit it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>The sketch&rsquo;s solve: `{solved, dof}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created</code></td>
@@ -733,12 +748,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Everything the call added to the sketch: `{points, curves, constraints, dimensions}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -770,7 +787,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -779,30 +797,35 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Constraint ids, dimensions not among them.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Curve ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>dimensions</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Dimension ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>points</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Point ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>wires</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>The ids of 3D curves, when the command made any.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

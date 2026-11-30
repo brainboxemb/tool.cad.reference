@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sheet.convert">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Convert to Sheet Metal (#6748): surfaces become the rule’s sheet. The surfaces are the faces of a solid or a surface body: every face but the `skip`ped ones, or with `face` (and `faces`) those and every face a bend joins to them, each a panel however thin the body (Recognize reads a body that is sheet metal already). The sharp edges at `bends` become bends, and every other sharp edge between two faces of the sheet is cut open with the rule’s gap; a cylinder modelled between two planes is a bend, and other cylinders and cones are rolls. The faces of a recess picked to `engrave` are a pocket of the panel round it. The thickness, radius and reliefs are the rule’s, whatever the body’s; the material lies on the faces’ `direction` side, and panels whose material would overlap are refused. `participants` changes nothing.">
-	<meta itemprop="wordCount" content="2800">
+	<meta itemprop="wordCount" content="2796">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.convert">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Convert to Sheet Metal (#6748): surfaces become the rule’s sheet. The surfaces are the faces of a solid or a surface body: every face but the `skip`ped ones, or with `face` (and `faces`) those and every face a bend joins to them, each a panel however thin the body (Recognize reads a body that is sheet metal already). The sharp edges at `bends` become bends, and every other sharp edge between two faces of the sheet is cut open with the rule’s gap; a cylinder modelled between two planes is a bend, and other cylinders and cones are rolls. The faces of a recess picked to `engrave` are a pocket of the panel round it. The thickness, radius and reliefs are the rule’s, whatever the body’s; the material lies on the faces’ `direction` side, and panels whose material would overlap are refused. `participants` changes nothing.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -421,6 +422,7 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The body to convert: a solid or a surface body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>bends</code></td>
@@ -428,12 +430,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The sharp edges that become bends of the rule&rsquo;s radius at their virtual sharp. A point on a bend modelled with its radius (a cylinder tangent to two flat faces) picks that bend. Default: none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -441,6 +445,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>direction</code></td>
@@ -448,12 +453,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The side of the faces the material lies on: inside (default) or outside.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>engrave</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>The walls and floors of recesses in faces of the sheet, kept as engravings: each recess a pocket of the panel round it, as deep as its floor lies, not panels of its own. Default: none (a recess&rsquo;s faces are panels).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>face</code></td>
@@ -461,18 +468,21 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A face of the sheet: the sheet is this face, `faces`, and every face a bend joins to them. Default: every face but `skip`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>faces</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>More faces of the sheet, with `face`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -480,18 +490,21 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rule</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The sheet metal rule, by name. Default: the active rule. default: <code>null</code></td>
+					<td>The sheet metal rule, by name. Default: the active rule.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>skip</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>The faces left out of the sheet, where no face is picked.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -864,7 +877,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -873,54 +887,63 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -928,12 +951,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -973,7 +998,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -983,24 +1009,28 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1013,7 +1043,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1022,24 +1053,28 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

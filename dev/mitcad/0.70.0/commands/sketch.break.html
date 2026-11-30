@@ -12,7 +12,7 @@
   <meta name="description" content="Commands · headless MCP
 Native JSON Sketch commands
 Schema-only JSON Native command JSON Schema Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line’s pieces collinear, an arc’s equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {“command”: “sketch.break”}.
-Field Type Required here Description / constraints at array | string Yes The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end cmd &#34;sketch.break&#34; Yes curve string Yes The curve (c&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; mode string No crossings (default): at the crossings around the pick; point: at the curve point nearest the pick; enum: [&#34;crossings&#34;, &#34;point&#34;] Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line&#39;s pieces collinear, an arc&#39;s equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.break\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end&#34;, &#34;type&#34;: [ &#34;array&#34;, &#34;string&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.break&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;mode&#34;: { &#34;description&#34;: &#34;crossings (default): at the crossings around the pick; point: at the curve point nearest the pick&#34;, &#34;enum&#34;: [ &#34;crossings&#34;, &#34;point&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;curve&#34;, &#34;at&#34; ], &#34;title&#34;: &#34;sketch.break&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/sketch.break.html" itemprop="url" />
+Field Type Required here Description Constraints at array | string Yes The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end cmd &#34;sketch.break&#34; Yes curve string Yes The curve (c&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid) pattern: &#34;^F(0|[1-9][0-9]*)$&#34; mode string No crossings (default): at the crossings around the pick; point: at the curve point nearest the pick enum: [&#34;crossings&#34;, &#34;point&#34;] Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line&#39;s pieces collinear, an arc&#39;s equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.break\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end&#34;, &#34;type&#34;: [ &#34;array&#34;, &#34;string&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.break&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;mode&#34;: { &#34;description&#34;: &#34;crossings (default): at the crossings around the pick; point: at the curve point nearest the pick&#34;, &#34;enum&#34;: [ &#34;crossings&#34;, &#34;point&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;curve&#34;, &#34;at&#34; ], &#34;title&#34;: &#34;sketch.break&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/sketch.break.html" itemprop="url" />
 
 <meta property="og:title" content="sketch.break">
 <meta
@@ -33,7 +33,8 @@ Native command JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -42,11 +43,13 @@ Native command JSON Schema
 					array | string
 					Yes
 					The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end
+					
 			
 			
 					cmd
 					&quot;sketch.break&quot;
 					Yes
+					
 					
 			
 			
@@ -54,18 +57,21 @@ Native command JSON Schema
 					string
 					Yes
 					The curve (c&lt;n&gt;)
+					
 			
 			
 					sketch
 					string
 					Yes
-					The sketch (a planar sketch&rsquo;s uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+					The sketch (a planar sketch&rsquo;s uid)
+					pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
 			
 			
 					mode
 					string
 					No
-					crossings (default): at the crossings around the pick; point: at the curve point nearest the pick; enum: [&quot;crossings&quot;, &quot;point&quot;]
+					crossings (default): at the crossings around the pick; point: at the curve point nearest the pick
+					enum: [&quot;crossings&quot;, &quot;point&quot;]
 			
 	
 
@@ -193,17 +199,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 	<meta itemprop="description" content="Commands · headless MCP
 Native JSON Sketch commands
 Schema-only JSON Native command JSON Schema Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line’s pieces collinear, an arc’s equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {“command”: “sketch.break”}.
-Field Type Required here Description / constraints at array | string Yes The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end cmd &#34;sketch.break&#34; Yes curve string Yes The curve (c&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; mode string No crossings (default): at the crossings around the pick; point: at the curve point nearest the pick; enum: [&#34;crossings&#34;, &#34;point&#34;] Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line&#39;s pieces collinear, an arc&#39;s equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.break\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end&#34;, &#34;type&#34;: [ &#34;array&#34;, &#34;string&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.break&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;mode&#34;: { &#34;description&#34;: &#34;crossings (default): at the crossings around the pick; point: at the curve point nearest the pick&#34;, &#34;enum&#34;: [ &#34;crossings&#34;, &#34;point&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;curve&#34;, &#34;at&#34; ], &#34;title&#34;: &#34;sketch.break&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="823">
+Field Type Required here Description Constraints at array | string Yes The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end cmd &#34;sketch.break&#34; Yes curve string Yes The curve (c&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid) pattern: &#34;^F(0|[1-9][0-9]*)$&#34; mode string No crossings (default): at the crossings around the pick; point: at the curve point nearest the pick enum: [&#34;crossings&#34;, &#34;point&#34;] Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line&#39;s pieces collinear, an arc&#39;s equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.break\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end&#34;, &#34;type&#34;: [ &#34;array&#34;, &#34;string&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.break&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;mode&#34;: { &#34;description&#34;: &#34;crossings (default): at the crossings around the pick; point: at the curve point nearest the pick&#34;, &#34;enum&#34;: [ &#34;crossings&#34;, &#34;point&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;curve&#34;, &#34;at&#34; ], &#34;title&#34;: &#34;sketch.break&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="822">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.break">
 	<meta name="twitter:description" content="Commands · headless MCP
 Native JSON Sketch commands
 Schema-only JSON Native command JSON Schema Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line’s pieces collinear, an arc’s equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {“command”: “sketch.break”}.
-Field Type Required here Description / constraints at array | string Yes The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end cmd &#34;sketch.break&#34; Yes curve string Yes The curve (c&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; mode string No crossings (default): at the crossings around the pick; point: at the curve point nearest the pick; enum: [&#34;crossings&#34;, &#34;point&#34;] Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line&#39;s pieces collinear, an arc&#39;s equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.break\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end&#34;, &#34;type&#34;: [ &#34;array&#34;, &#34;string&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.break&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;mode&#34;: { &#34;description&#34;: &#34;crossings (default): at the crossings around the pick; point: at the curve point nearest the pick&#34;, &#34;enum&#34;: [ &#34;crossings&#34;, &#34;point&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;curve&#34;, &#34;at&#34; ], &#34;title&#34;: &#34;sketch.break&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints at array | string Yes The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end cmd &#34;sketch.break&#34; Yes curve string Yes The curve (c&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid) pattern: &#34;^F(0|[1-9][0-9]*)$&#34; mode string No crossings (default): at the crossings around the pick; point: at the curve point nearest the pick enum: [&#34;crossings&#34;, &#34;point&#34;] Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line&#39;s pieces collinear, an arc&#39;s equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.break\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 5, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; }, { &#34;at&#34;: [ 2, 0 ], &#34;cmd&#34;: &#34;sketch.break&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;mode&#34;: &#34;point&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end&#34;, &#34;type&#34;: [ &#34;array&#34;, &#34;string&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.break&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;mode&#34;: { &#34;description&#34;: &#34;crossings (default): at the crossings around the pick; point: at the curve point nearest the pick&#34;, &#34;enum&#34;: [ &#34;crossings&#34;, &#34;point&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;curve&#34;, &#34;at&#34; ], &#34;title&#34;: &#34;sketch.break&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -377,7 +383,8 @@ Field Type Required here Description / constraints at array | string Yes The pic
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -386,11 +393,13 @@ Field Type Required here Description / constraints at array | string Yes The pic
 					<td><code>array | string</code></td>
 					<td>Yes</td>
 					<td>The pick [x, y]; with mode point also an existing point id (p&lt;n&gt;) that becomes the shared end</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>cmd</code></td>
 					<td><code>&quot;sketch.break&quot;</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -398,18 +407,21 @@ Field Type Required here Description / constraints at array | string Yes The pic
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The curve (c&lt;n&gt;)</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The sketch (a planar sketch&rsquo;s uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+					<td>The sketch (a planar sketch&rsquo;s uid)</td>
+					<td>pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>mode</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>crossings (default): at the crossings around the pick; point: at the curve point nearest the pick; enum: <code>[&quot;crossings&quot;, &quot;point&quot;]</code></td>
+					<td>crossings (default): at the crossings around the pick; point: at the curve point nearest the pick</td>
+					<td>enum: <code>[&quot;crossings&quot;, &quot;point&quot;]</code></td>
 			</tr>
 	</tbody>
 </table>

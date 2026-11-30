@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sheet.flange">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a sheet metal flange: a base flange from sketch profiles, a contour flange along an open chain of sketch lines and tangent arcs, or edge flanges on a sheet’s edges. Thickness, K-factor, bend radius and reliefs come from the sheet metal rule (`sheet.manage_rules`), so those keys are refused; an edge flange may set its own `radius` and corner relief. `participants` changes nothing.">
-	<meta itemprop="wordCount" content="4983">
+	<meta itemprop="wordCount" content="4979">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.flange">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a sheet metal flange: a base flange from sketch profiles, a contour flange along an open chain of sketch lines and tangent arcs, or edge flanges on a sheet’s edges. Thickness, K-factor, bend radius and reliefs come from the sheet metal rule (`sheet.manage_rules`), so those keys are refused; an edge flange may set its own `radius` and corner relief. `participants` changes nothing.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -390,7 +390,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -400,18 +401,21 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Edge: the bend angle, more than 0 and at most 180° (an edge&rsquo;s own `angle` replaces it). Default: 90 deg.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>Edge: the sheet metal body. Default: the sheet with an edge nearest the first point. default: <code>null</code></td>
+					<td>Edge: the sheet metal body. Default: the sheet with an edge nearest the first point.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -419,6 +423,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>corner_relief</code></td>
@@ -426,6 +431,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Edge: the size across of a round or rectangular corner relief, in place of the rule&rsquo;s. Refused on a base or contour flange.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>corner_relief_shape</code></td>
@@ -433,6 +439,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Edge: the shape of the relief cut where these flanges meet at a corner, in place of the rule&rsquo;s. Refused on a base or contour flange.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
@@ -440,6 +447,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Contour: the open chain&rsquo;s lines and arcs (curve ids), 1 to 1000. An arc is a bend of its own radius; it must meet the curves beside it tangentially.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>distance</code></td>
@@ -447,6 +455,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Contour: how far the flange runs from the sketch plane, positive.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>edges</code></td>
@@ -454,12 +463,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Edge: the edges that get a flange.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>flip</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Base: the thickness goes to the other side of the sketch plane. Contour: the material goes to the other side of the chain. Edge: the flanges bend the other way. Default: false. default: <code>null</code></td>
+					<td>Base: the thickness goes to the other side of the sketch plane. Contour: the material goes to the other side of the chain. Edge: the flanges bend the other way. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>height</code></td>
@@ -467,6 +478,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Edge: each flange&rsquo;s height, along the flange to its far edge, from where `height_from` says (an edge&rsquo;s own `height` replaces it). Required for an edge flange.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>height_from</code></td>
@@ -474,12 +486,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Edge: where the height is measured from: the outer virtual sharp (outer), the inner virtual sharp (inner), or past 90° the line square to the flange touching the bend&rsquo;s outside (tangent; up to 90° the outer sharp). Default: outer.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -487,6 +501,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>position</code></td>
@@ -494,6 +509,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Edge: where the bend starts: inside (the outer virtual sharp on the edge), outside or bend_outside (the bend starting at the edge), middle (half-way), material_outside (the inner virtual sharp on the edge) or tangent (the bend&rsquo;s outer face tangent to the edge&rsquo;s face; below 90° the bend&rsquo;s end on that face). Default: inside.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>profiles</code></td>
@@ -501,6 +517,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Base: which of the sketch&rsquo;s profiles become the sheet. Default: all of them.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radius</code></td>
@@ -508,24 +525,28 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Edge: the inner bend radius. Default: the sheet&rsquo;s rule&rsquo;s.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reverse</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Contour: the flange runs from the sketch plane the other way. Default: false. default: <code>null</code></td>
+					<td>Contour: the flange runs from the sketch plane the other way. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>rule</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>Base and contour: the sheet metal rule, by name. Default: the active rule. Ignored by an edge flange, which takes its sheet&rsquo;s. default: <code>null</code></td>
+					<td>Base and contour: the sheet metal rule, by name. Default: the active rule. Ignored by an edge flange, which takes its sheet&rsquo;s.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>segments</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
-					<td>Edge: segments belong inside an `edges` item (`{point, segments}`), not here. A top-level `segments` is refused, naming where it goes, rather than ignored as an unknown key. default: <code>null</code></td>
+					<td>Edge: segments belong inside an `edges` item (`{point, segments}`), not here. A top-level `segments` is refused, naming where it goes, rather than ignored as an unknown key.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -533,6 +554,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Base and contour: the sketch, by id or name. A base flange&rsquo;s default is the active sketch, else the last one; a contour flange needs it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>then</code></td>
@@ -540,6 +562,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Edge: further bends, each a flange on the far edge of the one before (at most 16). Refused on a base or contour flange.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>type</code></td>
@@ -547,6 +570,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Which flange: base, edge or contour, in any case. Default: edge when `edges` is given, else contour when `curves` is given, else base.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1619,7 +1643,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1628,48 +1653,56 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -1677,12 +1710,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1722,7 +1757,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1732,18 +1768,21 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1756,7 +1795,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1765,18 +1805,21 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

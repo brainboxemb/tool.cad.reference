@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>assembly.bom – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema The bill of materials below a component: its parts, counted through subassemblies, by part number. Each placement counts as its occurrence’s bom type, else its component’s: a phantom has no row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or inseparable component is one row.
-Field Type Required here Description / constraints component number | string | null No The component, by id or name (default: the design). default: null format string | null No With `path`: `csv` or `json`, in any case (default: from the path’s extension). default: null group_by enum | array of (enum) | null No group_children boolean | null No A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false). default: null levels enum No `flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component’s direct children, subassemblies as one row each; `all`: as top, each subassembly’s own rows listed after it, to any depth. default: null; enum: [&#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null] mass boolean | null No Measure each part: `mass_g` on its row, and `total_mass_g` (default false). default: null path string | null No Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…). default: null show_purchased_contents boolean | null No In all levels, a purchased part’s contents listed under it too (default false). default: null show_suppressed_parts boolean | null No A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere). default: null Structure: group_by anyOf 1 — enum | array of (enum): What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list. anyOf 1 — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — array of (enum): minItems: 1; maxItems: 1 Array item — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bill of materials below a component: its parts, counted through subassemblies, by part\nnumber. Each placement counts as its occurrence&#39;s bom type, else its component&#39;s: a phantom has\nno row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or\ninseparable component is one row.&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The component, by id or name (default: the design).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;format&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;With `path`: `csv` or `json`, in any case (default: from the path&#39;s extension).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;group_by&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, { &#34;items&#34;: { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, &#34;maxItems&#34;: 1, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;group_children&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A component with a part number is one row, the parts placed inside it listed under it as\n`children` rather than as rows of their own (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;levels&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;`flat` (the default): every part at any depth, counted through its subassemblies; `top`:\nthe component&#39;s direct children, subassemblies as one row each; `all`: as top, each\nsubassembly&#39;s own rows listed after it, to any depth.&#34;, &#34;enum&#34;: [ &#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null ] }, &#34;mass&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Measure each part: `mass_g` on its row, and `total_mass_g` (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;path&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1,\n1.2…).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;show_purchased_contents&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;In all levels, a purchased part&#39;s contents listed under it too (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;show_suppressed_parts&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A part a configuration switches off (no bodies, a suppressed feature of its own) listed as\nplaced (default false: it counts nowhere).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;BomParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.50.0/commands/assembly.bom.html" itemprop="url" />
+Field Type Required here Description Constraints component number | string | null No The component, by id or name (default: the design). default: null format string | null No With `path`: `csv` or `json`, in any case (default: from the path’s extension). default: null group_by enum | array of (enum) | null No group_children boolean | null No A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false). default: null levels enum No `flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component’s direct children, subassemblies as one row each; `all`: as top, each subassembly’s own rows listed after it, to any depth. default: null; enum: [&#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null] mass boolean | null No Measure each part: `mass_g` on its row, and `total_mass_g` (default false). default: null path string | null No Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…). default: null show_purchased_contents boolean | null No In all levels, a purchased part’s contents listed under it too (default false). default: null show_suppressed_parts boolean | null No A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere). default: null Structure: group_by anyOf 1 — enum | array of (enum): What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list. anyOf 1 — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — array of (enum): minItems: 1; maxItems: 1 Array item — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bill of materials below a component: its parts, counted through subassemblies, by part\nnumber. Each placement counts as its occurrence&#39;s bom type, else its component&#39;s: a phantom has\nno row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or\ninseparable component is one row.&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The component, by id or name (default: the design).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;format&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;With `path`: `csv` or `json`, in any case (default: from the path&#39;s extension).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;group_by&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, { &#34;items&#34;: { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, &#34;maxItems&#34;: 1, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;group_children&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A component with a part number is one row, the parts placed inside it listed under it as\n`children` rather than as rows of their own (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;levels&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;`flat` (the default): every part at any depth, counted through its subassemblies; `top`:\nthe component&#39;s direct children, subassemblies as one row each; `all`: as top, each\nsubassembly&#39;s own rows listed after it, to any depth.&#34;, &#34;enum&#34;: [ &#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null ] }, &#34;mass&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Measure each part: `mass_g` on its row, and `total_mass_g` (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;path&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1,\n1.2…).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;show_purchased_contents&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;In all levels, a purchased part&#39;s contents listed under it too (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;show_suppressed_parts&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A part a configuration switches off (no bodies, a suppressed feature of its own) listed as\nplaced (default false: it counts nowhere).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;BomParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.50.0/commands/assembly.bom.html" itemprop="url" />
 
 <meta property="og:title" content="assembly.bom">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -36,55 +37,64 @@ Input JSON Schema
 					component
 					number | string | null
 					No
-					The component, by id or name (default: the design). default: null
+					The component, by id or name (default: the design).
+					default: null
 			
 			
 					format
 					string | null
 					No
-					With `path`: `csv` or `json`, in any case (default: from the path&rsquo;s extension). default: null
+					With `path`: `csv` or `json`, in any case (default: from the path&rsquo;s extension).
+					default: null
 			
 			
 					group_by
 					enum | array of (enum) | null
 					No
 					
+					
 			
 			
 					group_children
 					boolean | null
 					No
-					A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false). default: null
+					A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false).
+					default: null
 			
 			
 					levels
 					enum
 					No
-					`flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component&rsquo;s direct children, subassemblies as one row each; `all`: as top, each subassembly&rsquo;s own rows listed after it, to any depth. default: null; enum: [&quot;flat&quot;, &quot;top&quot;, &quot;all&quot;, null]
+					`flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component&rsquo;s direct children, subassemblies as one row each; `all`: as top, each subassembly&rsquo;s own rows listed after it, to any depth.
+					default: null; enum: [&quot;flat&quot;, &quot;top&quot;, &quot;all&quot;, null]
 			
 			
 					mass
 					boolean | null
 					No
-					Measure each part: `mass_g` on its row, and `total_mass_g` (default false). default: null
+					Measure each part: `mass_g` on its row, and `total_mass_g` (default false).
+					default: null
 			
 			
 					path
 					string | null
 					No
-					Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…). default: null
+					Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…).
+					default: null
 			
 			
 					show_purchased_contents
 					boolean | null
 					No
-					In all levels, a purchased part&rsquo;s contents listed under it too (default false). default: null
+					In all levels, a purchased part&rsquo;s contents listed under it too (default false).
+					default: null
 			
 			
 					show_suppressed_parts
 					boolean | null
 					No
-					A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere). default: null
+					A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere).
+					default: null
 			
 	
 
@@ -231,15 +241,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 	<meta itemprop="name" content="assembly.bom">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema The bill of materials below a component: its parts, counted through subassemblies, by part number. Each placement counts as its occurrence’s bom type, else its component’s: a phantom has no row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or inseparable component is one row.
-Field Type Required here Description / constraints component number | string | null No The component, by id or name (default: the design). default: null format string | null No With `path`: `csv` or `json`, in any case (default: from the path’s extension). default: null group_by enum | array of (enum) | null No group_children boolean | null No A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false). default: null levels enum No `flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component’s direct children, subassemblies as one row each; `all`: as top, each subassembly’s own rows listed after it, to any depth. default: null; enum: [&#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null] mass boolean | null No Measure each part: `mass_g` on its row, and `total_mass_g` (default false). default: null path string | null No Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…). default: null show_purchased_contents boolean | null No In all levels, a purchased part’s contents listed under it too (default false). default: null show_suppressed_parts boolean | null No A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere). default: null Structure: group_by anyOf 1 — enum | array of (enum): What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list. anyOf 1 — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — array of (enum): minItems: 1; maxItems: 1 Array item — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bill of materials below a component: its parts, counted through subassemblies, by part\nnumber. Each placement counts as its occurrence&#39;s bom type, else its component&#39;s: a phantom has\nno row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or\ninseparable component is one row.&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The component, by id or name (default: the design).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;format&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;With `path`: `csv` or `json`, in any case (default: from the path&#39;s extension).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;group_by&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, { &#34;items&#34;: { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, &#34;maxItems&#34;: 1, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;group_children&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A component with a part number is one row, the parts placed inside it listed under it as\n`children` rather than as rows of their own (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;levels&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;`flat` (the default): every part at any depth, counted through its subassemblies; `top`:\nthe component&#39;s direct children, subassemblies as one row each; `all`: as top, each\nsubassembly&#39;s own rows listed after it, to any depth.&#34;, &#34;enum&#34;: [ &#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null ] }, &#34;mass&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Measure each part: `mass_g` on its row, and `total_mass_g` (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;path&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1,\n1.2…).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;show_purchased_contents&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;In all levels, a purchased part&#39;s contents listed under it too (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;show_suppressed_parts&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A part a configuration switches off (no bodies, a suppressed feature of its own) listed as\nplaced (default false: it counts nowhere).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;BomParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="3057">
+Field Type Required here Description Constraints component number | string | null No The component, by id or name (default: the design). default: null format string | null No With `path`: `csv` or `json`, in any case (default: from the path’s extension). default: null group_by enum | array of (enum) | null No group_children boolean | null No A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false). default: null levels enum No `flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component’s direct children, subassemblies as one row each; `all`: as top, each subassembly’s own rows listed after it, to any depth. default: null; enum: [&#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null] mass boolean | null No Measure each part: `mass_g` on its row, and `total_mass_g` (default false). default: null path string | null No Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…). default: null show_purchased_contents boolean | null No In all levels, a purchased part’s contents listed under it too (default false). default: null show_suppressed_parts boolean | null No A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere). default: null Structure: group_by anyOf 1 — enum | array of (enum): What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list. anyOf 1 — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — array of (enum): minItems: 1; maxItems: 1 Array item — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bill of materials below a component: its parts, counted through subassemblies, by part\nnumber. Each placement counts as its occurrence&#39;s bom type, else its component&#39;s: a phantom has\nno row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or\ninseparable component is one row.&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The component, by id or name (default: the design).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;format&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;With `path`: `csv` or `json`, in any case (default: from the path&#39;s extension).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;group_by&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, { &#34;items&#34;: { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, &#34;maxItems&#34;: 1, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;group_children&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A component with a part number is one row, the parts placed inside it listed under it as\n`children` rather than as rows of their own (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;levels&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;`flat` (the default): every part at any depth, counted through its subassemblies; `top`:\nthe component&#39;s direct children, subassemblies as one row each; `all`: as top, each\nsubassembly&#39;s own rows listed after it, to any depth.&#34;, &#34;enum&#34;: [ &#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null ] }, &#34;mass&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Measure each part: `mass_g` on its row, and `total_mass_g` (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;path&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1,\n1.2…).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;show_purchased_contents&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;In all levels, a purchased part&#39;s contents listed under it too (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;show_suppressed_parts&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A part a configuration switches off (no bodies, a suppressed feature of its own) listed as\nplaced (default false: it counts nowhere).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;BomParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="3054">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="assembly.bom">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema The bill of materials below a component: its parts, counted through subassemblies, by part number. Each placement counts as its occurrence’s bom type, else its component’s: a phantom has no row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or inseparable component is one row.
-Field Type Required here Description / constraints component number | string | null No The component, by id or name (default: the design). default: null format string | null No With `path`: `csv` or `json`, in any case (default: from the path’s extension). default: null group_by enum | array of (enum) | null No group_children boolean | null No A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false). default: null levels enum No `flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component’s direct children, subassemblies as one row each; `all`: as top, each subassembly’s own rows listed after it, to any depth. default: null; enum: [&#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null] mass boolean | null No Measure each part: `mass_g` on its row, and `total_mass_g` (default false). default: null path string | null No Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…). default: null show_purchased_contents boolean | null No In all levels, a purchased part’s contents listed under it too (default false). default: null show_suppressed_parts boolean | null No A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere). default: null Structure: group_by anyOf 1 — enum | array of (enum): What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list. anyOf 1 — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — array of (enum): minItems: 1; maxItems: 1 Array item — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bill of materials below a component: its parts, counted through subassemblies, by part\nnumber. Each placement counts as its occurrence&#39;s bom type, else its component&#39;s: a phantom has\nno row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or\ninseparable component is one row.&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The component, by id or name (default: the design).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;format&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;With `path`: `csv` or `json`, in any case (default: from the path&#39;s extension).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;group_by&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, { &#34;items&#34;: { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, &#34;maxItems&#34;: 1, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;group_children&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A component with a part number is one row, the parts placed inside it listed under it as\n`children` rather than as rows of their own (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;levels&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;`flat` (the default): every part at any depth, counted through its subassemblies; `top`:\nthe component&#39;s direct children, subassemblies as one row each; `all`: as top, each\nsubassembly&#39;s own rows listed after it, to any depth.&#34;, &#34;enum&#34;: [ &#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null ] }, &#34;mass&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Measure each part: `mass_g` on its row, and `total_mass_g` (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;path&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1,\n1.2…).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;show_purchased_contents&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;In all levels, a purchased part&#39;s contents listed under it too (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;show_suppressed_parts&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A part a configuration switches off (no bodies, a suppressed feature of its own) listed as\nplaced (default false: it counts nowhere).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;BomParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints component number | string | null No The component, by id or name (default: the design). default: null format string | null No With `path`: `csv` or `json`, in any case (default: from the path’s extension). default: null group_by enum | array of (enum) | null No group_children boolean | null No A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false). default: null levels enum No `flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component’s direct children, subassemblies as one row each; `all`: as top, each subassembly’s own rows listed after it, to any depth. default: null; enum: [&#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null] mass boolean | null No Measure each part: `mass_g` on its row, and `total_mass_g` (default false). default: null path string | null No Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…). default: null show_purchased_contents boolean | null No In all levels, a purchased part’s contents listed under it too (default false). default: null show_suppressed_parts boolean | null No A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere). default: null Structure: group_by anyOf 1 — enum | array of (enum): What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list. anyOf 1 — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — array of (enum): minItems: 1; maxItems: 1 Array item — enum: enum: [&#34;part_number&#34;, &#34;definition&#34;] anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The bill of materials below a component: its parts, counted through subassemblies, by part\nnumber. Each placement counts as its occurrence&#39;s bom type, else its component&#39;s: a phantom has\nno row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or\ninseparable component is one row.&#34;, &#34;properties&#34;: { &#34;component&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The component, by id or name (default: the design).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;format&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;With `path`: `csv` or `json`, in any case (default: from the path&#39;s extension).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;group_by&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, { &#34;items&#34;: { &#34;enum&#34;: [ &#34;part_number&#34;, &#34;definition&#34; ] }, &#34;maxItems&#34;: 1, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;group_children&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A component with a part number is one row, the parts placed inside it listed under it as\n`children` rather than as rows of their own (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;levels&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;`flat` (the default): every part at any depth, counted through its subassemblies; `top`:\nthe component&#39;s direct children, subassemblies as one row each; `all`: as top, each\nsubassembly&#39;s own rows listed after it, to any depth.&#34;, &#34;enum&#34;: [ &#34;flat&#34;, &#34;top&#34;, &#34;all&#34;, null ] }, &#34;mass&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Measure each part: `mass_g` on its row, and `total_mass_g` (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;path&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1,\n1.2…).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;show_purchased_contents&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;In all levels, a purchased part&#39;s contents listed under it too (default false).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;show_suppressed_parts&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A part a configuration switches off (no bodies, a suppressed feature of its own) listed as\nplaced (default false: it counts nowhere).&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;BomParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -610,7 +620,8 @@ Field Type Required here Description / constraints component number | string | n
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -618,55 +629,64 @@ Field Type Required here Description / constraints component number | string | n
 					<td><code>component</code></td>
 					<td><code>number | string | null</code></td>
 					<td>No</td>
-					<td>The component, by id or name (default: the design). default: <code>null</code></td>
+					<td>The component, by id or name (default: the design).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>format</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>With `path`: `csv` or `json`, in any case (default: from the path&rsquo;s extension). default: <code>null</code></td>
+					<td>With `path`: `csv` or `json`, in any case (default: from the path&rsquo;s extension).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>group_by</code></td>
 					<td><code>enum</code> | <code>array</code> of (<code>enum</code>) | <code>null</code></td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>group_children</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false). default: <code>null</code></td>
+					<td>A component with a part number is one row, the parts placed inside it listed under it as `children` rather than as rows of their own (default false).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>levels</code></td>
 					<td><code>enum</code></td>
 					<td>No</td>
-					<td>`flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component&rsquo;s direct children, subassemblies as one row each; `all`: as top, each subassembly&rsquo;s own rows listed after it, to any depth. default: <code>null</code>; enum: <code>[&quot;flat&quot;, &quot;top&quot;, &quot;all&quot;, null]</code></td>
+					<td>`flat` (the default): every part at any depth, counted through its subassemblies; `top`: the component&rsquo;s direct children, subassemblies as one row each; `all`: as top, each subassembly&rsquo;s own rows listed after it, to any depth.</td>
+					<td>default: <code>null</code>; enum: <code>[&quot;flat&quot;, &quot;top&quot;, &quot;all&quot;, null]</code></td>
 			</tr>
 			<tr>
 					<td><code>mass</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Measure each part: `mass_g` on its row, and `total_mass_g` (default false). default: <code>null</code></td>
+					<td>Measure each part: `mass_g` on its row, and `total_mass_g` (default false).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…). default: <code>null</code></td>
+					<td>Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1, 1.2…).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>show_purchased_contents</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>In all levels, a purchased part&rsquo;s contents listed under it too (default false). default: <code>null</code></td>
+					<td>In all levels, a purchased part&rsquo;s contents listed under it too (default false).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>show_suppressed_parts</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere). default: <code>null</code></td>
+					<td>A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -812,7 +832,8 @@ Field Type Required here Description / constraints component number | string | n
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -820,18 +841,21 @@ Field Type Required here Description / constraints component number | string | n
 					<td><code>component</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The component listed, by id (0: the design). minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The component listed, by id (0: the design).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>group_by</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>`[&ldquo;part_number&rdquo;]` or `[&ldquo;definition&rdquo;]`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>group_children</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -839,11 +863,13 @@ Field Type Required here Description / constraints component number | string | n
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`flat`, `top` or `all`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>mass</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -851,6 +877,7 @@ Field Type Required here Description / constraints component number | string | n
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether the view&rsquo;s item numbers are saved.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rows</code></td>
@@ -858,11 +885,13 @@ Field Type Required here Description / constraints component number | string | n
 )</td>
 					<td>Yes</td>
 					<td>The rows, by part number; rows without one after them, by name. In a numbered view each level goes by item number; in all levels each row is followed by the rows under it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>show_purchased_contents</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -870,42 +899,49 @@ Field Type Required here Description / constraints component number | string | n
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>total_occurrences</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many occurrences the rows count, children included. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>How many occurrences the rows count, children included.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>format</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>With `path`: `csv` or `json`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>With `path`: the file written.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>total_mass_g</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>With `mass`: what the assembly weighs, in grams; null when unknown. format: <code>&quot;double&quot;</code></td>
+					<td>With `mass`: what the assembly weighs, in grams; null when unknown.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -932,7 +968,8 @@ Field Type Required here Description / constraints component number | string | n
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -941,23 +978,27 @@ Field Type Required here Description / constraints component number | string | n
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`normal`, `phantom`, `purchased` or `inseparable`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>count</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many are placed. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>How many are placed.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>definition</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The components&rsquo; names, `; ` between them.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>description</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -965,23 +1006,27 @@ Field Type Required here Description / constraints component number | string | n
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The part&rsquo;s finish: its finish property, else a free property named `finish`; empty when it has none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>item</code></td>
 					<td><code>integer | string</code></td>
 					<td>Yes</td>
 					<td>Its number: from 1 at the top level, and as text such as `2.1` under another row.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>material</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The physical materials of the definitions&rsquo; own bodies, `; ` between them.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>part_number</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -989,84 +1034,98 @@ Field Type Required here Description / constraints component number | string | n
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>children</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>The parts placed inside it, listed under it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>components</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>At the top level: the components&rsquo; ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>duplicate</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>Another row at its level has its number.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>each</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>Under another row: how many are in one of that row&rsquo;s component. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Under another row: how many are in one of that row&rsquo;s component.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>locked</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>A renumber keeps its number.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>mass_g</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>With `mass`: what one of the row&rsquo;s parts weighs, in grams; null when unknown. format: <code>&quot;double&quot;</code></td>
+					<td>With `mass`: what one of the row&rsquo;s parts weighs, in grams; null when unknown.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>properties</code></td>
 					<td><code>object | null</code></td>
 					<td>No</td>
 					<td>At the top level: their free properties, by name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>provisional</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>In a numbered view, its number isn&rsquo;t saved yet.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>quantity</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>When its definitions have a `bom_quantity`: what its placements add up to; null with `quantity_unknown`. format: <code>&quot;double&quot;</code></td>
+					<td>When its definitions have a `bom_quantity`: what its placements add up to; null with `quantity_unknown`.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>quantity_unit</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>`pieces` or `mm`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>quantity_unknown</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>`mixed` (pieces and a length) or `invalid` (a quantity that no longer evaluates).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>static</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>The values typed in for the component, shown in place of the worked-out ones.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

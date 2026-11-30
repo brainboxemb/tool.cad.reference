@@ -12,7 +12,7 @@
   <meta name="description" content="Commands · headless MCP
 Native JSON Sketch commands
 Schema-only JSON Native command JSON Schema Changes a text; the fields left out stay. Its reference: model_reference {“command”: “sketch.edit_text”}.
-Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34; Yes id string Yes The text (t&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; align string No Horizontal alignment; enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians at array of (number) No Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2 bold boolean No cap_height boolean No flip_x boolean No flip_y boolean No font string No An installed font’s family font_file string No A font file’s path; &#34;&#34; leaves the file for font height number No Its height, mm ink_top boolean No italic boolean No line_spacing number No Line spacing no_kerning boolean No path object No Along a curve: {“curve”, “above”, “fit”} pen_align boolean No spacing number No Extra letter spacing text string No Its new text valign string No Vertical alignment; enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] value number | string No A text parameter or expression to follow; &#34;&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) wrap boolean No Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cap_height&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_text&#34; }, &#34;flip_x&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;flip_y&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;font_file&#34;: { &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ink_top&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;italic&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;line_spacing&#34;: { &#34;description&#34;: &#34;Line spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;no_kerning&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;pen_align&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;Extra letter spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Its new text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;wrap&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;id&#34; ], &#34;title&#34;: &#34;sketch.edit_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/sketch.edit_text.html" itemprop="url" />
+Field Type Required here Description Constraints cmd &#34;sketch.edit_text&#34; Yes id string Yes The text (t&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid) pattern: &#34;^F(0|[1-9][0-9]*)$&#34; align string No Horizontal alignment enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians at array of (number) No Where it starts: [x, y] in mm, sketch coordinates (numbers only) minItems: 2; maxItems: 2 bold boolean No cap_height boolean No flip_x boolean No flip_y boolean No font string No An installed font’s family font_file string No A font file’s path; &#34;&#34; leaves the file for font height number No Its height, mm ink_top boolean No italic boolean No line_spacing number No Line spacing no_kerning boolean No path object No Along a curve: {“curve”, “above”, “fit”} pen_align boolean No spacing number No Extra letter spacing text string No Its new text valign string No Vertical alignment enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] value number | string No A text parameter or expression to follow; &#34;&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) wrap boolean No Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cap_height&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_text&#34; }, &#34;flip_x&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;flip_y&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;font_file&#34;: { &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ink_top&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;italic&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;line_spacing&#34;: { &#34;description&#34;: &#34;Line spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;no_kerning&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;pen_align&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;Extra letter spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Its new text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;wrap&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;id&#34; ], &#34;title&#34;: &#34;sketch.edit_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.70.0/commands/sketch.edit_text.html" itemprop="url" />
 
 <meta property="og:title" content="sketch.edit_text">
 <meta
@@ -33,7 +33,8 @@ Native command JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -42,41 +43,48 @@ Native command JSON Schema
 					&quot;sketch.edit_text&quot;
 					Yes
 					
+					
 			
 			
 					id
 					string
 					Yes
 					The text (t&lt;n&gt;)
+					
 			
 			
 					sketch
 					string
 					Yes
-					The sketch (a planar sketch&rsquo;s uid); pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+					The sketch (a planar sketch&rsquo;s uid)
+					pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
 			
 			
 					align
 					string
 					No
-					Horizontal alignment; enum: [&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]
+					Horizontal alignment
+					enum: [&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]
 			
 			
 					angle
 					number
 					No
 					Its angle, radians
+					
 			
 			
 					at
 					array of (number)
 					No
-					Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2
+					Where it starts: [x, y] in mm, sketch coordinates (numbers only)
+					minItems: 2; maxItems: 2
 			
 			
 					bold
 					boolean
 					No
+					
 					
 			
 			
@@ -84,11 +92,13 @@ Native command JSON Schema
 					boolean
 					No
 					
+					
 			
 			
 					flip_x
 					boolean
 					No
+					
 					
 			
 			
@@ -96,29 +106,34 @@ Native command JSON Schema
 					boolean
 					No
 					
+					
 			
 			
 					font
 					string
 					No
 					An installed font&rsquo;s family
+					
 			
 			
 					font_file
 					string
 					No
 					A font file&rsquo;s path; &quot;&quot; leaves the file for font
+					
 			
 			
 					height
 					number
 					No
 					Its height, mm
+					
 			
 			
 					ink_top
 					boolean
 					No
+					
 					
 			
 			
@@ -126,17 +141,20 @@ Native command JSON Schema
 					boolean
 					No
 					
+					
 			
 			
 					line_spacing
 					number
 					No
 					Line spacing
+					
 			
 			
 					no_kerning
 					boolean
 					No
+					
 					
 			
 			
@@ -144,11 +162,13 @@ Native command JSON Schema
 					object
 					No
 					Along a curve: {&ldquo;curve&rdquo;, &ldquo;above&rdquo;, &ldquo;fit&rdquo;}
+					
 			
 			
 					pen_align
 					boolean
 					No
+					
 					
 			
 			
@@ -156,29 +176,34 @@ Native command JSON Schema
 					number
 					No
 					Extra letter spacing
+					
 			
 			
 					text
 					string
 					No
 					Its new text
+					
 			
 			
 					valign
 					string
 					No
-					Vertical alignment; enum: [&quot;baseline&quot;, &quot;bottom&quot;, &quot;middle&quot;, &quot;top&quot;]
+					Vertical alignment
+					enum: [&quot;baseline&quot;, &quot;bottom&quot;, &quot;middle&quot;, &quot;top&quot;]
 			
 			
 					value
 					number | string
 					No
 					A text parameter or expression to follow; &quot;&quot; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)
+					
 			
 			
 					wrap
 					boolean
 					No
+					
 					
 			
 	
@@ -365,17 +390,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 	<meta itemprop="description" content="Commands · headless MCP
 Native JSON Sketch commands
 Schema-only JSON Native command JSON Schema Changes a text; the fields left out stay. Its reference: model_reference {“command”: “sketch.edit_text”}.
-Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34; Yes id string Yes The text (t&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; align string No Horizontal alignment; enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians at array of (number) No Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2 bold boolean No cap_height boolean No flip_x boolean No flip_y boolean No font string No An installed font’s family font_file string No A font file’s path; &#34;&#34; leaves the file for font height number No Its height, mm ink_top boolean No italic boolean No line_spacing number No Line spacing no_kerning boolean No path object No Along a curve: {“curve”, “above”, “fit”} pen_align boolean No spacing number No Extra letter spacing text string No Its new text valign string No Vertical alignment; enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] value number | string No A text parameter or expression to follow; &#34;&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) wrap boolean No Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cap_height&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_text&#34; }, &#34;flip_x&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;flip_y&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;font_file&#34;: { &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ink_top&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;italic&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;line_spacing&#34;: { &#34;description&#34;: &#34;Line spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;no_kerning&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;pen_align&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;Extra letter spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Its new text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;wrap&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;id&#34; ], &#34;title&#34;: &#34;sketch.edit_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="2197">
+Field Type Required here Description Constraints cmd &#34;sketch.edit_text&#34; Yes id string Yes The text (t&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid) pattern: &#34;^F(0|[1-9][0-9]*)$&#34; align string No Horizontal alignment enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians at array of (number) No Where it starts: [x, y] in mm, sketch coordinates (numbers only) minItems: 2; maxItems: 2 bold boolean No cap_height boolean No flip_x boolean No flip_y boolean No font string No An installed font’s family font_file string No A font file’s path; &#34;&#34; leaves the file for font height number No Its height, mm ink_top boolean No italic boolean No line_spacing number No Line spacing no_kerning boolean No path object No Along a curve: {“curve”, “above”, “fit”} pen_align boolean No spacing number No Extra letter spacing text string No Its new text valign string No Vertical alignment enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] value number | string No A text parameter or expression to follow; &#34;&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) wrap boolean No Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cap_height&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_text&#34; }, &#34;flip_x&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;flip_y&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;font_file&#34;: { &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ink_top&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;italic&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;line_spacing&#34;: { &#34;description&#34;: &#34;Line spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;no_kerning&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;pen_align&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;Extra letter spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Its new text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;wrap&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;id&#34; ], &#34;title&#34;: &#34;sketch.edit_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2196">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.edit_text">
 	<meta name="twitter:description" content="Commands · headless MCP
 Native JSON Sketch commands
 Schema-only JSON Native command JSON Schema Changes a text; the fields left out stay. Its reference: model_reference {“command”: “sketch.edit_text”}.
-Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34; Yes id string Yes The text (t&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid); pattern: &#34;^F(0|[1-9][0-9]*)$&#34; align string No Horizontal alignment; enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians at array of (number) No Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: 2; maxItems: 2 bold boolean No cap_height boolean No flip_x boolean No flip_y boolean No font string No An installed font’s family font_file string No A font file’s path; &#34;&#34; leaves the file for font height number No Its height, mm ink_top boolean No italic boolean No line_spacing number No Line spacing no_kerning boolean No path object No Along a curve: {“curve”, “above”, “fit”} pen_align boolean No spacing number No Extra letter spacing text string No Its new text valign string No Vertical alignment; enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] value number | string No A text parameter or expression to follow; &#34;&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) wrap boolean No Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cap_height&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_text&#34; }, &#34;flip_x&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;flip_y&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;font_file&#34;: { &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ink_top&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;italic&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;line_spacing&#34;: { &#34;description&#34;: &#34;Line spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;no_kerning&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;pen_align&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;Extra letter spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Its new text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;wrap&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;id&#34; ], &#34;title&#34;: &#34;sketch.edit_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints cmd &#34;sketch.edit_text&#34; Yes id string Yes The text (t&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid) pattern: &#34;^F(0|[1-9][0-9]*)$&#34; align string No Horizontal alignment enum: [&#34;left&#34;, &#34;center&#34;, &#34;right&#34;] angle number No Its angle, radians at array of (number) No Where it starts: [x, y] in mm, sketch coordinates (numbers only) minItems: 2; maxItems: 2 bold boolean No cap_height boolean No flip_x boolean No flip_y boolean No font string No An installed font’s family font_file string No A font file’s path; &#34;&#34; leaves the file for font height number No Its height, mm ink_top boolean No italic boolean No line_spacing number No Line spacing no_kerning boolean No path object No Along a curve: {“curve”, “above”, “fit”} pen_align boolean No spacing number No Extra letter spacing text string No Its new text valign string No Vertical alignment enum: [&#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34;] value number | string No A text parameter or expression to follow; &#34;&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (“40 mm”, “w / 2”, “90 deg”) wrap boolean No Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a text; the fields left out stay. Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.edit_text\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;bold&#34;: true, &#34;cmd&#34;: &#34;sketch.edit_text&#34;, &#34;id&#34;: &#34;t5&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;text&#34;: &#34;v2&#34; } ], &#34;properties&#34;: { &#34;align&#34;: { &#34;description&#34;: &#34;Horizontal alignment&#34;, &#34;enum&#34;: [ &#34;left&#34;, &#34;center&#34;, &#34;right&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;angle&#34;: { &#34;description&#34;: &#34;Its angle, radians&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Where it starts: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;bold&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cap_height&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.edit_text&#34; }, &#34;flip_x&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;flip_y&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;font&#34;: { &#34;description&#34;: &#34;An installed font&#39;s family&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;font_file&#34;: { &#34;description&#34;: &#34;A font file&#39;s path; \&#34;\&#34; leaves the file for font&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its height, mm&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;id&#34;: { &#34;description&#34;: &#34;The text (t&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;ink_top&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;italic&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;line_spacing&#34;: { &#34;description&#34;: &#34;Line spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;no_kerning&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;Along a curve: {\&#34;curve\&#34;, \&#34;above\&#34;, \&#34;fit\&#34;}&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;pen_align&#34;: { &#34;type&#34;: &#34;boolean&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;Extra letter spacing&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;Its new text&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;valign&#34;: { &#34;description&#34;: &#34;Vertical alignment&#34;, &#34;enum&#34;: [ &#34;baseline&#34;, &#34;bottom&#34;, &#34;middle&#34;, &#34;top&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;value&#34;: { &#34;description&#34;: &#34;A text parameter or expression to follow; \&#34;\&#34; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;wrap&#34;: { &#34;type&#34;: &#34;boolean&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;id&#34; ], &#34;title&#34;: &#34;sketch.edit_text&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -549,7 +574,8 @@ Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -558,41 +584,48 @@ Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34
 					<td><code>&quot;sketch.edit_text&quot;</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>id</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text (t&lt;n&gt;)</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The sketch (a planar sketch&rsquo;s uid); pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+					<td>The sketch (a planar sketch&rsquo;s uid)</td>
+					<td>pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>align</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>Horizontal alignment; enum: <code>[&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]</code></td>
+					<td>Horizontal alignment</td>
+					<td>enum: <code>[&quot;left&quot;, &quot;center&quot;, &quot;right&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
 					<td>Its angle, radians</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>at</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>No</td>
-					<td>Where it starts: [x, y] in mm, sketch coordinates (numbers only); minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>Where it starts: [x, y] in mm, sketch coordinates (numbers only)</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>bold</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -600,11 +633,13 @@ Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>flip_x</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -612,29 +647,34 @@ Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>font</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>An installed font&rsquo;s family</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>font_file</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>A font file&rsquo;s path; &quot;&quot; leaves the file for font</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>height</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
 					<td>Its height, mm</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>ink_top</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -642,17 +682,20 @@ Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>line_spacing</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
 					<td>Line spacing</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>no_kerning</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -660,11 +703,13 @@ Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>Along a curve: {&ldquo;curve&rdquo;, &ldquo;above&rdquo;, &ldquo;fit&rdquo;}</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>pen_align</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -672,29 +717,34 @@ Field Type Required here Description / constraints cmd &#34;sketch.edit_text&#34
 					<td><code>number</code></td>
 					<td>No</td>
 					<td>Extra letter spacing</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>text</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Its new text</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>valign</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>Vertical alignment; enum: <code>[&quot;baseline&quot;, &quot;bottom&quot;, &quot;middle&quot;, &quot;top&quot;]</code></td>
+					<td>Vertical alignment</td>
+					<td>enum: <code>[&quot;baseline&quot;, &quot;bottom&quot;, &quot;middle&quot;, &quot;top&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>value</code></td>
 					<td><code>number | string</code></td>
 					<td>No</td>
 					<td>A text parameter or expression to follow; &quot;&quot; stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>wrap</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 	</tbody>

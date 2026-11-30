@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sheet.path_flange">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a path flange: flanges along an open chain of sketch lines drawn on a plane across a sheet edge, from the edge out. Each line is one flange as long as the line (to the outer face from the virtual sharp) and each corner one bend, turning the way the lines turn. One feature, one body. `participants` changes nothing.">
-	<meta itemprop="wordCount" content="1824">
+	<meta itemprop="wordCount" content="1820">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.path_flange">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a path flange: flanges along an open chain of sketch lines drawn on a plane across a sheet edge, from the edge out. Each line is one flange as long as the line (to the outer face from the virtual sharp) and each corner one bend, turning the way the lines turn. One feature, one body. `participants` changes nothing.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -396,7 +396,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -406,6 +407,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The path&rsquo;s lines: 1 to 64 lines of `sketch`, by id, in one open chain, in any order. Arcs are refused.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>edge</code></td>
@@ -413,6 +415,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>A point on a top or bottom edge of the sheet, where the path starts.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -420,18 +423,21 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The sketch holding the path, by id or name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The sheet metal body. Default: the sheet with an edge nearest `edge`. default: <code>null</code></td>
+					<td>The sheet metal body. Default: the sheet with an edge nearest `edge`.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -439,12 +445,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -452,6 +460,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radius</code></td>
@@ -459,6 +468,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The inner bend radius. Default: the sheet&rsquo;s rule&rsquo;s.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -705,7 +715,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -714,48 +725,56 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -763,12 +782,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -808,7 +829,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -818,18 +840,21 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -842,7 +867,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -851,18 +877,21 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="body.repair">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Repair a part the modelling kernel refuses, or an open part that should be a solid: faces SMLib refuses on their own are rebuilt on their own surfaces (geometry unchanged), free edges that pair up within `gap` are sewn (each sewn edge carries its own gap as its tolerance; the body’s and the other edges’ stay), and with `patch_holes` the loops of free edges left (missing faces) are patched and sewn in. One undoable feature; refused, with why, when nothing applies.">
-	<meta itemprop="wordCount" content="2208">
+	<meta itemprop="wordCount" content="2202">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="body.repair">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Repair a part the modelling kernel refuses, or an open part that should be a solid: faces SMLib refuses on their own are rebuilt on their own surfaces (geometry unchanged), free edges that pair up within `gap` are sewn (each sewn edge carries its own gap as its tolerance; the body’s and the other edges’ stay), and with `patch_holes` the loops of free edges left (missing faces) are patched and sewn in. One undoable feature; refused, with why, when nothing applies.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -396,7 +396,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -405,12 +406,14 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The part (body name).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -418,6 +421,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>gap</code></td>
@@ -425,12 +429,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The widest gap between two free edges that is sewn, more than 0 and at most 1 mm. Default: 0.2 mm.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -438,12 +444,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>patch_holes</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Patch each loop of free edges no pair explains (a missing face) and sew the patch in: the plane of the faces around it where they are all that plane, else a patch tangent to them (G1). Default: false (the reply offers the patches). default: <code>null</code></td>
+					<td>Patch each loop of free edges no pair explains (a missing face) and sew the patch in: the plane of the faces around it where they are all that plane, else a patch tangent to them (G1). Default: false (the reply offers the patches).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -613,7 +621,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -622,42 +631,49 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>repair</code></td>
@@ -665,18 +681,21 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a hole left open), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -710,7 +729,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -719,12 +739,14 @@ Input JSON Schema
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>The part is a closed solid now.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>faces</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
-					<td>Faces before and after. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>Faces before and after.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>holes</code></td>
@@ -732,24 +754,28 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>largest_edge_tolerance</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>The largest edge tolerance before and after, mm. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>The largest edge tolerance before and after, mm.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>modelling</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>The modelling kernel takes the part now.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rebuilt</code></td>
 					<td><code>array</code> of (<a href="#output-json-schema-type-repairface"><code>RepairFace</code></a>
 )</td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -758,6 +784,7 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>Faces SMLib refuses that could not be rebuilt (the part may still be taken as a whole).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sewn</code></td>
@@ -765,12 +792,14 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>volume</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>Its volume, mm³, when it is a closed solid. format: <code>&quot;double&quot;</code></td>
+					<td>Its volume, mm³, when it is a closed solid.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -783,7 +812,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -791,19 +821,22 @@ Input JSON Schema
 					<td><code>face</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The face&rsquo;s index in the part&rsquo;s face order before the repair (from 0). minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The face&rsquo;s index in the part&rsquo;s face order before the repair (from 0).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>surface</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Its surface: plane, cylinder, cone, sphere, torus or freeform.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>why</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>What SMLib said about it.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -816,7 +849,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -825,30 +859,35 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>g0 (a patch in the plane of the faces around it) or g1 (tangent to curved neighbours).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>faces</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The faces around it, by index before the repair.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>patch</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>The Patch that fills it: `{command: &ldquo;surface.patch&rdquo;, params}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>patched</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>The patch was made and sewn in.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>why</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>Why it was not, when `patch_holes` asked for it.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -861,7 +900,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -869,19 +909,22 @@ Input JSON Schema
 					<td><code>at</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>A point halfway along the gap, [x, y, z]. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>A point halfway along the gap, [x, y, z].</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>faces</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
-					<td>The faces on either side, by index before the repair. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>The faces on either side, by index before the repair.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>gap</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The widest distance between the two edges, mm. format: <code>&quot;double&quot;</code></td>
+					<td>The widest distance between the two edges, mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>

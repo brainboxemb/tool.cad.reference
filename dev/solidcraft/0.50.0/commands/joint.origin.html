@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="joint.origin">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make a named joint origin: a frame on a face, a round edge, an edge, a point, or given outright, that joints can then take for a side by its name. Give one of `face`, `circle`, `edge`, `point` or `frame`; a face or circle given by its name is found again by name, so the origin follows its face as the design changes. Keys that apply only to some of these (`on` and `corner` to an edge; `end` to a circle; `body` to a name) are read only then.">
-	<meta itemprop="wordCount" content="4259">
+	<meta itemprop="wordCount" content="4256">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="joint.origin">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make a named joint origin: a frame on a face, a round edge, an edge, a point, or given outright, that joints can then take for a side by its name. Give one of `face`, `circle`, `edge`, `point` or `frame`; a face or circle given by its name is found again by name, so the origin follows its face as the design changes. Keys that apply only to some of these (`on` and `corner` to an edge; `end` to a circle; `body` to a name) are read only then.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -422,12 +423,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The axis to sit on: `X`, `Y` or `Z`, `o:&lt;ids&gt;/origin/&lt;item&gt;` (a placement&rsquo;s origin axis), a construction axis&rsquo;s name, or an axis definition object. Read when no `edge` or `point` is given, after `plane`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>With a face or circle given by its name: the body the face is on. default: <code>null</code></td>
+					<td>With a face or circle given by its name: the body the face is on.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>circle</code></td>
@@ -435,6 +438,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The centre of a round end: a point on its wall or rim, the end&rsquo;s centre, or the round face&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>corner</code></td>
@@ -442,6 +446,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `edge`: a point near one end of the edge, for the corner there (x and y along its two edges into the face), found again by name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>edge</code></td>
@@ -449,18 +454,21 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>A point on an edge of a planar face: the edge&rsquo;s middle, z out of the face, y into it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>end</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>With `circle`: the end, by the name of the face across its rim there. Default: the end nearer the pick. Refused for any other origin; for a circle given as a point with `z` it is not checked.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>export_frame</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>Robot exports write the origin as a frame of its own: an empty link on a fixed joint. Default false.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>face</code></td>
@@ -468,6 +476,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The centre of a planar face: a point on it, or its name. The first of `face` and `circle` given by name wins; then the first given as a point of `face`, `circle`, `edge` and `point`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>frame</code></td>
@@ -475,12 +484,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>An explicit frame, read only when no point is given in `face`, `circle`, `edge` or `point`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The origin&rsquo;s name. Default: `Joint Origin` and the first number no origin&rsquo;s name has. Blank text gives the default. A name already taken is refused. default: <code>null</code></td>
+					<td>The origin&rsquo;s name. Default: `Joint Origin` and the first number no origin&rsquo;s name has. Blank text gives the default. A name already taken is refused.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
@@ -488,6 +499,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The occurrence the origin is on, by id or name. Default: found from the point, or the named face&rsquo;s component.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>on</code></td>
@@ -495,6 +507,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `edge`: a point on the face to use. Default: the larger planar face beside the edge.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
@@ -502,6 +515,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The placement picked on: occurrence ids from the top of the assembly down, ending at `occurrence`, so a part in a sub-assembly placed more than once is on that copy. Default: the occurrence&rsquo;s first placement, or with no occurrence the placement nearest the pick.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>plane</code></td>
@@ -509,6 +523,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The plane to sit on: `XY`, `XZ` or `YZ` (the design&rsquo;s own), `o:&lt;ids&gt;/origin/&lt;item&gt;` (a placement&rsquo;s origin plane), a construction plane&rsquo;s name, or a plane definition object. Read before the other keys: an origin with `plane` sits on the plane.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>point</code></td>
@@ -516,6 +531,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>A point: the frame&rsquo;s origin there, z along `z` (default: the world&rsquo;s z), x along `x`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>x</code></td>
@@ -523,6 +539,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The frame&rsquo;s x, its turn about z: a direction, a face&rsquo;s name or {face}. Read for a `face`, a `circle` and a `point` (a direction there). Default: chosen from z alone, or the x the face&rsquo;s frame has now.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>z</code></td>
@@ -530,6 +547,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The frame&rsquo;s z, a direction in world coordinates, instead of the face&rsquo;s normal. Read for an `edge` (then along the edge when it runs that way), a `circle` given as a point (the way out of its end) and a `point`.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -598,7 +616,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -608,6 +627,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The frame&rsquo;s origin.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>z</code></td>
@@ -615,6 +635,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The frame&rsquo;s z axis.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>x</code></td>
@@ -622,6 +643,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The frame&rsquo;s x axis. Default: chosen from z.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1697,7 +1719,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1706,18 +1729,21 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new joint origin&rsquo;s name, as joints take it for a side.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

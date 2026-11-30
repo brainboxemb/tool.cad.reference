@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>sheet.export_dxf – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export a sheet’s flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs, the letters, the bend lines and their notes, each on the layer for its role.
-Field Type Required here Description / constraints bend_lines boolean | null No The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null bend_notes boolean | null No A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null body string | null No The sheet metal body. Default: the last sheet. Not with `per_body`. default: null curves DxfCurves | null No exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. layers DxfLayers | null No roles: the layer for each role. single: every entity on layer 0. Default: roles. note_height DxfNoteHeight | null No How high those notes’ letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way. path string | null No The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null per_body boolean | null No A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null profile DxfProfile | null No A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file’s path, or the profile itself as an object (`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`. text DxfText | null No cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. Structure: curves anyOf 1 — DxfCurves anyOf 2 — null Structure: layers anyOf 1 — DxfLayers anyOf 2 — null Structure: note_height anyOf 1 — DxfNoteHeight anyOf 2 — null Structure: profile anyOf 1 — DxfProfile anyOf 2 — null Structure: text anyOf 1 — DxfText anyOf 2 — null Referenced types Input JSON Schema type DxfCurves string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.50.0/commands/sheet.export_dxf.html" itemprop="url" />
+Field Type Required here Description Constraints bend_lines boolean | null No The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null bend_notes boolean | null No A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null body string | null No The sheet metal body. Default: the last sheet. Not with `per_body`. default: null curves DxfCurves | null No exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. layers DxfLayers | null No roles: the layer for each role. single: every entity on layer 0. Default: roles. note_height DxfNoteHeight | null No How high those notes’ letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way. path string | null No The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null per_body boolean | null No A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null profile DxfProfile | null No A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file’s path, or the profile itself as an object (`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`. text DxfText | null No cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. Structure: curves anyOf 1 — DxfCurves anyOf 2 — null Structure: layers anyOf 1 — DxfLayers anyOf 2 — null Structure: note_height anyOf 1 — DxfNoteHeight anyOf 2 — null Structure: profile anyOf 1 — DxfProfile anyOf 2 — null Structure: text anyOf 1 — DxfText anyOf 2 — null Referenced types Input JSON Schema type DxfCurves string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.50.0/commands/sheet.export_dxf.html" itemprop="url" />
 
 <meta property="og:title" content="sheet.export_dxf">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -36,19 +37,22 @@ Input JSON Schema
 					bend_lines
 					boolean | null
 					No
-					The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null
+					The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them.
+					default: null
 			
 			
 					bend_notes
 					boolean | null
 					No
-					A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null
+					A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false.
+					default: null
 			
 			
 					body
 					string | null
 					No
-					The sheet metal body. Default: the last sheet. Not with `per_body`. default: null
+					The sheet metal body. Default: the last sheet. Not with `per_body`.
+					default: null
 			
 			
 					curves
@@ -56,6 +60,7 @@ Input JSON Schema
  | null
 					No
 					exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact.
+					
 			
 			
 					layers
@@ -63,6 +68,7 @@ Input JSON Schema
  | null
 					No
 					roles: the layer for each role. single: every entity on layer 0. Default: roles.
+					
 			
 			
 					note_height
@@ -70,18 +76,21 @@ Input JSON Schema
  | null
 					No
 					How high those notes&rsquo; letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way.
+					
 			
 			
 					path
 					string | null
 					No
-					The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null
+					The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`.
+					default: null
 			
 			
 					per_body
 					boolean | null
 					No
-					A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null
+					A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false.
+					default: null
 			
 			
 					profile
@@ -89,6 +98,7 @@ Input JSON Schema
  | null
 					No
 					A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file&rsquo;s path, or the profile itself as an object (`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`.
+					
 			
 			
 					text
@@ -96,6 +106,7 @@ Input JSON Schema
  | null
 					No
 					cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut.
+					
 			
 	
 
@@ -146,15 +157,15 @@ Referenced types
 
 	<meta itemprop="name" content="sheet.export_dxf">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export a sheet’s flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs, the letters, the bend lines and their notes, each on the layer for its role.
-Field Type Required here Description / constraints bend_lines boolean | null No The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null bend_notes boolean | null No A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null body string | null No The sheet metal body. Default: the last sheet. Not with `per_body`. default: null curves DxfCurves | null No exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. layers DxfLayers | null No roles: the layer for each role. single: every entity on layer 0. Default: roles. note_height DxfNoteHeight | null No How high those notes’ letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way. path string | null No The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null per_body boolean | null No A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null profile DxfProfile | null No A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file’s path, or the profile itself as an object (`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`. text DxfText | null No cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. Structure: curves anyOf 1 — DxfCurves anyOf 2 — null Structure: layers anyOf 1 — DxfLayers anyOf 2 — null Structure: note_height anyOf 1 — DxfNoteHeight anyOf 2 — null Structure: profile anyOf 1 — DxfProfile anyOf 2 — null Structure: text anyOf 1 — DxfText anyOf 2 — null Referenced types Input JSON Schema type DxfCurves string">
-	<meta itemprop="wordCount" content="2325">
+Field Type Required here Description Constraints bend_lines boolean | null No The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null bend_notes boolean | null No A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null body string | null No The sheet metal body. Default: the last sheet. Not with `per_body`. default: null curves DxfCurves | null No exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. layers DxfLayers | null No roles: the layer for each role. single: every entity on layer 0. Default: roles. note_height DxfNoteHeight | null No How high those notes’ letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way. path string | null No The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null per_body boolean | null No A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null profile DxfProfile | null No A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file’s path, or the profile itself as an object (`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`. text DxfText | null No cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. Structure: curves anyOf 1 — DxfCurves anyOf 2 — null Structure: layers anyOf 1 — DxfLayers anyOf 2 — null Structure: note_height anyOf 1 — DxfNoteHeight anyOf 2 — null Structure: profile anyOf 1 — DxfProfile anyOf 2 — null Structure: text anyOf 1 — DxfText anyOf 2 — null Referenced types Input JSON Schema type DxfCurves string">
+	<meta itemprop="wordCount" content="2323">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.export_dxf">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export a sheet’s flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs, the letters, the bend lines and their notes, each on the layer for its role.
-Field Type Required here Description / constraints bend_lines boolean | null No The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null bend_notes boolean | null No A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null body string | null No The sheet metal body. Default: the last sheet. Not with `per_body`. default: null curves DxfCurves | null No exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. layers DxfLayers | null No roles: the layer for each role. single: every entity on layer 0. Default: roles. note_height DxfNoteHeight | null No How high those notes’ letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way. path string | null No The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null per_body boolean | null No A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null profile DxfProfile | null No A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file’s path, or the profile itself as an object (`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`. text DxfText | null No cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. Structure: curves anyOf 1 — DxfCurves anyOf 2 — null Structure: layers anyOf 1 — DxfLayers anyOf 2 — null Structure: note_height anyOf 1 — DxfNoteHeight anyOf 2 — null Structure: profile anyOf 1 — DxfProfile anyOf 2 — null Structure: text anyOf 1 — DxfText anyOf 2 — null Referenced types Input JSON Schema type DxfCurves string">
+Field Type Required here Description Constraints bend_lines boolean | null No The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null bend_notes boolean | null No A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null body string | null No The sheet metal body. Default: the last sheet. Not with `per_body`. default: null curves DxfCurves | null No exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. layers DxfLayers | null No roles: the layer for each role. single: every entity on layer 0. Default: roles. note_height DxfNoteHeight | null No How high those notes’ letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way. path string | null No The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null per_body boolean | null No A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null profile DxfProfile | null No A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file’s path, or the profile itself as an object (`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`. text DxfText | null No cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. Structure: curves anyOf 1 — DxfCurves anyOf 2 — null Structure: layers anyOf 1 — DxfLayers anyOf 2 — null Structure: note_height anyOf 1 — DxfNoteHeight anyOf 2 — null Structure: profile anyOf 1 — DxfProfile anyOf 2 — null Structure: text anyOf 1 — DxfText anyOf 2 — null Referenced types Input JSON Schema type DxfCurves string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -525,7 +536,8 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -533,19 +545,22 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
 					<td><code>bend_lines</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: <code>null</code></td>
+					<td>The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>bend_notes</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: <code>null</code></td>
+					<td>A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The sheet metal body. Default: the last sheet. Not with `per_body`. default: <code>null</code></td>
+					<td>The sheet metal body. Default: the last sheet. Not with `per_body`.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
@@ -553,6 +568,7 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>layers</code></td>
@@ -560,6 +576,7 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>roles: the layer for each role. single: every entity on layer 0. Default: roles.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>note_height</code></td>
@@ -567,18 +584,21 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>How high those notes&rsquo; letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: <code>null</code></td>
+					<td>The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>per_body</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: <code>null</code></td>
+					<td>A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>profile</code></td>
@@ -586,6 +606,7 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file&rsquo;s path, or the profile itself as an object (`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>text</code></td>
@@ -593,6 +614,7 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -858,7 +880,8 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -866,31 +889,36 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
 					<td><code>bends</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many bend lines this drawing has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many bend lines this drawing has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>body</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The sheet metal body this drawing is for.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>dxf</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The DXF text. Left out when it went to a file.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The file this drawing went to. Left out when there is no `path`.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

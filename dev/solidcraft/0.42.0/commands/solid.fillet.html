@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>solid.fillet – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Round edges of a body: a constant radius by default, or a chord, a curvature-continuous section or a radius varying along each edge (`type`).
-Field Type Required here Description / constraints edges EdgeRefs Yes The edges to round: a point on each, or `{body, index}`. radius LengthExpr Yes The radius; the chord’s width with `type: chord`, the equivalent circular setback with `type: curvature`, the start radius with `type: variable` or `spline`. body string | null No The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. corner FilletCornerParam | null No fit FilletFitParam | null No knots array | null No `type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: null mid array | null No `type: variable`: radii between the ends, each `[position, radius]`, the position between 0 and 1 from the start end. At most 100 are read. name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. radii array | null No `type: spline`: the control radii after `radius`. At most 100 are read. radius2 LengthExpr | null No `type: variable`: the radius at the end away from `start`; it or `radius` may be 0, where the round closes to the corner. setbacks array | null No Corner setbacks: the corner at the vertex nearest each `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only. smooth boolean | null No `type: variable`: smooth instead of straight between the radii. Default: false. default: null start Point3 | null No `type: variable` or `spline`: a point near the end the radius starts from. tangent_chain boolean | null No Round each picked edge’s tangent chain with it. Default: true; false rounds exactly the picked edges. default: null turn FilletTurnParam | null No type FilletTypeParam | null No Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: corner anyOf 1 — FilletCornerParam anyOf 2 — null Structure: fit anyOf 1 — FilletFitParam anyOf 2 — null Structure: knots Array item — number: format: &#34;double&#34; Structure: mid Array item — array&lt;not specified&gt;: minItems: 2; maxItems: 2 Item 1 — number: format: &#34;double&#34; Item 2 — LengthExpr Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: radii Array item — LengthExpr Structure: radius2 anyOf 1 — LengthExpr anyOf 2 — null Structure: setbacks Array item — SetbackParam Structure: start anyOf 1 — Point3 anyOf 2 — null Structure: turn anyOf 1 — FilletTurnParam anyOf 2 — null Structure: type anyOf 1 — FilletTypeParam anyOf 2 — null Referenced types Input JSON Schema type EdgeRef Point3 | object | object" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.42.0/commands/solid.fillet.html" itemprop="url" />
+Field Type Required here Description Constraints edges EdgeRefs Yes The edges to round: a point on each, or `{body, index}`. radius LengthExpr Yes The radius; the chord’s width with `type: chord`, the equivalent circular setback with `type: curvature`, the start radius with `type: variable` or `spline`. body string | null No The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. corner FilletCornerParam | null No fit FilletFitParam | null No knots array | null No `type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: null mid array | null No `type: variable`: radii between the ends, each `[position, radius]`, the position between 0 and 1 from the start end. At most 100 are read. name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. radii array | null No `type: spline`: the control radii after `radius`. At most 100 are read. radius2 LengthExpr | null No `type: variable`: the radius at the end away from `start`; it or `radius` may be 0, where the round closes to the corner. setbacks array | null No Corner setbacks: the corner at the vertex nearest each `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only. smooth boolean | null No `type: variable`: smooth instead of straight between the radii. Default: false. default: null start Point3 | null No `type: variable` or `spline`: a point near the end the radius starts from. tangent_chain boolean | null No Round each picked edge’s tangent chain with it. Default: true; false rounds exactly the picked edges. default: null turn FilletTurnParam | null No type FilletTypeParam | null No Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: corner anyOf 1 — FilletCornerParam anyOf 2 — null Structure: fit anyOf 1 — FilletFitParam anyOf 2 — null Structure: knots Array item — number: format: &#34;double&#34; Structure: mid Array item — array&lt;not specified&gt;: minItems: 2; maxItems: 2 Item 1 — number: format: &#34;double&#34; Item 2 — LengthExpr Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: radii Array item — LengthExpr Structure: radius2 anyOf 1 — LengthExpr anyOf 2 — null Structure: setbacks Array item — SetbackParam Structure: start anyOf 1 — Point3 anyOf 2 — null Structure: turn anyOf 1 — FilletTurnParam anyOf 2 — null Structure: type anyOf 1 — FilletTypeParam anyOf 2 — null Referenced types Input JSON Schema type EdgeRef Point3 | object | object" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.42.0/commands/solid.fillet.html" itemprop="url" />
 
 <meta property="og:title" content="solid.fillet">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -38,6 +39,7 @@ Input JSON Schema
 
 					Yes
 					The edges to round: a point on each, or `{body, index}`.
+					
 			
 			
 					radius
@@ -45,18 +47,21 @@ Input JSON Schema
 
 					Yes
 					The radius; the chord&rsquo;s width with `type: chord`, the equivalent circular setback with `type: curvature`, the start radius with `type: variable` or `spline`.
+					
 			
 			
 					body
 					string | null
 					No
-					The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: null
+					The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them.
+					default: null
 			
 			
 					body_name
 					string | null
 					No
-					The new body&rsquo;s name. default: null
+					The new body&rsquo;s name.
+					default: null
 			
 			
 					body_names
@@ -64,12 +69,14 @@ Input JSON Schema
  | null
 					No
 					Names for the new bodies, in order.
+					
 			
 			
 					corner
 					FilletCornerParam
  | null
 					No
+					
 					
 			
 			
@@ -78,24 +85,28 @@ Input JSON Schema
  | null
 					No
 					
+					
 			
 			
 					knots
 					array | null
 					No
-					`type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: null
+					`type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more.
+					default: null
 			
 			
 					mid
 					array | null
 					No
 					`type: variable`: radii between the ends, each `[position, radius]`, the position between 0 and 1 from the start end. At most 100 are read.
+					
 			
 			
 					name
 					string | null
 					No
-					The feature&rsquo;s name in the timeline. default: null
+					The feature&rsquo;s name in the timeline.
+					default: null
 			
 			
 					participants
@@ -103,12 +114,14 @@ Input JSON Schema
  | null
 					No
 					The bodies taking part, each an existing body or `*`; what that changes depends on the feature.
+					
 			
 			
 					radii
 					array | null
 					No
 					`type: spline`: the control radii after `radius`. At most 100 are read.
+					
 			
 			
 					radius2
@@ -116,18 +129,21 @@ Input JSON Schema
  | null
 					No
 					`type: variable`: the radius at the end away from `start`; it or `radius` may be 0, where the round closes to the corner.
+					
 			
 			
 					setbacks
 					array | null
 					No
 					Corner setbacks: the corner at the vertex nearest each `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only.
+					
 			
 			
 					smooth
 					boolean | null
 					No
-					`type: variable`: smooth instead of straight between the radii. Default: false. default: null
+					`type: variable`: smooth instead of straight between the radii. Default: false.
+					default: null
 			
 			
 					start
@@ -135,12 +151,14 @@ Input JSON Schema
  | null
 					No
 					`type: variable` or `spline`: a point near the end the radius starts from.
+					
 			
 			
 					tangent_chain
 					boolean | null
 					No
-					Round each picked edge&rsquo;s tangent chain with it. Default: true; false rounds exactly the picked edges. default: null
+					Round each picked edge&rsquo;s tangent chain with it. Default: true; false rounds exactly the picked edges.
+					default: null
 			
 			
 					turn
@@ -148,12 +166,14 @@ Input JSON Schema
  | null
 					No
 					
+					
 			
 			
 					type
 					FilletTypeParam
  | null
 					No
+					
 					
 			
 	
@@ -248,15 +268,15 @@ Referenced types
 
 	<meta itemprop="name" content="solid.fillet">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Round edges of a body: a constant radius by default, or a chord, a curvature-continuous section or a radius varying along each edge (`type`).
-Field Type Required here Description / constraints edges EdgeRefs Yes The edges to round: a point on each, or `{body, index}`. radius LengthExpr Yes The radius; the chord’s width with `type: chord`, the equivalent circular setback with `type: curvature`, the start radius with `type: variable` or `spline`. body string | null No The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. corner FilletCornerParam | null No fit FilletFitParam | null No knots array | null No `type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: null mid array | null No `type: variable`: radii between the ends, each `[position, radius]`, the position between 0 and 1 from the start end. At most 100 are read. name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. radii array | null No `type: spline`: the control radii after `radius`. At most 100 are read. radius2 LengthExpr | null No `type: variable`: the radius at the end away from `start`; it or `radius` may be 0, where the round closes to the corner. setbacks array | null No Corner setbacks: the corner at the vertex nearest each `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only. smooth boolean | null No `type: variable`: smooth instead of straight between the radii. Default: false. default: null start Point3 | null No `type: variable` or `spline`: a point near the end the radius starts from. tangent_chain boolean | null No Round each picked edge’s tangent chain with it. Default: true; false rounds exactly the picked edges. default: null turn FilletTurnParam | null No type FilletTypeParam | null No Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: corner anyOf 1 — FilletCornerParam anyOf 2 — null Structure: fit anyOf 1 — FilletFitParam anyOf 2 — null Structure: knots Array item — number: format: &#34;double&#34; Structure: mid Array item — array&lt;not specified&gt;: minItems: 2; maxItems: 2 Item 1 — number: format: &#34;double&#34; Item 2 — LengthExpr Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: radii Array item — LengthExpr Structure: radius2 anyOf 1 — LengthExpr anyOf 2 — null Structure: setbacks Array item — SetbackParam Structure: start anyOf 1 — Point3 anyOf 2 — null Structure: turn anyOf 1 — FilletTurnParam anyOf 2 — null Structure: type anyOf 1 — FilletTypeParam anyOf 2 — null Referenced types Input JSON Schema type EdgeRef Point3 | object | object">
-	<meta itemprop="wordCount" content="4416">
+Field Type Required here Description Constraints edges EdgeRefs Yes The edges to round: a point on each, or `{body, index}`. radius LengthExpr Yes The radius; the chord’s width with `type: chord`, the equivalent circular setback with `type: curvature`, the start radius with `type: variable` or `spline`. body string | null No The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. corner FilletCornerParam | null No fit FilletFitParam | null No knots array | null No `type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: null mid array | null No `type: variable`: radii between the ends, each `[position, radius]`, the position between 0 and 1 from the start end. At most 100 are read. name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. radii array | null No `type: spline`: the control radii after `radius`. At most 100 are read. radius2 LengthExpr | null No `type: variable`: the radius at the end away from `start`; it or `radius` may be 0, where the round closes to the corner. setbacks array | null No Corner setbacks: the corner at the vertex nearest each `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only. smooth boolean | null No `type: variable`: smooth instead of straight between the radii. Default: false. default: null start Point3 | null No `type: variable` or `spline`: a point near the end the radius starts from. tangent_chain boolean | null No Round each picked edge’s tangent chain with it. Default: true; false rounds exactly the picked edges. default: null turn FilletTurnParam | null No type FilletTypeParam | null No Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: corner anyOf 1 — FilletCornerParam anyOf 2 — null Structure: fit anyOf 1 — FilletFitParam anyOf 2 — null Structure: knots Array item — number: format: &#34;double&#34; Structure: mid Array item — array&lt;not specified&gt;: minItems: 2; maxItems: 2 Item 1 — number: format: &#34;double&#34; Item 2 — LengthExpr Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: radii Array item — LengthExpr Structure: radius2 anyOf 1 — LengthExpr anyOf 2 — null Structure: setbacks Array item — SetbackParam Structure: start anyOf 1 — Point3 anyOf 2 — null Structure: turn anyOf 1 — FilletTurnParam anyOf 2 — null Structure: type anyOf 1 — FilletTypeParam anyOf 2 — null Referenced types Input JSON Schema type EdgeRef Point3 | object | object">
+	<meta itemprop="wordCount" content="4410">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="solid.fillet">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Round edges of a body: a constant radius by default, or a chord, a curvature-continuous section or a radius varying along each edge (`type`).
-Field Type Required here Description / constraints edges EdgeRefs Yes The edges to round: a point on each, or `{body, index}`. radius LengthExpr Yes The radius; the chord’s width with `type: chord`, the equivalent circular setback with `type: curvature`, the start radius with `type: variable` or `spline`. body string | null No The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. corner FilletCornerParam | null No fit FilletFitParam | null No knots array | null No `type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: null mid array | null No `type: variable`: radii between the ends, each `[position, radius]`, the position between 0 and 1 from the start end. At most 100 are read. name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. radii array | null No `type: spline`: the control radii after `radius`. At most 100 are read. radius2 LengthExpr | null No `type: variable`: the radius at the end away from `start`; it or `radius` may be 0, where the round closes to the corner. setbacks array | null No Corner setbacks: the corner at the vertex nearest each `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only. smooth boolean | null No `type: variable`: smooth instead of straight between the radii. Default: false. default: null start Point3 | null No `type: variable` or `spline`: a point near the end the radius starts from. tangent_chain boolean | null No Round each picked edge’s tangent chain with it. Default: true; false rounds exactly the picked edges. default: null turn FilletTurnParam | null No type FilletTypeParam | null No Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: corner anyOf 1 — FilletCornerParam anyOf 2 — null Structure: fit anyOf 1 — FilletFitParam anyOf 2 — null Structure: knots Array item — number: format: &#34;double&#34; Structure: mid Array item — array&lt;not specified&gt;: minItems: 2; maxItems: 2 Item 1 — number: format: &#34;double&#34; Item 2 — LengthExpr Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: radii Array item — LengthExpr Structure: radius2 anyOf 1 — LengthExpr anyOf 2 — null Structure: setbacks Array item — SetbackParam Structure: start anyOf 1 — Point3 anyOf 2 — null Structure: turn anyOf 1 — FilletTurnParam anyOf 2 — null Structure: type anyOf 1 — FilletTypeParam anyOf 2 — null Referenced types Input JSON Schema type EdgeRef Point3 | object | object">
+Field Type Required here Description Constraints edges EdgeRefs Yes The edges to round: a point on each, or `{body, index}`. radius LengthExpr Yes The radius; the chord’s width with `type: chord`, the equivalent circular setback with `type: curvature`, the start radius with `type: variable` or `spline`. body string | null No The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. corner FilletCornerParam | null No fit FilletFitParam | null No knots array | null No `type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: null mid array | null No `type: variable`: radii between the ends, each `[position, radius]`, the position between 0 and 1 from the start end. At most 100 are read. name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. radii array | null No `type: spline`: the control radii after `radius`. At most 100 are read. radius2 LengthExpr | null No `type: variable`: the radius at the end away from `start`; it or `radius` may be 0, where the round closes to the corner. setbacks array | null No Corner setbacks: the corner at the vertex nearest each `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only. smooth boolean | null No `type: variable`: smooth instead of straight between the radii. Default: false. default: null start Point3 | null No `type: variable` or `spline`: a point near the end the radius starts from. tangent_chain boolean | null No Round each picked edge’s tangent chain with it. Default: true; false rounds exactly the picked edges. default: null turn FilletTurnParam | null No type FilletTypeParam | null No Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: corner anyOf 1 — FilletCornerParam anyOf 2 — null Structure: fit anyOf 1 — FilletFitParam anyOf 2 — null Structure: knots Array item — number: format: &#34;double&#34; Structure: mid Array item — array&lt;not specified&gt;: minItems: 2; maxItems: 2 Item 1 — number: format: &#34;double&#34; Item 2 — LengthExpr Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: radii Array item — LengthExpr Structure: radius2 anyOf 1 — LengthExpr anyOf 2 — null Structure: setbacks Array item — SetbackParam Structure: start anyOf 1 — Point3 anyOf 2 — null Structure: turn anyOf 1 — FilletTurnParam anyOf 2 — null Structure: type anyOf 1 — FilletTypeParam anyOf 2 — null Referenced types Input JSON Schema type EdgeRef Point3 | object | object">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -605,7 +625,8 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -615,6 +636,7 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 </td>
 					<td>Yes</td>
 					<td>The edges to round: a point on each, or `{body, index}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radius</code></td>
@@ -622,18 +644,21 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 </td>
 					<td>Yes</td>
 					<td>The radius; the chord&rsquo;s width with `type: chord`, the equivalent circular setback with `type: curvature`, the start radius with `type: variable` or `spline`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: <code>null</code></td>
+					<td>The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -641,12 +666,14 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>corner</code></td>
 					<td><a href="#input-json-schema-type-filletcornerparam"><code>FilletCornerParam</code></a>
  | <code>null</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -655,24 +682,28 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
  | <code>null</code></td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>knots</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>`type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: <code>null</code></td>
+					<td>`type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>mid</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>`type: variable`: radii between the ends, each `[position, radius]`, the position between 0 and 1 from the start end. At most 100 are read.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -680,12 +711,14 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radii</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>`type: spline`: the control radii after `radius`. At most 100 are read.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radius2</code></td>
@@ -693,18 +726,21 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
  | <code>null</code></td>
 					<td>No</td>
 					<td>`type: variable`: the radius at the end away from `start`; it or `radius` may be 0, where the round closes to the corner.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>setbacks</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>Corner setbacks: the corner at the vertex nearest each `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>smooth</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>`type: variable`: smooth instead of straight between the radii. Default: false. default: <code>null</code></td>
+					<td>`type: variable`: smooth instead of straight between the radii. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>start</code></td>
@@ -712,12 +748,14 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
  | <code>null</code></td>
 					<td>No</td>
 					<td>`type: variable` or `spline`: a point near the end the radius starts from.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>tangent_chain</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Round each picked edge&rsquo;s tangent chain with it. Default: true; false rounds exactly the picked edges. default: <code>null</code></td>
+					<td>Round each picked edge&rsquo;s tangent chain with it. Default: true; false rounds exactly the picked edges.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>turn</code></td>
@@ -725,12 +763,14 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
  | <code>null</code></td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>type</code></td>
 					<td><a href="#input-json-schema-type-fillettypeparam"><code>FilletTypeParam</code></a>
  | <code>null</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 	</tbody>
@@ -881,7 +921,8 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -891,6 +932,7 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 </td>
 					<td>Yes</td>
 					<td>How far along each edge there the corner&rsquo;s patch starts.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>vertex</code></td>
@@ -898,6 +940,7 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 </td>
 					<td>Yes</td>
 					<td>A point at the corner&rsquo;s vertex.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1308,7 +1351,8 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1317,48 +1361,56 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -1366,24 +1418,28 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radii_applied</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>With `fit: reduce` where it reduced the radius: each edge&rsquo;s radius.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radius_applied</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>With `fit: reduce` where it reduced the radius: the smallest radius used. format: <code>&quot;double&quot;</code></td>
+					<td>With `fit: reduce` where it reduced the radius: the smallest radius used.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1428,7 +1484,8 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1436,13 +1493,15 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 					<td><code>edge</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>A point on the edge. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>A point on the edge.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>radius</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The radius it was rounded at. format: <code>&quot;double&quot;</code></td>
+					<td>The radius it was rounded at.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1455,7 +1514,8 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1465,18 +1525,21 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1489,7 +1552,8 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1498,18 +1562,21 @@ Field Type Required here Description / constraints edges EdgeRefs Yes The edges 
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="render.library.environment.apply">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Save a built-in HDR environment (a library `HDR-…`) in a CPU raytrace or GPU path setup, in one undo step. The image’s original bytes are checked against their hash and kept in the design, so it reopens without the library. The setup’s existing environment is replaced only with `replace_environment`. An HDR that carries the sun cannot be used beside an analytic sun.">
-	<meta itemprop="wordCount" content="1446">
+	<meta itemprop="wordCount" content="1444">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="render.library.environment.apply">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Save a built-in HDR environment (a library `HDR-…`) in a CPU raytrace or GPU path setup, in one undo step. The image’s original bytes are checked against their hash and kept in the design, so it reopens without the library. The setup’s existing environment is replaced only with `replace_environment`. An HDR that carries the sun cannot be used beside an analytic sun.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -420,43 +421,50 @@ Input JSON Schema
 					<td><code>id</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The HDR, as `render.library.list` gives its id (`HDR-…`). pattern: <code>&quot;^[A-Za-z0-9_-]{1,128}$&quot;</code></td>
+					<td>The HDR, as `render.library.list` gives its id (`HDR-…`).</td>
+					<td>pattern: <code>&quot;^[A-Za-z0-9_-]{1,128}$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The render setup, saved or new: trimmed, 1 to 128 bytes, without control characters.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>intensity</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The environment&rsquo;s brightness, linear: 0 to 64 for a CPU setup, 0 to 100 for a GPU one. Default: 1. default: <code>1.0</code>; minimum: <code>0.0</code>; maximum: <code>100.0</code>; format: <code>&quot;double&quot;</code></td>
+					<td>The environment&rsquo;s brightness, linear: 0 to 64 for a CPU setup, 0 to 100 for a GPU one. Default: 1.</td>
+					<td>default: <code>1.0</code>; minimum: <code>0.0</code>; maximum: <code>100.0</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>replace_environment</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Replace an environment the setup already has: an HDR, a sky or a constant one. Without it, such a setup is refused. Default: false. default: <code>false</code></td>
+					<td>Replace an environment the setup already has: an HDR, a sky or a constant one. Without it, such a setup is refused. Default: false.</td>
+					<td>default: <code>false</code></td>
 			</tr>
 			<tr>
 					<td><code>rotation_rad</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The image&rsquo;s rotation as authored, in radians: finite, within ±1000000. The reply gives the rotation the renderers use, which has the image&rsquo;s origin offset by π. Default: 0. default: <code>0.0</code>; minimum: <code>-1000000.0</code>; maximum: <code>1000000.0</code>; format: <code>&quot;double&quot;</code></td>
+					<td>The image&rsquo;s rotation as authored, in radians: finite, within ±1000000. The reply gives the rotation the renderers use, which has the image&rsquo;s origin offset by π. Default: 0.</td>
+					<td>default: <code>0.0</code>; minimum: <code>-1000000.0</code>; maximum: <code>1000000.0</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>samples</code></td>
 					<td><code>integer</code></td>
 					<td>No</td>
-					<td>A CPU setup&rsquo;s samples per lighting estimate: 1, 4, 16 or 64. A GPU setup reads it and ignores it. Default: 16. default: <code>16</code>; minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>A CPU setup&rsquo;s samples per lighting estimate: 1, 4, 16 or 64. A GPU setup reads it and ignores it. Default: 16.</td>
+					<td>default: <code>16</code>; minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>set</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
-					<td>Changes to the setup before the HDR is added, as `render.settings.set` takes them: an object of at most 15 of the setup&rsquo;s fields. The setup must render with the CPU raytracer or the GPU path tracer. Default: none. default: <code>{}</code></td>
+					<td>Changes to the setup before the HDR is added, as `render.settings.set` takes them: an object of at most 15 of the setup&rsquo;s fields. The setup must render with the CPU raytracer or the GPU path tracer. Default: none.</td>
+					<td>default: <code>{}</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -575,7 +583,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -583,67 +592,78 @@ Input JSON Schema
 					<td><code>author_rotation_rad</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The rotation as given, in radians. format: <code>&quot;double&quot;</code></td>
+					<td>The rotation as given, in radians.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>id</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The HDR&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The render setup.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>native_rotation_rad</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The rotation the setup keeps: the authored one plus `orientation_offset_rad`, within 0 to 2π. format: <code>&quot;double&quot;</code></td>
+					<td>The rotation the setup keeps: the authored one plus `orientation_offset_rad`, within 0 to 2π.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>orientation_offset_rad</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>Always π: where the image&rsquo;s origin sits in the renderers. format: <code>&quot;double&quot;</code></td>
+					<td>Always π: where the image&rsquo;s origin sits in the renderers.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>resource</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The image&rsquo;s SHA-256 in hex, the id the design keeps its bytes under.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>self_contained</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Always true: the design keeps the image&rsquo;s bytes.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>setup</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>The setup as saved, as the render settings commands give it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>source_sha256</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The SHA-256 the library records for the image, in hex: the same as `resource`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>occurrence.move – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-Field Type Required here Description / constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.45.0/commands/occurrence.move.html" itemprop="url" />
+Field Type Required here Description Constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.45.0/commands/occurrence.move.html" itemprop="url" />
 
 <meta property="og:title" content="occurrence.move">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -38,6 +39,7 @@ Input JSON Schema
 
 					Yes
 					The occurrence, by id or name.
+					
 			
 			
 					angle
@@ -45,6 +47,7 @@ Input JSON Schema
 
 					No
 					The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`.
+					
 			
 			
 					axis
@@ -52,6 +55,7 @@ Input JSON Schema
 
 					No
 					The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`.
+					
 			
 			
 					base_transform
@@ -59,12 +63,14 @@ Input JSON Schema
 
 					No
 					The transform the move starts from, in place of the occurrence&rsquo;s current one (what a drag in the Browser passes).
+					
 			
 			
 					capture
 					boolean | null
 					No
-					`true` makes the move the occurrence&rsquo;s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null
+					`true` makes the move the occurrence&rsquo;s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`.
+					default: null
 			
 			
 					matrix
@@ -72,12 +78,14 @@ Input JSON Schema
 
 					No
 					A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192).
+					
 			
 			
 					move_grounded
 					boolean | null
 					No
-					`true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null
+					`true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses.
+					default: null
 			
 			
 					origin
@@ -85,6 +93,7 @@ Input JSON Schema
 
 					No
 					The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`&rsquo;s are). Default: the origin. Not with `matrix`.
+					
 			
 			
 					path
@@ -92,6 +101,7 @@ Input JSON Schema
 
 					No
 					The occurrence&rsquo;s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once.
+					
 			
 			
 					space
@@ -99,6 +109,7 @@ Input JSON Schema
 
 					No
 					The frame of the move: `local` is the parent&rsquo;s (the placement&rsquo;s own), `world` is world coordinates. Default: `local`.
+					
 			
 			
 					to
@@ -106,6 +117,7 @@ Input JSON Schema
  | null
 					No
 					Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`.
+					
 			
 			
 					to_matrix
@@ -113,6 +125,7 @@ Input JSON Schema
 
 					No
 					Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`.
+					
 			
 			
 					tolerance
@@ -120,6 +133,7 @@ Input JSON Schema
  | null
 					No
 					With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those.
+					
 			
 			
 					translate
@@ -127,6 +141,7 @@ Input JSON Schema
 
 					No
 					Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`.
+					
 			
 	
 
@@ -159,15 +174,15 @@ Referenced types
 
 	<meta itemprop="name" content="occurrence.move">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-Field Type Required here Description / constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))">
-	<meta itemprop="wordCount" content="3687">
+Field Type Required here Description Constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))">
+	<meta itemprop="wordCount" content="3684">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="occurrence.move">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-Field Type Required here Description / constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))">
+Field Type Required here Description Constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -530,7 +545,8 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -540,6 +556,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>Yes</td>
 					<td>The occurrence, by id or name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
@@ -547,6 +564,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>No</td>
 					<td>The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>axis</code></td>
@@ -554,6 +572,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>No</td>
 					<td>The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>base_transform</code></td>
@@ -561,12 +580,14 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>No</td>
 					<td>The transform the move starts from, in place of the occurrence&rsquo;s current one (what a drag in the Browser passes).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>capture</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>`true` makes the move the occurrence&rsquo;s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: <code>null</code></td>
+					<td>`true` makes the move the occurrence&rsquo;s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>matrix</code></td>
@@ -574,12 +595,14 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>No</td>
 					<td>A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>move_grounded</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>`true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: <code>null</code></td>
+					<td>`true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>origin</code></td>
@@ -587,6 +610,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>No</td>
 					<td>The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`&rsquo;s are). Default: the origin. Not with `matrix`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
@@ -594,6 +618,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>No</td>
 					<td>The occurrence&rsquo;s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>space</code></td>
@@ -601,6 +626,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>No</td>
 					<td>The frame of the move: `local` is the parent&rsquo;s (the placement&rsquo;s own), `world` is world coordinates. Default: `local`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
@@ -608,6 +634,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
  | <code>null</code></td>
 					<td>No</td>
 					<td>Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to_matrix</code></td>
@@ -615,6 +642,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>No</td>
 					<td>Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
@@ -622,6 +650,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>translate</code></td>
@@ -629,6 +658,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>No</td>
 					<td>Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -793,7 +823,8 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -803,6 +834,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </td>
 					<td>Yes</td>
 					<td>Where the occurrence&rsquo;s origin goes, in mm.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
@@ -810,6 +842,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
  | <code>null</code></td>
 					<td>No</td>
 					<td>The turn about `axis`: radians, or an angle expression. Default: 0.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>axis</code></td>
@@ -817,6 +850,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
  | <code>null</code></td>
 					<td>No</td>
 					<td>The axis of its turn from the frame&rsquo;s axes. Default: Z.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1514,7 +1548,8 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1522,37 +1557,43 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 					<td><code>occurrence</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The occurrence, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The occurrence, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>pending</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether the move is pending, not captured.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>transform</code></td>
 					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
 					<td>Yes</td>
-					<td>Its placement in its parent now, as a 4×4 matrix (its pending one with `capture: false`). minItems: <code>4</code>; maxItems: <code>4</code></td>
+					<td>Its placement in its parent now, as a 4×4 matrix (its pending one with `capture: false`).</td>
+					<td>minItems: <code>4</code>; maxItems: <code>4</code></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reverted</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>Present, and `true`, when joints hold the occurrence to something fixed and put it back: `transform` is where it is.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>With `reverted`: the joint that holds it and what to change instead.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

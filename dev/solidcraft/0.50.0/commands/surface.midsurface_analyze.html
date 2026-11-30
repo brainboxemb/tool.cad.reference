@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="surface.midsurface_analyze">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Propose the mid-surface pairs of a thin-walled solid, without changing the design: each pair of faces that face each other across material, with its thickness, area, aspect, confidence and notes; every other face with the reason it is in no pair (a rim of a wall is accounted for); the wall thicknesses found, with a limit suggested for each; and what building the confident pairs would leave out.">
-	<meta itemprop="wordCount" content="2325">
+	<meta itemprop="wordCount" content="2318">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="surface.midsurface_analyze">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Propose the mid-surface pairs of a thin-walled solid, without changing the design: each pair of faces that face each other across material, with its thickness, area, aspect, confidence and notes; every other face with the reason it is in no pair (a rim of a wall is accounted for); the wall thicknesses found, with a limit suggested for each; and what building the confident pairs would leave out.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -421,6 +422,7 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The solid, by name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>max_thickness</code></td>
@@ -428,12 +430,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The thickest wall to pair across. Default: the suggestion from a first look at the body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>min_aspect</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Walls whose span is less than this many times their thickness need a decision. Default: 5. default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
+					<td>Walls whose span is less than this many times their thickness need a decision. Default: 5.</td>
+					<td>default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>min_thickness</code></td>
@@ -441,6 +445,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The thinnest wall to pair across. Default: 0.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -552,7 +557,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -561,6 +567,7 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The body analysed.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>clusters</code></td>
@@ -568,6 +575,7 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The wall thicknesses found, thinnest first.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>completeness</code></td>
@@ -575,6 +583,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>What building the confident pairs would cover.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>leftovers</code></td>
@@ -582,18 +591,21 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The faces in no pair, each with its reason; rims (the thin ends of paired walls) among them are accounted for by their pairs.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>max_thickness</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The thickness limit the analysis used: the thickest wall it pairs across, mm (the given `max_thickness` or the suggestion), not a measured thickness (see `pairs`). format: <code>&quot;double&quot;</code></td>
+					<td>The thickness limit the analysis used: the thickest wall it pairs across, mm (the given `max_thickness` or the suggestion), not a measured thickness (see `pairs`).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>min_thickness</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The thickness limit the analysis used: the thinnest wall it pairs across, mm. format: <code>&quot;double&quot;</code></td>
+					<td>The thickness limit the analysis used: the thinnest wall it pairs across, mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>pairs</code></td>
@@ -601,18 +613,21 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The pairs, in the order `rim` leftovers refer to.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -645,7 +660,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -653,37 +669,43 @@ Input JSON Schema
 					<td><code>area</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The pairs&rsquo; total area, mm². format: <code>&quot;double&quot;</code></td>
+					<td>The pairs&rsquo; total area, mm².</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>pairs</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many pairs. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many pairs.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>suggested_limit</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>A `max_thickness` that takes this wall thickness and thinner ones, and no thicker one. format: <code>&quot;double&quot;</code></td>
+					<td>A `max_thickness` that takes this wall thickness and thinner ones, and no thicker one.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>thickness</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The thickness, mm (the thinnest in the cluster). format: <code>&quot;double&quot;</code></td>
+					<td>The thickness, mm (the thinnest in the cluster).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>up_to</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The thickest in the cluster, mm. format: <code>&quot;double&quot;</code></td>
+					<td>The thickest in the cluster, mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -696,7 +718,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -704,19 +727,22 @@ Input JSON Schema
 					<td><code>faces</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many faces the body has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many faces the body has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>paired</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Faces in the confident pairs. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Faces in the confident pairs.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>rims</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Faces that are the thin ends of those walls. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Faces that are the thin ends of those walls.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>uncovered</code></td>
@@ -724,12 +750,14 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>Every other face, with its reason: nothing is left out silently.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -742,7 +770,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -750,31 +779,36 @@ Input JSON Schema
 					<td><code>face</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The face&rsquo;s index in the body. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The face&rsquo;s index in the body.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>reason</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`rim` (the thin end of a paired wall: accounted for), `not_plane_or_cylinder`, `out_of_range` (a face looks back, `gap` mm away, past `max_thickness`), `too_thin` (a face looks back nearer than `min_thickness`), `no_overlap` (a face looks back within the limits but the two do not overlap), or `no_facing_face`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>gap</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>For `out_of_range`, `too_thin` and `no_overlap`: how far away the facing face is, mm. format: <code>&quot;double&quot;</code></td>
+					<td>For `out_of_range`, `too_thin` and `no_overlap`: how far away the facing face is, mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>pairs</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>No</td>
 					<td>For `rim`: the pairs (indices into `pairs`) whose walls hold it.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -787,7 +821,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -795,67 +830,78 @@ Input JSON Schema
 					<td><code>area</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The sheet&rsquo;s area before its joints are made, mm². format: <code>&quot;double&quot;</code></td>
+					<td>The sheet&rsquo;s area before its joints are made, mm².</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>aspect</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The square root of the area over the thickness: below `min_aspect`, not shell-like. format: <code>&quot;double&quot;</code></td>
+					<td>The square root of the area over the thickness: below `min_aspect`, not shell-like.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>confidence</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`high` (built by default) or `review` (needs a decision: see `notes`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>coverage</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The share of the smaller face the other covers, 0 to 1. format: <code>&quot;double&quot;</code></td>
+					<td>The share of the smaller face the other covers, 0 to 1.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>faces</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
-					<td>The two faces&rsquo; indices in the body. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>The two faces&rsquo; indices in the body.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>filled_over</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>Openings that do not go straight through (in one face only, a boss&rsquo;s foot or a pocket; or closed or narrowing between the faces, a counterbored bore) the sheet is filled over, mm². format: <code>&quot;double&quot;</code></td>
+					<td>Openings that do not go straight through (in one face only, a boss&rsquo;s foot or a pocket; or closed or narrowing between the faces, a counterbored bore) the sheet is filled over, mm².</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>notes</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Why the pair needs a decision, in words.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>points</code></td>
 					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
 					<td>Yes</td>
-					<td>A point inside each face: what `pairs` takes to build this pair. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>A point inside each face: what `pairs` takes to build this pair.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>round</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether the wall is round (two coaxial cylinders).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>thickness</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The wall&rsquo;s thickness, mm. format: <code>&quot;double&quot;</code></td>
+					<td>The wall&rsquo;s thickness, mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -868,7 +914,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -876,19 +923,22 @@ Input JSON Schema
 					<td><code>face</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The face&rsquo;s index in the body. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The face&rsquo;s index in the body.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>why</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Why, in words.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

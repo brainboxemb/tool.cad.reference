@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>component.insert_design – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
-Field Type Required here Description / constraints angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. document string No The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file. minLength: 1; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name. default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. path string No The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types Input JSON Schema type ComponentRef number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.49.0/commands/component.insert_design.html" itemprop="url" />
+Field Type Required here Description Constraints angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. document string No The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file. minLength: 1; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name. default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. path string No The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types Input JSON Schema type ComponentRef number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.49.0/commands/component.insert_design.html" itemprop="url" />
 
 <meta property="og:title" content="component.insert_design">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -38,6 +39,7 @@ Input JSON Schema
 
 					No
 					The turn about `axis`: radians (a number) or an angle expression such as &ldquo;90 deg&rdquo;. Default: 0. Not with `matrix` or `to_matrix`.
+					
 			
 			
 					axis
@@ -45,6 +47,7 @@ Input JSON Schema
 
 					No
 					The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`.
+					
 			
 			
 					configuration
@@ -52,12 +55,14 @@ Input JSON Schema
  | null
 					No
 					Source configuration row, by name or stable id. Omitted or null follows the source&rsquo;s saved state. The link stores the resolved id, so renaming the row keeps the selection.
+					
 			
 			
 					document
 					string
 					No
-					The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file. minLength: 1; pattern: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;
+					The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file.
+					minLength: 1; pattern: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;
 			
 			
 					matrix
@@ -65,12 +70,14 @@ Input JSON Schema
 
 					No
 					A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`.
+					
 			
 			
 					name
 					string | null
 					No
-					The component&rsquo;s name. Default: the design&rsquo;s name. default: null
+					The component&rsquo;s name. Default: the design&rsquo;s name.
+					default: null
 			
 			
 					origin
@@ -78,6 +85,7 @@ Input JSON Schema
 
 					No
 					The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`.
+					
 			
 			
 					parent
@@ -85,18 +93,21 @@ Input JSON Schema
 
 					No
 					The component to put it in, by id or name. Default: the active one.
+					
 			
 			
 					path
 					string
 					No
-					The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;
+					The design (`.sc`) to link, by file path.
+					maxLength: 4095; pattern: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;
 			
 			
 					reuse
 					boolean | null
 					No
-					Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null
+					Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false.
+					default: null
 			
 			
 					to_matrix
@@ -104,6 +115,7 @@ Input JSON Schema
 
 					No
 					Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`.
+					
 			
 			
 					tolerance
@@ -111,6 +123,7 @@ Input JSON Schema
  | null
 					No
 					With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3).
+					
 			
 			
 					translate
@@ -118,6 +131,7 @@ Input JSON Schema
  | null
 					No
 					Where to place it, in mm from the parent&rsquo;s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`.
+					
 			
 	
 
@@ -156,15 +170,15 @@ Referenced types
 
 	<meta itemprop="name" content="component.insert_design">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
-Field Type Required here Description / constraints angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. document string No The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file. minLength: 1; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name. default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. path string No The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types Input JSON Schema type ComponentRef number \| string">
-	<meta itemprop="wordCount" content="2902">
+Field Type Required here Description Constraints angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. document string No The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file. minLength: 1; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name. default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. path string No The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types Input JSON Schema type ComponentRef number \| string">
+	<meta itemprop="wordCount" content="2900">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="component.insert_design">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
-Field Type Required here Description / constraints angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. document string No The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file. minLength: 1; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name. default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. path string No The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types Input JSON Schema type ComponentRef number \| string">
+Field Type Required here Description Constraints angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. document string No The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file. minLength: 1; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name. default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. path string No The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types Input JSON Schema type ComponentRef number \| string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -531,7 +545,8 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -541,6 +556,7 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
 </td>
 					<td>No</td>
 					<td>The turn about `axis`: radians (a number) or an angle expression such as &ldquo;90 deg&rdquo;. Default: 0. Not with `matrix` or `to_matrix`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>axis</code></td>
@@ -548,6 +564,7 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
 </td>
 					<td>No</td>
 					<td>The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>configuration</code></td>
@@ -555,12 +572,14 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
  | <code>null</code></td>
 					<td>No</td>
 					<td>Source configuration row, by name or stable id. Omitted or null follows the source&rsquo;s saved state. The link stores the resolved id, so renaming the row keeps the selection.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>document</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file. minLength: <code>1</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>The design itself, as its JSON: a design open in the session that has no file yet. Its bodies come in as they are, and the link names no file.</td>
+					<td>minLength: <code>1</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>matrix</code></td>
@@ -568,12 +587,14 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
 </td>
 					<td>No</td>
 					<td>A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The component&rsquo;s name. Default: the design&rsquo;s name. default: <code>null</code></td>
+					<td>The component&rsquo;s name. Default: the design&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>origin</code></td>
@@ -581,6 +602,7 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
 </td>
 					<td>No</td>
 					<td>The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>parent</code></td>
@@ -588,18 +610,21 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
 </td>
 					<td>No</td>
 					<td>The component to put it in, by id or name. Default: the active one.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>The design (`.sc`) to link, by file path. maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>The design (`.sc`) to link, by file path.</td>
+					<td>maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>reuse</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: <code>null</code></td>
+					<td>Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>to_matrix</code></td>
@@ -607,6 +632,7 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
 </td>
 					<td>No</td>
 					<td>Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
@@ -614,6 +640,7 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>translate</code></td>
@@ -621,6 +648,7 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
  | <code>null</code></td>
 					<td>No</td>
 					<td>Where to place it, in mm from the parent&rsquo;s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1229,7 +1257,8 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1238,12 +1267,14 @@ Field Type Required here Description / constraints angle MoveAngle No The turn a
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

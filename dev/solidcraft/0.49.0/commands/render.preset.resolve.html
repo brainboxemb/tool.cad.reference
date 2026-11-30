@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="render.preset.resolve">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Fit a native studio to the visible product: its HDR environment, a ground, its light rig when it has one, and its exposure. `render.preset.resolve` reports what would be saved, without changing the design. `render.preset.apply` saves it, in one undo step, after that review. The camera, the output size, sampling, optical bindings and the design itself are kept. Needs a build with the bundled render library.">
-	<meta itemprop="wordCount" content="1366">
+	<meta itemprop="wordCount" content="1364">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="render.preset.resolve">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Fit a native studio to the visible product: its HDR environment, a ground, its light rig when it has one, and its exposure. `render.preset.resolve` reports what would be saved, without changing the design. `render.preset.apply` saves it, in one undo step, after that review. The camera, the output size, sampling, optical bindings and the design itself are kept. Needs a build with the bundled render library.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -408,7 +408,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -417,36 +418,42 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The native studio: `NATIVE-STUDIO-` and its number, as `render.library.list` with `kind: native_scenes` gives it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The render setup to fit it into, saved or new.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>expected_revision</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>The design&rsquo;s revision when the caller resolved the studio, as `render.preset.resolve` gives it. If the design changed since, the call is refused: resolve it again. Apply needs it; resolve takes it to check the same way. Default: no check. default: <code>null</code>; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The design&rsquo;s revision when the caller resolved the studio, as `render.preset.resolve` gives it. If the design changed since, the call is refused: resolve it again. Apply needs it; resolve takes it to check the same way. Default: no check.</td>
+					<td>default: <code>null</code>; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>replace_lighting_and_environment</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Apply only: agree that the studio replaces the setup&rsquo;s lighting, environment and exposure. Apply refuses without it. default: <code>false</code></td>
+					<td>Apply only: agree that the studio replaces the setup&rsquo;s lighting, environment and exposure. Apply refuses without it.</td>
+					<td>default: <code>false</code></td>
 			</tr>
 			<tr>
 					<td><code>replace_stage</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Apply only: agree that the studio replaces a stage the setup already has. Apply refuses without it when the resolved studio says `requires_stage_consent`. default: <code>false</code></td>
+					<td>Apply only: agree that the studio replaces a stage the setup already has. Apply refuses without it when the resolved studio says `requires_stage_consent`.</td>
+					<td>default: <code>false</code></td>
 			</tr>
 			<tr>
 					<td><code>set</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
-					<td>Changes to the setup before the studio is fitted, as `render.settings.set` takes them: at most 15 of the setup&rsquo;s fields. The setup they make must render with the CPU or GPU path tracer. Default: none. default: <code>{}</code></td>
+					<td>Changes to the setup before the studio is fitted, as `render.settings.set` takes them: at most 15 of the setup&rsquo;s fields. The setup they make must render with the CPU or GPU path tracer. Default: none.</td>
+					<td>default: <code>{}</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -556,7 +563,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -565,108 +573,126 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the product&rsquo;s clearance from the stage and lights is checked.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>document_changed</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether the design changed: always false for resolve; for apply, false when the setup already was the studio.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>executor</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`cpu-raytrace` or `gpu-path`, matching the selected setup executor.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>id</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The native studio.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>limitations</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The studio&rsquo;s limits, in sentences.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The render setup.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>preserves</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What it keeps.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>replaces</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What the studio replaces in the setup.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>requires_lighting_consent</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Always true: applying needs `replace_lighting_and_environment`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>requires_stage_consent</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether applying needs `replace_stage`: the setup has a stage, or the patch gives one.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>resource_sha256</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The SHA-256 of the studio&rsquo;s HDR environment.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>revision</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The design&rsquo;s revision the studio was fitted at: give it to `render.preset.apply` as `expected_revision`. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The design&rsquo;s revision the studio was fitted at: give it to `render.preset.apply` as `expected_revision`.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>rig_projection</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>How the studio&rsquo;s light rig was fitted, as `render.library.studio.prepare` reports it; `null` for a studio without a rig.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>setup</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>The setup with the studio fitted, as the render settings commands give it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>source</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>The native studio&rsquo;s recipe, as `render.library.describe` gives it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>status</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Always `resolved_native_projection`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

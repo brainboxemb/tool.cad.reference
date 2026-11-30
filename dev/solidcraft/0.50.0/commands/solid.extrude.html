@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>solid.extrude – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Extrude sketch profiles (or a planar body face) into a solid.
-Field Type Required here Description / constraints body string | null No With `face`, among placed instances: the body whose placement `face` is read in (read by the engine’s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. convention ExtrudeConvention No How a symmetric distance is read. Default: total_distance. curves StringList | null No With `thin`: the curves the wall follows. Default: every drawn curve of the sketch. direction Direction | null No Which way to extrude. Default: positive. distance LengthExpr | null No How far: the length one way; with `direction: symmetric`, the total thickness (per side with `convention: legacy_per_side`); with `distance2`, the first side’s length. Required unless `through_all` or `to` is given. distance2 LengthExpr | null No Two Sides: a second distance on the side `direction` leaves free; the first side may be `through_all` or `to`. With `direction: negative` the first side goes against the normal and `distance2` along it. A negative distance only turns its own side over. exact_regions boolean | null No Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face’s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: null extent ExtentKeyword | null No `“through_all”`, the same as `through_all: true`. face Point3 No A point on a planar body face to extrude instead of a sketch profile. face_body string | null No The body whose face to use, where faces of several bodies meet at `face` (or `faces`). default: null faces Faces No Several coplanar faces of one body to extrude together, by a point on each. Not with `face`, `sketch` or `profiles`. fixed boolean | null No With `face` or `faces`: start on the face’s plane as a fixed plane, which won’t follow later changes to the face (for a face whose history can’t keep an attachment, such as a converted mesh’s). default: null from Point3 No Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. name string | null No The feature’s name in the timeline. default: null operation ExtrudeOperation | null No How the extrusion combines with existing bodies. Default: new. participants StringList | null No The bodies taking part; overrides the default scope. profiles Profiles No Which of the sketch’s profiles to extrude. Default: all of them. Ignored when `face` is given; not allowed with `thin`. side ThinSide | null No With `thin`: which side of the curves the wall lies on. Default: center. sketch IdOrName No The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when `face` is given. start_offset LengthExpr | null No Start this far from the sketch plane, along its normal. symmetric_offset boolean | null No When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: null taper AngleExpr | null No Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). targets StringList | null No The bodies a join, cut or intersect works on. Default for a join from a body’s face: that body. thickness LengthExpr | null No With `thin`: the wall’s thickness. thickness2 LengthExpr | null No With `thin` and `side: two_sides`: the thickness outside. thin boolean No A thin wall along sketch curves instead of solid profiles. through_all boolean | null No Extrude through everything in the way. default: null to Point3 No Extrude up to this face, vertex or point (To Object). to_body_apart boolean No On a Join To Object, leave the body the `to` pick is on as its own body, so the join changes only the bodies in `targets`. Needs a Join with `to`. Default: a call that names its targets leaves that body apart; a call that names none takes it too. to_offset LengthExpr | null No How far past `to` to go. touching Touching | null No What a join makes of pieces that share no face. Default: separate. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: curves anyOf 1 — StringList anyOf 2 — null Structure: direction anyOf 1 — Direction anyOf 2 — null Structure: distance anyOf 1 — LengthExpr anyOf 2 — null Structure: distance2 anyOf 1 — LengthExpr anyOf 2 — null Structure: extent anyOf 1 — ExtentKeyword anyOf 2 — null Structure: operation anyOf 1 — ExtrudeOperation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: side anyOf 1 — ThinSide anyOf 2 — null Structure: start_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: taper anyOf 1 — AngleExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: thickness anyOf 1 — LengthExpr anyOf 2 — null Structure: thickness2 anyOf 1 — LengthExpr anyOf 2 — null Structure: to_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: touching anyOf 1 — Touching anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.50.0/commands/solid.extrude.html" itemprop="url" />
+Field Type Required here Description Constraints body string | null No With `face`, among placed instances: the body whose placement `face` is read in (read by the engine’s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. convention ExtrudeConvention No How a symmetric distance is read. Default: total_distance. curves StringList | null No With `thin`: the curves the wall follows. Default: every drawn curve of the sketch. direction Direction | null No Which way to extrude. Default: positive. distance LengthExpr | null No How far: the length one way; with `direction: symmetric`, the total thickness (per side with `convention: legacy_per_side`); with `distance2`, the first side’s length. Required unless `through_all` or `to` is given. distance2 LengthExpr | null No Two Sides: a second distance on the side `direction` leaves free; the first side may be `through_all` or `to`. With `direction: negative` the first side goes against the normal and `distance2` along it. A negative distance only turns its own side over. exact_regions boolean | null No Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face’s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: null extent ExtentKeyword | null No `“through_all”`, the same as `through_all: true`. face Point3 No A point on a planar body face to extrude instead of a sketch profile. face_body string | null No The body whose face to use, where faces of several bodies meet at `face` (or `faces`). default: null faces Faces No Several coplanar faces of one body to extrude together, by a point on each. Not with `face`, `sketch` or `profiles`. fixed boolean | null No With `face` or `faces`: start on the face’s plane as a fixed plane, which won’t follow later changes to the face (for a face whose history can’t keep an attachment, such as a converted mesh’s). default: null from Point3 No Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. name string | null No The feature’s name in the timeline. default: null operation ExtrudeOperation | null No How the extrusion combines with existing bodies. Default: new. participants StringList | null No The bodies taking part; overrides the default scope. profiles Profiles No Which of the sketch’s profiles to extrude. Default: all of them. Ignored when `face` is given; not allowed with `thin`. side ThinSide | null No With `thin`: which side of the curves the wall lies on. Default: center. sketch IdOrName No The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when `face` is given. start_offset LengthExpr | null No Start this far from the sketch plane, along its normal. symmetric_offset boolean | null No When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: null taper AngleExpr | null No Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). targets StringList | null No The bodies a join, cut or intersect works on. Default for a join from a body’s face: that body. thickness LengthExpr | null No With `thin`: the wall’s thickness. thickness2 LengthExpr | null No With `thin` and `side: two_sides`: the thickness outside. thin boolean No A thin wall along sketch curves instead of solid profiles. through_all boolean | null No Extrude through everything in the way. default: null to Point3 No Extrude up to this face, vertex or point (To Object). to_body_apart boolean No On a Join To Object, leave the body the `to` pick is on as its own body, so the join changes only the bodies in `targets`. Needs a Join with `to`. Default: a call that names its targets leaves that body apart; a call that names none takes it too. to_offset LengthExpr | null No How far past `to` to go. touching Touching | null No What a join makes of pieces that share no face. Default: separate. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: curves anyOf 1 — StringList anyOf 2 — null Structure: direction anyOf 1 — Direction anyOf 2 — null Structure: distance anyOf 1 — LengthExpr anyOf 2 — null Structure: distance2 anyOf 1 — LengthExpr anyOf 2 — null Structure: extent anyOf 1 — ExtentKeyword anyOf 2 — null Structure: operation anyOf 1 — ExtrudeOperation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: side anyOf 1 — ThinSide anyOf 2 — null Structure: start_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: taper anyOf 1 — AngleExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: thickness anyOf 1 — LengthExpr anyOf 2 — null Structure: thickness2 anyOf 1 — LengthExpr anyOf 2 — null Structure: to_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: touching anyOf 1 — Touching anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.50.0/commands/solid.extrude.html" itemprop="url" />
 
 <meta property="og:title" content="solid.extrude">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -36,13 +37,15 @@ Input JSON Schema
 					body
 					string | null
 					No
-					With `face`, among placed instances: the body whose placement `face` is read in (read by the engine&rsquo;s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: null
+					With `face`, among placed instances: the body whose placement `face` is read in (read by the engine&rsquo;s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point.
+					default: null
 			
 			
 					body_name
 					string | null
 					No
-					The new body&rsquo;s name. default: null
+					The new body&rsquo;s name.
+					default: null
 			
 			
 					body_names
@@ -50,6 +53,7 @@ Input JSON Schema
  | null
 					No
 					Names for the new bodies, in order.
+					
 			
 			
 					convention
@@ -57,6 +61,7 @@ Input JSON Schema
 
 					No
 					How a symmetric distance is read. Default: total_distance.
+					
 			
 			
 					curves
@@ -64,6 +69,7 @@ Input JSON Schema
  | null
 					No
 					With `thin`: the curves the wall follows. Default: every drawn curve of the sketch.
+					
 			
 			
 					direction
@@ -71,6 +77,7 @@ Input JSON Schema
  | null
 					No
 					Which way to extrude. Default: positive.
+					
 			
 			
 					distance
@@ -78,6 +85,7 @@ Input JSON Schema
  | null
 					No
 					How far: the length one way; with `direction: symmetric`, the total thickness (per side with `convention: legacy_per_side`); with `distance2`, the first side&rsquo;s length. Required unless `through_all` or `to` is given.
+					
 			
 			
 					distance2
@@ -85,12 +93,14 @@ Input JSON Schema
  | null
 					No
 					Two Sides: a second distance on the side `direction` leaves free; the first side may be `through_all` or `to`. With `direction: negative` the first side goes against the normal and `distance2` along it. A negative distance only turns its own side over.
+					
 			
 			
 					exact_regions
 					boolean | null
 					No
-					Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face&rsquo;s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: null
+					Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face&rsquo;s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick.
+					default: null
 			
 			
 					extent
@@ -98,6 +108,7 @@ Input JSON Schema
  | null
 					No
 					`&ldquo;through_all&rdquo;`, the same as `through_all: true`.
+					
 			
 			
 					face
@@ -105,12 +116,14 @@ Input JSON Schema
 
 					No
 					A point on a planar body face to extrude instead of a sketch profile.
+					
 			
 			
 					face_body
 					string | null
 					No
-					The body whose face to use, where faces of several bodies meet at `face` (or `faces`). default: null
+					The body whose face to use, where faces of several bodies meet at `face` (or `faces`).
+					default: null
 			
 			
 					faces
@@ -118,12 +131,14 @@ Input JSON Schema
 
 					No
 					Several coplanar faces of one body to extrude together, by a point on each. Not with `face`, `sketch` or `profiles`.
+					
 			
 			
 					fixed
 					boolean | null
 					No
-					With `face` or `faces`: start on the face&rsquo;s plane as a fixed plane, which won&rsquo;t follow later changes to the face (for a face whose history can&rsquo;t keep an attachment, such as a converted mesh&rsquo;s). default: null
+					With `face` or `faces`: start on the face&rsquo;s plane as a fixed plane, which won&rsquo;t follow later changes to the face (for a face whose history can&rsquo;t keep an attachment, such as a converted mesh&rsquo;s).
+					default: null
 			
 			
 					from
@@ -131,12 +146,14 @@ Input JSON Schema
 
 					No
 					Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion.
+					
 			
 			
 					name
 					string | null
 					No
-					The feature&rsquo;s name in the timeline. default: null
+					The feature&rsquo;s name in the timeline.
+					default: null
 			
 			
 					operation
@@ -144,6 +161,7 @@ Input JSON Schema
  | null
 					No
 					How the extrusion combines with existing bodies. Default: new.
+					
 			
 			
 					participants
@@ -151,6 +169,7 @@ Input JSON Schema
  | null
 					No
 					The bodies taking part; overrides the default scope.
+					
 			
 			
 					profiles
@@ -158,6 +177,7 @@ Input JSON Schema
 
 					No
 					Which of the sketch&rsquo;s profiles to extrude. Default: all of them. Ignored when `face` is given; not allowed with `thin`.
+					
 			
 			
 					side
@@ -165,6 +185,7 @@ Input JSON Schema
  | null
 					No
 					With `thin`: which side of the curves the wall lies on. Default: center.
+					
 			
 			
 					sketch
@@ -172,6 +193,7 @@ Input JSON Schema
 
 					No
 					The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when `face` is given.
+					
 			
 			
 					start_offset
@@ -179,12 +201,14 @@ Input JSON Schema
  | null
 					No
 					Start this far from the sketch plane, along its normal.
+					
 			
 			
 					symmetric_offset
 					boolean | null
 					No
-					When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: null
+					When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides.
+					default: null
 			
 			
 					taper
@@ -192,6 +216,7 @@ Input JSON Schema
  | null
 					No
 					Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller).
+					
 			
 			
 					targets
@@ -199,6 +224,7 @@ Input JSON Schema
  | null
 					No
 					The bodies a join, cut or intersect works on. Default for a join from a body&rsquo;s face: that body.
+					
 			
 			
 					thickness
@@ -206,6 +232,7 @@ Input JSON Schema
  | null
 					No
 					With `thin`: the wall&rsquo;s thickness.
+					
 			
 			
 					thickness2
@@ -213,18 +240,21 @@ Input JSON Schema
  | null
 					No
 					With `thin` and `side: two_sides`: the thickness outside.
+					
 			
 			
 					thin
 					boolean
 					No
 					A thin wall along sketch curves instead of solid profiles.
+					
 			
 			
 					through_all
 					boolean | null
 					No
-					Extrude through everything in the way. default: null
+					Extrude through everything in the way.
+					default: null
 			
 			
 					to
@@ -232,12 +262,14 @@ Input JSON Schema
 
 					No
 					Extrude up to this face, vertex or point (To Object).
+					
 			
 			
 					to_body_apart
 					boolean
 					No
 					On a Join To Object, leave the body the `to` pick is on as its own body, so the join changes only the bodies in `targets`. Needs a Join with `to`. Default: a call that names its targets leaves that body apart; a call that names none takes it too.
+					
 			
 			
 					to_offset
@@ -245,6 +277,7 @@ Input JSON Schema
  | null
 					No
 					How far past `to` to go.
+					
 			
 			
 					touching
@@ -252,6 +285,7 @@ Input JSON Schema
  | null
 					No
 					What a join makes of pieces that share no face. Default: separate.
+					
 			
 	
 
@@ -368,15 +402,15 @@ Referenced types
 
 	<meta itemprop="name" content="solid.extrude">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Extrude sketch profiles (or a planar body face) into a solid.
-Field Type Required here Description / constraints body string | null No With `face`, among placed instances: the body whose placement `face` is read in (read by the engine’s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. convention ExtrudeConvention No How a symmetric distance is read. Default: total_distance. curves StringList | null No With `thin`: the curves the wall follows. Default: every drawn curve of the sketch. direction Direction | null No Which way to extrude. Default: positive. distance LengthExpr | null No How far: the length one way; with `direction: symmetric`, the total thickness (per side with `convention: legacy_per_side`); with `distance2`, the first side’s length. Required unless `through_all` or `to` is given. distance2 LengthExpr | null No Two Sides: a second distance on the side `direction` leaves free; the first side may be `through_all` or `to`. With `direction: negative` the first side goes against the normal and `distance2` along it. A negative distance only turns its own side over. exact_regions boolean | null No Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face’s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: null extent ExtentKeyword | null No `“through_all”`, the same as `through_all: true`. face Point3 No A point on a planar body face to extrude instead of a sketch profile. face_body string | null No The body whose face to use, where faces of several bodies meet at `face` (or `faces`). default: null faces Faces No Several coplanar faces of one body to extrude together, by a point on each. Not with `face`, `sketch` or `profiles`. fixed boolean | null No With `face` or `faces`: start on the face’s plane as a fixed plane, which won’t follow later changes to the face (for a face whose history can’t keep an attachment, such as a converted mesh’s). default: null from Point3 No Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. name string | null No The feature’s name in the timeline. default: null operation ExtrudeOperation | null No How the extrusion combines with existing bodies. Default: new. participants StringList | null No The bodies taking part; overrides the default scope. profiles Profiles No Which of the sketch’s profiles to extrude. Default: all of them. Ignored when `face` is given; not allowed with `thin`. side ThinSide | null No With `thin`: which side of the curves the wall lies on. Default: center. sketch IdOrName No The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when `face` is given. start_offset LengthExpr | null No Start this far from the sketch plane, along its normal. symmetric_offset boolean | null No When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: null taper AngleExpr | null No Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). targets StringList | null No The bodies a join, cut or intersect works on. Default for a join from a body’s face: that body. thickness LengthExpr | null No With `thin`: the wall’s thickness. thickness2 LengthExpr | null No With `thin` and `side: two_sides`: the thickness outside. thin boolean No A thin wall along sketch curves instead of solid profiles. through_all boolean | null No Extrude through everything in the way. default: null to Point3 No Extrude up to this face, vertex or point (To Object). to_body_apart boolean No On a Join To Object, leave the body the `to` pick is on as its own body, so the join changes only the bodies in `targets`. Needs a Join with `to`. Default: a call that names its targets leaves that body apart; a call that names none takes it too. to_offset LengthExpr | null No How far past `to` to go. touching Touching | null No What a join makes of pieces that share no face. Default: separate. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: curves anyOf 1 — StringList anyOf 2 — null Structure: direction anyOf 1 — Direction anyOf 2 — null Structure: distance anyOf 1 — LengthExpr anyOf 2 — null Structure: distance2 anyOf 1 — LengthExpr anyOf 2 — null Structure: extent anyOf 1 — ExtentKeyword anyOf 2 — null Structure: operation anyOf 1 — ExtrudeOperation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: side anyOf 1 — ThinSide anyOf 2 — null Structure: start_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: taper anyOf 1 — AngleExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: thickness anyOf 1 — LengthExpr anyOf 2 — null Structure: thickness2 anyOf 1 — LengthExpr anyOf 2 — null Structure: to_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: touching anyOf 1 — Touching anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
-	<meta itemprop="wordCount" content="6025">
+Field Type Required here Description Constraints body string | null No With `face`, among placed instances: the body whose placement `face` is read in (read by the engine’s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. convention ExtrudeConvention No How a symmetric distance is read. Default: total_distance. curves StringList | null No With `thin`: the curves the wall follows. Default: every drawn curve of the sketch. direction Direction | null No Which way to extrude. Default: positive. distance LengthExpr | null No How far: the length one way; with `direction: symmetric`, the total thickness (per side with `convention: legacy_per_side`); with `distance2`, the first side’s length. Required unless `through_all` or `to` is given. distance2 LengthExpr | null No Two Sides: a second distance on the side `direction` leaves free; the first side may be `through_all` or `to`. With `direction: negative` the first side goes against the normal and `distance2` along it. A negative distance only turns its own side over. exact_regions boolean | null No Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face’s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: null extent ExtentKeyword | null No `“through_all”`, the same as `through_all: true`. face Point3 No A point on a planar body face to extrude instead of a sketch profile. face_body string | null No The body whose face to use, where faces of several bodies meet at `face` (or `faces`). default: null faces Faces No Several coplanar faces of one body to extrude together, by a point on each. Not with `face`, `sketch` or `profiles`. fixed boolean | null No With `face` or `faces`: start on the face’s plane as a fixed plane, which won’t follow later changes to the face (for a face whose history can’t keep an attachment, such as a converted mesh’s). default: null from Point3 No Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. name string | null No The feature’s name in the timeline. default: null operation ExtrudeOperation | null No How the extrusion combines with existing bodies. Default: new. participants StringList | null No The bodies taking part; overrides the default scope. profiles Profiles No Which of the sketch’s profiles to extrude. Default: all of them. Ignored when `face` is given; not allowed with `thin`. side ThinSide | null No With `thin`: which side of the curves the wall lies on. Default: center. sketch IdOrName No The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when `face` is given. start_offset LengthExpr | null No Start this far from the sketch plane, along its normal. symmetric_offset boolean | null No When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: null taper AngleExpr | null No Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). targets StringList | null No The bodies a join, cut or intersect works on. Default for a join from a body’s face: that body. thickness LengthExpr | null No With `thin`: the wall’s thickness. thickness2 LengthExpr | null No With `thin` and `side: two_sides`: the thickness outside. thin boolean No A thin wall along sketch curves instead of solid profiles. through_all boolean | null No Extrude through everything in the way. default: null to Point3 No Extrude up to this face, vertex or point (To Object). to_body_apart boolean No On a Join To Object, leave the body the `to` pick is on as its own body, so the join changes only the bodies in `targets`. Needs a Join with `to`. Default: a call that names its targets leaves that body apart; a call that names none takes it too. to_offset LengthExpr | null No How far past `to` to go. touching Touching | null No What a join makes of pieces that share no face. Default: separate. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: curves anyOf 1 — StringList anyOf 2 — null Structure: direction anyOf 1 — Direction anyOf 2 — null Structure: distance anyOf 1 — LengthExpr anyOf 2 — null Structure: distance2 anyOf 1 — LengthExpr anyOf 2 — null Structure: extent anyOf 1 — ExtentKeyword anyOf 2 — null Structure: operation anyOf 1 — ExtrudeOperation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: side anyOf 1 — ThinSide anyOf 2 — null Structure: start_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: taper anyOf 1 — AngleExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: thickness anyOf 1 — LengthExpr anyOf 2 — null Structure: thickness2 anyOf 1 — LengthExpr anyOf 2 — null Structure: to_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: touching anyOf 1 — Touching anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
+	<meta itemprop="wordCount" content="6021">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="solid.extrude">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Extrude sketch profiles (or a planar body face) into a solid.
-Field Type Required here Description / constraints body string | null No With `face`, among placed instances: the body whose placement `face` is read in (read by the engine’s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. convention ExtrudeConvention No How a symmetric distance is read. Default: total_distance. curves StringList | null No With `thin`: the curves the wall follows. Default: every drawn curve of the sketch. direction Direction | null No Which way to extrude. Default: positive. distance LengthExpr | null No How far: the length one way; with `direction: symmetric`, the total thickness (per side with `convention: legacy_per_side`); with `distance2`, the first side’s length. Required unless `through_all` or `to` is given. distance2 LengthExpr | null No Two Sides: a second distance on the side `direction` leaves free; the first side may be `through_all` or `to`. With `direction: negative` the first side goes against the normal and `distance2` along it. A negative distance only turns its own side over. exact_regions boolean | null No Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face’s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: null extent ExtentKeyword | null No `“through_all”`, the same as `through_all: true`. face Point3 No A point on a planar body face to extrude instead of a sketch profile. face_body string | null No The body whose face to use, where faces of several bodies meet at `face` (or `faces`). default: null faces Faces No Several coplanar faces of one body to extrude together, by a point on each. Not with `face`, `sketch` or `profiles`. fixed boolean | null No With `face` or `faces`: start on the face’s plane as a fixed plane, which won’t follow later changes to the face (for a face whose history can’t keep an attachment, such as a converted mesh’s). default: null from Point3 No Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. name string | null No The feature’s name in the timeline. default: null operation ExtrudeOperation | null No How the extrusion combines with existing bodies. Default: new. participants StringList | null No The bodies taking part; overrides the default scope. profiles Profiles No Which of the sketch’s profiles to extrude. Default: all of them. Ignored when `face` is given; not allowed with `thin`. side ThinSide | null No With `thin`: which side of the curves the wall lies on. Default: center. sketch IdOrName No The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when `face` is given. start_offset LengthExpr | null No Start this far from the sketch plane, along its normal. symmetric_offset boolean | null No When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: null taper AngleExpr | null No Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). targets StringList | null No The bodies a join, cut or intersect works on. Default for a join from a body’s face: that body. thickness LengthExpr | null No With `thin`: the wall’s thickness. thickness2 LengthExpr | null No With `thin` and `side: two_sides`: the thickness outside. thin boolean No A thin wall along sketch curves instead of solid profiles. through_all boolean | null No Extrude through everything in the way. default: null to Point3 No Extrude up to this face, vertex or point (To Object). to_body_apart boolean No On a Join To Object, leave the body the `to` pick is on as its own body, so the join changes only the bodies in `targets`. Needs a Join with `to`. Default: a call that names its targets leaves that body apart; a call that names none takes it too. to_offset LengthExpr | null No How far past `to` to go. touching Touching | null No What a join makes of pieces that share no face. Default: separate. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: curves anyOf 1 — StringList anyOf 2 — null Structure: direction anyOf 1 — Direction anyOf 2 — null Structure: distance anyOf 1 — LengthExpr anyOf 2 — null Structure: distance2 anyOf 1 — LengthExpr anyOf 2 — null Structure: extent anyOf 1 — ExtentKeyword anyOf 2 — null Structure: operation anyOf 1 — ExtrudeOperation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: side anyOf 1 — ThinSide anyOf 2 — null Structure: start_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: taper anyOf 1 — AngleExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: thickness anyOf 1 — LengthExpr anyOf 2 — null Structure: thickness2 anyOf 1 — LengthExpr anyOf 2 — null Structure: to_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: touching anyOf 1 — Touching anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
+Field Type Required here Description Constraints body string | null No With `face`, among placed instances: the body whose placement `face` is read in (read by the engine’s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. convention ExtrudeConvention No How a symmetric distance is read. Default: total_distance. curves StringList | null No With `thin`: the curves the wall follows. Default: every drawn curve of the sketch. direction Direction | null No Which way to extrude. Default: positive. distance LengthExpr | null No How far: the length one way; with `direction: symmetric`, the total thickness (per side with `convention: legacy_per_side`); with `distance2`, the first side’s length. Required unless `through_all` or `to` is given. distance2 LengthExpr | null No Two Sides: a second distance on the side `direction` leaves free; the first side may be `through_all` or `to`. With `direction: negative` the first side goes against the normal and `distance2` along it. A negative distance only turns its own side over. exact_regions boolean | null No Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face’s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: null extent ExtentKeyword | null No `“through_all”`, the same as `through_all: true`. face Point3 No A point on a planar body face to extrude instead of a sketch profile. face_body string | null No The body whose face to use, where faces of several bodies meet at `face` (or `faces`). default: null faces Faces No Several coplanar faces of one body to extrude together, by a point on each. Not with `face`, `sketch` or `profiles`. fixed boolean | null No With `face` or `faces`: start on the face’s plane as a fixed plane, which won’t follow later changes to the face (for a face whose history can’t keep an attachment, such as a converted mesh’s). default: null from Point3 No Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. name string | null No The feature’s name in the timeline. default: null operation ExtrudeOperation | null No How the extrusion combines with existing bodies. Default: new. participants StringList | null No The bodies taking part; overrides the default scope. profiles Profiles No Which of the sketch’s profiles to extrude. Default: all of them. Ignored when `face` is given; not allowed with `thin`. side ThinSide | null No With `thin`: which side of the curves the wall lies on. Default: center. sketch IdOrName No The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when `face` is given. start_offset LengthExpr | null No Start this far from the sketch plane, along its normal. symmetric_offset boolean | null No When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: null taper AngleExpr | null No Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). targets StringList | null No The bodies a join, cut or intersect works on. Default for a join from a body’s face: that body. thickness LengthExpr | null No With `thin`: the wall’s thickness. thickness2 LengthExpr | null No With `thin` and `side: two_sides`: the thickness outside. thin boolean No A thin wall along sketch curves instead of solid profiles. through_all boolean | null No Extrude through everything in the way. default: null to Point3 No Extrude up to this face, vertex or point (To Object). to_body_apart boolean No On a Join To Object, leave the body the `to` pick is on as its own body, so the join changes only the bodies in `targets`. Needs a Join with `to`. Default: a call that names its targets leaves that body apart; a call that names none takes it too. to_offset LengthExpr | null No How far past `to` to go. touching Touching | null No What a join makes of pieces that share no face. Default: separate. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: curves anyOf 1 — StringList anyOf 2 — null Structure: direction anyOf 1 — Direction anyOf 2 — null Structure: distance anyOf 1 — LengthExpr anyOf 2 — null Structure: distance2 anyOf 1 — LengthExpr anyOf 2 — null Structure: extent anyOf 1 — ExtentKeyword anyOf 2 — null Structure: operation anyOf 1 — ExtrudeOperation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: side anyOf 1 — ThinSide anyOf 2 — null Structure: start_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: taper anyOf 1 — AngleExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: thickness anyOf 1 — LengthExpr anyOf 2 — null Structure: thickness2 anyOf 1 — LengthExpr anyOf 2 — null Structure: to_offset anyOf 1 — LengthExpr anyOf 2 — null Structure: touching anyOf 1 — Touching anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -747,7 +781,8 @@ Field Type Required here Description / constraints body string | null No With `f
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -755,13 +790,15 @@ Field Type Required here Description / constraints body string | null No With `f
 					<td><code>body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>With `face`, among placed instances: the body whose placement `face` is read in (read by the engine&rsquo;s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: <code>null</code></td>
+					<td>With `face`, among placed instances: the body whose placement `face` is read in (read by the engine&rsquo;s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -769,6 +806,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>convention</code></td>
@@ -776,6 +814,7 @@ Field Type Required here Description / constraints body string | null No With `f
 </td>
 					<td>No</td>
 					<td>How a symmetric distance is read. Default: total_distance.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
@@ -783,6 +822,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `thin`: the curves the wall follows. Default: every drawn curve of the sketch.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>direction</code></td>
@@ -790,6 +830,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>Which way to extrude. Default: positive.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>distance</code></td>
@@ -797,6 +838,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>How far: the length one way; with `direction: symmetric`, the total thickness (per side with `convention: legacy_per_side`); with `distance2`, the first side&rsquo;s length. Required unless `through_all` or `to` is given.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>distance2</code></td>
@@ -804,12 +846,14 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>Two Sides: a second distance on the side `direction` leaves free; the first side may be `through_all` or `to`. With `direction: negative` the first side goes against the normal and `distance2` along it. A negative distance only turns its own side over.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>exact_regions</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face&rsquo;s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: <code>null</code></td>
+					<td>Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face&rsquo;s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>extent</code></td>
@@ -817,6 +861,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>`&ldquo;through_all&rdquo;`, the same as `through_all: true`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>face</code></td>
@@ -824,12 +869,14 @@ Field Type Required here Description / constraints body string | null No With `f
 </td>
 					<td>No</td>
 					<td>A point on a planar body face to extrude instead of a sketch profile.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>face_body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The body whose face to use, where faces of several bodies meet at `face` (or `faces`). default: <code>null</code></td>
+					<td>The body whose face to use, where faces of several bodies meet at `face` (or `faces`).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>faces</code></td>
@@ -837,12 +884,14 @@ Field Type Required here Description / constraints body string | null No With `f
 </td>
 					<td>No</td>
 					<td>Several coplanar faces of one body to extrude together, by a point on each. Not with `face`, `sketch` or `profiles`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>fixed</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>With `face` or `faces`: start on the face&rsquo;s plane as a fixed plane, which won&rsquo;t follow later changes to the face (for a face whose history can&rsquo;t keep an attachment, such as a converted mesh&rsquo;s). default: <code>null</code></td>
+					<td>With `face` or `faces`: start on the face&rsquo;s plane as a fixed plane, which won&rsquo;t follow later changes to the face (for a face whose history can&rsquo;t keep an attachment, such as a converted mesh&rsquo;s).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
@@ -850,12 +899,14 @@ Field Type Required here Description / constraints body string | null No With `f
 </td>
 					<td>No</td>
 					<td>Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>operation</code></td>
@@ -863,6 +914,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>How the extrusion combines with existing bodies. Default: new.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -870,6 +922,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part; overrides the default scope.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>profiles</code></td>
@@ -877,6 +930,7 @@ Field Type Required here Description / constraints body string | null No With `f
 </td>
 					<td>No</td>
 					<td>Which of the sketch&rsquo;s profiles to extrude. Default: all of them. Ignored when `face` is given; not allowed with `thin`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>side</code></td>
@@ -884,6 +938,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `thin`: which side of the curves the wall lies on. Default: center.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -891,6 +946,7 @@ Field Type Required here Description / constraints body string | null No With `f
 </td>
 					<td>No</td>
 					<td>The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when `face` is given.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>start_offset</code></td>
@@ -898,12 +954,14 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>Start this far from the sketch plane, along its normal.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>symmetric_offset</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: <code>null</code></td>
+					<td>When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>taper</code></td>
@@ -911,6 +969,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>targets</code></td>
@@ -918,6 +977,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies a join, cut or intersect works on. Default for a join from a body&rsquo;s face: that body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>thickness</code></td>
@@ -925,6 +985,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `thin`: the wall&rsquo;s thickness.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>thickness2</code></td>
@@ -932,18 +993,21 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `thin` and `side: two_sides`: the thickness outside.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>thin</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>A thin wall along sketch curves instead of solid profiles.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>through_all</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Extrude through everything in the way. default: <code>null</code></td>
+					<td>Extrude through everything in the way.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
@@ -951,12 +1015,14 @@ Field Type Required here Description / constraints body string | null No With `f
 </td>
 					<td>No</td>
 					<td>Extrude up to this face, vertex or point (To Object).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to_body_apart</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>On a Join To Object, leave the body the `to` pick is on as its own body, so the join changes only the bodies in `targets`. Needs a Join with `to`. Default: a call that names its targets leaves that body apart; a call that names none takes it too.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to_offset</code></td>
@@ -964,6 +1030,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>How far past `to` to go.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>touching</code></td>
@@ -971,6 +1038,7 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>What a join makes of pieces that share no face. Default: separate.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1967,7 +2035,8 @@ Field Type Required here Description / constraints body string | null No With `f
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1976,54 +2045,63 @@ Field Type Required here Description / constraints body string | null No With `f
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -2031,12 +2109,14 @@ Field Type Required here Description / constraints body string | null No With `f
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -2076,7 +2156,8 @@ Field Type Required here Description / constraints body string | null No With `f
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -2086,24 +2167,28 @@ Field Type Required here Description / constraints body string | null No With `f
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -2116,7 +2201,8 @@ Field Type Required here Description / constraints body string | null No With `f
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -2125,24 +2211,28 @@ Field Type Required here Description / constraints body string | null No With `f
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

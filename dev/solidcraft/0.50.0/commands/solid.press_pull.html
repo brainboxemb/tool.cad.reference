@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="solid.press_pull">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Press Pull a face or round edges. A flat face moves along its normal: a positive distance joins material outward, a negative one cuts inward. A curved face offsets. A fillet’s or chamfer’s face changes that feature’s size by the distance. Edges are rounded with the distance as the radius. `edges` is read before `face`. One undo step.">
-	<meta itemprop="wordCount" content="2378">
+	<meta itemprop="wordCount" content="2372">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="solid.press_pull">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Press Pull a face or round edges. A flat face moves along its normal: a positive distance joins material outward, a negative one cuts inward. A curved face offsets. A fillet’s or chamfer’s face changes that feature’s size by the distance. Edges are rounded with the distance as the radius. `edges` is read before `face`. One undo step.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -422,12 +423,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>Yes</td>
 					<td>How far the face moves, positive outward; the radius for `edges`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The body the face or edges are on. Default: found from the points. default: <code>null</code></td>
+					<td>The body the face or edges are on. Default: found from the points.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>edges</code></td>
@@ -435,6 +438,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The edges to round: a point on each, or `{body, index}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>face</code></td>
@@ -442,12 +446,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A point on the face to move.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>face_body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The body the flat face is on, when `body` is omitted. Disambiguates touching faces. default: <code>null</code></td>
+					<td>The body the flat face is on, when `body` is omitted. Disambiguates touching faces.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -731,7 +737,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -739,19 +746,22 @@ Input JSON Schema
 					<td><code>edge</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>A point on the edge. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>A point on the edge.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>radius</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The radius it was rounded at. format: <code>&quot;double&quot;</code></td>
+					<td>The radius it was rounded at.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -764,7 +774,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -774,24 +785,28 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -804,7 +819,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -813,54 +829,63 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -868,24 +893,28 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radii_applied</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>With `fit: reduce` where it reduced the radius: each edge&rsquo;s radius.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radius_applied</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>With `fit: reduce` where it reduced the radius: the smallest radius used. format: <code>&quot;double&quot;</code></td>
+					<td>With `fit: reduce` where it reduced the radius: the smallest radius used.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -898,7 +927,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -907,24 +937,28 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -937,7 +971,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -946,42 +981,49 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The edited feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The edited feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The edited feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>recomputed</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>How many features were evaluated again. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many features were evaluated again.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>restored</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>How many features were restored from earlier results. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many features were restored from earlier results.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>distance</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A chamfer&rsquo;s new distance, as an expression.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radius</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A fillet&rsquo;s new radius, as an expression.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

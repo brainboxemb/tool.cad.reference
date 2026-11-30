@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>joint.sweep – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can’t close, or at a limit. Closed loops follow; contact sets don’t stop it. The design is not changed unless `apply` is true.
-Field Type Required here Description / constraints from JointValue Yes Where the sweep starts. joint JointRef Yes to JointValue Yes Where the sweep heads. against array | null No The parts that stay: each of `occurrences` is checked only against these. apply boolean | null No Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null budget_s number | null No Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0 contact_sets boolean | null No Check the pairs of the design’s contact sets instead (not with `occurrences`). default: null exclude_pairs array | null No Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence’s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none. index integer | null No Which value (0 for a revolute’s angle). Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; occurrences array of (PartRef ) No The parts checked against each other. Default: every occurrence. refine number | null No mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0 report_gaps boolean | null No Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null step number | null No Between samples, in the value’s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0 Structure: against Array item — PartRef Structure: exclude_pairs Array item — array of (PartRef ): minItems: 2; maxItems: 2 Array item — PartRef Structure: occurrences Array item — PartRef Referenced types Input JSON Schema type JointRef number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.42.0/commands/joint.sweep.html" itemprop="url" />
+Field Type Required here Description Constraints from JointValue Yes Where the sweep starts. joint JointRef Yes to JointValue Yes Where the sweep heads. against array | null No The parts that stay: each of `occurrences` is checked only against these. apply boolean | null No Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null budget_s number | null No Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0 contact_sets boolean | null No Check the pairs of the design’s contact sets instead (not with `occurrences`). default: null exclude_pairs array | null No Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence’s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none. index integer | null No Which value (0 for a revolute’s angle). Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; occurrences array of (PartRef ) No The parts checked against each other. Default: every occurrence. refine number | null No mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0 report_gaps boolean | null No Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null step number | null No Between samples, in the value’s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0 Structure: against Array item — PartRef Structure: exclude_pairs Array item — array of (PartRef ): minItems: 2; maxItems: 2 Array item — PartRef Structure: occurrences Array item — PartRef Referenced types Input JSON Schema type JointRef number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.42.0/commands/joint.sweep.html" itemprop="url" />
 
 <meta property="og:title" content="joint.sweep">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -38,12 +39,14 @@ Input JSON Schema
 
 					Yes
 					Where the sweep starts.
+					
 			
 			
 					joint
 					JointRef
 
 					Yes
+					
 					
 			
 			
@@ -52,42 +55,49 @@ Input JSON Schema
 
 					Yes
 					Where the sweep heads.
+					
 			
 			
 					against
 					array | null
 					No
 					The parts that stay: each of `occurrences` is checked only against these.
+					
 			
 			
 					apply
 					boolean | null
 					No
-					Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null
+					Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed.
+					default: null
 			
 			
 					budget_s
 					number | null
 					No
-					Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0
+					Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way.
+					default: null; maximum: 86400.0; exclusiveMinimum: 0
 			
 			
 					contact_sets
 					boolean | null
 					No
-					Check the pairs of the design&rsquo;s contact sets instead (not with `occurrences`). default: null
+					Check the pairs of the design&rsquo;s contact sets instead (not with `occurrences`).
+					default: null
 			
 			
 					exclude_pairs
 					array | null
 					No
 					Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence&rsquo;s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none.
+					
 			
 			
 					index
 					integer | null
 					No
-					Which value (0 for a revolute&rsquo;s angle). Default: 0. default: null; minimum: 0; format: &quot;uint64&quot;
+					Which value (0 for a revolute&rsquo;s angle). Default: 0.
+					default: null; minimum: 0; format: &quot;uint64&quot;
 			
 			
 					occurrences
@@ -95,24 +105,28 @@ Input JSON Schema
 )
 					No
 					The parts checked against each other. Default: every occurrence.
+					
 			
 			
 					refine
 					number | null
 					No
-					mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0
+					mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01.
+					default: null; maximum: 1000.0; exclusiveMinimum: 0
 			
 			
 					report_gaps
 					boolean | null
 					No
-					Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null
+					Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false.
+					default: null
 			
 			
 					step
 					number | null
 					No
-					Between samples, in the value&rsquo;s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0
+					Between samples, in the value&rsquo;s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two.
+					default: null; maximum: 1000000000.0; exclusiveMinimum: 0
 			
 	
 
@@ -153,15 +167,15 @@ Referenced types
 
 	<meta itemprop="name" content="joint.sweep">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can’t close, or at a limit. Closed loops follow; contact sets don’t stop it. The design is not changed unless `apply` is true.
-Field Type Required here Description / constraints from JointValue Yes Where the sweep starts. joint JointRef Yes to JointValue Yes Where the sweep heads. against array | null No The parts that stay: each of `occurrences` is checked only against these. apply boolean | null No Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null budget_s number | null No Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0 contact_sets boolean | null No Check the pairs of the design’s contact sets instead (not with `occurrences`). default: null exclude_pairs array | null No Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence’s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none. index integer | null No Which value (0 for a revolute’s angle). Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; occurrences array of (PartRef ) No The parts checked against each other. Default: every occurrence. refine number | null No mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0 report_gaps boolean | null No Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null step number | null No Between samples, in the value’s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0 Structure: against Array item — PartRef Structure: exclude_pairs Array item — array of (PartRef ): minItems: 2; maxItems: 2 Array item — PartRef Structure: occurrences Array item — PartRef Referenced types Input JSON Schema type JointRef number \| string">
-	<meta itemprop="wordCount" content="3551">
+Field Type Required here Description Constraints from JointValue Yes Where the sweep starts. joint JointRef Yes to JointValue Yes Where the sweep heads. against array | null No The parts that stay: each of `occurrences` is checked only against these. apply boolean | null No Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null budget_s number | null No Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0 contact_sets boolean | null No Check the pairs of the design’s contact sets instead (not with `occurrences`). default: null exclude_pairs array | null No Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence’s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none. index integer | null No Which value (0 for a revolute’s angle). Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; occurrences array of (PartRef ) No The parts checked against each other. Default: every occurrence. refine number | null No mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0 report_gaps boolean | null No Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null step number | null No Between samples, in the value’s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0 Structure: against Array item — PartRef Structure: exclude_pairs Array item — array of (PartRef ): minItems: 2; maxItems: 2 Array item — PartRef Structure: occurrences Array item — PartRef Referenced types Input JSON Schema type JointRef number \| string">
+	<meta itemprop="wordCount" content="3546">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="joint.sweep">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can’t close, or at a limit. Closed loops follow; contact sets don’t stop it. The design is not changed unless `apply` is true.
-Field Type Required here Description / constraints from JointValue Yes Where the sweep starts. joint JointRef Yes to JointValue Yes Where the sweep heads. against array | null No The parts that stay: each of `occurrences` is checked only against these. apply boolean | null No Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null budget_s number | null No Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0 contact_sets boolean | null No Check the pairs of the design’s contact sets instead (not with `occurrences`). default: null exclude_pairs array | null No Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence’s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none. index integer | null No Which value (0 for a revolute’s angle). Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; occurrences array of (PartRef ) No The parts checked against each other. Default: every occurrence. refine number | null No mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0 report_gaps boolean | null No Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null step number | null No Between samples, in the value’s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0 Structure: against Array item — PartRef Structure: exclude_pairs Array item — array of (PartRef ): minItems: 2; maxItems: 2 Array item — PartRef Structure: occurrences Array item — PartRef Referenced types Input JSON Schema type JointRef number \| string">
+Field Type Required here Description Constraints from JointValue Yes Where the sweep starts. joint JointRef Yes to JointValue Yes Where the sweep heads. against array | null No The parts that stay: each of `occurrences` is checked only against these. apply boolean | null No Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null budget_s number | null No Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0 contact_sets boolean | null No Check the pairs of the design’s contact sets instead (not with `occurrences`). default: null exclude_pairs array | null No Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence’s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none. index integer | null No Which value (0 for a revolute’s angle). Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; occurrences array of (PartRef ) No The parts checked against each other. Default: every occurrence. refine number | null No mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0 report_gaps boolean | null No Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null step number | null No Between samples, in the value’s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0 Structure: against Array item — PartRef Structure: exclude_pairs Array item — array of (PartRef ): minItems: 2; maxItems: 2 Array item — PartRef Structure: occurrences Array item — PartRef Referenced types Input JSON Schema type JointRef number \| string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -510,7 +524,8 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -520,12 +535,14 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 </td>
 					<td>Yes</td>
 					<td>Where the sweep starts.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>joint</code></td>
 					<td><a href="#input-json-schema-type-jointref"><code>JointRef</code></a>
 </td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -534,42 +551,49 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 </td>
 					<td>Yes</td>
 					<td>Where the sweep heads.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>against</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>The parts that stay: each of `occurrences` is checked only against these.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>apply</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: <code>null</code></td>
+					<td>Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>budget_s</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: <code>null</code>; maximum: <code>86400.0</code>; exclusiveMinimum: <code>0</code></td>
+					<td>Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way.</td>
+					<td>default: <code>null</code>; maximum: <code>86400.0</code>; exclusiveMinimum: <code>0</code></td>
 			</tr>
 			<tr>
 					<td><code>contact_sets</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Check the pairs of the design&rsquo;s contact sets instead (not with `occurrences`). default: <code>null</code></td>
+					<td>Check the pairs of the design&rsquo;s contact sets instead (not with `occurrences`).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>exclude_pairs</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence&rsquo;s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>index</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>Which value (0 for a revolute&rsquo;s angle). Default: 0. default: <code>null</code>; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Which value (0 for a revolute&rsquo;s angle). Default: 0.</td>
+					<td>default: <code>null</code>; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>occurrences</code></td>
@@ -577,24 +601,28 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 )</td>
 					<td>No</td>
 					<td>The parts checked against each other. Default: every occurrence.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>refine</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: <code>null</code>; maximum: <code>1000.0</code>; exclusiveMinimum: <code>0</code></td>
+					<td>mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01.</td>
+					<td>default: <code>null</code>; maximum: <code>1000.0</code>; exclusiveMinimum: <code>0</code></td>
 			</tr>
 			<tr>
 					<td><code>report_gaps</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: <code>null</code></td>
+					<td>Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>step</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Between samples, in the value&rsquo;s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: <code>null</code>; maximum: <code>1000000000.0</code>; exclusiveMinimum: <code>0</code></td>
+					<td>Between samples, in the value&rsquo;s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two.</td>
+					<td>default: <code>null</code>; maximum: <code>1000000000.0</code>; exclusiveMinimum: <code>0</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -797,7 +825,8 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -806,29 +835,34 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether the design was left where the sweep stopped (`apply`, and it moved).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>budget_exceeded</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether a budget ran out before the sweep was done.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>budget_ran_out</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>Which: `time`, `samples`, `bisections` (the contact is reported but not refined to `refine`), `intersections` or `work`; `null`: none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>budget_s</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>The time budget asked for, in seconds, or `null`. format: <code>&quot;double&quot;</code></td>
+					<td>The time budget asked for, in seconds, or `null`.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
@@ -836,41 +870,48 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`mesh`: distances between the parts&rsquo; tessellations.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>gap_tolerance_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>How far those can be off: 0 when every face is flat. format: <code>&quot;double&quot;</code></td>
+					<td>How far those can be off: 0 when every face is flat.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>index</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Which value was swept. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Which value was swept.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>joint</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The joint&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The joint&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>pairs</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many pairs of parts were checked. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many pairs of parts were checked.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>refine_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
@@ -879,12 +920,14 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 )</td>
 					<td>Yes</td>
 					<td>The values tested, `from` excluded, before the bisection.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>stopped_at</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>The last value clear of contact, or where a loop, limit or budget stopped it; `null`: it reached `to`. format: <code>&quot;double&quot;</code></td>
+					<td>The last value clear of contact, or where a loop, limit or budget stopped it; `null`: it reached `to`.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stopped_by</code></td>
@@ -892,11 +935,13 @@ Field Type Required here Description / constraints from JointValue Yes Where the
  | <code>null</code></td>
 					<td>Yes</td>
 					<td>What stopped it (two parts touching, a loop, a limit or a budget), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
@@ -904,6 +949,7 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<td><code>array</code> of (<code>array</code> of (<code>string</code>))</td>
 					<td>Yes</td>
 					<td>Pairs of parts touching at `from`, such as parts joined face to face: they stop it only once they pass into each other deeper than they start.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>touching_parts</code></td>
@@ -911,24 +957,28 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 ))</td>
 					<td>Yes</td>
 					<td>Where the bodies of each of `touching_at_start` sit, in the same order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>unit</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`deg` for an angle, `mm` for a distance: the unit of `from`, `to`, `stopped_at` and the samples.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>min_gap</code></td>
 					<td><code>object | null</code></td>
 					<td>No</td>
 					<td>With `report_gaps` only: by part name, the nearest it came to another.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -975,7 +1025,8 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -983,19 +1034,22 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<td><code>at_value</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The joint value where it was, in `unit`. format: <code>&quot;double&quot;</code></td>
+					<td>The joint value where it was, in `unit`.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The gap, in mm. format: <code>&quot;double&quot;</code></td>
+					<td>The gap, in mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The other part.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1008,7 +1062,8 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1017,18 +1072,21 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The component the body is in (&quot;&quot; at the top level).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The occurrences it is placed through, from the top: their names.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path_ids</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The same occurrences&rsquo; ids.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1064,7 +1122,8 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1072,25 +1131,29 @@ Field Type Required here Description / constraints from JointValue Yes Where the
 					<td><code>value</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The joint value, in `unit`. format: <code>&quot;double&quot;</code></td>
+					<td>The joint value, in `unit`.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>min_gap_mm</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The smallest gap between two parts checked, in mm, or `null` when no two come near. format: <code>&quot;double&quot;</code></td>
+					<td>The smallest gap between two parts checked, in mm, or `null` when no two come near.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>pair</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>The two parts with that gap, or `null`. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>The two parts with that gap, or `null`.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>parts</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>Where those two parts&rsquo; bodies sit in the assembly, or `null`. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>Where those two parts&rsquo; bodies sit in the assembly, or `null`.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 	</tbody>
 </table>

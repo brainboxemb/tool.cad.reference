@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="frame.member">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Lay structural members along the lines of a frame sketch and between pairs of points: one body per line or pair, from its start to its end, its cross-section square to it. The section is a built-in `profile` or the profiles of a `profile_sketch`, one of them. Each member keeps its name when other lines or pairs are added or deleted. Returns the feature and the bodies it made.">
-	<meta itemprop="wordCount" content="9703">
+	<meta itemprop="wordCount" content="9697">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="frame.member">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Lay structural members along the lines of a frame sketch and between pairs of points: one body per line or pair, from its start to its end, its cross-section square to it. The section is a built-in `profile` or the profiles of a `profile_sketch`, one of them. Each member keeps its name when other lines or pairs are added or deleted. Returns the feature and the bodies it made.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -408,7 +408,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -418,6 +419,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The profile point that sits on each line. Default: origin.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
@@ -425,6 +427,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>How far the profile turns about the line, a number of degrees or an expression. Default: 0, which puts its y as near world up as the line allows (a vertical member&rsquo;s x along world X).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
@@ -432,18 +435,21 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>What the members are named after, then numbered: `Rail`, `Rail (2)`… Default: the standard size&rsquo;s name (`RSC 203x89`), the profile&rsquo;s description (`Rect Tube 40x40x3`), or the profile sketch&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>continuous</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>One member along explicit, ordered tangent lines and circular arcs. Default: false. Requires corner None without overrides, fitting, coping, Flip, gap or point pairs. default: <code>null</code></td>
+					<td>One member along explicit, ordered tangent lines and circular arcs. Default: false. Requires corner None without overrides, fitting, coping, Flip, gap or point pairs.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>coped</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Every butt joint cut to the other tube&rsquo;s real shape (its outline, radii kept, hole filled): butts, ends on a tube&rsquo;s middle, crossings, overlaps and fitted ends. Mitres stay mitres; not under `none`. Default: false. default: <code>null</code></td>
+					<td>Every butt joint cut to the other tube&rsquo;s real shape (its outline, radii kept, hole filled): butts, ends on a tube&rsquo;s middle, crossings, overlaps and fitted ends. Mitres stay mitres; not under `none`. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>corner</code></td>
@@ -451,6 +457,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>How two members ending at one point are cut: `none` (ends square to their lines), `mitre`, `butt` or `auto` (each corner by its angle). Default: none. An older script&rsquo;s `coped_butt` reads as `butt` with `coped`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>corners</code></td>
@@ -458,24 +465,28 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Corners finished their own way, each named by its members&rsquo; (2 to 1000) line or pair ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>exact_regions</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>With `profile_sketch`: each index or point pick in `profiles` is exactly the region it names, where it would otherwise take the whole drawn profile a face&rsquo;s projected outline cuts into regions. Default: false. Not used with `profile`. default: <code>null</code></td>
+					<td>With `profile_sketch`: each index or point pick in `profiles` is exactly the region it names, where it would otherwise take the whole drawn profile a face&rsquo;s projected outline cuts into regions. Default: false. Not used with `profile`.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>fit_ends</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Free ends are fitted to the tubes of earlier Frame Members. Default: false. default: <code>null</code></td>
+					<td>Free ends are fitted to the tubes of earlier Frame Members. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>flip</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>With a butt: the other member runs through. Default: false. default: <code>null</code></td>
+					<td>With a butt: the other member runs through. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>gap</code></td>
@@ -483,6 +494,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The weld gap left at every welded end (0 to 1000 mm, a length or an expression): each mitre plane moves half of it back along its member, a butting end stops this far off the member it meets, and every fitted or coped end, a crossing&rsquo;s pieces&rsquo; included, stands this far off; through members keep their length, and tubes notched where they overlap take none. A corner&rsquo;s own `gap` takes precedence. Default: 0.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>groups</code></td>
@@ -490,6 +502,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Independently placed groups sharing the profile. Multi-group frames currently need sketch lines with corner none and no corner overrides, point pairs or finishing options.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>lines</code></td>
@@ -497,24 +510,28 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The lines or arcs to lay members along, by curve id. One member each, unless continuous. Default: every straight line drawn in the sketch that isn&rsquo;t construction, projected or otherwise linked, or of no length.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>locate</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>The profile point that sits on each line, [x, y] in mm from the profile&rsquo;s own origin (a bar&rsquo;s or an angle&rsquo;s bottom-left corner, a channel&rsquo;s web back at mid-height, the centre of other profiles). Takes precedence over `anchor`; the member stays attached at that point when the profile&rsquo;s size changes. default: <code>null</code>; minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>The profile point that sits on each line, [x, y] in mm from the profile&rsquo;s own origin (a bar&rsquo;s or an angle&rsquo;s bottom-left corner, a channel&rsquo;s web back at mid-height, the centre of other profiles). Takes precedence over `anchor`; the member stays attached at that point when the profile&rsquo;s size changes.</td>
+					<td>default: <code>null</code>; minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>mirror</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>The profile mirrored across its y axis, before it turns. Default: false. default: <code>null</code></td>
+					<td>The profile mirrored across its y axis, before it turns. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>names</code></td>
@@ -522,6 +539,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names to keep, by line id, as Edit Feature keeps them. A line not listed gets a name from `body_name`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>next_pair</code></td>
@@ -529,6 +547,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The number the next new pair&rsquo;s id takes, which Edit Feature gives back so that a removed pair&rsquo;s id is never given again. Default: one past the highest id given.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>pairs</code></td>
@@ -536,6 +555,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Members between two points, one each, after the lines&rsquo; members; each point is found again whenever the design changes, so the member follows it. Give it, `sketch` or both.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -543,6 +563,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, which every feature records; each an existing body or `*`. Members are new bodies, whatever this lists.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>profile</code></td>
@@ -550,6 +571,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The section as a built-in profile. Give it or `profile_sketch`, not both.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>profile_sketch</code></td>
@@ -557,6 +579,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The section as a sketch: its profiles, in the sketch&rsquo;s own x and y around its origin. It can&rsquo;t be the frame sketch. Give it or `profile`, not both.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>profiles</code></td>
@@ -564,6 +587,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>With `profile_sketch`: which of its profiles are the section, as `solid.extrude` takes them. Default: its material, nested loops alternating, so two circles make a tube. Not used with `profile`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -571,6 +595,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The frame sketch, 2D or 3D, by id or name. Give it, `pairs` or both.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -782,7 +807,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -792,6 +818,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The frame sketch&rsquo;s line ids, each once; a group must list its lines.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>anchor</code></td>
@@ -799,6 +826,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The profile point on each line. Default: origin.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
@@ -806,6 +834,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The profile&rsquo;s rotation about each line. Default: zero.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
@@ -813,18 +842,21 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The base name of this group&rsquo;s members. Default: the profile&rsquo;s description.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>locate</code></td>
 					<td><code>null</code> | <code>array</code> of (<code>number</code>)</td>
 					<td>No</td>
-					<td>The profile point on each line, [x, y] in mm from the profile&rsquo;s own origin. Takes precedence over `anchor`. default: <code>null</code></td>
+					<td>The profile point on each line, [x, y] in mm from the profile&rsquo;s own origin. Takes precedence over `anchor`.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>mirror</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Mirror the section before turning it. Default: false. default: <code>null</code></td>
+					<td>Mirror the section before turning it. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -851,7 +883,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -861,6 +894,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>Where the member starts: a vertex, a sketch point (a 3D sketch node as `wire:index`), a construction point, a snap point or the origin. Not a fixed point.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>b</code></td>
@@ -868,12 +902,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>Where it ends, somewhere else; a point as `a` is.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>id</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The pair&rsquo;s id (`pair&lt;N&gt;`, below `next_pair`) as the feature has it, which Edit Feature gives back for each pair it keeps. Default: the next free one. default: <code>null</code></td>
+					<td>The pair&rsquo;s id (`pair&lt;N&gt;`, below `next_pair`) as the feature has it, which Edit Feature gives back for each pair it keeps. Default: the next free one.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -3081,7 +3117,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -3090,54 +3127,63 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -3145,12 +3191,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -3190,7 +3238,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -3200,24 +3249,28 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -3230,7 +3283,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -3239,24 +3293,28 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

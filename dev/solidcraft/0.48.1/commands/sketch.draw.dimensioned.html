@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sketch.draw.dimensioned">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Draw a shape and dimension it in one undo step. `command` names the sketch creator and `params` its parameters; `dimensions` gives the sizes to place, by role, as driving dimensions. With `as_drawn` every other size of the shape is placed at its size as drawn (a size the sketch already determines is left out); with `locate` the shape is then placed from the sketch origin with horizontal and vertical distances, only where each takes freedom away. Either one makes `dimensions` optional. A size the sketch already has is placed as a driven (reference) dimension rather than refused.">
-	<meta itemprop="wordCount" content="2294">
+	<meta itemprop="wordCount" content="2291">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.draw.dimensioned">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Draw a shape and dimension it in one undo step. `command` names the sketch creator and `params` its parameters; `dimensions` gives the sizes to place, by role, as driving dimensions. With `as_drawn` every other size of the shape is placed at its size as drawn (a size the sketch already determines is left out); with `locate` the shape is then placed from the sketch origin with horizontal and vertical distances, only where each takes freedom away. Either one makes `dimensions` optional. A size the sketch already has is placed as a driven (reference) dimension rather than refused.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -408,7 +408,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -418,6 +419,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The sketch creation command to run: one of the listed creators.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
@@ -425,12 +427,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The creator&rsquo;s own parameters, as it takes them (`sketch` among them, to draw in a sketch other than the active one). A `sweep` dimension replaces the creator&rsquo;s `sweep` and removes its `end`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>as_drawn</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Also dimension every other size of the shape at its size as drawn. A radius or diameter given takes the place of the other (as an edge polygon&rsquo;s side length does its radius); a circle otherwise takes its diameter. Default: false. default: <code>null</code></td>
+					<td>Also dimension every other size of the shape at its size as drawn. A radius or diameter given takes the place of the other (as an edge polygon&rsquo;s side length does its radius); a circle otherwise takes its diameter. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>dimensions</code></td>
@@ -438,12 +442,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The sizes to place, by role. Required unless `as_drawn` or `locate` is true.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>locate</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Then place the shape from the sketch origin until nothing of it is left free: horizontal and vertical distances from the origin to its points, centres first, each kept only where it removes freedom, so a shape anchored to the origin or to placed geometry gets none. A point on an axis goes onto that axis instead of getting a distance of 0. Default: false. default: <code>null</code></td>
+					<td>Then place the shape from the sketch origin until nothing of it is left free: horizontal and vertical distances from the origin to its points, centres first, each kept only where it removes freedom, so a shape anchored to the origin or to placed geometry gets none. A point on an axis goes onto that axis instead of getting a distance of 0. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -470,7 +476,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -480,12 +487,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>diameter</code></td>
 					<td><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
 </td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -494,12 +503,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>length</code></td>
 					<td><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
 </td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -508,12 +519,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>minor_radius</code></td>
 					<td><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
 </td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -522,6 +535,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sweep</code></td>
@@ -529,12 +543,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>width</code></td>
 					<td><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
 </td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 	</tbody>
@@ -741,7 +757,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -750,17 +767,20 @@ Input JSON Schema
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>The `sketch.dimension` reply of each dimension placed, by role.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>centre_arc</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>A centre arc slot&rsquo;s middle arc.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>constraints</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -768,17 +788,20 @@ Input JSON Schema
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>A rectangle&rsquo;s corners {bottom_left, bottom_right, top_right, top_left}, point ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>What the creator added: `{points, curves, constraints, dimensions}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -786,42 +809,49 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>The names of the user parameters a typed `name = expression` defined. Only when there are any.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>located</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>With `locate`: the `sketch.dimension` or `sketch.constraint.coincident` replies of what placed the shape, in order (empty when nothing was left to place).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong. When the call itself is fine, the creator&rsquo;s own warnings about `params` are kept here.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sides</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>A rectangle&rsquo;s sides {bottom, right, top, left}, line ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>The sketch&rsquo;s solve after the dimensions and any `locate` placement: `{solved, dof}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>support_circle</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>A polygon&rsquo;s construction circle.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

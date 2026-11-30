@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="select.edge_loop">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Select the closed loop of edges around a face that holds one edge (#18094): the edges of that face’s boundary loop, read from the body’s exact topology, not from its mesh. `body` and `edge` name the edge together; without them, the last selected edge. `face` says which of the edge’s faces gives the loop. Without it, a flat face comes before a curved one (a fillet or a hole’s wall), then a face with more than one loop (the edge bounds a pocket, a hole or a boss on it), then the face with the lowest index. The loop follows the face, so a vertex where three or more edges meet does not make the choice ambiguous. A mesh body has no edge loops and is refused. Not an undo step.">
-	<meta itemprop="wordCount" content="890">
+	<meta itemprop="wordCount" content="888">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="select.edge_loop">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Select the closed loop of edges around a face that holds one edge (#18094): the edges of that face’s boundary loop, read from the body’s exact topology, not from its mesh. `body` and `edge` name the edge together; without them, the last selected edge. `face` says which of the edge’s faces gives the loop. Without it, a flat face comes before a curved one (a fillet or a hole’s wall), then a face with more than one loop (the edge bounds a pocket, a hole or a boss on it), then the face with the lowest index. The loop follows the face, so a vertex where three or more edges meet does not make the choice ambiguous. A mesh body has no edge loops and is refused. Not an undo step.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -421,24 +422,28 @@ Input JSON Schema
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>Add the loop to the current selection instead of replacing it. Default: false.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The name of a body in the design. Given with `edge`; default: the body of the last selected edge.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>edge</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>The index of an edge of that body. Given with `body`; default: the last selected edge. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The index of an edge of that body. Given with `body`; default: the last selected edge.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>face</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>The index of the face whose loop is selected: one of the edge&rsquo;s faces. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The index of the face whose loop is selected: one of the edge&rsquo;s faces.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -506,7 +511,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -515,30 +521,35 @@ Input JSON Schema
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The loop&rsquo;s edges, in the order the loop runs, each once.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>face</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The face whose loop was selected. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The face whose loop was selected.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>selected</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many items are selected now. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many items are selected now.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="file.export_view_dxf">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Draw the visible placed bodies and the shown sketches’ profile curves from a camera as a 2D DXF drawing in mm: LINE and LWPOLYLINE entities on the VISIBLE and HIDDEN layers, sketch curves on SKETCH. No construction geometry, points, dimensions or constraints; finished sketches are hidden behind bodies and the active sketch is drawn on top; a perspective camera is projected onto the target plane; there is no viewport crop and no overlay. Writes the file when `path` is given, else returns the text.">
-	<meta itemprop="wordCount" content="1944">
+	<meta itemprop="wordCount" content="1940">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="file.export_view_dxf">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Draw the visible placed bodies and the shown sketches’ profile curves from a camera as a 2D DXF drawing in mm: LINE and LWPOLYLINE entities on the VISIBLE and HIDDEN layers, sketch curves on SKETCH. No construction geometry, points, dimensions or constraints; finished sketches are hidden behind bodies and the active sketch is drawn on top; a perspective camera is projected onto the target plane; there is no viewport crop and no overlay. Writes the file when `path` is given, else returns the text.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -408,7 +408,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -418,36 +419,42 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The camera to draw from, as `ui.inspect` gives it. Its yaw and roll must also be within ±1e6 and its pitch within ±π/2.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
 					<td><code>enum</code></td>
 					<td>No</td>
-					<td>How curved edges are written: as short lines or, for visible circles and arcs, as CIRCLE and ARC. Default: lines. default: <code>&quot;lines&quot;</code>; enum: <code>[&quot;lines&quot;, &quot;arcs&quot;]</code></td>
+					<td>How curved edges are written: as short lines or, for visible circles and arcs, as CIRCLE and ARC. Default: lines.</td>
+					<td>default: <code>&quot;lines&quot;</code>; enum: <code>[&quot;lines&quot;, &quot;arcs&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>hidden</code></td>
 					<td><code>enum</code></td>
 					<td>No</td>
-					<td>Whether to draw the hidden lines (dashed) or leave them out. Default: omit. default: <code>&quot;omit&quot;</code>; enum: <code>[&quot;omit&quot;, &quot;dashed&quot;]</code></td>
+					<td>Whether to draw the hidden lines (dashed) or leave them out. Default: omit.</td>
+					<td>default: <code>&quot;omit&quot;</code>; enum: <code>[&quot;omit&quot;, &quot;dashed&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>The `.dxf` file to write. Default: the reply carries the DXF text instead. maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>The `.dxf` file to write. Default: the reply carries the DXF text instead.</td>
+					<td>maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The chord tolerance for curves, in mm: 0.0001 to 1. Default: 0.01. default: <code>0.01</code>; minimum: <code>0.0001</code>; maximum: <code>1.0</code></td>
+					<td>The chord tolerance for curves, in mm: 0.0001 to 1. Default: 0.01.</td>
+					<td>default: <code>0.01</code>; minimum: <code>0.0001</code>; maximum: <code>1.0</code></td>
 			</tr>
 			<tr>
 					<td><code>zero</code></td>
 					<td><code>enum</code></td>
 					<td>No</td>
-					<td>Where the drawing&rsquo;s zero point is: the camera target or the model&rsquo;s origin. Default: target. default: <code>&quot;target&quot;</code>; enum: <code>[&quot;target&quot;, &quot;origin&quot;]</code></td>
+					<td>Where the drawing&rsquo;s zero point is: the camera target or the model&rsquo;s origin. Default: target.</td>
+					<td>default: <code>&quot;target&quot;</code>; enum: <code>[&quot;target&quot;, &quot;origin&quot;]</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -461,7 +468,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -469,43 +477,50 @@ Input JSON Schema
 					<td><code>distance</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>From the target to the eye, in mm. exclusiveMinimum: <code>0</code></td>
+					<td>From the target to the eye, in mm.</td>
+					<td>exclusiveMinimum: <code>0</code></td>
 			</tr>
 			<tr>
 					<td><code>pitch</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
 					<td>Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>target</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>The point the camera looks at, in mm: [x, y, z]. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>The point the camera looks at, in mm: [x, y, z].</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>yaw</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
 					<td>Turn about the up axis; 0 looks along +Y, from the front.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>fov</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>Vertical field of view; 0 is orthographic. Default: 0. default: <code>0.0</code>; minimum: <code>0</code>; exclusiveMaximum: <code>3.141592653589793</code></td>
+					<td>Vertical field of view; 0 is orthographic. Default: 0.</td>
+					<td>default: <code>0.0</code>; minimum: <code>0</code>; exclusiveMaximum: <code>3.141592653589793</code></td>
 			</tr>
 			<tr>
 					<td><code>roll</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: <code>0.0</code></td>
+					<td>Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.</td>
+					<td>default: <code>0.0</code></td>
 			</tr>
 			<tr>
 					<td><code>up</code></td>
 					<td><code>enum</code></td>
 					<td>No</td>
-					<td>The world&rsquo;s up axis. Default: z. default: <code>&quot;z&quot;</code>; enum: <code>[&quot;z&quot;, &quot;y&quot;]</code></td>
+					<td>The world&rsquo;s up axis. Default: z.</td>
+					<td>default: <code>&quot;z&quot;</code>; enum: <code>[&quot;z&quot;, &quot;y&quot;]</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -641,7 +656,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -649,7 +665,8 @@ Input JSON Schema
 					<td><code>hidden</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The hidden lines drawn: always 0 unless `hidden` is dashed. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The hidden lines drawn: always 0 unless `hidden` is dashed.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>projection</code></td>
@@ -657,12 +674,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The entities drawn on the SKETCH layer. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The entities drawn on the SKETCH layer.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stats</code></td>
@@ -670,12 +689,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The chord tolerance used, in mm. format: <code>&quot;double&quot;</code></td>
+					<td>The chord tolerance used, in mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>units</code></td>
@@ -683,24 +704,28 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>visible</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The lines found visible, before neighbouring ones are joined into polylines. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The lines found visible, before neighbouring ones are joined into polylines.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -724,7 +749,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -732,67 +758,78 @@ Input JSON Schema
 					<td><code>bodies</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The placed bodies drawn. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The placed bodies drawn.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>mesh_bytes</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The memory the meshes take, in bytes. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The memory the meshes take, in bytes.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>occlusion_ms</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The time for the hidden-line test, in ms. format: <code>&quot;double&quot;</code></td>
+					<td>The time for the hidden-line test, in ms.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>occlusion_work</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The work the hidden-line test took. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The work the hidden-line test took.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>prepare_ms</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The time to mesh the bodies, in ms. format: <code>&quot;double&quot;</code></td>
+					<td>The time to mesh the bodies, in ms.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>projection_ms</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The time to project them, in ms. format: <code>&quot;double&quot;</code></td>
+					<td>The time to project them, in ms.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>segments</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The projected edge segments. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The projected edge segments.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>shared_meshes</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The distinct meshes among them (placements that share geometry share a mesh). minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The distinct meshes among them (placements that share geometry share a mesh).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>triangles</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The triangles of those meshes. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The triangles of those meshes.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>worker_limit</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The most worker threads the meshing used. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The most worker threads the meshing used.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

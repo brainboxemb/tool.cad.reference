@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="solid.align">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move bodies so that a point, face, plane or frame on them meets another one, as a feature in the timeline (one undo step). Each side is one of: a point (`from`, `to`), a planar face picked by a point on it (`from_face`, `to_face`), a plane (`from_plane`, `to_plane`) or a frame (`from_frame`, `to_frame`); give one key for each side. A plane or a frame is worked out again whenever the design changes, so the bodies follow it. Faces, planes and frames also turn the bodies so that they meet (the first side’s face against the second’s, or with `flip` side by side); a point onto a plane moves along the plane’s normal. `axes` keeps the move to some world axes and only goes with two points. Align makes no body, so `body_name` and `body_names` do nothing here (as for Remove), and `participants` changes nothing in the result.">
-	<meta itemprop="wordCount" content="6495">
+	<meta itemprop="wordCount" content="6491">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="solid.align">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move bodies so that a point, face, plane or frame on them meets another one, as a feature in the timeline (one undo step). Each side is one of: a point (`from`, `to`), a planar face picked by a point on it (`from_face`, `to_face`), a plane (`from_plane`, `to_plane`) or a frame (`from_frame`, `to_frame`); give one key for each side. A plane or a frame is worked out again whenever the design changes, so the bodies follow it. Faces, planes and frames also turn the bodies so that they meet (the first side’s face against the second’s, or with `flip` side by side); a point onto a plane moves along the plane’s normal. `axes` keeps the move to some world axes and only goes with two points. Align makes no body, so `body_name` and `body_names` do nothing here (as for Remove), and `participants` changes nothing in the result.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -421,6 +422,7 @@ Input JSON Schema
 					<td><code>string</code> | <code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies to move, by name: one, or a list of 1 to 10 000.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
@@ -428,6 +430,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A turn about the target&rsquo;s direction (a face&rsquo;s normal, a plane&rsquo;s normal or a frame&rsquo;s z) after the move, in degrees or an expression. Needs a face, a plane or a frame as the target. Default: none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>axes</code></td>
@@ -435,12 +438,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Which world axes the offset moves along, with a point on each side: [x, y, z] booleans, at least one true. Default: all three. Refused with a face, plane or frame.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -448,12 +453,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>flip</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>With faces, planes or frames: true turns the bodies so that the two normals point the same way, instead of facing each other. Default: false. default: <code>null</code></td>
+					<td>With faces, planes or frames: true turns the bodies so that the two normals point the same way, instead of facing each other. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
@@ -461,6 +468,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Where the move starts, on the bodies. Not read when `from_face` is a point; not with `from_plane` or `from_frame` (the handler refuses both).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>from_face</code></td>
@@ -468,6 +476,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>A point on a planar face of the bodies to start from: the bodies turn so that the face meets the target&rsquo;s. When it is a point, `from` is not read. Not with `from_plane` or `from_frame`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>from_frame</code></td>
@@ -475,6 +484,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>A frame to start from, in place of the point, face or plane; the bodies turn so that it meets the target. Not with `from`, `from_face` or `from_plane`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>from_plane</code></td>
@@ -482,12 +492,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>A plane to start from, kept as a plane so the bodies follow it when it moves; the bodies turn so that it meets the target. Not with `from`, `from_face` or `from_frame`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -495,6 +507,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
@@ -502,6 +515,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Where the bodies go. Not read when `to_face` is a point; not with `to_plane` or `to_frame`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to_face</code></td>
@@ -509,6 +523,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>A point on a planar face to go to. When it is a point, `to` is not read. Not with `to_plane` or `to_frame`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to_frame</code></td>
@@ -516,6 +531,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>A frame to go to, in place of the point, face or plane. It must not be on a body that moves. Not with `to`, `to_face` or `to_plane`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to_plane</code></td>
@@ -523,6 +539,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>A plane to go to, which may move later (the bodies follow); a point or a face goes onto it along its normal. Not with `to`, `to_face` or `to_frame`.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -2162,7 +2179,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -2171,54 +2189,63 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -2226,12 +2253,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -2271,7 +2300,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -2281,24 +2311,28 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -2311,7 +2345,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -2320,24 +2355,28 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

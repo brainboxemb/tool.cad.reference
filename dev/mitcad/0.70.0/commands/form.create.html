@@ -42,15 +42,15 @@ Native command JSON Schema
 	<meta itemprop="description" content="Commands · headless MCP
 Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
 Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half’s counts), closed, error when the Form failed. Its reference: model_reference {“command”: “form.create”}.">
-	<meta itemprop="wordCount" content="2103">
+	<meta itemprop="wordCount" content="2102">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="form.create">
 	<meta name="twitter:description" content="Commands · headless MCP
 Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
 Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half’s counts), closed, error when the Form failed. Its reference: model_reference {“command”: “form.create”}.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -224,7 +224,8 @@ Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -233,42 +234,49 @@ Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: 
 					<td><code>&quot;form.create&quot;</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>primitive</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>The cage it starts from, by its type: box {size [x, y, z], segments [nx, ny, nz] (default 1 each)}, cylinder about z {diameter, height, segments (round, default 8), rows (default 1)}, sphere {diameter, segments (default 2)}, plane facing +z {size [x, y], segments [nx, ny]}, face {body, face, thickness} (a planar face&rsquo;s outline; with thickness a slab), cage {cage} (a cage given whole), kept_cage {body} (the cage kept with an imported body); sizes in mm</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>center</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>No</td>
-					<td>Where a box, cylinder, sphere or plane is centred, mm (a face&rsquo;s outline stays where it is); default: <code>[0, 0, 0]</code>; minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>Where a box, cylinder, sphere or plane is centred, mm (a face&rsquo;s outline stays where it is)</td>
+					<td>default: <code>[0, 0, 0]</code>; minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Its name; default the next Form&lt;n&gt;</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>operation</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>What it does with the bodies (an open cage: new_body only); default: <code>&quot;new_body&quot;</code>; enum: <code>[&quot;new_body&quot;, &quot;join&quot;, &quot;cut&quot;, &quot;intersect&quot;, &quot;new_component&quot;]</code></td>
+					<td>What it does with the bodies (an open cage: new_body only)</td>
+					<td>default: <code>&quot;new_body&quot;</code>; enum: <code>[&quot;new_body&quot;, &quot;join&quot;, &quot;cut&quot;, &quot;intersect&quot;, &quot;new_component&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>The bodies (F2.b0) a join, cut or intersect acts on</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>symmetry</code></td>
 					<td><code>string</code> | <code>object</code></td>
 					<td>No</td>
 					<td>A symmetry plane; with an axis name the primitive&rsquo;s segments along it are made even so that vertices lie on it: &ldquo;x&rdquo;, &ldquo;y&rdquo; or &ldquo;z&rdquo; (the plane square to that axis through center), or {&ldquo;origin&rdquo;: [x, y, z], &ldquo;normal&rdquo;: [x, y, z]} (the half on the side the normal points to is kept)</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

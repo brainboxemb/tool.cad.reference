@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="file.insert_step">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a STEP, IGES, FreeCAD or Rhino file into the design as an Import base feature, in a new component named after the file and placed in the active component. An assembly’s products become nested components held as one rigid group until `component.unlock`, and a part the file places more than once becomes one component with an occurrence per placement.">
-	<meta itemprop="wordCount" content="4303">
+	<meta itemprop="wordCount" content="4298">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="file.insert_step">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a STEP, IGES, FreeCAD or Rhino file into the design as an Import base feature, in a new component named after the file and placed in the active component. An assembly’s products become nested components held as one rigid group until `component.unlock`, and a part the file places more than once becomes one component with an occurrence per placement.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -396,7 +396,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -404,13 +405,15 @@ Input JSON Schema
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The file to insert: `.step`, `.stp`, `.igs`, `.iges`, `.fcstd` or `.3dm` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>The file to insert: `.step`, `.stp`, `.igs`, `.iges`, `.fcstd` or `.3dm` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused.</td>
+					<td>maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>folder</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>true puts an import that brings more than one item into the history (its Import feature and the rigid joints holding its parts) into a new history folder named `Group #N`. Default: false.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>history</code></td>
@@ -418,6 +421,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>For a FreeCAD file: its sketches and features rebuilt as SolidCraft features (the default), or only its solids as one Import feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>matrix</code></td>
@@ -425,12 +429,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Where the import goes in the active component, as a rigid move applied after `up`: a row-major 3×4 (12 numbers) or 4×4 (16 numbers) matrix, flat or as rows, as `occurrence.move` takes it; its translation column may be length expressions that name parameters, which the import then follows (#8192). The reply gives the placement it made as `transform`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The Import feature&rsquo;s name, and the new component&rsquo;s. Default (also when blank): the root product&rsquo;s name in the file, else the file&rsquo;s. default: <code>null</code></td>
+					<td>The Import feature&rsquo;s name, and the new component&rsquo;s. Default (also when blank): the root product&rsquo;s name in the file, else the file&rsquo;s.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>names</code></td>
@@ -438,12 +444,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>What the file&rsquo;s bodies are named after: `auto` (the default), `solid`, `product` or `instance`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>With `matrix` only: the largest accepted |RᵀR − I| per entry, above 0 and at most 0.001. Default: 1e-9. Read nowhere else, and `matrix::rigid` is the one that refuses both.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>up</code></td>
@@ -451,6 +459,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Which way is up in the file: `z` (its axes are kept, the default) or `y` (the file has Y up, so the import&rsquo;s component is turned a quarter turn about X and its Y becomes Z).</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -956,7 +965,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -965,77 +975,90 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the import made, by name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>component</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new component&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new component&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>component_name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new component&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>content_sha256</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The SHA-256 of the file&rsquo;s exact bytes, as lower-case hex.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The same names as `bodies`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The Import feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The Import feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>The component&rsquo;s occurrence in the active component; null when it has none. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The component&rsquo;s occurrence in the active component; null when it has none.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The file, as given.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>system</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The program the file&rsquo;s header names as writing it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What the file reader noticed and put right.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>exporter</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The exporter the file names, and which way up its files are known to be (`y` or `z`). Only for a program whose files are known to need standing up.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>exporter_up</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -1043,24 +1066,28 @@ Input JSON Schema
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>FreeCAD only, with `history: features`: the ids of the features the rebuild added.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>group</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>With `folder: true`: the history folder the import&rsquo;s feature and joints went into. Only when the import has joints to put in one. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>With `folder: true`: the history folder the import&rsquo;s feature and joints went into. Only when the import has joints to put in one.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>history</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A FreeCAD file only: `&ldquo;features&rdquo;` when its sketches and features were rebuilt; absent when its solids came in as one Import feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>profile</code></td>
@@ -1068,30 +1095,35 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>While the profiler records: the import&rsquo;s share of what it recorded, as `diagnostics.profile` reports it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rigid_joints</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>How many rigid joints hold its contents together. Only when `subcomponents` is given. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many rigid joints hold its contents together. Only when `subcomponents` is given.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stand_up</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>With `up: y`: the occurrence that was turned. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>With `up: y`: the occurrence that was turned.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>subcomponents</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>How many components were made below it (an assembly&rsquo;s parts and sub-assemblies). Only when there are some. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many components were made below it (an assembly&rsquo;s parts and sub-assemblies). Only when there are some.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>transform</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>With `matrix`: the import&rsquo;s placement in the active component after the move, as the design stores a placement: 4 rows of 4 numbers, its translation in the last row. minItems: <code>4</code>; maxItems: <code>4</code></td>
+					<td>With `matrix`: the import&rsquo;s placement in the active component after the move, as the design stores a placement: 4 rows of 4 numbers, its translation in the last row.</td>
+					<td>minItems: <code>4</code>; maxItems: <code>4</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1139,7 +1171,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1148,18 +1181,21 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`solidcore` (the kernel&rsquo;s own calls), `kernel`, `feature`, `doc`, `command`, `import`, `io`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>self_ms</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>share</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>Of all recorded self time, 0–1. format: <code>&quot;double&quot;</code></td>
+					<td>Of all recorded self time, 0–1.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1172,7 +1208,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1182,24 +1219,28 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>Self time per category, the most first.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>compiled</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>The profiler is compiled into this build (the apps&rsquo; `profile` feature).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>dropped</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Spans left out of the trace (past its cap); they are in the rows. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Spans left out of the trace (past its cap); they are in the rows.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>enabled</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>It is recording (after this call&rsquo;s `enabled`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rows</code></td>
@@ -1207,30 +1248,35 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The span names with the most self time, the most first.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rows_total</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Span names recorded (rows lists `top` of them). minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Span names recorded (rows lists `top` of them).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>spans</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Spans recorded. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Spans recorded.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>wall_ms</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>Wall time the report covers. format: <code>&quot;double&quot;</code></td>
+					<td>Wall time the report covers.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>trace</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>Where the Chrome trace was written, when `trace` asked for one.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1243,7 +1289,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1252,36 +1299,42 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>count</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>max_ms</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>Its longest single run. format: <code>&quot;double&quot;</code></td>
+					<td>Its longest single run.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>self_ms</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>Its time less the time of the spans inside it. format: <code>&quot;double&quot;</code></td>
+					<td>Its time less the time of the spans inside it.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>total_ms</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>Its time, counting only its outermost occurrence on each thread&rsquo;s stack. format: <code>&quot;double&quot;</code></td>
+					<td>Its time, counting only its outermost occurrence on each thread&rsquo;s stack.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>

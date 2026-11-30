@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="selection.delete">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Delete what is selected, in one undo step: sketch entities (while sketching), timeline features and sketches (with the features that depend on them), construction planes and axes, bodies (a Remove feature from here on in the timeline), occurrences and components, canvases, point clouds and joints. `dry_run` reports what would go and what would fail without changing anything. Give something to delete in `items` or one of the lists; otherwise the call is refused.">
-	<meta itemprop="wordCount" content="2492">
+	<meta itemprop="wordCount" content="2490">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="selection.delete">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Delete what is selected, in one undo step: sketch entities (while sketching), timeline features and sketches (with the features that depend on them), construction planes and axes, bodies (a Remove feature from here on in the timeline), occurrences and components, canvases, point clouds and joints. `dry_run` reports what would go and what would fail without changing anything. Give something to delete in `items` or one of the lists; otherwise the call is refused.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -404,7 +404,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -414,6 +415,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Canvases and decals to delete, by id or name. Only the first 10000 are read.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>components</code></td>
@@ -421,12 +423,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Components to delete, by id or name (not the design itself). Only the first 10000 are read.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>dry_run</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Only report what would be deleted and what would fail, and change nothing. Default: false. default: <code>null</code></td>
+					<td>Only report what would be deleted and what would fail, and change nothing. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>items</code></td>
@@ -434,6 +438,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>What to delete, as selection items: `{&ldquo;type&rdquo;: &ldquo;feature&rdquo;, &ldquo;id&rdquo;: 3}`, `{&ldquo;type&rdquo;: &ldquo;body&rdquo;, &ldquo;name&rdquo;: &ldquo;Body1&rdquo;}`, `{&ldquo;type&rdquo;: &ldquo;sketch_curve&rdquo;, &ldquo;id&rdquo;: &ldquo;c1&rdquo;}` and so on. At most 10000. Items that can&rsquo;t be deleted (an origin plane, an edge or vertex, a profile outside the sketch being edited) are named in `skipped`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>joints</code></td>
@@ -441,6 +446,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Joints to delete, by id or name (at most 10000).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>occurrences</code></td>
@@ -448,6 +454,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Occurrences to delete, by id or name. One goes alone while its component has others; the last one takes the component. Only the first 10000 are read.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>point_clouds</code></td>
@@ -455,6 +462,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Point clouds to delete, by id or name. Only the first 10000 are read.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1145,7 +1153,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1154,36 +1163,42 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies still there that got a Remove feature, by name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>deleted</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The names of the timeline features that went (or would go), the selected ones and those that depended on them.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>deleted_joints</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The ids of the joints that went (or would go): the ones asked for, and those on an occurrence deleted.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>skipped</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Why some items were not deleted (an origin plane, an edge or vertex, …), each reason once.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>would_fail</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The names of the features that would fail (or now fail) to rebuild without what went, also those after a rolled-back marker.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
