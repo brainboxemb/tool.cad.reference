@@ -120,15 +120,17 @@ def verify(site, out):
                         explanation.scroll_into_view_if_needed()
                         page.screenshot(path=str(out / f"{size}-{scope}-mitcad-sources.png"), animations="disabled")
                     for lane in ("", "dev/"):
-                        for backend, version, record in (
-                            ("solidcraft", "0.50.0", "describe/solid.box.json"),
-                            ("mitcad", "0.70.0", "features/box.json"),
+                        for backend, version, topic, record in (
+                            ("solidcraft", "0.50.0", "box-dimensions", "describe/solid.box.json"),
+                            ("mitcad", "0.70.0", "box-dimensions", "features/box.json"),
+                            ("solidcraft", "0.52.0", "sketch-to-solid", "describe/solid.extrude.json"),
+                            ("mitcad", "0.77.0", "sketch-to-solid", "features/extrude.json"),
                         ):
-                            visit(lane + backend + "/", f"{lane.replace('/', '')}-{backend}-research-index")
-                            note = page.locator(f'.reference-markdown a[href$="/research/{version}-box-dimensions.html"]')
+                            visit(lane + backend + "/", f"{lane.replace('/', '')}-{backend}-{topic}-research-index")
+                            note = page.locator(f'.reference-markdown a[href$="/research/{version}-{topic}.html"]')
                             assert note.count() == 1
                             note.click()
-                            page.wait_for_url(f"**/{backend}/research/{version}-box-dimensions.html")
+                            page.wait_for_url(f"**/{backend}/research/{version}-{topic}.html")
                             assert page.locator('.reference-body[data-kind="research"]').count() == 1
                             assert page.get_by_role("heading", name="Interpretation and limitations").count() == 1
                             evidence = page.locator(f'.reference-markdown a[href$="/{version}/{record}"]')
@@ -136,7 +138,7 @@ def verify(site, out):
                             assert evidence.evaluate("(e) => e.href") == base + lane + backend + "/" + version + "/" + record
                             assert page.request.get(evidence.evaluate("(e) => e.href")).ok
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
-                            page.screenshot(path=str(out / f"{size}-{lane.replace('/', '')}-{backend}-research.png"), animations="disabled")
+                            page.screenshot(path=str(out / f"{size}-{lane.replace('/', '')}-{backend}-{topic}-research.png"), animations="disabled")
                     visit("solidcraft/0.50.0/?namespace=appearance", "appearance-catalog")
                     page.locator("#filter").fill("appearance.assign")
                     appearance = page.locator(".command:visible").filter(has=page.locator('a[href$="/commands/appearance.assign.html"]'))
