@@ -36,14 +36,14 @@ Apply a JSON model command, or an array of them, to a document. Look up its fiel
 	<meta itemprop="name" content="model_command">
 	<meta itemprop="description" content="Tools · headless MCP
 Native JSON Apply a JSON model command, or an array of them, to a document. Look up its fields and JSON Schema (add_feature: its feature type) with model_reference first. Array: runs in order as one undo step. A refused entry stops it and undoes the entries before it (entry names it); an entry whose added or edited feature fails stops it, applied (stopped_at; earlier entries stay). Reuse an earlier result without predicting ids: “as”: “&lt;name&gt;” names it, {“ref”: “&lt;name&gt;.&lt;path&gt;”} reads it (see the Array section of model_reference). Query only for topology no result gives. Sketch IDs and points: In a sketch, points, curves and texts share one numbering (p3, c4, t5) and constraints and dimensions another (k6): take ids from results or the sketch query, never predict them. In an array, name an entry (“as”: “l1”) and a later entry takes its result with {“ref”: “l1.end”} (the point at its end as written; l1.made.0: its curve). A point input [x, y] is always a new point, also where a curve ends; a text coordinate (“w/2”) stays a dimension. To join a new curve to an end, give its id or ref, or hold the two ends together afterwards with a coincident constraint. Result: the document’s state and what changed (changes); timeline: full gives the whole timeline and bodies instead, none neither; hints: up to 3 modeling tips (false omits them). Errors: isError is true only when a command is refused or a feature it added or edited fails; failed_features lists every failed feature (edited, new). A failed feature stays in the timeline: edit it, or undo or delete_feature. Unexpected result: model_reference {“guide”: “bug-reporting”}. Headless: import_print_profile and import_slicer_presets read only workspace sources into the design (into omitted or design; no project); inherited JSON needs a confined slicer folder. Other file imports and external links are refused.">
-	<meta itemprop="wordCount" content="664">
+	<meta itemprop="wordCount" content="663">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="model_command">
 	<meta name="twitter:description" content="Tools · headless MCP
 Native JSON Apply a JSON model command, or an array of them, to a document. Look up its fields and JSON Schema (add_feature: its feature type) with model_reference first. Array: runs in order as one undo step. A refused entry stops it and undoes the entries before it (entry names it); an entry whose added or edited feature fails stops it, applied (stopped_at; earlier entries stay). Reuse an earlier result without predicting ids: “as”: “&lt;name&gt;” names it, {“ref”: “&lt;name&gt;.&lt;path&gt;”} reads it (see the Array section of model_reference). Query only for topology no result gives. Sketch IDs and points: In a sketch, points, curves and texts share one numbering (p3, c4, t5) and constraints and dimensions another (k6): take ids from results or the sketch query, never predict them. In an array, name an entry (“as”: “l1”) and a later entry takes its result with {“ref”: “l1.end”} (the point at its end as written; l1.made.0: its curve). A point input [x, y] is always a new point, also where a curve ends; a text coordinate (“w/2”) stays a dimension. To join a new curve to an end, give its id or ref, or hold the two ends together afterwards with a coincident constraint. Result: the document’s state and what changed (changes); timeline: full gives the whole timeline and bodies instead, none neither; hints: up to 3 modeling tips (false omits them). Errors: isError is true only when a command is refused or a feature it added or edited fails; failed_features lists every failed feature (edited, new). A failed feature stays in the timeline: edit it, or undo or delete_feature. Unexpected result: model_reference {“guide”: “bug-reporting”}. Headless: import_print_profile and import_slicer_presets read only workspace sources into the design (into omitted or design; no project); inherited JSON needs a confined slicer folder. Other file imports and external links are refused.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -214,7 +214,8 @@ Native JSON Apply a JSON model command, or an array of them, to a document. Look
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -222,25 +223,29 @@ Native JSON Apply a JSON model command, or an array of them, to a document. Look
 					<td><code>command</code></td>
 					<td><code>object | array</code></td>
 					<td>Yes</td>
-					<td>One JSON command object {&ldquo;cmd&rdquo;: &ldquo;&lt;name&gt;&rdquo;, &hellip;its fields}, for example {&ldquo;cmd&rdquo;: &ldquo;add_feature&rdquo;, &ldquo;def&rdquo;: {&hellip;}}, or an array of them run in order. JSON numbers are millimeters and radians; write &ldquo;90 deg&rdquo; for degrees. They are millimeters in a design in any length unit (the document query&rsquo;s units.length): convert a length the user gives in the design&rsquo;s unit, or write it as text, which is read in that unit (&ldquo;0.875&rdquo;, &ldquo;0.875 in&rdquo;). model_reference gives each command&rsquo;s fields. minItems: <code>1</code>; maxItems: <code>1000</code></td>
+					<td>One JSON command object {&ldquo;cmd&rdquo;: &ldquo;&lt;name&gt;&rdquo;, &hellip;its fields}, for example {&ldquo;cmd&rdquo;: &ldquo;add_feature&rdquo;, &ldquo;def&rdquo;: {&hellip;}}, or an array of them run in order. JSON numbers are millimeters and radians; write &ldquo;90 deg&rdquo; for degrees. They are millimeters in a design in any length unit (the document query&rsquo;s units.length): convert a length the user gives in the design&rsquo;s unit, or write it as text, which is read in that unit (&ldquo;0.875&rdquo;, &ldquo;0.875 in&rdquo;). model_reference gives each command&rsquo;s fields.</td>
+					<td>minItems: <code>1</code>; maxItems: <code>1000</code></td>
 			</tr>
 			<tr>
 					<td><code>document</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>Explicit document handle returned by document_create or document_open; minLength: <code>1</code>; maxLength: <code>256</code></td>
+					<td>Explicit document handle returned by document_create or document_open</td>
+					<td>minLength: <code>1</code>; maxLength: <code>256</code></td>
 			</tr>
 			<tr>
 					<td><code>hints</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Short modeling guidance for features added or edited by this call; false omits it; default: <code>true</code></td>
+					<td>Short modeling guidance for features added or edited by this call; false omits it</td>
+					<td>default: <code>true</code></td>
 			</tr>
 			<tr>
 					<td><code>timeline</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>changed: what the command changed (default); full: the whole timeline and bodies; none: only the document&rsquo;s state; default: <code>&quot;changed&quot;</code>; enum: <code>[&quot;changed&quot;, &quot;full&quot;, &quot;none&quot;]</code></td>
+					<td>changed: what the command changed (default); full: the whole timeline and bodies; none: only the document&rsquo;s state</td>
+					<td>default: <code>&quot;changed&quot;</code>; enum: <code>[&quot;changed&quot;, &quot;full&quot;, &quot;none&quot;]</code></td>
 			</tr>
 	</tbody>
 </table>

@@ -12,7 +12,7 @@
   <meta name="description" content="Commands · headless MCP
 Native JSON Sheet process profiles &gt; Standard boxes
 Schema-only JSON Native command JSON Schema Changes a standard box’s options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model_reference {“command”: “edit_standard_box”}.
-Field Type Required here Description / constraints cmd &#34;edit_standard_box&#34; Yes rules string Yes The box’s sheet rules; pattern: &#34;^F(0|[1-9][0-9]*)$&#34; board string | null No A board of the board profile (the sheet_process query’s boards) deduction number | null No The measured deduction of a 90 degree crease, mm flute string | null No The board’s flute glue_flap number | null No The glue flap’s width, mm height number | null No Inside height, mm length number | null No Inside length, mm radius number | null No The creases’ inside radius, mm style string No Its style; another style is refused; enum: [&#34;fefco_0201&#34;, &#34;ecma_a20&#34;] thickness number | null No The board’s thickness, mm tuck number | null No A tuck end’s tuck depth, mm width number | null No Inside width, mm Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a standard box&#39;s options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_standard_box\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;board&#34;: { &#34;description&#34;: &#34;A board of the board profile (the sheet_process query&#39;s boards)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_standard_box&#34; }, &#34;deduction&#34;: { &#34;description&#34;: &#34;The measured deduction of a 90 degree crease, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;flute&#34;: { &#34;description&#34;: &#34;The board&#39;s flute&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;glue_flap&#34;: { &#34;description&#34;: &#34;The glue flap&#39;s width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;height&#34;: { &#34;description&#34;: &#34;Inside height, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;length&#34;: { &#34;description&#34;: &#34;Inside length, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;radius&#34;: { &#34;description&#34;: &#34;The creases&#39; inside radius, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;rules&#34;: { &#34;description&#34;: &#34;The box&#39;s sheet rules&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;style&#34;: { &#34;description&#34;: &#34;Its style; another style is refused&#34;, &#34;enum&#34;: [ &#34;fefco_0201&#34;, &#34;ecma_a20&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;thickness&#34;: { &#34;description&#34;: &#34;The board&#39;s thickness, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tuck&#34;: { &#34;description&#34;: &#34;A tuck end&#39;s tuck depth, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;width&#34;: { &#34;description&#34;: &#34;Inside width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;rules&#34; ], &#34;title&#34;: &#34;edit_standard_box&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/edit_standard_box.html" itemprop="url" />
+Field Type Required here Description Constraints cmd &#34;edit_standard_box&#34; Yes rules string Yes The box’s sheet rules pattern: &#34;^F(0|[1-9][0-9]*)$&#34; board string | null No A board of the board profile (the sheet_process query’s boards) deduction number | null No The measured deduction of a 90 degree crease, mm flute string | null No The board’s flute glue_flap number | null No The glue flap’s width, mm height number | null No Inside height, mm length number | null No Inside length, mm radius number | null No The creases’ inside radius, mm style string No Its style; another style is refused enum: [&#34;fefco_0201&#34;, &#34;ecma_a20&#34;] thickness number | null No The board’s thickness, mm tuck number | null No A tuck end’s tuck depth, mm width number | null No Inside width, mm Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a standard box&#39;s options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_standard_box\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;board&#34;: { &#34;description&#34;: &#34;A board of the board profile (the sheet_process query&#39;s boards)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_standard_box&#34; }, &#34;deduction&#34;: { &#34;description&#34;: &#34;The measured deduction of a 90 degree crease, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;flute&#34;: { &#34;description&#34;: &#34;The board&#39;s flute&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;glue_flap&#34;: { &#34;description&#34;: &#34;The glue flap&#39;s width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;height&#34;: { &#34;description&#34;: &#34;Inside height, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;length&#34;: { &#34;description&#34;: &#34;Inside length, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;radius&#34;: { &#34;description&#34;: &#34;The creases&#39; inside radius, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;rules&#34;: { &#34;description&#34;: &#34;The box&#39;s sheet rules&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;style&#34;: { &#34;description&#34;: &#34;Its style; another style is refused&#34;, &#34;enum&#34;: [ &#34;fefco_0201&#34;, &#34;ecma_a20&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;thickness&#34;: { &#34;description&#34;: &#34;The board&#39;s thickness, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tuck&#34;: { &#34;description&#34;: &#34;A tuck end&#39;s tuck depth, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;width&#34;: { &#34;description&#34;: &#34;Inside width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;rules&#34; ], &#34;title&#34;: &#34;edit_standard_box&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/edit_standard_box.html" itemprop="url" />
 
 <meta property="og:title" content="edit_standard_box">
 <meta
@@ -33,7 +33,8 @@ Native command JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -42,78 +43,91 @@ Native command JSON Schema
 					&quot;edit_standard_box&quot;
 					Yes
 					
+					
 			
 			
 					rules
 					string
 					Yes
-					The box&rsquo;s sheet rules; pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+					The box&rsquo;s sheet rules
+					pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
 			
 			
 					board
 					string | null
 					No
 					A board of the board profile (the sheet_process query&rsquo;s boards)
+					
 			
 			
 					deduction
 					number | null
 					No
 					The measured deduction of a 90 degree crease, mm
+					
 			
 			
 					flute
 					string | null
 					No
 					The board&rsquo;s flute
+					
 			
 			
 					glue_flap
 					number | null
 					No
 					The glue flap&rsquo;s width, mm
+					
 			
 			
 					height
 					number | null
 					No
 					Inside height, mm
+					
 			
 			
 					length
 					number | null
 					No
 					Inside length, mm
+					
 			
 			
 					radius
 					number | null
 					No
 					The creases&rsquo; inside radius, mm
+					
 			
 			
 					style
 					string
 					No
-					Its style; another style is refused; enum: [&quot;fefco_0201&quot;, &quot;ecma_a20&quot;]
+					Its style; another style is refused
+					enum: [&quot;fefco_0201&quot;, &quot;ecma_a20&quot;]
 			
 			
 					thickness
 					number | null
 					No
 					The board&rsquo;s thickness, mm
+					
 			
 			
 					tuck
 					number | null
 					No
 					A tuck end&rsquo;s tuck depth, mm
+					
 			
 			
 					width
 					number | null
 					No
 					Inside width, mm
+					
 			
 	
 
@@ -270,17 +284,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 	<meta itemprop="description" content="Commands · headless MCP
 Native JSON Sheet process profiles &gt; Standard boxes
 Schema-only JSON Native command JSON Schema Changes a standard box’s options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model_reference {“command”: “edit_standard_box”}.
-Field Type Required here Description / constraints cmd &#34;edit_standard_box&#34; Yes rules string Yes The box’s sheet rules; pattern: &#34;^F(0|[1-9][0-9]*)$&#34; board string | null No A board of the board profile (the sheet_process query’s boards) deduction number | null No The measured deduction of a 90 degree crease, mm flute string | null No The board’s flute glue_flap number | null No The glue flap’s width, mm height number | null No Inside height, mm length number | null No Inside length, mm radius number | null No The creases’ inside radius, mm style string No Its style; another style is refused; enum: [&#34;fefco_0201&#34;, &#34;ecma_a20&#34;] thickness number | null No The board’s thickness, mm tuck number | null No A tuck end’s tuck depth, mm width number | null No Inside width, mm Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a standard box&#39;s options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_standard_box\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;board&#34;: { &#34;description&#34;: &#34;A board of the board profile (the sheet_process query&#39;s boards)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_standard_box&#34; }, &#34;deduction&#34;: { &#34;description&#34;: &#34;The measured deduction of a 90 degree crease, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;flute&#34;: { &#34;description&#34;: &#34;The board&#39;s flute&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;glue_flap&#34;: { &#34;description&#34;: &#34;The glue flap&#39;s width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;height&#34;: { &#34;description&#34;: &#34;Inside height, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;length&#34;: { &#34;description&#34;: &#34;Inside length, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;radius&#34;: { &#34;description&#34;: &#34;The creases&#39; inside radius, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;rules&#34;: { &#34;description&#34;: &#34;The box&#39;s sheet rules&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;style&#34;: { &#34;description&#34;: &#34;Its style; another style is refused&#34;, &#34;enum&#34;: [ &#34;fefco_0201&#34;, &#34;ecma_a20&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;thickness&#34;: { &#34;description&#34;: &#34;The board&#39;s thickness, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tuck&#34;: { &#34;description&#34;: &#34;A tuck end&#39;s tuck depth, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;width&#34;: { &#34;description&#34;: &#34;Inside width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;rules&#34; ], &#34;title&#34;: &#34;edit_standard_box&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="1289">
+Field Type Required here Description Constraints cmd &#34;edit_standard_box&#34; Yes rules string Yes The box’s sheet rules pattern: &#34;^F(0|[1-9][0-9]*)$&#34; board string | null No A board of the board profile (the sheet_process query’s boards) deduction number | null No The measured deduction of a 90 degree crease, mm flute string | null No The board’s flute glue_flap number | null No The glue flap’s width, mm height number | null No Inside height, mm length number | null No Inside length, mm radius number | null No The creases’ inside radius, mm style string No Its style; another style is refused enum: [&#34;fefco_0201&#34;, &#34;ecma_a20&#34;] thickness number | null No The board’s thickness, mm tuck number | null No A tuck end’s tuck depth, mm width number | null No Inside width, mm Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a standard box&#39;s options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_standard_box\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;board&#34;: { &#34;description&#34;: &#34;A board of the board profile (the sheet_process query&#39;s boards)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_standard_box&#34; }, &#34;deduction&#34;: { &#34;description&#34;: &#34;The measured deduction of a 90 degree crease, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;flute&#34;: { &#34;description&#34;: &#34;The board&#39;s flute&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;glue_flap&#34;: { &#34;description&#34;: &#34;The glue flap&#39;s width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;height&#34;: { &#34;description&#34;: &#34;Inside height, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;length&#34;: { &#34;description&#34;: &#34;Inside length, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;radius&#34;: { &#34;description&#34;: &#34;The creases&#39; inside radius, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;rules&#34;: { &#34;description&#34;: &#34;The box&#39;s sheet rules&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;style&#34;: { &#34;description&#34;: &#34;Its style; another style is refused&#34;, &#34;enum&#34;: [ &#34;fefco_0201&#34;, &#34;ecma_a20&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;thickness&#34;: { &#34;description&#34;: &#34;The board&#39;s thickness, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tuck&#34;: { &#34;description&#34;: &#34;A tuck end&#39;s tuck depth, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;width&#34;: { &#34;description&#34;: &#34;Inside width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;rules&#34; ], &#34;title&#34;: &#34;edit_standard_box&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1288">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="edit_standard_box">
 	<meta name="twitter:description" content="Commands · headless MCP
 Native JSON Sheet process profiles &gt; Standard boxes
 Schema-only JSON Native command JSON Schema Changes a standard box’s options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model_reference {“command”: “edit_standard_box”}.
-Field Type Required here Description / constraints cmd &#34;edit_standard_box&#34; Yes rules string Yes The box’s sheet rules; pattern: &#34;^F(0|[1-9][0-9]*)$&#34; board string | null No A board of the board profile (the sheet_process query’s boards) deduction number | null No The measured deduction of a 90 degree crease, mm flute string | null No The board’s flute glue_flap number | null No The glue flap’s width, mm height number | null No Inside height, mm length number | null No Inside length, mm radius number | null No The creases’ inside radius, mm style string No Its style; another style is refused; enum: [&#34;fefco_0201&#34;, &#34;ecma_a20&#34;] thickness number | null No The board’s thickness, mm tuck number | null No A tuck end’s tuck depth, mm width number | null No Inside width, mm Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a standard box&#39;s options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_standard_box\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;board&#34;: { &#34;description&#34;: &#34;A board of the board profile (the sheet_process query&#39;s boards)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_standard_box&#34; }, &#34;deduction&#34;: { &#34;description&#34;: &#34;The measured deduction of a 90 degree crease, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;flute&#34;: { &#34;description&#34;: &#34;The board&#39;s flute&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;glue_flap&#34;: { &#34;description&#34;: &#34;The glue flap&#39;s width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;height&#34;: { &#34;description&#34;: &#34;Inside height, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;length&#34;: { &#34;description&#34;: &#34;Inside length, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;radius&#34;: { &#34;description&#34;: &#34;The creases&#39; inside radius, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;rules&#34;: { &#34;description&#34;: &#34;The box&#39;s sheet rules&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;style&#34;: { &#34;description&#34;: &#34;Its style; another style is refused&#34;, &#34;enum&#34;: [ &#34;fefco_0201&#34;, &#34;ecma_a20&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;thickness&#34;: { &#34;description&#34;: &#34;The board&#39;s thickness, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tuck&#34;: { &#34;description&#34;: &#34;A tuck end&#39;s tuck depth, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;width&#34;: { &#34;description&#34;: &#34;Inside width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;rules&#34; ], &#34;title&#34;: &#34;edit_standard_box&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints cmd &#34;edit_standard_box&#34; Yes rules string Yes The box’s sheet rules pattern: &#34;^F(0|[1-9][0-9]*)$&#34; board string | null No A board of the board profile (the sheet_process query’s boards) deduction number | null No The measured deduction of a 90 degree crease, mm flute string | null No The board’s flute glue_flap number | null No The glue flap’s width, mm height number | null No Inside height, mm length number | null No Inside length, mm radius number | null No The creases’ inside radius, mm style string No Its style; another style is refused enum: [&#34;fefco_0201&#34;, &#34;ecma_a20&#34;] thickness number | null No The board’s thickness, mm tuck number | null No A tuck end’s tuck depth, mm width number | null No Inside width, mm Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes a standard box&#39;s options: its rules, blank and creases are made again and its Face and Folds follow, in one undo step; null takes an option away (mitcad#1939). Result: rules, outline, creases, face. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_standard_box\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;edit_standard_box&#34;, &#34;height&#34;: 200, &#34;rules&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;board&#34;: { &#34;description&#34;: &#34;A board of the board profile (the sheet_process query&#39;s boards)&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_standard_box&#34; }, &#34;deduction&#34;: { &#34;description&#34;: &#34;The measured deduction of a 90 degree crease, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;flute&#34;: { &#34;description&#34;: &#34;The board&#39;s flute&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;glue_flap&#34;: { &#34;description&#34;: &#34;The glue flap&#39;s width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;height&#34;: { &#34;description&#34;: &#34;Inside height, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;length&#34;: { &#34;description&#34;: &#34;Inside length, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;radius&#34;: { &#34;description&#34;: &#34;The creases&#39; inside radius, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;rules&#34;: { &#34;description&#34;: &#34;The box&#39;s sheet rules&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;style&#34;: { &#34;description&#34;: &#34;Its style; another style is refused&#34;, &#34;enum&#34;: [ &#34;fefco_0201&#34;, &#34;ecma_a20&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;thickness&#34;: { &#34;description&#34;: &#34;The board&#39;s thickness, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tuck&#34;: { &#34;description&#34;: &#34;A tuck end&#39;s tuck depth, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;width&#34;: { &#34;description&#34;: &#34;Inside width, mm&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;rules&#34; ], &#34;title&#34;: &#34;edit_standard_box&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -454,7 +468,8 @@ Field Type Required here Description / constraints cmd &#34;edit_standard_box&#3
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -463,78 +478,91 @@ Field Type Required here Description / constraints cmd &#34;edit_standard_box&#3
 					<td><code>&quot;edit_standard_box&quot;</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rules</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The box&rsquo;s sheet rules; pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+					<td>The box&rsquo;s sheet rules</td>
+					<td>pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>board</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A board of the board profile (the sheet_process query&rsquo;s boards)</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>deduction</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
 					<td>The measured deduction of a 90 degree crease, mm</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>flute</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The board&rsquo;s flute</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>glue_flap</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
 					<td>The glue flap&rsquo;s width, mm</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>height</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
 					<td>Inside height, mm</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>length</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
 					<td>Inside length, mm</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>radius</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
 					<td>The creases&rsquo; inside radius, mm</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>style</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>Its style; another style is refused; enum: <code>[&quot;fefco_0201&quot;, &quot;ecma_a20&quot;]</code></td>
+					<td>Its style; another style is refused</td>
+					<td>enum: <code>[&quot;fefco_0201&quot;, &quot;ecma_a20&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>thickness</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
 					<td>The board&rsquo;s thickness, mm</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>tuck</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
 					<td>A tuck end&rsquo;s tuck depth, mm</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>width</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
 					<td>Inside width, mm</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

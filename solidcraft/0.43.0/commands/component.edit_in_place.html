@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="component.edit_in_place">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Edit a linked component’s design in place. In the app window: open the design it links in a tab of its own, with the rest of the assembly drawn faded around it as the placement `path` puts it; `component.finish_edit` goes back. It fails when the component is not linked, the assembly has no file yet, something is open or running in it, or the linked file is missing, on a network location not allowed yet or open in another SolidCraft. Asked while the assembly’s agent is in its turn, the part opens once the turn ends (`queued`). Outside the window it only checks the component and the placement.">
-	<meta itemprop="wordCount" content="865">
+	<meta itemprop="wordCount" content="863">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="component.edit_in_place">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Edit a linked component’s design in place. In the app window: open the design it links in a tab of its own, with the rest of the assembly drawn faded around it as the placement `path` puts it; `component.finish_edit` goes back. It fails when the component is not linked, the assembly has no file yet, something is open or running in it, or the linked file is missing, on a network location not allowed yet or open in another SolidCraft. Asked while the assembly’s agent is in its turn, the part opens once the turn ends (`queued`). Outside the window it only checks the component and the placement.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -396,7 +396,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -406,12 +407,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The linked component, by id or name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>The placement to edit it at, as occurrence ids from the top of the assembly down (`component.list`). Default: the component&rsquo;s first placement. default: <code>null</code></td>
+					<td>The placement to edit it at, as occurrence ids from the top of the assembly down (`component.list`). Default: the component&rsquo;s first placement.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -484,7 +487,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -492,25 +496,29 @@ Input JSON Schema
 					<td><code>component</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The component, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The component, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The placement it is edited at.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>queued</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>In the app window, asked while the design&rsquo;s agent is in its turn: the part opens once the turn ends (Stop cancels it).</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>inspect.clearance – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Find the solid bodies that overlap, and those closer than `clearance`, in world placement. Distances are measured on the exact faces and edges; the meshes only rule pairs out. Mesh bodies aren’t measured: each is listed in `unchecked`.
-Field Type Required here Description / constraints against StringList | null No Only pairs with one body in `bodies` and the other here. bodies StringList | null No The bodies to check (default: every solid body but those in `against`). clearance number | null No Report pairs closer than this, in mm: 0 to 1 000 000 (default 0). default: null; minimum: 0; maximum: 1000000.0; exclusiveMaximum: 1000000000.0 envelopes boolean | null No Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: null min_volume number | null No Smaller overlaps count as contact, in mm³ (default 0.01). default: null; minimum: 0; maximum: 1000000000.0; exclusiveMaximum: 1000000000.0 nearest number | null No Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down. default: null; minimum: 0; maximum: 1000.0; exclusiveMaximum: 1000000000.0 skip_within enum No Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair. enum: [&#34;occurrence&#34;, &#34;component&#34;, null] tolerance number | null No A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6). default: null; minimum: 0; maximum: 1.0; exclusiveMaximum: 1000000000.0 Structure: against anyOf 1 — StringList anyOf 2 — null Structure: bodies anyOf 1 — StringList anyOf 2 — null Referenced types Input JSON Schema type StringList string | array of (string)" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.49.0/commands/inspect.clearance.html" itemprop="url" />
+Field Type Required here Description Constraints against StringList | null No Only pairs with one body in `bodies` and the other here. bodies StringList | null No The bodies to check (default: every solid body but those in `against`). clearance number | null No Report pairs closer than this, in mm: 0 to 1 000 000 (default 0). default: null; minimum: 0; maximum: 1000000.0; exclusiveMaximum: 1000000000.0 envelopes boolean | null No Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: null min_volume number | null No Smaller overlaps count as contact, in mm³ (default 0.01). default: null; minimum: 0; maximum: 1000000000.0; exclusiveMaximum: 1000000000.0 nearest number | null No Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down. default: null; minimum: 0; maximum: 1000.0; exclusiveMaximum: 1000000000.0 skip_within enum No Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair. enum: [&#34;occurrence&#34;, &#34;component&#34;, null] tolerance number | null No A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6). default: null; minimum: 0; maximum: 1.0; exclusiveMaximum: 1000000000.0 Structure: against anyOf 1 — StringList anyOf 2 — null Structure: bodies anyOf 1 — StringList anyOf 2 — null Referenced types Input JSON Schema type StringList string | array of (string)" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.49.0/commands/inspect.clearance.html" itemprop="url" />
 
 <meta property="og:title" content="inspect.clearance">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -38,6 +39,7 @@ Input JSON Schema
  | null
 					No
 					Only pairs with one body in `bodies` and the other here.
+					
 			
 			
 					bodies
@@ -45,42 +47,49 @@ Input JSON Schema
  | null
 					No
 					The bodies to check (default: every solid body but those in `against`).
+					
 			
 			
 					clearance
 					number | null
 					No
-					Report pairs closer than this, in mm: 0 to 1 000 000 (default 0). default: null; minimum: 0; maximum: 1000000.0; exclusiveMaximum: 1000000000.0
+					Report pairs closer than this, in mm: 0 to 1 000 000 (default 0).
+					default: null; minimum: 0; maximum: 1000000.0; exclusiveMaximum: 1000000000.0
 			
 			
 					envelopes
 					boolean | null
 					No
-					Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: null
+					Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it.
+					default: null
 			
 			
 					min_volume
 					number | null
 					No
-					Smaller overlaps count as contact, in mm³ (default 0.01). default: null; minimum: 0; maximum: 1000000000.0; exclusiveMaximum: 1000000000.0
+					Smaller overlaps count as contact, in mm³ (default 0.01).
+					default: null; minimum: 0; maximum: 1000000000.0; exclusiveMaximum: 1000000000.0
 			
 			
 					nearest
 					number | null
 					No
-					Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down. default: null; minimum: 0; maximum: 1000.0; exclusiveMaximum: 1000000000.0
+					Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down.
+					default: null; minimum: 0; maximum: 1000.0; exclusiveMaximum: 1000000000.0
 			
 			
 					skip_within
 					enum
 					No
-					Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair. enum: [&quot;occurrence&quot;, &quot;component&quot;, null]
+					Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair.
+					enum: [&quot;occurrence&quot;, &quot;component&quot;, null]
 			
 			
 					tolerance
 					number | null
 					No
-					A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6). default: null; minimum: 0; maximum: 1.0; exclusiveMaximum: 1000000000.0
+					A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6).
+					default: null; minimum: 0; maximum: 1.0; exclusiveMaximum: 1000000000.0
 			
 	
 
@@ -113,15 +122,15 @@ Referenced types
 
 	<meta itemprop="name" content="inspect.clearance">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Find the solid bodies that overlap, and those closer than `clearance`, in world placement. Distances are measured on the exact faces and edges; the meshes only rule pairs out. Mesh bodies aren’t measured: each is listed in `unchecked`.
-Field Type Required here Description / constraints against StringList | null No Only pairs with one body in `bodies` and the other here. bodies StringList | null No The bodies to check (default: every solid body but those in `against`). clearance number | null No Report pairs closer than this, in mm: 0 to 1 000 000 (default 0). default: null; minimum: 0; maximum: 1000000.0; exclusiveMaximum: 1000000000.0 envelopes boolean | null No Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: null min_volume number | null No Smaller overlaps count as contact, in mm³ (default 0.01). default: null; minimum: 0; maximum: 1000000000.0; exclusiveMaximum: 1000000000.0 nearest number | null No Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down. default: null; minimum: 0; maximum: 1000.0; exclusiveMaximum: 1000000000.0 skip_within enum No Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair. enum: [&#34;occurrence&#34;, &#34;component&#34;, null] tolerance number | null No A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6). default: null; minimum: 0; maximum: 1.0; exclusiveMaximum: 1000000000.0 Structure: against anyOf 1 — StringList anyOf 2 — null Structure: bodies anyOf 1 — StringList anyOf 2 — null Referenced types Input JSON Schema type StringList string | array of (string)">
-	<meta itemprop="wordCount" content="2514">
+Field Type Required here Description Constraints against StringList | null No Only pairs with one body in `bodies` and the other here. bodies StringList | null No The bodies to check (default: every solid body but those in `against`). clearance number | null No Report pairs closer than this, in mm: 0 to 1 000 000 (default 0). default: null; minimum: 0; maximum: 1000000.0; exclusiveMaximum: 1000000000.0 envelopes boolean | null No Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: null min_volume number | null No Smaller overlaps count as contact, in mm³ (default 0.01). default: null; minimum: 0; maximum: 1000000000.0; exclusiveMaximum: 1000000000.0 nearest number | null No Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down. default: null; minimum: 0; maximum: 1000.0; exclusiveMaximum: 1000000000.0 skip_within enum No Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair. enum: [&#34;occurrence&#34;, &#34;component&#34;, null] tolerance number | null No A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6). default: null; minimum: 0; maximum: 1.0; exclusiveMaximum: 1000000000.0 Structure: against anyOf 1 — StringList anyOf 2 — null Structure: bodies anyOf 1 — StringList anyOf 2 — null Referenced types Input JSON Schema type StringList string | array of (string)">
+	<meta itemprop="wordCount" content="2507">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="inspect.clearance">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Find the solid bodies that overlap, and those closer than `clearance`, in world placement. Distances are measured on the exact faces and edges; the meshes only rule pairs out. Mesh bodies aren’t measured: each is listed in `unchecked`.
-Field Type Required here Description / constraints against StringList | null No Only pairs with one body in `bodies` and the other here. bodies StringList | null No The bodies to check (default: every solid body but those in `against`). clearance number | null No Report pairs closer than this, in mm: 0 to 1 000 000 (default 0). default: null; minimum: 0; maximum: 1000000.0; exclusiveMaximum: 1000000000.0 envelopes boolean | null No Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: null min_volume number | null No Smaller overlaps count as contact, in mm³ (default 0.01). default: null; minimum: 0; maximum: 1000000000.0; exclusiveMaximum: 1000000000.0 nearest number | null No Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down. default: null; minimum: 0; maximum: 1000.0; exclusiveMaximum: 1000000000.0 skip_within enum No Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair. enum: [&#34;occurrence&#34;, &#34;component&#34;, null] tolerance number | null No A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6). default: null; minimum: 0; maximum: 1.0; exclusiveMaximum: 1000000000.0 Structure: against anyOf 1 — StringList anyOf 2 — null Structure: bodies anyOf 1 — StringList anyOf 2 — null Referenced types Input JSON Schema type StringList string | array of (string)">
+Field Type Required here Description Constraints against StringList | null No Only pairs with one body in `bodies` and the other here. bodies StringList | null No The bodies to check (default: every solid body but those in `against`). clearance number | null No Report pairs closer than this, in mm: 0 to 1 000 000 (default 0). default: null; minimum: 0; maximum: 1000000.0; exclusiveMaximum: 1000000000.0 envelopes boolean | null No Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: null min_volume number | null No Smaller overlaps count as contact, in mm³ (default 0.01). default: null; minimum: 0; maximum: 1000000000.0; exclusiveMaximum: 1000000000.0 nearest number | null No Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down. default: null; minimum: 0; maximum: 1000.0; exclusiveMaximum: 1000000000.0 skip_within enum No Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair. enum: [&#34;occurrence&#34;, &#34;component&#34;, null] tolerance number | null No A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6). default: null; minimum: 0; maximum: 1.0; exclusiveMaximum: 1000000000.0 Structure: against anyOf 1 — StringList anyOf 2 — null Structure: bodies anyOf 1 — StringList anyOf 2 — null Referenced types Input JSON Schema type StringList string | array of (string)">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -488,7 +497,8 @@ Field Type Required here Description / constraints against StringList | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -498,6 +508,7 @@ Field Type Required here Description / constraints against StringList | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>Only pairs with one body in `bodies` and the other here.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>bodies</code></td>
@@ -505,42 +516,49 @@ Field Type Required here Description / constraints against StringList | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies to check (default: every solid body but those in `against`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>clearance</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Report pairs closer than this, in mm: 0 to 1 000 000 (default 0). default: <code>null</code>; minimum: <code>0</code>; maximum: <code>1000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
+					<td>Report pairs closer than this, in mm: 0 to 1 000 000 (default 0).</td>
+					<td>default: <code>null</code>; minimum: <code>0</code>; maximum: <code>1000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>envelopes</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: <code>null</code></td>
+					<td>Component envelopes (`solid.bounding_solid` with `component`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>min_volume</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Smaller overlaps count as contact, in mm³ (default 0.01). default: <code>null</code>; minimum: <code>0</code>; maximum: <code>1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
+					<td>Smaller overlaps count as contact, in mm³ (default 0.01).</td>
+					<td>default: <code>null</code>; minimum: <code>0</code>; maximum: <code>1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>nearest</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down. default: <code>null</code>; minimum: <code>0</code>; maximum: <code>1000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
+					<td>Each body of `bodies` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down.</td>
+					<td>default: <code>null</code>; minimum: <code>0</code>; maximum: <code>1000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>skip_within</code></td>
 					<td><code>enum</code></td>
 					<td>No</td>
-					<td>Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair. enum: <code>[&quot;occurrence&quot;, &quot;component&quot;, null]</code></td>
+					<td>Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair.</td>
+					<td>enum: <code>[&quot;occurrence&quot;, &quot;component&quot;, null]</code></td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6). default: <code>null</code>; minimum: <code>0</code>; maximum: <code>1.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
+					<td>A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6).</td>
+					<td>default: <code>null</code>; minimum: <code>0</code>; maximum: <code>1.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -699,7 +717,8 @@ Field Type Required here Description / constraints against StringList | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -707,13 +726,15 @@ Field Type Required here Description / constraints against StringList | null No 
 					<td><code>bodies</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many solid bodies were checked. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many solid bodies were checked.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>How long it took (ms). format: <code>&quot;double&quot;</code></td>
+					<td>How long it took (ms).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>near</code></td>
@@ -721,12 +742,14 @@ Field Type Required here Description / constraints against StringList | null No 
 )</td>
 					<td>Yes</td>
 					<td>Pairs closer than `clearance`, nearest first; a pair in contact is at 0.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>nearest</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>With `nearest`: each body of `bodies`, with its nearest others (pairs in `unchecked` are omitted).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>overlaps</code></td>
@@ -734,30 +757,35 @@ Field Type Required here Description / constraints against StringList | null No 
 )</td>
 					<td>Yes</td>
 					<td>Pairs that share at least `min_volume`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>pairs_checked</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>pairs_pruned</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Pairs ruled out by their boxes. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Pairs ruled out by their boxes.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>pairs_reused</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Of those, the pairs measured by an earlier call: neither body changed or moved since. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Of those, the pairs measured by an earlier call: neither body changed or moved since.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>truncated</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether there were more pairs than one call measures.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>unchecked</code></td>
@@ -765,18 +793,21 @@ Field Type Required here Description / constraints against StringList | null No 
 )</td>
 					<td>Yes</td>
 					<td>Pairs whose overlap couldn&rsquo;t be worked out, and each mesh body, which isn&rsquo;t measured (`b` is then `null`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -809,7 +840,8 @@ Field Type Required here Description / constraints against StringList | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -818,48 +850,56 @@ Field Type Required here Description / constraints against StringList | null No 
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>b</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>distance_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>The nearest point on `a`. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>The nearest point on `a`.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>The nearest point on `b`. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>The nearest point on `b`.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>exact</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>`false` when measured on the meshes; absent when measured on the exact faces and edges.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>overlap_mm3</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>For a contact: the volume they share, below `min_volume` (mm³). format: <code>&quot;double&quot;</code></td>
+					<td>For a contact: the volume they share, below `min_volume` (mm³).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -872,7 +912,8 @@ Field Type Required here Description / constraints against StringList | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -881,11 +922,13 @@ Field Type Required here Description / constraints against StringList | null No 
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>distance_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
@@ -893,6 +936,7 @@ Field Type Required here Description / constraints against StringList | null No 
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -905,7 +949,8 @@ Field Type Required here Description / constraints against StringList | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -914,17 +959,20 @@ Field Type Required here Description / constraints against StringList | null No 
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>area_mm2</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The area of the shared volume&rsquo;s surface (mm²). format: <code>&quot;double&quot;</code></td>
+					<td>The area of the shared volume&rsquo;s surface (mm²).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>b</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -933,24 +981,28 @@ Field Type Required here Description / constraints against StringList | null No 
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>center</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
+					<td></td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>volume_mm3</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The volume they share (mm³). format: <code>&quot;double&quot;</code></td>
+					<td>The volume they share (mm³).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -963,7 +1015,8 @@ Field Type Required here Description / constraints against StringList | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -971,12 +1024,14 @@ Field Type Required here Description / constraints against StringList | null No 
 					<td><code>max</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
+					<td></td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>min</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
+					<td></td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
@@ -984,6 +1039,7 @@ Field Type Required here Description / constraints against StringList | null No 
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -996,7 +1052,8 @@ Field Type Required here Description / constraints against StringList | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1005,17 +1062,20 @@ Field Type Required here Description / constraints against StringList | null No 
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>b</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>The other body; `null` for a mesh body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reason</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -1023,6 +1083,7 @@ Field Type Required here Description / constraints against StringList | null No 
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

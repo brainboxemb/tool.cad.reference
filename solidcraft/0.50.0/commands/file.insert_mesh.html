@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="file.insert_mesh">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a 3MF, STL, OBJ, PLY or glTF mesh file into the design as mesh bodies, in a new component named after the file and placed in the active component. A glTF file’s node tree becomes nested components held as one rigid group until `component.unlock`, a mesh placed again becomes another occurrence, its materials become the bodies’ appearances, and its metres become millimetres.">
-	<meta itemprop="wordCount" content="3024">
+	<meta itemprop="wordCount" content="3022">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="file.insert_mesh">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a 3MF, STL, OBJ, PLY or glTF mesh file into the design as mesh bodies, in a new component named after the file and placed in the active component. A glTF file’s node tree becomes nested components held as one rigid group until `component.unlock`, a mesh placed again becomes another occurrence, its materials become the bodies’ appearances, and its metres become millimetres.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -420,19 +421,22 @@ Input JSON Schema
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The file to insert: `.3mf`, `.stl`, `.obj`, `.ply` (with faces), `.glb`, `.gltf`, or OpenUSD&rsquo;s `.usd`, `.usda`, `.usdc` or `.usdz` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. Its meshes join the design as mesh bodies in a new component, placed in the active component. maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>The file to insert: `.3mf`, `.stl`, `.obj`, `.ply` (with faces), `.glb`, `.gltf`, or OpenUSD&rsquo;s `.usd`, `.usda`, `.usdc` or `.usdz` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. Its meshes join the design as mesh bodies in a new component, placed in the active component.</td>
+					<td>maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>crease_angle_degrees</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Shading crease angle in degrees, from 0 through 180. Zero clears imported normals for the previous flat-shading behavior; positive angles regenerate angle-weighted normals across manifold edges below this angle. Omitted or null keeps authored OBJ normals and smoothing groups, or flat shading when absent. Geometry stays unchanged. minimum: <code>0.0</code>; maximum: <code>180.0</code>; format: <code>&quot;double&quot;</code></td>
+					<td>Shading crease angle in degrees, from 0 through 180. Zero clears imported normals for the previous flat-shading behavior; positive angles regenerate angle-weighted normals across manifold edges below this angle. Omitted or null keeps authored OBJ normals and smoothing groups, or flat shading when absent. Geometry stays unchanged.</td>
+					<td>minimum: <code>0.0</code>; maximum: <code>180.0</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>folder</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>Read only when `up` is given for a glTF or OpenUSD file, where it is checked and changes nothing: true or false. It is whether a STEP import goes into a history folder (`file.insert_step`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>geometry</code></td>
@@ -440,24 +444,28 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>For an OpenUSD file only (any other file is refused it): what it brings in. `meshes` (the default) reads its meshes as mesh bodies, as before; `exact` reads its exact B-rep where it has one (a `BrepArray`&rsquo;s solids and shells) as B-rep bodies of an Import feature, and only its meshes with no B-rep as mesh bodies, the reply saying `geometry: &ldquo;exact&rdquo;` (`crease_angle_degrees` is refused with it).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new component&rsquo;s name, and the feature&rsquo;s. Default (also when blank): the file&rsquo;s name without its extension. default: <code>null</code></td>
+					<td>The new component&rsquo;s name, and the feature&rsquo;s. Default (also when blank): the file&rsquo;s name without its extension.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>names</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>Read only when `up` is given for a glTF or OpenUSD file, where it is checked and changes nothing: `auto`, `solid`, `product` or `instance`, in any case. It is how a STEP file&rsquo;s bodies are named (`file.insert_step`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>origin</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>Whether, once the mesh is read, scaled and stood up, the import&rsquo;s occurrence is moved so the box around its bodies is centred on X and Y of the active component with its lowest point on Z = 0 (the reply gives the shift as `moved_to_origin`). Default: false, so the mesh keeps the coordinates its file gives it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>units</code></td>
@@ -465,6 +473,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>For an STL, OBJ or PLY file: the unit its coordinates are in, scaled to millimetres as the file is read: `mm`, `cm`, `m`, `in` or `ft`, in any case. Default: mm. A 3MF, glTF or OpenUSD file states its own, and is refused `units`. The design keeps the millimetre mesh and not the unit, so insert the file again to try another.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>up</code></td>
@@ -472,6 +481,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>For a glTF or OpenUSD file only (any other file is refused it): `y` turns the import&rsquo;s component a quarter turn about X, so Y becomes Z, and the reply gives its occurrence as `stand_up`; `z` keeps the file&rsquo;s axes. Any case. Default: `y` for glTF (glTF has Y up), and for OpenUSD the axis the file says is up (Y when it says nothing).</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -664,7 +674,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -673,102 +684,119 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the import made, by name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>component</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new component&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new component&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>component_name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new component&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The same names as `bodies`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The mesh import feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The mesh import feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>The component&rsquo;s occurrence in the active component; null when it has none. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The component&rsquo;s occurrence in the active component; null when it has none.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The file, as given.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What the file reader noticed and put right.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>geometry</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>`exact` when an OpenUSD file was read for its exact geometry (`geometry: &ldquo;exact&rdquo;`): the feature is then an Import feature, its B-reps B-rep bodies. Absent for meshes.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>moved_to_origin</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>With `origin`: the shift, [x, y, z] in mm, that moved the import to the origin; absent when it was not moved. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>With `origin`: the shift, [x, y, z] in mm, that moved the import to the origin; absent when it was not moved.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rigid_members</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>How many occurrences its rigid group holds together. Only when `subcomponents` is given. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many occurrences its rigid group holds together. Only when `subcomponents` is given.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stand_up</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>For a glTF file stood up from Y up to Z up: the occurrence that was turned. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>For a glTF file stood up from Y up to Z up: the occurrence that was turned.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>subcomponents</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>How many components were made below it (a glTF file&rsquo;s nodes). Only when there are some. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many components were made below it (a glTF file&rsquo;s nodes). Only when there are some.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>units</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The unit the file&rsquo;s coordinates were read in, when `units` was given.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

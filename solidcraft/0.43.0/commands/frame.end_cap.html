@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="frame.end_cap">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema The keys `features::add_feature` reads for every feature command, whatever else it takes: the feature’s name, the new bodies’ names and the bodies taking part. A feature command’s parameters include it with ```ignore #[serde(flatten, deserialize_with = “feature_common”)] pub common: FeatureCommon, ``` Two keys `add_feature` also reads aren’t here. `targets` it reads only for primitives; the other commands that read it are the ones that combine bodies. `operation` it reads for every feature (a cut where the active component has no bodies takes part in all of them), but only the commands that combine bodies take one; those declare it with their own type ([`OperationParam`] or [`ExtrudeOperation`]), and for the rest it is a caller’s mistake.">
-	<meta itemprop="wordCount" content="2414">
+	<meta itemprop="wordCount" content="2409">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="frame.end_cap">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema The keys `features::add_feature` reads for every feature command, whatever else it takes: the feature’s name, the new bodies’ names and the bodies taking part. A feature command’s parameters include it with ```ignore #[serde(flatten, deserialize_with = “feature_common”)] pub common: FeatureCommon, ``` Two keys `add_feature` also reads aren’t here. `targets` it reads only for primitives; the other commands that read it are the ones that combine bodies. `operation` it reads for every feature (a cut where the active component has no bodies takes part in all of them), but only the commands that combine bodies take one; those declare it with their own type ([`OperationParam`] or [`ExtrudeOperation`]), and for the rest it is a caller’s mistake.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -396,7 +396,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -405,7 +406,8 @@ Input JSON Schema
 					<td><code>array</code> of (<a href="#input-json-schema-type-facepick"><code>FacePick</code></a>
 )</td>
 					<td>Yes</td>
-					<td>The open end faces to close, each a planar end of a frame member. minItems: <code>1</code>; maxItems: <code>256</code></td>
+					<td>The open end faces to close, each a planar end of a frame member.</td>
+					<td>minItems: <code>1</code>; maxItems: <code>256</code></td>
 			</tr>
 			<tr>
 					<td><code>thickness</code></td>
@@ -413,12 +415,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -426,6 +430,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>chamfer</code></td>
@@ -433,6 +438,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The corner chamfer, along each edge from the corner (default 0: sharp corners).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>direction</code></td>
@@ -440,12 +446,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>offset</code></td>
@@ -453,6 +461,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The inset from the profile&rsquo;s outer edge as a length (give this or `ratio`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -460,6 +469,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>ratio</code></td>
@@ -467,6 +477,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The inset as a share of the thickness (give this or `offset`; neither: flush with the outside of the profile).</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -521,7 +532,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -530,6 +542,7 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>face</code></td>
@@ -537,17 +550,20 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>index</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
+					<td></td>
 					<td>default: <code>null</code>; maxItems: <code>64</code></td>
 			</tr>
 	</tbody>
@@ -855,7 +871,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -864,48 +881,56 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -913,12 +938,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -958,7 +985,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -968,18 +996,21 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -992,7 +1023,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1001,18 +1033,21 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

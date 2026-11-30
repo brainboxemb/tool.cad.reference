@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sketch.trim.path">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Trim every piece a path drawn across the sketch crosses, as `sketch.trim` removes the piece at each crossing, in the order the path crosses them. A piece crossed again after it is gone is not trimmed twice. Projected geometry, infinite lines, offset outputs other than a single line’s, and pieces `sketch.trim` refuses are passed over (the reply’s `skipped` says why). One undo step; with `dry_run`, nothing changes.">
-	<meta itemprop="wordCount" content="1913">
+	<meta itemprop="wordCount" content="1910">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.trim.path">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Trim every piece a path drawn across the sketch crosses, as `sketch.trim` removes the piece at each crossing, in the order the path crosses them. A piece crossed again after it is gone is not trimmed twice. Projected geometry, infinite lines, offset outputs other than a single line’s, and pieces `sketch.trim` refuses are passed over (the reply’s `skipped` says why). One undo step; with `dry_run`, nothing changes.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -408,7 +408,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -417,13 +418,15 @@ Input JSON Schema
 					<td><code>array</code> of (<a href="#input-json-schema-type-point2"><code>Point2</code></a>
 )</td>
 					<td>Yes</td>
-					<td>The path: 2 to 2000 positions in mm. minItems: <code>2</code>; maxItems: <code>2000</code></td>
+					<td>The path: 2 to 2000 positions in mm.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2000</code></td>
 			</tr>
 			<tr>
 					<td><code>dry_run</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Report what would be trimmed without changing the design. Default: false. default: <code>null</code></td>
+					<td>Report what would be trimmed without changing the design. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -431,6 +434,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The sketch (default: the one being edited).</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -580,7 +584,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -589,18 +594,21 @@ Input JSON Schema
 					<td><code>array</code> of (<code>array</code> of (<code>array</code> of (<code>number</code>)))</td>
 					<td>Yes</td>
 					<td>Each removed piece as a polyline of [x, y] points, in the same order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>The sketch&rsquo;s solve: `{solved, dof}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>skipped</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Why crossings were passed over, each reason once.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>trimmed</code></td>
@@ -608,6 +616,7 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>Each trim&rsquo;s result, in the order the path crossed the pieces.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created</code></td>
@@ -615,24 +624,28 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Everything the call added to the sketch: `{points, curves, constraints, dimensions}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>dry_run</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>`true` for a `dry_run`, which changed nothing; left out otherwise.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -677,7 +690,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -686,36 +700,42 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Constraint ids, dimensions not among them.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Curve ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>dimensions</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Dimension ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>points</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Point ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>wires</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>The ids of 3D curves, when the command made any.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

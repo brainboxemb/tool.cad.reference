@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="file.save">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Write the design to a file and make that file the design’s own: the next `file.save` writes it again. With no `path`, the design’s current file is written; a design that has none yet needs a `path`. A name that opens as another kind of file (`.step`, `.stl`, `.dxf` and the like) is refused: `file.export` writes those. Not an undo step.">
-	<meta itemprop="wordCount" content="1448">
+	<meta itemprop="wordCount" content="1445">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="file.save">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Write the design to a file and make that file the design’s own: the next `file.save` writes it again. With no `path`, the design’s current file is written; a design that has none yet needs a `path`. A name that opens as another kind of file (`.step`, `.stl`, `.dxf` and the like) is refused: `file.export` writes those. Not an undo step.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -390,7 +390,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -398,49 +399,57 @@ Input JSON Schema
 					<td><code>cache</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Keep the evaluated model in the file, so the design opens without rebuilding. Default: true. Plain json has no room for it. default: <code>null</code></td>
+					<td>Keep the evaluated model in the file, so the design opens without rebuilding. Default: true. Plain json has no room for it.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>compression</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>fast or compact. Default: fast. The handler refuses any other word. enum: <code>[&quot;fast&quot;, &quot;compact&quot;]</code></td>
+					<td>fast or compact. Default: fast. The handler refuses any other word.</td>
+					<td>enum: <code>[&quot;fast&quot;, &quot;compact&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>format</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>container (`.sc`) or json. Default: json for a path ending in `.json`, otherwise container. The handler refuses any other word. enum: <code>[&quot;container&quot;, &quot;json&quot;]</code></td>
+					<td>container (`.sc`) or json. Default: json for a path ending in `.json`, otherwise container. The handler refuses any other word.</td>
+					<td>enum: <code>[&quot;container&quot;, &quot;json&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>overwrite</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Replace the design&rsquo;s file even though another program or computer changed it since it was opened or saved; without it that save is refused. Only matters when the path is the design&rsquo;s own file. Default: false. default: <code>null</code></td>
+					<td>Replace the design&rsquo;s file even though another program or computer changed it since it was opened or saved; without it that save is refused. Only matters when the path is the design&rsquo;s own file. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The design file to write. Default: the design&rsquo;s current file. A blank value counts as left out. default: <code>null</code></td>
+					<td>The design file to write. Default: the design&rsquo;s current file. A blank value counts as left out.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>preview</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Keep the display meshes in the file. Default: false. default: <code>null</code></td>
+					<td>Keep the display meshes in the file. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>sign</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Sign the saved design with GnuPG, appending one record to its provenance. Default: false. Accepted only from the app&rsquo;s own Save (the user chose the key); a script or agent is refused. default: <code>null</code></td>
+					<td>Sign the saved design with GnuPG, appending one record to its provenance. Default: false. Accepted only from the app&rsquo;s own Save (the user chose the key); a script or agent is refused.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>signing_key</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The GnuPG key to sign with: a fingerprint or user id. Default, or a blank value: GnuPG&rsquo;s default signing key.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -539,7 +548,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -547,37 +557,43 @@ Input JSON Schema
 					<td><code>bytes</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Its size in bytes. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Its size in bytes.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The design&rsquo;s name once saved (a design with no name of its own takes the file&rsquo;s).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The file written.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>kept_format</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A file a newer SolidCraft saved: the format number it keeps.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>not_kept</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>A newer file: what could not be kept, one item each, when something could not.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>signature</code></td>
@@ -585,12 +601,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `sign: true`: who signed the file that was written.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>A newer file: what could not be kept, in sentences, when something could not.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -622,7 +640,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -631,18 +650,21 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The fingerprint of the (sub)key that signed, uppercase hex.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>method</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The signature scheme: `gpg` for an OpenPGP record made by GnuPG.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>user_id</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The primary user id of the signing key.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

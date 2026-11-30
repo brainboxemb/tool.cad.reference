@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="timeline.paste">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Paste the copied features as independent copies at the timeline marker: sketches get their own dimension parameters, features their own names, and references inside the copied set point at the copies. Body transfers are left out. One undo step. With `from_design`, only sketch features are pasted, from the snapshot another design’s copy left. Every key reads the same either way.">
-	<meta itemprop="wordCount" content="1196">
+	<meta itemprop="wordCount" content="1192">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="timeline.paste">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Paste the copied features as independent copies at the timeline marker: sketches get their own dimension parameters, features their own names, and references inside the copied set point at the copies. Body transfers are left out. One undo step. With `from_design`, only sketch features are pasted, from the snapshot another design’s copy left. Every key reads the same either way.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -404,7 +404,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -414,6 +415,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The component the copies go into, by id or name. Default: the active one.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>component_path</code></td>
@@ -421,12 +423,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The placement of that component the copies are authored in, as occurrence ids. Default: the active placement for the active component, else the component&rsquo;s only placement.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>from_design</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>True pastes the sketch features of the clipboard snapshot of another design, with their parameters. Default: false, the features copied in this design.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>translate</code></td>
@@ -434,6 +438,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Move the copies&rsquo; geometry by this much, in mm. Default: not moved.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -570,7 +575,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -580,12 +586,14 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The pasted features that did not rebuild.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notices</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What the paste left out or kept (body transfers, external face attachments).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>pasted</code></td>
@@ -593,12 +601,14 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The features made, in timeline order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -630,7 +640,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -639,12 +650,14 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Why it did not rebuild.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The pasted feature, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The pasted feature, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -657,7 +670,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -666,18 +680,21 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The name of the feature it is a copy of.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>id</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Its name.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

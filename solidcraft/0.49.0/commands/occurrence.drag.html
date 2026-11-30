@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="occurrence.drag">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drag a placement by `point - at`, in world coordinates, and capture its position: the grabbed point `at` goes to `point`. Any chain of joints it is in that is joined to nothing grounded moves with it; other pending moves stay pending; shared definitions move in all their placements. Grounded parts and parts that joints hold to something fixed are refused (`joint.reach` moves those).">
-	<meta itemprop="wordCount" content="1148">
+	<meta itemprop="wordCount" content="1146">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="occurrence.drag">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drag a placement by `point - at`, in world coordinates, and capture its position: the grabbed point `at` goes to `point`. Any chain of joints it is in that is joined to nothing grounded moves with it; other pending moves stay pending; shared definitions move in all their placements. Grounded parts and parts that joints hold to something fixed are refused (`joint.reach` moves those).">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -408,7 +408,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -418,6 +419,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The grabbed point on the placement, in world coordinates (mm).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>point</code></td>
@@ -425,12 +427,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>Where that point goes, in world coordinates (mm).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>continuous</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Reply `continuous`, for a drag that goes on over several calls (the viewport&rsquo;s). It changes nothing else. Default: `false`. default: <code>null</code></td>
+					<td>Reply `continuous`, for a drag that goes on over several calls (the viewport&rsquo;s). It changes nothing else. Default: `false`.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
@@ -438,6 +442,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The placement, by id or name. Without it, `path` names the placement.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
@@ -445,6 +450,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The placement&rsquo;s exact path, as occurrence ids from the top of the design (1 to 64); with `occurrence` it must end in it.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -607,7 +613,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -616,42 +623,49 @@ Input JSON Schema
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>What the call gave as `continuous`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>moved</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The occurrences moved: it first, then those a chain of joints carries with it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The placement dragged, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The placement dragged, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>Its exact path.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>translate</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>How far they moved, `point - at` (mm). minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>How far they moved, `point - at` (mm).</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

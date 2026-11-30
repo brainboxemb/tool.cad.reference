@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="motion.export_animation">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Draw a motion as an animation, frame by frame with the headless renderer: a motion study played (`study`), one joint driven from `from` to `to` (`joint`), or an exploded view coming apart (`view`, and back together with `back`). Written as an animated GIF, or as a folder of PNG frames. The design is not changed, nor its placements.">
-	<meta itemprop="wordCount" content="2383">
+	<meta itemprop="wordCount" content="2381">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="motion.export_animation">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Draw a motion as an animation, frame by frame with the headless renderer: a motion study played (`study`), one joint driven from `from` to `to` (`joint`), or an exploded view coming apart (`view`, and back together with `back`). Written as an animated GIF, or as a folder of PNG frames. The design is not changed, nor its placements.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -396,7 +396,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -404,91 +405,106 @@ Input JSON Schema
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>A .gif file, or a folder for the PNG frames (frame-0001.png, frame-0002.png, …), made where missing; frames of an earlier export there are removed first. Not one .png file. At most 4096 bytes (the schema counts characters), with no control characters. minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>A .gif file, or a folder for the PNG frames (frame-0001.png, frame-0002.png, …), made where missing; frames of an earlier export there are removed first. Not one .png file. At most 4096 bytes (the schema counts characters), with no control characters.</td>
+					<td>minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>axes</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Draw the origin&rsquo;s axes. Default: true. default: <code>true</code></td>
+					<td>Draw the origin&rsquo;s axes. Default: true.</td>
+					<td>default: <code>true</code></td>
 			</tr>
 			<tr>
 					<td><code>back</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>With `view`: true comes back together too, exploded at the middle frame of an odd count. Default: false. default: <code>false</code></td>
+					<td>With `view`: true comes back together too, exploded at the middle frame of an odd count. Default: false.</td>
+					<td>default: <code>false</code></td>
 			</tr>
 			<tr>
 					<td><code>camera</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>The camera the frames are drawn from: fields of ui.camera&rsquo;s reply. Fields left out keep the default view: view.apply&rsquo;s camera, or the home view framing the model (for an exploded view, both assembled and exploded). Angles in radians.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>fps</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>A GIF&rsquo;s frames per second, 1…50. A GIF counts in hundredths of a second, so the reply&rsquo;s `fps` is the rate it plays at. Default: 20. default: <code>20</code>; minimum: <code>1</code>; maximum: <code>50</code></td>
+					<td>A GIF&rsquo;s frames per second, 1…50. A GIF counts in hundredths of a second, so the reply&rsquo;s `fps` is the rate it plays at. Default: 20.</td>
+					<td>default: <code>20</code>; minimum: <code>1</code>; maximum: <code>50</code></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>With `joint`: the value the motion starts at, a number (degrees for an angle, mm for a distance, between -1e9 and 1e9) or an expression such as &ldquo;width / 2&rdquo; or &ldquo;30 deg&rdquo;. Not read without a joint.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>grid</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Draw the ground grid. Default: true. default: <code>true</code></td>
+					<td>Draw the ground grid. Default: true.</td>
+					<td>default: <code>true</code></td>
 			</tr>
 			<tr>
 					<td><code>height</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The frames&rsquo; height in pixels, 16…4096 (rounded). Default: 500. default: <code>500</code>; minimum: <code>16</code>; maximum: <code>4096</code></td>
+					<td>The frames&rsquo; height in pixels, 16…4096 (rounded). Default: 500.</td>
+					<td>default: <code>500</code>; minimum: <code>16</code>; maximum: <code>4096</code></td>
 			</tr>
 			<tr>
 					<td><code>index</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>With `joint`: which of its values to drive, below its value count. Default: 0. Not read without a joint.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>joint</code></td>
 					<td><code>number | string</code></td>
 					<td>No</td>
 					<td>A joint, by id (a number) or name, driven from `from` to `to`; a rigid joint doesn&rsquo;t move. Instead of `view` or `study`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>samples</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>How many frames, 2…1000, with at most 2^26 pixels in all for a GIF and 2^30 for PNG frames, so fewer for big frames (4 at 4096 × 4096 for a GIF). Default: the study&rsquo;s steps + 1, 100 for a joint, 41 for an exploded view (81 with `back`). minimum: <code>2</code>; maximum: <code>1000</code></td>
+					<td>How many frames, 2…1000, with at most 2^26 pixels in all for a GIF and 2^30 for PNG frames, so fewer for big frames (4 at 4096 × 4096 for a GIF). Default: the study&rsquo;s steps + 1, 100 for a joint, 41 for an exploded view (81 with `back`).</td>
+					<td>minimum: <code>2</code>; maximum: <code>1000</code></td>
 			</tr>
 			<tr>
 					<td><code>study</code></td>
 					<td><code>number | string</code></td>
 					<td>No</td>
 					<td>A motion study, by id (a number) or name, played from start to end. A number is looked up as an id first, text as a name first. Instead of `view` or `joint`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>With `joint`: the value the motion ends at, a number (degrees for an angle, mm for a distance, between -1e9 and 1e9) or an expression such as &ldquo;width / 2&rdquo; or &ldquo;30 deg&rdquo;. Not read without a joint.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>view</code></td>
 					<td><code>number | string</code></td>
 					<td>No</td>
 					<td>An exploded view, by id (a number) or name: the parts coming apart from where they are assembled. Instead of `study` or `joint`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>width</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The frames&rsquo; width in pixels, 16…4096 (rounded). Default: 800. default: <code>800</code>; minimum: <code>16</code>; maximum: <code>4096</code></td>
+					<td>The frames&rsquo; width in pixels, 16…4096 (rounded). Default: 800.</td>
+					<td>default: <code>800</code>; minimum: <code>16</code>; maximum: <code>4096</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -725,7 +741,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -733,24 +750,28 @@ Input JSON Schema
 					<td><code>bytes</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The bytes written: the GIF&rsquo;s, or all the PNG frames&rsquo;. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The bytes written: the GIF&rsquo;s, or all the PNG frames'.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>format</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`gif` for an animated GIF, `png` for a folder of PNG frames.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>frames</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many frames were drawn. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many frames were drawn.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>height</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
@@ -758,54 +779,63 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The file or the folder written, as given.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>renderer</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>What drew the frames: `cpu` for the CPU rasterizer.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>stopped_at</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>The sample it stopped at, or `null` when it played to the end. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The sample it stopped at, or `null` when it played to the end.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stopped_by_contact</code></td>
 					<td><code>object | null</code></td>
 					<td>Yes</td>
 					<td>Where two parts in a contact set touched and stopped the motion, or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>stopped_by_loop</code></td>
 					<td><code>object | null</code></td>
 					<td>Yes</td>
 					<td>The joint whose closed loop could no longer close (`{joint}`), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>width</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The frame size, in pixels. minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>The frame size, in pixels.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>fps</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>A GIF&rsquo;s frames per second: the rate it plays at, which a GIF counts in hundredths of a second. Absent for PNG frames. format: <code>&quot;double&quot;</code></td>
+					<td>A GIF&rsquo;s frames per second: the rate it plays at, which a GIF counts in hundredths of a second. Absent for PNG frames.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>What frames drawn by the CPU rasterizer lack. Absent otherwise.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

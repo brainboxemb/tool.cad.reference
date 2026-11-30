@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="plastic.manage_rules">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make or edit a plastic rule, make it the active rule (the one for bodies without a rule of their own), or delete it. A new rule starts from `from`; an existing one keeps the values not given. Each value is a number or an expression, and may use the design’s parameters; in a rule’s other values, `Thickness` is that rule’s thickness.">
-	<meta itemprop="wordCount" content="2082">
+	<meta itemprop="wordCount" content="2078">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="plastic.manage_rules">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make or edit a plastic rule, make it the active rule (the one for bodies without a rule of their own), or delete it. A new rule starts from `from`; an existing one keeps the values not given. Each value is a number or an expression, and may use the design’s parameters; in a rule’s other values, `Thickness` is that rule’s thickness.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -420,13 +421,15 @@ Input JSON Schema
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The rule, by name: a library rule (to edit it in this design) or a new one. Trimmed, 1 to 128 bytes. minLength: <code>1</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>The rule, by name: a library rule (to edit it in this design) or a new one. Trimmed, 1 to 128 bytes.</td>
+					<td>minLength: <code>1</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>active</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>True makes this the active rule; false stops it being the active rule.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>clearance</code></td>
@@ -434,12 +437,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The clearance between mating parts: a groove&rsquo;s gap when it gives none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>delete</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>True deletes the rule from the design (a library rule goes back to the library&rsquo;s values). Default: false.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>draft</code></td>
@@ -447,12 +452,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The draft of plastic features when they give none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>For a new rule: the rule it starts from. Default: &ldquo;ABS (1.5mm)&rdquo;.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>knife_edge</code></td>
@@ -460,12 +467,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>material</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The material the rule is for, as a note (at most 128 characters are kept).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>max_thickness</code></td>
@@ -473,6 +482,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The thickest wall allowed.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>min_draft</code></td>
@@ -480,6 +490,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The least draft allowed.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>min_thickness</code></td>
@@ -487,6 +498,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The thinnest wall allowed.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>nominal_radius</code></td>
@@ -494,12 +506,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The nominal radius of rounds.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reveal_height</code></td>
 					<td><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
  | <code>null</code></td>
 					<td>No</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -508,6 +522,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The nominal wall thickness.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>thickness_variation</code></td>
@@ -515,6 +530,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>How much a wall&rsquo;s thickness may vary.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -834,7 +850,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -843,11 +860,13 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>draft</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -855,11 +874,13 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>max_thickness</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -867,11 +888,13 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>min_thickness</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -879,11 +902,13 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reveal_height</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -891,11 +916,13 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>thickness_variation</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -903,6 +930,7 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -915,7 +943,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -925,23 +954,27 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>library</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether the rule is one of the library&rsquo;s (edited in this design, or not).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>material</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The material the rule is for, as a note; may be empty.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -950,12 +983,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -968,7 +1003,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -976,60 +1012,70 @@ Input JSON Schema
 					<td><code>clearance</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>draft_deg</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>knife_edge</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>max_thickness</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>min_draft_deg</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>min_thickness</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>nominal_radius</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>reveal_height</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>thickness</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>thickness_variation</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
@@ -1037,6 +1083,7 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

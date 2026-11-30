@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>sketch.insert_svg – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert an SVG drawing into a sketch as curves: the active sketch, or a new one when none is being edited. Give the drawing as `path` or as `text`. It can be sized, turned and placed. Text in the drawing becomes sketch text. One undo step.
-Field Type Required here Description / constraints align DrawingAlign | null No What `at` places: the file’s origin (“origin”) or the drawing’s middle (“center”, which it then also turns and scales about). Default: origin. angle AngleDegrees No A turn in degrees, about the drawing’s origin (with `align` “center”: about its middle). Default: 0. at Point2 | null No An offset, in mm, [x, y]. Default: [0, 0]. With `align` “origin” it is where the file’s origin goes; with “center”, where the drawing’s middle goes. fixed boolean | null No `true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle’s or ellipse’s radius stays free, and text and the points the sketch already had are not touched. Default: false. default: null height not specified No The drawing’s height in mm after sizing, before rotation; the aspect ratio is kept. Wins over `scale`; ignored when `width` is given. The drawing must have a height. name not specified No Read only when no sketch is being edited: the new sketch’s name. Ignored (and not checked) while a sketch is being edited. path not specified No The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is not given; ignored when it is. plane not specified No Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited. scale not specified No A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither `width` nor `height` is given. size_from DrawingSizeFrom | null No What `width`, `height` and the middle of `align` “center” refer to: the bounds of the drawn geometry (“geometry”) or the SVG sheet (“viewbox”: its viewBox, else its width and height). Default: geometry. “viewbox” is for SVG drawings that have a sheet; a DXF has none. sketch SketchTarget | null No The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). text DrawingText | null No The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`). tolerance number | null No The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. default: null; format: &#34;double&#34; width PositiveMm No The drawing’s width in mm after sizing, before rotation; the aspect ratio is kept. Wins over `height` and `scale`. The drawing must have a width. Structure: align anyOf 1 — DrawingAlign anyOf 2 — null Structure: at anyOf 1 — Point2 anyOf 2 — null Structure: size_from anyOf 1 — DrawingSizeFrom anyOf 2 — null Structure: sketch anyOf 1 — SketchTarget anyOf 2 — null Structure: text anyOf 1 — DrawingText anyOf 2 — null Referenced types Input JSON Schema type AngleDegrees number" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/sketch.insert_svg.html" itemprop="url" />
+Field Type Required here Description Constraints align DrawingAlign | null No What `at` places: the file’s origin (“origin”) or the drawing’s middle (“center”, which it then also turns and scales about). Default: origin. angle AngleDegrees No A turn in degrees, about the drawing’s origin (with `align` “center”: about its middle). Default: 0. at Point2 | null No An offset, in mm, [x, y]. Default: [0, 0]. With `align` “origin” it is where the file’s origin goes; with “center”, where the drawing’s middle goes. fixed boolean | null No `true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle’s or ellipse’s radius stays free, and text and the points the sketch already had are not touched. Default: false. default: null height not specified No The drawing’s height in mm after sizing, before rotation; the aspect ratio is kept. Wins over `scale`; ignored when `width` is given. The drawing must have a height. name not specified No Read only when no sketch is being edited: the new sketch’s name. Ignored (and not checked) while a sketch is being edited. path not specified No The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is not given; ignored when it is. plane not specified No Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited. scale not specified No A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither `width` nor `height` is given. size_from DrawingSizeFrom | null No What `width`, `height` and the middle of `align` “center” refer to: the bounds of the drawn geometry (“geometry”) or the SVG sheet (“viewbox”: its viewBox, else its width and height). Default: geometry. “viewbox” is for SVG drawings that have a sheet; a DXF has none. sketch SketchTarget | null No The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). text DrawingText | null No The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`). tolerance number | null No The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. default: null; format: &#34;double&#34; width PositiveMm No The drawing’s width in mm after sizing, before rotation; the aspect ratio is kept. Wins over `height` and `scale`. The drawing must have a width. Structure: align anyOf 1 — DrawingAlign anyOf 2 — null Structure: at anyOf 1 — Point2 anyOf 2 — null Structure: size_from anyOf 1 — DrawingSizeFrom anyOf 2 — null Structure: sketch anyOf 1 — SketchTarget anyOf 2 — null Structure: text anyOf 1 — DrawingText anyOf 2 — null Referenced types Input JSON Schema type AngleDegrees number" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/sketch.insert_svg.html" itemprop="url" />
 
 <meta property="og:title" content="sketch.insert_svg">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -38,6 +39,7 @@ Input JSON Schema
  | null
 					No
 					What `at` places: the file&rsquo;s origin (&ldquo;origin&rdquo;) or the drawing&rsquo;s middle (&ldquo;center&rdquo;, which it then also turns and scales about). Default: origin.
+					
 			
 			
 					angle
@@ -45,6 +47,7 @@ Input JSON Schema
 
 					No
 					A turn in degrees, about the drawing&rsquo;s origin (with `align` &ldquo;center&rdquo;: about its middle). Default: 0.
+					
 			
 			
 					at
@@ -52,42 +55,49 @@ Input JSON Schema
  | null
 					No
 					An offset, in mm, [x, y]. Default: [0, 0]. With `align` &ldquo;origin&rdquo; it is where the file&rsquo;s origin goes; with &ldquo;center&rdquo;, where the drawing&rsquo;s middle goes.
+					
 			
 			
 					fixed
 					boolean | null
 					No
-					`true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle&rsquo;s or ellipse&rsquo;s radius stays free, and text and the points the sketch already had are not touched. Default: false. default: null
+					`true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle&rsquo;s or ellipse&rsquo;s radius stays free, and text and the points the sketch already had are not touched. Default: false.
+					default: null
 			
 			
 					height
 					not specified
 					No
 					The drawing&rsquo;s height in mm after sizing, before rotation; the aspect ratio is kept. Wins over `scale`; ignored when `width` is given. The drawing must have a height.
+					
 			
 			
 					name
 					not specified
 					No
 					Read only when no sketch is being edited: the new sketch&rsquo;s name. Ignored (and not checked) while a sketch is being edited.
+					
 			
 			
 					path
 					not specified
 					No
 					The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is not given; ignored when it is.
+					
 			
 			
 					plane
 					not specified
 					No
 					Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited.
+					
 			
 			
 					scale
 					not specified
 					No
 					A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither `width` nor `height` is given.
+					
 			
 			
 					size_from
@@ -95,6 +105,7 @@ Input JSON Schema
  | null
 					No
 					What `width`, `height` and the middle of `align` &ldquo;center&rdquo; refer to: the bounds of the drawn geometry (&ldquo;geometry&rdquo;) or the SVG sheet (&ldquo;viewbox&rdquo;: its viewBox, else its width and height). Default: geometry. &ldquo;viewbox&rdquo; is for SVG drawings that have a sheet; a DXF has none.
+					
 			
 			
 					sketch
@@ -102,6 +113,7 @@ Input JSON Schema
  | null
 					No
 					The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is).
+					
 			
 			
 					text
@@ -109,12 +121,14 @@ Input JSON Schema
  | null
 					No
 					The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`).
+					
 			
 			
 					tolerance
 					number | null
 					No
-					The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. default: null; format: &quot;double&quot;
+					The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001.
+					default: null; format: &quot;double&quot;
 			
 			
 					width
@@ -122,6 +136,7 @@ Input JSON Schema
 
 					No
 					The drawing&rsquo;s width in mm after sizing, before rotation; the aspect ratio is kept. Wins over `height` and `scale`. The drawing must have a width.
+					
 			
 	
 
@@ -172,15 +187,15 @@ Referenced types
 
 	<meta itemprop="name" content="sketch.insert_svg">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert an SVG drawing into a sketch as curves: the active sketch, or a new one when none is being edited. Give the drawing as `path` or as `text`. It can be sized, turned and placed. Text in the drawing becomes sketch text. One undo step.
-Field Type Required here Description / constraints align DrawingAlign | null No What `at` places: the file’s origin (“origin”) or the drawing’s middle (“center”, which it then also turns and scales about). Default: origin. angle AngleDegrees No A turn in degrees, about the drawing’s origin (with `align` “center”: about its middle). Default: 0. at Point2 | null No An offset, in mm, [x, y]. Default: [0, 0]. With `align` “origin” it is where the file’s origin goes; with “center”, where the drawing’s middle goes. fixed boolean | null No `true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle’s or ellipse’s radius stays free, and text and the points the sketch already had are not touched. Default: false. default: null height not specified No The drawing’s height in mm after sizing, before rotation; the aspect ratio is kept. Wins over `scale`; ignored when `width` is given. The drawing must have a height. name not specified No Read only when no sketch is being edited: the new sketch’s name. Ignored (and not checked) while a sketch is being edited. path not specified No The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is not given; ignored when it is. plane not specified No Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited. scale not specified No A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither `width` nor `height` is given. size_from DrawingSizeFrom | null No What `width`, `height` and the middle of `align` “center” refer to: the bounds of the drawn geometry (“geometry”) or the SVG sheet (“viewbox”: its viewBox, else its width and height). Default: geometry. “viewbox” is for SVG drawings that have a sheet; a DXF has none. sketch SketchTarget | null No The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). text DrawingText | null No The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`). tolerance number | null No The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. default: null; format: &#34;double&#34; width PositiveMm No The drawing’s width in mm after sizing, before rotation; the aspect ratio is kept. Wins over `height` and `scale`. The drawing must have a width. Structure: align anyOf 1 — DrawingAlign anyOf 2 — null Structure: at anyOf 1 — Point2 anyOf 2 — null Structure: size_from anyOf 1 — DrawingSizeFrom anyOf 2 — null Structure: sketch anyOf 1 — SketchTarget anyOf 2 — null Structure: text anyOf 1 — DrawingText anyOf 2 — null Referenced types Input JSON Schema type AngleDegrees number">
-	<meta itemprop="wordCount" content="2723">
+Field Type Required here Description Constraints align DrawingAlign | null No What `at` places: the file’s origin (“origin”) or the drawing’s middle (“center”, which it then also turns and scales about). Default: origin. angle AngleDegrees No A turn in degrees, about the drawing’s origin (with `align` “center”: about its middle). Default: 0. at Point2 | null No An offset, in mm, [x, y]. Default: [0, 0]. With `align` “origin” it is where the file’s origin goes; with “center”, where the drawing’s middle goes. fixed boolean | null No `true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle’s or ellipse’s radius stays free, and text and the points the sketch already had are not touched. Default: false. default: null height not specified No The drawing’s height in mm after sizing, before rotation; the aspect ratio is kept. Wins over `scale`; ignored when `width` is given. The drawing must have a height. name not specified No Read only when no sketch is being edited: the new sketch’s name. Ignored (and not checked) while a sketch is being edited. path not specified No The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is not given; ignored when it is. plane not specified No Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited. scale not specified No A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither `width` nor `height` is given. size_from DrawingSizeFrom | null No What `width`, `height` and the middle of `align` “center” refer to: the bounds of the drawn geometry (“geometry”) or the SVG sheet (“viewbox”: its viewBox, else its width and height). Default: geometry. “viewbox” is for SVG drawings that have a sheet; a DXF has none. sketch SketchTarget | null No The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). text DrawingText | null No The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`). tolerance number | null No The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. default: null; format: &#34;double&#34; width PositiveMm No The drawing’s width in mm after sizing, before rotation; the aspect ratio is kept. Wins over `height` and `scale`. The drawing must have a width. Structure: align anyOf 1 — DrawingAlign anyOf 2 — null Structure: at anyOf 1 — Point2 anyOf 2 — null Structure: size_from anyOf 1 — DrawingSizeFrom anyOf 2 — null Structure: sketch anyOf 1 — SketchTarget anyOf 2 — null Structure: text anyOf 1 — DrawingText anyOf 2 — null Referenced types Input JSON Schema type AngleDegrees number">
+	<meta itemprop="wordCount" content="2719">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.insert_svg">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert an SVG drawing into a sketch as curves: the active sketch, or a new one when none is being edited. Give the drawing as `path` or as `text`. It can be sized, turned and placed. Text in the drawing becomes sketch text. One undo step.
-Field Type Required here Description / constraints align DrawingAlign | null No What `at` places: the file’s origin (“origin”) or the drawing’s middle (“center”, which it then also turns and scales about). Default: origin. angle AngleDegrees No A turn in degrees, about the drawing’s origin (with `align` “center”: about its middle). Default: 0. at Point2 | null No An offset, in mm, [x, y]. Default: [0, 0]. With `align` “origin” it is where the file’s origin goes; with “center”, where the drawing’s middle goes. fixed boolean | null No `true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle’s or ellipse’s radius stays free, and text and the points the sketch already had are not touched. Default: false. default: null height not specified No The drawing’s height in mm after sizing, before rotation; the aspect ratio is kept. Wins over `scale`; ignored when `width` is given. The drawing must have a height. name not specified No Read only when no sketch is being edited: the new sketch’s name. Ignored (and not checked) while a sketch is being edited. path not specified No The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is not given; ignored when it is. plane not specified No Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited. scale not specified No A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither `width` nor `height` is given. size_from DrawingSizeFrom | null No What `width`, `height` and the middle of `align` “center” refer to: the bounds of the drawn geometry (“geometry”) or the SVG sheet (“viewbox”: its viewBox, else its width and height). Default: geometry. “viewbox” is for SVG drawings that have a sheet; a DXF has none. sketch SketchTarget | null No The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). text DrawingText | null No The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`). tolerance number | null No The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. default: null; format: &#34;double&#34; width PositiveMm No The drawing’s width in mm after sizing, before rotation; the aspect ratio is kept. Wins over `height` and `scale`. The drawing must have a width. Structure: align anyOf 1 — DrawingAlign anyOf 2 — null Structure: at anyOf 1 — Point2 anyOf 2 — null Structure: size_from anyOf 1 — DrawingSizeFrom anyOf 2 — null Structure: sketch anyOf 1 — SketchTarget anyOf 2 — null Structure: text anyOf 1 — DrawingText anyOf 2 — null Referenced types Input JSON Schema type AngleDegrees number">
+Field Type Required here Description Constraints align DrawingAlign | null No What `at` places: the file’s origin (“origin”) or the drawing’s middle (“center”, which it then also turns and scales about). Default: origin. angle AngleDegrees No A turn in degrees, about the drawing’s origin (with `align` “center”: about its middle). Default: 0. at Point2 | null No An offset, in mm, [x, y]. Default: [0, 0]. With `align` “origin” it is where the file’s origin goes; with “center”, where the drawing’s middle goes. fixed boolean | null No `true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle’s or ellipse’s radius stays free, and text and the points the sketch already had are not touched. Default: false. default: null height not specified No The drawing’s height in mm after sizing, before rotation; the aspect ratio is kept. Wins over `scale`; ignored when `width` is given. The drawing must have a height. name not specified No Read only when no sketch is being edited: the new sketch’s name. Ignored (and not checked) while a sketch is being edited. path not specified No The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is not given; ignored when it is. plane not specified No Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited. scale not specified No A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither `width` nor `height` is given. size_from DrawingSizeFrom | null No What `width`, `height` and the middle of `align` “center” refer to: the bounds of the drawn geometry (“geometry”) or the SVG sheet (“viewbox”: its viewBox, else its width and height). Default: geometry. “viewbox” is for SVG drawings that have a sheet; a DXF has none. sketch SketchTarget | null No The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). text DrawingText | null No The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`). tolerance number | null No The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. default: null; format: &#34;double&#34; width PositiveMm No The drawing’s width in mm after sizing, before rotation; the aspect ratio is kept. Wins over `height` and `scale`. The drawing must have a width. Structure: align anyOf 1 — DrawingAlign anyOf 2 — null Structure: at anyOf 1 — Point2 anyOf 2 — null Structure: size_from anyOf 1 — DrawingSizeFrom anyOf 2 — null Structure: sketch anyOf 1 — SketchTarget anyOf 2 — null Structure: text anyOf 1 — DrawingText anyOf 2 — null Referenced types Input JSON Schema type AngleDegrees number">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -529,7 +544,8 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -539,6 +555,7 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>What `at` places: the file&rsquo;s origin (&ldquo;origin&rdquo;) or the drawing&rsquo;s middle (&ldquo;center&rdquo;, which it then also turns and scales about). Default: origin.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
@@ -546,6 +563,7 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
 </td>
 					<td>No</td>
 					<td>A turn in degrees, about the drawing&rsquo;s origin (with `align` &ldquo;center&rdquo;: about its middle). Default: 0.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>at</code></td>
@@ -553,42 +571,49 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>An offset, in mm, [x, y]. Default: [0, 0]. With `align` &ldquo;origin&rdquo; it is where the file&rsquo;s origin goes; with &ldquo;center&rdquo;, where the drawing&rsquo;s middle goes.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>fixed</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>`true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle&rsquo;s or ellipse&rsquo;s radius stays free, and text and the points the sketch already had are not touched. Default: false. default: <code>null</code></td>
+					<td>`true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix` does), so it stays where it is put; a circle&rsquo;s or ellipse&rsquo;s radius stays free, and text and the points the sketch already had are not touched. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>height</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>The drawing&rsquo;s height in mm after sizing, before rotation; the aspect ratio is kept. Wins over `scale`; ignored when `width` is given. The drawing must have a height.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>Read only when no sketch is being edited: the new sketch&rsquo;s name. Ignored (and not checked) while a sketch is being edited.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is not given; ignored when it is.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>plane</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>scale</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when neither `width` nor `height` is given.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>size_from</code></td>
@@ -596,6 +621,7 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>What `width`, `height` and the middle of `align` &ldquo;center&rdquo; refer to: the bounds of the drawn geometry (&ldquo;geometry&rdquo;) or the SVG sheet (&ldquo;viewbox&rdquo;: its viewBox, else its width and height). Default: geometry. &ldquo;viewbox&rdquo; is for SVG drawings that have a sheet; a DXF has none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -603,6 +629,7 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>text</code></td>
@@ -610,12 +637,14 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001. default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
+					<td>The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Default: 0.0001.</td>
+					<td>default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>width</code></td>
@@ -623,6 +652,7 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
 </td>
 					<td>No</td>
 					<td>The drawing&rsquo;s width in mm after sizing, before rotation; the aspect ratio is kept. Wins over `height` and `scale`. The drawing must have a width.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -962,7 +992,8 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -970,13 +1001,15 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
 					<td><code>created_sketch</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>The new sketch&rsquo;s id when no sketch was being edited and one was made; else null. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new sketch&rsquo;s id when no sketch was being edited and one was made; else null.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many curves were added. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many curves were added.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>info</code></td>
@@ -984,18 +1017,21 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
  | <code>null</code></td>
 					<td>Yes</td>
 					<td>The sketch&rsquo;s solve afterwards; null when it was not solved.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The sketch the drawing went into, by feature id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The sketch the drawing went into, by feature id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>texts</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many sketch texts were added. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many sketch texts were added.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>created</code></td>
@@ -1003,18 +1039,21 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
  | <code>null</code></td>
 					<td>No</td>
 					<td>Everything the call added to the sketch: `{points, curves, constraints, dimensions}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>fixed</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>With `fixed: true`: how many points got a Fix constraint. Left out otherwise. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>With `fixed: true`: how many points got a Fix constraint. Left out otherwise.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1044,7 +1083,8 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1053,30 +1093,35 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Constraint ids, dimensions not among them.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Curve ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>dimensions</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Dimension ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>points</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Point ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>wires</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>The ids of 3D curves, when the command made any.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1089,7 +1134,8 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1097,13 +1143,15 @@ Field Type Required here Description / constraints align DrawingAlign | null No 
 					<td><code>dof</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The degrees of freedom left (0 = fully constrained). minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The degrees of freedom left (0 = fully constrained).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>solved</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether the solve kept the sketch&rsquo;s orientation.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

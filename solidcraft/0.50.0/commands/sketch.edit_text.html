@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sketch.edit_text">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Change texts: one by `link` (or `entity`, one of its curves) with the keys to change, or several at once by `edits`, the design rebuilt once, all or nothing. What is left out stays; a number replaces an expression, and so does moving the text. With `edits`, the other keys of the call (but `live`) are not read.">
-	<meta itemprop="wordCount" content="4137">
+	<meta itemprop="wordCount" content="4131">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.edit_text">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Change texts: one by `link` (or `entity`, one of its curves) with the keys to change, or several at once by `edits`, the design rebuilt once, all or nothing. What is left out stays; a number replaces an expression, and so does moving the text. With `edits`, the other keys of the call (but `live`) are not read.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -420,13 +421,15 @@ Input JSON Schema
 					<td><code>align</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>The lines against `at`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out. pattern: <code>&quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]|[Cc][Ee][Nn][Tt][Ee][Rr]|[Cc][Ee][Nn][Tt][Rr][Ee]|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;</code></td>
+					<td>The lines against `at`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out.</td>
+					<td>pattern: <code>&quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]|[Cc][Ee][Nn][Tt][Ee][Rr]|[Cc][Ee][Nn][Tt][Rr][Ee]|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
 					<td><code>number</code> | <code>string</code></td>
 					<td>No</td>
 					<td>The direction of the baseline, counter-clockwise from sketch X: a number of degrees or an expression. Default: 0. When editing, kept when left out. Does not turn a text on a `path`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>at</code></td>
@@ -435,97 +438,113 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The baseline start, [x, y] in mm, or {x, y}; in `[x, y]` each is a number or an expression over the design&rsquo;s parameters as a string (`&ldquo;plate_width / 2&rdquo;`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a `path`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>bold</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>An installed family&rsquo;s bold face. Default: false. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>edits</code></td>
 					<td><code>array</code> of (<a href="#input-json-schema-type-textedit"><code>TextEdit</code></a>
 )</td>
 					<td>No</td>
-					<td>Several texts changed together: each is `link` or `entity` with the keys to change. minItems: <code>1</code>; maxItems: <code>1000</code></td>
+					<td>Several texts changed together: each is `link` or `entity` with the keys to change.</td>
+					<td>minItems: <code>1</code>; maxItems: <code>1000</code></td>
 			</tr>
 			<tr>
 					<td><code>entity</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>One of the text&rsquo;s curves, by id, when there is no `link`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>font</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>An installed font&rsquo;s family or full name, or a .ttf or .otf file path (`~` and `%VAR%` expand); empty: the built-in Liberation Sans. Default: the built-in font. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>height</code></td>
 					<td><code>number</code> | <code>string</code></td>
 					<td>No</td>
 					<td>The capital height in mm (above 0, below 100 000), a number or an expression over the design&rsquo;s parameters. Default: 5. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>italic</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>An installed family&rsquo;s italic face (without one, the text is slanted). Default: false. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>letter_spacing</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>Extra space between letters, in mm. Default: 0. When editing, kept when left out. exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
+					<td>Extra space between letters, in mm. Default: 0. When editing, kept when left out.</td>
+					<td>exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>line_spacing</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The line distance as a multiple of the font&rsquo;s (above 0). Default: 1. When editing, kept when left out. exclusiveMinimum: <code>0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
+					<td>The line distance as a multiple of the font&rsquo;s (above 0). Default: 1. When editing, kept when left out.</td>
+					<td>exclusiveMinimum: <code>0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>link</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>The text&rsquo;s link id (the `link` the text&rsquo;s reply names).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>live</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>One frame of an interactive change: the sketch is solved and shown, the features after it stay as they were until `sketch.drag_end`. A call with `live: true` is not checked against this schema yet.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>A curve id of the sketch the baseline follows; empty: none. `at` and `angle` then do not place the text, and the curve becomes construction, a guide the letters stand on. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reverse</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>Run the text the other way along its `path`. Default: false. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>integer | string</code></td>
 					<td>No</td>
 					<td>Only for the reply&rsquo;s `created`, which compares this sketch (default: the one being edited); the text always goes into the sketch being edited.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>text</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>The words, at most 4096 characters, `\n` breaking lines; not blank. Not with `text_expression`. When editing, kept when left out. maxLength: <code>1000</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>The words, at most 4096 characters, `\n` breaking lines; not blank. Not with `text_expression`. When editing, kept when left out.</td>
+					<td>maxLength: <code>1000</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>text_expression</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>The words built from text parameters (`parameters.add` with unit text), number parameters and quoted texts joined by `+` (`&ldquo;Label + &lsquo;-L&rsquo;&rdquo;`, `&quot;&lsquo;W&rsquo; + Width&quot;`; `number(Width, 2)` is a number with 2 decimals). The text keeps it and follows the parameters; the reply&rsquo;s `exprs` returns it as `text`. Not with `text`. When editing, typed words replace it.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -589,7 +608,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -597,13 +617,15 @@ Input JSON Schema
 					<td><code>align</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>The lines against `at`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out. pattern: <code>&quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]|[Cc][Ee][Nn][Tt][Ee][Rr]|[Cc][Ee][Nn][Tt][Rr][Ee]|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;</code></td>
+					<td>The lines against `at`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out.</td>
+					<td>pattern: <code>&quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]|[Cc][Ee][Nn][Tt][Ee][Rr]|[Cc][Ee][Nn][Tt][Rr][Ee]|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
 					<td><code>number</code> | <code>string</code></td>
 					<td>No</td>
 					<td>The direction of the baseline, counter-clockwise from sketch X: a number of degrees or an expression. Default: 0. When editing, kept when left out. Does not turn a text on a `path`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>at</code></td>
@@ -612,78 +634,91 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The baseline start, [x, y] in mm, or {x, y}; in `[x, y]` each is a number or an expression over the design&rsquo;s parameters as a string (`&ldquo;plate_width / 2&rdquo;`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a `path`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>bold</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>An installed family&rsquo;s bold face. Default: false. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>entity</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>One of the text&rsquo;s curves, by id, when there is no `link`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>font</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>An installed font&rsquo;s family or full name, or a .ttf or .otf file path (`~` and `%VAR%` expand); empty: the built-in Liberation Sans. Default: the built-in font. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>height</code></td>
 					<td><code>number</code> | <code>string</code></td>
 					<td>No</td>
 					<td>The capital height in mm (above 0, below 100 000), a number or an expression over the design&rsquo;s parameters. Default: 5. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>italic</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>An installed family&rsquo;s italic face (without one, the text is slanted). Default: false. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>letter_spacing</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>Extra space between letters, in mm. Default: 0. When editing, kept when left out. exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
+					<td>Extra space between letters, in mm. Default: 0. When editing, kept when left out.</td>
+					<td>exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>line_spacing</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The line distance as a multiple of the font&rsquo;s (above 0). Default: 1. When editing, kept when left out. exclusiveMinimum: <code>0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
+					<td>The line distance as a multiple of the font&rsquo;s (above 0). Default: 1. When editing, kept when left out.</td>
+					<td>exclusiveMinimum: <code>0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>link</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>The text&rsquo;s link id (the `link` the text&rsquo;s reply names).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>A curve id of the sketch the baseline follows; empty: none. `at` and `angle` then do not place the text, and the curve becomes construction, a guide the letters stand on. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reverse</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>Run the text the other way along its `path`. Default: false. When editing, kept when left out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>text</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>The words, at most 4096 characters, `\n` breaking lines; not blank. Not with `text_expression`. When editing, kept when left out. maxLength: <code>1000</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>The words, at most 4096 characters, `\n` breaking lines; not blank. Not with `text_expression`. When editing, kept when left out.</td>
+					<td>maxLength: <code>1000</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>text_expression</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>The words built from text parameters (`parameters.add` with unit text), number parameters and quoted texts joined by `+` (`&ldquo;Label + &lsquo;-L&rsquo;&rdquo;`, `&quot;&lsquo;W&rsquo; + Width&quot;`; `number(Width, 2)` is a number with 2 decimals). The text keeps it and follows the parameters; the reply&rsquo;s `exprs` returns it as `text`. Not with `text`. When editing, typed words replace it.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1044,7 +1079,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1053,18 +1089,21 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The ids of its curves.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>guide</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>The curve the text follows that became construction, a guide the letters stand on; null when none did.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>link</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text&rsquo;s link id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>exprs</code></td>
@@ -1072,12 +1111,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The expressions the text keeps; absent when it keeps none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1090,7 +1131,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1100,24 +1142,28 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>Each edit&rsquo;s result, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>What it added: `{points, curves, constraints, dimensions}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1130,7 +1176,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1139,36 +1186,42 @@ Input JSON Schema
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The angle.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>height</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The height.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>text</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The words (`text_expression`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>x</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>`at`&rsquo;s x.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>y</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>`at`&rsquo;s y.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1181,7 +1234,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1190,24 +1244,28 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The ids of its curves.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>guide</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>The curve the text follows that became construction, a guide the letters stand on; null when none did.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>link</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text&rsquo;s link id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created</code></td>
 					<td><code>not specified</code></td>
 					<td>No</td>
 					<td>What it added: `{points, curves, constraints, dimensions}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>exprs</code></td>
@@ -1215,18 +1273,21 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The expressions the text keeps; absent when it keeps none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

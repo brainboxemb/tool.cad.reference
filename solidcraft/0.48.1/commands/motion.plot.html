@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>motion.plot – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Play a motion study on a copy of the design and plot each joint value, with its velocity and acceleration (finite differences between samples), and optionally the path of a point of a part. The study plays as `motion.play` plays it, contact sets included. The design is not changed.
-Field Type Required here Description / constraints study number | string Yes The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. duration number | null No The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step. default: null; minimum: 0.001; maximum: 1000000000.0 joints array | null No The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn’t suppressed. maxItems: 256 occurrence number | string | array of (integer) No The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with `point`. point array of (number) | object No The point to follow, [x, y, z] in world mm where the part is now. Given with `occurrence`. samples number No How many samples, from 3 to 1000 (rounded). Default: the study’s steps &#43; 1. minimum: 3.0; maximum: 1000.0 Structure: joints Array item — number \| string Structure: occurrence anyOf 1 — number \| string anyOf 2 — array of (integer): maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 y — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 z — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;dependentRequired&#34;: { &#34;occurrence&#34;: [ &#34;point&#34; ], &#34;point&#34;: [ &#34;occurrence&#34; ] }, &#34;description&#34;: &#34;Play a motion study on a copy of the design and plot each joint value, with its velocity\nand acceleration (finite differences between samples), and optionally the path of a point of\na part. The study plays as `motion.play` plays it, contact sets included. The design is not\nchanged.&#34;, &#34;properties&#34;: { &#34;duration&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The seconds the whole study takes, 0.001 or more: velocities and accelerations are then\nper second, and the reply has `time`. Default (or `null`): per step.&#34;, &#34;maximum&#34;: 1000000000.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;joints&#34;: { &#34;description&#34;: &#34;The joints to plot, each by id or name: every value of each. Default (or `null`): every\njoint that isn&#39;t suppressed.&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 256, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;occurrence&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, { &#34;items&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;maxItems&#34;: 64, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;The part whose point to follow: an occurrence by id or name, or a path of occurrence ids.\nGiven with `point`.&#34; }, &#34;point&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;The point to follow, [x, y, z] in world mm where the part is now. Given with\n`occurrence`.&#34; }, &#34;samples&#34;: { &#34;description&#34;: &#34;How many samples, from 3 to 1000 (rounded). Default: the study&#39;s steps &#43; 1.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 3.0, &#34;type&#34;: &#34;number&#34; }, &#34;study&#34;: { &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;study&#34; ], &#34;title&#34;: &#34;PlotParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/motion.plot.html" itemprop="url" />
+Field Type Required here Description Constraints study number | string Yes The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. duration number | null No The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step. default: null; minimum: 0.001; maximum: 1000000000.0 joints array | null No The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn’t suppressed. maxItems: 256 occurrence number | string | array of (integer) No The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with `point`. point array of (number) | object No The point to follow, [x, y, z] in world mm where the part is now. Given with `occurrence`. samples number No How many samples, from 3 to 1000 (rounded). Default: the study’s steps &#43; 1. minimum: 3.0; maximum: 1000.0 Structure: joints Array item — number \| string Structure: occurrence anyOf 1 — number \| string anyOf 2 — array of (integer): maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 y — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 z — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;dependentRequired&#34;: { &#34;occurrence&#34;: [ &#34;point&#34; ], &#34;point&#34;: [ &#34;occurrence&#34; ] }, &#34;description&#34;: &#34;Play a motion study on a copy of the design and plot each joint value, with its velocity\nand acceleration (finite differences between samples), and optionally the path of a point of\na part. The study plays as `motion.play` plays it, contact sets included. The design is not\nchanged.&#34;, &#34;properties&#34;: { &#34;duration&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The seconds the whole study takes, 0.001 or more: velocities and accelerations are then\nper second, and the reply has `time`. Default (or `null`): per step.&#34;, &#34;maximum&#34;: 1000000000.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;joints&#34;: { &#34;description&#34;: &#34;The joints to plot, each by id or name: every value of each. Default (or `null`): every\njoint that isn&#39;t suppressed.&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 256, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;occurrence&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, { &#34;items&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;maxItems&#34;: 64, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;The part whose point to follow: an occurrence by id or name, or a path of occurrence ids.\nGiven with `point`.&#34; }, &#34;point&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;The point to follow, [x, y, z] in world mm where the part is now. Given with\n`occurrence`.&#34; }, &#34;samples&#34;: { &#34;description&#34;: &#34;How many samples, from 3 to 1000 (rounded). Default: the study&#39;s steps &#43; 1.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 3.0, &#34;type&#34;: &#34;number&#34; }, &#34;study&#34;: { &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;study&#34; ], &#34;title&#34;: &#34;PlotParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/motion.plot.html" itemprop="url" />
 
 <meta property="og:title" content="motion.plot">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -37,36 +38,42 @@ Input JSON Schema
 					number | string
 					Yes
 					The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.
+					
 			
 			
 					duration
 					number | null
 					No
-					The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step. default: null; minimum: 0.001; maximum: 1000000000.0
+					The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step.
+					default: null; minimum: 0.001; maximum: 1000000000.0
 			
 			
 					joints
 					array | null
 					No
-					The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn&rsquo;t suppressed. maxItems: 256
+					The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn&rsquo;t suppressed.
+					maxItems: 256
 			
 			
 					occurrence
 					number | string | array of (integer)
 					No
 					The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with `point`.
+					
 			
 			
 					point
 					array of (number) | object
 					No
 					The point to follow, [x, y, z] in world mm where the part is now. Given with `occurrence`.
+					
 			
 			
 					samples
 					number
 					No
-					How many samples, from 3 to 1000 (rounded). Default: the study&rsquo;s steps &#43; 1. minimum: 3.0; maximum: 1000.0
+					How many samples, from 3 to 1000 (rounded). Default: the study&rsquo;s steps &#43; 1.
+					minimum: 3.0; maximum: 1000.0
 			
 	
 
@@ -238,15 +245,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 	<meta itemprop="name" content="motion.plot">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Play a motion study on a copy of the design and plot each joint value, with its velocity and acceleration (finite differences between samples), and optionally the path of a point of a part. The study plays as `motion.play` plays it, contact sets included. The design is not changed.
-Field Type Required here Description / constraints study number | string Yes The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. duration number | null No The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step. default: null; minimum: 0.001; maximum: 1000000000.0 joints array | null No The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn’t suppressed. maxItems: 256 occurrence number | string | array of (integer) No The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with `point`. point array of (number) | object No The point to follow, [x, y, z] in world mm where the part is now. Given with `occurrence`. samples number No How many samples, from 3 to 1000 (rounded). Default: the study’s steps &#43; 1. minimum: 3.0; maximum: 1000.0 Structure: joints Array item — number \| string Structure: occurrence anyOf 1 — number \| string anyOf 2 — array of (integer): maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 y — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 z — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;dependentRequired&#34;: { &#34;occurrence&#34;: [ &#34;point&#34; ], &#34;point&#34;: [ &#34;occurrence&#34; ] }, &#34;description&#34;: &#34;Play a motion study on a copy of the design and plot each joint value, with its velocity\nand acceleration (finite differences between samples), and optionally the path of a point of\na part. The study plays as `motion.play` plays it, contact sets included. The design is not\nchanged.&#34;, &#34;properties&#34;: { &#34;duration&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The seconds the whole study takes, 0.001 or more: velocities and accelerations are then\nper second, and the reply has `time`. Default (or `null`): per step.&#34;, &#34;maximum&#34;: 1000000000.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;joints&#34;: { &#34;description&#34;: &#34;The joints to plot, each by id or name: every value of each. Default (or `null`): every\njoint that isn&#39;t suppressed.&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 256, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;occurrence&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, { &#34;items&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;maxItems&#34;: 64, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;The part whose point to follow: an occurrence by id or name, or a path of occurrence ids.\nGiven with `point`.&#34; }, &#34;point&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;The point to follow, [x, y, z] in world mm where the part is now. Given with\n`occurrence`.&#34; }, &#34;samples&#34;: { &#34;description&#34;: &#34;How many samples, from 3 to 1000 (rounded). Default: the study&#39;s steps &#43; 1.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 3.0, &#34;type&#34;: &#34;number&#34; }, &#34;study&#34;: { &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;study&#34; ], &#34;title&#34;: &#34;PlotParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="2083">
+Field Type Required here Description Constraints study number | string Yes The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. duration number | null No The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step. default: null; minimum: 0.001; maximum: 1000000000.0 joints array | null No The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn’t suppressed. maxItems: 256 occurrence number | string | array of (integer) No The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with `point`. point array of (number) | object No The point to follow, [x, y, z] in world mm where the part is now. Given with `occurrence`. samples number No How many samples, from 3 to 1000 (rounded). Default: the study’s steps &#43; 1. minimum: 3.0; maximum: 1000.0 Structure: joints Array item — number \| string Structure: occurrence anyOf 1 — number \| string anyOf 2 — array of (integer): maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 y — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 z — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;dependentRequired&#34;: { &#34;occurrence&#34;: [ &#34;point&#34; ], &#34;point&#34;: [ &#34;occurrence&#34; ] }, &#34;description&#34;: &#34;Play a motion study on a copy of the design and plot each joint value, with its velocity\nand acceleration (finite differences between samples), and optionally the path of a point of\na part. The study plays as `motion.play` plays it, contact sets included. The design is not\nchanged.&#34;, &#34;properties&#34;: { &#34;duration&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The seconds the whole study takes, 0.001 or more: velocities and accelerations are then\nper second, and the reply has `time`. Default (or `null`): per step.&#34;, &#34;maximum&#34;: 1000000000.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;joints&#34;: { &#34;description&#34;: &#34;The joints to plot, each by id or name: every value of each. Default (or `null`): every\njoint that isn&#39;t suppressed.&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 256, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;occurrence&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, { &#34;items&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;maxItems&#34;: 64, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;The part whose point to follow: an occurrence by id or name, or a path of occurrence ids.\nGiven with `point`.&#34; }, &#34;point&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;The point to follow, [x, y, z] in world mm where the part is now. Given with\n`occurrence`.&#34; }, &#34;samples&#34;: { &#34;description&#34;: &#34;How many samples, from 3 to 1000 (rounded). Default: the study&#39;s steps &#43; 1.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 3.0, &#34;type&#34;: &#34;number&#34; }, &#34;study&#34;: { &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;study&#34; ], &#34;title&#34;: &#34;PlotParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2079">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="motion.plot">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Play a motion study on a copy of the design and plot each joint value, with its velocity and acceleration (finite differences between samples), and optionally the path of a point of a part. The study plays as `motion.play` plays it, contact sets included. The design is not changed.
-Field Type Required here Description / constraints study number | string Yes The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. duration number | null No The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step. default: null; minimum: 0.001; maximum: 1000000000.0 joints array | null No The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn’t suppressed. maxItems: 256 occurrence number | string | array of (integer) No The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with `point`. point array of (number) | object No The point to follow, [x, y, z] in world mm where the part is now. Given with `occurrence`. samples number No How many samples, from 3 to 1000 (rounded). Default: the study’s steps &#43; 1. minimum: 3.0; maximum: 1000.0 Structure: joints Array item — number \| string Structure: occurrence anyOf 1 — number \| string anyOf 2 — array of (integer): maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 y — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 z — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;dependentRequired&#34;: { &#34;occurrence&#34;: [ &#34;point&#34; ], &#34;point&#34;: [ &#34;occurrence&#34; ] }, &#34;description&#34;: &#34;Play a motion study on a copy of the design and plot each joint value, with its velocity\nand acceleration (finite differences between samples), and optionally the path of a point of\na part. The study plays as `motion.play` plays it, contact sets included. The design is not\nchanged.&#34;, &#34;properties&#34;: { &#34;duration&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The seconds the whole study takes, 0.001 or more: velocities and accelerations are then\nper second, and the reply has `time`. Default (or `null`): per step.&#34;, &#34;maximum&#34;: 1000000000.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;joints&#34;: { &#34;description&#34;: &#34;The joints to plot, each by id or name: every value of each. Default (or `null`): every\njoint that isn&#39;t suppressed.&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 256, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;occurrence&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, { &#34;items&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;maxItems&#34;: 64, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;The part whose point to follow: an occurrence by id or name, or a path of occurrence ids.\nGiven with `point`.&#34; }, &#34;point&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;The point to follow, [x, y, z] in world mm where the part is now. Given with\n`occurrence`.&#34; }, &#34;samples&#34;: { &#34;description&#34;: &#34;How many samples, from 3 to 1000 (rounded). Default: the study&#39;s steps &#43; 1.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 3.0, &#34;type&#34;: &#34;number&#34; }, &#34;study&#34;: { &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;study&#34; ], &#34;title&#34;: &#34;PlotParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints study number | string Yes The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. duration number | null No The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step. default: null; minimum: 0.001; maximum: 1000000000.0 joints array | null No The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn’t suppressed. maxItems: 256 occurrence number | string | array of (integer) No The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with `point`. point array of (number) | object No The point to follow, [x, y, z] in world mm where the part is now. Given with `occurrence`. samples number No How many samples, from 3 to 1000 (rounded). Default: the study’s steps &#43; 1. minimum: 3.0; maximum: 1000.0 Structure: joints Array item — number \| string Structure: occurrence anyOf 1 — number \| string anyOf 2 — array of (integer): maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 y — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 z — number (required in this object): exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;dependentRequired&#34;: { &#34;occurrence&#34;: [ &#34;point&#34; ], &#34;point&#34;: [ &#34;occurrence&#34; ] }, &#34;description&#34;: &#34;Play a motion study on a copy of the design and plot each joint value, with its velocity\nand acceleration (finite differences between samples), and optionally the path of a point of\na part. The study plays as `motion.play` plays it, contact sets included. The design is not\nchanged.&#34;, &#34;properties&#34;: { &#34;duration&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The seconds the whole study takes, 0.001 or more: velocities and accelerations are then\nper second, and the reply has `time`. Default (or `null`): per step.&#34;, &#34;maximum&#34;: 1000000000.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;joints&#34;: { &#34;description&#34;: &#34;The joints to plot, each by id or name: every value of each. Default (or `null`): every\njoint that isn&#39;t suppressed.&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;maxItems&#34;: 256, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;occurrence&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, { &#34;items&#34;: { &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;maxItems&#34;: 64, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;The part whose point to follow: an occurrence by id or name, or a path of occurrence ids.\nGiven with `point`.&#34; }, &#34;point&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 1000000000.0, &#34;exclusiveMinimum&#34;: -1000000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;The point to follow, [x, y, z] in world mm where the part is now. Given with\n`occurrence`.&#34; }, &#34;samples&#34;: { &#34;description&#34;: &#34;How many samples, from 3 to 1000 (rounded). Default: the study&#39;s steps &#43; 1.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 3.0, &#34;type&#34;: &#34;number&#34; }, &#34;study&#34;: { &#34;description&#34;: &#34;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;study&#34; ], &#34;title&#34;: &#34;PlotParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -613,7 +620,8 @@ Field Type Required here Description / constraints study number | string Yes The
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -622,36 +630,42 @@ Field Type Required here Description / constraints study number | string Yes The
 					<td><code>number | string</code></td>
 					<td>Yes</td>
 					<td>The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>duration</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step. default: <code>null</code>; minimum: <code>0.001</code>; maximum: <code>1000000000.0</code></td>
+					<td>The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has `time`. Default (or `null`): per step.</td>
+					<td>default: <code>null</code>; minimum: <code>0.001</code>; maximum: <code>1000000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>joints</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn&rsquo;t suppressed. maxItems: <code>256</code></td>
+					<td>The joints to plot, each by id or name: every value of each. Default (or `null`): every joint that isn&rsquo;t suppressed.</td>
+					<td>maxItems: <code>256</code></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
 					<td><code>number | string</code> | <code>array</code> of (<code>integer</code>)</td>
 					<td>No</td>
 					<td>The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with `point`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>point</code></td>
 					<td><code>array</code> of (<code>number</code>) | <code>object</code></td>
 					<td>No</td>
 					<td>The point to follow, [x, y, z] in world mm where the part is now. Given with `occurrence`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>samples</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>How many samples, from 3 to 1000 (rounded). Default: the study&rsquo;s steps + 1. minimum: <code>3.0</code>; maximum: <code>1000.0</code></td>
+					<td>How many samples, from 3 to 1000 (rounded). Default: the study&rsquo;s steps + 1.</td>
+					<td>minimum: <code>3.0</code>; maximum: <code>1000.0</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -822,7 +836,8 @@ Field Type Required here Description / constraints study number | string Yes The
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -832,60 +847,70 @@ Field Type Required here Description / constraints study number | string Yes The
 )</td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>samples</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many samples were taken: fewer than asked when the study stopped short. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many samples were taken: fewer than asked when the study stopped short.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>step</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>The study step of each sample.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>steps</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Its steps. minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>Its steps.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stopped_at</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>The sample it stopped at, or `null` when it played to the end. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The sample it stopped at, or `null` when it played to the end.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stopped_by_contact</code></td>
 					<td><code>object | null</code></td>
 					<td>Yes</td>
 					<td>Where two parts in a contact set touched and stopped it, or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>stopped_by_loop</code></td>
 					<td><code>object | null</code></td>
 					<td>Yes</td>
 					<td>The joint whose closed loop could no longer close (`{joint}`), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>study</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The study&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>point</code></td>
@@ -893,12 +918,14 @@ Field Type Required here Description / constraints study number | string Yes The
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `occurrence` and `point` only.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>time</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>With a `duration` only: the time of each sample, in seconds.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -935,7 +962,8 @@ Field Type Required here Description / constraints study number | string Yes The
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -944,11 +972,13 @@ Field Type Required here Description / constraints study number | string Yes The
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>acceleration_unit</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -956,23 +986,27 @@ Field Type Required here Description / constraints study number | string Yes The
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>The value&rsquo;s name (`angle`, `distance`, …).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>index</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Which of its values. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Which of its values.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>joint</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The joint&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The joint&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -980,17 +1014,20 @@ Field Type Required here Description / constraints study number | string Yes The
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`deg` for an angle (unwrapped, so it runs on past a turn), `mm` for a distance.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>value</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>At each sample.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>velocity</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -998,12 +1035,14 @@ Field Type Required here Description / constraints study number | string Yes The
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`unit` per second with a `duration`, else per step.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1016,7 +1055,8 @@ Field Type Required here Description / constraints study number | string Yes The
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1025,17 +1065,20 @@ Field Type Required here Description / constraints study number | string Yes The
 					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>acceleration_norm</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>The length of `acceleration` at each sample.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>acceleration_unit</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -1043,29 +1086,34 @@ Field Type Required here Description / constraints study number | string Yes The
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The part&rsquo;s name (`root` for the design&rsquo;s own bodies).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>position</code></td>
 					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
 					<td>Yes</td>
 					<td>Where it is at each sample, [x, y, z] in world mm.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>speed</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>The length of `velocity` at each sample.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>unit</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`mm`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>velocity</code></td>
 					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -1073,12 +1121,14 @@ Field Type Required here Description / constraints study number | string Yes The
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

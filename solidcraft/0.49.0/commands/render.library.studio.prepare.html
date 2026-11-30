@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="render.library.studio.prepare">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Convert an authored lighting rig to the numbers the renderers use, for a subject: its rectangular lights, a sun, and its passive cards as a stage. With `name`, also the setup a CPU raytrace would save, and what adopting a sun’s indirect lighting needs. Nothing is changed. Rigs whose calibration is unresolved or that use an external sun are refused, and a light brighter than the CPU takes is refused, not scaled.">
-	<meta itemprop="wordCount" content="2622">
+	<meta itemprop="wordCount" content="2617">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="render.library.studio.prepare">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Convert an authored lighting rig to the numbers the renderers use, for a subject: its rectangular lights, a sun, and its passive cards as a stage. With `name`, also the setup a CPU raytrace would save, and what adopting a sun’s indirect lighting needs. Nothing is changed. Rigs whose calibration is unresolved or that use an external sun are refused, and a light brighter than the CPU takes is refused, not scaled.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -408,7 +408,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -416,43 +417,50 @@ Input JSON Schema
 					<td><code>center_mm</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>The subject&rsquo;s centre, in mm: each within ±1e12. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>The subject&rsquo;s centre, in mm: each within ±1e12.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>id</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The rig (`RIG-…`). pattern: <code>&quot;^[A-Za-z0-9_-]{1,128}$&quot;</code></td>
+					<td>The rig (`RIG-…`).</td>
+					<td>pattern: <code>&quot;^[A-Za-z0-9_-]{1,128}$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>subject_extent_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The subject&rsquo;s largest size, in mm: 0.001 to 1000000. minimum: <code>0.001</code>; maximum: <code>1000000.0</code>; format: <code>&quot;double&quot;</code></td>
+					<td>The subject&rsquo;s largest size, in mm: 0.001 to 1000000.</td>
+					<td>minimum: <code>0.001</code>; maximum: <code>1000000.0</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>variant</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>`complete`, or `emitters_only` for a rig with passive cards, which it leaves out. enum: <code>[&quot;complete&quot;, &quot;emitters_only&quot;]</code></td>
+					<td>`complete`, or `emitters_only` for a rig with passive cards, which it leaves out.</td>
+					<td>enum: <code>[&quot;complete&quot;, &quot;emitters_only&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>enable_indirect</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Has no effect when `name` is given: the reply&rsquo;s `cpu.indirect_adoption` already shows what `render.library.studio.apply` would adopt. Without `name`, `true` is refused (as is a non-empty `set`). Default: false. default: <code>false</code></td>
+					<td>Has no effect when `name` is given: the reply&rsquo;s `cpu.indirect_adoption` already shows what `render.library.studio.apply` would adopt. Without `name`, `true` is refused (as is a non-empty `set`). Default: false.</td>
+					<td>default: <code>false</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The render setup to work out the CPU projection in, saved or new. Without it, only the rig&rsquo;s numbers are returned, and `set` and `enable_indirect` are refused. Default: none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>set</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
-					<td>Changes to the setup before the rig is projected, as `render.settings.set` takes them: an object of at most 15 of the setup&rsquo;s fields. Only with `name`; the setup must render with the CPU raytracer. Default: none. default: <code>{}</code></td>
+					<td>Changes to the setup before the rig is projected, as `render.settings.set` takes them: an object of at most 15 of the setup&rsquo;s fields. Only with `name`; the setup must render with the CPU raytracer. Default: none.</td>
+					<td>default: <code>{}</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -583,7 +591,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -592,12 +601,14 @@ Input JSON Schema
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Always false.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>lighting</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>The rig&rsquo;s lights as the renderers take them.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>projection</code></td>
@@ -605,30 +616,35 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>What the rig was scaled to.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>requires_geometry_clearance_review</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Always true: the lights&rsquo; distance from the subject needs a look.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>stage</code></td>
 					<td><code>array</code> of (<code>object</code>)</td>
 					<td>Yes</td>
 					<td>The rig&rsquo;s passive cards as stage panels; empty for `emitters_only` and for a rig without cards.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>executor</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Always `cpu-raytrace`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>indirect_adoption</code></td>
@@ -636,30 +652,35 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>What `enable_indirect` adopts; `null` when no sun needs it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>requires_indirect</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
 					<td>Whether a sun needs indirect lighting the setup lacks.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>revision</code></td>
 					<td><code>integer</code></td>
 					<td>No</td>
-					<td>The design&rsquo;s revision it was read at: pass it as `expected_revision` to apply. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The design&rsquo;s revision it was read at: pass it as `expected_revision` to apply.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>setup</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>The setup the rig would give, not saved.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -789,7 +810,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -797,13 +819,15 @@ Input JSON Schema
 					<td><code>path_depth</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Always 8. minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>Always 8.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>primary_samples</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Always 1. minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>Always 1.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>progressive_if_absent</code></td>
@@ -811,18 +835,21 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The progressive settings given when the setup has none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>shadows</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Always true.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -835,7 +862,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -843,19 +871,22 @@ Input JSON Schema
 					<td><code>samples_per_pixel</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Always 16. minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>Always 16.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>seed</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Always 0. minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>Always 0.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -868,7 +899,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -877,48 +909,56 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The rig.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>passive_cards_included</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The passive cards in the stage: all of them for `complete`. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The passive cards in the stage: all of them for `complete`.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>passive_cards_omitted</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The passive cards left out: all of them for `emitters_only`. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The passive cards left out: all of them for `emitters_only`.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>physical_units</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Always says the lengths are world millimetres and the radiance is relative linear sRGB.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reference_calibration_not_remeasured</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Always true: the rig&rsquo;s calibration is as authored.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>scale</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The rig&rsquo;s size in mm divided by 1000. format: <code>&quot;double&quot;</code></td>
+					<td>The rig&rsquo;s size in mm divided by 1000.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>variant</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The variant asked for.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

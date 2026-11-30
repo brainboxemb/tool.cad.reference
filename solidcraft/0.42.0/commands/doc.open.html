@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="doc.open">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Open a file as the design: a SolidCraft design (`.sc`, or a `.solidcraft` design from an earlier release), a `.dxf` or `.svg` drawing (a new, unsaved design with an XY sketch, with the units and defaults of `sketch.insert_dxf` and `sketch.insert_svg`), a STEP, IGES, FreeCAD, Rhino, 3MF, STL, OBJ or glTF file (a new design holding the file as a component named after it, as `file.insert_step` and `file.insert_mesh` make), or a `.ply`, `.xyz` or `.pts` point cloud (a new design holding it, as `pointcloud.insert` makes). The open design is replaced.">
-	<meta itemprop="wordCount" content="5209">
+	<meta itemprop="wordCount" content="5200">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="doc.open">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Open a file as the design: a SolidCraft design (`.sc`, or a `.solidcraft` design from an earlier release), a `.dxf` or `.svg` drawing (a new, unsaved design with an XY sketch, with the units and defaults of `sketch.insert_dxf` and `sketch.insert_svg`), a STEP, IGES, FreeCAD, Rhino, 3MF, STL, OBJ or glTF file (a new design holding the file as a component named after it, as `file.insert_step` and `file.insert_mesh` make), or a `.ply`, `.xyz` or `.pts` point cloud (a new design holding it, as `pointcloud.insert` makes). The open design is replaced.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -390,7 +390,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -400,12 +401,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The file to open; the kind of file is read from its extension.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>folder</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>For a STEP, IGES, FreeCAD or Rhino file (ignored for other files): true puts an import that brings more than one item into the history (its Import feature and the rigid joints holding its parts) into a new history folder named `Group #N`. Default: false. default: <code>null</code></td>
+					<td>For a STEP, IGES, FreeCAD or Rhino file (ignored for other files): true puts an import that brings more than one item into the history (its Import feature and the rigid joints holding its parts) into a new history folder named `Group #N`. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>history</code></td>
@@ -413,6 +416,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>For a FreeCAD file only (ignored for other files): its sketches and features rebuilt as SolidCraft features, or only its solids as one Import feature. Default: features.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>max_points</code></td>
@@ -420,6 +424,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>For a point cloud file only (ignored for other files): the most points kept. Default: 5000000.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>names</code></td>
@@ -427,24 +432,28 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>For a STEP, IGES, FreeCAD or Rhino file only (refused for any other): what the bodies are named after. Default: auto.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>origin</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>For a 3MF, STL, OBJ or glTF file only (refused for any other): true moves the mesh so its box is centred on X and Y with its base on Z = 0. Default: false. default: <code>null</code></td>
+					<td>For a 3MF, STL, OBJ or glTF file only (refused for any other): true moves the mesh so its box is centred on X and Y with its base on Z = 0. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>read_only</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>For a design: saving to its own file is refused (`file.save_as` keeps the changes elsewhere). Default: false. default: <code>null</code></td>
+					<td>For a design: saving to its own file is refused (`file.save_as` keeps the changes elsewhere). Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>reuse_import</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>For a STEP or IGES file: false recomputes the import without reading or writing the local saved-model cache. Default: true. default: <code>null</code></td>
+					<td>For a STEP or IGES file: false recomputes the import without reading or writing the local saved-model cache. Default: true.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>units</code></td>
@@ -452,6 +461,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>For a point cloud, STL, OBJ or PLY file: the unit its coordinates are in, scaled to millimetres as it is read (refused for a 3MF or glTF file, which states its own; ignored for other files). Default: mm.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>up</code></td>
@@ -459,12 +469,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>For a STEP, IGES, FreeCAD, Rhino or glTF file only (refused for any other): which way is up in the file. Default: z for STEP, IGES, FreeCAD and Rhino, y for glTF.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>verify</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>For a design: verify its signature (if it has one) and report it. Default: false: the design opens without spending the time a full verification takes. default: <code>null</code></td>
+					<td>For a design: verify its signature (if it has one) and report it. Default: false: the design opens without spending the time a full verification takes.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -728,7 +740,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -736,31 +749,36 @@ Input JSON Schema
 					<td><code>format</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The design file format it was saved in. minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>The design file format it was saved in.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>not_understood</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What this version couldn&rsquo;t read, by name; saving keeps it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>What to tell the user.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reads_up_to</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The newest format this version reads. minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>The newest format this version reads.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>unknown_changes</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The format changes it names that this version doesn&rsquo;t know.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -773,7 +791,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -782,24 +801,28 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The SolidCraft version that holds the lock.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>host</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The computer&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>opened</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>When it opened the design (Unix seconds). minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>When it opened the design (Unix seconds).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>user</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The user&rsquo;s name.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -812,7 +835,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -820,25 +844,29 @@ Input JSON Schema
 					<td><code>errors</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many of them failed to evaluate. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many of them failed to evaluate.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>features</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many features the design has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many features the design has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The design&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The file opened.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>newer_file</code></td>
@@ -846,6 +874,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Only when a newer SolidCraft saved the design: it opened all the same, and what this version can&rsquo;t read is named here and kept by saving.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>open_elsewhere</code></td>
@@ -853,18 +882,21 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Only when another SolidCraft has the design open (its lock file is fresh).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>read_only</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>Only with `read_only`: true.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>signature</code></td>
@@ -872,12 +904,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `verify: true`, when the file carries a signature: what verification found.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>Only with `newer_file`: its notice, then a line for each part this version didn&rsquo;t read.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -890,7 +924,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -898,61 +933,71 @@ Input JSON Schema
 					<td><code>created_sketch</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>The sketch made for it; null when one was already being edited. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The sketch made for it; null when one was already being edited.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many curves were added. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many curves were added.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>errors</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many of them failed to evaluate. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many of them failed to evaluate.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>features</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many features the design has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many features the design has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>info</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>The sketch&rsquo;s solve report, `{solved, dof}`, or null when it has none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The design&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The file opened.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The sketch that holds the drawing. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The sketch that holds the drawing.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>texts</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many texts were added. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many texts were added.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -965,7 +1010,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -974,126 +1020,147 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the file made, by name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>component</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The component made for the file (its id); it is the one being worked in. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The component made for the file (its id); it is the one being worked in.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>component_name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The component&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>errors</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many of them failed to evaluate. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many of them failed to evaluate.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>features</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many features the design has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many features the design has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>The component&rsquo;s occurrence in the design; null when it has none. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The component&rsquo;s occurrence in the design; null when it has none.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The file opened.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What the reading could not carry over.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>board_path</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A KiCad PCB opened from a project file: the board file that was read.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>board_solid</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>A KiCad PCB whose substrate came in as a solid rather than a mesh.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>content_sha256</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>STEP and IGES only: the SHA-256 of the file&rsquo;s exact bytes, as lower-case hex.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>exporter</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>STEP and IGES only, when the program that wrote the file is known to have a fixed up direction: its name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>exporter_up</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>With `exporter`: the direction that program&rsquo;s files have up, `z` or `y`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>history</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A FreeCAD file only: `&ldquo;features&rdquo;` when its sketches and features were rebuilt; absent when its solids came in as one Import feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>import_reused</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>STEP and IGES only: true when an unchanged earlier import was reused from the local saved-model cache, false when the file was imported afresh.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>moved_to_origin</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>A mesh file opened with `origin`: the shift [x, y, z] that moved it to the origin.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rigid_joints</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>How many rigid joints hold those together; only when there are subcomponents. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many rigid joints hold those together; only when there are subcomponents.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stand_up</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>Only when `up` turned the file Y up to Z up: the occurrence that was turned. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Only when `up` turned the file Y up to Z up: the occurrence that was turned.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>subcomponents</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>How many components below it an assembly&rsquo;s parts and sub-assemblies made; only when there are some. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many components below it an assembly&rsquo;s parts and sub-assemblies made; only when there are some.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>system</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>STEP and IGES only: the system that wrote the file, as its header says.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1106,7 +1173,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1114,55 +1182,64 @@ Input JSON Schema
 					<td><code>bounds</code></td>
 					<td><code>array | null</code></td>
 					<td>Yes</td>
-					<td>The box round the cloud in the design, `[[x, y, z], [x, y, z]]` in mm; null for no points. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>The box round the cloud in the design, `[[x, y, z], [x, y, z]]` in mm; null for no points.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>cloud</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The cloud&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The cloud&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>errors</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Always 0. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Always 0.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>features</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Always 0: a point cloud is not a feature. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Always 0: a point cloud is not a feature.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The file opened.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>points</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many points were kept. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many points were kept.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>source_points</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many points the file has. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>How many points the file has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What the reading could not carry over.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1175,7 +1252,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1184,42 +1262,49 @@ Input JSON Schema
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>This record covers the file&rsquo;s current content.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>format</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The design format that save wrote.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>key_id</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The OpenPGP signing key&rsquo;s fingerprint, or the COSE key&rsquo;s SHA-256, in hex.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>method</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`ed25519` for a COSE record, `openpgp` for a GnuPG one.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>author</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The name the signer wrote, if any.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>The signer&rsquo;s clock, in Unix seconds, if it wrote one; not authenticated. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The signer&rsquo;s clock, in Unix seconds, if it wrote one; not authenticated.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>user_id</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The OpenPGP key&rsquo;s primary user id.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1232,7 +1317,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1242,24 +1328,28 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The records, oldest first; the last is the newest save.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>status</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>`unsigned`, `valid`, `not_covered`, `invalid` or `unsupported`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>truncated</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Older records were dropped: the history is incomplete but the newest record names this file&rsquo;s first record.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reason</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>Why the signature is invalid or unsupported.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

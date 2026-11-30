@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sketch.transform">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Scale, turn and move sketch curves and points in one step: the selection is scaled about `center`, then turned about it, then moved by `translate`. Circles and arcs scale their radii, an ellipse takes its axis lines along, and a fixed or projected point cannot move. The constraints tied to the sketch axes turn with the geometry, and the driving lengths wholly inside the selection scale with it. One undo step.">
-	<meta itemprop="wordCount" content="1074">
+	<meta itemprop="wordCount" content="1072">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.transform">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Scale, turn and move sketch curves and points in one step: the selection is scaled about `center`, then turned about it, then moved by `translate`. Circles and arcs scale their radii, an ellipse takes its axis lines along, and a fixed or projected point cannot move. The constraints tied to the sketch axes turn with the geometry, and the driving lengths wholly inside the selection scale with it. One undo step.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -390,7 +390,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -400,12 +401,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The curves and points to transform, by id (one id is taken as a list of one).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The turn, in degrees (a number). Default: 0. exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
+					<td>The turn, in degrees (a number). Default: 0.</td>
+					<td>exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>center</code></td>
@@ -413,12 +416,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>What the scale and the turn keep in place: a point [x, y] in mm or a point&rsquo;s id. Default: the sketch origin.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>factor</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The factor, a number above 1e-9 and below 1e6. Default: 1, which leaves every size as it is. exclusiveMinimum: <code>1e-09</code>; exclusiveMaximum: <code>1000000.0</code></td>
+					<td>The factor, a number above 1e-9 and below 1e6. Default: 1, which leaves every size as it is.</td>
+					<td>exclusiveMinimum: <code>1e-09</code>; exclusiveMaximum: <code>1000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -426,6 +431,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The sketch (default: the one being edited).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>translate</code></td>
@@ -433,6 +439,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The move, `[dx, dy]` in mm, applied after the scale and the turn. Default: none.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -630,7 +637,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -639,18 +647,21 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The curves that moved, by id (an ellipse&rsquo;s axes come with it).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>The sketch&rsquo;s solve: `{solved, dof}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

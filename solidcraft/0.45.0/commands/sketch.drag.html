@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sketch.drag">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drag a sketch point or curve from where it was grabbed to a position: points and the material point grabbed on a line move toward it within the design constraints, and when exact placement is impossible, bounded feasible steps minimize the cursor distance. Splines slide by `to` minus `from`; a circle or arc grabbed on its edge takes the radius to `to`. Long moves keep the solution branch, and arcs cannot sweep through their starts. With `live: true` (one frame of a drag; such calls are not checked against this schema yet), later features stay stale until `sketch.drag_end`, and `dof` stays from before the drag.">
-	<meta itemprop="wordCount" content="1642">
+	<meta itemprop="wordCount" content="1639">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.drag">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drag a sketch point or curve from where it was grabbed to a position: points and the material point grabbed on a line move toward it within the design constraints, and when exact placement is impossible, bounded feasible steps minimize the cursor distance. Splines slide by `to` minus `from`; a circle or arc grabbed on its edge takes the radius to `to`. Long moves keep the solution branch, and arcs cannot sweep through their starts. With `live: true` (one frame of a drag; such calls are not checked against this schema yet), later features stay stale until `sketch.drag_end`, and `dof` stays from before the drag.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -404,7 +404,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -413,6 +414,7 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The point or curve to drag, by id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
@@ -420,6 +422,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>Where it is dragged to, in sketch coordinates (mm).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
@@ -427,12 +430,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Where it was grabbed, in sketch coordinates (mm). Default: `to`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>live</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>One frame of an interactive drag: the sketch is solved and shown, and the features after it stay as they were until `sketch.drag_end`. Default: false.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -440,6 +445,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The sketch. Default: the one being edited.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>with</code></td>
@@ -447,6 +453,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Other points and curves that move with the entity, as one translation (circles keep their radii).</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -637,7 +644,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -645,19 +653,22 @@ Input JSON Schema
 					<td><code>at</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>Where the grabbed position is now, for the next frame: [x, y]. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>Where the grabbed position is now, for the next frame: [x, y].</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>reached</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>How far the drag got: progress projected onto the requested move, 0 to 1. format: <code>&quot;double&quot;</code></td>
+					<td>How far the drag got: progress projected onto the requested move, 0 to 1.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>retry</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether work stopped at its budget after making progress: another frame can continue.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -665,12 +676,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>Yes</td>
 					<td>The sketch&rsquo;s solve; null when it was not solved again.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -698,7 +711,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -706,25 +720,29 @@ Input JSON Schema
 					<td><code>dof</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The degrees of freedom left, a sketch&rsquo;s drawn 3D curves&rsquo; included (#10608). minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The degrees of freedom left, a sketch&rsquo;s drawn 3D curves&rsquo; included (#10608).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>solved</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether the constraints solved, keeping the sketch&rsquo;s orientation.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>planar_dof</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>For a sketch with drawn 3D curves: the planar sketch&rsquo;s own degrees of freedom. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>For a sketch with drawn 3D curves: the planar sketch&rsquo;s own degrees of freedom.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>wires_solved</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>For a sketch with drawn 3D curves: whether its 3D constraints hold.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

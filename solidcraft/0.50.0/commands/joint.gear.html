@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="joint.gear">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Gear one turning joint to another: b turns the other way from a by the ratio of the pitch radii (the same way for an internal gear), and keeps where it is, so the teeth mesh at the pose they are in. The ratio follows the radii (an expression or a round face) as the design changes.">
-	<meta itemprop="wordCount" content="1912">
+	<meta itemprop="wordCount" content="1908">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="joint.gear">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Gear one turning joint to another: b turns the other way from a by the ratio of the pitch radii (the same way for an internal gear), and keeps where it is, so the teeth mesh at the pose they are in. The ratio follows the radii (an expression or a round face) as the design changes.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -422,6 +423,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The driving joint, a revolute one, by id or name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>b</code></td>
@@ -429,6 +431,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The driven joint, a revolute one, by id or name. Not the same joint as `a`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>ra</code></td>
@@ -436,6 +439,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>a&rsquo;s gear: its pitch radius (or tooth count), in mm, an expression, or the round face.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rb</code></td>
@@ -443,30 +447,35 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>b&rsquo;s gear, as `ra`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>internal</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>One is a ring gear: both turn the same way. Default: false (b turns the other way). default: <code>null</code></td>
+					<td>One is a ring gear: both turn the same way. Default: false (b turns the other way).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>link</code></td>
 					<td><code>integer</code></td>
 					<td>No</td>
-					<td>Replace that motion link (its index in `joint.list`&rsquo;s `links`) instead of adding one. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Replace that motion link (its index in `joint.list`&rsquo;s `links`) instead of adding one.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>quiet</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Leave out `dof` and `fixed` in the reply. Default: false. default: <code>null</code></td>
+					<td>Leave out `dof` and `fixed` in the reply. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>reverse</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Turn b the other way round. Default: false. default: <code>null</code></td>
+					<td>Turn b the other way round. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -674,7 +683,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -684,6 +694,7 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The joints that disagree with the placement found through others.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>errors</code></td>
@@ -691,42 +702,49 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The joints that could not be applied (a lost origin, an expression that no longer works).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>link</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The motion link made (or replaced), by its index in `joint.list`&rsquo;s `links`. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The motion link made (or replaced), by its index in `joint.list`&rsquo;s `links`.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ratio</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The ratio worked out: b&rsquo;s units per a&rsquo;s, per degree (mm per degree, or degrees per mm). format: <code>&quot;double&quot;</code></td>
+					<td>The ratio worked out: b&rsquo;s units per a&rsquo;s, per degree (mm per degree, or degrees per mm).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>dof</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>Each occurrence&rsquo;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>fixed</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -763,7 +781,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -771,25 +790,29 @@ Input JSON Schema
 					<td><code>joint</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The joint, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The joint, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The joint&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>why</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Why it conflicts or could not be applied.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -802,7 +825,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -810,19 +834,22 @@ Input JSON Schema
 					<td><code>dof</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Its remaining degrees of freedom. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Its remaining degrees of freedom.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The occurrence, by id (0 is the root). minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The occurrence, by id (0 is the root).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="motion.interference">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Play a motion study on a copy of the design and find the pairs of parts that pass into each other along it, with the steps where they overlap. Contact sets don’t stop it. Parts are tested at the samples only: one that passes wholly through another between two samples is missed. The design is not changed.">
-	<meta itemprop="wordCount" content="2196">
+	<meta itemprop="wordCount" content="2193">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="motion.interference">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Play a motion study on a copy of the design and find the pairs of parts that pass into each other along it, with the steps where they overlap. Contact sets don’t stop it. Parts are tested at the samples only: one that passes wholly through another between two samples is missed. The design is not changed.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -408,7 +408,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -417,6 +418,7 @@ Input JSON Schema
 					<td><code>number | string</code></td>
 					<td>Yes</td>
 					<td>The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>against</code></td>
@@ -424,24 +426,28 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The parts that must be missed: each of `occurrences` is checked only against these. Default (or `null`): none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>budget_s</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The seconds the check may take (above 0, at most 86400), looked at between samples, for a mechanism that needs longer than the fixed work budget. Default (or `null`): that budget. default: <code>null</code>; maximum: <code>86400.0</code>; exclusiveMinimum: <code>0</code></td>
+					<td>The seconds the check may take (above 0, at most 86400), looked at between samples, for a mechanism that needs longer than the fixed work budget. Default (or `null`): that budget.</td>
+					<td>default: <code>null</code>; maximum: <code>86400.0</code>; exclusiveMinimum: <code>0</code></td>
 			</tr>
 			<tr>
 					<td><code>contact_sets</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Check the pairs of the design&rsquo;s contact sets instead (not with `occurrences`). default: <code>null</code></td>
+					<td>Check the pairs of the design&rsquo;s contact sets instead (not with `occurrences`).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>exclude_pairs</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence&rsquo;s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>occurrences</code></td>
@@ -449,12 +455,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The parts checked against each other (two or more, or one with `against`). Default: every occurrence.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>samples</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>How many samples, from 2 to 1000 (rounded). Default: the study&rsquo;s steps + 1. minimum: <code>2.0</code>; maximum: <code>1000.0</code></td>
+					<td>How many samples, from 2 to 1000 (rounded). Default: the study&rsquo;s steps + 1.</td>
+					<td>minimum: <code>2.0</code>; maximum: <code>1000.0</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -600,7 +608,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -609,6 +618,7 @@ Input JSON Schema
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Every sample was checked and no two parts collide. Never true when `truncated`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>collisions</code></td>
@@ -616,72 +626,84 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>In the order they first collide.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>pairs</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many pairs of parts were checked. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many pairs of parts were checked.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>samples</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many samples were checked. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many samples were checked.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>steps</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Its steps. minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
+					<td>Its steps.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint32&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stopped_at</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>The sample it stopped at, or `null` when it played to the end. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The sample it stopped at, or `null` when it played to the end.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stopped_by_loop</code></td>
 					<td><code>object | null</code></td>
 					<td>Yes</td>
 					<td>The joint whose closed loop could no longer close (`{joint}`), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>study</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The study&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>truncated</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>The work budget, or `budget_s`, ran out before the last sample.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>budget_s</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The `budget_s` given. format: <code>&quot;double&quot;</code></td>
+					<td>The `budget_s` given.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>checked_to</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>When `truncated`: the last step checked. format: <code>&quot;double&quot;</code></td>
+					<td>When `truncated`: the last step checked.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -704,7 +726,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -713,35 +736,41 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The two parts, the older occurrence first.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>b</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>deepest_step</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>The first step where they share the most volume, or `null` with `not_measured`. format: <code>&quot;double&quot;</code></td>
+					<td>The first step where they share the most volume, or `null` with `not_measured`.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>depth_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>How far into each other they go at most, in mm: an estimate from points of the bodies&rsquo; contact meshes, not exact. format: <code>&quot;double&quot;</code></td>
+					<td>How far into each other they go at most, in mm: an estimate from points of the bodies&rsquo; contact meshes, not exact.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>first_step</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>The first and last study steps where they overlap. format: <code>&quot;double&quot;</code></td>
+					<td>The first and last study steps where they overlap.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>last_step</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
@@ -749,24 +778,28 @@ Input JSON Schema
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>Why the volume wasn&rsquo;t worked out at every sample they overlap, or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>steps</code></td>
 					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
 					<td>Yes</td>
 					<td>The step ranges where they overlap, [from, to].</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>volume_mm3</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>The most volume they share at a sample, in mm³, worked out exactly from the bodies, or `null` with `not_measured` (never an estimate). format: <code>&quot;double&quot;</code></td>
+					<td>The most volume they share at a sample, in mm³, worked out exactly from the bodies, or `null` with `not_measured` (never an estimate).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

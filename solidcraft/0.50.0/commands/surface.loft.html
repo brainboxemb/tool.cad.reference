@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>surface.loft – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema A surface body through sections in order, ruled between two and smooth through three or more, with no caps. One undo step.
-Field Type Required here Description / constraints sections array of (object | object) Yes The sections in order, 2 to 50, all open or all closed. Each is one chain: {“sketch”, “curves”?, “profiles”?} (a profile without holes, or curves meeting end to end) or {“body”, “edges”} (points on a chain of a body’s edges; the face the chain bounds is the surface that end repeats). minItems: 2; maxItems: 50 body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. continuity array of (string) No How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes. minItems: 2; maxItems: 2 crown array | null No How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both. minItems: 2; maxItems: 2 faced boolean | null No Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`’s faces do, and along an open section’s direction crossed with its sketch normal, as `surface.extrude`’s. Default: true. False keeps each wall along its skinned surface’s normal, as surface lofts saved before it build. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. rail_fit RailFit | null No How the rails reshape the sections. Default: scale. Used only with `rails`. rails LoftRails | null No stays_surface boolean | null No A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep. default: null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: continuity Array item — string: pattern: &#34;^\\s*[gG][0-3]\\s*$&#34; Structure: crown Array item — number: minimum: -0.9; maximum: 3.0 Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: rail_fit anyOf 1 — RailFit anyOf 2 — null Structure: rails anyOf 1 — LoftRails anyOf 2 — null Structure: sections Array item — object | object anyOf 1 — object curves — string | array of (string) | null anyOf 1 — string anyOf 2 — array of (string): maxItems: 1000 Further nesting: see exact JSON Schema. anyOf 3 — null profiles — Profiles sketch — SketchRef (required in this object) anyOf 2 — object body — string (required in this object) edges — array of (Point3 ) (required in this object): minItems: 1; maxItems: 10000 Array item — Point3 Referenced types Input JSON Schema type LoftRails array of (object)" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/surface.loft.html" itemprop="url" />
+Field Type Required here Description Constraints sections array of (object | object) Yes The sections in order, 2 to 50, all open or all closed. Each is one chain: {“sketch”, “curves”?, “profiles”?} (a profile without holes, or curves meeting end to end) or {“body”, “edges”} (points on a chain of a body’s edges; the face the chain bounds is the surface that end repeats). minItems: 2; maxItems: 50 body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. continuity array of (string) No How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes. minItems: 2; maxItems: 2 crown array | null No How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both. minItems: 2; maxItems: 2 faced boolean | null No Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`’s faces do, and along an open section’s direction crossed with its sketch normal, as `surface.extrude`’s. Default: true. False keeps each wall along its skinned surface’s normal, as surface lofts saved before it build. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. rail_fit RailFit | null No How the rails reshape the sections. Default: scale. Used only with `rails`. rails LoftRails | null No stays_surface boolean | null No A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep. default: null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: continuity Array item — string: pattern: &#34;^\\s*[gG][0-3]\\s*$&#34; Structure: crown Array item — number: minimum: -0.9; maximum: 3.0 Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: rail_fit anyOf 1 — RailFit anyOf 2 — null Structure: rails anyOf 1 — LoftRails anyOf 2 — null Structure: sections Array item — object | object anyOf 1 — object curves — string | array of (string) | null anyOf 1 — string anyOf 2 — array of (string): maxItems: 1000 Further nesting: see exact JSON Schema. anyOf 3 — null profiles — Profiles sketch — SketchRef (required in this object) anyOf 2 — object body — string (required in this object) edges — array of (Point3 ) (required in this object): minItems: 1; maxItems: 10000 Array item — Point3 Referenced types Input JSON Schema type LoftRails array of (object)" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/surface.loft.html" itemprop="url" />
 
 <meta property="og:title" content="surface.loft">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -36,13 +37,15 @@ Input JSON Schema
 					sections
 					array of (object | object)
 					Yes
-					The sections in order, 2 to 50, all open or all closed. Each is one chain: {&ldquo;sketch&rdquo;, &ldquo;curves&rdquo;?, &ldquo;profiles&rdquo;?} (a profile without holes, or curves meeting end to end) or {&ldquo;body&rdquo;, &ldquo;edges&rdquo;} (points on a chain of a body&rsquo;s edges; the face the chain bounds is the surface that end repeats). minItems: 2; maxItems: 50
+					The sections in order, 2 to 50, all open or all closed. Each is one chain: {&ldquo;sketch&rdquo;, &ldquo;curves&rdquo;?, &ldquo;profiles&rdquo;?} (a profile without holes, or curves meeting end to end) or {&ldquo;body&rdquo;, &ldquo;edges&rdquo;} (points on a chain of a body&rsquo;s edges; the face the chain bounds is the surface that end repeats).
+					minItems: 2; maxItems: 50
 			
 			
 					body_name
 					string | null
 					No
-					The new body&rsquo;s name. default: null
+					The new body&rsquo;s name.
+					default: null
 			
 			
 					body_names
@@ -50,30 +53,35 @@ Input JSON Schema
  | null
 					No
 					Names for the new bodies, in order.
+					
 			
 			
 					continuity
 					array of (string)
 					No
-					How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes. minItems: 2; maxItems: 2
+					How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes.
+					minItems: 2; maxItems: 2
 			
 			
 					crown
 					array | null
 					No
-					How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both. minItems: 2; maxItems: 2
+					How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both.
+					minItems: 2; maxItems: 2
 			
 			
 					faced
 					boolean | null
 					No
-					Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`&rsquo;s faces do, and along an open section&rsquo;s direction crossed with its sketch normal, as `surface.extrude`&rsquo;s. Default: true. False keeps each wall along its skinned surface&rsquo;s normal, as surface lofts saved before it build. default: null
+					Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`&rsquo;s faces do, and along an open section&rsquo;s direction crossed with its sketch normal, as `surface.extrude`&rsquo;s. Default: true. False keeps each wall along its skinned surface&rsquo;s normal, as surface lofts saved before it build.
+					default: null
 			
 			
 					name
 					string | null
 					No
-					The feature&rsquo;s name in the timeline. default: null
+					The feature&rsquo;s name in the timeline.
+					default: null
 			
 			
 					participants
@@ -81,6 +89,7 @@ Input JSON Schema
  | null
 					No
 					The bodies taking part, each an existing body or `*`; what that changes depends on the feature.
+					
 			
 			
 					rail_fit
@@ -88,6 +97,7 @@ Input JSON Schema
  | null
 					No
 					How the rails reshape the sections. Default: scale. Used only with `rails`.
+					
 			
 			
 					rails
@@ -95,12 +105,14 @@ Input JSON Schema
  | null
 					No
 					
+					
 			
 			
 					stays_surface
 					boolean | null
 					No
-					A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep. default: null
+					A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep.
+					default: null
 			
 	
 
@@ -191,15 +203,15 @@ Referenced types
 
 	<meta itemprop="name" content="surface.loft">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema A surface body through sections in order, ruled between two and smooth through three or more, with no caps. One undo step.
-Field Type Required here Description / constraints sections array of (object | object) Yes The sections in order, 2 to 50, all open or all closed. Each is one chain: {“sketch”, “curves”?, “profiles”?} (a profile without holes, or curves meeting end to end) or {“body”, “edges”} (points on a chain of a body’s edges; the face the chain bounds is the surface that end repeats). minItems: 2; maxItems: 50 body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. continuity array of (string) No How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes. minItems: 2; maxItems: 2 crown array | null No How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both. minItems: 2; maxItems: 2 faced boolean | null No Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`’s faces do, and along an open section’s direction crossed with its sketch normal, as `surface.extrude`’s. Default: true. False keeps each wall along its skinned surface’s normal, as surface lofts saved before it build. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. rail_fit RailFit | null No How the rails reshape the sections. Default: scale. Used only with `rails`. rails LoftRails | null No stays_surface boolean | null No A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep. default: null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: continuity Array item — string: pattern: &#34;^\\s*[gG][0-3]\\s*$&#34; Structure: crown Array item — number: minimum: -0.9; maximum: 3.0 Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: rail_fit anyOf 1 — RailFit anyOf 2 — null Structure: rails anyOf 1 — LoftRails anyOf 2 — null Structure: sections Array item — object | object anyOf 1 — object curves — string | array of (string) | null anyOf 1 — string anyOf 2 — array of (string): maxItems: 1000 Further nesting: see exact JSON Schema. anyOf 3 — null profiles — Profiles sketch — SketchRef (required in this object) anyOf 2 — object body — string (required in this object) edges — array of (Point3 ) (required in this object): minItems: 1; maxItems: 10000 Array item — Point3 Referenced types Input JSON Schema type LoftRails array of (object)">
-	<meta itemprop="wordCount" content="3637">
+Field Type Required here Description Constraints sections array of (object | object) Yes The sections in order, 2 to 50, all open or all closed. Each is one chain: {“sketch”, “curves”?, “profiles”?} (a profile without holes, or curves meeting end to end) or {“body”, “edges”} (points on a chain of a body’s edges; the face the chain bounds is the surface that end repeats). minItems: 2; maxItems: 50 body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. continuity array of (string) No How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes. minItems: 2; maxItems: 2 crown array | null No How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both. minItems: 2; maxItems: 2 faced boolean | null No Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`’s faces do, and along an open section’s direction crossed with its sketch normal, as `surface.extrude`’s. Default: true. False keeps each wall along its skinned surface’s normal, as surface lofts saved before it build. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. rail_fit RailFit | null No How the rails reshape the sections. Default: scale. Used only with `rails`. rails LoftRails | null No stays_surface boolean | null No A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep. default: null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: continuity Array item — string: pattern: &#34;^\\s*[gG][0-3]\\s*$&#34; Structure: crown Array item — number: minimum: -0.9; maximum: 3.0 Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: rail_fit anyOf 1 — RailFit anyOf 2 — null Structure: rails anyOf 1 — LoftRails anyOf 2 — null Structure: sections Array item — object | object anyOf 1 — object curves — string | array of (string) | null anyOf 1 — string anyOf 2 — array of (string): maxItems: 1000 Further nesting: see exact JSON Schema. anyOf 3 — null profiles — Profiles sketch — SketchRef (required in this object) anyOf 2 — object body — string (required in this object) edges — array of (Point3 ) (required in this object): minItems: 1; maxItems: 10000 Array item — Point3 Referenced types Input JSON Schema type LoftRails array of (object)">
+	<meta itemprop="wordCount" content="3633">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="surface.loft">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema A surface body through sections in order, ruled between two and smooth through three or more, with no caps. One undo step.
-Field Type Required here Description / constraints sections array of (object | object) Yes The sections in order, 2 to 50, all open or all closed. Each is one chain: {“sketch”, “curves”?, “profiles”?} (a profile without holes, or curves meeting end to end) or {“body”, “edges”} (points on a chain of a body’s edges; the face the chain bounds is the surface that end repeats). minItems: 2; maxItems: 50 body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. continuity array of (string) No How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes. minItems: 2; maxItems: 2 crown array | null No How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both. minItems: 2; maxItems: 2 faced boolean | null No Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`’s faces do, and along an open section’s direction crossed with its sketch normal, as `surface.extrude`’s. Default: true. False keeps each wall along its skinned surface’s normal, as surface lofts saved before it build. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. rail_fit RailFit | null No How the rails reshape the sections. Default: scale. Used only with `rails`. rails LoftRails | null No stays_surface boolean | null No A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep. default: null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: continuity Array item — string: pattern: &#34;^\\s*[gG][0-3]\\s*$&#34; Structure: crown Array item — number: minimum: -0.9; maximum: 3.0 Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: rail_fit anyOf 1 — RailFit anyOf 2 — null Structure: rails anyOf 1 — LoftRails anyOf 2 — null Structure: sections Array item — object | object anyOf 1 — object curves — string | array of (string) | null anyOf 1 — string anyOf 2 — array of (string): maxItems: 1000 Further nesting: see exact JSON Schema. anyOf 3 — null profiles — Profiles sketch — SketchRef (required in this object) anyOf 2 — object body — string (required in this object) edges — array of (Point3 ) (required in this object): minItems: 1; maxItems: 10000 Array item — Point3 Referenced types Input JSON Schema type LoftRails array of (object)">
+Field Type Required here Description Constraints sections array of (object | object) Yes The sections in order, 2 to 50, all open or all closed. Each is one chain: {“sketch”, “curves”?, “profiles”?} (a profile without holes, or curves meeting end to end) or {“body”, “edges”} (points on a chain of a body’s edges; the face the chain bounds is the surface that end repeats). minItems: 2; maxItems: 50 body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. continuity array of (string) No How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes. minItems: 2; maxItems: 2 crown array | null No How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both. minItems: 2; maxItems: 2 faced boolean | null No Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`’s faces do, and along an open section’s direction crossed with its sketch normal, as `surface.extrude`’s. Default: true. False keeps each wall along its skinned surface’s normal, as surface lofts saved before it build. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. rail_fit RailFit | null No How the rails reshape the sections. Default: scale. Used only with `rails`. rails LoftRails | null No stays_surface boolean | null No A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep. default: null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: continuity Array item — string: pattern: &#34;^\\s*[gG][0-3]\\s*$&#34; Structure: crown Array item — number: minimum: -0.9; maximum: 3.0 Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: rail_fit anyOf 1 — RailFit anyOf 2 — null Structure: rails anyOf 1 — LoftRails anyOf 2 — null Structure: sections Array item — object | object anyOf 1 — object curves — string | array of (string) | null anyOf 1 — string anyOf 2 — array of (string): maxItems: 1000 Further nesting: see exact JSON Schema. anyOf 3 — null profiles — Profiles sketch — SketchRef (required in this object) anyOf 2 — object body — string (required in this object) edges — array of (Point3 ) (required in this object): minItems: 1; maxItems: 10000 Array item — Point3 Referenced types Input JSON Schema type LoftRails array of (object)">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -570,7 +582,8 @@ Field Type Required here Description / constraints sections array of (object | o
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -578,13 +591,15 @@ Field Type Required here Description / constraints sections array of (object | o
 					<td><code>sections</code></td>
 					<td><code>array</code> of (<code>object</code> | <code>object</code>)</td>
 					<td>Yes</td>
-					<td>The sections in order, 2 to 50, all open or all closed. Each is one chain: {&ldquo;sketch&rdquo;, &ldquo;curves&rdquo;?, &ldquo;profiles&rdquo;?} (a profile without holes, or curves meeting end to end) or {&ldquo;body&rdquo;, &ldquo;edges&rdquo;} (points on a chain of a body&rsquo;s edges; the face the chain bounds is the surface that end repeats). minItems: <code>2</code>; maxItems: <code>50</code></td>
+					<td>The sections in order, 2 to 50, all open or all closed. Each is one chain: {&ldquo;sketch&rdquo;, &ldquo;curves&rdquo;?, &ldquo;profiles&rdquo;?} (a profile without holes, or curves meeting end to end) or {&ldquo;body&rdquo;, &ldquo;edges&rdquo;} (points on a chain of a body&rsquo;s edges; the face the chain bounds is the surface that end repeats).</td>
+					<td>minItems: <code>2</code>; maxItems: <code>50</code></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -592,30 +607,35 @@ Field Type Required here Description / constraints sections array of (object | o
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>continuity</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
-					<td>How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>crown</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both. minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>faced</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`&rsquo;s faces do, and along an open section&rsquo;s direction crossed with its sketch normal, as `surface.extrude`&rsquo;s. Default: true. False keeps each wall along its skinned surface&rsquo;s normal, as surface lofts saved before it build. default: <code>null</code></td>
+					<td>Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`&rsquo;s faces do, and along an open section&rsquo;s direction crossed with its sketch normal, as `surface.extrude`&rsquo;s. Default: true. False keeps each wall along its skinned surface&rsquo;s normal, as surface lofts saved before it build.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -623,6 +643,7 @@ Field Type Required here Description / constraints sections array of (object | o
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rail_fit</code></td>
@@ -630,6 +651,7 @@ Field Type Required here Description / constraints sections array of (object | o
  | <code>null</code></td>
 					<td>No</td>
 					<td>How the rails reshape the sections. Default: scale. Used only with `rails`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rails</code></td>
@@ -637,12 +659,14 @@ Field Type Required here Description / constraints sections array of (object | o
  | <code>null</code></td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>stays_surface</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep. default: <code>null</code></td>
+					<td>A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1412,7 +1436,8 @@ Field Type Required here Description / constraints sections array of (object | o
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1421,54 +1446,63 @@ Field Type Required here Description / constraints sections array of (object | o
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -1476,12 +1510,14 @@ Field Type Required here Description / constraints sections array of (object | o
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1521,7 +1557,8 @@ Field Type Required here Description / constraints sections array of (object | o
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1531,24 +1568,28 @@ Field Type Required here Description / constraints sections array of (object | o
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1561,7 +1602,8 @@ Field Type Required here Description / constraints sections array of (object | o
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1570,24 +1612,28 @@ Field Type Required here Description / constraints sections array of (object | o
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

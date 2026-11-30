@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>component.metadata.set – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Change a component’s part properties in one undo step (all or nothing): `part_number`, `description`, `revision` and `bom_type`, `values` for several keys at once (also another tool’s reverse-DNS keys), and `properties` for free properties. Not the design’s own (`document.metadata.set`). Give at least one of them. A change that sets what is already there makes no undo step.
-Field Type Required here Description / constraints component number | string Yes The component, by id or name (0 or “root”: the design itself). bom_quantity string | null No What one placement means in a bill of materials, as an expression: a number of pieces (`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece). bom_type string | null No How the component counts in the bill of materials: `normal`, `phantom`, `reference`, `purchased` or `inseparable`. Empty text or null: `normal`. description string | null No The description: text of at most 4096 bytes. Empty text or null removes it. material string | null No A static material: what its bill of materials rows say it is made of, in place of its bodies’ materials (the mass stays). Empty text or null clears it. part_number string | null No The part number: text of at most 4096 bytes. Empty text or null removes it. properties object No Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property. revision string | null No The revision: text of at most 4096 bytes. Empty text or null removes it. values object No Several properties at once, {key: value, …}, at most 256 keys: SolidCraft’s keys (the ones `document.metadata`’s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`. virtual boolean | null No A component with no geometry (grease, a label): it can’t be the active component or hold bodies, sketches or components. Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Change a component&#39;s part properties in one undo step (all or nothing): `part_number`,\n`description`, `revision` and `bom_type`, `values` for several keys at once (also another\ntool&#39;s reverse-DNS keys), and `properties` for free properties. Not the design&#39;s own\n(`document.metadata.set`). Give at least one of them. A change that sets what is already\nthere makes no undo step.&#34;, &#34;properties&#34;: { &#34;bom_quantity&#34;: { &#34;description&#34;: &#34;What one placement means in a bill of materials, as an expression: a number of pieces\n(`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;bom_type&#34;: { &#34;description&#34;: &#34;How the component counts in the bill of materials: `normal`, `phantom`, `reference`,\n`purchased` or `inseparable`. Empty text or null: `normal`.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;component&#34;: { &#34;description&#34;: &#34;The component, by id or name (0 or \&#34;root\&#34;: the design itself).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: { &#34;description&#34;: &#34;The description: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;material&#34;: { &#34;description&#34;: &#34;A static material: what its bill of materials rows say it is made of, in place of its\nbodies&#39; materials (the mass stays). Empty text or null clears it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;part_number&#34;: { &#34;description&#34;: &#34;The part number: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;properties&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;string&#34;, &#34;number&#34;, &#34;boolean&#34;, &#34;null&#34; ] }, &#34;description&#34;: &#34;Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;revision&#34;: { &#34;description&#34;: &#34;The revision: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;values&#34;: { &#34;description&#34;: &#34;Several properties at once, {key: value, …}, at most 256 keys: SolidCraft&#39;s keys (the ones `document.metadata`&#39;s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;virtual&#34;: { &#34;description&#34;: &#34;A component with no geometry (grease, a label): it can&#39;t be the active component or hold\nbodies, sketches or components.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;component&#34; ], &#34;title&#34;: &#34;ComponentMetadataSetParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/component.metadata.set.html" itemprop="url" />
+Field Type Required here Description Constraints component number | string Yes The component, by id or name (0 or “root”: the design itself). bom_quantity string | null No What one placement means in a bill of materials, as an expression: a number of pieces (`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece). bom_type string | null No How the component counts in the bill of materials: `normal`, `phantom`, `reference`, `purchased` or `inseparable`. Empty text or null: `normal`. description string | null No The description: text of at most 4096 bytes. Empty text or null removes it. material string | null No A static material: what its bill of materials rows say it is made of, in place of its bodies’ materials (the mass stays). Empty text or null clears it. part_number string | null No The part number: text of at most 4096 bytes. Empty text or null removes it. properties object No Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property. revision string | null No The revision: text of at most 4096 bytes. Empty text or null removes it. values object No Several properties at once, {key: value, …}, at most 256 keys: SolidCraft’s keys (the ones `document.metadata`’s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`. virtual boolean | null No A component with no geometry (grease, a label): it can’t be the active component or hold bodies, sketches or components. Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Change a component&#39;s part properties in one undo step (all or nothing): `part_number`,\n`description`, `revision` and `bom_type`, `values` for several keys at once (also another\ntool&#39;s reverse-DNS keys), and `properties` for free properties. Not the design&#39;s own\n(`document.metadata.set`). Give at least one of them. A change that sets what is already\nthere makes no undo step.&#34;, &#34;properties&#34;: { &#34;bom_quantity&#34;: { &#34;description&#34;: &#34;What one placement means in a bill of materials, as an expression: a number of pieces\n(`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;bom_type&#34;: { &#34;description&#34;: &#34;How the component counts in the bill of materials: `normal`, `phantom`, `reference`,\n`purchased` or `inseparable`. Empty text or null: `normal`.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;component&#34;: { &#34;description&#34;: &#34;The component, by id or name (0 or \&#34;root\&#34;: the design itself).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: { &#34;description&#34;: &#34;The description: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;material&#34;: { &#34;description&#34;: &#34;A static material: what its bill of materials rows say it is made of, in place of its\nbodies&#39; materials (the mass stays). Empty text or null clears it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;part_number&#34;: { &#34;description&#34;: &#34;The part number: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;properties&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;string&#34;, &#34;number&#34;, &#34;boolean&#34;, &#34;null&#34; ] }, &#34;description&#34;: &#34;Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;revision&#34;: { &#34;description&#34;: &#34;The revision: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;values&#34;: { &#34;description&#34;: &#34;Several properties at once, {key: value, …}, at most 256 keys: SolidCraft&#39;s keys (the ones `document.metadata`&#39;s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;virtual&#34;: { &#34;description&#34;: &#34;A component with no geometry (grease, a label): it can&#39;t be the active component or hold\nbodies, sketches or components.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;component&#34; ], &#34;title&#34;: &#34;ComponentMetadataSetParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/component.metadata.set.html" itemprop="url" />
 
 <meta property="og:title" content="component.metadata.set">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -37,60 +38,70 @@ Input JSON Schema
 					number | string
 					Yes
 					The component, by id or name (0 or &ldquo;root&rdquo;: the design itself).
+					
 			
 			
 					bom_quantity
 					string | null
 					No
 					What one placement means in a bill of materials, as an expression: a number of pieces (`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece).
+					
 			
 			
 					bom_type
 					string | null
 					No
 					How the component counts in the bill of materials: `normal`, `phantom`, `reference`, `purchased` or `inseparable`. Empty text or null: `normal`.
+					
 			
 			
 					description
 					string | null
 					No
 					The description: text of at most 4096 bytes. Empty text or null removes it.
+					
 			
 			
 					material
 					string | null
 					No
 					A static material: what its bill of materials rows say it is made of, in place of its bodies&rsquo; materials (the mass stays). Empty text or null clears it.
+					
 			
 			
 					part_number
 					string | null
 					No
 					The part number: text of at most 4096 bytes. Empty text or null removes it.
+					
 			
 			
 					properties
 					object
 					No
 					Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property.
+					
 			
 			
 					revision
 					string | null
 					No
 					The revision: text of at most 4096 bytes. Empty text or null removes it.
+					
 			
 			
 					values
 					object
 					No
 					Several properties at once, {key: value, …}, at most 256 keys: SolidCraft&rsquo;s keys (the ones `document.metadata`&rsquo;s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`.
+					
 			
 			
 					virtual
 					boolean | null
 					No
 					A component with no geometry (grease, a label): it can&rsquo;t be the active component or hold bodies, sketches or components.
+					
 			
 	
 
@@ -204,15 +215,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 	<meta itemprop="name" content="component.metadata.set">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Change a component’s part properties in one undo step (all or nothing): `part_number`, `description`, `revision` and `bom_type`, `values` for several keys at once (also another tool’s reverse-DNS keys), and `properties` for free properties. Not the design’s own (`document.metadata.set`). Give at least one of them. A change that sets what is already there makes no undo step.
-Field Type Required here Description / constraints component number | string Yes The component, by id or name (0 or “root”: the design itself). bom_quantity string | null No What one placement means in a bill of materials, as an expression: a number of pieces (`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece). bom_type string | null No How the component counts in the bill of materials: `normal`, `phantom`, `reference`, `purchased` or `inseparable`. Empty text or null: `normal`. description string | null No The description: text of at most 4096 bytes. Empty text or null removes it. material string | null No A static material: what its bill of materials rows say it is made of, in place of its bodies’ materials (the mass stays). Empty text or null clears it. part_number string | null No The part number: text of at most 4096 bytes. Empty text or null removes it. properties object No Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property. revision string | null No The revision: text of at most 4096 bytes. Empty text or null removes it. values object No Several properties at once, {key: value, …}, at most 256 keys: SolidCraft’s keys (the ones `document.metadata`’s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`. virtual boolean | null No A component with no geometry (grease, a label): it can’t be the active component or hold bodies, sketches or components. Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Change a component&#39;s part properties in one undo step (all or nothing): `part_number`,\n`description`, `revision` and `bom_type`, `values` for several keys at once (also another\ntool&#39;s reverse-DNS keys), and `properties` for free properties. Not the design&#39;s own\n(`document.metadata.set`). Give at least one of them. A change that sets what is already\nthere makes no undo step.&#34;, &#34;properties&#34;: { &#34;bom_quantity&#34;: { &#34;description&#34;: &#34;What one placement means in a bill of materials, as an expression: a number of pieces\n(`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;bom_type&#34;: { &#34;description&#34;: &#34;How the component counts in the bill of materials: `normal`, `phantom`, `reference`,\n`purchased` or `inseparable`. Empty text or null: `normal`.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;component&#34;: { &#34;description&#34;: &#34;The component, by id or name (0 or \&#34;root\&#34;: the design itself).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: { &#34;description&#34;: &#34;The description: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;material&#34;: { &#34;description&#34;: &#34;A static material: what its bill of materials rows say it is made of, in place of its\nbodies&#39; materials (the mass stays). Empty text or null clears it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;part_number&#34;: { &#34;description&#34;: &#34;The part number: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;properties&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;string&#34;, &#34;number&#34;, &#34;boolean&#34;, &#34;null&#34; ] }, &#34;description&#34;: &#34;Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;revision&#34;: { &#34;description&#34;: &#34;The revision: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;values&#34;: { &#34;description&#34;: &#34;Several properties at once, {key: value, …}, at most 256 keys: SolidCraft&#39;s keys (the ones `document.metadata`&#39;s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;virtual&#34;: { &#34;description&#34;: &#34;A component with no geometry (grease, a label): it can&#39;t be the active component or hold\nbodies, sketches or components.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;component&#34; ], &#34;title&#34;: &#34;ComponentMetadataSetParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="1475">
+Field Type Required here Description Constraints component number | string Yes The component, by id or name (0 or “root”: the design itself). bom_quantity string | null No What one placement means in a bill of materials, as an expression: a number of pieces (`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece). bom_type string | null No How the component counts in the bill of materials: `normal`, `phantom`, `reference`, `purchased` or `inseparable`. Empty text or null: `normal`. description string | null No The description: text of at most 4096 bytes. Empty text or null removes it. material string | null No A static material: what its bill of materials rows say it is made of, in place of its bodies’ materials (the mass stays). Empty text or null clears it. part_number string | null No The part number: text of at most 4096 bytes. Empty text or null removes it. properties object No Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property. revision string | null No The revision: text of at most 4096 bytes. Empty text or null removes it. values object No Several properties at once, {key: value, …}, at most 256 keys: SolidCraft’s keys (the ones `document.metadata`’s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`. virtual boolean | null No A component with no geometry (grease, a label): it can’t be the active component or hold bodies, sketches or components. Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Change a component&#39;s part properties in one undo step (all or nothing): `part_number`,\n`description`, `revision` and `bom_type`, `values` for several keys at once (also another\ntool&#39;s reverse-DNS keys), and `properties` for free properties. Not the design&#39;s own\n(`document.metadata.set`). Give at least one of them. A change that sets what is already\nthere makes no undo step.&#34;, &#34;properties&#34;: { &#34;bom_quantity&#34;: { &#34;description&#34;: &#34;What one placement means in a bill of materials, as an expression: a number of pieces\n(`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;bom_type&#34;: { &#34;description&#34;: &#34;How the component counts in the bill of materials: `normal`, `phantom`, `reference`,\n`purchased` or `inseparable`. Empty text or null: `normal`.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;component&#34;: { &#34;description&#34;: &#34;The component, by id or name (0 or \&#34;root\&#34;: the design itself).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: { &#34;description&#34;: &#34;The description: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;material&#34;: { &#34;description&#34;: &#34;A static material: what its bill of materials rows say it is made of, in place of its\nbodies&#39; materials (the mass stays). Empty text or null clears it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;part_number&#34;: { &#34;description&#34;: &#34;The part number: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;properties&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;string&#34;, &#34;number&#34;, &#34;boolean&#34;, &#34;null&#34; ] }, &#34;description&#34;: &#34;Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;revision&#34;: { &#34;description&#34;: &#34;The revision: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;values&#34;: { &#34;description&#34;: &#34;Several properties at once, {key: value, …}, at most 256 keys: SolidCraft&#39;s keys (the ones `document.metadata`&#39;s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;virtual&#34;: { &#34;description&#34;: &#34;A component with no geometry (grease, a label): it can&#39;t be the active component or hold\nbodies, sketches or components.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;component&#34; ], &#34;title&#34;: &#34;ComponentMetadataSetParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="1473">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="component.metadata.set">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Change a component’s part properties in one undo step (all or nothing): `part_number`, `description`, `revision` and `bom_type`, `values` for several keys at once (also another tool’s reverse-DNS keys), and `properties` for free properties. Not the design’s own (`document.metadata.set`). Give at least one of them. A change that sets what is already there makes no undo step.
-Field Type Required here Description / constraints component number | string Yes The component, by id or name (0 or “root”: the design itself). bom_quantity string | null No What one placement means in a bill of materials, as an expression: a number of pieces (`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece). bom_type string | null No How the component counts in the bill of materials: `normal`, `phantom`, `reference`, `purchased` or `inseparable`. Empty text or null: `normal`. description string | null No The description: text of at most 4096 bytes. Empty text or null removes it. material string | null No A static material: what its bill of materials rows say it is made of, in place of its bodies’ materials (the mass stays). Empty text or null clears it. part_number string | null No The part number: text of at most 4096 bytes. Empty text or null removes it. properties object No Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property. revision string | null No The revision: text of at most 4096 bytes. Empty text or null removes it. values object No Several properties at once, {key: value, …}, at most 256 keys: SolidCraft’s keys (the ones `document.metadata`’s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`. virtual boolean | null No A component with no geometry (grease, a label): it can’t be the active component or hold bodies, sketches or components. Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Change a component&#39;s part properties in one undo step (all or nothing): `part_number`,\n`description`, `revision` and `bom_type`, `values` for several keys at once (also another\ntool&#39;s reverse-DNS keys), and `properties` for free properties. Not the design&#39;s own\n(`document.metadata.set`). Give at least one of them. A change that sets what is already\nthere makes no undo step.&#34;, &#34;properties&#34;: { &#34;bom_quantity&#34;: { &#34;description&#34;: &#34;What one placement means in a bill of materials, as an expression: a number of pieces\n(`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;bom_type&#34;: { &#34;description&#34;: &#34;How the component counts in the bill of materials: `normal`, `phantom`, `reference`,\n`purchased` or `inseparable`. Empty text or null: `normal`.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;component&#34;: { &#34;description&#34;: &#34;The component, by id or name (0 or \&#34;root\&#34;: the design itself).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: { &#34;description&#34;: &#34;The description: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;material&#34;: { &#34;description&#34;: &#34;A static material: what its bill of materials rows say it is made of, in place of its\nbodies&#39; materials (the mass stays). Empty text or null clears it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;part_number&#34;: { &#34;description&#34;: &#34;The part number: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;properties&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;string&#34;, &#34;number&#34;, &#34;boolean&#34;, &#34;null&#34; ] }, &#34;description&#34;: &#34;Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;revision&#34;: { &#34;description&#34;: &#34;The revision: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;values&#34;: { &#34;description&#34;: &#34;Several properties at once, {key: value, …}, at most 256 keys: SolidCraft&#39;s keys (the ones `document.metadata`&#39;s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;virtual&#34;: { &#34;description&#34;: &#34;A component with no geometry (grease, a label): it can&#39;t be the active component or hold\nbodies, sketches or components.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;component&#34; ], &#34;title&#34;: &#34;ComponentMetadataSetParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints component number | string Yes The component, by id or name (0 or “root”: the design itself). bom_quantity string | null No What one placement means in a bill of materials, as an expression: a number of pieces (`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece). bom_type string | null No How the component counts in the bill of materials: `normal`, `phantom`, `reference`, `purchased` or `inseparable`. Empty text or null: `normal`. description string | null No The description: text of at most 4096 bytes. Empty text or null removes it. material string | null No A static material: what its bill of materials rows say it is made of, in place of its bodies’ materials (the mass stays). Empty text or null clears it. part_number string | null No The part number: text of at most 4096 bytes. Empty text or null removes it. properties object No Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property. revision string | null No The revision: text of at most 4096 bytes. Empty text or null removes it. values object No Several properties at once, {key: value, …}, at most 256 keys: SolidCraft’s keys (the ones `document.metadata`’s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`. virtual boolean | null No A component with no geometry (grease, a label): it can’t be the active component or hold bodies, sketches or components. Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Change a component&#39;s part properties in one undo step (all or nothing): `part_number`,\n`description`, `revision` and `bom_type`, `values` for several keys at once (also another\ntool&#39;s reverse-DNS keys), and `properties` for free properties. Not the design&#39;s own\n(`document.metadata.set`). Give at least one of them. A change that sets what is already\nthere makes no undo step.&#34;, &#34;properties&#34;: { &#34;bom_quantity&#34;: { &#34;description&#34;: &#34;What one placement means in a bill of materials, as an expression: a number of pieces\n(`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece).&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;bom_type&#34;: { &#34;description&#34;: &#34;How the component counts in the bill of materials: `normal`, `phantom`, `reference`,\n`purchased` or `inseparable`. Empty text or null: `normal`.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;component&#34;: { &#34;description&#34;: &#34;The component, by id or name (0 or \&#34;root\&#34;: the design itself).&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: { &#34;description&#34;: &#34;The description: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;material&#34;: { &#34;description&#34;: &#34;A static material: what its bill of materials rows say it is made of, in place of its\nbodies&#39; materials (the mass stays). Empty text or null clears it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;part_number&#34;: { &#34;description&#34;: &#34;The part number: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;properties&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;string&#34;, &#34;number&#34;, &#34;boolean&#34;, &#34;null&#34; ] }, &#34;description&#34;: &#34;Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;revision&#34;: { &#34;description&#34;: &#34;The revision: text of at most 4096 bytes. Empty text or null removes it.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;values&#34;: { &#34;description&#34;: &#34;Several properties at once, {key: value, …}, at most 256 keys: SolidCraft&#39;s keys (the ones `document.metadata`&#39;s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`.&#34;, &#34;maxProperties&#34;: 256, &#34;type&#34;: &#34;object&#34; }, &#34;virtual&#34;: { &#34;description&#34;: &#34;A component with no geometry (grease, a label): it can&#39;t be the active component or hold\nbodies, sketches or components.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;component&#34; ], &#34;title&#34;: &#34;ComponentMetadataSetParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -579,7 +590,8 @@ Field Type Required here Description / constraints component number | string Yes
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -588,60 +600,70 @@ Field Type Required here Description / constraints component number | string Yes
 					<td><code>number | string</code></td>
 					<td>Yes</td>
 					<td>The component, by id or name (0 or &ldquo;root&rdquo;: the design itself).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>bom_quantity</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>What one placement means in a bill of materials, as an expression: a number of pieces (`4`) or a length (`2.5 m`), above 0. Empty text or null removes it (one piece).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>bom_type</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>How the component counts in the bill of materials: `normal`, `phantom`, `reference`, `purchased` or `inseparable`. Empty text or null: `normal`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>description</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The description: text of at most 4096 bytes. Empty text or null removes it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>material</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A static material: what its bill of materials rows say it is made of, in place of its bodies&rsquo; materials (the mass stays). Empty text or null clears it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>part_number</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The part number: text of at most 4096 bytes. Empty text or null removes it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>properties</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>Free properties, {name: text, …}, at most 256 names (a name is 1 to 128 bytes of text without control characters; a number or boolean is kept as its text). Empty text or null removes a property.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>revision</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The revision: text of at most 4096 bytes. Empty text or null removes it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>values</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>Several properties at once, {key: value, …}, at most 256 keys: SolidCraft&rsquo;s keys (the ones `document.metadata`&rsquo;s `properties` lists) and `bom_type`, which take text, or a reverse-DNS key such as `com.example.tool`, which takes an object. Each key reads its value as the parameter of the same name does (`part_number`, `bom_type`, …): for a text key, empty text or null removes it; for `bom_type` it means `normal`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>virtual</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>A component with no geometry (grease, a label): it can&rsquo;t be the active component or hold bodies, sketches or components.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -754,7 +776,8 @@ Field Type Required here Description / constraints component number | string Yes
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -763,36 +786,42 @@ Field Type Required here Description / constraints component number | string Yes
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What changed: the keys whose value changed, and `properties.&lt;name&gt;` for each free property. Empty when nothing did (and then nothing was added to undo).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>component</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The component, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The component, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>metadata</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>Its metadata object after the change.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>properties</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>Its free properties after the change.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

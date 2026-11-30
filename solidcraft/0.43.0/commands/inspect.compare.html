@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>inspect.compare – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Compare two bodies laid over each other, in world placement: measure both, sample each surface’s distance to the other, and find, measure and (with `color`) colour the places where only one of them has material. It works from the two surfaces, without a boolean of the bodies, so near-identical bodies compare too.
-Field Type Required here Description / constraints a string | null No The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design’s only two. default: null b string | null No The second body, by name. default: null color boolean | object | null No max_points number | null No The most samples per body: 10 000 to 50 million (default 8 million). default: null; minimum: 10000.0; maximum: 50000000.0 max_regions number | null No The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`. default: null; minimum: 1.0; maximum: 1000.0 spacing number | null No The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples. default: null; minimum: 0.01; maximum: 1000.0 tolerance number | null No Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). default: null; minimum: 0.001; maximum: 10.0 Structure: color anyOf 1 — boolean | object: Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (&#34;#rrggbb&#34; or [r, g, b], 0 to 255). false colours nothing. anyOf 1 — boolean anyOf 2 — object only_in_a — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null only_in_b — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Compare two bodies laid over each other, in world placement: measure both, sample each\nsurface&#39;s distance to the other, and find, measure and (with `color`) colour the places where\nonly one of them has material. It works from the two surfaces, without a boolean of the\nbodies, so near-identical bodies compare too.&#34;, &#34;properties&#34;: { &#34;a&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies,\nor the design&#39;s only two.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;b&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The second body, by name.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;color&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;boolean&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;only_in_a&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;only_in_b&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] } }, &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (\&#34;#rrggbb\&#34; or [r, g, b], 0 to 255). false colours nothing.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;max_points&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most samples per body: 10 000 to 50 million (default 8 million).&#34;, &#34;maximum&#34;: 50000000.0, &#34;minimum&#34;: 10000.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;max_regions&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 1.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;spacing&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5),\ncoarser for a body that would need more than `max_points` samples.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 0.01, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tolerance&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).&#34;, &#34;maximum&#34;: 10.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;CompareParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.43.0/commands/inspect.compare.html" itemprop="url" />
+Field Type Required here Description Constraints a string | null No The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design’s only two. default: null b string | null No The second body, by name. default: null color boolean | object | null No max_points number | null No The most samples per body: 10 000 to 50 million (default 8 million). default: null; minimum: 10000.0; maximum: 50000000.0 max_regions number | null No The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`. default: null; minimum: 1.0; maximum: 1000.0 spacing number | null No The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples. default: null; minimum: 0.01; maximum: 1000.0 tolerance number | null No Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). default: null; minimum: 0.001; maximum: 10.0 Structure: color anyOf 1 — boolean | object: Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (&#34;#rrggbb&#34; or [r, g, b], 0 to 255). false colours nothing. anyOf 1 — boolean anyOf 2 — object only_in_a — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null only_in_b — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Compare two bodies laid over each other, in world placement: measure both, sample each\nsurface&#39;s distance to the other, and find, measure and (with `color`) colour the places where\nonly one of them has material. It works from the two surfaces, without a boolean of the\nbodies, so near-identical bodies compare too.&#34;, &#34;properties&#34;: { &#34;a&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies,\nor the design&#39;s only two.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;b&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The second body, by name.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;color&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;boolean&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;only_in_a&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;only_in_b&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] } }, &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (\&#34;#rrggbb\&#34; or [r, g, b], 0 to 255). false colours nothing.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;max_points&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most samples per body: 10 000 to 50 million (default 8 million).&#34;, &#34;maximum&#34;: 50000000.0, &#34;minimum&#34;: 10000.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;max_regions&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 1.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;spacing&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5),\ncoarser for a body that would need more than `max_points` samples.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 0.01, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tolerance&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).&#34;, &#34;maximum&#34;: 10.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;CompareParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.43.0/commands/inspect.compare.html" itemprop="url" />
 
 <meta property="og:title" content="inspect.compare">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -36,43 +37,50 @@ Input JSON Schema
 					a
 					string | null
 					No
-					The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design&rsquo;s only two. default: null
+					The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design&rsquo;s only two.
+					default: null
 			
 			
 					b
 					string | null
 					No
-					The second body, by name. default: null
+					The second body, by name.
+					default: null
 			
 			
 					color
 					boolean | object | null
 					No
 					
+					
 			
 			
 					max_points
 					number | null
 					No
-					The most samples per body: 10 000 to 50 million (default 8 million). default: null; minimum: 10000.0; maximum: 50000000.0
+					The most samples per body: 10 000 to 50 million (default 8 million).
+					default: null; minimum: 10000.0; maximum: 50000000.0
 			
 			
 					max_regions
 					number | null
 					No
-					The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`. default: null; minimum: 1.0; maximum: 1000.0
+					The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`.
+					default: null; minimum: 1.0; maximum: 1000.0
 			
 			
 					spacing
 					number | null
 					No
-					The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples. default: null; minimum: 0.01; maximum: 1000.0
+					The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples.
+					default: null; minimum: 0.01; maximum: 1000.0
 			
 			
 					tolerance
 					number | null
 					No
-					Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). default: null; minimum: 0.001; maximum: 10.0
+					Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).
+					default: null; minimum: 0.001; maximum: 10.0
 			
 	
 
@@ -265,15 +273,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 	<meta itemprop="name" content="inspect.compare">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Compare two bodies laid over each other, in world placement: measure both, sample each surface’s distance to the other, and find, measure and (with `color`) colour the places where only one of them has material. It works from the two surfaces, without a boolean of the bodies, so near-identical bodies compare too.
-Field Type Required here Description / constraints a string | null No The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design’s only two. default: null b string | null No The second body, by name. default: null color boolean | object | null No max_points number | null No The most samples per body: 10 000 to 50 million (default 8 million). default: null; minimum: 10000.0; maximum: 50000000.0 max_regions number | null No The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`. default: null; minimum: 1.0; maximum: 1000.0 spacing number | null No The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples. default: null; minimum: 0.01; maximum: 1000.0 tolerance number | null No Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). default: null; minimum: 0.001; maximum: 10.0 Structure: color anyOf 1 — boolean | object: Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (&#34;#rrggbb&#34; or [r, g, b], 0 to 255). false colours nothing. anyOf 1 — boolean anyOf 2 — object only_in_a — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null only_in_b — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Compare two bodies laid over each other, in world placement: measure both, sample each\nsurface&#39;s distance to the other, and find, measure and (with `color`) colour the places where\nonly one of them has material. It works from the two surfaces, without a boolean of the\nbodies, so near-identical bodies compare too.&#34;, &#34;properties&#34;: { &#34;a&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies,\nor the design&#39;s only two.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;b&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The second body, by name.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;color&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;boolean&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;only_in_a&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;only_in_b&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] } }, &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (\&#34;#rrggbb\&#34; or [r, g, b], 0 to 255). false colours nothing.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;max_points&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most samples per body: 10 000 to 50 million (default 8 million).&#34;, &#34;maximum&#34;: 50000000.0, &#34;minimum&#34;: 10000.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;max_regions&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 1.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;spacing&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5),\ncoarser for a body that would need more than `max_points` samples.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 0.01, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tolerance&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).&#34;, &#34;maximum&#34;: 10.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;CompareParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="3535">
+Field Type Required here Description Constraints a string | null No The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design’s only two. default: null b string | null No The second body, by name. default: null color boolean | object | null No max_points number | null No The most samples per body: 10 000 to 50 million (default 8 million). default: null; minimum: 10000.0; maximum: 50000000.0 max_regions number | null No The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`. default: null; minimum: 1.0; maximum: 1000.0 spacing number | null No The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples. default: null; minimum: 0.01; maximum: 1000.0 tolerance number | null No Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). default: null; minimum: 0.001; maximum: 10.0 Structure: color anyOf 1 — boolean | object: Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (&#34;#rrggbb&#34; or [r, g, b], 0 to 255). false colours nothing. anyOf 1 — boolean anyOf 2 — object only_in_a — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null only_in_b — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Compare two bodies laid over each other, in world placement: measure both, sample each\nsurface&#39;s distance to the other, and find, measure and (with `color`) colour the places where\nonly one of them has material. It works from the two surfaces, without a boolean of the\nbodies, so near-identical bodies compare too.&#34;, &#34;properties&#34;: { &#34;a&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies,\nor the design&#39;s only two.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;b&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The second body, by name.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;color&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;boolean&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;only_in_a&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;only_in_b&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] } }, &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (\&#34;#rrggbb\&#34; or [r, g, b], 0 to 255). false colours nothing.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;max_points&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most samples per body: 10 000 to 50 million (default 8 million).&#34;, &#34;maximum&#34;: 50000000.0, &#34;minimum&#34;: 10000.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;max_regions&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 1.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;spacing&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5),\ncoarser for a body that would need more than `max_points` samples.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 0.01, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tolerance&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).&#34;, &#34;maximum&#34;: 10.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;CompareParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="3525">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="inspect.compare">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Compare two bodies laid over each other, in world placement: measure both, sample each surface’s distance to the other, and find, measure and (with `color`) colour the places where only one of them has material. It works from the two surfaces, without a boolean of the bodies, so near-identical bodies compare too.
-Field Type Required here Description / constraints a string | null No The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design’s only two. default: null b string | null No The second body, by name. default: null color boolean | object | null No max_points number | null No The most samples per body: 10 000 to 50 million (default 8 million). default: null; minimum: 10000.0; maximum: 50000000.0 max_regions number | null No The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`. default: null; minimum: 1.0; maximum: 1000.0 spacing number | null No The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples. default: null; minimum: 0.01; maximum: 1000.0 tolerance number | null No Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). default: null; minimum: 0.001; maximum: 10.0 Structure: color anyOf 1 — boolean | object: Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (&#34;#rrggbb&#34; or [r, g, b], 0 to 255). false colours nothing. anyOf 1 — boolean anyOf 2 — object only_in_a — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null only_in_b — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Compare two bodies laid over each other, in world placement: measure both, sample each\nsurface&#39;s distance to the other, and find, measure and (with `color`) colour the places where\nonly one of them has material. It works from the two surfaces, without a boolean of the\nbodies, so near-identical bodies compare too.&#34;, &#34;properties&#34;: { &#34;a&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies,\nor the design&#39;s only two.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;b&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The second body, by name.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;color&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;boolean&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;only_in_a&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;only_in_b&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] } }, &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (\&#34;#rrggbb\&#34; or [r, g, b], 0 to 255). false colours nothing.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;max_points&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most samples per body: 10 000 to 50 million (default 8 million).&#34;, &#34;maximum&#34;: 50000000.0, &#34;minimum&#34;: 10000.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;max_regions&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 1.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;spacing&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5),\ncoarser for a body that would need more than `max_points` samples.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 0.01, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tolerance&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).&#34;, &#34;maximum&#34;: 10.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;CompareParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints a string | null No The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design’s only two. default: null b string | null No The second body, by name. default: null color boolean | object | null No max_points number | null No The most samples per body: 10 000 to 50 million (default 8 million). default: null; minimum: 10000.0; maximum: 50000000.0 max_regions number | null No The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`. default: null; minimum: 1.0; maximum: 1000.0 spacing number | null No The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples. default: null; minimum: 0.01; maximum: 1000.0 tolerance number | null No Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). default: null; minimum: 0.001; maximum: 10.0 Structure: color anyOf 1 — boolean | object: Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (&#34;#rrggbb&#34; or [r, g, b], 0 to 255). false colours nothing. anyOf 1 — boolean anyOf 2 — object only_in_a — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null only_in_b — string | array of (number) | null anyOf 1 — string: “#rrggbb”: six hex digits, the # optional. pattern: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34; anyOf 2 — array of (number): minItems: 3; maxItems: 3 Further nesting: see exact JSON Schema. anyOf 3 — null anyOf 2 — null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Compare two bodies laid over each other, in world placement: measure both, sample each\nsurface&#39;s distance to the other, and find, measure and (with `color`) colour the places where\nonly one of them has material. It works from the two surfaces, without a boolean of the\nbodies, so near-identical bodies compare too.&#34;, &#34;properties&#34;: { &#34;a&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies,\nor the design&#39;s only two.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;b&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The second body, by name.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;color&#34;: { &#34;anyOf&#34;: [ { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;boolean&#34; }, { &#34;additionalProperties&#34;: false, &#34;properties&#34;: { &#34;only_in_a&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;only_in_b&#34;: { &#34;anyOf&#34;: [ { &#34;description&#34;: &#34;\&#34;#rrggbb\&#34;: six hex digits, the # optional.&#34;, &#34;pattern&#34;: &#34;^\\s*#?[0-9a-fA-F]{6}\\s*$&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;maximum&#34;: 255, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ] } }, &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (\&#34;#rrggbb\&#34; or [r, g, b], 0 to 255). false colours nothing.&#34; }, { &#34;type&#34;: &#34;null&#34; } ] }, &#34;max_points&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most samples per body: 10 000 to 50 million (default 8 million).&#34;, &#34;maximum&#34;: 50000000.0, &#34;minimum&#34;: 10000.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;max_regions&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 1.0, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;spacing&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5),\ncoarser for a body that would need more than `max_points` samples.&#34;, &#34;maximum&#34;: 1000.0, &#34;minimum&#34;: 0.01, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;tolerance&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).&#34;, &#34;maximum&#34;: 10.0, &#34;minimum&#34;: 0.001, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;CompareParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -628,7 +636,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -636,43 +645,50 @@ Field Type Required here Description / constraints a string | null No The first 
 					<td><code>a</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design&rsquo;s only two. default: <code>null</code></td>
+					<td>The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies, or the design&rsquo;s only two.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>b</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The second body, by name. default: <code>null</code></td>
+					<td>The second body, by name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>color</code></td>
 					<td><code>boolean</code> | <code>object</code> | <code>null</code></td>
 					<td>No</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>max_points</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The most samples per body: 10 000 to 50 million (default 8 million). default: <code>null</code>; minimum: <code>10000.0</code>; maximum: <code>50000000.0</code></td>
+					<td>The most samples per body: 10 000 to 50 million (default 8 million).</td>
+					<td>default: <code>null</code>; minimum: <code>10000.0</code>; maximum: <code>50000000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>max_regions</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`. default: <code>null</code>; minimum: <code>1.0</code>; maximum: <code>1000.0</code></td>
+					<td>The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`.</td>
+					<td>default: <code>null</code>; minimum: <code>1.0</code>; maximum: <code>1000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>spacing</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples. default: <code>null</code>; minimum: <code>0.01</code>; maximum: <code>1000.0</code></td>
+					<td>The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than `max_points` samples.</td>
+					<td>default: <code>null</code>; minimum: <code>0.01</code>; maximum: <code>1000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01). default: <code>null</code>; minimum: <code>0.001</code>; maximum: <code>10.0</code></td>
+					<td>Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).</td>
+					<td>default: <code>null</code>; minimum: <code>0.001</code>; maximum: <code>10.0</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -864,7 +880,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -873,12 +890,14 @@ Field Type Required here Description / constraints a string | null No The first 
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>`a`&rsquo;s measures, as `inspect.measure` gives a body&rsquo;s.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>b</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>`b`&rsquo;s measures, as `inspect.measure` gives a body&rsquo;s.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>deviation</code></td>
@@ -886,6 +905,7 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>How far each surface is from the other.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>difference</code></td>
@@ -893,12 +913,14 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>`b` less `a`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>identical</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether no region differs by more than the tolerance.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>only_in_a</code></td>
@@ -906,6 +928,7 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>The regions with material only in `a`, and their volume together.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>only_in_b</code></td>
@@ -913,6 +936,7 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>The regions with material only in `b`, and their volume together.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>regions</code></td>
@@ -920,6 +944,7 @@ Field Type Required here Description / constraints a string | null No The first 
 )</td>
 					<td>Yes</td>
 					<td>The regions where only one body has material, largest first.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sampling</code></td>
@@ -927,42 +952,49 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>How the surfaces were sampled.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>tolerance_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The tolerance used (mm). format: <code>&quot;double&quot;</code></td>
+					<td>The tolerance used (mm).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>unlisted_regions</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Regions beyond `max_regions`, counted but not measured. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Regions beyond `max_regions`, counted but not measured.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>verdict</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The comparison in a sentence.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What makes the comparison less certain: a body whose surface doesn&rsquo;t enclose what it measures, a cut that couldn&rsquo;t be made, a body that encloses no volume.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>colored_faces</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>With `color`: how many faces were coloured. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>With `color`: how many faces were coloured.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -989,7 +1021,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -997,12 +1030,14 @@ Field Type Required here Description / constraints a string | null No The first 
 					<td><code>max</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
+					<td></td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>min</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
+					<td></td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 	</tbody>
@@ -1019,7 +1054,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1027,37 +1063,43 @@ Field Type Required here Description / constraints a string | null No The first 
 					<td><code>area_beyond_mm2</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The area further than the tolerance (mm²). format: <code>&quot;double&quot;</code></td>
+					<td>The area further than the tolerance (mm²).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>area_mm2</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The area sampled (mm²). format: <code>&quot;double&quot;</code></td>
+					<td>The area sampled (mm²).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>at</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>Where the largest is. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>Where the largest is.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>max_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>mean_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>points</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many samples. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many samples.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1070,7 +1112,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1080,6 +1123,7 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>From `a`&rsquo;s surface to `b`&rsquo;s.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>b_to_a</code></td>
@@ -1087,12 +1131,14 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>From `b`&rsquo;s surface to `a`&rsquo;s.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>max_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The larger of the two maxima (mm). format: <code>&quot;double&quot;</code></td>
+					<td>The larger of the two maxima (mm).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1105,7 +1151,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1113,43 +1160,50 @@ Field Type Required here Description / constraints a string | null No The first 
 					<td><code>area_mm2</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>bbox_max</code></td>
 					<td><code>array | null</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>bbox_min</code></td>
 					<td><code>array | null</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>center_of_mass</code></td>
 					<td><code>array | null</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>center_of_mass_distance_mm</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>volume_mm3</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>volume_percent</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>The volume difference as a share of `a`&rsquo;s (%). format: <code>&quot;double&quot;</code></td>
+					<td>The volume difference as a share of `a`&rsquo;s (%).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1169,7 +1223,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1177,25 +1232,29 @@ Field Type Required here Description / constraints a string | null No The first 
 					<td><code>area_a_mm2</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>area_b_mm2</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>area_mm2</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>Its surface on both bodies (mm²). format: <code>&quot;double&quot;</code></td>
+					<td>Its surface on both bodies (mm²).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>at</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>Where that is. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>Where that is.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>bbox</code></td>
@@ -1203,42 +1262,49 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>The measured pieces&rsquo; box, or the box the region was found in when it isn&rsquo;t measured.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>center</code></td>
 					<td><code>array | null</code></td>
 					<td>Yes</td>
-					<td>Its centre of volume, measured with the volume; `null` when it isn&rsquo;t measured. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>Its centre of volume, measured with the volume; `null` when it isn&rsquo;t measured.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>faces_a</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The faces of `a` it lies on, by index, as `model.faces` lists them.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>faces_b</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The faces of `b` it lies on.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>index</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Its number, from 1, largest first. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Its number, from 1, largest first.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>material_of</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The body that has the material.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>max_deviation_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>How far the surfaces are apart there at most (mm). format: <code>&quot;double&quot;</code></td>
+					<td>How far the surfaces are apart there at most (mm).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>measured_by</code></td>
@@ -1246,12 +1312,14 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>`boolean` when the volume, centre and box were measured on the cut, else `not measured`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>not_measured</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>Why it isn&rsquo;t measured (the cut couldn&rsquo;t be made, a body encloses no volume, no piece fell here); `null` when it is.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>resolution</code></td>
@@ -1259,6 +1327,7 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td>The lines through it the surfaces were sampled along.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>side</code></td>
@@ -1266,12 +1335,14 @@ Field Type Required here Description / constraints a string | null No The first 
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>volume_mm3</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>Its volume (mm³), measured exactly on the pieces of the cut on its side (a − b or b − a) that lie there; `null` when it isn&rsquo;t measured, never an estimate. format: <code>&quot;double&quot;</code></td>
+					<td>Its volume (mm³), measured exactly on the pieces of the cut on its side (a − b or b − a) that lie there; `null` when it isn&rsquo;t measured, never an estimate.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1284,7 +1355,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1293,24 +1365,28 @@ Field Type Required here Description / constraints a string | null No The first 
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The axis they run along: `X`, `Y` or `Z`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>line_spacing_mm</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>Their spacing across the other two axes (mm). minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>Their spacing across the other two axes (mm).</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>lines</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>skipped_lines</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Lines that crossed a gap in a surface and were left out. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Lines that crossed a gap in a surface and were left out.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1323,7 +1399,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1331,24 +1408,28 @@ Field Type Required here Description / constraints a string | null No The first 
 					<td><code>chord_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>How closely the meshes follow the surfaces (mm): a quarter of the tolerance. format: <code>&quot;double&quot;</code></td>
+					<td>How closely the meshes follow the surfaces (mm): a quarter of the tolerance.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>spacing_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The sample spacing used (mm). format: <code>&quot;double&quot;</code></td>
+					<td>The sample spacing used (mm).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>triangles_a</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>triangles_b</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 	</tbody>
@@ -1362,7 +1443,8 @@ Field Type Required here Description / constraints a string | null No The first 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1370,13 +1452,15 @@ Field Type Required here Description / constraints a string | null No The first 
 					<td><code>regions</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>volume_mm3</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>Their volume together (mm³); `null` when one of them isn&rsquo;t measured. format: <code>&quot;double&quot;</code></td>
+					<td>Their volume together (mm³); `null` when one of them isn&rsquo;t measured.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>

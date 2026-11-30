@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="component.paste_new">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Paste New: an independent copy of a component, with its nested components, features, bodies, materials, styles, joints and motion, placed at the source placement’s transform (pending moves included) moved by `translate`. Unlike `occurrence.copy`, the copy shares nothing with the original. A body reassigned from outside becomes base geometry; links kept to outside things and joints omitted at the boundary are listed in `notices`.">
-	<meta itemprop="wordCount" content="1475">
+	<meta itemprop="wordCount" content="1473">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="component.paste_new">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Paste New: an independent copy of a component, with its nested components, features, bodies, materials, styles, joints and motion, placed at the source placement’s transform (pending moves included) moved by `translate`. Unlike `occurrence.copy`, the copy shares nothing with the original. A body reassigned from outside becomes base geometry; links kept to outside things and joints omitted at the boundary are listed in `notices`.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -422,12 +423,14 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The component to copy, by id or name (not the design).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>in_place</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>`false`: the copy has the source transform within its parent. `true`: it sits where the source placement is in the world, and `translate` is along the world axes. Default: `false`. default: <code>null</code></td>
+					<td>`false`: the copy has the source transform within its parent. `true`: it sits where the source placement is in the world, and `translate` is along the world axes. Default: `false`.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
@@ -435,6 +438,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The source placement, by id or name; it must place `component`. Default: the component&rsquo;s first placement.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>parent</code></td>
@@ -442,6 +446,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The component the copy goes in, by id or name. Default: the source placement&rsquo;s parent. It may not be the component or one inside it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>parent_path</code></td>
@@ -449,6 +454,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>With `in_place: true`: the placement of `parent` to place the copy by, as occurrence ids from the top (up to 64; none is the design). Read only with `in_place: true`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
@@ -456,6 +462,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The source placement&rsquo;s exact path, as occurrence ids from the top of the design (1 to 64), ending in the placement copied.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>translate</code></td>
@@ -463,6 +470,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Move the copy by this much, in mm (up to 1e9). Default: no move.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -646,7 +654,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -654,55 +663,64 @@ Input JSON Schema
 					<td><code>bodies</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many bodies the copy has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many bodies the copy has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>component</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The copy of the component, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The copy of the component, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>components</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many components were made: the copy and what is inside it. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many components were made: the copy and what is inside it.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>features</code></td>
 					<td><code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The new features, by id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>frozen_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies copied as frozen geometry (their features stay with the original).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notices</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What was left behind or kept pointing outside the copy: links to bodies, sketches, planes, parameters and features outside it, and joints and motion across its boundary.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Its placement, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Its placement, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

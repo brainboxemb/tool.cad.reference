@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="render.library.studio.apply">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Save an authored lighting rig in a CPU raytrace or GPU path setup for a subject, in one undo step: its lights, and its passive cards as the setup’s stage. The setup’s existing lighting and environment go, and with them an existing stage only with `replace_stage`. The subject’s clearance from the lights is checked against bounding boxes, not exact geometry.">
-	<meta itemprop="wordCount" content="1672">
+	<meta itemprop="wordCount" content="1668">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="render.library.studio.apply">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Save an authored lighting rig in a CPU raytrace or GPU path setup for a subject, in one undo step: its lights, and its passive cards as the setup’s stage. The setup’s existing lighting and environment go, and with them an existing stage only with `replace_stage`. The subject’s clearance from the lights is checked against bounding boxes, not exact geometry.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -396,7 +396,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -405,12 +406,14 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The render setup, saved or new.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>replace_lighting_and_environment</code></td>
 					<td><code>true</code></td>
 					<td>Yes</td>
 					<td>Must be true: the rig replaces the setup&rsquo;s lighting and environment, so that one thing owns the energy.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rig</code></td>
@@ -418,30 +421,35 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The rig and the subject it is scaled to.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>enable_indirect</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Adopt the indirect lighting a CPU sun rig needs, as `render.library.studio.prepare` reports it. Without it, such a rig is refused. Default: false. default: <code>false</code></td>
+					<td>Adopt the indirect lighting a CPU sun rig needs, as `render.library.studio.prepare` reports it. Without it, such a rig is refused. Default: false.</td>
+					<td>default: <code>false</code></td>
 			</tr>
 			<tr>
 					<td><code>expected_revision</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>The design&rsquo;s revision when the caller last read it, as `render.library.studio.prepare` gives it. If the design changed since, the call is refused. Default: not checked. minimum: <code>0</code></td>
+					<td>The design&rsquo;s revision when the caller last read it, as `render.library.studio.prepare` gives it. If the design changed since, the call is refused. Default: not checked.</td>
+					<td>minimum: <code>0</code></td>
 			</tr>
 			<tr>
 					<td><code>replace_stage</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Replace a stage the setup already has. Without it, such a setup is refused. Default: false. default: <code>false</code></td>
+					<td>Replace a stage the setup already has. Without it, such a setup is refused. Default: false.</td>
+					<td>default: <code>false</code></td>
 			</tr>
 			<tr>
 					<td><code>set</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
-					<td>Changes to the setup before the rig is added, as `render.settings.set` takes them: an object of at most 15 of the setup&rsquo;s fields. The setup must render with the CPU raytracer or the GPU path tracer. Default: none. default: <code>{}</code></td>
+					<td>Changes to the setup before the rig is added, as `render.settings.set` takes them: an object of at most 15 of the setup&rsquo;s fields. The setup must render with the CPU raytracer or the GPU path tracer. Default: none.</td>
+					<td>default: <code>{}</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -473,7 +481,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -481,25 +490,29 @@ Input JSON Schema
 					<td><code>center_mm</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>The subject&rsquo;s centre, in mm: each within ±1e12. minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>The subject&rsquo;s centre, in mm: each within ±1e12.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>id</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The rig, as `render.library.list` gives its id with `kind` `rigs` (`RIG-…`). pattern: <code>&quot;^[A-Za-z0-9_-]{1,128}$&quot;</code></td>
+					<td>The rig, as `render.library.list` gives its id with `kind` `rigs` (`RIG-…`).</td>
+					<td>pattern: <code>&quot;^[A-Za-z0-9_-]{1,128}$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>subject_extent_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The subject&rsquo;s largest size, in mm: 0.001 to 1000000. The rig scales to it. minimum: <code>0.001</code>; maximum: <code>1000000.0</code>; format: <code>&quot;double&quot;</code></td>
+					<td>The subject&rsquo;s largest size, in mm: 0.001 to 1000000. The rig scales to it.</td>
+					<td>minimum: <code>0.001</code>; maximum: <code>1000000.0</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>variant</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>`complete` for every rig, `emitters_only` for a rig with passive cards, which it leaves out. enum: <code>[&quot;complete&quot;, &quot;emitters_only&quot;]</code></td>
+					<td>`complete` for every rig, `emitters_only` for a rig with passive cards, which it leaves out.</td>
+					<td>enum: <code>[&quot;complete&quot;, &quot;emitters_only&quot;]</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -641,7 +654,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -650,12 +664,14 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Says the clearance was checked against bounding boxes, not exact geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The render setup.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>projection</code></td>
@@ -663,18 +679,21 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>What the rig was scaled to.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>setup</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>The setup as saved, as the render settings commands give it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -714,7 +733,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -723,42 +743,49 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The rig.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>passive_cards_included</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The passive cards in the stage: all of them for `complete`. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The passive cards in the stage: all of them for `complete`.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>passive_cards_omitted</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The passive cards left out: all of them for `emitters_only`. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The passive cards left out: all of them for `emitters_only`.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>physical_units</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Always says the lengths are world millimetres and the radiance is relative linear sRGB.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reference_calibration_not_remeasured</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Always true: the rig&rsquo;s calibration is as authored.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>scale</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The rig&rsquo;s size in mm divided by 1000. format: <code>&quot;double&quot;</code></td>
+					<td>The rig&rsquo;s size in mm divided by 1000.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>variant</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The variant asked for.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

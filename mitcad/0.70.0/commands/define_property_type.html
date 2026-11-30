@@ -12,7 +12,7 @@
   <meta name="description" content="Commands · headless MCP
 Native JSON Properties
 Schema-only JSON Native command JSON Schema Defines an own property type. Result: name. Its reference: model_reference {“command”: “define_property_type”}.
-Field Type Required here Description / constraints base string Yes The standard type it is based on; enum: [&#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34;] cmd &#34;define_property_type&#34; Yes name string Yes Its name: not a standard type’s default number | string | boolean No Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type’s unit, else the design’s, unless it names its own (“1.2 m”, “500 g”) description string No Its description; default: &#34;&#34; unit string No A quantity’s shown unit (m, deg, g); a number’s label values array of (number | string | boolean) No The allowed values; a property of the type is then a choice Structure: values Array item — number \| string \| boolean Upstream examples (not replay-verified) [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Defines an own property type. Result: name. Its reference: model_reference {\&#34;command\&#34;: \&#34;define_property_type\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ], &#34;properties&#34;: { &#34;base&#34;: { &#34;description&#34;: &#34;The standard type it is based on&#34;, &#34;enum&#34;: [ &#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;define_property_type&#34; }, &#34;default&#34;: { &#34;description&#34;: &#34;Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&#39;s unit, else the design&#39;s, unless it names its own (\&#34;1.2 m\&#34;, \&#34;500 g\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;description&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Its description&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name: not a standard type&#39;s&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;A quantity&#39;s shown unit (m, deg, g); a number&#39;s label&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;The allowed values; a property of the type is then a choice&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;base&#34; ], &#34;title&#34;: &#34;define_property_type&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/define_property_type.html" itemprop="url" />
+Field Type Required here Description Constraints base string Yes The standard type it is based on enum: [&#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34;] cmd &#34;define_property_type&#34; Yes name string Yes Its name: not a standard type’s default number | string | boolean No Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type’s unit, else the design’s, unless it names its own (“1.2 m”, “500 g”) description string No Its description default: &#34;&#34; unit string No A quantity’s shown unit (m, deg, g); a number’s label values array of (number | string | boolean) No The allowed values; a property of the type is then a choice Structure: values Array item — number \| string \| boolean Upstream examples (not replay-verified) [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Defines an own property type. Result: name. Its reference: model_reference {\&#34;command\&#34;: \&#34;define_property_type\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ], &#34;properties&#34;: { &#34;base&#34;: { &#34;description&#34;: &#34;The standard type it is based on&#34;, &#34;enum&#34;: [ &#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;define_property_type&#34; }, &#34;default&#34;: { &#34;description&#34;: &#34;Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&#39;s unit, else the design&#39;s, unless it names its own (\&#34;1.2 m\&#34;, \&#34;500 g\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;description&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Its description&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name: not a standard type&#39;s&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;A quantity&#39;s shown unit (m, deg, g); a number&#39;s label&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;The allowed values; a property of the type is then a choice&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;base&#34; ], &#34;title&#34;: &#34;define_property_type&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/define_property_type.html" itemprop="url" />
 
 <meta property="og:title" content="define_property_type">
 <meta
@@ -33,7 +33,8 @@ Native command JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -41,12 +42,14 @@ Native command JSON Schema
 					base
 					string
 					Yes
-					The standard type it is based on; enum: [&quot;text&quot;, &quot;integer&quot;, &quot;number&quot;, &quot;length&quot;, &quot;area&quot;, &quot;volume&quot;, &quot;mass&quot;, &quot;angle&quot;, &quot;boolean&quot;, &quot;date&quot;]
+					The standard type it is based on
+					enum: [&quot;text&quot;, &quot;integer&quot;, &quot;number&quot;, &quot;length&quot;, &quot;area&quot;, &quot;volume&quot;, &quot;mass&quot;, &quot;angle&quot;, &quot;boolean&quot;, &quot;date&quot;]
 			
 			
 					cmd
 					&quot;define_property_type&quot;
 					Yes
+					
 					
 			
 			
@@ -54,30 +57,35 @@ Native command JSON Schema
 					string
 					Yes
 					Its name: not a standard type&rsquo;s
+					
 			
 			
 					default
 					number | string | boolean
 					No
 					Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&rsquo;s unit, else the design&rsquo;s, unless it names its own (&ldquo;1.2 m&rdquo;, &ldquo;500 g&rdquo;)
+					
 			
 			
 					description
 					string
 					No
-					Its description; default: &quot;&quot;
+					Its description
+					default: &quot;&quot;
 			
 			
 					unit
 					string
 					No
 					A quantity&rsquo;s shown unit (m, deg, g); a number&rsquo;s label
+					
 			
 			
 					values
 					array of (number | string | boolean)
 					No
 					The allowed values; a property of the type is then a choice
+					
 			
 	
 
@@ -214,17 +222,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 	<meta itemprop="description" content="Commands · headless MCP
 Native JSON Properties
 Schema-only JSON Native command JSON Schema Defines an own property type. Result: name. Its reference: model_reference {“command”: “define_property_type”}.
-Field Type Required here Description / constraints base string Yes The standard type it is based on; enum: [&#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34;] cmd &#34;define_property_type&#34; Yes name string Yes Its name: not a standard type’s default number | string | boolean No Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type’s unit, else the design’s, unless it names its own (“1.2 m”, “500 g”) description string No Its description; default: &#34;&#34; unit string No A quantity’s shown unit (m, deg, g); a number’s label values array of (number | string | boolean) No The allowed values; a property of the type is then a choice Structure: values Array item — number \| string \| boolean Upstream examples (not replay-verified) [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Defines an own property type. Result: name. Its reference: model_reference {\&#34;command\&#34;: \&#34;define_property_type\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ], &#34;properties&#34;: { &#34;base&#34;: { &#34;description&#34;: &#34;The standard type it is based on&#34;, &#34;enum&#34;: [ &#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;define_property_type&#34; }, &#34;default&#34;: { &#34;description&#34;: &#34;Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&#39;s unit, else the design&#39;s, unless it names its own (\&#34;1.2 m\&#34;, \&#34;500 g\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;description&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Its description&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name: not a standard type&#39;s&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;A quantity&#39;s shown unit (m, deg, g); a number&#39;s label&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;The allowed values; a property of the type is then a choice&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;base&#34; ], &#34;title&#34;: &#34;define_property_type&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="475">
+Field Type Required here Description Constraints base string Yes The standard type it is based on enum: [&#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34;] cmd &#34;define_property_type&#34; Yes name string Yes Its name: not a standard type’s default number | string | boolean No Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type’s unit, else the design’s, unless it names its own (“1.2 m”, “500 g”) description string No Its description default: &#34;&#34; unit string No A quantity’s shown unit (m, deg, g); a number’s label values array of (number | string | boolean) No The allowed values; a property of the type is then a choice Structure: values Array item — number \| string \| boolean Upstream examples (not replay-verified) [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Defines an own property type. Result: name. Its reference: model_reference {\&#34;command\&#34;: \&#34;define_property_type\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ], &#34;properties&#34;: { &#34;base&#34;: { &#34;description&#34;: &#34;The standard type it is based on&#34;, &#34;enum&#34;: [ &#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;define_property_type&#34; }, &#34;default&#34;: { &#34;description&#34;: &#34;Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&#39;s unit, else the design&#39;s, unless it names its own (\&#34;1.2 m\&#34;, \&#34;500 g\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;description&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Its description&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name: not a standard type&#39;s&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;A quantity&#39;s shown unit (m, deg, g); a number&#39;s label&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;The allowed values; a property of the type is then a choice&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;base&#34; ], &#34;title&#34;: &#34;define_property_type&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="474">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="define_property_type">
 	<meta name="twitter:description" content="Commands · headless MCP
 Native JSON Properties
 Schema-only JSON Native command JSON Schema Defines an own property type. Result: name. Its reference: model_reference {“command”: “define_property_type”}.
-Field Type Required here Description / constraints base string Yes The standard type it is based on; enum: [&#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34;] cmd &#34;define_property_type&#34; Yes name string Yes Its name: not a standard type’s default number | string | boolean No Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type’s unit, else the design’s, unless it names its own (“1.2 m”, “500 g”) description string No Its description; default: &#34;&#34; unit string No A quantity’s shown unit (m, deg, g); a number’s label values array of (number | string | boolean) No The allowed values; a property of the type is then a choice Structure: values Array item — number \| string \| boolean Upstream examples (not replay-verified) [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Defines an own property type. Result: name. Its reference: model_reference {\&#34;command\&#34;: \&#34;define_property_type\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ], &#34;properties&#34;: { &#34;base&#34;: { &#34;description&#34;: &#34;The standard type it is based on&#34;, &#34;enum&#34;: [ &#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;define_property_type&#34; }, &#34;default&#34;: { &#34;description&#34;: &#34;Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&#39;s unit, else the design&#39;s, unless it names its own (\&#34;1.2 m\&#34;, \&#34;500 g\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;description&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Its description&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name: not a standard type&#39;s&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;A quantity&#39;s shown unit (m, deg, g); a number&#39;s label&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;The allowed values; a property of the type is then a choice&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;base&#34; ], &#34;title&#34;: &#34;define_property_type&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints base string Yes The standard type it is based on enum: [&#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34;] cmd &#34;define_property_type&#34; Yes name string Yes Its name: not a standard type’s default number | string | boolean No Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type’s unit, else the design’s, unless it names its own (“1.2 m”, “500 g”) description string No Its description default: &#34;&#34; unit string No A quantity’s shown unit (m, deg, g); a number’s label values array of (number | string | boolean) No The allowed values; a property of the type is then a choice Structure: values Array item — number \| string \| boolean Upstream examples (not replay-verified) [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Defines an own property type. Result: name. Its reference: model_reference {\&#34;command\&#34;: \&#34;define_property_type\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;base&#34;: &#34;text&#34;, &#34;cmd&#34;: &#34;define_property_type&#34;, &#34;default&#34;: &#34;matt&#34;, &#34;name&#34;: &#34;Finish&#34;, &#34;values&#34;: [ &#34;matt&#34;, &#34;gloss&#34; ] } ], &#34;properties&#34;: { &#34;base&#34;: { &#34;description&#34;: &#34;The standard type it is based on&#34;, &#34;enum&#34;: [ &#34;text&#34;, &#34;integer&#34;, &#34;number&#34;, &#34;length&#34;, &#34;area&#34;, &#34;volume&#34;, &#34;mass&#34;, &#34;angle&#34;, &#34;boolean&#34;, &#34;date&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;define_property_type&#34; }, &#34;default&#34;: { &#34;description&#34;: &#34;Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&#39;s unit, else the design&#39;s, unless it names its own (\&#34;1.2 m\&#34;, \&#34;500 g\&#34;)&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;description&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Its description&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;Its name: not a standard type&#39;s&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;unit&#34;: { &#34;description&#34;: &#34;A quantity&#39;s shown unit (m, deg, g); a number&#39;s label&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;values&#34;: { &#34;description&#34;: &#34;The allowed values; a property of the type is then a choice&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;boolean&#34; ] }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;name&#34;, &#34;base&#34; ], &#34;title&#34;: &#34;define_property_type&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -398,7 +406,8 @@ Field Type Required here Description / constraints base string Yes The standard 
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -406,12 +415,14 @@ Field Type Required here Description / constraints base string Yes The standard 
 					<td><code>base</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The standard type it is based on; enum: <code>[&quot;text&quot;, &quot;integer&quot;, &quot;number&quot;, &quot;length&quot;, &quot;area&quot;, &quot;volume&quot;, &quot;mass&quot;, &quot;angle&quot;, &quot;boolean&quot;, &quot;date&quot;]</code></td>
+					<td>The standard type it is based on</td>
+					<td>enum: <code>[&quot;text&quot;, &quot;integer&quot;, &quot;number&quot;, &quot;length&quot;, &quot;area&quot;, &quot;volume&quot;, &quot;mass&quot;, &quot;angle&quot;, &quot;boolean&quot;, &quot;date&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>cmd</code></td>
 					<td><code>&quot;define_property_type&quot;</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -419,30 +430,35 @@ Field Type Required here Description / constraints base string Yes The standard 
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Its name: not a standard type&rsquo;s</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>default</code></td>
 					<td><code>number | string | boolean</code></td>
 					<td>No</td>
 					<td>Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&rsquo;s unit, else the design&rsquo;s, unless it names its own (&ldquo;1.2 m&rdquo;, &ldquo;500 g&rdquo;)</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>description</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>Its description; default: <code>&quot;&quot;</code></td>
+					<td>Its description</td>
+					<td>default: <code>&quot;&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>unit</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>A quantity&rsquo;s shown unit (m, deg, g); a number&rsquo;s label</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>values</code></td>
 					<td><code>array</code> of (<code>number | string | boolean</code>)</td>
 					<td>No</td>
 					<td>The allowed values; a property of the type is then a choice</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

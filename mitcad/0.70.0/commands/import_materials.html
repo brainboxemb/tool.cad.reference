@@ -12,7 +12,7 @@
   <meta name="description" content="Commands · headless MCP
 Native JSON Material properties
 Schema-only JSON Native command JSON Schema Imports materials from a JSON or CSV file’s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {“command”: “import_materials”}.
-Field Type Required here Description / constraints cmd &#34;import_materials&#34; Yes format string Yes The file’s format; enum: [&#34;json&#34;, &#34;csv&#34;] text string Yes The file’s text (the application reads the file) conflict string No On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named); enum: [&#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34;] library string No user or project: into that library; the design when left out; enum: [&#34;user&#34;, &#34;project&#34;] project string No The project’s folder, when the design is in one (the project library’s place) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Imports materials from a JSON or CSV file&#39;s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {\&#34;command\&#34;: \&#34;import_materials\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;import_materials&#34; }, &#34;conflict&#34;: { &#34;description&#34;: &#34;On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named)&#34;, &#34;enum&#34;: [ &#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;The file&#39;s format&#34;, &#34;enum&#34;: [ &#34;json&#34;, &#34;csv&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: into that library; the design when left out&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;The file&#39;s text (the application reads the file)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;text&#34;, &#34;format&#34; ], &#34;title&#34;: &#34;import_materials&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/import_materials.html" itemprop="url" />
+Field Type Required here Description Constraints cmd &#34;import_materials&#34; Yes format string Yes The file’s format enum: [&#34;json&#34;, &#34;csv&#34;] text string Yes The file’s text (the application reads the file) conflict string No On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named) enum: [&#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34;] library string No user or project: into that library; the design when left out enum: [&#34;user&#34;, &#34;project&#34;] project string No The project’s folder, when the design is in one (the project library’s place) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Imports materials from a JSON or CSV file&#39;s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {\&#34;command\&#34;: \&#34;import_materials\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;import_materials&#34; }, &#34;conflict&#34;: { &#34;description&#34;: &#34;On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named)&#34;, &#34;enum&#34;: [ &#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;The file&#39;s format&#34;, &#34;enum&#34;: [ &#34;json&#34;, &#34;csv&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: into that library; the design when left out&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;The file&#39;s text (the application reads the file)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;text&#34;, &#34;format&#34; ], &#34;title&#34;: &#34;import_materials&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/import_materials.html" itemprop="url" />
 
 <meta property="og:title" content="import_materials">
 <meta
@@ -33,7 +33,8 @@ Native command JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -42,36 +43,42 @@ Native command JSON Schema
 					&quot;import_materials&quot;
 					Yes
 					
+					
 			
 			
 					format
 					string
 					Yes
-					The file&rsquo;s format; enum: [&quot;json&quot;, &quot;csv&quot;]
+					The file&rsquo;s format
+					enum: [&quot;json&quot;, &quot;csv&quot;]
 			
 			
 					text
 					string
 					Yes
 					The file&rsquo;s text (the application reads the file)
+					
 			
 			
 					conflict
 					string
 					No
-					On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named); enum: [&quot;keep&quot;, &quot;replace&quot;, &quot;keep_both&quot;, &quot;ask&quot;]
+					On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named)
+					enum: [&quot;keep&quot;, &quot;replace&quot;, &quot;keep_both&quot;, &quot;ask&quot;]
 			
 			
 					library
 					string
 					No
-					user or project: into that library; the design when left out; enum: [&quot;user&quot;, &quot;project&quot;]
+					user or project: into that library; the design when left out
+					enum: [&quot;user&quot;, &quot;project&quot;]
 			
 			
 					project
 					string
 					No
 					The project&rsquo;s folder, when the design is in one (the project library&rsquo;s place)
+					
 			
 	
 
@@ -181,17 +188,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 	<meta itemprop="description" content="Commands · headless MCP
 Native JSON Material properties
 Schema-only JSON Native command JSON Schema Imports materials from a JSON or CSV file’s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {“command”: “import_materials”}.
-Field Type Required here Description / constraints cmd &#34;import_materials&#34; Yes format string Yes The file’s format; enum: [&#34;json&#34;, &#34;csv&#34;] text string Yes The file’s text (the application reads the file) conflict string No On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named); enum: [&#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34;] library string No user or project: into that library; the design when left out; enum: [&#34;user&#34;, &#34;project&#34;] project string No The project’s folder, when the design is in one (the project library’s place) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Imports materials from a JSON or CSV file&#39;s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {\&#34;command\&#34;: \&#34;import_materials\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;import_materials&#34; }, &#34;conflict&#34;: { &#34;description&#34;: &#34;On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named)&#34;, &#34;enum&#34;: [ &#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;The file&#39;s format&#34;, &#34;enum&#34;: [ &#34;json&#34;, &#34;csv&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: into that library; the design when left out&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;The file&#39;s text (the application reads the file)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;text&#34;, &#34;format&#34; ], &#34;title&#34;: &#34;import_materials&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="517">
+Field Type Required here Description Constraints cmd &#34;import_materials&#34; Yes format string Yes The file’s format enum: [&#34;json&#34;, &#34;csv&#34;] text string Yes The file’s text (the application reads the file) conflict string No On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named) enum: [&#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34;] library string No user or project: into that library; the design when left out enum: [&#34;user&#34;, &#34;project&#34;] project string No The project’s folder, when the design is in one (the project library’s place) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Imports materials from a JSON or CSV file&#39;s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {\&#34;command\&#34;: \&#34;import_materials\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;import_materials&#34; }, &#34;conflict&#34;: { &#34;description&#34;: &#34;On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named)&#34;, &#34;enum&#34;: [ &#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;The file&#39;s format&#34;, &#34;enum&#34;: [ &#34;json&#34;, &#34;csv&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: into that library; the design when left out&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;The file&#39;s text (the application reads the file)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;text&#34;, &#34;format&#34; ], &#34;title&#34;: &#34;import_materials&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="516">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="import_materials">
 	<meta name="twitter:description" content="Commands · headless MCP
 Native JSON Material properties
 Schema-only JSON Native command JSON Schema Imports materials from a JSON or CSV file’s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {“command”: “import_materials”}.
-Field Type Required here Description / constraints cmd &#34;import_materials&#34; Yes format string Yes The file’s format; enum: [&#34;json&#34;, &#34;csv&#34;] text string Yes The file’s text (the application reads the file) conflict string No On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named); enum: [&#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34;] library string No user or project: into that library; the design when left out; enum: [&#34;user&#34;, &#34;project&#34;] project string No The project’s folder, when the design is in one (the project library’s place) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Imports materials from a JSON or CSV file&#39;s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {\&#34;command\&#34;: \&#34;import_materials\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;import_materials&#34; }, &#34;conflict&#34;: { &#34;description&#34;: &#34;On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named)&#34;, &#34;enum&#34;: [ &#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;The file&#39;s format&#34;, &#34;enum&#34;: [ &#34;json&#34;, &#34;csv&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: into that library; the design when left out&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;The file&#39;s text (the application reads the file)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;text&#34;, &#34;format&#34; ], &#34;title&#34;: &#34;import_materials&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints cmd &#34;import_materials&#34; Yes format string Yes The file’s format enum: [&#34;json&#34;, &#34;csv&#34;] text string Yes The file’s text (the application reads the file) conflict string No On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named) enum: [&#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34;] library string No user or project: into that library; the design when left out enum: [&#34;user&#34;, &#34;project&#34;] project string No The project’s folder, when the design is in one (the project library’s place) Upstream examples (not replay-verified) [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Imports materials from a JSON or CSV file&#39;s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {\&#34;command\&#34;: \&#34;import_materials\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;cmd&#34;: &#34;import_materials&#34;, &#34;format&#34;: &#34;csv&#34;, &#34;text&#34;: &#34;name,density [g/cm3]\nWalnut,0.65\n&#34; } ], &#34;properties&#34;: { &#34;cmd&#34;: { &#34;const&#34;: &#34;import_materials&#34; }, &#34;conflict&#34;: { &#34;description&#34;: &#34;On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named)&#34;, &#34;enum&#34;: [ &#34;keep&#34;, &#34;replace&#34;, &#34;keep_both&#34;, &#34;ask&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;The file&#39;s format&#34;, &#34;enum&#34;: [ &#34;json&#34;, &#34;csv&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;library&#34;: { &#34;description&#34;: &#34;user or project: into that library; the design when left out&#34;, &#34;enum&#34;: [ &#34;user&#34;, &#34;project&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;project&#34;: { &#34;description&#34;: &#34;The project&#39;s folder, when the design is in one (the project library&#39;s place)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text&#34;: { &#34;description&#34;: &#34;The file&#39;s text (the application reads the file)&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;text&#34;, &#34;format&#34; ], &#34;title&#34;: &#34;import_materials&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -365,7 +372,8 @@ Field Type Required here Description / constraints cmd &#34;import_materials&#34
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -374,36 +382,42 @@ Field Type Required here Description / constraints cmd &#34;import_materials&#34
 					<td><code>&quot;import_materials&quot;</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>format</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The file&rsquo;s format; enum: <code>[&quot;json&quot;, &quot;csv&quot;]</code></td>
+					<td>The file&rsquo;s format</td>
+					<td>enum: <code>[&quot;json&quot;, &quot;csv&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>text</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The file&rsquo;s text (the application reads the file)</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>conflict</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named); enum: <code>[&quot;keep&quot;, &quot;replace&quot;, &quot;keep_both&quot;, &quot;ask&quot;]</code></td>
+					<td>On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named)</td>
+					<td>enum: <code>[&quot;keep&quot;, &quot;replace&quot;, &quot;keep_both&quot;, &quot;ask&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>library</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>user or project: into that library; the design when left out; enum: <code>[&quot;user&quot;, &quot;project&quot;]</code></td>
+					<td>user or project: into that library; the design when left out</td>
+					<td>enum: <code>[&quot;user&quot;, &quot;project&quot;]</code></td>
 			</tr>
 			<tr>
 					<td><code>project</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>The project&rsquo;s folder, when the design is in one (the project library&rsquo;s place)</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

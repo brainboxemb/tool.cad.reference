@@ -12,7 +12,7 @@
   <meta name="description" content="Commands · headless MCP
 Native JSON Mesh tools for reverse engineering &gt; Mesh sections into sketches
 Schema-only JSON Native command JSON Schema A mesh body’s section by a sketch’s plane as the sketch’s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {“command”: “mesh_section”}.
-Field Type Required here Description / constraints body string Yes The mesh body (F2.b0) cmd &#34;mesh_section&#34; Yes count integer No Sections in all (default 1); minimum: 1; maximum: 200 plane string | object No Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane “F4” or a planar face {“face”, “body”} sketch string No Into this sketch; or plane; pattern: &#34;^F(0|[1-9][0-9]*)$&#34; spacing number No mm between neighbouring sections along the first sketch’s normal (not 0 with count above 1) tolerance number No How far a curve may lie from the section’s points, mm (more than 0, at most 10; default 0.05) Upstream examples (not replay-verified) [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A mesh body&#39;s section by a sketch&#39;s plane as the sketch&#39;s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {\&#34;command\&#34;: \&#34;mesh_section\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The mesh body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;mesh_section&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;Sections in all (default 1)&#34;, &#34;maximum&#34;: 200, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane \&#34;F4\&#34; or a planar face {\&#34;face\&#34;, \&#34;body\&#34;}&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;sketch&#34;: { &#34;description&#34;: &#34;Into this sketch; or plane&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;mm between neighbouring sections along the first sketch&#39;s normal (not 0 with count above 1)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;tolerance&#34;: { &#34;description&#34;: &#34;How far a curve may lie from the section&#39;s points, mm (more than 0, at most 10; default 0.05)&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;body&#34; ], &#34;title&#34;: &#34;mesh_section&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;sketch or plane, one of the two.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/mesh_section.html" itemprop="url" />
+Field Type Required here Description Constraints body string Yes The mesh body (F2.b0) cmd &#34;mesh_section&#34; Yes count integer No Sections in all (default 1) minimum: 1; maximum: 200 plane string | object No Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane “F4” or a planar face {“face”, “body”} sketch string No Into this sketch; or plane pattern: &#34;^F(0|[1-9][0-9]*)$&#34; spacing number No mm between neighbouring sections along the first sketch’s normal (not 0 with count above 1) tolerance number No How far a curve may lie from the section’s points, mm (more than 0, at most 10; default 0.05) Upstream examples (not replay-verified) [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A mesh body&#39;s section by a sketch&#39;s plane as the sketch&#39;s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {\&#34;command\&#34;: \&#34;mesh_section\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The mesh body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;mesh_section&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;Sections in all (default 1)&#34;, &#34;maximum&#34;: 200, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane \&#34;F4\&#34; or a planar face {\&#34;face\&#34;, \&#34;body\&#34;}&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;sketch&#34;: { &#34;description&#34;: &#34;Into this sketch; or plane&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;mm between neighbouring sections along the first sketch&#39;s normal (not 0 with count above 1)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;tolerance&#34;: { &#34;description&#34;: &#34;How far a curve may lie from the section&#39;s points, mm (more than 0, at most 10; default 0.05)&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;body&#34; ], &#34;title&#34;: &#34;mesh_section&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;sketch or plane, one of the two.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.70.0/commands/mesh_section.html" itemprop="url" />
 
 <meta property="og:title" content="mesh_section">
 <meta
@@ -33,7 +33,8 @@ Native command JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -42,42 +43,49 @@ Native command JSON Schema
 					string
 					Yes
 					The mesh body (F2.b0)
+					
 			
 			
 					cmd
 					&quot;mesh_section&quot;
 					Yes
 					
+					
 			
 			
 					count
 					integer
 					No
-					Sections in all (default 1); minimum: 1; maximum: 200
+					Sections in all (default 1)
+					minimum: 1; maximum: 200
 			
 			
 					plane
 					string | object
 					No
 					Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane &ldquo;F4&rdquo; or a planar face {&ldquo;face&rdquo;, &ldquo;body&rdquo;}
+					
 			
 			
 					sketch
 					string
 					No
-					Into this sketch; or plane; pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+					Into this sketch; or plane
+					pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
 			
 			
 					spacing
 					number
 					No
 					mm between neighbouring sections along the first sketch&rsquo;s normal (not 0 with count above 1)
+					
 			
 			
 					tolerance
 					number
 					No
 					How far a curve may lie from the section&rsquo;s points, mm (more than 0, at most 10; default 0.05)
+					
 			
 	
 
@@ -196,17 +204,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 	<meta itemprop="description" content="Commands · headless MCP
 Native JSON Mesh tools for reverse engineering &gt; Mesh sections into sketches
 Schema-only JSON Native command JSON Schema A mesh body’s section by a sketch’s plane as the sketch’s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {“command”: “mesh_section”}.
-Field Type Required here Description / constraints body string Yes The mesh body (F2.b0) cmd &#34;mesh_section&#34; Yes count integer No Sections in all (default 1); minimum: 1; maximum: 200 plane string | object No Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane “F4” or a planar face {“face”, “body”} sketch string No Into this sketch; or plane; pattern: &#34;^F(0|[1-9][0-9]*)$&#34; spacing number No mm between neighbouring sections along the first sketch’s normal (not 0 with count above 1) tolerance number No How far a curve may lie from the section’s points, mm (more than 0, at most 10; default 0.05) Upstream examples (not replay-verified) [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A mesh body&#39;s section by a sketch&#39;s plane as the sketch&#39;s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {\&#34;command\&#34;: \&#34;mesh_section\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The mesh body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;mesh_section&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;Sections in all (default 1)&#34;, &#34;maximum&#34;: 200, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane \&#34;F4\&#34; or a planar face {\&#34;face\&#34;, \&#34;body\&#34;}&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;sketch&#34;: { &#34;description&#34;: &#34;Into this sketch; or plane&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;mm between neighbouring sections along the first sketch&#39;s normal (not 0 with count above 1)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;tolerance&#34;: { &#34;description&#34;: &#34;How far a curve may lie from the section&#39;s points, mm (more than 0, at most 10; default 0.05)&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;body&#34; ], &#34;title&#34;: &#34;mesh_section&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;sketch or plane, one of the two.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="990">
+Field Type Required here Description Constraints body string Yes The mesh body (F2.b0) cmd &#34;mesh_section&#34; Yes count integer No Sections in all (default 1) minimum: 1; maximum: 200 plane string | object No Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane “F4” or a planar face {“face”, “body”} sketch string No Into this sketch; or plane pattern: &#34;^F(0|[1-9][0-9]*)$&#34; spacing number No mm between neighbouring sections along the first sketch’s normal (not 0 with count above 1) tolerance number No How far a curve may lie from the section’s points, mm (more than 0, at most 10; default 0.05) Upstream examples (not replay-verified) [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A mesh body&#39;s section by a sketch&#39;s plane as the sketch&#39;s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {\&#34;command\&#34;: \&#34;mesh_section\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The mesh body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;mesh_section&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;Sections in all (default 1)&#34;, &#34;maximum&#34;: 200, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane \&#34;F4\&#34; or a planar face {\&#34;face\&#34;, \&#34;body\&#34;}&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;sketch&#34;: { &#34;description&#34;: &#34;Into this sketch; or plane&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;mm between neighbouring sections along the first sketch&#39;s normal (not 0 with count above 1)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;tolerance&#34;: { &#34;description&#34;: &#34;How far a curve may lie from the section&#39;s points, mm (more than 0, at most 10; default 0.05)&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;body&#34; ], &#34;title&#34;: &#34;mesh_section&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;sketch or plane, one of the two.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="989">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="mesh_section">
 	<meta name="twitter:description" content="Commands · headless MCP
 Native JSON Mesh tools for reverse engineering &gt; Mesh sections into sketches
 Schema-only JSON Native command JSON Schema A mesh body’s section by a sketch’s plane as the sketch’s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {“command”: “mesh_section”}.
-Field Type Required here Description / constraints body string Yes The mesh body (F2.b0) cmd &#34;mesh_section&#34; Yes count integer No Sections in all (default 1); minimum: 1; maximum: 200 plane string | object No Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane “F4” or a planar face {“face”, “body”} sketch string No Into this sketch; or plane; pattern: &#34;^F(0|[1-9][0-9]*)$&#34; spacing number No mm between neighbouring sections along the first sketch’s normal (not 0 with count above 1) tolerance number No How far a curve may lie from the section’s points, mm (more than 0, at most 10; default 0.05) Upstream examples (not replay-verified) [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A mesh body&#39;s section by a sketch&#39;s plane as the sketch&#39;s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {\&#34;command\&#34;: \&#34;mesh_section\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The mesh body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;mesh_section&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;Sections in all (default 1)&#34;, &#34;maximum&#34;: 200, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane \&#34;F4\&#34; or a planar face {\&#34;face\&#34;, \&#34;body\&#34;}&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;sketch&#34;: { &#34;description&#34;: &#34;Into this sketch; or plane&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;mm between neighbouring sections along the first sketch&#39;s normal (not 0 with count above 1)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;tolerance&#34;: { &#34;description&#34;: &#34;How far a curve may lie from the section&#39;s points, mm (more than 0, at most 10; default 0.05)&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;body&#34; ], &#34;title&#34;: &#34;mesh_section&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;sketch or plane, one of the two.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description Constraints body string Yes The mesh body (F2.b0) cmd &#34;mesh_section&#34; Yes count integer No Sections in all (default 1) minimum: 1; maximum: 200 plane string | object No Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane “F4” or a planar face {“face”, “body”} sketch string No Into this sketch; or plane pattern: &#34;^F(0|[1-9][0-9]*)$&#34; spacing number No mm between neighbouring sections along the first sketch’s normal (not 0 with count above 1) tolerance number No How far a curve may lie from the section’s points, mm (more than 0, at most 10; default 0.05) Upstream examples (not replay-verified) [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;A mesh body&#39;s section by a sketch&#39;s plane as the sketch&#39;s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {\&#34;command\&#34;: \&#34;mesh_section\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;count&#34;: 3, &#34;plane&#34;: &#34;F4&#34;, &#34;spacing&#34;: 2 }, { &#34;body&#34;: &#34;F2.b0&#34;, &#34;cmd&#34;: &#34;mesh_section&#34;, &#34;sketch&#34;: &#34;F5&#34; } ], &#34;properties&#34;: { &#34;body&#34;: { &#34;description&#34;: &#34;The mesh body (F2.b0)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;mesh_section&#34; }, &#34;count&#34;: { &#34;description&#34;: &#34;Sections in all (default 1)&#34;, &#34;maximum&#34;: 200, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;plane&#34;: { &#34;description&#34;: &#34;Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane \&#34;F4\&#34; or a planar face {\&#34;face\&#34;, \&#34;body\&#34;}&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;object&#34; ] }, &#34;sketch&#34;: { &#34;description&#34;: &#34;Into this sketch; or plane&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;spacing&#34;: { &#34;description&#34;: &#34;mm between neighbouring sections along the first sketch&#39;s normal (not 0 with count above 1)&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;tolerance&#34;: { &#34;description&#34;: &#34;How far a curve may lie from the section&#39;s points, mm (more than 0, at most 10; default 0.05)&#34;, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;body&#34; ], &#34;title&#34;: &#34;mesh_section&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;sketch or plane, one of the two.&#34;, &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -380,7 +388,8 @@ Field Type Required here Description / constraints body string Yes The mesh body
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -389,42 +398,49 @@ Field Type Required here Description / constraints body string Yes The mesh body
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The mesh body (F2.b0)</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>cmd</code></td>
 					<td><code>&quot;mesh_section&quot;</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>count</code></td>
 					<td><code>integer</code></td>
 					<td>No</td>
-					<td>Sections in all (default 1); minimum: <code>1</code>; maximum: <code>200</code></td>
+					<td>Sections in all (default 1)</td>
+					<td>minimum: <code>1</code>; maximum: <code>200</code></td>
 			</tr>
 			<tr>
 					<td><code>plane</code></td>
 					<td><code>string | object</code></td>
 					<td>No</td>
 					<td>Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane &ldquo;F4&rdquo; or a planar face {&ldquo;face&rdquo;, &ldquo;body&rdquo;}</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>Into this sketch; or plane; pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+					<td>Into this sketch; or plane</td>
+					<td>pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>spacing</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
 					<td>mm between neighbouring sections along the first sketch&rsquo;s normal (not 0 with count above 1)</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
 					<td>How far a curve may lie from the section&rsquo;s points, mm (more than 0, at most 10; default 0.05)</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

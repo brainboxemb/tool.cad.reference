@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>file.export_urdf – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export the whole assembly as a robot description (URDF), with an STL mesh for each link written next to it (docs/urdf.md).
-Field Type Required here Description / constraints path string Yes The `.urdf` file to write; the meshes go in its folder unless `mesh_prefix` names another. chord number | null No Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides. default: null; minimum: 0.001; maximum: 1000.0 effort number | null No The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000. default: null; format: &#34;double&#34; images boolean | null No Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part’s link. Default: false. default: null mesh_prefix string | null No Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none. default: null mimic boolean | null No Write motion links as `&lt;mimic&gt;`. Default: false (each joint free). default: null place_meshes boolean | null No Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false. default: null quality MeshQualityParam | null No How closely the link meshes follow curved faces. Default: standard. velocity number | null No The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10. default: null; format: &#34;double&#34; Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshQualityParam &#34;standard&#34; | &#34;fine&#34; | &#34;finest&#34;" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/file.export_urdf.html" itemprop="url" />
+Field Type Required here Description Constraints path string Yes The `.urdf` file to write; the meshes go in its folder unless `mesh_prefix` names another. chord number | null No Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides. default: null; minimum: 0.001; maximum: 1000.0 effort number | null No The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000. default: null; format: &#34;double&#34; images boolean | null No Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part’s link. Default: false. default: null mesh_prefix string | null No Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none. default: null mimic boolean | null No Write motion links as `&lt;mimic&gt;`. Default: false (each joint free). default: null place_meshes boolean | null No Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false. default: null quality MeshQualityParam | null No How closely the link meshes follow curved faces. Default: standard. velocity number | null No The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10. default: null; format: &#34;double&#34; Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshQualityParam &#34;standard&#34; | &#34;fine&#34; | &#34;finest&#34;" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/file.export_urdf.html" itemprop="url" />
 
 <meta property="og:title" content="file.export_urdf">
 <meta
@@ -28,7 +28,8 @@ Input JSON Schema
 					Field
 					Type
 					Required here
-					Description / constraints
+					Description
+					Constraints
 			
 	
 	
@@ -37,42 +38,49 @@ Input JSON Schema
 					string
 					Yes
 					The `.urdf` file to write; the meshes go in its folder unless `mesh_prefix` names another.
+					
 			
 			
 					chord
 					number | null
 					No
-					Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides. default: null; minimum: 0.001; maximum: 1000.0
+					Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides.
+					default: null; minimum: 0.001; maximum: 1000.0
 			
 			
 					effort
 					number | null
 					No
-					The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000. default: null; format: &quot;double&quot;
+					The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000.
+					default: null; format: &quot;double&quot;
 			
 			
 					images
 					boolean | null
 					No
-					Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part&rsquo;s link. Default: false. default: null
+					Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part&rsquo;s link. Default: false.
+					default: null
 			
 			
 					mesh_prefix
 					string | null
 					No
-					Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none. default: null
+					Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none.
+					default: null
 			
 			
 					mimic
 					boolean | null
 					No
-					Write motion links as `&lt;mimic&gt;`. Default: false (each joint free). default: null
+					Write motion links as `&lt;mimic&gt;`. Default: false (each joint free).
+					default: null
 			
 			
 					place_meshes
 					boolean | null
 					No
-					Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false. default: null
+					Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false.
+					default: null
 			
 			
 					quality
@@ -80,12 +88,14 @@ Input JSON Schema
  | null
 					No
 					How closely the link meshes follow curved faces. Default: standard.
+					
 			
 			
 					velocity
 					number | null
 					No
-					The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10. default: null; format: &quot;double&quot;
+					The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10.
+					default: null; format: &quot;double&quot;
 			
 	
 
@@ -112,15 +122,15 @@ Referenced types
 
 	<meta itemprop="name" content="file.export_urdf">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export the whole assembly as a robot description (URDF), with an STL mesh for each link written next to it (docs/urdf.md).
-Field Type Required here Description / constraints path string Yes The `.urdf` file to write; the meshes go in its folder unless `mesh_prefix` names another. chord number | null No Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides. default: null; minimum: 0.001; maximum: 1000.0 effort number | null No The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000. default: null; format: &#34;double&#34; images boolean | null No Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part’s link. Default: false. default: null mesh_prefix string | null No Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none. default: null mimic boolean | null No Write motion links as `&lt;mimic&gt;`. Default: false (each joint free). default: null place_meshes boolean | null No Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false. default: null quality MeshQualityParam | null No How closely the link meshes follow curved faces. Default: standard. velocity number | null No The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10. default: null; format: &#34;double&#34; Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshQualityParam &#34;standard&#34; | &#34;fine&#34; | &#34;finest&#34;">
-	<meta itemprop="wordCount" content="1325">
+Field Type Required here Description Constraints path string Yes The `.urdf` file to write; the meshes go in its folder unless `mesh_prefix` names another. chord number | null No Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides. default: null; minimum: 0.001; maximum: 1000.0 effort number | null No The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000. default: null; format: &#34;double&#34; images boolean | null No Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part’s link. Default: false. default: null mesh_prefix string | null No Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none. default: null mimic boolean | null No Write motion links as `&lt;mimic&gt;`. Default: false (each joint free). default: null place_meshes boolean | null No Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false. default: null quality MeshQualityParam | null No How closely the link meshes follow curved faces. Default: standard. velocity number | null No The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10. default: null; format: &#34;double&#34; Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshQualityParam &#34;standard&#34; | &#34;fine&#34; | &#34;finest&#34;">
+	<meta itemprop="wordCount" content="1323">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="file.export_urdf">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export the whole assembly as a robot description (URDF), with an STL mesh for each link written next to it (docs/urdf.md).
-Field Type Required here Description / constraints path string Yes The `.urdf` file to write; the meshes go in its folder unless `mesh_prefix` names another. chord number | null No Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides. default: null; minimum: 0.001; maximum: 1000.0 effort number | null No The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000. default: null; format: &#34;double&#34; images boolean | null No Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part’s link. Default: false. default: null mesh_prefix string | null No Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none. default: null mimic boolean | null No Write motion links as `&lt;mimic&gt;`. Default: false (each joint free). default: null place_meshes boolean | null No Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false. default: null quality MeshQualityParam | null No How closely the link meshes follow curved faces. Default: standard. velocity number | null No The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10. default: null; format: &#34;double&#34; Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshQualityParam &#34;standard&#34; | &#34;fine&#34; | &#34;finest&#34;">
+Field Type Required here Description Constraints path string Yes The `.urdf` file to write; the meshes go in its folder unless `mesh_prefix` names another. chord number | null No Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides. default: null; minimum: 0.001; maximum: 1000.0 effort number | null No The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000. default: null; format: &#34;double&#34; images boolean | null No Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part’s link. Default: false. default: null mesh_prefix string | null No Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none. default: null mimic boolean | null No Write motion links as `&lt;mimic&gt;`. Default: false (each joint free). default: null place_meshes boolean | null No Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false. default: null quality MeshQualityParam | null No How closely the link meshes follow curved faces. Default: standard. velocity number | null No The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10. default: null; format: &#34;double&#34; Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshQualityParam &#34;standard&#34; | &#34;fine&#34; | &#34;finest&#34;">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -491,7 +501,8 @@ Field Type Required here Description / constraints path string Yes The `.urdf` f
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -500,42 +511,49 @@ Field Type Required here Description / constraints path string Yes The `.urdf` f
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The `.urdf` file to write; the meshes go in its folder unless `mesh_prefix` names another.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>chord</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides. default: <code>null</code>; minimum: <code>0.001</code>; maximum: <code>1000.0</code></td>
+					<td>Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides.</td>
+					<td>default: <code>null</code>; minimum: <code>0.001</code>; maximum: <code>1000.0</code></td>
 			</tr>
 			<tr>
 					<td><code>effort</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000. default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
+					<td>The effort limit of joints with none saved (`joint.dynamics`), a positive number. Default: 1000.</td>
+					<td>default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>images</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part&rsquo;s link. Default: false. default: <code>null</code></td>
+					<td>Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more `&lt;visual&gt;` of its part&rsquo;s link. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>mesh_prefix</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none. default: <code>null</code></td>
+					<td>Put before each mesh file name in the URDF, such as `meshes/` or `package://robot/meshes/`; a folder in it is where the meshes are written, made if missing. Default: none.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>mimic</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Write motion links as `&lt;mimic&gt;`. Default: false (each joint free). default: <code>null</code></td>
+					<td>Write motion links as `&lt;mimic&gt;`. Default: false (each joint free).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>place_meshes</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false. default: <code>null</code></td>
+					<td>Write the meshes where `mesh_prefix` points, making its folder if missing; false keeps every mesh next to the `.urdf` whatever the prefix says. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>quality</code></td>
@@ -543,12 +561,14 @@ Field Type Required here Description / constraints path string Yes The `.urdf` f
  | <code>null</code></td>
 					<td>No</td>
 					<td>How closely the link meshes follow curved faces. Default: standard.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>velocity</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10. default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
+					<td>The velocity limit of joints with none saved (`joint.dynamics`), a positive number. Default: 10.</td>
+					<td>default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -699,7 +719,8 @@ Field Type Required here Description / constraints path string Yes The `.urdf` f
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -708,48 +729,56 @@ Field Type Required here Description / constraints path string Yes The `.urdf` f
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every file written, the meshes first and the `.urdf` last.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>format</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Always Urdf.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>joints</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many joints the robot has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many joints the robot has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>links</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many links the robot has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many links the robot has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The `.urdf` file written.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What the export could not carry over as it is in the design.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="config.row">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a row to the configuration table, change one, rename it or delete it. A new row starts from `from`’s cells, or the design’s current values; `values` then sets cells. Rows are checked against the table’s rules, and a parameter value against the parameters it drives, before anything changes. The design keeps its active row’s values until a row is activated. One undo step.">
-	<meta itemprop="wordCount" content="1651">
+	<meta itemprop="wordCount" content="1647">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="config.row">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a row to the configuration table, change one, rename it or delete it. A new row starts from `from`’s cells, or the design’s current values; `values` then sets cells. Rows are checked against the table’s rules, and a parameter value against the parameters it drives, before anything changes. The design keeps its active row’s values until a row is activated. One undo step.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -421,12 +422,14 @@ Input JSON Schema
 					<td><code>string</code> | <code>integer</code></td>
 					<td>Yes</td>
 					<td>The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the table doesn&rsquo;t have adds a row (at most 2000); an id must be one of its rows.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>delete</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Delete the row instead; `from`, `values` and `rename` are then not used. The last row can&rsquo;t be deleted while the table has rules. Default: false. default: <code>null</code></td>
+					<td>Delete the row instead; `from`, `values` and `rename` are then not used. The last row can&rsquo;t be deleted while the table has rules. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
@@ -434,24 +437,28 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A row to copy the cells of, by name or id. Default: the row&rsquo;s own cells, or the design&rsquo;s current values for a new row.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>index</code></td>
 					<td><code>integer</code></td>
 					<td>No</td>
-					<td>Move the row, which must exist, to this place in the table (0 is the first row); the other rows keep their order. `from`, `values` and `rename` are then not used. Default: the row stays where it is. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Move the row, which must exist, to this place in the table (0 is the first row); the other rows keep their order. `from`, `values` and `rename` are then not used. Default: the row stays where it is.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>rename</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are dropped, not another row&rsquo;s. minLength: <code>1</code>; maxLength: <code>128</code></td>
+					<td>A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are dropped, not another row&rsquo;s.</td>
+					<td>minLength: <code>1</code>; maxLength: <code>128</code></td>
 			</tr>
 			<tr>
 					<td><code>values</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
 					<td>Cells to set, by column key as `config.table` lists it (`param:W`, `suppress:Block`, `material:Body1`…), or by a parameter&rsquo;s or a suppressed feature&rsquo;s name. A cell is an expression for a parameter, true or false (suppressed) for a feature, a material&rsquo;s name for a material column, and a look&rsquo;s name or a look object for a look column; at most 4096 bytes. Each key must be a column the table has.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -580,7 +587,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -589,18 +597,21 @@ Input JSON Schema
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>The active row&rsquo;s name, or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>columns</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Each column&rsquo;s key: `param:&lt;name&gt;`, `suppress:&lt;feature&gt;`, or a material or appearance column&rsquo;s.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>matches</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Whether the design still has the active row&rsquo;s values.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rows</code></td>
@@ -608,24 +619,28 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The rows, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>rules</code></td>
 					<td><code>array&lt;any&gt;</code></td>
 					<td>Yes</td>
 					<td>The rules, in the order they run: `{id, name, enabled, condition, effect}` each.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>style_error</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>Why the style columns&rsquo; state couldn&rsquo;t be worked out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>style_status</code></td>
 					<td><code>array | null</code></td>
 					<td>Yes</td>
 					<td>Each style column&rsquo;s state, when it could be worked out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>targets</code></td>
@@ -633,18 +648,21 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>Each column: its key, a label to show, and what it drives.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -684,7 +702,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -692,12 +711,14 @@ Input JSON Schema
 					<td><code>id</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Its fixed id: a rename keeps it. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Its fixed id: a rename keeps it.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
+					<td></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -705,12 +726,14 @@ Input JSON Schema
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>Its cell for each column, by column key.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -723,7 +746,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -732,24 +756,28 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>What to show for it, such as `Component: Bracket`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>target</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>What it drives, as the design file saves it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

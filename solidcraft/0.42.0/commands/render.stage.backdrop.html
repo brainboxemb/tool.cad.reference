@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="render.stage.backdrop">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Fit a floor and a wall, or a curved cyclorama of 24 flat strips, behind the visible product, facing the setup’s camera, and save it with the render setup in one undo step. The setup must render with the CPU raytracer or the GPU path tracer. World &#43;Z is up. This is a finite background, not an infinite floor or a smooth CAD face.">
-	<meta itemprop="wordCount" content="1078">
+	<meta itemprop="wordCount" content="1076">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="render.stage.backdrop">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Fit a floor and a wall, or a curved cyclorama of 24 flat strips, behind the visible product, facing the setup’s camera, and save it with the render setup in one undo step. The setup must render with the CPU raytracer or the GPU path tracer. World &#43;Z is up. This is a finite background, not an infinite floor or a smooth CAD face.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -390,7 +390,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -398,7 +399,8 @@ Input JSON Schema
 					<td><code>expected_revision</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The design&rsquo;s revision when the caller last read it, as `document.inspect` gives it. If the design changed since, the call is refused: read it again and retry. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The design&rsquo;s revision when the caller last read it, as `document.inspect` gives it. If the design changed since, the call is refused: read it again and retry.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>kind</code></td>
@@ -406,30 +408,35 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The render setup, saved or new.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>reflectance_linear</code></td>
 					<td><code>array</code> of (<code>number</code>)</td>
 					<td>No</td>
-					<td>How much light the panels reflect, as linear red, green and blue: each 0 to 1. Default: 0.18 each. default: <code>[0.18, 0.18, 0.18]</code>; minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>How much light the panels reflect, as linear red, green and blue: each 0 to 1. Default: 0.18 each.</td>
+					<td>default: <code>[0.18, 0.18, 0.18]</code>; minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>replace_stage</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Replace a stage the setup already has. Without it, such a setup is refused. default: <code>false</code></td>
+					<td>Replace a stage the setup already has. Without it, such a setup is refused.</td>
+					<td>default: <code>false</code></td>
 			</tr>
 			<tr>
 					<td><code>set</code></td>
 					<td><code>object</code></td>
 					<td>No</td>
-					<td>Changes to the setup before the backdrop is fitted, as `render.settings.set` takes them: an object of at most 13 setup fields. Default: none. default: <code>{}</code></td>
+					<td>Changes to the setup before the backdrop is fitted, as `render.settings.set` takes them: an object of at most 13 setup fields. Default: none.</td>
+					<td>default: <code>{}</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -538,7 +545,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -547,60 +555,70 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the product&rsquo;s clearance from the panels is checked.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>engineering_geometry_unchanged</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Always true: the design&rsquo;s bodies don&rsquo;t change.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The render setup.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>setup</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>The setup as saved, as the render settings commands give it.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>stage_only</code></td>
 					<td><code>boolean</code></td>
 					<td>Yes</td>
 					<td>Always true: the panels exist only in renders.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>camera_preserved</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
 					<td>A backdrop: always true, the setup&rsquo;s camera stays as it is.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>geometry_kind</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A backdrop&rsquo;s shape: `finite_floor_and_wall` or `24_segment_polygonal_cyclorama`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>light_transport</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>A backdrop&rsquo;s part in the lighting.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>limitations</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>A backdrop&rsquo;s limits, in sentences.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

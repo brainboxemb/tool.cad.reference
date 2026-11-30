@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="solid.cell_grid">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Fill the closed profiles of a sketch with cells of one shape and cut them out of the bodies: vents, speaker grilles, weight-saving pockets. A profile’s outer loop is the field to fill; a loop inside it is a keep-out that no cell crosses. The cells are cut in one operation, a few hundred at most (the command help names the limit); a sheet metal body is refused (use `sheet.perforate`). The faces cut have no stable names yet.">
-	<meta itemprop="wordCount" content="4546">
+	<meta itemprop="wordCount" content="4542">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="solid.cell_grid">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Fill the closed profiles of a sketch with cells of one shape and cut them out of the bodies: vents, speaker grilles, weight-saving pockets. A profile’s outer loop is the field to fill; a loop inside it is a keep-out that no cell crosses. The cells are cut in one operation, a few hundred at most (the command help names the limit); a sheet metal body is refused (use `sheet.perforate`). The faces cut have no stable names yet.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -404,7 +404,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -414,6 +415,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>A cell&rsquo;s inscribed diameter, at least 0.001 mm.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>web</code></td>
@@ -421,6 +423,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The wall between neighbouring cells, at least 0.001 mm.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>anchor</code></td>
@@ -428,6 +431,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>A cell&rsquo;s centre sits at this point, projected onto the sketch&rsquo;s plane: two grids with the same anchor, angle, size and web line up across parts. Default: the sketch&rsquo;s origin.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
@@ -435,12 +439,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The grid&rsquo;s rotation about the anchor. Default: 0.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The new body&rsquo;s name. default: <code>null</code></td>
+					<td>The new body&rsquo;s name.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>body_names</code></td>
@@ -448,6 +454,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Names for the new bodies, in order.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>clip</code></td>
@@ -455,6 +462,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>What happens to cells the field&rsquo;s edge crosses. Default: snap.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>depth</code></td>
@@ -462,6 +470,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>How deep the cells are cut along the sketch normal. Required unless `through_all`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>direction</code></td>
@@ -469,6 +478,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Which way to cut. Default: positive (along the sketch normal).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>dot_grid</code></td>
@@ -476,6 +486,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>How the centres of `circle` and `polygon` cells are laid out. Default: hexagonal.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>keepout_clip</code></td>
@@ -483,6 +494,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>What happens to cells a keep-out&rsquo;s edge crosses (a loop inside the field). Default: the same as `clip`, so one mode serves every loop.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>margin</code></td>
@@ -490,6 +502,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The least clearance from a cell to every edge of the field and its keep-outs, with `clip: whole`. Default 0: a cell may touch an edge.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>mode</code></td>
@@ -497,12 +510,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>What to do with the cells. Default: cut.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The feature&rsquo;s name in the timeline. default: <code>null</code></td>
+					<td>The feature&rsquo;s name in the timeline.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
@@ -510,6 +525,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies taking part, each an existing body or `*`; what that changes depends on the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>profiles</code></td>
@@ -517,6 +533,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>Which of the sketch&rsquo;s profiles hold the field and its keep-outs. Default: every drawn profile, a loop inside another being its keep-out.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>shape</code></td>
@@ -524,6 +541,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The cells&rsquo; shape. Default: hexagon.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sides</code></td>
@@ -531,6 +549,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Sides of a `polygon` cell: a whole number from 3 to 64. Default: 8.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -538,6 +557,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The sketch holding the field, by id or name. Default: the active sketch, else the last one.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>snap_inset</code></td>
@@ -545,6 +565,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>With `clip: snap`, how many lattice lines further in each straight field edge moves after it snaps: a whole number, default 0. The edge cells become whole cells and the rim a whole number of grid rows thicker. Keep-outs are not moved.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>targets</code></td>
@@ -552,12 +573,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies to cut. Default: the bodies of the active component (or `participants`).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>through_all</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Cut through every body in the way, instead of `depth`. default: <code>null</code></td>
+					<td>Cut through every body in the way, instead of `depth`.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -1501,7 +1524,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1510,48 +1534,56 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new feature&rsquo;s id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>ms</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>How long the feature took to evaluate, in milliseconds. format: <code>&quot;double&quot;</code></td>
+					<td>How long the feature took to evaluate, in milliseconds.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The new feature&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warning</code></td>
 					<td><code>string | null</code></td>
 					<td>Yes</td>
 					<td>A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or `null`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>notice</code></td>
@@ -1559,12 +1591,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its `touching: separate`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1604,7 +1638,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1614,18 +1649,21 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The command that changes the feature as the notice offers.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>contact</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along a line or at a point their boundaries don&rsquo;t hold).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>message</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The text to show.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -1638,7 +1676,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -1647,18 +1686,21 @@ Input JSON Schema
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The command&rsquo;s id.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>label</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The action&rsquo;s label.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>params</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>Its parameters.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

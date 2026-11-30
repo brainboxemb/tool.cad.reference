@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="joint.create">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a joint between two occurrences, mated at two joint origins, and re-solve. A relation type (parallel, perpendicular, angle, point_on_plane, point_on_line, line_on_plane) ties only some directions or points and is made where the parts are. An expression given for `offset`, `angle` or a value is kept with the joint and worked out again whenever the design changes. The joint starts at its values inside its limits, and a part moved to a limit is said so in `warnings`. One undo step.">
-	<meta itemprop="wordCount" content="5778">
+	<meta itemprop="wordCount" content="5774">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="joint.create">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Add a joint between two occurrences, mated at two joint origins, and re-solve. A relation type (parallel, perpendicular, angle, point_on_plane, point_on_line, line_on_plane) ties only some directions or points and is made where the parts are. An expression given for `offset`, `angle` or a value is kept with the joint and worked out again whenever the design changes. The joint starts at its values inside its limits, and a part moved to a limit is said so in `warnings`. One undo step.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -422,6 +423,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>Side a: a joint origin, as an object in world coordinates or a joint origin&rsquo;s name. The two sides must be on different occurrences.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>b</code></td>
@@ -429,6 +431,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>Side b: a joint origin, as `a`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>type</code></td>
@@ -436,6 +439,7 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The joint&rsquo;s type.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>a_alignment</code></td>
@@ -443,6 +447,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Optional persistent secondary reference on side a.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
@@ -450,6 +455,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The turn about that distance, in degrees or an expression; for an angle relation, its tilt from mated. Default: none, or a half turn where that turns b less, so faces that already meet stay as they are.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>b_alignment</code></td>
@@ -457,12 +463,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>Optional persistent secondary reference on side b.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>flip</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Whether b&rsquo;s z lies along a&rsquo;s instead of against it. Default: false (the origins are mated, b&rsquo;s z against a&rsquo;s as two faces meet); true keeps two origins given at one point with the same z and x as they are. A point origin without x takes its x from z, so give x on both, or use joint.as_built, to keep a turned part where it is. default: <code>null</code></td>
+					<td>Whether b&rsquo;s z lies along a&rsquo;s instead of against it. Default: false (the origins are mated, b&rsquo;s z against a&rsquo;s as two faces meet); true keeps two origins given at one point with the same z and x as they are. A point origin without x takes its x from z, so give x on both, or use joint.as_built, to keep a turned part where it is.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>limits</code></td>
@@ -470,12 +478,14 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The limits of each value: [min, max] pairs, with null for a value without limits. Default: none.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The joint&rsquo;s name. Default: its type, `Joint` and the first number no joint&rsquo;s name has. Blank text gives the default. default: <code>null</code></td>
+					<td>The joint&rsquo;s name. Default: its type, `Joint` and the first number no joint&rsquo;s name has. Blank text gives the default.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>offset</code></td>
@@ -483,6 +493,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The distance from a&rsquo;s frame to b&rsquo;s along z, in mm or an expression. Default: 0.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>offset_x</code></td>
@@ -490,6 +501,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The lateral offset along a&rsquo;s frame x, in mm or an expression the joint follows. Default: 0.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>offset_y</code></td>
@@ -497,12 +509,14 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>The lateral offset along a&rsquo;s frame y, in mm or an expression the joint follows. Default: 0.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>quiet</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Leave out `dof` and `fixed` in the reply. Default: false. default: <code>null</code></td>
+					<td>Leave out `dof` and `fixed` in the reply. Default: false.</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>value</code></td>
@@ -510,6 +524,7 @@ Input JSON Schema
 </td>
 					<td>No</td>
 					<td>One value, for the joint&rsquo;s first coordinate, when `values` is not a list. Ignored (and not checked) when `values` is a list.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>values</code></td>
@@ -517,6 +532,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The joint&rsquo;s values to start at: one per coordinate (angles in degrees, distances in mm, or expressions the joint then follows). Default: 0 for each, or for a relation or a joint that closes a loop, where the parts are. Wins over `value`.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -2021,7 +2037,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -2031,6 +2048,7 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The joints that disagree with the placement found through others.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>errors</code></td>
@@ -2038,48 +2056,56 @@ Input JSON Schema
 )</td>
 					<td>Yes</td>
 					<td>The joints that could not be applied (a lost origin, an expression that no longer works).</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>joint</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new joint, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new joint, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Its name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>dof</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>Each occurrence&rsquo;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>fixed</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
 					<td>The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -2120,7 +2146,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -2128,25 +2155,29 @@ Input JSON Schema
 					<td><code>joint</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The joint, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The joint, by id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The joint&rsquo;s name.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>why</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>Why it conflicts or could not be applied.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -2159,7 +2190,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -2167,19 +2199,22 @@ Input JSON Schema
 					<td><code>dof</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Its remaining degrees of freedom. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Its remaining degrees of freedom.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>occurrence</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The occurrence, by id (0 is the root). minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The occurrence, by id (0 is the root).</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>

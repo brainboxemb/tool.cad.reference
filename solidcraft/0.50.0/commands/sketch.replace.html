@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sketch.replace">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Replace the contents of a sketch with a copy of another sketch’s, in one undo step. The sketch keeps its plane, its place in the timeline and the features built on it. Its new curves and points get new ids, so a feature that names an old curve or point (such as an extrude side face `&lt;Extrude&gt;:side:l6`) must be reselected, unless `keep_ids` is true.">
-	<meta itemprop="wordCount" content="1103">
+	<meta itemprop="wordCount" content="1101">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.replace">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Replace the contents of a sketch with a copy of another sketch’s, in one undo step. The sketch keeps its plane, its place in the timeline and the features built on it. Its new curves and points get new ids, so a feature that names an old curve or point (such as an extrude side face `&lt;Extrude&gt;:side:l6`) must be reselected, unless `keep_ids` is true.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" as="style" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.638c89cb19fcda81f03a37e74c3a4bb30a4bb86558ce0385e28498b71d69a5e9.css" rel="stylesheet" integrity="sha256-Y4yJyxn82oHwOjfnTDpLswpLuGVYzgOF4oSYtx1ppek=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" as="style" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.bbc5f3c90e89f406544101882533abf30bf7171be04f4052c4af7a146ad438a5.css" rel="stylesheet" integrity="sha256-u8XzyQ6J9AZUQQGIJTOr8wv3FxvgT0BSxK96FGrUOKU=" />
 
   
 
@@ -412,7 +412,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -422,18 +423,21 @@ Input JSON Schema
 </td>
 					<td>Yes</td>
 					<td>The sketch whose curves, points, constraints, dimensions and texts take its place.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>file</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>A design file `from` is in (default: this design). default: <code>null</code></td>
+					<td>A design file `from` is in (default: this design).</td>
+					<td>default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>keep_ids</code></td>
 					<td><code>boolean</code></td>
 					<td>No</td>
-					<td>Give the new curves and points the ids they have in `from` (default: new ids, so nothing that named the old contents finds a new, unrelated curve). Use it to bring an edited copy of the same sketch back, so the features built on its curves still find them. default: <code>false</code></td>
+					<td>Give the new curves and points the ids they have in `from` (default: new ids, so nothing that named the old contents finds a new, unrelated curve). Use it to bring an edited copy of the same sketch back, so the features built on its curves still find them.</td>
+					<td>default: <code>false</code></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
@@ -441,6 +445,7 @@ Input JSON Schema
  | <code>null</code></td>
 					<td>No</td>
 					<td>The sketch to replace (default: the one being edited).</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
@@ -526,7 +531,8 @@ Input JSON Schema
 					<th>Field</th>
 					<th>Type</th>
 					<th>Required here</th>
-					<th>Description / constraints</th>
+					<th>Description</th>
+					<th>Constraints</th>
 			</tr>
 	</thead>
 	<tbody>
@@ -535,60 +541,70 @@ Input JSON Schema
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Its new constraints&rsquo; and dimensions&rsquo; ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>curves</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The sketch&rsquo;s new curves&rsquo; ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
 					<td>The sketch the contents came from.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>ids</code></td>
 					<td><code>object</code></td>
 					<td>Yes</td>
 					<td>Each curve and point id of `from` with the id its copy has in this sketch.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>points</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Its new lone points&rsquo; ids.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch</code></td>
 					<td><code>not specified</code></td>
 					<td>Yes</td>
 					<td>The sketch&rsquo;s solve: `{solved, dof}`.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>sketch_id</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The replaced sketch&rsquo;s feature id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The replaced sketch&rsquo;s feature id.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>file</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
 					<td>The design file it is in, when not this design.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
 					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
 					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
