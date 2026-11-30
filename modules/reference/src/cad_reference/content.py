@@ -1,5 +1,6 @@
 """Build native Markdown documents and small Hugo navigation data from prepared evidence."""
 import json
+import re
 from pathlib import Path
 
 from .history import build_history
@@ -18,6 +19,87 @@ def native_link(relative, file):
     # Source links work in the build branch. Hugo's link hook maps them to static URLs.
     import posixpath
     return posixpath.relpath(file.as_posix(), (Path("content") / relative.parent).as_posix())
+
+
+def source_notes(backend):
+    """Explain native discovery and its relationship to upstream documentation."""
+    heading = ["## Where does this information come from?", ""]
+    limits = [
+        "CAD Reference is an independent, versioned view of native metadata. "
+        "It keeps captured JSON and source provenance, generates readable Markdown, and compares captured releases. "
+        "The original backend is the source of the API, not Forge or an AI-generated specification.",
+        "",
+        "The upstream online documentation may describe a newer release than this reference. "
+        "Use the selected version's capture provenance and recorded upstream commit for reproducible work. "
+        "Metadata and documentation do not establish that a geometry operation works.",
+        "",
+    ]
+    if backend == "solidcraft":
+        return heading + [
+            "The command list and parameter summaries come directly from the released SolidCraft CLI. "
+            "We run `solidcraft-cli commands` and capture the input/output JSON Schemas with `engine.describe` for each command. "
+            "The native registry and typed contracts are independently re-read and compared for equality.",
+            "",
+            "**Find the information in SolidCraft itself:**",
+            "",
+            "- " + link("Official command reference", "https://docs.solidcraft.io/reference/commands.html") + " — generated command catalog and practical guides.",
+            "- " + link("Command engine documentation", "https://docs.solidcraft.io/dev/commands.html") + " — registry and typed contracts.",
+            "- " + link("Official source repository", "https://github.com/tangency-labs/solidcraft") + " — source and release history.",
+            "",
+            "**Read-only lookup example** (with the matching CLI installed):",
+            "",
+            fence("solidcraft-cli --version\nsolidcraft-cli commands", "sh"),
+            "",
+            "Save the following as `describe.json`:",
+            "",
+            fence({"commands": [{"command": "engine.describe", "params": {"command": "solid.box"}}]}),
+            "",
+            fence("solidcraft-cli run describe.json --param-check strict --results", "sh"),
+            "",
+            "A native null input/output schema means that no typed schema is exposed for that field. "
+            "It is not a fabricated schema or a claim that the command is unsupported.",
+            "",
+        ] + limits
+    if backend == "mitcad":
+        return heading + [
+            "The reference comes from the released Mitcad headless MCP server, not from scraping the website. "
+            "We read the native command reference resource, enumerate tools and vocabulary, "
+            "and request each command, query and feature via `model_reference`, following pagination. "
+            "Two independent read-only sessions must return equal data.",
+            "",
+            "**Find the information in Mitcad itself:**",
+            "",
+            "- " + link("Official website", "https://mitcad.org/") + " — product and project entrypoint.",
+            "- " + link("Official MCP documentation", "https://github.com/mitcad/Mitcad/blob/main/docs/mcp.md") + " — reference lookup and server usage.",
+            "- " + link("Official source repository", "https://github.com/mitcad/Mitcad") + " — native model API documentation and releases.",
+            "",
+            "**Read-only lookup example** (start the matching CLI and connect an MCP client):",
+            "",
+            fence("mitcad-cli --version\nmitcad-cli mcp --workspace /tmp", "sh"),
+            "",
+            "Use the native resource `mitcad://reference/commands`, or call the MCP tool "
+            "`model_reference` with these arguments:",
+            "",
+            fence({"command": "add_feature", "extended": True}),
+            "",
+            "For a feature definition, query the feature separately:",
+            "",
+            fence({"feature": "box", "extended": True}),
+            "",
+            "Model commands, queries, feature definitions and MCP transport tools are distinct. "
+            "Native lookup errors are retained as gaps; a feature may have reference text and examples without a standalone schema. "
+            "The scope is the headless server, not the GUI, and examples are not replay-verified.",
+            "",
+        ] + limits
+    raise ValueError(f"Unknown reference backend: {backend}")
+
+
+def upstream_source(backend, commit):
+    """Link only an explicit full upstream SHA recorded in captured provenance."""
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return []
+    repo = {"solidcraft": "tangency-labs/solidcraft", "mitcad": "mitcad/Mitcad"}[backend]
+    return [link("Recorded upstream source (" + commit[:8] + ")", f"https://github.com/{repo}/tree/{commit}"), ""]
 
 
 def schema_history(rows, version, key):
@@ -67,6 +149,11 @@ def solidcraft_content(out, content, item, history):
         write_page(content, doc, key, lines, referenceBackend="solidcraft", referenceVersion=version, referenceCategory=group, referenceKind="command")
     lines = [f"{len(ids)} registered commands.", "", link("Full registry JSON", native_link(relative, prefix / "commands.json")), "",
              link("Source evidence", native_link(relative, prefix / "SOURCE.md")), ""]
+    source = base / "SOURCE.md"
+    if source.is_file():
+        match = re.search(r"^- Upstream commit: `([0-9a-f]{40})`$", source.read_text(encoding="utf-8"), re.MULTILINE)
+        if match:
+            lines.extend(upstream_source("solidcraft", match.group(1)))
     if "describe" in item:
         coverage = item["describe"]
         lines.extend([f'{coverage["input_schema_count"]} input and {coverage["output_schema_count"]} output schemas.',
@@ -110,6 +197,7 @@ def mitcad_content(out, content, item):
              link("Original command reference", native_link(relative, prefix / "reference.md")), "",
              link("Capture provenance", native_link(relative, prefix / "SOURCE.json")), "",
              link("Upstream license", native_link(relative, prefix / "LICENSE")), ""]
+    lines.extend(upstream_source("mitcad", manifest.get("upstream_commit")))
     if "native_compared_to" in item:
         old = item["native_compared_to"]
         lines.extend([f"**Native changes from {old}**", "",
@@ -174,7 +262,7 @@ def generate_content(out):
             releases.append(version)
         navigation[backend] = {"versions": releases, "categories": categories}
         write_page(content, Path(backend) / "_index.md", title(backend),
-                   release_overview(backend, versions, categories), referenceKind="overview")
+                   release_overview(backend, versions, categories) + source_notes(backend), referenceKind="overview")
         home.extend(["## " + link(title(backend), f"{backend}/_index.md"), "",
                      *release_overview(backend, versions, categories, prefix=f"{backend}/")])
     write_page(content, Path("_index.md"), "CAD reference", home, referenceKind="overview")
