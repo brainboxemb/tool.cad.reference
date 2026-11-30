@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Creates or changes a sheet-metal body's Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {\"command\": \"set_flat_pattern\"}.",
+  "examples": [
+    {
+      "body": "F3.b0",
+      "cmd": "set_flat_pattern",
+      "reference_side": "front",
+      "stationary": {
+        "feature": "F3",
+        "slot": 0
+      }
+    }
+  ],
+  "properties": {
+    "body": {
+      "description": "The sheet-metal body (its uid, F2.b0)",
+      "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "set_flat_pattern"
+    },
+    "reference_side": {
+      "default": "front",
+      "description": "The material side the drawing looks at; back mirrors it",
+      "enum": [
+        "front",
+        "back"
+      ],
+      "type": "string"
+    },
+    "shown": {
+      "description": "The view shows the developed solid in place of the body",
+      "type": "boolean"
+    },
+    "stationary": {
+      "description": "The panel that stays fixed and gives the 2D frame (as the sheet query names panels)",
+      "properties": {
+        "feature": {
+          "description": "The sheet feature (F3)",
+          "type": "string"
+        },
+        "slot": {
+          "description": "The panel's number in it",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "feature",
+        "slot"
+      ],
+      "type": "object"
+    },
+    "x_axis": {
+      "additionalProperties": false,
+      "description": "The 2D x axis: the fixed panel's own material x axis",
+      "properties": {
+        "type": {
+          "const": "panel_x"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "body"
+  ],
+  "title": "set_flat_pattern",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

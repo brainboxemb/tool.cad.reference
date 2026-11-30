@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets a component's design policy: a preset first, then settings changed (the others stay). Result: component, policy. Its reference: model_reference {\"command\": \"set_policy\"}.",
+  "examples": [
+    {
+      "cmd": "set_policy",
+      "preset": "part"
+    },
+    {
+      "cmd": "set_policy",
+      "component": "C0",
+      "policy": {
+        "components": true,
+        "reference_others": false
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_policy"
+    },
+    "component": {
+      "description": "The component: its uid (C2; C0 the root) or name",
+      "type": "string"
+    },
+    "policy": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "description": "Settings to change, each true or false: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others",
+      "type": "object"
+    },
+    "preset": {
+      "description": "A preset applied first (defaults is hybrid)",
+      "enum": [
+        "hybrid",
+        "defaults",
+        "part",
+        "assembly"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "set_policy",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

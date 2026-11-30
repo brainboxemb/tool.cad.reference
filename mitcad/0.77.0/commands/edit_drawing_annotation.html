@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>edit_drawing_annotation – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Weld symbols on drawing views
+Schema-only JSON Native command JSON Schema Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {“command”: “edit_drawing_annotation”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints annotation integer Yes The annotation by its id cmd &#34;edit_drawing_annotation&#34; Yes drawing string Yes The drawing: its id (D1) or name along string No A linear dimension’s direction enum: [&#34;horizontal&#34;, &#34;vertical&#34;, &#34;aligned&#34;] at array of (number) No Its dimension line or text through this point; a text note’s new place: [x, y] in sheet mm minItems: 2; maxItems: 2 finish object | null No A surface finish symbol; null removes it format object No What of its value’s format changes (model_reference {“section”: “Annotations on drawing views”}) frame object No A feature control frame (model_reference {“section”: “Annotations on drawing views”}) height number | null No Its letters’ height, mm (null: the drawing’s); null sets it back to its default letter string No A datum label’s letter line_offset number | null No Its dimension line’s offset, mm; null sets it back to its default move array of (number) No Its line or text moved by this (a drag): [x, y] in sheet mm minItems: 2; maxItems: 2 pattern string No A line’s or an arc’s pattern enum: [&#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34;] pen string No A line’s or an arc’s pen by its older name enum: [&#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;, &#34;hidden&#34;, &#34;chain&#34;] picks array of (object | array) No What it is attached to: picks of model topology seen in the view ({“body”, “occurrence”, “edge” or “face”, “point”: start|end|center, …}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found points array of (array of (number)) No A line’s or an arc’s points, as when it was added slide array of (number) No A datum label’s triangle or a frame’s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm minItems: 2; maxItems: 2 table object No A hole table’s or a parts list’s settings (model_reference {“section”: “Tables on drawing views”}) terminator string | null No A datum label’s terminator; null: by its pick enum: [&#34;triangle&#34;, &#34;dot&#34;, null] text string No Its words text_offset array | null No Its text’s offset [x, y], mm; null sets it back tolerance object | null No Its tolerance; null removes it (model_reference {“section”: “Annotations on drawing views”}) weld object No A weld symbol’s welds, sizes and tail as a whole (model_reference {“section”: “Weld symbols on drawing views”}) width string No A line’s or an arc’s width enum: [&#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;] Structure: at Array item — number Structure: move Array item — number Structure: picks Array item — object \| array Structure: points Array item — array of (number): minItems: 2; maxItems: 2 Array item — number Structure: slide Array item — number Structure: text_offset Array item — number Upstream examples (not replay-verified) [ { &#34;annotation&#34;: 3, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 5, 0 ] }, { &#34;annotation&#34;: 4, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;height&#34;: null, &#34;text&#34;: &#34;2x&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_annotation\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;annotation&#34;: 3, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 5, 0 ] }, { &#34;annotation&#34;: 4, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;height&#34;: null, &#34;text&#34;: &#34;2x&#34; } ], &#34;properties&#34;: { &#34;along&#34;: { &#34;description&#34;: &#34;A linear dimension&#39;s direction&#34;, &#34;enum&#34;: [ &#34;horizontal&#34;, &#34;vertical&#34;, &#34;aligned&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;annotation&#34;: { &#34;description&#34;: &#34;The annotation by its id&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Its dimension line or text through this point; a text note&#39;s new place: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_drawing_annotation&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;finish&#34;: { &#34;description&#34;: &#34;A surface finish symbol; null removes it&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;format&#34;: { &#34;description&#34;: &#34;What of its value&#39;s format changes (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;frame&#34;: { &#34;description&#34;: &#34;A feature control frame (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its letters&#39; height, mm (null: the drawing&#39;s); null sets it back to its default&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;letter&#34;: { &#34;description&#34;: &#34;A datum label&#39;s letter&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;line_offset&#34;: { &#34;description&#34;: &#34;Its dimension line&#39;s offset, mm; null sets it back to its default&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;move&#34;: { &#34;description&#34;: &#34;Its line or text moved by this (a drag): [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;pattern&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s pattern&#34;, &#34;enum&#34;: [ &#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;pen&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s pen by its older name&#34;, &#34;enum&#34;: [ &#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;, &#34;hidden&#34;, &#34;chain&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;picks&#34;: { &#34;description&#34;: &#34;What it is attached to: picks of model topology seen in the view ({\&#34;body\&#34;, \&#34;occurrence\&#34;, \&#34;edge\&#34; or \&#34;face\&#34;, \&#34;point\&#34;: start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;object&#34;, &#34;array&#34; ] }, &#34;type&#34;: &#34;array&#34; }, &#34;points&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s points, as when it was added&#34;, &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;slide&#34;: { &#34;description&#34;: &#34;A datum label&#39;s triangle or a frame&#39;s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;table&#34;: { &#34;description&#34;: &#34;A hole table&#39;s or a parts list&#39;s settings (model_reference {\&#34;section\&#34;: \&#34;Tables on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;terminator&#34;: { &#34;description&#34;: &#34;A datum label&#39;s terminator; null: by its pick&#34;, &#34;enum&#34;: [ &#34;triangle&#34;, &#34;dot&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;text&#34;: { &#34;description&#34;: &#34;Its words&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text_offset&#34;: { &#34;description&#34;: &#34;Its text&#39;s offset [x, y], mm; null sets it back&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;tolerance&#34;: { &#34;description&#34;: &#34;Its tolerance; null removes it (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;weld&#34;: { &#34;description&#34;: &#34;A weld symbol&#39;s welds, sizes and tail as a whole (model_reference {\&#34;section\&#34;: \&#34;Weld symbols on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;width&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s width&#34;, &#34;enum&#34;: [ &#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;annotation&#34; ], &#34;title&#34;: &#34;edit_drawing_annotation&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.77.0/commands/edit_drawing_annotation.html" itemprop="url" />
+
+<meta property="og:title" content="edit_drawing_annotation">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Weld symbols on drawing views
+Schema-only JSON
+
+Native command JSON Schema
+    Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_drawing_annotation&rdquo;}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description
+					Constraints
+			
+	
+	
+			
+					annotation
+					integer
+					Yes
+					The annotation by its id
+					
+			
+			
+					cmd
+					&quot;edit_drawing_annotation&quot;
+					Yes
+					
+					
+			
+			
+					drawing
+					string
+					Yes
+					The drawing: its id (D1) or name
+					
+			
+			
+					along
+					string
+					No
+					A linear dimension&rsquo;s direction
+					enum: [&quot;horizontal&quot;, &quot;vertical&quot;, &quot;aligned&quot;]
+			
+			
+					at
+					array of (number)
+					No
+					Its dimension line or text through this point; a text note&rsquo;s new place: [x, y] in sheet mm
+					minItems: 2; maxItems: 2
+			
+			
+					finish
+					object | null
+					No
+					A surface finish symbol; null removes it
+					
+			
+			
+					format
+					object
+					No
+					What of its value&rsquo;s format changes (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})
+					
+			
+			
+					frame
+					object
+					No
+					A feature control frame (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})
+					
+			
+			
+					height
+					number | null
+					No
+					Its letters&rsquo; height, mm (null: the drawing&rsquo;s); null sets it back to its default
+					
+			
+			
+					letter
+					string
+					No
+					A datum label&rsquo;s letter
+					
+			
+			
+					line_offset
+					number | null
+					No
+					Its dimension line&rsquo;s offset, mm; null sets it back to its default
+					
+			
+			
+					move
+					array of (number)
+					No
+					Its line or text moved by this (a drag): [x, y] in sheet mm
+					minItems: 2; maxItems: 2
+			
+			
+					pattern
+					string
+					No
+					A line&rsquo;s or an arc&rsquo;s pattern
+					enum: [&quot;continuous&quot;, &quot;dashed&quot;, &quot;chain&quot;, &quot;phantom&quot;]
+			
+			
+					pen
+					string
+					No
+					A line&rsquo;s or an arc&rsquo;s pen by its older name
+					enum: [&quot;thin&quot;, &quot;thick&quot;, &quot;extra_thick&quot;, &quot;hidden&quot;, &quot;chain&quot;]
+			
+			
+					picks
+					array of (object | array)
+					No
+					What it is attached to: picks of model topology seen in the view ({&ldquo;body&rdquo;, &ldquo;occurrence&rdquo;, &ldquo;edge&rdquo; or &ldquo;face&rdquo;, &ldquo;point&rdquo;: start|end|center, &hellip;}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found
+					
+			
+			
+					points
+					array of (array of (number))
+					No
+					A line&rsquo;s or an arc&rsquo;s points, as when it was added
+					
+			
+			
+					slide
+					array of (number)
+					No
+					A datum label&rsquo;s triangle or a frame&rsquo;s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm
+					minItems: 2; maxItems: 2
+			
+			
+					table
+					object
+					No
+					A hole table&rsquo;s or a parts list&rsquo;s settings (model_reference {&ldquo;section&rdquo;: &ldquo;Tables on drawing views&rdquo;})
+					
+			
+			
+					terminator
+					string | null
+					No
+					A datum label&rsquo;s terminator; null: by its pick
+					enum: [&quot;triangle&quot;, &quot;dot&quot;, null]
+			
+			
+					text
+					string
+					No
+					Its words
+					
+			
+			
+					text_offset
+					array | null
+					No
+					Its text&rsquo;s offset [x, y], mm; null sets it back
+					
+			
+			
+					tolerance
+					object | null
+					No
+					Its tolerance; null removes it (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})
+					
+			
+			
+					weld
+					object
+					No
+					A weld symbol&rsquo;s welds, sizes and tail as a whole (model_reference {&ldquo;section&rdquo;: &ldquo;Weld symbols on drawing views&rdquo;})
+					
+			
+			
+					width
+					string
+					No
+					A line&rsquo;s or an arc&rsquo;s width
+					enum: [&quot;thin&quot;, &quot;thick&quot;, &quot;extra_thick&quot;]
+			
+	
+
+Structure: at
+    
+Array item — number
+
+Structure: move
+    
+Array item — number
+
+Structure: picks
+    
+Array item — object \| array
+
+Structure: points
+    
+Array item — array of (number): minItems: 2; maxItems: 2
+
+Array item — number
+
+
+
+Structure: slide
+    
+Array item — number
+
+Structure: text_offset
+    
+Array item — number
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;annotation&#34;: 3,
+    &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;,
+    &#34;drawing&#34;: &#34;D1&#34;,
+    &#34;move&#34;: [
+      5,
+      0
+    ]
+  },
+  {
+    &#34;annotation&#34;: 4,
+    &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;,
+    &#34;drawing&#34;: &#34;D1&#34;,
+    &#34;height&#34;: null,
+    &#34;text&#34;: &#34;2x&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_annotation\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;annotation&#34;: 3,
+      &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;,
+      &#34;drawing&#34;: &#34;D1&#34;,
+      &#34;move&#34;: [
+        5,
+        0
+      ]
+    },
+    {
+      &#34;annotation&#34;: 4,
+      &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;,
+      &#34;drawing&#34;: &#34;D1&#34;,
+      &#34;height&#34;: null,
+      &#34;text&#34;: &#34;2x&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;along&#34;: {
+      &#34;description&#34;: &#34;A linear dimension&#39;s direction&#34;,
+      &#34;enum&#34;: [
+        &#34;horizontal&#34;,
+        &#34;vertical&#34;,
+        &#34;aligned&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;annotation&#34;: {
+      &#34;description&#34;: &#34;The annotation by its id&#34;,
+      &#34;type&#34;: &#34;integer&#34;
+    },
+    &#34;at&#34;: {
+      &#34;description&#34;: &#34;Its dimension line or text through this point; a text note&#39;s new place: [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;edit_drawing_annotation&#34;
+    },
+    &#34;drawing&#34;: {
+      &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;finish&#34;: {
+      &#34;description&#34;: &#34;A surface finish symbol; null removes it&#34;,
+      &#34;type&#34;: [
+        &#34;object&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;format&#34;: {
+      &#34;description&#34;: &#34;What of its value&#39;s format changes (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;frame&#34;: {
+      &#34;description&#34;: &#34;A feature control frame (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;height&#34;: {
+      &#34;description&#34;: &#34;Its letters&#39; height, mm (null: the drawing&#39;s); null sets it back to its default&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;letter&#34;: {
+      &#34;description&#34;: &#34;A datum label&#39;s letter&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;line_offset&#34;: {
+      &#34;description&#34;: &#34;Its dimension line&#39;s offset, mm; null sets it back to its default&#34;,
+      &#34;type&#34;: [
+        &#34;number&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;move&#34;: {
+      &#34;description&#34;: &#34;Its line or text moved by this (a drag): [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;pattern&#34;: {
+      &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s pattern&#34;,
+      &#34;enum&#34;: [
+        &#34;continuous&#34;,
+        &#34;dashed&#34;,
+        &#34;chain&#34;,
+        &#34;phantom&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;pen&#34;: {
+      &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s pen by its older name&#34;,
+      &#34;enum&#34;: [
+        &#34;thin&#34;,
+        &#34;thick&#34;,
+        &#34;extra_thick&#34;,
+        &#34;hidden&#34;,
+        &#34;chain&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;picks&#34;: {
+      &#34;description&#34;: &#34;What it is attached to: picks of model topology seen in the view ({\&#34;body\&#34;, \&#34;occurrence\&#34;, \&#34;edge\&#34; or \&#34;face\&#34;, \&#34;point\&#34;: start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: [
+          &#34;object&#34;,
+          &#34;array&#34;
+        ]
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;points&#34;: {
+      &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s points, as when it was added&#34;,
+      &#34;items&#34;: {
+        &#34;items&#34;: {
+          &#34;type&#34;: &#34;number&#34;
+        },
+        &#34;maxItems&#34;: 2,
+        &#34;minItems&#34;: 2,
+        &#34;type&#34;: &#34;array&#34;
+      },
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;slide&#34;: {
+      &#34;description&#34;: &#34;A datum label&#39;s triangle or a frame&#39;s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;table&#34;: {
+      &#34;description&#34;: &#34;A hole table&#39;s or a parts list&#39;s settings (model_reference {\&#34;section\&#34;: \&#34;Tables on drawing views\&#34;})&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;terminator&#34;: {
+      &#34;description&#34;: &#34;A datum label&#39;s terminator; null: by its pick&#34;,
+      &#34;enum&#34;: [
+        &#34;triangle&#34;,
+        &#34;dot&#34;,
+        null
+      ],
+      &#34;type&#34;: [
+        &#34;string&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;text&#34;: {
+      &#34;description&#34;: &#34;Its words&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;text_offset&#34;: {
+      &#34;description&#34;: &#34;Its text&#39;s offset [x, y], mm; null sets it back&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;type&#34;: [
+        &#34;array&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;tolerance&#34;: {
+      &#34;description&#34;: &#34;Its tolerance; null removes it (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;,
+      &#34;type&#34;: [
+        &#34;object&#34;,
+        &#34;null&#34;
+      ]
+    },
+    &#34;weld&#34;: {
+      &#34;description&#34;: &#34;A weld symbol&#39;s welds, sizes and tail as a whole (model_reference {\&#34;section\&#34;: \&#34;Weld symbols on drawing views\&#34;})&#34;,
+      &#34;type&#34;: &#34;object&#34;
+    },
+    &#34;width&#34;: {
+      &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s width&#34;,
+      &#34;enum&#34;: [
+        &#34;thin&#34;,
+        &#34;thick&#34;,
+        &#34;extra_thick&#34;
+      ],
+      &#34;type&#34;: &#34;string&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;drawing&#34;,
+    &#34;annotation&#34;
+  ],
+  &#34;title&#34;: &#34;edit_drawing_annotation&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.77.0/commands/edit_drawing_annotation.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="edit_drawing_annotation">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Weld symbols on drawing views
+Schema-only JSON Native command JSON Schema Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {“command”: “edit_drawing_annotation”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints annotation integer Yes The annotation by its id cmd &#34;edit_drawing_annotation&#34; Yes drawing string Yes The drawing: its id (D1) or name along string No A linear dimension’s direction enum: [&#34;horizontal&#34;, &#34;vertical&#34;, &#34;aligned&#34;] at array of (number) No Its dimension line or text through this point; a text note’s new place: [x, y] in sheet mm minItems: 2; maxItems: 2 finish object | null No A surface finish symbol; null removes it format object No What of its value’s format changes (model_reference {“section”: “Annotations on drawing views”}) frame object No A feature control frame (model_reference {“section”: “Annotations on drawing views”}) height number | null No Its letters’ height, mm (null: the drawing’s); null sets it back to its default letter string No A datum label’s letter line_offset number | null No Its dimension line’s offset, mm; null sets it back to its default move array of (number) No Its line or text moved by this (a drag): [x, y] in sheet mm minItems: 2; maxItems: 2 pattern string No A line’s or an arc’s pattern enum: [&#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34;] pen string No A line’s or an arc’s pen by its older name enum: [&#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;, &#34;hidden&#34;, &#34;chain&#34;] picks array of (object | array) No What it is attached to: picks of model topology seen in the view ({“body”, “occurrence”, “edge” or “face”, “point”: start|end|center, …}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found points array of (array of (number)) No A line’s or an arc’s points, as when it was added slide array of (number) No A datum label’s triangle or a frame’s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm minItems: 2; maxItems: 2 table object No A hole table’s or a parts list’s settings (model_reference {“section”: “Tables on drawing views”}) terminator string | null No A datum label’s terminator; null: by its pick enum: [&#34;triangle&#34;, &#34;dot&#34;, null] text string No Its words text_offset array | null No Its text’s offset [x, y], mm; null sets it back tolerance object | null No Its tolerance; null removes it (model_reference {“section”: “Annotations on drawing views”}) weld object No A weld symbol’s welds, sizes and tail as a whole (model_reference {“section”: “Weld symbols on drawing views”}) width string No A line’s or an arc’s width enum: [&#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;] Structure: at Array item — number Structure: move Array item — number Structure: picks Array item — object \| array Structure: points Array item — array of (number): minItems: 2; maxItems: 2 Array item — number Structure: slide Array item — number Structure: text_offset Array item — number Upstream examples (not replay-verified) [ { &#34;annotation&#34;: 3, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 5, 0 ] }, { &#34;annotation&#34;: 4, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;height&#34;: null, &#34;text&#34;: &#34;2x&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_annotation\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;annotation&#34;: 3, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 5, 0 ] }, { &#34;annotation&#34;: 4, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;height&#34;: null, &#34;text&#34;: &#34;2x&#34; } ], &#34;properties&#34;: { &#34;along&#34;: { &#34;description&#34;: &#34;A linear dimension&#39;s direction&#34;, &#34;enum&#34;: [ &#34;horizontal&#34;, &#34;vertical&#34;, &#34;aligned&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;annotation&#34;: { &#34;description&#34;: &#34;The annotation by its id&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Its dimension line or text through this point; a text note&#39;s new place: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_drawing_annotation&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;finish&#34;: { &#34;description&#34;: &#34;A surface finish symbol; null removes it&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;format&#34;: { &#34;description&#34;: &#34;What of its value&#39;s format changes (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;frame&#34;: { &#34;description&#34;: &#34;A feature control frame (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its letters&#39; height, mm (null: the drawing&#39;s); null sets it back to its default&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;letter&#34;: { &#34;description&#34;: &#34;A datum label&#39;s letter&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;line_offset&#34;: { &#34;description&#34;: &#34;Its dimension line&#39;s offset, mm; null sets it back to its default&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;move&#34;: { &#34;description&#34;: &#34;Its line or text moved by this (a drag): [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;pattern&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s pattern&#34;, &#34;enum&#34;: [ &#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;pen&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s pen by its older name&#34;, &#34;enum&#34;: [ &#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;, &#34;hidden&#34;, &#34;chain&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;picks&#34;: { &#34;description&#34;: &#34;What it is attached to: picks of model topology seen in the view ({\&#34;body\&#34;, \&#34;occurrence\&#34;, \&#34;edge\&#34; or \&#34;face\&#34;, \&#34;point\&#34;: start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;object&#34;, &#34;array&#34; ] }, &#34;type&#34;: &#34;array&#34; }, &#34;points&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s points, as when it was added&#34;, &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;slide&#34;: { &#34;description&#34;: &#34;A datum label&#39;s triangle or a frame&#39;s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;table&#34;: { &#34;description&#34;: &#34;A hole table&#39;s or a parts list&#39;s settings (model_reference {\&#34;section\&#34;: \&#34;Tables on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;terminator&#34;: { &#34;description&#34;: &#34;A datum label&#39;s terminator; null: by its pick&#34;, &#34;enum&#34;: [ &#34;triangle&#34;, &#34;dot&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;text&#34;: { &#34;description&#34;: &#34;Its words&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text_offset&#34;: { &#34;description&#34;: &#34;Its text&#39;s offset [x, y], mm; null sets it back&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;tolerance&#34;: { &#34;description&#34;: &#34;Its tolerance; null removes it (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;weld&#34;: { &#34;description&#34;: &#34;A weld symbol&#39;s welds, sizes and tail as a whole (model_reference {\&#34;section\&#34;: \&#34;Weld symbols on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;width&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s width&#34;, &#34;enum&#34;: [ &#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;annotation&#34; ], &#34;title&#34;: &#34;edit_drawing_annotation&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="3472">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="edit_drawing_annotation">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Weld symbols on drawing views
+Schema-only JSON Native command JSON Schema Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {“command”: “edit_drawing_annotation”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints annotation integer Yes The annotation by its id cmd &#34;edit_drawing_annotation&#34; Yes drawing string Yes The drawing: its id (D1) or name along string No A linear dimension’s direction enum: [&#34;horizontal&#34;, &#34;vertical&#34;, &#34;aligned&#34;] at array of (number) No Its dimension line or text through this point; a text note’s new place: [x, y] in sheet mm minItems: 2; maxItems: 2 finish object | null No A surface finish symbol; null removes it format object No What of its value’s format changes (model_reference {“section”: “Annotations on drawing views”}) frame object No A feature control frame (model_reference {“section”: “Annotations on drawing views”}) height number | null No Its letters’ height, mm (null: the drawing’s); null sets it back to its default letter string No A datum label’s letter line_offset number | null No Its dimension line’s offset, mm; null sets it back to its default move array of (number) No Its line or text moved by this (a drag): [x, y] in sheet mm minItems: 2; maxItems: 2 pattern string No A line’s or an arc’s pattern enum: [&#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34;] pen string No A line’s or an arc’s pen by its older name enum: [&#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;, &#34;hidden&#34;, &#34;chain&#34;] picks array of (object | array) No What it is attached to: picks of model topology seen in the view ({“body”, “occurrence”, “edge” or “face”, “point”: start|end|center, …}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found points array of (array of (number)) No A line’s or an arc’s points, as when it was added slide array of (number) No A datum label’s triangle or a frame’s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm minItems: 2; maxItems: 2 table object No A hole table’s or a parts list’s settings (model_reference {“section”: “Tables on drawing views”}) terminator string | null No A datum label’s terminator; null: by its pick enum: [&#34;triangle&#34;, &#34;dot&#34;, null] text string No Its words text_offset array | null No Its text’s offset [x, y], mm; null sets it back tolerance object | null No Its tolerance; null removes it (model_reference {“section”: “Annotations on drawing views”}) weld object No A weld symbol’s welds, sizes and tail as a whole (model_reference {“section”: “Weld symbols on drawing views”}) width string No A line’s or an arc’s width enum: [&#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;] Structure: at Array item — number Structure: move Array item — number Structure: picks Array item — object \| array Structure: points Array item — array of (number): minItems: 2; maxItems: 2 Array item — number Structure: slide Array item — number Structure: text_offset Array item — number Upstream examples (not replay-verified) [ { &#34;annotation&#34;: 3, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 5, 0 ] }, { &#34;annotation&#34;: 4, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;height&#34;: null, &#34;text&#34;: &#34;2x&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_annotation\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;annotation&#34;: 3, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;move&#34;: [ 5, 0 ] }, { &#34;annotation&#34;: 4, &#34;cmd&#34;: &#34;edit_drawing_annotation&#34;, &#34;drawing&#34;: &#34;D1&#34;, &#34;height&#34;: null, &#34;text&#34;: &#34;2x&#34; } ], &#34;properties&#34;: { &#34;along&#34;: { &#34;description&#34;: &#34;A linear dimension&#39;s direction&#34;, &#34;enum&#34;: [ &#34;horizontal&#34;, &#34;vertical&#34;, &#34;aligned&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;annotation&#34;: { &#34;description&#34;: &#34;The annotation by its id&#34;, &#34;type&#34;: &#34;integer&#34; }, &#34;at&#34;: { &#34;description&#34;: &#34;Its dimension line or text through this point; a text note&#39;s new place: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;edit_drawing_annotation&#34; }, &#34;drawing&#34;: { &#34;description&#34;: &#34;The drawing: its id (D1) or name&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;finish&#34;: { &#34;description&#34;: &#34;A surface finish symbol; null removes it&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;format&#34;: { &#34;description&#34;: &#34;What of its value&#39;s format changes (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;frame&#34;: { &#34;description&#34;: &#34;A feature control frame (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;height&#34;: { &#34;description&#34;: &#34;Its letters&#39; height, mm (null: the drawing&#39;s); null sets it back to its default&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;letter&#34;: { &#34;description&#34;: &#34;A datum label&#39;s letter&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;line_offset&#34;: { &#34;description&#34;: &#34;Its dimension line&#39;s offset, mm; null sets it back to its default&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;move&#34;: { &#34;description&#34;: &#34;Its line or text moved by this (a drag): [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;pattern&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s pattern&#34;, &#34;enum&#34;: [ &#34;continuous&#34;, &#34;dashed&#34;, &#34;chain&#34;, &#34;phantom&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;pen&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s pen by its older name&#34;, &#34;enum&#34;: [ &#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34;, &#34;hidden&#34;, &#34;chain&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;picks&#34;: { &#34;description&#34;: &#34;What it is attached to: picks of model topology seen in the view ({\&#34;body\&#34;, \&#34;occurrence\&#34;, \&#34;edge\&#34; or \&#34;face\&#34;, \&#34;point\&#34;: start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found&#34;, &#34;items&#34;: { &#34;type&#34;: [ &#34;object&#34;, &#34;array&#34; ] }, &#34;type&#34;: &#34;array&#34; }, &#34;points&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s points, as when it was added&#34;, &#34;items&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;slide&#34;: { &#34;description&#34;: &#34;A datum label&#39;s triangle or a frame&#39;s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;table&#34;: { &#34;description&#34;: &#34;A hole table&#39;s or a parts list&#39;s settings (model_reference {\&#34;section\&#34;: \&#34;Tables on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;terminator&#34;: { &#34;description&#34;: &#34;A datum label&#39;s terminator; null: by its pick&#34;, &#34;enum&#34;: [ &#34;triangle&#34;, &#34;dot&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;text&#34;: { &#34;description&#34;: &#34;Its words&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;text_offset&#34;: { &#34;description&#34;: &#34;Its text&#39;s offset [x, y], mm; null sets it back&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;type&#34;: [ &#34;array&#34;, &#34;null&#34; ] }, &#34;tolerance&#34;: { &#34;description&#34;: &#34;Its tolerance; null removes it (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;, &#34;type&#34;: [ &#34;object&#34;, &#34;null&#34; ] }, &#34;weld&#34;: { &#34;description&#34;: &#34;A weld symbol&#39;s welds, sizes and tail as a whole (model_reference {\&#34;section\&#34;: \&#34;Weld symbols on drawing views\&#34;})&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;width&#34;: { &#34;description&#34;: &#34;A line&#39;s or an arc&#39;s width&#34;, &#34;enum&#34;: [ &#34;thin&#34;, &#34;thick&#34;, &#34;extra_thick&#34; ], &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;drawing&#34;, &#34;annotation&#34; ], &#34;title&#34;: &#34;edit_drawing_annotation&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.77.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/" aria-current="true">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/#category-commands" aria-current="true"><span>commands</span><small>378</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/#category-queries"><span>queries</span><small>201</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a></nav>
+  <h1>edit_drawing_annotation</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.77.0/commands/edit_drawing_annotation.json">Native JSON</a>
+</p>
+<p>Weld symbols on drawing views</p>
+<p><a href="/tool.cad.reference/mitcad/0.77.0/schemas/edit_drawing_annotation.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_drawing_annotation&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>annotation</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The annotation by its id</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;edit_drawing_annotation&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>drawing</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The drawing: its id (D1) or name</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>along</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A linear dimension&rsquo;s direction</td>
+					<td>enum: <code>[&quot;horizontal&quot;, &quot;vertical&quot;, &quot;aligned&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
+					<td>No</td>
+					<td>Its dimension line or text through this point; a text note&rsquo;s new place: [x, y] in sheet mm</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>finish</code></td>
+					<td><code>object | null</code></td>
+					<td>No</td>
+					<td>A surface finish symbol; null removes it</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>format</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>What of its value&rsquo;s format changes (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A feature control frame (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>height</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>Its letters&rsquo; height, mm (null: the drawing&rsquo;s); null sets it back to its default</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>letter</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A datum label&rsquo;s letter</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>line_offset</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>Its dimension line&rsquo;s offset, mm; null sets it back to its default</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>move</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
+					<td>No</td>
+					<td>Its line or text moved by this (a drag): [x, y] in sheet mm</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>pattern</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A line&rsquo;s or an arc&rsquo;s pattern</td>
+					<td>enum: <code>[&quot;continuous&quot;, &quot;dashed&quot;, &quot;chain&quot;, &quot;phantom&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>pen</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A line&rsquo;s or an arc&rsquo;s pen by its older name</td>
+					<td>enum: <code>[&quot;thin&quot;, &quot;thick&quot;, &quot;extra_thick&quot;, &quot;hidden&quot;, &quot;chain&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>picks</code></td>
+					<td><code>array</code> of (<code>object | array</code>)</td>
+					<td>No</td>
+					<td>What it is attached to: picks of model topology seen in the view ({&ldquo;body&rdquo;, &ldquo;occurrence&rdquo;, &ldquo;edge&rdquo; or &ldquo;face&rdquo;, &ldquo;point&rdquo;: start|end|center, &hellip;}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>points</code></td>
+					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
+					<td>No</td>
+					<td>A line&rsquo;s or an arc&rsquo;s points, as when it was added</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>slide</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
+					<td>No</td>
+					<td>A datum label&rsquo;s triangle or a frame&rsquo;s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>table</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A hole table&rsquo;s or a parts list&rsquo;s settings (model_reference {&ldquo;section&rdquo;: &ldquo;Tables on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>terminator</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>A datum label&rsquo;s terminator; null: by its pick</td>
+					<td>enum: <code>[&quot;triangle&quot;, &quot;dot&quot;, null]</code></td>
+			</tr>
+			<tr>
+					<td><code>text</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its words</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>text_offset</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>Its text&rsquo;s offset [x, y], mm; null sets it back</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>tolerance</code></td>
+					<td><code>object | null</code></td>
+					<td>No</td>
+					<td>Its tolerance; null removes it (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>weld</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A weld symbol&rsquo;s welds, sizes and tail as a whole (model_reference {&ldquo;section&rdquo;: &ldquo;Weld symbols on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>width</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A line&rsquo;s or an arc&rsquo;s width</td>
+					<td>enum: <code>[&quot;thin&quot;, &quot;thick&quot;, &quot;extra_thick&quot;]</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-move">Structure: <code>move</code><span class="hx:absolute hx:-mt-20" id="structure-move"></span>
+    <a href="#structure-move" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-picks">Structure: <code>picks</code><span class="hx:absolute hx:-mt-20" id="structure-picks"></span>
+    <a href="#structure-picks" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object \| array</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-points">Structure: <code>points</code><span class="hx:absolute hx:-mt-20" id="structure-points"></span>
+    <a href="#structure-points" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>array</code> of (<code>number</code>): minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-slide">Structure: <code>slide</code><span class="hx:absolute hx:-mt-20" id="structure-slide"></span>
+    <a href="#structure-slide" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-text_offset">Structure: <code>text_offset</code><span class="hx:absolute hx:-mt-20" id="structure-text_offset"></span>
+    <a href="#structure-text_offset" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;annotation&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;move&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">5</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;annotation&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;2x&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_drawing_annotation\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;annotation&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;move&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">5</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;annotation&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;2x&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;along&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A linear dimension&#39;s direction&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;horizontal&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;vertical&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;aligned&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;annotation&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The annotation by its id&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its dimension line or text through this point; a text note&#39;s new place: [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_annotation&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The drawing: its id (D1) or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finish&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A surface finish symbol; null removes it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What of its value&#39;s format changes (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A feature control frame (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its letters&#39; height, mm (null: the drawing&#39;s); null sets it back to its default&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;letter&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A datum label&#39;s letter&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;line_offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its dimension line&#39;s offset, mm; null sets it back to its default&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;move&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its line or text moved by this (a drag): [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pattern&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line&#39;s or an arc&#39;s pattern&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;continuous&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dashed&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;chain&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;phantom&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pen&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line&#39;s or an arc&#39;s pen by its older name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thick&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;extra_thick&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;hidden&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;chain&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;picks&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What it is attached to: picks of model topology seen in the view ({\&#34;body\&#34;, \&#34;occurrence\&#34;, \&#34;edge\&#34; or \&#34;face\&#34;, \&#34;point\&#34;: start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;points&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line&#39;s or an arc&#39;s points, as when it was added&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;slide&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A datum label&#39;s triangle or a frame&#39;s arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;table&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A hole table&#39;s or a parts list&#39;s settings (model_reference {\&#34;section\&#34;: \&#34;Tables on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;terminator&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A datum label&#39;s terminator; null: by its pick&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;triangle&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dot&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its words&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text_offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its text&#39;s offset [x, y], mm; null sets it back&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its tolerance; null removes it (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;weld&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A weld symbol&#39;s welds, sizes and tail as a whole (model_reference {\&#34;section\&#34;: \&#34;Weld symbols on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;width&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line&#39;s or an arc&#39;s width&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thick&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;extra_thick&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;drawing&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;annotation&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;edit_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Weld symbols on drawing views</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_drawing_annotation</code></td>
+					<td><code>weld</code> (the whole symbol: what is not given goes), <code>move</code>, <code>at</code>, <code>picks</code>, <code>height</code></td>
+					<td><code>Edit weld symbol 3 of Drawing1</code>, <code>Move weld symbol 3 of Drawing1</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Annotations on drawing views</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_drawing_annotation</code></td>
+					<td><code>drawing</code>, <code>annotation</code>, and what changes: <code>move</code> (<code>[dx, dy]</code>, a drag on the sheet), <code>slide</code> (<code>[dx, dy]</code>, a drag of a datum label&rsquo;s triangle or a frame&rsquo;s arrow: its tip slides along its pick, below; mitcad#1295), <code>at</code>, <code>picks</code> (drawn afresh), <code>along</code>, <code>format</code> (the fields that change; <code>null</code> back to the default), <code>tolerance</code> (<code>null</code>: none), <code>text</code>, <code>letter</code>, <code>frame</code>, <code>finish</code>, <code>weld</code>, <code>line_offset</code>, <code>text_offset</code> (<code>null</code>: the default); a text note&rsquo;s <code>text</code>, <code>at</code>, <code>move</code>, <code>height</code></td>
+					<td>undo step <code>Move dimension 3 of Drawing1</code> (a move alone) or <code>Edit dimension 3 of Drawing1</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="dimension-spacing">Dimension spacing<span class="hx:absolute hx:-mt-20" id="dimension-spacing"></span>
+    <a href="#dimension-spacing" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>drawing_snap</code></td>
+					<td><code>command</code>: an <code>add_drawing_annotation</code> with its <code>at</code>, or an <code>edit_drawing_annotation</code> with its <code>move</code>; <code>free</code> (false): placed as given, only the result&rsquo;s description</td>
+					<td><code>at</code> (a new one) or <code>move</code> (a drag): the snapped place, or the one given; <code>snapped</code>; <code>line_offset</code> and <code>text_offset</code> that place gives; <code>family</code> and <code>beyond</code> (its distance as its family measures it, when it has one); when snapped <code>spacing</code>, <code>multiple</code> and <code>from</code> (the dimension the spacing came from). A note&rsquo;s, a datum label&rsquo;s or a frame&rsquo;s drag (<em>Leader angles</em>, below): <code>move</code>, <code>snapped</code>, <code>text_offset</code>, and when snapped <code>angle</code>. What else is no dimension (a table, a line drawn outside the model; a note&rsquo;s placing click) gets the place given and <code>&quot;snapped&quot;: false</code>. Another command is refused</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Leader angles</strong> (mitcad#1294). A drag of a note&rsquo;s text, a datum
+label&rsquo;s square or a feature control frame (<code>edit_drawing_annotation</code>
+with <code>move</code>) snaps in <code>drawing_snap</code> so that its leader runs at a
+multiple of 45 degrees (0, 45, 90, … 315, counter-clockwise from the
+sheet&rsquo;s x) when it would run within 4 degrees of one, its length kept:
+a note&rsquo;s leader from its arrow to its shoulder, a frame&rsquo;s from its
+arrow to the side of the frame it leaves, a datum&rsquo;s from its triangle&rsquo;s
+apex to the side of its square it meets (<em>Annotations on drawing
+views</em>). <code>free</code>: as dragged. The answer&rsquo;s <code>angle</code> is the snapped one.
+A hole callout&rsquo;s drag also returns <code>preview</code> when the callout can be
+drawn. Its <code>group</code> has the same items as in the drawing&rsquo;s <code>groups</code> and
+its <code>box</code> gives the bounds in sheet millimetres. The group is laid out
+after applying the answer&rsquo;s <code>move</code>, with or without a snap (mitcad#2253).
+The logic is <code>core/model-drawing/src/annotate.rs</code> (<code>leader_line</code>,
+<code>snap_leader</code>, <code>datum_label</code>); tests there (a datum on a horizontal edge
+with its square below left, above, left and right; a frame left, right,
+above and below its arrow; drags near 45, 90 and 180 degrees and ten
+degrees off) and in <code>spacing_tests.rs</code>.</p>
+<h2 data-hextra-search-id="read-only-bom-grouping">Read-only BOM grouping<span class="hx:absolute hx:-mt-20" id="read-only-bom-grouping"></span>
+    <a href="#read-only-bom-grouping" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A drawing parts-list annotation&rsquo;s <code>table.group_identical</code> boolean uses the
+same comparison, defaults to false, and can be supplied to
+<code>add_drawing_annotation</code> or <code>edit_drawing_annotation</code>. It is saved with the
+table as usual, with every source key and placement retaining the grouped
+item number for balloons. Row levels, sorting and shown property columns
+continue to apply.</p>
+<h2 data-hextra-search-id="line-styles-in-drawing-views">Line styles in drawing views<span class="hx:absolute hx:-mt-20" id="line-styles-in-drawing-views"></span>
+    <a href="#line-styles-in-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The long dash double dotted pattern.</strong> Every pattern takes <code>phantom</code>
+now (ISO 128 type 05, the phantom line: 12, 1.5, 0.5, 1.5, 0.5, 1.5 mm),
+the lines and arcs drawn by hand too (<code>add_drawing_annotation</code>,
+<code>edit_drawing_annotation</code>; <em>Drawing defaults, sketches, patterns and
+turned views</em>), written as <code>width</code> and <code>pattern</code> in files. Pens of the
+<code>drawing</code> query: <code>phantom</code>, <code>phantom_thick</code>, <code>phantom_extra_thick</code>.</p>
+<h2 data-hextra-search-id="asme-values-past-a-lines-end-dragged-from-where-they-are">ASME values past a line&rsquo;s end dragged from where they are<span class="hx:absolute hx:-mt-20" id="asme-values-past-a-lines-end-dragged-from-where-they-are"></span>
+    <a href="#asme-values-past-a-lines-end-dragged-from-where-they-are" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Under ASME a linear (or aligned) dimension&rsquo;s value that does not fit
+between the feet of its line is drawn beyond the line&rsquo;s end, past an arrow
+(above). A drag of such a dimension without a <code>text_offset</code>
+(<code>edit_drawing_annotation</code>&rsquo;s <code>move</code>, and the <code>drawing_snap</code> query&rsquo;s
+answer for it) starts from where the value is drawn, as far beyond the end
+as the value&rsquo;s width in its own letters (<code>height</code>, else the drawing&rsquo;s)
+takes it: a drag of nothing leaves the value where it is, and the value
+follows the pointer from there (its <code>text_offset</code> gets the along part
+that keeps it in place, plus the drag&rsquo;s along part). A value that fits,
+a short upright line&rsquo;s elbow and every ISO dimension start their drag as
+before. <code>annotate::moved</code> takes the dimension&rsquo;s words for this (<code>None</code>:
+from the line&rsquo;s middle, as before); the api passes them for linear
+dimensions.</p>
+<p>Code: <code>core/model-drawing/src/annotate.rs</code> (<code>moved</code>, <code>linear_feet</code>,
+<code>asme_drawn_along</code>), <code>core/model-api/src/drawing_annotations.rs</code>
+(<code>value_words</code>, <code>edit_drawing_annotation</code>), <code>drawing_spacing.rs</code>. Tests:
+<code>core/model-drawing/src/annotate_asme_drag_tests.rs</code> (a drag of 0 mm and
+of 5 mm past the end, either end and an aligned line, a value that fits,
+ISO unchanged) and
+<code>core/model-tests/drawing-views/src/asme_leader_tests.rs</code>
+(<code>an_asme_value_past_its_line_s_end_is_dragged_from_where_it_is</code>: the
+<code>drawing</code> query&rsquo;s text at the place the PDF export writes it, before and
+after each drag).</p>
+<h2 data-hextra-search-id="a-drawings-own-hole-callouts">A drawing&rsquo;s own hole callouts<span class="hx:absolute hx:-mt-20" id="a-drawings-own-hole-callouts"></span>
+    <a href="#a-drawings-own-hole-callouts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A drawing annotation of the type <code>hole_callout</code> (<code>add_drawing_annotation</code>
+on a view, as the other leaders) writes a hole&rsquo;s size information on a
+leader note, picked on the view instead of a hole table:</p>
+<ul>
+<li>
+<p><strong>Its arrow</strong> (mitcad#2212): on a circle seen end on its text is kept
+from the hole&rsquo;s centre, as a diameter dimension&rsquo;s is (<code>text_offset</code>:
+the shoulder from the centre, paper mm; stored with
+<code>&quot;text_from_center&quot;: true</code>), and the arrow lands where the line from the
+shoulder to the centre crosses the circle, so the leader always points
+at the centre: placed left of the hole the arrow is on its left, and a
+drag of the text (<code>shift</code>) takes the arrow round the hole; the 45°
+snap of a leader&rsquo;s drag (<code>drawing_snap</code>) turns it about the centre.
+Without <code>at</code> its text goes up and right of the circle&rsquo;s right side. On
+a round face seen from the side the arrow stays at the pick&rsquo;s point
+nearest where it was clicked, its text kept from it. A callout written
+before keeps its text where it was drawn: its <code>text_offset</code> (from where
+its arrow was) is read so when it is drawn, its arrow then pointing at
+the centre, and stored from the centre at its next move;
+<code>edit_drawing_annotation</code>&rsquo;s <code>text_offset</code> is from the centre.</p>
+</li>
+<li>
+<p><strong>Its own texts</strong> are <code>format</code>&rsquo;s <code>before</code>, <code>after</code> and <code>replace</code>, as a
+dimension&rsquo;s (<code>edit_drawing_annotation</code>&rsquo;s <code>format</code>; no <code>decimals</code>,
+<code>prefix</code> or <code>tolerance</code>, no <code>text</code>: refused). <code>before</code> goes in front of
+the first line and <code>after</code> after the last, a space between; a line
+break in either makes a line of its own (the lines of <code>before</code> but its
+last stand above the first line, the lines of <code>after</code> but its first
+below the last). A line break at the end of <code>before</code> puts all its lines
+above the first line (<code>&quot;TYP\n&quot;</code>: <code>TYP</code> on a line of its own), one at
+the start of <code>after</code> all its lines below the last (<code>&quot;\n2 PLACES&quot;</code>;
+mitcad#2212); <code>edit_drawing_annotation</code> keeps such a line break, the
+spaces around it and further empty lines trimmed, and the sheet trims
+each line&rsquo;s spaces and drops empty lines. They are kept while the
+hole&rsquo;s lines change. <code>replace</code> puts the drawing&rsquo;s own text (its lines
+split at line breaks) in place of the hole&rsquo;s lines, <code>before</code> and
+<code>after</code> kept, so that it no longer follows the hole while set; an empty
+one (<code>null</code>) is the hole&rsquo;s lines again.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="annotations-on-drawing-views">Annotations on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Datum labels on an extension line and on a face</strong> (mitcad#1296, ISO
+5459):</p>
+<ul>
+<li><code>terminator</code>: <code>&quot;triangle&quot;</code> or <code>&quot;dot&quot;</code> (a filled dot, 1 mm radius,
+the leader from its middle), given on <code>add_drawing_annotation</code> and
+<code>edit_drawing_annotation</code> (<code>null</code>: back to the default); left out, a
+dot on a face picked face on and a triangle on anything else. Only a
+datum label has one.</li>
+</ul>
+<p><strong>Datum letters</strong> are one set for the model and its drawings: a datum
+label of a drawing takes the first letter that neither the model&rsquo;s nor
+any drawing&rsquo;s datum labels have and no frame refers to (the model&rsquo;s
+<code>next_datum_letter</code>, which counts the drawings&rsquo; too), and a letter in use
+anywhere is refused (<code>datum A exists: DatumA</code>, <code>datum B exists: a datum label of Drawing1</code>), in the model as on a drawing. An edit that keeps an
+annotation&rsquo;s letter is no new claim (a file where two drawings share a
+letter edits as before). A copy of a component (Paste New, Insert
+Component as a copy) gives its drawings&rsquo; datum labels the next free
+letters where theirs are in use in the design, and their frames refer
+to the new letters (mitcad#718). A datum&rsquo;s new letter reaches every frame
+that refers to its old one, in the same undo step (mitcad#745): a model
+datum&rsquo;s (<code>edit_annotation</code> with <code>letter</code>) the model&rsquo;s frames and every
+drawing&rsquo;s, a drawing datum&rsquo;s (<code>edit_drawing_annotation</code> with <code>letter</code>)
+its own drawing&rsquo;s frames, the other drawings&rsquo; and the model&rsquo;s. A frame,
+of the model or of a drawing, warns of a datum no label has only when
+neither the model nor any drawing has that label.</p>
+<h2 data-hextra-search-id="tables-on-drawing-views">Tables on drawing views<span class="hx:absolute hx:-mt-20" id="tables-on-drawing-views"></span>
+    <a href="#tables-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>edit_drawing_annotation</code> takes <code>table</code> with what changes, <code>picks</code> (a
+hole table&rsquo;s origin; <code>[]</code>: none), and <code>move</code> or <code>at</code> (a table&rsquo;s place on
+the sheet: whatever its picks); undo steps <code>Add hole table 5 to Drawing1</code>, <code>Edit parts list 6 of Drawing1</code>, <code>Move balloon 7 of Drawing1</code>.
+A balloon is dragged as a note is: its circle&rsquo;s place is kept from its
+pick (<code>text_offset</code>, 12, 10 mm when left out), so it moves with its
+component.</p>
+<h2 data-hextra-search-id="drawing-defaults-sketches-patterns-and-turned-views">Drawing defaults, sketches, patterns and turned views<span class="hx:absolute hx:-mt-20" id="drawing-defaults-sketches-patterns-and-turned-views"></span>
+    <a href="#drawing-defaults-sketches-patterns-and-turned-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The drawing&rsquo;s decimals and letters.</strong> <code>add_drawing</code> and
+<code>edit_drawing</code> take <code>decimals</code> (0 to 6) and <code>text_height</code> (paper mm,
+more than 0 and at most 100); <code>edit_drawing</code> takes <code>null</code> for none (undo
+step <code>Edit Drawing1</code>; <code>Rename Drawing1</code> for a name alone). They are what
+every dimension and annotation of the drawing takes unless it has its
+own: a dimension&rsquo;s value its <code>format</code>&rsquo;s <code>decimals</code> (else the drawing&rsquo;s,
+else as many as it needs, up to three), and the retrieved sketch
+dimensions the drawing&rsquo;s; an annotation&rsquo;s letters (dimensions, leaders,
+datum labels, frames, finish symbols, balloons, tables, whose cells and
+rows grow with them) its own <code>height</code>, else the drawing&rsquo;s, else 3.5 mm;
+a text note&rsquo;s and a text&rsquo;s likewise. <code>add_drawing_annotation</code> and
+<code>edit_drawing_annotation</code> take <code>height</code> for every annotation now
+(<code>null</code>: the drawing&rsquo;s again; before, a text note&rsquo;s only). The
+<code>drawing</code> query gives the drawing&rsquo;s <code>decimals</code> and <code>text_height</code> (null
+when none). File: the drawing&rsquo;s <code>defaults</code> (<code>decimals</code>, <code>text_height</code>),
+an annotation&rsquo;s <code>height</code>; left out when none.</p>
+<p><strong>Lines, arcs and texts outside the model.</strong> <code>add_drawing_annotation</code>
+takes <code>&quot;type&quot;: &quot;line&quot;</code> (<code>points</code>: its two ends), <code>&quot;arc&quot;</code> (<code>points</code>: its
+centre, its start and its end, counter-clockwise from the start; an end
+the way the start lies makes a whole circle) and <code>&quot;text&quot;</code> with a <code>view</code>
+(<code>at</code>, <code>text</code>, <code>height</code>), each with <code>pen</code> (<code>thin</code> (default), <code>thick</code>,
+<code>extra_thick</code> (0.7 mm, ISO 128&rsquo;s extra wide line, mitcad#1402), <code>hidden</code>,
+<code>chain</code>; not a text&rsquo;s) and, instead of a view, a <code>sheet</code> (0):
+points are sheet millimetres. On the sheet they are kept in sheet
+millimetres (a text on the sheet is a text note); in a view in its
+coordinates (model millimetres in the view&rsquo;s plane), so that they move,
+scale and turn with the view; they pick nothing of the model and follow
+nothing else. Their ids are the drawing&rsquo;s annotation ids:
+<code>edit_drawing_annotation</code> takes <code>points</code> (as when added), <code>pen</code>, <code>text</code>,
+<code>height</code>, <code>at</code> (a text&rsquo;s place) and <code>move</code> (a drag on the sheet), undo
+steps <code>Add line 4 to Drawing1</code>, <code>Move arc 5 of Drawing1</code>, <code>Edit text 6 of Drawing1</code>; <code>delete_drawing_annotation</code> deletes them, and a view&rsquo;s
+deletion takes its own along. The <code>drawing</code> query lists them among the
+sheet&rsquo;s <code>annotations</code> in their file form (<code>type</code>, <code>id</code>, <code>from</code> and <code>to</code>;
+<code>center</code>, <code>radius</code>, <code>start</code>, <code>end</code> in radians; <code>text</code>, <code>at</code>, <code>height</code>;
+<code>pen</code>) with <code>view</code> (null on the sheet), <code>label</code> (a text&rsquo;s lines joined by
+<code>/</code>, else <code>line</code> or <code>arc</code>) and <code>box</code>; a view lists their ids under
+<code>sketch</code>. Group: <code>sketch</code> (<code>A&lt;id&gt;</code>). Files: a sheet&rsquo;s and a view&rsquo;s
+<code>sketch</code>, left out when empty. Refused: other annotations&rsquo; fields on
+them, a line of no length, an arc of no size or turning backwards, a
+text without its text or place, a pen for a text, <code>points</code> or <code>pen</code> for
+other annotations, a text in a sheet&rsquo;s <code>sketch</code> in a file.</p>
+<p><strong>A drawn line&rsquo;s width and pattern (mitcad#1447).</strong> A line&rsquo;s or an arc&rsquo;s
+pen is a <code>width</code> (<code>thin</code> (default, 0.18 mm), <code>thick</code> (0.35 mm),
+<code>extra_thick</code> (0.7 mm)) and a <code>pattern</code> (<code>continuous</code> (default),
+<code>dashed</code> (3 mm dashes, 1 mm gaps), <code>chain</code> (long dash dotted, 12, 1.5,
+0.5, 1.5 mm)), any width with any pattern; the dashes are the same at
+every width. <code>add_drawing_annotation</code> and <code>edit_drawing_annotation</code> take
+both (an edit changes the one given and keeps the other), and still take
+<code>pen</code>: <code>thin</code>, <code>thick</code> and <code>extra_thick</code> are that width and continuous,
+<code>hidden</code> thin and dashed, <code>chain</code> thin and chain; given with <code>width</code> or
+<code>pattern</code>, <code>pen</code> sets both first and those change their part. Refused
+where <code>pen</code> is (a text, other annotations: &ldquo;no points or pen&rdquo;), and an
+unknown width or pattern. The <code>drawing</code> query gives every line and arc
+its <code>width</code> and <code>pattern</code> beside its file form. Files: a pen one of the
+five names says exactly is written as before, as <code>pen</code> (left out when
+thin and continuous), so that a file of those pens is the same as before
+and older versions read it; the four other combinations are written as
+<code>width</code> and <code>pattern</code> (older versions do not read a file that has one). Old files'
+<code>pen</code> is read as above: nothing an existing drawing draws changes. The
+sheet draws a combination with its width&rsquo;s line width and its pattern&rsquo;s
+dashes (the drawing query&rsquo;s pens <code>thin</code>, <code>thick</code>, <code>extra_thick</code>,
+<code>hidden</code>, <code>chain</code> as before, and <code>dashed_thick</code>, <code>dashed_extra_thick</code>,
+<code>chain_thick</code>, <code>chain_extra_thick</code>), and so do the PDF and SVG files; DXF
+and DWG put each new combination on a layer of its own (<code>HIDDEN_THICK</code>,
+<code>HIDDEN_EXTRA_THICK</code>, <code>SECTION_LINE_THICK</code>, <code>SECTION_LINE_EXTRA_THICK</code>;
+<code>export_drawing</code>&rsquo;s layers). Model edges, hatching, section lines and the frame keep their
+fixed pens.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>boss – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Plastic part features &gt; boss
+Native reference text boss {&#34;type&#34;: &#34;boss&#34;, &#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:top&#34;, &#34;point&#34;: [30, 30, 3], &#34;diameter&#34;: 10, &#34;height&#34;: 12, &#34;hole_diameter&#34;: 4, &#34;hole_depth&#34;: 10, &#34;draft_angle&#34;: &#34;1 deg&#34;, &#34;fillet&#34;: 1, &#34;ribs&#34;: 4, &#34;rib_thickness&#34;: 1.5, &#34;rib_length&#34;: 6, &#34;rib_offset&#34;: 2, &#34;rule&#34;: &#34;F2&#34;} {&#34;type&#34;: &#34;boss&#34;, &#34;body&#34;: &#34;F50.b0&#34;, &#34;face&#34;: &#34;F51:offset(F50:bottom)&#34;, &#34;point&#34;: [1830, 30, 2], &#34;diameter&#34;: 10, &#34;height&#34;: 12, &#34;hole_diameter&#34;: 4, &#34;hole_draft_angle&#34;: &#34;1 deg&#34;, &#34;ribs&#34;: 3, &#34;rib_thickness&#34;: 1.5, &#34;rib_angle&#34;: &#34;30 deg&#34;, &#34;rib_draft&#34;: true, &#34;rib_ends&#34;: [{&#34;end&#34;: &#34;wall&#34;}, {&#34;end&#34;: &#34;wall&#34;, &#34;short&#34;: 3}], &#34;rule&#34;: &#34;F2&#34;} A round post diameter across at the face, height high, narrowing by its draft (default the rule’s, else none). ribs (0 to 64, rounded; a count in a length slot, as pattern quantities) stand round it from half its radius out to rib_length past its wall (default its radius), rib_thickness thick (default 0.3 times its radius), their tops rib_offset below its top; the first along the direction × X (× Y for a direction near X: &#43;Y on a face facing up). fillet rounds the root where the post meets the face (the post’s wall only). The hole of hole_diameter runs hole_depth down from the top (default: to the face), straight. Faces: the post side(c1) and its top end(r{c1}), rib k’s sides side(c&lt;10&#43;4k&gt;…), the hole’s wall side(c2) and its bottom start(r{c2}), the root’s rounds fillet(&lt;edge&gt;). Refused: a draft that closes the post before its top, a hole not inside the top. A boss cannot be patterned or mirrored (its hole cuts after its post joins)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.77.0/features/boss.html" itemprop="url" />
+
+<meta property="og:title" content="boss">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Plastic part features &gt; boss
+Native reference text
+    boss
+    
+
+{&#34;type&#34;: &#34;boss&#34;, &#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:top&#34;, &#34;point&#34;: [30, 30, 3],
+ &#34;diameter&#34;: 10, &#34;height&#34;: 12, &#34;hole_diameter&#34;: 4, &#34;hole_depth&#34;: 10,
+ &#34;draft_angle&#34;: &#34;1 deg&#34;, &#34;fillet&#34;: 1, &#34;ribs&#34;: 4, &#34;rib_thickness&#34;: 1.5,
+ &#34;rib_length&#34;: 6, &#34;rib_offset&#34;: 2, &#34;rule&#34;: &#34;F2&#34;}
+{&#34;type&#34;: &#34;boss&#34;, &#34;body&#34;: &#34;F50.b0&#34;, &#34;face&#34;: &#34;F51:offset(F50:bottom)&#34;, &#34;point&#34;: [1830, 30, 2],
+ &#34;diameter&#34;: 10, &#34;height&#34;: 12, &#34;hole_diameter&#34;: 4, &#34;hole_draft_angle&#34;: &#34;1 deg&#34;,
+ &#34;ribs&#34;: 3, &#34;rib_thickness&#34;: 1.5, &#34;rib_angle&#34;: &#34;30 deg&#34;, &#34;rib_draft&#34;: true,
+ &#34;rib_ends&#34;: [{&#34;end&#34;: &#34;wall&#34;}, {&#34;end&#34;: &#34;wall&#34;, &#34;short&#34;: 3}], &#34;rule&#34;: &#34;F2&#34;}
+  
+    
+
+  
+
+
+A round post diameter across at the face, height high, narrowing by
+its draft (default the rule&rsquo;s, else none). ribs (0 to 64, rounded; a
+count in a length slot, as pattern quantities) stand round it from half
+its radius out to rib_length past its wall (default its radius),
+rib_thickness thick (default 0.3 times its radius), their tops
+rib_offset below its top; the first along the direction × X (× Y for
+a direction near X: &#43;Y on a face facing up). fillet rounds the root
+where the post meets the face (the post&rsquo;s wall only). The hole of
+hole_diameter runs hole_depth down from the top (default: to the
+face), straight. Faces: the post side(c1) and its top end(r{c1}), rib
+k&rsquo;s sides side(c&lt;10&#43;4k&gt;…), the hole&rsquo;s wall side(c2) and its bottom
+start(r{c2}), the root&rsquo;s rounds fillet(&lt;edge&gt;). Refused: a draft that
+closes the post before its top, a hole not inside the top. A boss cannot
+be patterned or mirrored (its hole cuts after its post joins).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.77.0/features/boss.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="boss">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Plastic part features &gt; boss
+Native reference text boss {&#34;type&#34;: &#34;boss&#34;, &#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:top&#34;, &#34;point&#34;: [30, 30, 3], &#34;diameter&#34;: 10, &#34;height&#34;: 12, &#34;hole_diameter&#34;: 4, &#34;hole_depth&#34;: 10, &#34;draft_angle&#34;: &#34;1 deg&#34;, &#34;fillet&#34;: 1, &#34;ribs&#34;: 4, &#34;rib_thickness&#34;: 1.5, &#34;rib_length&#34;: 6, &#34;rib_offset&#34;: 2, &#34;rule&#34;: &#34;F2&#34;} {&#34;type&#34;: &#34;boss&#34;, &#34;body&#34;: &#34;F50.b0&#34;, &#34;face&#34;: &#34;F51:offset(F50:bottom)&#34;, &#34;point&#34;: [1830, 30, 2], &#34;diameter&#34;: 10, &#34;height&#34;: 12, &#34;hole_diameter&#34;: 4, &#34;hole_draft_angle&#34;: &#34;1 deg&#34;, &#34;ribs&#34;: 3, &#34;rib_thickness&#34;: 1.5, &#34;rib_angle&#34;: &#34;30 deg&#34;, &#34;rib_draft&#34;: true, &#34;rib_ends&#34;: [{&#34;end&#34;: &#34;wall&#34;}, {&#34;end&#34;: &#34;wall&#34;, &#34;short&#34;: 3}], &#34;rule&#34;: &#34;F2&#34;} A round post diameter across at the face, height high, narrowing by its draft (default the rule’s, else none). ribs (0 to 64, rounded; a count in a length slot, as pattern quantities) stand round it from half its radius out to rib_length past its wall (default its radius), rib_thickness thick (default 0.3 times its radius), their tops rib_offset below its top; the first along the direction × X (× Y for a direction near X: &#43;Y on a face facing up). fillet rounds the root where the post meets the face (the post’s wall only). The hole of hole_diameter runs hole_depth down from the top (default: to the face), straight. Faces: the post side(c1) and its top end(r{c1}), rib k’s sides side(c&lt;10&#43;4k&gt;…), the hole’s wall side(c2) and its bottom start(r{c2}), the root’s rounds fillet(&lt;edge&gt;). Refused: a draft that closes the post before its top, a hole not inside the top. A boss cannot be patterned or mirrored (its hole cuts after its post joins).">
+	<meta itemprop="wordCount" content="575">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="boss">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Plastic part features &gt; boss
+Native reference text boss {&#34;type&#34;: &#34;boss&#34;, &#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:top&#34;, &#34;point&#34;: [30, 30, 3], &#34;diameter&#34;: 10, &#34;height&#34;: 12, &#34;hole_diameter&#34;: 4, &#34;hole_depth&#34;: 10, &#34;draft_angle&#34;: &#34;1 deg&#34;, &#34;fillet&#34;: 1, &#34;ribs&#34;: 4, &#34;rib_thickness&#34;: 1.5, &#34;rib_length&#34;: 6, &#34;rib_offset&#34;: 2, &#34;rule&#34;: &#34;F2&#34;} {&#34;type&#34;: &#34;boss&#34;, &#34;body&#34;: &#34;F50.b0&#34;, &#34;face&#34;: &#34;F51:offset(F50:bottom)&#34;, &#34;point&#34;: [1830, 30, 2], &#34;diameter&#34;: 10, &#34;height&#34;: 12, &#34;hole_diameter&#34;: 4, &#34;hole_draft_angle&#34;: &#34;1 deg&#34;, &#34;ribs&#34;: 3, &#34;rib_thickness&#34;: 1.5, &#34;rib_angle&#34;: &#34;30 deg&#34;, &#34;rib_draft&#34;: true, &#34;rib_ends&#34;: [{&#34;end&#34;: &#34;wall&#34;}, {&#34;end&#34;: &#34;wall&#34;, &#34;short&#34;: 3}], &#34;rule&#34;: &#34;F2&#34;} A round post diameter across at the face, height high, narrowing by its draft (default the rule’s, else none). ribs (0 to 64, rounded; a count in a length slot, as pattern quantities) stand round it from half its radius out to rib_length past its wall (default its radius), rib_thickness thick (default 0.3 times its radius), their tops rib_offset below its top; the first along the direction × X (× Y for a direction near X: &#43;Y on a face facing up). fillet rounds the root where the post meets the face (the post’s wall only). The hole of hole_diameter runs hole_depth down from the top (default: to the face), straight. Faces: the post side(c1) and its top end(r{c1}), rib k’s sides side(c&lt;10&#43;4k&gt;…), the hole’s wall side(c2) and its bottom start(r{c2}), the root’s rounds fillet(&lt;edge&gt;). Refused: a draft that closes the post before its top, a hole not inside the top. A boss cannot be patterned or mirrored (its hole cuts after its post joins).">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.77.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/" aria-current="true">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/#category-commands"><span>commands</span><small>378</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/#category-features" aria-current="true"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/#category-queries"><span>queries</span><small>201</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.77.0/#category-tools"><span>tools</span><small>10</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a></nav>
+  <h1>boss</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.77.0/features/boss.json">Native JSON</a>
+</p>
+<p>Plastic part features &gt; boss</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="boss">boss<span class="hx:absolute hx:-mt-20" id="boss"></span>
+    <a href="#boss" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boss&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F1:top&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">3</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">10</span>, <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">12</span>, <span style="color:#f92672">&#34;hole_diameter&#34;</span>: <span style="color:#ae81ff">4</span>, <span style="color:#f92672">&#34;hole_depth&#34;</span>: <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;draft_angle&#34;</span>: <span style="color:#e6db74">&#34;1 deg&#34;</span>, <span style="color:#f92672">&#34;fillet&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;ribs&#34;</span>: <span style="color:#ae81ff">4</span>, <span style="color:#f92672">&#34;rib_thickness&#34;</span>: <span style="color:#ae81ff">1.5</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;rib_length&#34;</span>: <span style="color:#ae81ff">6</span>, <span style="color:#f92672">&#34;rib_offset&#34;</span>: <span style="color:#ae81ff">2</span>, <span style="color:#f92672">&#34;rule&#34;</span>: <span style="color:#e6db74">&#34;F2&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boss&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F50.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F51:offset(F50:bottom)&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#ae81ff">1830</span>, <span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">2</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">10</span>, <span style="color:#f92672">&#34;height&#34;</span>: <span style="color:#ae81ff">12</span>, <span style="color:#f92672">&#34;hole_diameter&#34;</span>: <span style="color:#ae81ff">4</span>, <span style="color:#f92672">&#34;hole_draft_angle&#34;</span>: <span style="color:#e6db74">&#34;1 deg&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;ribs&#34;</span>: <span style="color:#ae81ff">3</span>, <span style="color:#f92672">&#34;rib_thickness&#34;</span>: <span style="color:#ae81ff">1.5</span>, <span style="color:#f92672">&#34;rib_angle&#34;</span>: <span style="color:#e6db74">&#34;30 deg&#34;</span>, <span style="color:#f92672">&#34;rib_draft&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;rib_ends&#34;</span>: [{<span style="color:#f92672">&#34;end&#34;</span>: <span style="color:#e6db74">&#34;wall&#34;</span>}, {<span style="color:#f92672">&#34;end&#34;</span>: <span style="color:#e6db74">&#34;wall&#34;</span>, <span style="color:#f92672">&#34;short&#34;</span>: <span style="color:#ae81ff">3</span>}], <span style="color:#f92672">&#34;rule&#34;</span>: <span style="color:#e6db74">&#34;F2&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>A round post <code>diameter</code> across at the face, <code>height</code> high, narrowing by
+its draft (default the rule&rsquo;s, else none). <code>ribs</code> (0 to 64, rounded; a
+count in a length slot, as pattern quantities) stand round it from half
+its radius out to <code>rib_length</code> past its wall (default its radius),
+<code>rib_thickness</code> thick (default 0.3 times its radius), their tops
+<code>rib_offset</code> below its top; the first along the direction × X (× Y for
+a direction near X: +Y on a face facing up). <code>fillet</code> rounds the root
+where the post meets the face (the post&rsquo;s wall only). The hole of
+<code>hole_diameter</code> runs <code>hole_depth</code> down from the top (default: to the
+face), straight. Faces: the post <code>side(c1)</code> and its top <code>end(r{c1})</code>, rib
+k&rsquo;s sides <code>side(c&lt;10+4k&gt;…)</code>, the hole&rsquo;s wall <code>side(c2)</code> and its bottom
+<code>start(r{c2})</code>, the root&rsquo;s rounds <code>fillet(&lt;edge&gt;)</code>. Refused: a draft that
+closes the post before its top, a hole not inside the top. A boss cannot
+be patterned or mirrored (its hole cuts after its post joins).</p>
+<p>Its ribs and its hole have drafts and ends of their own (mitcad#2511;
+values left out build the boss as before them):</p>
+<ul>
+<li><code>rib_angle</code> (an angle, default 0): the first rib&rsquo;s angle about the axis
+from the boss&rsquo;s x axis (the direction × X above) towards its y axis
+(the direction × x); the others follow it evenly. Rib k is the k-th
+from it.</li>
+<li><code>rib_draft_angle</code>: the ribs lean by it, thinner towards their tops
+(their sides and their outer ends; <code>rib_thickness</code> and <code>rib_length</code> are
+measured at the face). <code>rib_draft: true</code> without an angle takes the
+rule&rsquo;s draft. Refused: a draft that closes them before their tops.</li>
+<li><code>hole_draft_angle</code>: the hole narrows towards its bottom by it
+(<code>hole_diameter</code> is the top&rsquo;s; a negative angle widens it).
+<code>hole_draft: true</code> without an angle takes the rule&rsquo;s draft. Refused: a
+draft that closes it before its bottom, or takes it through the post&rsquo;s
+wall.</li>
+<li><code>rib_ends</code>: where each rib ends, entry k for rib k (entries past the
+ribs are not used; a rib without one ends at its length):
+<code>{&quot;end&quot;: &quot;length&quot;}</code> at <code>rib_length</code> as before, or <code>{&quot;end&quot;: &quot;wall&quot;, &quot;short&quot;: 3}</code> up to the wall or face of the body it meets first along
+its length, <code>short</code> (default 0, not negative) before it. Such a rib is
+the kernel&rsquo;s rib (<code>Kernel::rib</code>, as the Rib feature with Extend Ends
+builds it): from its top edge down to the face (To Next), its outer end
+continued until it meets the body&rsquo;s faces across its whole thickness
+and height, so that it fills up to a slanted or curved wall, and moved
+back <code>short</code> along its length; its inner end cut back to the post&rsquo;s
+wall; leaning by the ribs&rsquo; draft. A rib that meets no face keeps its
+length, and the boss warns. Its faces are the rib&rsquo;s inside
+<code>rib&lt;k&gt;(…)</code>: <code>F5:rib0(F5:wall1)</code>, <code>F5:rib0(F5:side(c11))</code> (its top).</li>
+</ul>
+<p>A draft of a rib or the hole below the rule&rsquo;s smallest draft is a warning,
+as the post&rsquo;s.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

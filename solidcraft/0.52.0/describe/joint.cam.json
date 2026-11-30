@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "joint.cam",
+    "input": {
+      "$defs": {
+        "BetweenFacesSnap": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "faces"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "snap"
+                    ]
+                  }
+                ]
+              },
+              "type": "object"
+            }
+          ],
+          "description": "A snap reference on the same occurrence whose resolved point is projected onto the midplane between `faces`: a named joint origin or an origin object (face, circle, edge, point, sketch, plane, axis or frame), not another `faces`."
+        },
+        "CamFollower": {
+          "description": "Which follower a cam drives.",
+          "oneOf": [
+            {
+              "const": "knife",
+              "description": "A point on the cam's outline.",
+              "type": "string"
+            },
+            {
+              "const": "roller",
+              "description": "A roller of the given `radius`.",
+              "type": "string"
+            },
+            {
+              "const": "flat",
+              "description": "A flat face, square to a slider's line.",
+              "type": "string"
+            }
+          ]
+        },
+        "CamProfile": {
+          "anyOf": [
+            {
+              "properties": {
+                "index": {
+                  "description": "Which closed profile of the sketch, counted from zero. Default: the largest.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "sketch": {
+                  "description": "The sketch, by id or name.",
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "sketch"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "required": [
+                  "sketch"
+                ]
+              },
+              "properties": {
+                "edges": {
+                  "description": "Points on edges of the cam's bodies (world coordinates), 1 to 64, which form one closed loop.",
+                  "items": {
+                    "$ref": "#/$defs/WorldPoint"
+                  },
+                  "maxItems": 64,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "occurrence": {
+                  "$ref": "#/$defs/OccurrenceKey"
+                }
+              },
+              "required": [
+                "edges"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "The cam's outline, in a plane square to its axis, read again whenever the design changes: {sketch, index?}, a closed profile of a sketch; or {edges, occurrence?}, points on edges of the cam's bodies that form one closed loop. A call with `sketch` is the first form, whatever else it has."
+        },
+        "CouplingSize": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "properties": {
+                "circle": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/WorldPoint"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ],
+                  "description": "A point on the round face, in world coordinates, or its name."
+                },
+                "occurrence": {
+                  "description": "The occurrence the face is on, by id or name. Default: found from the point, or the named face's component.",
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "circle"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A length: a number (mm), an expression (text of at most 1000 bytes, kept as typed so it follows the design's parameters), or {circle: [x, y, z], occurrence?}, the round face there, by its radius, read again whenever the design changes. The circle is a point on the round face (not its centre), or the face's name as model.faces lists it."
+        },
+        "JointKey": {
+          "description": "A joint's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "JointOriginArg": {
+          "anyOf": [
+            {
+              "description": "The name of a joint origin.",
+              "type": "string"
+            },
+            {
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "properties": {
+                          "x": {
+                            "anyOf": [
+                              {
+                                "required": [
+                                  "reference"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "planar_face"
+                                ]
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "x"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "properties": {
+                            "x": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "reference": {
+                                      "anyOf": [
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "name": {
+                                              "maxLength": 512,
+                                              "minLength": 1,
+                                              "type": "string"
+                                            },
+                                            "type": {
+                                              "enum": [
+                                                "edge"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "name"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "name": {
+                                              "maxLength": 512,
+                                              "minLength": 1,
+                                              "type": "string"
+                                            },
+                                            "type": {
+                                              "enum": [
+                                                "cylinder"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "name"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "end": {
+                                              "maxLength": 512,
+                                              "minLength": 1,
+                                              "type": "string"
+                                            },
+                                            "name": {
+                                              "maxLength": 512,
+                                              "minLength": 1,
+                                              "type": "string"
+                                            },
+                                            "type": {
+                                              "enum": [
+                                                "circle_center"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "name",
+                                            "end"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "feature": {
+                                              "minimum": 1,
+                                              "type": "integer"
+                                            },
+                                            "type": {
+                                              "enum": [
+                                                "construction"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "feature"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "feature": {
+                                              "minimum": 1,
+                                              "type": "integer"
+                                            },
+                                            "type": {
+                                              "enum": [
+                                                "construction_plane"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "feature"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "curve": {
+                                              "maxLength": 512,
+                                              "minLength": 1,
+                                              "type": "string"
+                                            },
+                                            "sketch": {
+                                              "minimum": 1,
+                                              "type": "integer"
+                                            },
+                                            "type": {
+                                              "enum": [
+                                                "sketch_line"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "sketch",
+                                            "curve"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "axis": {
+                                              "enum": [
+                                                "X",
+                                                "Y",
+                                                "Z"
+                                              ]
+                                            },
+                                            "type": {
+                                              "enum": [
+                                                "origin_axis"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "axis"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "plane": {
+                                              "enum": [
+                                                "XY",
+                                                "XZ",
+                                                "YZ"
+                                              ]
+                                            },
+                                            "type": {
+                                              "enum": [
+                                                "origin_plane"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "plane"
+                                          ],
+                                          "type": "object"
+                                        }
+                                      ]
+                                    },
+                                    "reverse": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "reference"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "planar_face": {
+                                      "maxLength": 512,
+                                      "minLength": 1,
+                                      "type": "string"
+                                    },
+                                    "reverse": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "planar_face"
+                                  ],
+                                  "type": "object"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "anyOf": [
+                            {
+                              "required": [
+                                "sketch"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "plane"
+                              ]
+                            },
+                            {
+                              "not": {
+                                "anyOf": [
+                                  {
+                                    "required": [
+                                      "edge"
+                                    ]
+                                  },
+                                  {
+                                    "required": [
+                                      "point"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "required": [
+                                "axis"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "face": {
+                                  "anyOf": [
+                                    {
+                                      "items": {
+                                        "type": "number"
+                                      },
+                                      "maxItems": 3,
+                                      "minItems": 3,
+                                      "type": "array"
+                                    },
+                                    {
+                                      "properties": {
+                                        "x": {
+                                          "type": "number"
+                                        },
+                                        "y": {
+                                          "type": "number"
+                                        },
+                                        "z": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "x",
+                                        "y",
+                                        "z"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "type": "string"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "face"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "circle": {
+                                  "anyOf": [
+                                    {
+                                      "items": {
+                                        "type": "number"
+                                      },
+                                      "maxItems": 3,
+                                      "minItems": 3,
+                                      "type": "array"
+                                    },
+                                    {
+                                      "properties": {
+                                        "x": {
+                                          "type": "number"
+                                        },
+                                        "y": {
+                                          "type": "number"
+                                        },
+                                        "z": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "x",
+                                        "y",
+                                        "z"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "type": "string"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "circle"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "required": [
+                          "faces"
+                        ]
+                      },
+                      "properties": {
+                        "snap": {
+                          "type": "null"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "face"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "circle"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "edge"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "point"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "frame"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "plane"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "axis"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "sketch"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "curve"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "end"
+                            ]
+                          }
+                        ]
+                      },
+                      "properties": {
+                        "x": {
+                          "type": "null"
+                        },
+                        "z": {
+                          "type": "null"
+                        }
+                      },
+                      "required": [
+                        "faces"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "properties": {
+                "axis": {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "object"
+                    }
+                  ],
+                  "description": "The axis to sit on: \"X\", \"Y\" or \"Z\", \"o:<ids>/origin/<item>\" (a placement's origin axis), a construction axis's name, or an axis definition object."
+                },
+                "body": {
+                  "description": "The body a face name is on.",
+                  "type": "string"
+                },
+                "circle": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        },
+                        {
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "description": "The centre of a round end: a point [x, y, z] on its wall, rim or centre, or the round face's name."
+                },
+                "corner": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "description": "An edge origin: a point near one end of the edge, for the corner there."
+                },
+                "curve": {
+                  "description": "With sketch: a circle, arc or ellipse curve id whose centre the origin snaps to.",
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "edge": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "description": "A point [x, y, z] on an edge of a planar face."
+                },
+                "end": {
+                  "description": "A circle's end: the name of the face across its rim there.",
+                  "type": "string"
+                },
+                "face": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        },
+                        {
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "description": "The centre of a planar face, or a round end of a round face: a point on it [x, y, z], or its name."
+                },
+                "faces": {
+                  "allOf": [
+                    {
+                      "items": {
+                        "$ref": "#/$defs/WorldPoint"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    }
+                  ],
+                  "description": "Two distinct parallel planar faces of one occurrence, a world point on each. Defines the midplane, independent of their order. Do not also give another reference, x or z."
+                },
+                "frame": {
+                  "description": "An explicit frame {origin: [x, y, z], z: [x, y, z], x?: [x, y, z]}.",
+                  "type": "object"
+                },
+                "occurrence": {
+                  "description": "The occurrence the origin is on, by id or name. Default: found from the point, or the named face's or sketch's component.",
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "on": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "description": "An edge origin: a point on the face to use."
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/OccurrencePath"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once."
+                },
+                "plane": {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "object"
+                    }
+                  ],
+                  "description": "The plane to sit on: \"XY\", \"XZ\" or \"YZ\" (the design's own), \"o:<ids>/origin/<item>\" (a placement's origin plane), a construction plane's name, or a plane definition object."
+                },
+                "point": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        },
+                        {
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ],
+                  "description": "A point [x, y, z], or with sketch a sketch point id (e.g. \"c1.center\", \"p1\", \"origin\")."
+                },
+                "sketch": {
+                  "description": "A sketch on the component, by id or name, paired with point or curve.",
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "snap": {
+                  "allOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/BetweenFacesSnap"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  ],
+                  "description": "With `faces`: an optional snap reference on the same occurrence whose resolved point is projected onto the midplane."
+                },
+                "x": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        },
+                        {
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The frame's turn about z: a direction [x, y, z], a face's name or {face: [x, y, z]}. Null is omitted."
+                },
+                "z": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        },
+                        {
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The frame's z axis, a direction [x, y, z], where it is not the face's normal. Null is omitted."
+                }
+              },
+              "type": "object"
+            }
+          ],
+          "description": "A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, sketch (with point or curve), plane or axis (a point [x, y, z]; for face and circle also a face's name; a plane or axis by name or definition object), faces (two points, one on each of two faces of one part: the plane midway between them, with optional `snap` projected onto that midplane), or a frame {origin, z, x?}."
+        },
+        "OccurrenceKey": {
+          "description": "An occurrence by id or name (0 or `root`: the root), or the name of a component: its first occurrence.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "OccurrencePath": {
+          "description": "An exact placement path: 1 to 64 occurrence ids from the root down.",
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "WorldPoint": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point [x, y, z] in mm, or {x, y, z}, each number below 1e9 in size."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Drive a follower from a cam: the cam's turn sets the follower's travel (a slider, a translating\nfollower) or turn (a revolute, an oscillating one) from the cam's outline, and the follower\nkeeps where it is. The link is read again whenever the design changes.",
+      "if": {
+        "properties": {
+          "follower": {
+            "const": "roller"
+          }
+        },
+        "required": [
+          "follower"
+        ]
+      },
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/JointKey",
+          "description": "The cam's joint, a revolute one, by id or name."
+        },
+        "b": {
+          "$ref": "#/$defs/JointKey",
+          "description": "The follower's joint, by id or name: a slider (a translating follower) or a revolute (an\noscillating one). Driven by `a`."
+        },
+        "flip": {
+          "default": null,
+          "description": "Ride the cam from the other side than the one the follower is on now. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "follower": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CamFollower"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The follower's kind: knife, roller or flat (a face square to a slider's line). Default:\nknife."
+        },
+        "link": {
+          "description": "Replace that motion link (its index in `joint.list`'s `links`) instead of adding one.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "profile": {
+          "$ref": "#/$defs/CamProfile",
+          "description": "The cam's outline: {sketch, index?} or {edges, occurrence?}."
+        },
+        "quiet": {
+          "default": null,
+          "description": "Leave out `dof` and `fixed` in the reply. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "radius": {
+          "$ref": "#/$defs/CouplingSize",
+          "description": "The roller's radius: mm, an expression, or the roller's round face (which is its tip too).\nRead only for a roller, which needs it."
+        },
+        "tip": {
+          "$ref": "#/$defs/JointOriginArg",
+          "description": "A joint origin where the follower touches: its knife's point or its roller's centre, such as\n{circle: [x, y, z]} on the roller. An oscillating follower needs it (unless its roller's\n`radius` is a round face); a translating follower's line runs through it, by default along\nits slider's axis."
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "profile"
+      ],
+      "then": {
+        "required": [
+          "radius"
+        ]
+      },
+      "title": "CamParams",
+      "type": "object"
+    },
+    "label": "Cam",
+    "output": {
+      "$defs": {
+        "CamLift": {
+          "description": "A cam's follower travel over one turn of the cam.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "max": {
+              "description": "Its highest value.",
+              "format": "double",
+              "type": "number"
+            },
+            "min": {
+              "description": "The follower's lowest value, in `unit`.",
+              "format": "double",
+              "type": "number"
+            },
+            "rise": {
+              "description": "`max` less `min`.",
+              "format": "double",
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "#/$defs/ValueUnit",
+              "description": "`deg` for an oscillating follower, `mm` for a translating one."
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "rise",
+            "unit"
+          ],
+          "type": "object"
+        },
+        "JointProblem": {
+          "description": "A joint the solve reports: its id, name and why.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "joint": {
+              "description": "The joint, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "description": "The joint's name.",
+              "type": "string"
+            },
+            "why": {
+              "description": "Why it conflicts or could not be applied.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "joint",
+            "name",
+            "why"
+          ],
+          "type": "object"
+        },
+        "OccurrenceDof": {
+          "description": "The degrees of freedom one occurrence keeps (6 free, 0 fixed).",
+          "properties": {
+            "dof": {
+              "description": "Its remaining degrees of freedom.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "occurrence": {
+              "description": "The occurrence, by id (0 is the root).",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "occurrence",
+            "dof"
+          ],
+          "type": "object"
+        },
+        "ValueUnit": {
+          "description": "The unit of a joint value.",
+          "oneOf": [
+            {
+              "const": "deg",
+              "description": "Degrees: an angle.",
+              "type": "string"
+            },
+            {
+              "const": "mm",
+              "description": "Millimetres: a distance.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `joint.cam` returns: the solve, then the motion link made and the follower's travel.",
+      "properties": {
+        "conflicts": {
+          "description": "The joints that disagree with the placement found through others.",
+          "items": {
+            "$ref": "#/$defs/JointProblem"
+          },
+          "type": "array"
+        },
+        "dof": {
+          "description": "Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.",
+          "items": {
+            "$ref": "#/$defs/OccurrenceDof"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "errors": {
+          "description": "The joints that could not be applied (a lost origin, an expression that no longer works).",
+          "items": {
+            "$ref": "#/$defs/JointProblem"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fixed": {
+          "description": "The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "follower_offset": {
+          "description": "For a translating follower: how far its line passes from the cam's axis, in mm. Left out for\nan oscillating one.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lift": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CamLift"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The follower's travel over one turn of the cam; `null` when the link's table is not whole."
+        },
+        "link": {
+          "description": "The motion link made (or replaced), by its index in `joint.list`'s `links`.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reverse": {
+          "description": "Whether the follower rides the cam from the side `flip` chose, which the cam's direction of\nturn decides.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "conflicts",
+        "errors",
+        "link",
+        "lift",
+        "reverse"
+      ],
+      "title": "CamResult",
+      "type": "object"
+    },
+    "params": "a: the cam's joint (revolute); b: the follower's joint, a slider (a translating follower) or a revolute (an oscillating one),          b driven by a; profile: {sketch: id|name, index?: the profile (default: the largest)} | {edges: [[x,y,z]\u2026] (points on edges of          the cam's bodies forming one closed loop, world), occurrence?}: the cam's outline, in a plane square to its axis, read again          whenever the design changes; follower?: knife|roller|flat (default knife; flat: a face square to a slider's line); radius?: the          roller's radius (mm, an expression or {circle: [x,y,z], occurrence?}: the roller's round face, which is its tip too); tip?: a          joint origin where the follower touches: its knife's point or its roller's centre, such as {circle: [x,y,z]} on the roller          (needed for an oscillating follower; a translating one's line runs through it, by default along its slider's axis); flip?: bool (ride the cam from the other side          than the one the follower is on now); link?: index (replace that motion link; profile, follower, radius and tip left out then keep that cam's definition, picked profile and round face included, and flip left out keeps the side it rides from now) \u2192 link, lift: {min, max, rise, unit} (b's travel          over a turn of the cam), reverse (the side it rides from), follower_offset (mm: how far a translating follower's line passes          from the cam's axis); b keeps where it is, also when the link replaces another (at the current pose)"
+  }
+]

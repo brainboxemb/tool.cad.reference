@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "clear_face_appearances",
+    "path": "Commands > Appearances of faces",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Takes every face appearance of a body away. Its reference: model_reference {\"command\": \"clear_face_appearances\"}.",
+      "examples": [
+        {
+          "cmd": "clear_face_appearances",
+          "uid": "F2.b0"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "clear_face_appearances"
+        },
+        "uid": {
+          "description": "The body",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid"
+      ],
+      "title": "clear_face_appearances",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Appearances of faces",
+    "sections": [],
+    "text": "Commands > Appearances of faces\n\n| Command | Fields | Result |\n|---|---|---|\n| `clear_face_appearances` | `uid` | undo step `Clear Face Appearances of Body1` unless the body has none |",
+    "truncated": false
+  }
+]

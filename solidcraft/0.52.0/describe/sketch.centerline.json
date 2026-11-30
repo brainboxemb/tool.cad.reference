@@ -1,0 +1,107 @@
+[
+  {
+    "id": "sketch.centerline",
+    "input": {
+      "$defs": {
+        "LineIds": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "minItems": 1,
+              "type": "array"
+            }
+          ],
+          "description": "The lines, by id: one id or a list of ids."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Make lines centerlines (an axis: not in profiles), or ordinary lines again.",
+      "properties": {
+        "curves": {
+          "$ref": "#/$defs/LineIds",
+          "description": "The lines, by id."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        },
+        "value": {
+          "default": null,
+          "description": "True makes them centerlines, false ordinary lines. Default: each line switches.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "curves"
+      ],
+      "title": "CenterlineParams",
+      "type": "object"
+    },
+    "label": "Centerline",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.centerline` and `sketch.infinite` return.",
+      "properties": {
+        "changed": {
+          "description": "How many lines were changed.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "created": {
+          "description": "What it added: `{points, curves, constraints, dimensions}`."
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "changed",
+        "sketch"
+      ],
+      "title": "LineTypeResult",
+      "type": "object"
+    },
+    "params": "curves: [line ids], value?: bool (default toggles): centerline line type (not in profiles; an axis)"
+  }
+]

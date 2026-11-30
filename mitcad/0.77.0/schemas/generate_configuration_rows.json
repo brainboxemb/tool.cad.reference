@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One configuration row per key of a table's column, setting an option to it. Result: rows, added, updated, created, moves. Its reference: model_reference {\"command\": \"generate_configuration_rows\"}.",
+  "examples": [
+    {
+      "cmd": "generate_configuration_rows",
+      "column": "Size",
+      "option": "Size",
+      "table": "Screws"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "generate_configuration_rows"
+    },
+    "column": {
+      "description": "Its column of keys",
+      "type": "string"
+    },
+    "columns": {
+      "description": "Other columns of the table as the closed table's parameter columns",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "option": {
+      "description": "The option (a user parameter) the rows set",
+      "type": "string"
+    },
+    "table": {
+      "description": "The table",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "table",
+    "column",
+    "option"
+  ],
+  "title": "generate_configuration_rows",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

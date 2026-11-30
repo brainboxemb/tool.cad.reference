@@ -1,0 +1,155 @@
+[
+  {
+    "brief": false,
+    "command": "build_connect",
+    "path": "BUILD: profile assemblies > Commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {\"section\": \"BUILD: profile assemblies\"} (its Commands and Placement). Its reference: model_reference {\"command\": \"build_connect\"}.",
+      "examples": [
+        {
+          "cmd": "build_connect",
+          "junction": "C5:end_a|C3:face_xp",
+          "part": {
+            "source": "S2"
+          }
+        },
+        {
+          "cmd": "build_connect",
+          "joint": {
+            "kind": "half_lap"
+          },
+          "junction": "C7:end_b|C6:side"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "build_connect"
+        },
+        "count": {
+          "description": "How many screws or nails (default 2)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "end": {
+          "description": "A post base's member end",
+          "type": "object"
+        },
+        "fasteners": {
+          "default": true,
+          "description": "Its fasteners too",
+          "type": "boolean"
+        },
+        "joint": {
+          "additionalProperties": false,
+          "description": "Joinery instead of a part",
+          "properties": {
+            "depth": {
+              "description": "The cut's depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "kind": {
+              "enum": [
+                "housing",
+                "notch",
+                "half_lap"
+              ],
+              "type": "string"
+            },
+            "on": {
+              "description": "The member a notch is cut in",
+              "enum": [
+                "a",
+                "b"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "junction": {
+          "description": "A junction (an id from the build_junctions query); a post base names end instead",
+          "type": "string"
+        },
+        "machining": {
+          "default": true,
+          "description": "The holes it needs",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Its name",
+          "type": "string"
+        },
+        "part": {
+          "additionalProperties": false,
+          "description": "The connector or wood fastener; left out with joint: {\"source\": \"S<n>\", \"config\"} reuses a source of the design (a library part is {\"library\", \"url\", \"rev\", \"component\", \"config\"}, which MCP refuses)",
+          "properties": {
+            "component": {
+              "description": "A library's component",
+              "type": "string"
+            },
+            "config": {
+              "description": "Its configuration row (a size); left out: the source's default",
+              "type": "string"
+            },
+            "library": {
+              "description": "A library",
+              "type": "string"
+            },
+            "parameters": {
+              "description": "Values of its options by name (expressions of the design's parameters); the command's own parameters win",
+              "type": "object"
+            },
+            "rev": {
+              "description": "The library's version",
+              "type": "string"
+            },
+            "source": {
+              "description": "A source of the design",
+              "pattern": "^S[0-9]+$",
+              "type": "string"
+            },
+            "url": {
+              "description": "The library's address",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "side": {
+          "description": "An angle bracket's side of member a",
+          "enum": [
+            "x+",
+            "x-",
+            "y+",
+            "y-"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "build_connect",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "MCP runs it only with part.source, a source the design has (\"S1\": the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Commands",
+    "sections": [],
+    "text": "BUILD: profile assemblies > Commands\n\n| Command | Fields | Result |\n|---|---|---|\n| `build_connect` | `junction` (an id from `build_junctions`), `part` (as `build_place`'s), `fasteners` (default true), `machining` (default true), `name` | `component`, `occurrence`, `adds`, `warnings` (a fastener that cannot be read is left out with a warning); undo step `Connect <designation>` |\n\n### BUILD: profile assemblies > Commands\n\n**Refusals.** The command changes nothing when:\n\n- the role cannot go there (a panel, a connector or a fastener through\n  `build_place`: they have `build_panel`, `build_connect` and their\n  connector);\n\n### BUILD: profile assemblies > Queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `build_preview` | `build_place`'s, `build_panel`'s or `build_connect`'s fields | what the command would do, without changing anything. A placing: `frame` (the new part's own axes at its end A, z running from A to B), `place` (`side`, `end`, `frame`, `geometry` or `grounded`, as `auto` decided), `length` (`value`: the length given, else what the part's ray gives in `mode`, else the source's default; `default`; `target`: what the ray meets first, `{occurrence, geometry}` with a frame of another BUILD part facing it, or the `bind` given, null when nothing; and `mode`), `ends` (`a`, `b`: `{angle, tilt}` or null; `target`: the target's end cut), `tilt` (radians, mitcad#444), `snaps` (on a side, mitcad#394: `{kind, offset, point}` for each place a click snaps to: `kind` `end_a`, `end_b`, `middle`, `gap` (mitcad#1401), `grid`, `inline` or `flush_face` (mitcad#1886, with `with`: `{component, occurrence, name}`, the profile it lines up with), `offset` the new part's near face from end A, `point` where its middle then stands on the slot, in the design), `side` (on a side: `{kind, from, offset, point, width, gap, with, across}`: the snap the click took (`end_a`, `end_b`, `middle`, `gap`, `grid`, `inline`, `flush_face`; `with` the profile of a line-up, else null), null between snaps, or `clamped` when the placement was kept within the target; the reference and the offset from it the click resolved to, or the typed ones, as `at.from` and `at.offset` take them (mitcad#417); where the part stands; its width along the slot; `across`, how it stands across a side with several slots (`middle`, `slot`; null on a side with one slot, mitcad#2002); `foot`, where the part's frame meets the slot, a tilted part's foot long point, in the design; null elsewhere), `end` (on an end, mitcad#417: `{zone, direction, turns, offset, mitre}`: `zone` `straight` or `edge` (what the click chose) or `given` (`at.direction`); `direction` the new part's axis in the host's coordinates; `turns` the four unit vectors square to the target in the host's coordinates, +x, +y, -x, -y of its end frame; `offset` a corner's offset, null when straight; `mitre` `{cut, angle}` the placement will use, the default resolved (`cut` `none`, `new`, `existing` or `shared`, `angle` in radians or null); null elsewhere), `host` (as `build_host` answers), `designation`, `warnings`. A panel: `frame`, `fits`, `reason`, `width`, `height`, `bound`. A connector: `frame`, `junction`, `fasteners` (`{frame, at}`), `fastener_parts`, `machining` (`{component, at, point, diameter, depth, thread}`). All: `body` (`\"see analysis_shape\"`) and `problems` (the refusal the command would give, then nothing else) |\n| `build_parts` | | `parts`: for each BUILD component, `component`, `name`, `role`, `source`, `part`, `joint`, `designation`, `supplier`, `part_number`, `config`, `length`, `ends`, `bound` (`{feature, parameter, to: {occurrence, geometry}, mode, add}`, `add` the value in mm, a length to a face's offset, mitcad#1630; or null), `flip`, `rotate`, `tilt` (radians, 0 square, mitcad#444), `machining` (its own, as `build_edit` takes it), `added_by`, `adds`, `junction`, `from` (a part on a side or a rail: `a`, `b`, `middle` or `gap`, else null), `gap` (from `gap`, mitcad#1401: the two profiles it is centred between, `[a, b]`, null for an end; else null), `offset` (a part on a side or a rail: its offset from `from` in mm, as `build_edit`'s `at.offset` takes it, mitcad#1885; a part that slides with no `from` recorded, a bearing on a shaft: from end A, mitcad#2274; a part on a plane or a face: its offset along the normal, mitcad#2046; else null), `ground` (true for a part on a plane or a face, mitcad#2046), `slides` (true for a part that slides on another by its joint, a carriage on its rail, mitcad#2088), `limits` (such a part on a part cut to length: `{min, max, default_min, default_max}` in mm from the target's end A to the part's frame, `min` and `max` the joint's, null in a design saved without them; else null) |\n| `build_junctions` | `components` (optional: only the junctions of these) | `junctions`: `id` (`<a's component>:<a's at>\\|<b's component>:<b's at>`, stable while the two parts and their meeting stay), `kind` (`L`, `T`, `cross`, `inline`), `a` and `b` (`component`, `occurrence`, `at` (`end_a`, `end_b`, the slot frame, or `side` on a closed side), `frame` (the part's own axes at its end A), `at_frame` (the `at` frame)), `angle` (between the axes), `systems` (`B8/30`), `space` (the free room in the inner corner: `{\"x\", \"y\", \"z\"}`: along a, along b to its farther end, across), `connectors` (components already there) |\n| `build_end_meets` | `component` (optional: the ends it meets of this part only), `meets` (false: where the ends are only, none met; default true) | `ends`: each end of a profile cut to length: `component`, `occurrence`, `end` (`a`, `b`), `point` (where its axis ends), `out` (its axis out of the part), `leans` (`x`, `-x`, `y`, `-y`: where each tilt leans the cut's outward normal), `meets` (null, or the end it meets in a corner: `component`, `occurrence`, `end`, `angle` (each end's cut, half the corner), `lengthen` and `other_lengthen` (how far each end moves out for the outer corners to meet, negative in), `tilt` and `other_tilt` (the shared miter's, each leaning towards the other part), `away`, `across` (this end's other tilts: away from the other part, across the corner one way and the other), `problem` (why `shared_mitre` would be refused, in words, else null)), `why` (why it meets none, in words), `joint` (null, or the joint it is in, mitcad#2200: `kind` (`L` or `T`), `component` (the other profile), `end` (an L's other end, a T's null), `condition` (`mitre`, `butt`, `square`, `near_side`, `far_side`), `through` (a butt's profile that runs through, else null), `problem` (why the condition cannot be kept and changed, in words, else null), `warning` (mitcad#2259: stored member sections that are out of date, in words, else null); *Joint conditions*); `near` (the gap still taken, mm). *Ends that meet* (mitcad#1940) |\n| `build_cut_list` | `kerf` (optional, default 3 mm) | `rows`, one per group of identical results (source, row, length, ends, machining and own features the same): `source`, `designation`, `supplier`, `part_number`, `config`, `length` (the part's length, its long point: the body's length on the long side of its angled ends, mitcad#443), `ends` (`a`, `b`: `{angle, tilt}` or null), `machining` (`{at, diameter, depth, thread, connector}`: holes from connectors, and the part's own, `connector` null), `features` (how many own features the part has: holes, cuts), `quantity`, `mass` (each, kg; a section of a typed size, mitcad#1328: the value of its build block's `area_parameter`, the source's parameter of its area in the part's combination, times the density and the length), `components`, and for a section of a typed size `size` (its options' values but the length, `B 76.2, T 4.8`: its rows and stock apart from its source's other sizes). `stock`: per source and row (and typed size, whose `designation` is the source's name with its `size` in parentheses), cut from its longest stock length, `{\"source\", \"designation\", \"stock_length\", \"pieces\": [lengths in cutting order], \"bars\" (where each stock piece's cuts end in `pieces`), \"needed\", \"offcut\", \"too_long\"}`, longest pieces first into the first stock piece they fit (a kerf after each). `kerf`. `other`: the parts list's rows for everything else |\n| `build_host` | | the BUILD host (mitcad#394, *Where parts go*): `component` (its uid), `name`, `path` (its first occurrence path from the root, uids joined by `/`, `\"\"` for the root) and `active` (the active component); the app gives paths from it and points in its coordinates |\n\nA connector fits a junction when its `junctions`, `systems` and `space`\nmatch the junction. The list of fitting library parts comes from the\nlibrary side (`library_build_candidates` in [Library\ncommands](#library-commands), given the junction), since the model knows\nno library. `build_connect` refuses a connector whose `junctions` or\n`systems` do not fit, or whose `envelope` is larger than the junction's\n`space`.\n\n### BUILD: profile assemblies > Classes\n\n- `build_place`, `build_connect` and `build_panel` read a new source from\n  a library, so they are class `remote` (as `update_library_parts`).\n  With `part.source` (a source already in the design) they need no\n  library, and the MCP server allows them (`classes::command_class_with`,\n  which looks at the fields).\n\n### BUILD: timber construction > Wood fasteners\n\n`build_connect` at a junction of two members with a wood fastener as\n`part` drives screws or nails through one member into the other:\n\n```json\n{\"cmd\": \"build_connect\", \"junction\": \"C5:end_a|C3:face_xp\",\n \"part\": {\"library\": \"mitcad-parts\", \"url\": \"...\", \"rev\": \"...\", \"component\": \"wood-screw\"},\n \"count\": 2}\n```\n\n- **Which way.** An end on a side (`T`, and an `L` whose end meets the\n  other's side or end face): through the member whose side it is (`b`)\n  into the end of `a`, along `a`'s axis, from `b`'s far face; at a cut\n  end met by its cut face (mitcad#521) square to the cut face, the contact\n  the cut face within `b` (a rafter nailed through the ridge board into\n  its plumb cut end, horizontally). Two members\n  crossing or lying on each other (`cross`): through the newer (`a`) into\n  `b`, square to both axes, from `a`'s far side. Ends meeting on one axis\n  (`inline`) are refused (`an inline joint takes a plate`).\n\n- **Where.** `count` (default 2) fasteners in a row along the longer side\n  of the contact (the end's section on the side face, or the members'\n  overlap), centred across it, at `(i + 0.5) / count` of its length.\n\n- **The size.** `part.config` names the row. Left out, for a source with\n  rows: the diameter is the largest row's `wood.diameter` not over the\n  thinner member's smaller section dimension / 7 (else the smallest\n  diameter); the length the shortest of that diameter at least the\n  thickness gone through + 8 × the diameter (else the longest).\n  `build_junctions` gives the numbers for a picker (`wood` below).\n\n- **Seating** (mitcad#512). A wood screw or nail is driven until its head\n  top lies on the unchanged entry face. `build.wood.seat` can name a mount\n  frame or use `head_top` / `head_underside`. A named frame has z along the\n  shaft. Without one, `head_top` is the least body coordinate along the\n  source's axis-aligned shaft; oblique library parts must supply a frame.\n  Pan, hex, washer, button and socket heads default to `head_underside`\n  (the existing axis bearing frame); other wood screws and nails default\n  to `head_top`. A non-wood bolt keeps its existing bearing placement.\n  Nominal `wood.length` and row selection are unchanged: a head K mm\n  behind the axis is driven K mm deeper, with tip and embedment increased\n  by K. A countersunk source already starting at its axis needs no shift,\n  and keeps its tip at L. No head holes are cut; intentional head/shank\n  overlap with wood is not an error of the frame's fastening checks.\n  Fasteners on a metal connector keep their hole's bearing placement.\n  Swap Fastener recomputes seating from the new source and selected row\n  while keeping the member's entry frame, component and joint.\n  `build_parts.parts[].seating` gives the measured `head_top_distance`\n  from the entry face (negative stands proud, positive is sunk) and\n  `tip_distance`, in millimetres; both come from the placed body's bounds\n  for an axis-aligned source (otherwise `seating` is null), whatever way\n  the fastener is driven (a sloped roof's too). With them `members` and\n  `of` (mitcad#521): how many of its junction's members its shaft passes\n  through (its points from the entry face to the tip, every half\n  millimetre, in a member's material) and how many the junction has.\n\n- **Warnings, not refusals** (in `warnings`, `d` the diameter):\n  - the embedment (the length less the thickness gone through) under\n    6 × `d`: `screw 1 embeds 22 mm in Beam1: at least 30 mm` (the\n    members by their component names);\n  - a fastener nearer than 3 × `d` to an edge of the contact:\n    `screw 2 is 10 mm from an edge: at least 15 mm`;\n  - nearer than 10 × `d` to an end of the member it goes through, along\n    that member's axis: `screw 1 is 37 mm from the end of C3: at least\n    50 mm`;\n  - longer than both members together: `screw 1 goes through C5`.\n\n- **What is made.** One component per fastener (role `fastener`, its\n  source the wood fastener's), each with a `rigid` joint, flipped, between\n  its `axis` frame and the member it is driven from, at its entry point\n  (that member's `end_a` frame with a `frame_override`: the entry point,\n  z out of the member towards the head). The first is the answer's\n  `component`; its record's `adds` lists the others, and `build_remove` of\n  it takes them all. Every one's record has `junction`. No holes are cut.\n\n- `build_preview` with the same fields answers `fasteners` (`{frame, at}`\n  per fastener, `at` the joint's frame in the design), `fastener_parts`,\n  `size` (`{config, diameter, length}`) and `warnings`.\n\n### BUILD: timber construction > Brackets, hangers and post bases\n\n`build_connect` with a connector whose `placement` is `outer` fits it by\nthe members' sections and places it on their outer faces:\n\n- `fit.kind` `hanger` and `angle` go on a junction with an end on a side\n  (`T`, `L`); `post_base` on a member's free end, named instead of a\n  junction: `\"end\": {\"component\": \"C3\", \"end\": \"a\"}`.\n\n- `fit.section` `[a, b]`: the member that is carried (`a`; the post) has\n  that section, either way round, within 1 mm; `fit.width` `[min, max]`:\n  its smaller section dimension is within it. Otherwise refused (`the\n  hanger fits 48 × 148, C5 is 48 × 123`). A slot connector at a junction\n  of members, or an outer one at a junction of slot profiles, is refused.\n\n- The connector's first mate's frame (`mount`; its `to`, `face` or `end`,\n  is not read) is placed by a `rigid` joint, flipped, on `b`'s (the\n  post's) `end_a` frame with a `frame_override` whose z points out of `b`\n  towards the connector; so in the connector's design the `mount` frame's\n  z points into the carrier or the post. Where the `mount` frame goes, its\n  axes in the connector's design:\n  - `hanger`: at the middle of `a`'s end on `b`'s face, z into `b`, x the\n    direction of `a`'s section most up (the host's +Z; of a vertical `a`,\n    its +X);\n  - `angle`: on `b`'s face at the middle of the edge where `a`'s chosen\n    side meets it, z into `b`, x that side's outward normal; `side`\n    (`x+`, `x-`, `y+`, `y-` of `a`'s section; default the larger side,\n    `y+` when W ≥ T, else `x+`) chooses it;\n  - `post_base`: at the middle of the end, z into the member along its\n    axis, x its +X.\n\n- Its fasteners: one per hole frame of each `fasteners` entry, a `rigid`\n  joint, flipped, between the fastener's `axis` frame and the hole frame;\n  the warnings above (embedment into `on`, edges) apply to each.\n\n- The answer and the record as a slot connector's (`adds`, `junction`).\n\n### BUILD: timber construction > Joinery\n\n`build_connect` with `joint` instead of `part` cuts the members:\n\n```json\n{\"cmd\": \"build_connect\", \"junction\": \"C7:end_b|C6:side\", \"joint\": {\"kind\": \"half_lap\"}}\n```\n\n`joint` is `{\"kind\", \"depth\", \"on\"}`:\n\n### BUILD: timber construction > Classes\n\n`build_connect` with `joint` (no `part`) is class `model`; with a part,\nas before.\n\n## BUILD: choosing and swapping fasteners\n\n**A frame's fastener.** `build_frame` (and a frame's `build_edit`) takes\n`fastener` (a wood screw or nail, *Wood fasteners*) and `fastener_count`\n(how many at each junction, default 2). With a row in `fastener.config`\nevery junction gets that size (a nail `3.1x90`); without one each\njunction's are sized from its members, as `build_connect` sizes them. The\ndefinition keeps both: a frame laid out again drives the same fastener,\nsize and count. The warnings are `build_connect`'s (the first ten).\n\n**A spacing set's fasteners.** `build_place` with `spacing` takes\n`spacing.fastener` and `spacing.fastener_count` (as a frame's; none: no\nfasteners, the default). Each member is then fastened to its hosts: at\nevery junction of a member with a part outside the set that has no\nconnector (a joist on the beams it stands on and reaches, a deck board on\neach joist it crosses), `fastener_count` of them as `build_connect` drives\nthem, in the same undo step as the set. The answer adds `fasteners`, the\njunctions fastened, and its `warnings` the fasteners'. The set keeps them\nin its definition: `build_edit` with `spacing` (which may change\n`fastener` and `fastener_count`) takes the set's fasteners away and\ndrives them anew with the members, in its one undo step, and answers\n`fasteners` too; `build_remove` with `\"set\": true` removes them with the\nset. A set's fasteners are the wood fasteners at junctions of exactly one\nof its members with another part; one connected there by hand is taken\naway with them when the set is laid out again. `build_edit` with\n`spacing.fastener` is class `remote`.\n\n- **The size.** `part.config` names the row. Left out, a wood fastener at\n  a junction is sized from the junction's members as `build_connect`\n  sizes it (once per junction); one without a junction (a hanger's\n  screws) and a connector's fastener take the source's default row.\n\n- **The warnings** of each wood fastener at its junction for the new\n  size, as `build_connect` gives them (embedment, edges, the member's\n  end, through), numbered by the fastener's place at its junction.\n",
+    "truncated": false
+  }
+]

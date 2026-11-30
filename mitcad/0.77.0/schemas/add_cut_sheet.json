@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a cut sheet to a component's Drawings folder (the root's when left out): its material's size and the parts it starts with, laid out. Result: drawing, name, component, parts (their ids), warnings. Its reference: model_reference {\"command\": \"add_cut_sheet\"}.",
+  "examples": [
+    {
+      "cmd": "add_cut_sheet",
+      "height": 1220,
+      "name": "Plywood 12",
+      "width": 2440
+    },
+    {
+      "bodies": [
+        "Side",
+        {
+          "body": "Shelf",
+          "occurrence": "O2"
+        }
+      ],
+      "cmd": "add_cut_sheet",
+      "count": 2
+    }
+  ],
+  "properties": {
+    "bodies": {
+      "description": "The bodies it starts with as parts: each a body's uid or name, or {\"body\", \"occurrence\", \"count\"} with the occurrence path that places it and how many of it (the command's count when left out)",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      },
+      "type": "array"
+    },
+    "cmd": {
+      "const": "add_cut_sheet"
+    },
+    "component": {
+      "description": "The component (uid or name)",
+      "type": "string"
+    },
+    "count": {
+      "description": "How many of each",
+      "maximum": 1000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "cutting": {
+      "additionalProperties": false,
+      "description": "The plasma torch's settings of the cut sheet's grbl program; add_cut_sheet: each left out takes its default, edit_cut_sheet: each left out stays as it is",
+      "properties": {
+        "cut_height": {
+          "description": "The torch's height while it cuts, mm (1.5)",
+          "type": "number"
+        },
+        "feed": {
+          "description": "The cut feed, mm/min (2000)",
+          "type": "number"
+        },
+        "lead_in": {
+          "description": "The longest lead-in, mm (4)",
+          "type": "number"
+        },
+        "line_numbers": {
+          "default": false,
+          "description": "N words on every line",
+          "type": "boolean"
+        },
+        "pierce_delay": {
+          "description": "How long it waits after it fires, s (0.5)",
+          "type": "number"
+        },
+        "pierce_height": {
+          "description": "The torch's height while it pierces, mm (3.8)",
+          "type": "number"
+        },
+        "travel_height": {
+          "description": "The height it moves across at, mm (10)",
+          "type": "number"
+        },
+        "units": {
+          "description": "The program's units",
+          "enum": [
+            "millimetres",
+            "inches"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "flat": {
+      "default": false,
+      "description": "Each body's Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face's outline; a sheet-metal body only, and no face",
+      "type": "boolean"
+    },
+    "gap": {
+      "description": "The room between nested parts and from the edges, mm; 5 when left out",
+      "type": "number"
+    },
+    "height": {
+      "description": "The material's height, mm (default 300)",
+      "type": "number"
+    },
+    "kerf": {
+      "description": "The cutting beam's width, mm (0 to 10): the export moves outer outlines out and holes in by half of it",
+      "type": "number"
+    },
+    "name": {
+      "description": "Its name; default the next free one",
+      "type": "string"
+    },
+    "nest": {
+      "default": false,
+      "description": "The parts placed by simple automatic nesting",
+      "type": "boolean"
+    },
+    "width": {
+      "description": "The material's width, mm (default 600)",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "add_cut_sheet",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
