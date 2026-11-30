@@ -10,6 +10,7 @@ Imported byte-for-byte from [Forge main at 11d876a](https://github.com/brainboxe
 | [0.48.1](versions/0.48.1/SOURCE.md) | Complete registry |
 | [0.49.0](versions/0.49.0/SOURCE.md) | Complete registry + full describe |
 | [0.50.0](versions/0.50.0/SOURCE.md) | Complete registry + full describe |
+| [0.52.0](versions/0.52.0/SOURCE.md) | Complete registry + full describe |
 
 The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. Registry diffs use exact JSON registry fields; the historic 0.42.0 Markdown is never used as a registry. The 0.42.0 canonical capture has its own SOURCE.md. Describe snapshots are retained separately and automatically compared across adjacent fully captured versions.
 
@@ -29,5 +30,8 @@ Both missing registries were captured and independently re-read for equality in 
 | 0.48.1 | 866 | 801 | 799 |
 | 0.49.0 | 886 | 821 | 819 |
 | 0.50.0 | 930 | 864 | 862 |
+| 0.52.0 | 994 | 929 | 927 |
+
+0.52.0 was captured from released runtime v0.3.9 with two matching native reads; see [registry provenance](versions/0.52.0/SOURCE.md), [describe provenance](versions/0.52.0/DESCRIBE_SOURCE.json) and [capture run 46390623687](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46390623687). Reproduce into a fresh output directory using the [candidate procedure](../../docs/capture.md) with `--backend solidcraft --version 0.52.0 --runtime-release v0.3.9 --upstream-commit 4ae1032cb75d15c45d07621107834ada04294aa7`.
 
 Generated schema differences are available as schema-changes-from-<version>.json and .md in the build branch and as readable version-page sections. Exact metadata changes (including documentation changes) are not a breaking-change classification.
