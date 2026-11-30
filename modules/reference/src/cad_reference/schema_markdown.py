@@ -136,6 +136,9 @@ def schema_markdown(schema, title):
             lines.extend([text(schema["description"]), ""])
         refs = local_references(schema, title)
         fields = field_table(schema, refs)
+        if fields:
+            lines.extend(["Required refers to presence in the current object, not whether the value may be null. "
+                          "Defaults are native schema declarations, not inferred runtime behavior.", ""])
         lines.extend(fields or structure(schema, refs=refs))
         lines.append("")
         nested = [(name, structure(child, refs=refs)) for name, child in sorted(schema.get("properties", {}).items())]
