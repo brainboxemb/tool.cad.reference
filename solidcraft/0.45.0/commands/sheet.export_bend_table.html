@@ -38,7 +38,7 @@ Required refers to presence in the current object, not whether the value may be 
 	<meta itemprop="name" content="sheet.export_bend_table">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export a sheet’s bend table: a row per bend, in mm and degrees, with the rule and the bend’s centre line in flat coordinates. A bend that cut-outs split has a row for each piece.
 Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
-	<meta itemprop="wordCount" content="887">
+	<meta itemprop="wordCount" content="908">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.export_bend_table">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export a sheet’s bend table: a row per bend, in mm and degrees, with the rule and the bend’s centre line in flat coordinates. A bend that cut-outs split has a row for each piece.
@@ -510,34 +510,96 @@ Required refers to presence in the current object, not whether the value may be 
 <p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `sheet.export_bend_table` returns: the file it wrote, or the table&rsquo;s text.</p>
-<ul>
-<li><code>anyOf 1</code> — <code>object</code>: The table went to `path`.
-<ul>
-<li><code>bends</code> — <code>integer</code> (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></li>
-<li><code>format</code> — <a href="#output-json-schema-type-bendtableformat"><code>BendTableFormat</code></a>
- (required in this object)</li>
-<li><code>param_warnings</code> — <code>array</code> of (<code>string</code>): In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
-<ul>
-<li><code>Array item</code> — <code>string</code></li>
-</ul>
-</li>
-<li><code>path</code> — <code>string</code> (required in this object)</li>
-</ul>
-</li>
-<li><code>anyOf 2</code> — <code>object</code>: No `path`: the table&rsquo;s text.
-<ul>
-<li><code>bends</code> — <code>integer</code> (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></li>
-<li><code>format</code> — <a href="#output-json-schema-type-bendtableformat"><code>BendTableFormat</code></a>
- (required in this object)</li>
-<li><code>param_warnings</code> — <code>array</code> of (<code>string</code>): In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
-<ul>
-<li><code>Array item</code> — <code>string</code></li>
-</ul>
-</li>
-<li><code>text</code> — <code>string</code> (required in this object)</li>
-</ul>
-</li>
-</ul>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<p>This schema is composed with <code>anyOf</code>. Each object variant is shown separately; the exact JSON Schema below remains authoritative.</p>
+<h3 data-hextra-search-id="anyof-variant-1">anyOf variant 1<span class="hx:absolute hx:-mt-20" id="anyof-variant-1"></span>
+    <a href="#anyof-variant-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The table went to `path`.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>bends</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many rows the table has: one per bend, or per stretch of a bend that cut-outs split.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>format</code></td>
+					<td><a href="#output-json-schema-type-bendtableformat"><code>BendTableFormat</code></a>
+</td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>path</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="anyof-variant-2">anyOf variant 2<span class="hx:absolute hx:-mt-20" id="anyof-variant-2"></span>
+    <a href="#anyof-variant-2" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>No `path`: the table&rsquo;s text.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>bends</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many rows the table has: one per bend, or per stretch of a bend that cut-outs split.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>format</code></td>
+					<td><a href="#output-json-schema-type-bendtableformat"><code>BendTableFormat</code></a>
+</td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>text</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
 <h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
     <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="output-json-schema-type-bendtableformat">Output JSON Schema type BendTableFormat<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-bendtableformat"></span>
     <a href="#output-json-schema-type-bendtableformat" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
