@@ -1,0 +1,49 @@
+[
+  {
+    "id": "view.ambient_occlusion",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`view.ambient_occlusion`: soft contact shading in the GPU viewport, on or off. A display\nsetting the app keeps; the design is not changed.",
+      "properties": {
+        "enabled": {
+          "description": "True turns it on, false off.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "AmbientOcclusionParams",
+      "type": "object"
+    },
+    "label": "Ambient Occlusion",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `view.ambient_occlusion` returns.",
+      "properties": {
+        "enabled": {
+          "description": "Whether it is on now.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "AmbientOcclusionResult",
+      "type": "object"
+    },
+    "params": "enabled: bool \u2192 enabled; apply soft contact shading in the GPU viewport"
+  }
+]

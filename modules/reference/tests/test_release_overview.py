@@ -22,11 +22,13 @@ class ReleaseOverviewTests(unittest.TestCase):
         versions = [
             {"version": "1.0", "native_reference": True, "source": {"command_schema_count": 3}},
             {"version": "2.0", "native_reference": True, "source": {"command_schema_count": 4},
-             "native_compared_to": "1.0"},
+             "native_compared_to": "1.0", "native_changes": {
+                 "commands": {"added": 1, "removed": 0, "changed": 2},
+                 "queries": {"added": 0, "removed": 1, "changed": 1}}},
         ]
         counts = {v["version"]: [{"name": key, "count": value} for key, value in
                                   (("commands", 5), ("queries", 2), ("features", 1), ("tools", 3))]
                   for v in versions}
         body = "\n".join(release_overview("mitcad", versions, counts, prefix="mitcad/"))
-        self.assertIn("[2.0](mitcad/2.0/_index.md) | 5 / 4 | 2 | 1 | 3 | [From 1.0](mitcad/2.0/_index.md)", body)
+        self.assertIn("[2.0](mitcad/2.0/_index.md) | 5 / 4 | 2 | 1 | 3 | [1.0: +1 / −1 / 3 changed](mitcad/2.0/_index.md)", body)
         self.assertIn("[1.0](mitcad/1.0/_index.md) | 5 / 3 | 2 | 1 | 3 | Baseline", body)
