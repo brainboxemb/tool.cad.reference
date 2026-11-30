@@ -59,6 +59,47 @@ class MarkdownTests(unittest.TestCase):
         other = next(row for row in rows if row.startswith("| ` other `"))
         self.assertIn("| No | No declared default. |  |", other)
 
+    def test_composed_object_variants_use_field_tables(self):
+        schema = {
+            "anyOf": [
+                {
+                    "description": "First result shape.",
+                    "properties": {
+                        "feature": {"type": "integer"},
+                        "name": {"type": "string"},
+                    },
+                    "required": ["feature", "name"],
+                    "type": "object",
+                },
+                {
+                    "properties": {
+                        "occurrences": {"type": ["array", "null"]},
+                    },
+                    "required": ["occurrences"],
+                    "type": "object",
+                },
+            ]
+        }
+        body = "\n".join(schema_markdown(schema, "Output JSON Schema"))
+        self.assertIn("### anyOf variant 1", body)
+        self.assertIn("### anyOf variant 2", body)
+        self.assertEqual(body.count("| Field | Type | Required here | Description | Constraints |"), 2)
+        self.assertIn("| ` feature ` | ` integer ` | Yes |", body)
+        self.assertIn("First result shape.", body)
+        self.assertNotIn("- ` anyOf 1 `", body)
+
+    def test_mixed_composition_keeps_structure_fallback(self):
+        schema = {
+            "anyOf": [
+                {"properties": {"name": {"type": "string"}}, "type": "object"},
+                {"type": "string"},
+            ]
+        }
+        body = "\n".join(schema_markdown(schema, "Output JSON Schema"))
+        self.assertIn("- ` anyOf 1 `", body)
+        self.assertIn("- ` anyOf 2 `", body)
+        self.assertNotIn("### anyOf variant 1", body)
+
     def test_array_type_markup(self):
         from cad_reference.schema_markdown import type_markdown
         self.assertEqual(type_markdown({"type": "array", "items": {"type": "string"}}, {}), "` array ` of (` string `)")
