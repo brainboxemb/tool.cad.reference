@@ -164,28 +164,24 @@
 
   if (root.dataset.kind === 'catalog') {
     const solid = root.dataset.backend === 'solidcraft';
-    const headings = [...body.children].filter(e => e.tagName === (solid ? 'H3' : 'H2'));
+    const commands = [...body.children].find(e => e.tagName === 'H2' &&
+      (solid ? e.textContent.trim() === 'Command registry' : /^Commands \(\d+\)$/.test(e.textContent.trim())));
+    if (commands) commands.id = solid ? 'commands' : 'category-commands';
+    const headings = [...body.children].filter(e => e.tagName === 'H3' ||
+      (!solid && e.tagName === 'H2' && e !== commands));
     const groups = headings.map(heading => {
-      const name = heading.textContent.split(' (')[0].trim();
+      const name = heading.textContent.replace(/ \(\d+\)$/, '').trim();
       const group = groupHeading(heading, 'section', 'group');
       group.dataset.namespace = name;
-      if (!solid) group.id = 'category-' + name.toLowerCase();
-      if (solid) {
-        group.querySelectorAll('tbody tr').forEach(row => {
-          row.classList.add('command');
-          compactParameterSummary(row);
-        });
-        group.querySelectorAll('table').forEach(t => wrapTable(t, 'catalog-table'));
-      } else {
-        group.querySelectorAll(':scope > ul').forEach(ul => {
-          ul.classList.add('native-catalog');
-          ul.querySelectorAll(':scope > li').forEach(li => li.classList.add('entry'));
-        });
-      }
+      group.dataset.category = !solid && name.startsWith('Commands: ') ? 'commands' : name.toLowerCase();
+      if (!solid && heading.tagName === 'H2') group.id = 'category-' + group.dataset.category;
+      group.querySelectorAll('tbody tr').forEach(row => {
+        row.classList.add('command');
+        compactParameterSummary(row);
+      });
+      group.querySelectorAll('table').forEach(t => wrapTable(t, 'catalog-table'));
       return group;
     });
-    const commands = [...body.children].find(e => e.tagName === 'H2' && e.textContent.trim() === 'Command registry');
-    if (commands) commands.id = 'commands';
     const filter = document.getElementById('filter');
     const ns = document.getElementById('namespace');
     const requested = new URLSearchParams(location.search).get('namespace');
@@ -195,13 +191,15 @@
       let total = 0;
       for (const group of groups) {
         let count = 0;
-        group.querySelectorAll(solid ? '.command' : '.entry').forEach(row => {
-          row.hidden = !!(ns?.value && ns.value !== group.dataset.namespace) || !(row.dataset.searchText ?? row.textContent.toLowerCase()).includes(q);
+        group.querySelectorAll('.command').forEach(row => {
+          const selected = !ns?.value || ns.value === group.dataset.namespace || (!solid && ns.value === group.dataset.category);
+          row.hidden = !selected || !(row.dataset.searchText ?? row.textContent.toLowerCase()).includes(q);
           if (!row.hidden) count++;
         });
         group.hidden = !count;
         total += count;
       }
+      if (!solid && commands) commands.hidden = !groups.some(g => g.dataset.category === 'commands' && !g.hidden);
       document.getElementById('result-count').textContent = total + ' matching entries';
     }
     filter.addEventListener('input', apply);

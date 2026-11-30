@@ -206,8 +206,10 @@ def mitcad_content(out, content, item):
                           (text(kind), str(delta["added"]), str(delta["removed"]), str(delta["changed"]))
                           for kind, delta in sorted(item["native_changes"].items())
                       ])])
+    command_groups = {}
     for category, names in sorted(index.items()):
         lines.extend([f"## {category.title()} ({len(names)})", ""])
+        rows = {}
         gaps = manifest["lookup_gaps"].get(category, [])
         for key in names:
             doc = prefix / category / f"{key}.md"
@@ -235,11 +237,42 @@ def mitcad_content(out, content, item):
                 if value[0].get("example") and value[0]["example"] not in native:
                     body.extend(["## Upstream example (not replay-verified)", "", fence(str(value[0]["example"])), ""])
                 body.extend(["## Native reference text", "", native, ""])
-            write_page(content, doc, key, body, referenceBackend="mitcad", referenceVersion=version, referenceCategory=category, referenceKind="command")
-            lines.append("- " + link(key, f"{category}/{key}.md") + (" — native lookup gap" if key in gaps else ""))
-        lines.append("")
+            group = _mitcad_command_group(value) if category == "commands" else category.title()
+            write_page(content, doc, key, body, referenceBackend="mitcad", referenceVersion=version,
+                       referenceCategory=category, referenceGroup=group, referenceKind="command")
+            rows.setdefault(group, []).append(_mitcad_catalog_row(category, key, value, key in gaps))
+        for group, entries in sorted(rows.items()):
+            if category == "commands":
+                lines.extend(["### " + text(group), ""])
+                command_groups[group] = len(entries)
+            lines.extend(table(("Entry ID", "Contract", "Native summary / fields"), entries))
     write_page(content, relative, f"Mitcad {version}", lines, referenceBackend="mitcad", referenceVersion=version, referenceKind="catalog")
-    return [{"name": category, "count": len(names)} for category, names in sorted(index.items())]
+    return ([{"name": category, "count": len(names)} for category, names in sorted(index.items())],
+            [{"name": group, "count": count} for group, count in sorted(command_groups.items())])
+
+
+def _mitcad_command_group(pages):
+    """Use the native documentation section, never invent a command namespace."""
+    page = pages[0]
+    path = page.get("path") or page.get("section") or "Unclassified (native section unavailable)"
+    return "Commands: " + " ".join(path.removeprefix("Commands > ").split())
+
+
+def _mitcad_catalog_row(category, key, value, gap):
+    entry = link(key, f"{category}/{key}.md")
+    if gap:
+        return entry, "Lookup gap", "Native reference lookup returned an error."
+    if category == "tools":
+        schema = value.get("inputSchema")
+        description = value.get("description", "")
+    else:
+        schema = schema_for(value)
+        page = value[0]
+        description = (schema or {}).get("description") or page.get("purpose") or page.get("path", "")
+    fields = [name for name in (schema or {}).get("properties", {}) if name != "cmd"]
+    if fields:
+        description += " Fields: " + ", ".join(sorted(fields)) + "."
+    return entry, "JSON Schema" if schema is not None else "Native text", text(description)
 
 
 def research_pages(source, out, content, backend, releases):
@@ -282,18 +315,21 @@ def generate_content(out, source):
     home = ["Versioned engineering reference for SolidCraft and Mitcad.", "", link("Machine index", "../index.json"), ""]
     for backend, versions in index.items():
         categories = {}
+        command_groups = {}
         releases = []
         history = build_history(out / backend, versions) if backend == "solidcraft" else {}
         for item in reversed(versions):
             version = item["version"]
             if item.get("native_reference"):
-                categories[version] = mitcad_content(out, content, item)
+                categories[version], command_groups[version] = mitcad_content(out, content, item)
             elif item.get("registry"):
                 categories[version] = solidcraft_content(out, content, item, history)
             else:
                 continue
             releases.append(version)
         navigation[backend] = {"versions": releases, "categories": categories}
+        if command_groups:
+            navigation[backend]["commandGroups"] = command_groups
         write_page(content, Path(backend) / "_index.md", title(backend),
                    release_overview(backend, versions, categories) + research_pages(source, out, content, backend, releases)
                    + source_notes(backend), referenceKind="overview")

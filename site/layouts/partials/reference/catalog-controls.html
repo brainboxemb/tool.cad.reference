@@ -7,6 +7,17 @@
     <option value="{{ .name }}">{{ .name }} ({{ .count }})</option>
   {{ end }}
   </select></label>
+  {{ else if eq .Params.referenceBackend "mitcad" }}
+  <label>Category / native section<select id="namespace"><option value="">All entries</option>
+  {{ $entry := index site.Data.reference_navigation "mitcad" }}
+  {{ range index $entry.categories .Params.referenceVersion }}
+    <option value="{{ .name }}">{{ .name | humanize }} ({{ .count }})</option>
+  {{ end }}
+  <optgroup label="Native command sections">
+  {{ range index $entry.commandGroups .Params.referenceVersion }}
+    <option value="{{ .name }}">{{ strings.TrimPrefix "Commands: " .name }} ({{ .count }})</option>
+  {{ end }}
+  </optgroup></select></label>
   {{ end }}
   <p id="result-count" role="status"></p>
 </div>

@@ -284,6 +284,24 @@ def verify(site, out):
                         assert page.locator(f"#{section} > {target}").count() == 1
                         check_structure_landing(target_link, f"nested-rules-{section}")
                         assert page.locator(target).evaluate("(e) => e.open")
+                    for lane in ("", "dev/"):
+                        for version, command_count in (("0.70.0", 345), ("0.77.0", 378)):
+                            visit(lane + f"mitcad/{version}/?namespace=commands", f"{lane.replace('/', '')}-mitcad-{version}-commands")
+                            assert page.locator("#namespace").input_value() == "commands"
+                            assert page.locator(".command:visible").count() == command_count
+                            assert page.locator("#category-commands").is_visible()
+                            page.locator("#namespace").select_option("Commands: Sketch commands")
+                            assert page.locator(".command:visible").count() > 1
+                            page.locator("#filter").fill("sketch.add_rectangle")
+                            assert page.locator(".command:visible").count() == 1
+                            assert page.locator(".command:visible").inner_text().startswith("sketch.add_rectangle")
+                            page.locator("#filter").fill("width")
+                            assert page.locator(".command:visible a", has_text="sketch.add_rectangle").count() == 1
+                            page.locator("#filter").fill("")
+                            page.locator("#namespace").select_option("features")
+                            assert page.locator("#category-features").is_visible()
+                            assert not page.locator("#category-commands").is_visible()
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
                     visit("dev/mitcad/0.70.0/commands/add_feature.html", "mitcad-command")
                     assert page.locator('.section-links a[href="#native-schema"]').count() == 1
                     assert page.locator('.section-links a[href="#native-reference"]').count() == 1

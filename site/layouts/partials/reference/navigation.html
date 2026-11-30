@@ -26,6 +26,11 @@
         {{ if eq $backend "solidcraft" }}{{ $href = printf "%s?namespace=%s#commands" $catalog (.name | urlquery) }}{{ end }}
         <a class="reference-category" href="{{ $href }}"{{ if eq .name $category }} aria-current="true"{{ end }}><span>{{ .name }}</span><small>{{ .count }}</small></a>
       {{ end }}
+      {{ if and (eq $backend "mitcad") (eq $category "commands") }}
+        {{ with $.Params.referenceGroup }}
+          <a class="reference-category" href="{{ printf "%s?namespace=%s#category-commands" $catalog (. | urlquery) }}">Current section: {{ strings.TrimPrefix "Commands: " . }}</a>
+        {{ end }}
+      {{ end }}
     </nav>
   </details>
 </aside>
