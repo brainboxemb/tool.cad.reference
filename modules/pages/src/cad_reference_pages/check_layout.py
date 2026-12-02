@@ -75,15 +75,15 @@ def verify(site, out):
                             lane_index = json.loads((site / lane / "index.json").read_text())
                             solid_versions = [entry for entry in lane_index["solidcraft"] if entry["registry"]]
                             assert rows.first.locator("td").nth(0).inner_text() == solid_versions[-1]["version"]
-                            if solid_versions[-1]["version"] == "0.52.0":
+                            if len(solid_versions) >= 2 and solid_versions[-1].get("describe"):
                                 latest = solid_versions[-1]
-                                assert latest["compared_to"] == "0.50.0"
-                                assert latest["schema_compared_to"] == "0.50.0"
+                                assert latest["compared_to"] == solid_versions[-2]["version"]
+                                assert latest["schema_compared_to"] == solid_versions[-2]["version"]
                                 assert rows.first.locator("td").nth(1).inner_text() == str(latest["describe"]["command_count"])
                                 for field in ("changes", "schema_changes"):
                                     delta = latest[field]
                                     assert f"+{delta['added']} / −{delta['removed']} / {delta['changed']} changed" in rows.first.inner_text()
-                                assert page.request.get(base + lane + "solidcraft/0.52.0/changes.html").ok
+                                assert page.request.get(base + lane + f"solidcraft/{latest['version']}/changes.html").ok
                             assert "Baseline" in rows.last.inner_text()
                             href = base + lane + "solidcraft/0.50.0/changes.html"
                             diff = historical.locator('a[href$="/0.50.0/changes.html"]').first
@@ -106,13 +106,13 @@ def verify(site, out):
                         assert "Baseline" in native.inner_text()
                         mitcad_versions = [entry for entry in lane_index["mitcad"] if entry["native_reference"]]
                         assert native_rows.first.locator("td").nth(0).inner_text() == mitcad_versions[-1]["version"]
-                        if mitcad_versions[-1]["version"] == "0.77.0":
+                        if len(mitcad_versions) >= 2:
                             latest = mitcad_versions[-1]
-                            assert latest["native_compared_to"] == "0.70.0"
+                            assert latest["native_compared_to"] == mitcad_versions[-2]["version"]
                             totals = {key: sum(delta[key] for delta in latest["native_changes"].values())
                                       for key in ("added", "removed", "changed")}
                             assert f"+{totals['added']} / −{totals['removed']} / {totals['changed']} changed" in native_rows.first.inner_text()
-                            assert page.request.get(base + lane + "mitcad/0.77.0/native-changes-from-0.70.0.json").ok
+                            assert page.request.get(base + lane + f"mitcad/{latest['version']}/native-changes-from-{latest['native_compared_to']}.json").ok
                         explanation = page.get_by_role("heading", name="Where does this information come from?")
                         assert explanation.count() == 1
                         assert page.locator('.reference-markdown a[href="https://github.com/mitcad/Mitcad/blob/main/docs/mcp.md"]').count() == 1

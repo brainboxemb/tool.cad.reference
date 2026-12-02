@@ -1,0 +1,51 @@
+[
+  {
+    "brief": false,
+    "command": "rename_parameter_group",
+    "path": "Commands > Timeline and parameters",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Renames a group of user parameters: its subgroups and the parameters in them follow. Refused when another group has the new path. Result: group (the new path). Its reference: model_reference {\"command\": \"rename_parameter_group\"}.",
+      "examples": [
+        {
+          "cmd": "rename_parameter_group",
+          "group": "Cabinet/Doors",
+          "new_group": "Cabinet/Fronts"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "rename_parameter_group"
+        },
+        "group": {
+          "description": "The group's path",
+          "minLength": 1,
+          "type": "string"
+        },
+        "new_group": {
+          "description": "Its whole new path (Cabinet/Fronts)",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "group",
+        "new_group"
+      ],
+      "title": "rename_parameter_group",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Timeline and parameters",
+    "sections": [],
+    "text": "Commands > Timeline and parameters\n\n| Command | Fields | Result |\n|---|---|---|\n| `rename_parameter_group` | `group`, `new_group` (the whole new path) | `group`: the new path |\n\n## Parameter groups\n\n- **Rename.** `rename_parameter_group` gives a group a whole new path\n  (`{\"group\": \"Cabinet\", \"new_group\": \"Table\"}`, `Rename Parameter Group\n  Cabinet to Table`): its subgroups and every parameter in them follow\n  (`Cabinet/Doors` becomes `Table/Doors`). A new path may put the group\n  under another one (`Material/Fronts`); the parents it lacks are made.\n  Refused: a group that does not exist, a path another group has, and a\n  path within the group itself. The same path is no undo step.\n",
+    "truncated": false
+  }
+]

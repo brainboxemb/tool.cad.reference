@@ -45,7 +45,7 @@ class ReferenceTests(unittest.TestCase):
             self.assertEqual(len(json.loads((a / "solidcraft/0.50.0/index.json").read_text())), 930)
             self.assertTrue((a / "solidcraft/0.50.0/commands/solid.box.json").is_file())
             self.assertTrue(any((a / "solidcraft/0.50.0").glob("changes-from-*.json")))
-            expected = {"0.42.0":647,"0.43.0":658,"0.45.0":819,"0.48.1":866,"0.49.0":886,"0.50.0":930,"0.52.0":994}
+            expected = {"0.42.0":647,"0.43.0":658,"0.45.0":819,"0.48.1":866,"0.49.0":886,"0.50.0":930,"0.52.0":994,"0.53.0":1012}
             previous = None
             for version, count in expected.items():
                 entry = versions[version]
@@ -84,6 +84,20 @@ class ReferenceTests(unittest.TestCase):
                 for field in ("changes", "schema_changes"):
                     delta = latest[field]
                     self.assertIn(f"[0.50.0: +{delta['added']} / −{delta['removed']} / {delta['changed']} changed]({prefix}0.52.0/changes.md)", overview)
+            newest = versions["0.53.0"]
+            self.assertEqual(newest["compared_to"], "0.52.0")
+            self.assertEqual(newest["schema_compared_to"], "0.52.0")
+            self.assertEqual(newest["describe"]["input_schema_count"], 947)
+            self.assertEqual(newest["describe"]["output_schema_count"], 945)
+            self.assertEqual(newest["changes"]["added"] - newest["changes"]["removed"], 18)
+            for page, prefix in ((a / "content/_index.md", "solidcraft/"),
+                                 (a / "content/solidcraft/_index.md", "")):
+                overview = page.read_text()
+                self.assertIn(f"[0.53.0]({prefix}0.53.0/_index.md) | 1012 | 947 / 945", overview)
+                self.assertLess(overview.index("[0.53.0]"), overview.index("[0.52.0]"))
+                for field in ("changes", "schema_changes"):
+                    delta = newest[field]
+                    self.assertIn(f"[0.52.0: +{delta['added']} / −{delta['removed']} / {delta['changed']} changed]({prefix}0.53.0/changes.md)", overview)
             mitcad = (a / "content/mitcad/_index.md").read_text()
             newer = next(item for item in index["mitcad"] if item["version"] == "0.77.0")
             self.assertEqual(newer["native_compared_to"], "0.70.0")
@@ -101,6 +115,23 @@ class ReferenceTests(unittest.TestCase):
             totals = {key: sum(delta[key] for delta in newer["native_changes"].values()) for key in ("added", "removed", "changed")}
             self.assertIn(f"[0.77.0](0.77.0/_index.md) | 378 / 376 | 201 | 132 | 10 | [0.70.0: +{totals['added']} / −{totals['removed']} / {totals['changed']} changed](0.77.0/_index.md)", mitcad)
             self.assertLess(mitcad.index("[0.77.0]"), mitcad.index("[0.70.0]"))
+            newest_mitcad = next(item for item in index["mitcad"] if item["version"] == "0.79.0")
+            self.assertEqual(newest_mitcad["native_compared_to"], "0.77.0")
+            self.assertEqual(newest_mitcad["source"]["counts"], {"commands":389,"queries":214,"features":132})
+            self.assertEqual(newest_mitcad["source"]["command_schema_count"], 387)
+            self.assertEqual(newest_mitcad["source"]["tool_count"], 11)
+            self.assertEqual(len(newest_mitcad["source"]["lookup_gaps"]["queries"]), 5)
+            self.assertEqual(len(newest_mitcad["source"]["lookup_gaps"]["features"]), 2)
+            native_diff = json.loads((a / "mitcad/0.79.0/native-changes-from-0.77.0.json").read_text())
+            self.assertEqual(set(native_diff), {"commands", "queries", "features", "tools"})
+            newest_counts = {"commands":389,"queries":214,"features":132,"tools":11}
+            for kind, delta in native_diff.items():
+                self.assertEqual(delta["unchanged"] + len(delta["changed"]) + len(delta["removed"]), new_counts[kind])
+                self.assertEqual(delta["unchanged"] + len(delta["changed"]) + len(delta["added"]), newest_counts[kind])
+                self.assertEqual(newest_mitcad["native_changes"][kind], {key: len(delta[key]) for key in ("added", "removed", "changed")})
+            totals = {key: sum(delta[key] for delta in newest_mitcad["native_changes"].values()) for key in ("added", "removed", "changed")}
+            self.assertIn(f"[0.79.0](0.79.0/_index.md) | 389 / 387 | 214 | 132 | 11 | [0.77.0: +{totals['added']} / −{totals['removed']} / {totals['changed']} changed](0.79.0/_index.md)", mitcad)
+            self.assertLess(mitcad.index("[0.79.0]"), mitcad.index("[0.77.0]"))
             self.assertIn("[0.70.0](0.70.0/_index.md) | 345 / 343 | 177 | 118 | 10 | Baseline", mitcad)
             self.assertIn("[0.70.0](mitcad/0.70.0/_index.md)", (a / "content/_index.md").read_text())
             solid = (a / "content/solidcraft/_index.md").read_text()
@@ -120,6 +151,8 @@ class ReferenceTests(unittest.TestCase):
                 ("mitcad", "0.70.0", "806a4210126ab977ba678708dd476496ddbd2968"),
                 ("solidcraft", "0.52.0", "4ae1032cb75d15c45d07621107834ada04294aa7"),
                 ("mitcad", "0.77.0", "929511303975fca2ebf5e2c23c62d466b876a35a"),
+                ("solidcraft", "0.53.0", "3e72c48cab23928618506027d7832d0477d56b56"),
+                ("mitcad", "0.79.0", "d32d956e13ca9d1210e384ea6d89c56c5a747bff"),
             ):
                 catalog = (a / f"content/{backend}/{version}/_index.md").read_text()
                 self.assertIn("/tree/" + commit, catalog)

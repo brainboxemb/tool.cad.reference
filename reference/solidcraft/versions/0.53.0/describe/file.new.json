@@ -1,0 +1,65 @@
+[
+  {
+    "id": "file.new",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Start a new, empty design and make it the current one. Without `new_tab` it replaces the\ndesign that is open (save it first: this does not ask). A name you give is kept by Save As.\nNot an undo step.",
+      "properties": {
+        "name": {
+          "default": null,
+          "description": "The design's name. Default: \"Untitled\". A name other than \"Untitled\" (and not blank) is\nthe user's own, so Save As offers it as the file name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "new_tab": {
+          "default": null,
+          "description": "true opens the new design in a tab of its own, after the active one, and shows it: the\ndesign that was open stays open, as it was, and every command after this one acts on the\nnew design. It always opens a tab, even when the active design is empty. Only a window with\ndesign tabs has them: the command line and headless servers refuse it. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "title": "NewDesignParams",
+      "type": "object"
+    },
+    "label": "New Design",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `file.new` returns.",
+      "properties": {
+        "document_id": {
+          "description": "With `new_tab`: the new design's id, as `document.list` and `document.revision` give it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The new design's name: the `name` given, else \"Untitled\".",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "NewDesignResult",
+      "type": "object"
+    },
+    "params": "name?; new_tab?: bool (true opens the design in a tab of its own after the active one and shows it, so the design that was open stays open and every later command acts on the new one; default false: the active design is replaced; the desktop window only) \u2192 name, document_id (with new_tab)"
+  }
+]
