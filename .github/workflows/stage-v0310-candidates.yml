@@ -1,0 +1,99 @@
+name: Stage v0.3.10 capture candidates
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - '.github/workflows/stage-v0310-candidates.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.event.pull_request.head.ref == 'issue/90-capture-run' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - backend: solidcraft
+            version: '0.53.0'
+            upstream: 3e72c48cab23928618506027d7832d0477d56b56
+          - backend: mitcad
+            version: '0.79.0'
+            upstream: d32d956e13ca9d1210e384ea6d89c56c5a747bff
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ./modules/solidcraft -e ./modules/mitcad -e ./modules/comparison -e ./modules/reference
+      - name: Capture and independently verify native evidence
+        env:
+          BACKEND: ${{ matrix.backend }}
+          VERSION: ${{ matrix.version }}
+          UPSTREAM_COMMIT: ${{ matrix.upstream }}
+        run: |
+          python -m cad_reference.candidate --backend "$BACKEND" --version "$VERSION" --runtime-release v0.3.10 --upstream-commit "$UPSTREAM_COMMIT" --out build/candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-${{ matrix.backend }}
+          path: build/candidate
+          if-no-files-found: error
+  stage:
+    needs: capture
+    if: github.event.pull_request.head.ref == 'issue/90-capture-run' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: issue/90-release-snapshots
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-solidcraft
+          path: build/staged-solidcraft
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-mitcad
+          path: build/staged-mitcad
+      - name: Stage new snapshots on review branch only
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "issue/90-release-snapshots"
+          python - <<'PY'
+          import json, pathlib, re, shutil
+          pins = {
+              "solidcraft": ("0.53.0", "3e72c48cab23928618506027d7832d0477d56b56"),
+              "mitcad": ("0.79.0", "d32d956e13ca9d1210e384ea6d89c56c5a747bff"),
+          }
+          digests = {
+              "solidcraft": "4176c24f7ee45c0074bad51574efe0a7beced4bf5eb18963414f9c303e1a2550",
+              "mitcad": "c649ad2770ef25608a1bc5bf8fea2cfd29fa472ea16a34617eee4a57318c4d70",
+          }
+          for backend, (version, upstream) in pins.items():
+              root = pathlib.Path("build") / f"staged-{backend}"
+              manifest = json.loads((root / "CANDIDATE.json").read_text())
+              relative = f"{backend}/versions/{version}"
+              assert manifest["backend"] == backend
+              assert manifest["version"] == version
+              assert manifest["runtime_release"] == "v0.3.10"
+              assert manifest["upstream_commit"] == upstream
+              assert manifest["snapshot"] == relative
+              assert re.fullmatch(rf"ghcr.io/brainboxemb/cad-{backend}@sha256:[0-9a-f]{{64}}", manifest["runtime_image"])
+              assert manifest["runtime_image"] == f"ghcr.io/brainboxemb/cad-{backend}@sha256:{digests[backend]}"
+              target = pathlib.Path("reference") / relative
+              if target.exists():
+                  raise FileExistsError(target)
+              shutil.copytree(root / relative, target)
+              print(json.dumps(manifest, sort_keys=True))
+          PY
+          git add -- reference/solidcraft/versions/0.53.0 reference/mitcad/versions/0.79.0
+          test -z "$(git diff --cached --name-only --diff-filter=CDMRTUXB)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage verified native v0.3.10 release candidates for review (#90)"
+          git push origin HEAD:refs/heads/issue/90-release-snapshots
