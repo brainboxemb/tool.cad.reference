@@ -291,6 +291,7 @@ curve: curve id, kind: equal | parallel
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.unlink_curve_group.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

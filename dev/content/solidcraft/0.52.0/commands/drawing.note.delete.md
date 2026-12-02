@@ -121,6 +121,7 @@ note: its id → {note}. One undo step; no model is evaluated.
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.note.delete.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.note.delete.md) | added | not compared |
 

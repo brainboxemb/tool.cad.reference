@@ -337,6 +337,7 @@ curves: [two lines/circles/arcs], radius | diameter: expr, near: [x,y] (which of
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.circle.two_tangent.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.circle.two_tangent.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.circle.two_tangent.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

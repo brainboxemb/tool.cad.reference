@@ -279,6 +279,7 @@ plugin?: plugin id (required outside a plugin's run; a plugin reads only its own
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/storage.get.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/storage.get.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/storage.get.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/storage.get.md) | unchanged | unchanged |

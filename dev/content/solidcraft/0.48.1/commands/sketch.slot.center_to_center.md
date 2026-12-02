@@ -383,6 +383,7 @@ p0, p1: arc centres, width: number or expression (an expression naming a paramet
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.slot.center_to_center.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.slot.center_to_center.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.slot.center_to_center.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.slot.center_to_center.md) | unchanged | unchanged |

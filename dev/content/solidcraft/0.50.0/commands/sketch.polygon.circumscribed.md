@@ -420,6 +420,7 @@ center, radius | diameter (to edge midpoints): number or expression (an expressi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.polygon.circumscribed.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.polygon.circumscribed.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.polygon.circumscribed.md) | unchanged | unchanged |

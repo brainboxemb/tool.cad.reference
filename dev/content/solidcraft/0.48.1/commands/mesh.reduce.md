@@ -399,6 +399,7 @@ body?: mesh body name (default: selected body); exactly one of triangle_count: p
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/mesh.reduce.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/mesh.reduce.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/mesh.reduce.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/mesh.reduce.md) | unchanged | unchanged |

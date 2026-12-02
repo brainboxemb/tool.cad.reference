@@ -682,6 +682,7 @@ faces: [[x,y,z] points, or face names from model.faces]; angle: expr; neutral: X
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/solid.draft.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/solid.draft.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.draft.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

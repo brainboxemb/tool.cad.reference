@@ -196,6 +196,7 @@ path: a board's files as one: a zip, a folder, or any file in the board's folder
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/file.gerber_files.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/file.gerber_files.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.gerber_files.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

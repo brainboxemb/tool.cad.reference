@@ -496,6 +496,7 @@ compact?: bool (counts of bodies, features, sketches and construction planes ins
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/component.list.md) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/component.list.md) | metadata changed | unchanged |
 | [0.50.0](../../0.50.0/commands/component.list.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

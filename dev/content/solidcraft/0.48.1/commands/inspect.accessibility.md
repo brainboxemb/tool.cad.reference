@@ -360,6 +360,7 @@ direction?: [x,y,z] the tool comes from (default Z, from above); clear?: true tu
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/inspect.accessibility.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/inspect.accessibility.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.accessibility.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/inspect.accessibility.md) | unchanged | unchanged |

@@ -460,6 +460,7 @@ window?: pop-out id; card_headers?: always|hover|hidden; keep_on_top?: bool; int
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/tab.window.set_options.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.window.set_options.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/tab.window.set_options.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/tab.window.set_options.md) | unchanged | unchanged |

@@ -343,6 +343,7 @@ sketch?: id|name (default: the active sketch, else every sketch with links). Eac
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.references.md) | metadata changed | output: modified |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.references.md) | added | not compared |
 

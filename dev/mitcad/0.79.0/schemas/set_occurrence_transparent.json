@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Draws an occurrence, with what it contains, see-through or opaque. Its reference: model_reference {\"command\": \"set_occurrence_transparent\"}.",
+  "examples": [
+    {
+      "cmd": "set_occurrence_transparent",
+      "occurrence": "Bracket:1",
+      "transparent": true
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_occurrence_transparent"
+    },
+    "occurrence": {
+      "description": "The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)",
+      "type": "string"
+    },
+    "transparent": {
+      "description": "true see-through, false opaque",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence",
+    "transparent"
+  ],
+  "title": "set_occurrence_transparent",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

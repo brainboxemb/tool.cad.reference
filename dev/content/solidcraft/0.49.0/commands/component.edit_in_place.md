@@ -178,6 +178,7 @@ component: id or name of a linked component; path?: its placement (occurrence id
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/component.edit_in_place.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/component.edit_in_place.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/component.edit_in_place.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

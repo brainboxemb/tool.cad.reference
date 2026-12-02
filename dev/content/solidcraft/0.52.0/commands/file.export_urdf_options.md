@@ -286,6 +286,7 @@ path; mesh_prefix? (before each mesh file name); place_meshes? (default false: t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/file.export_urdf_options.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.export_urdf_options.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/file.export_urdf_options.md) | added | not compared |

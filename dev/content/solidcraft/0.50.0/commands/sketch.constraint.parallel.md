@@ -323,6 +323,7 @@ a, b: lines or sketch axes (x / y: the sketch's own axes, unless a curve has tha
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.constraint.parallel.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.constraint.parallel.md) | unchanged | output: modified |
 | 0.50.0 (current) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/sketch.constraint.parallel.md) | unchanged | unchanged |

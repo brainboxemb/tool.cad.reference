@@ -164,6 +164,7 @@ id (from doc.recovery_list); dir?; discard?: bool (delete the entry once open) â
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/doc.recover.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/doc.recover.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/doc.recover.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/doc.recover.md) | metadata changed | input: modified, output: modified |

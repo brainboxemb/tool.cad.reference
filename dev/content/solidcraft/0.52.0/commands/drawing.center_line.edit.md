@@ -147,6 +147,7 @@ line: id; overshoot_mm: extension on paper at each end. One undo step if changed
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.center_line.edit.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.center_line.edit.md) | added | not compared |
 

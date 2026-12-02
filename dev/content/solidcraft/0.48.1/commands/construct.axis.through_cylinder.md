@@ -819,6 +819,7 @@ face: ref (a cylinder, cone or torus face, or a circular edge); name?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |

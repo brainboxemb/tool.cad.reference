@@ -165,6 +165,7 @@ sheet: id or name; file: a PNG or JPEG, at most 4 MiB and 64 million pixels, rea
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.image.add.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.image.add.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.image.add.md) | unchanged | unchanged |

@@ -46,6 +46,7 @@ component?, levels?, group_by?, group_children?, show_purchased_contents?, show_
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/assembly.bom.item.set.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/assembly.bom.item.set.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/assembly.bom.item.set.md) | unchanged | unchanged |

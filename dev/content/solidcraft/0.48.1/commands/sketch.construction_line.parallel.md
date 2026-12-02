@@ -466,6 +466,7 @@ Construction line, parallel. at: point; through?: second point; curve?, curve2?:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.construction_line.parallel.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.construction_line.parallel.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.construction_line.parallel.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.construction_line.parallel.md) | unchanged | unchanged |

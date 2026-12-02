@@ -643,6 +643,7 @@ path | data (base64 PNG, JPEG or SVG; an SVG is drawn into a PNG); resolution?: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/canvas.insert.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/canvas.insert.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/canvas.insert.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/canvas.insert.md) | unchanged | unchanged |

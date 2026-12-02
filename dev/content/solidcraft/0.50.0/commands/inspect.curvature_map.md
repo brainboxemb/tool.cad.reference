@@ -286,6 +286,7 @@ radius?: mm shown red (default: a tenth of the model's size); clear?: true turns
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/inspect.curvature_map.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/inspect.curvature_map.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/inspect.curvature_map.md) | unchanged | unchanged |

@@ -520,6 +520,7 @@ collapsed?: bool (default: the other way round from now) → collapsed: as the v
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/tab.view.collapse.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

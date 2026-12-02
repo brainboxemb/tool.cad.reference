@@ -1,0 +1,1726 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "joint",
+  "referenceKind": "command",
+  "referenceVersion": "0.53.0",
+  "title": "joint.as_built",
+  "type": "reference",
+  "url": "/solidcraft/0.53.0/commands/joint.as_built.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.53.0/commands/joint.as_built.json) · [Exact engine.describe JSON](../../../../solidcraft/0.53.0/describe/joint.as_built.json)
+
+## Input JSON Schema
+
+Add a joint between two occurrences that stay where they are: its frame is a joint origin (\`at\`, default b's origin), and the joint starts with the origins coinciding as they are. An origin on a or b is kept on its face or hole there, so the joint follows it as the design changes. One undo step.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | Occurrence a, by id or name; it stays where it is. |  |
+| ` b ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | Yes | Occurrence b, by id or name; it stays where it is. |  |
+| ` type ` | [` JointType `](#input-json-schema-type-jointtype) | Yes | The joint's type, as joint.create takes it. |  |
+| ` at ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | No | The joint's frame: a joint origin, as joint.create takes one. Default: b's origin. |  |
+| ` limits ` | [` JointLimits `](#input-json-schema-type-jointlimits) \| ` null ` | No | The limits of each value: \[min, max\] pairs, with null for a value without limits. Default: none. |  |
+| ` name ` | ` string \| null ` | No | The joint's name. Default: its type, \`Joint\` and the first number no joint's name has. Blank text gives the default. | default: ` null ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. | default: ` null ` |
+| ` value ` | ` not specified ` | No | Like \`values\`: only whether it is given matters. | default: ` null ` |
+| ` values ` | ` not specified ` | No | Not a value of this joint, which starts at zero: only whether \`values\` is given matters. Given, a relation type is not started from where its parts are. | default: ` null ` |
+
+
+### Structure: ` limits `
+
+- ` anyOf 1 ` — [` JointLimits `](#input-json-schema-type-jointlimits)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type BetweenFacesSnap
+
+` string ` \| ` object `
+
+A snap reference on the same occurrence whose resolved point is projected onto the midplane between \`faces\`: a named joint origin or an origin object (face, circle, edge, point, sketch, plane, axis or frame), not another \`faces\`.
+
+- ` anyOf 1 ` — ` string `: minLength: ` 1 `
+- ` anyOf 2 ` — ` object `
+
+#### Input JSON Schema type JointLimits
+
+` array ` of (` null ` \| ` array<not specified> `)
+
+The limits of each value in order: \[min, max\] (degrees or mm, or expressions), or null for a value without limits. Not more pairs than the joint has values.
+
+- ` Array item ` — ` null ` \| ` array<not specified> `
+    - ` anyOf 1 ` — ` null `
+    - ` anyOf 2 ` — ` array<not specified> `
+        - ` Item 1 ` — [` JointValue `](#input-json-schema-type-jointvalue)
+        - ` Item 2 ` — [` JointValue `](#input-json-schema-type-jointvalue)
+
+#### Input JSON Schema type JointOriginArg
+
+` string ` \| ` not specified ` \| ` not specified ` & ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` & ` not specified ` \| ` not specified `
+
+A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, sketch (with point or curve), plane or axis (a point \[x, y, z\]; for face and circle also a face's name; a plane or axis by name or definition object), faces (two points, one on each of two faces of one part: the plane midway between them, with optional \`snap\` projected onto that midplane), or a frame \{origin, z, x?\}.
+
+- ` anyOf 1 ` — ` string `: The name of a joint origin.
+- ` anyOf 2 ` — ` not specified ` \| ` not specified ` & ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` & ` not specified ` \| ` not specified `
+    - ` axis ` — ` string ` \| ` object `: The axis to sit on: "X", "Y" or "Z", "o:\<ids\>/origin/\<item\>" (a placement's origin axis), a construction axis's name, or an axis definition object.
+        - ` anyOf 1 ` — ` string `: minLength: ` 1 `
+        - ` anyOf 2 ` — ` object `
+    - ` body ` — ` string `: The body a face name is on.
+    - ` circle ` — ` array ` of (` number `) \| ` object ` \| ` string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 2 ` — ` object `
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 2 ` — ` string `
+    - ` corner ` — ` array ` of (` number `) \| ` object `: An edge origin: a point near one end of the edge, for the corner there.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `
+        - ` anyOf 2 ` — ` object `
+            - ` x ` — ` number ` (required in this object)
+            - ` y ` — ` number ` (required in this object)
+            - ` z ` — ` number ` (required in this object)
+    - ` curve ` — ` string `: With sketch: a circle, arc or ellipse curve id whose centre the origin snaps to. minLength: ` 1 `
+    - ` edge ` — ` array ` of (` number `) \| ` object `: A point \[x, y, z\] on an edge of a planar face.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `
+        - ` anyOf 2 ` — ` object `
+            - ` x ` — ` number ` (required in this object)
+            - ` y ` — ` number ` (required in this object)
+            - ` z ` — ` number ` (required in this object)
+    - ` end ` — ` string `: A circle's end: the name of the face across its rim there.
+    - ` face ` — ` array ` of (` number `) \| ` object ` \| ` string `: The centre of a planar face, or a round end of a round face: a point on it \[x, y, z\], or its name.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 2 ` — ` object `
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 2 ` — ` string `
+    - ` faces ` — ` array ` of ([` WorldPoint `](#input-json-schema-type-worldpoint)): Two distinct parallel planar faces of one occurrence, a world point on each. Defines the midplane, independent of their order. Do not also give another reference, x or z.
+        - ` allOf 1 ` — ` array ` of ([` WorldPoint `](#input-json-schema-type-worldpoint)): minItems: ` 2 `; maxItems: ` 2 `
+            - ` Array item ` — [` WorldPoint `](#input-json-schema-type-worldpoint)
+    - ` frame ` — ` object `: An explicit frame \{origin: \[x, y, z\], z: \[x, y, z\], x?: \[x, y, z\]\}.
+    - ` occurrence ` — ` number \| string `: The occurrence the origin is on, by id or name. Default: found from the point, or the named face's or sketch's component.
+    - ` on ` — ` array ` of (` number `) \| ` object `: An edge origin: a point on the face to use.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `
+        - ` anyOf 2 ` — ` object `
+            - ` x ` — ` number ` (required in this object)
+            - ` y ` — ` number ` (required in this object)
+            - ` z ` — ` number ` (required in this object)
+    - ` path ` — [` OccurrencePath `](#input-json-schema-type-occurrencepath) \| ` null `: The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once.
+        - ` anyOf 1 ` — [` OccurrencePath `](#input-json-schema-type-occurrencepath)
+        - ` anyOf 2 ` — ` null `
+    - ` plane ` — ` string ` \| ` object `: The plane to sit on: "XY", "XZ" or "YZ" (the design's own), "o:\<ids\>/origin/\<item\>" (a placement's origin plane), a construction plane's name, or a plane definition object.
+        - ` anyOf 1 ` — ` string `: minLength: ` 1 `
+        - ` anyOf 2 ` — ` object `
+    - ` point ` — ` array ` of (` number `) \| ` object ` \| ` string `: A point \[x, y, z\], or with sketch a sketch point id (e.g. "c1.center", "p1", "origin").
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 2 ` — ` object `
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 2 ` — ` string `: minLength: ` 1 `
+    - ` sketch ` — ` number \| string `: A sketch on the component, by id or name, paired with point or curve.
+    - ` snap ` — [` BetweenFacesSnap `](#input-json-schema-type-betweenfacessnap) \| ` null `: With \`faces\`: an optional snap reference on the same occurrence whose resolved point is projected onto the midplane.
+        - ` allOf 1 ` — [` BetweenFacesSnap `](#input-json-schema-type-betweenfacessnap) \| ` null `
+            - ` anyOf 1 ` — [` BetweenFacesSnap `](#input-json-schema-type-betweenfacessnap)
+            - ` anyOf 2 ` — ` null `
+    - ` x ` — ` array ` of (` number `) \| ` object ` \| ` string ` \| ` object ` \| ` null `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}. Null is omitted.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 2 ` — ` object `
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 2 ` — ` string `
+        - ` anyOf 3 ` — ` object `
+        - ` anyOf 4 ` — ` null `
+    - ` z ` — ` array ` of (` number `) \| ` object ` \| ` null `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal. Null is omitted.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 2 ` — ` object `
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 2 ` — ` null `
+    - ` allOf 1 ` — ` not specified ` \| ` not specified ` & ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
+        - ` anyOf 1 ` — ` not specified `
+        - ` anyOf 2 ` — ` not specified ` & ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
+            - ` allOf 1 ` — ` not specified `
+                - Further nesting: see exact JSON Schema.
+            - ` allOf 2 ` — ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
+                - Further nesting: see exact JSON Schema.
+    - ` allOf 2 ` — ` not specified ` \| ` not specified `
+        - ` anyOf 1 ` — ` not specified `
+            - ` snap ` — ` null `
+        - ` anyOf 2 ` — ` not specified `
+            - ` x ` — ` null `
+            - ` z ` — ` null `
+
+#### Input JSON Schema type JointType
+
+` string `
+
+A joint's type: rigid, revolute (turns), slider (slides), cylindrical (both), pin\_slot, planar or ball; or a relation that ties only some directions or points, made where the parts are: parallel, perpendicular, angle, point\_on\_plane, point\_on\_line or line\_on\_plane. Case, spaces, \`\_\` and \`-\` are ignored, and rotate, slide, square, point\_on\_face, point\_on\_axis and line\_on\_face are also taken.
+
+
+#### Input JSON Schema type JointValue
+
+` number ` \| ` string `
+
+A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design's parameters, such as "width / 2" or "30 deg".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `
+
+#### Input JSON Schema type OccurrenceKey
+
+` number \| string `
+
+An occurrence by id or name (0 or \`root\`: the root), or the name of a component: its first occurrence.
+
+
+#### Input JSON Schema type OccurrencePath
+
+` array ` of (` integer `)
+
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+
+#### Input JSON Schema type WorldPoint
+
+` array ` of (` number `) \| ` object `
+
+A point \[x, y, z\] in mm, or \{x, y, z\}, each number below 1e9 in size.
+
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object)
+    - ` y ` — ` number ` (required in this object)
+    - ` z ` — ` number ` (required in this object)
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "BetweenFacesSnap": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "faces"
+                ]
+              },
+              {
+                "required": [
+                  "snap"
+                ]
+              }
+            ]
+          },
+          "type": "object"
+        }
+      ],
+      "description": "A snap reference on the same occurrence whose resolved point is projected onto the midplane between `faces`: a named joint origin or an origin object (face, circle, edge, point, sketch, plane, axis or frame), not another `faces`."
+    },
+    "JointLimits": {
+      "description": "The limits of each value in order: [min, max] (degrees or mm, or expressions), or null for a value without limits. Not more pairs than the joint has values.",
+      "items": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/JointValue"
+              },
+              {
+                "$ref": "#/$defs/JointValue"
+              }
+            ],
+            "type": "array"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "JointOriginArg": {
+      "anyOf": [
+        {
+          "description": "The name of a joint origin.",
+          "type": "string"
+        },
+        {
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "not": {
+                    "properties": {
+                      "x": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "reference"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "planar_face"
+                            ]
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "x"
+                    ],
+                    "type": "object"
+                  }
+                },
+                {
+                  "allOf": [
+                    {
+                      "properties": {
+                        "x": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "reference": {
+                                  "anyOf": [
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "name": {
+                                          "maxLength": 512,
+                                          "minLength": 1,
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "enum": [
+                                            "edge"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "name"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "name": {
+                                          "maxLength": 512,
+                                          "minLength": 1,
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "enum": [
+                                            "cylinder"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "name"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "end": {
+                                          "maxLength": 512,
+                                          "minLength": 1,
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "maxLength": 512,
+                                          "minLength": 1,
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "enum": [
+                                            "circle_center"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "name",
+                                        "end"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "feature": {
+                                          "minimum": 1,
+                                          "type": "integer"
+                                        },
+                                        "type": {
+                                          "enum": [
+                                            "construction"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "feature"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "feature": {
+                                          "minimum": 1,
+                                          "type": "integer"
+                                        },
+                                        "type": {
+                                          "enum": [
+                                            "construction_plane"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "feature"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "curve": {
+                                          "maxLength": 512,
+                                          "minLength": 1,
+                                          "type": "string"
+                                        },
+                                        "sketch": {
+                                          "minimum": 1,
+                                          "type": "integer"
+                                        },
+                                        "type": {
+                                          "enum": [
+                                            "sketch_line"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "sketch",
+                                        "curve"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "axis": {
+                                          "enum": [
+                                            "X",
+                                            "Y",
+                                            "Z"
+                                          ]
+                                        },
+                                        "type": {
+                                          "enum": [
+                                            "origin_axis"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "axis"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "plane": {
+                                          "enum": [
+                                            "XY",
+                                            "XZ",
+                                            "YZ"
+                                          ]
+                                        },
+                                        "type": {
+                                          "enum": [
+                                            "origin_plane"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "plane"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
+                                "reverse": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "reference"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "planar_face": {
+                                  "maxLength": 512,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "reverse": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "planar_face"
+                              ],
+                              "type": "object"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "sketch"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "plane"
+                          ]
+                        },
+                        {
+                          "not": {
+                            "anyOf": [
+                              {
+                                "required": [
+                                  "edge"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "point"
+                                ]
+                              }
+                            ]
+                          },
+                          "required": [
+                            "axis"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "face": {
+                              "anyOf": [
+                                {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 3,
+                                  "minItems": 3,
+                                  "type": "array"
+                                },
+                                {
+                                  "properties": {
+                                    "x": {
+                                      "type": "number"
+                                    },
+                                    "y": {
+                                      "type": "number"
+                                    },
+                                    "z": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "x",
+                                    "y",
+                                    "z"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "face"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "circle": {
+                              "anyOf": [
+                                {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 3,
+                                  "minItems": 3,
+                                  "type": "array"
+                                },
+                                {
+                                  "properties": {
+                                    "x": {
+                                      "type": "number"
+                                    },
+                                    "y": {
+                                      "type": "number"
+                                    },
+                                    "z": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "x",
+                                    "y",
+                                    "z"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "circle"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "not": {
+                    "required": [
+                      "faces"
+                    ]
+                  },
+                  "properties": {
+                    "snap": {
+                      "type": "null"
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "face"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "circle"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "edge"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "point"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "frame"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "plane"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "axis"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "sketch"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "curve"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "end"
+                        ]
+                      }
+                    ]
+                  },
+                  "properties": {
+                    "x": {
+                      "type": "null"
+                    },
+                    "z": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "faces"
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "axis": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                }
+              ],
+              "description": "The axis to sit on: \"X\", \"Y\" or \"Z\", \"o:<ids>/origin/<item>\" (a placement's origin axis), a construction axis's name, or an axis definition object."
+            },
+            "body": {
+              "description": "The body a face name is on.",
+              "type": "string"
+            },
+            "circle": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "The centre of a round end: a point [x, y, z] on its wall, rim or centre, or the round face's name."
+            },
+            "corner": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "An edge origin: a point near one end of the edge, for the corner there."
+            },
+            "curve": {
+              "description": "With sketch: a circle, arc or ellipse curve id whose centre the origin snaps to.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "edge": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "A point [x, y, z] on an edge of a planar face."
+            },
+            "end": {
+              "description": "A circle's end: the name of the face across its rim there.",
+              "type": "string"
+            },
+            "face": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "The centre of a planar face, or a round end of a round face: a point on it [x, y, z], or its name."
+            },
+            "faces": {
+              "allOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/WorldPoint"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              ],
+              "description": "Two distinct parallel planar faces of one occurrence, a world point on each. Defines the midplane, independent of their order. Do not also give another reference, x or z."
+            },
+            "frame": {
+              "description": "An explicit frame {origin: [x, y, z], z: [x, y, z], x?: [x, y, z]}.",
+              "type": "object"
+            },
+            "occurrence": {
+              "description": "The occurrence the origin is on, by id or name. Default: found from the point, or the named face's or sketch's component.",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "on": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "An edge origin: a point on the face to use."
+            },
+            "path": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/OccurrencePath"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once."
+            },
+            "plane": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                }
+              ],
+              "description": "The plane to sit on: \"XY\", \"XZ\" or \"YZ\" (the design's own), \"o:<ids>/origin/<item>\" (a placement's origin plane), a construction plane's name, or a plane definition object."
+            },
+            "point": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "description": "A point [x, y, z], or with sketch a sketch point id (e.g. \"c1.center\", \"p1\", \"origin\")."
+            },
+            "sketch": {
+              "description": "A sketch on the component, by id or name, paired with point or curve.",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "snap": {
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/BetweenFacesSnap"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "description": "With `faces`: an optional snap reference on the same occurrence whose resolved point is projected onto the midplane."
+            },
+            "x": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The frame's turn about z: a direction [x, y, z], a face's name or {face: [x, y, z]}. Null is omitted."
+            },
+            "z": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The frame's z axis, a direction [x, y, z], where it is not the face's normal. Null is omitted."
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "description": "A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, sketch (with point or curve), plane or axis (a point [x, y, z]; for face and circle also a face's name; a plane or axis by name or definition object), faces (two points, one on each of two faces of one part: the plane midway between them, with optional `snap` projected onto that midplane), or a frame {origin, z, x?}."
+    },
+    "JointType": {
+      "description": "A joint's type: rigid, revolute (turns), slider (slides), cylindrical (both), pin_slot, planar or ball; or a relation that ties only some directions or points, made where the parts are: parallel, perpendicular, angle, point_on_plane, point_on_line or line_on_plane. Case, spaces, `_` and `-` are ignored, and rotate, slide, square, point_on_face, point_on_axis and line_on_face are also taken.",
+      "examples": [
+        "rigid",
+        "revolute",
+        "slider",
+        "cylindrical",
+        "pin_slot",
+        "planar",
+        "ball",
+        "parallel",
+        "perpendicular",
+        "angle",
+        "point_on_plane",
+        "point_on_line",
+        "line_on_plane",
+        "rotate",
+        "slide",
+        "square",
+        "point_on_face",
+        "point_on_axis",
+        "line_on_face"
+      ],
+      "type": "string"
+    },
+    "JointValue": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design's parameters, such as \"width / 2\" or \"30 deg\"."
+    },
+    "OccurrenceKey": {
+      "description": "An occurrence by id or name (0 or `root`: the root), or the name of a component: its first occurrence.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "OccurrencePath": {
+      "description": "An exact placement path: 1 to 64 occurrence ids from the root down.",
+      "items": {
+        "maximum": 18446744073709551615,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "WorldPoint": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point [x, y, z] in mm, or {x, y, z}, each number below 1e9 in size."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Add a joint between two occurrences that stay where they are: its frame is a joint origin\n(`at`, default b's origin), and the joint starts with the origins coinciding as they are. An\norigin on a or b is kept on its face or hole there, so the joint follows it as the design\nchanges. One undo step.",
+  "properties": {
+    "a": {
+      "$ref": "#/$defs/OccurrenceKey",
+      "description": "Occurrence a, by id or name; it stays where it is."
+    },
+    "at": {
+      "$ref": "#/$defs/JointOriginArg",
+      "description": "The joint's frame: a joint origin, as joint.create takes one. Default: b's origin."
+    },
+    "b": {
+      "$ref": "#/$defs/OccurrenceKey",
+      "description": "Occurrence b, by id or name; it stays where it is."
+    },
+    "limits": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JointLimits"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The limits of each value: [min, max] pairs, with null for a value without limits. Default:\nnone."
+    },
+    "name": {
+      "default": null,
+      "description": "The joint's name. Default: its type, `Joint` and the first number no joint's name has.\nBlank text gives the default.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quiet": {
+      "default": null,
+      "description": "Leave out `dof` and `fixed` in the reply. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "type": {
+      "$ref": "#/$defs/JointType",
+      "description": "The joint's type, as joint.create takes it."
+    },
+    "value": {
+      "default": null,
+      "description": "Like `values`: only whether it is given matters."
+    },
+    "values": {
+      "default": null,
+      "description": "Not a value of this joint, which starts at zero: only whether `values` is given matters.\nGiven, a relation type is not started from where its parts are."
+    }
+  },
+  "required": [
+    "type",
+    "a",
+    "b"
+  ],
+  "title": "AsBuiltJointParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint is added.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |  |
+| ` joint ` | ` integer ` | Yes | The new joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` warnings ` | ` array ` of (` string `) | No | A value that starts inside its limits, not where it was given: the part moved there as it was joined; or a joint between two grounded parts that don't meet where it puts them, which moves neither (#12867). Left out when there is none. |  |
+
+
+### Structure: ` conflicts `
+
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
+
+### Structure: ` dof `
+
+- ` Array item ` — [` OccurrenceDof `](#output-json-schema-type-occurrencedof)
+
+### Structure: ` errors `
+
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
+
+### Structure: ` fixed `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### Output JSON Schema type ConflictJoint
+
+` object `
+
+A joint of a conflicting loop.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+#### Output JSON Schema type ConflictKind
+
+` "both_parts_held" ` \| ` "over_constrained_loop" ` \| ` "loop_cannot_stay_closed" `
+
+What a conflict is.
+
+- ` oneOf 1 ` — ` "both_parts_held" `: The joint joins two held parts (grounded, or the root): nothing can move to close it.
+- ` oneOf 2 ` — ` "over_constrained_loop" `: The joint closes a loop of joints that places its parts elsewhere: the loop is over-constrained.
+- ` oneOf 3 ` — ` "loop_cannot_stay_closed" `: The loop meets at the values but would have to come apart on the way to them.
+
+#### Output JSON Schema type ConflictOccurrence
+
+` object `
+
+An occurrence of a conflicting loop.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name (\`root\` for the root). |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+#### Output JSON Schema type ConflictOrigin
+
+` object `
+
+An origin of a conflicting loop's joint, with the persistent names it holds.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint the origin belongs to, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence the origin is on, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence_name ` | ` string ` | Yes | That occurrence's name. |  |
+| ` references ` | ` array ` of (` string `) | Yes | The faces and edges the origin is made on, by persistent name with the feature that made each: \`Feature (F3:top)\`. |  |
+| ` side ` | ` string ` | Yes | The joint's side: \`a\` or \`b\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+#### Output JSON Schema type JointProblem
+
+` object `
+
+A joint the solve reports: its id, name and why.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |  |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` joints ` | ` array ` of ([` ConflictJoint `](#output-json-schema-type-conflictjoint)) | No | For a conflict: the joints of the loop it closes, around it, the conflicting joint last. |  |
+| ` kind ` | [` ConflictKind `](#output-json-schema-type-conflictkind) \| ` null ` | No | For a conflict: what kind it is. Left out for an error, and in quiet replies. |  |
+| ` message ` | ` string \| null ` | No | For a conflict: the joint's loop in words with the names of its joints and occurrences, and why it conflicts (\`why\` as before). Left out for an error, and in quiet replies. |  |
+| ` occurrences ` | ` array ` of ([` ConflictOccurrence `](#output-json-schema-type-conflictoccurrence)) | No | For a conflict: the occurrences of that loop, around it. |  |
+| ` origins ` | ` array ` of ([` ConflictOrigin `](#output-json-schema-type-conflictorigin)) | No | For a conflict: the origins of the loop's joints that hold persistent face or edge names, with the feature that made each. Left out when they hold none. |  |
+
+
+#### Output JSON Schema type OccurrenceDof
+
+` object `
+
+The degrees of freedom one occurrence keeps (6 free, 0 fixed).
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "ConflictJoint": {
+      "description": "A joint of a conflicting loop.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "ConflictKind": {
+      "description": "What a conflict is.",
+      "oneOf": [
+        {
+          "const": "both_parts_held",
+          "description": "The joint joins two held parts (grounded, or the root): nothing can move to close it.",
+          "type": "string"
+        },
+        {
+          "const": "over_constrained_loop",
+          "description": "The joint closes a loop of joints that places its parts elsewhere: the loop is over-constrained.",
+          "type": "string"
+        },
+        {
+          "const": "loop_cannot_stay_closed",
+          "description": "The loop meets at the values but would have to come apart on the way to them.",
+          "type": "string"
+        }
+      ]
+    },
+    "ConflictOccurrence": {
+      "description": "An occurrence of a conflicting loop.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The occurrence, by id (0 is the root).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name (`root` for the root).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "ConflictOrigin": {
+      "description": "An origin of a conflicting loop's joint, with the persistent names it holds.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "joint": {
+          "description": "The joint the origin belongs to, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "occurrence": {
+          "description": "The occurrence the origin is on, by id (0 is the root).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "occurrence_name": {
+          "description": "That occurrence's name.",
+          "type": "string"
+        },
+        "references": {
+          "description": "The faces and edges the origin is made on, by persistent name with the feature that made\neach: `Feature (F3:top)`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "side": {
+          "description": "The joint's side: `a` or `b`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint",
+        "side",
+        "occurrence",
+        "occurrence_name",
+        "references"
+      ],
+      "type": "object"
+    },
+    "JointProblem": {
+      "description": "A joint the solve reports: its id, name and why.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "joint": {
+          "description": "The joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joints": {
+          "description": "For a conflict: the joints of the loop it closes, around it, the conflicting joint last.",
+          "items": {
+            "$ref": "#/$defs/ConflictJoint"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConflictKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For a conflict: what kind it is. Left out for an error, and in quiet replies."
+        },
+        "message": {
+          "description": "For a conflict: the joint's loop in words with the names of its joints and occurrences, and\nwhy it conflicts (`why` as before). Left out for an error, and in quiet replies.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The joint's name.",
+          "type": "string"
+        },
+        "occurrences": {
+          "description": "For a conflict: the occurrences of that loop, around it.",
+          "items": {
+            "$ref": "#/$defs/ConflictOccurrence"
+          },
+          "type": "array"
+        },
+        "origins": {
+          "description": "For a conflict: the origins of the loop's joints that hold persistent face or edge names,\nwith the feature that made each. Left out when they hold none.",
+          "items": {
+            "$ref": "#/$defs/ConflictOrigin"
+          },
+          "type": "array"
+        },
+        "why": {
+          "description": "Why it conflicts or could not be applied.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint",
+        "name",
+        "why"
+      ],
+      "type": "object"
+    },
+    "OccurrenceDof": {
+      "description": "The degrees of freedom one occurrence keeps (6 free, 0 fixed).",
+      "properties": {
+        "dof": {
+          "description": "Its remaining degrees of freedom.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "occurrence": {
+          "description": "The occurrence, by id (0 is the root).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "occurrence",
+        "dof"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `joint.create` and `joint.as_built` return: the solve after the joint is added.",
+  "properties": {
+    "conflicts": {
+      "description": "The joints that disagree with the placement found through others.",
+      "items": {
+        "$ref": "#/$defs/JointProblem"
+      },
+      "type": "array"
+    },
+    "dof": {
+      "description": "Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.",
+      "items": {
+        "$ref": "#/$defs/OccurrenceDof"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "errors": {
+      "description": "The joints that could not be applied (a lost origin, an expression that no longer works).",
+      "items": {
+        "$ref": "#/$defs/JointProblem"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "fixed": {
+      "description": "The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "joint": {
+      "description": "The new joint, by id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "name": {
+      "description": "Its name.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "warnings": {
+      "description": "A value that starts inside its limits, not where it was given: the part moved there as it\nwas joined; or a joint between two grounded parts that don't meet where it puts them, which\nmoves neither (#12867). Left out when there is none.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "conflicts",
+    "errors",
+    "joint",
+    "name"
+  ],
+  "title": "JointAddedResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+type, a: occurrence, b: occurrence (stay where they are); at?: joint origin (default: b's origin) — the joint's frame; one on a or b is kept on its face or hole there, so the joint follows it as the design changes; name?; limits?: [[min, max] | null…]; quiet?: bool
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "as_built",
+  "id": "joint.as_built",
+  "label": "As-Built Joint",
+  "panel": "ASSEMBLE",
+  "params": "type, a: occurrence, b: occurrence (stay where they are); at?: joint origin (default: b's origin) — the joint's frame; one on a or b is kept on its face or hole there, so the joint follows it as the design changes; name?; limits?: [[min, max] | null…]; quiet?: bool",
+  "shortcut": null,
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.53.0 (current) | unchanged | output: modified |
+| [0.52.0](../../0.52.0/commands/joint.as_built.md) | unchanged | input: modified, output: modified |
+| [0.50.0](../../0.50.0/commands/joint.as_built.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/joint.as_built.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/joint.as_built.md) | unchanged | input: modified, output: modified |
+| [0.45.0](../../0.45.0/commands/joint.as_built.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/joint.as_built.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/joint.as_built.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

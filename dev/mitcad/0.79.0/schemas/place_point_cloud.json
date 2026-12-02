@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Puts a point cloud into another occurrence's component, its placement kept, and/or back where it came in (reset). Its reference: model_reference {\"command\": \"place_point_cloud\"}.",
+  "examples": [
+    {
+      "cmd": "place_point_cloud",
+      "name": "PointCloud1",
+      "reset": true
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "place_point_cloud"
+    },
+    "name": {
+      "description": "The point cloud by its name (PointCloud1; point_clouds query)",
+      "minLength": 1,
+      "type": "string"
+    },
+    "occurrence": {
+      "description": "The occurrence path from the root (O1/O4); \"\" for the root",
+      "type": "string"
+    },
+    "reset": {
+      "default": false,
+      "description": "Back where it came in: no placement",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "place_point_cloud",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

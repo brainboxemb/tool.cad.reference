@@ -433,6 +433,7 @@ Use edge: [a,b] and fraction?: interior 0..1 (0.5), or face: active hierarchical
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/form.prototype.insert_loop.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

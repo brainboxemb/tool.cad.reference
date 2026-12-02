@@ -46,6 +46,7 @@ reference: path to a PNG or JPEG the model should match; view?/camera?/bodies?/r
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/inspect.compare_picture.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/inspect.compare_picture.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.compare_picture.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

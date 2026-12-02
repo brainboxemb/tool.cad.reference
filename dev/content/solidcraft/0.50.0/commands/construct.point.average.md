@@ -828,6 +828,7 @@ points: two or more point refs (vertices, sketch points, points), in any order; 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/construct.point.average.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/construct.point.average.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/construct.point.average.md) | added | not compared |

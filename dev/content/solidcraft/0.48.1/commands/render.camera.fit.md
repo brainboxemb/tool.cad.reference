@@ -212,6 +212,7 @@ aspect?: the picture's width over its height, 0.000001 to 1000000 (default 1). F
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/render.camera.fit.md) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/render.camera.fit.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/render.camera.fit.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/render.camera.fit.md) | unchanged | unchanged |

@@ -618,6 +618,7 @@ camera: Camera; direction?: [x,y,z] in the camera's up-axis frame; or action: le
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/view.navigate.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/view.navigate.md) | unchanged | input: modified, output: modified |
 | 0.50.0 (current) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/view.navigate.md) | unchanged | unchanged |

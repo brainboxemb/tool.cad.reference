@@ -357,6 +357,7 @@ curve: an equation curve's id; x?, y?, explicit?, start?, end?, tolerance?, vari
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.equation_curve.edit.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.equation_curve.edit.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.equation_curve.edit.md) | unchanged | unchanged |

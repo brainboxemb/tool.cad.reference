@@ -513,6 +513,7 @@ target: body; tools: [body]; operation?: join|cut|intersect; touching?: separate
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/solid.combine.md) | unchanged | input: modified, output: modified |
 | [0.52.0](../../0.52.0/commands/solid.combine.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.combine.md) | metadata changed | input: modified |
 | 0.49.0 (current) | unchanged | unchanged |

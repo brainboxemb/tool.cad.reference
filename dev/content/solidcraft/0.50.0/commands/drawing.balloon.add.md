@@ -435,6 +435,7 @@ view: a saved view's id; edge: the edge its arrow points at, a point on it [x, y
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.balloon.add.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.balloon.add.md) | metadata changed | input: modified |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.balloon.add.md) | unchanged | unchanged |

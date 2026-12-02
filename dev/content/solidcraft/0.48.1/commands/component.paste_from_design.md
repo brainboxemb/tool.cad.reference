@@ -46,6 +46,7 @@ component?: where it goes (default: the active one); component_path?: its placem
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/component.paste_from_design.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/component.paste_from_design.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/component.paste_from_design.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/component.paste_from_design.md) | metadata changed | unchanged |

@@ -189,6 +189,7 @@ No parameters. Return to Model Preview; headless echo only, never cancels a job.
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/render.result.close.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.result.close.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.result.close.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/render.result.close.md) | unchanged | unchanged |

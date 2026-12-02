@@ -729,6 +729,7 @@ link: the text's link id (or entity: one of its curves), text? or text_expressio
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.edit_text.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.edit_text.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/sketch.edit_text.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.edit_text.md) | unchanged | unchanged |

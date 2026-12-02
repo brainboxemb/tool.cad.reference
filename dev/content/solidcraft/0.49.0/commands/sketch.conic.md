@@ -454,6 +454,7 @@ start, end, apex: [x,y] or point refs; rho?: 0…1 (default 0.5: parabola). Retu
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.conic.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.conic.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.conic.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

@@ -211,6 +211,7 @@ path: .blend file; objects?: exact names (default all supported mesh objects, ma
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/form.blend.import.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

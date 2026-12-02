@@ -469,6 +469,7 @@ kind?: surfaces, selene_appearances, hdr, rigs, scenes, materials, lighting, env
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/render.library.list.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.library.list.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.library.list.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/render.library.list.md) | unchanged | unchanged |

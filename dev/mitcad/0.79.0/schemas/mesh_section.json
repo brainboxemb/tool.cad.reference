@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A mesh body's section by a sketch's plane as the sketch's lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {\"command\": \"mesh_section\"}.",
+  "examples": [
+    {
+      "body": "F2.b0",
+      "cmd": "mesh_section",
+      "count": 3,
+      "plane": "F4",
+      "spacing": 2
+    },
+    {
+      "body": "F2.b0",
+      "cmd": "mesh_section",
+      "sketch": "F5"
+    }
+  ],
+  "properties": {
+    "body": {
+      "description": "The mesh body (F2.b0)",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "mesh_section"
+    },
+    "count": {
+      "description": "Sections in all (default 1)",
+      "maximum": 200,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "plane": {
+      "description": "Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane \"F4\" or a planar face {\"face\", \"body\"}",
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "sketch": {
+      "description": "Into this sketch; or plane",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "spacing": {
+      "description": "mm between neighbouring sections along the first sketch's normal (not 0 with count above 1)",
+      "type": "number"
+    },
+    "tolerance": {
+      "description": "How far a curve may lie from the section's points, mm (more than 0, at most 10; default 0.05)",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "body"
+  ],
+  "title": "mesh_section",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "sketch or plane, one of the two.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

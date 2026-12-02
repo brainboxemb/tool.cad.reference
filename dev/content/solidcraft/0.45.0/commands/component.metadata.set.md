@@ -225,6 +225,7 @@ component: id or name (not the root: use document.metadata.set); part_number?, d
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/component.metadata.set.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/component.metadata.set.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/component.metadata.set.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/component.metadata.set.md) | unchanged | unchanged |

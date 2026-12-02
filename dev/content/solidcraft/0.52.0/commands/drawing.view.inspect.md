@@ -1440,6 +1440,7 @@ view: a saved view's id → {view, sheet, kind: base|projected|flat, source, par
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.view.inspect.md) | metadata changed | output: modified |
 | 0.52.0 (current) | metadata changed | output: modified |
 | [0.50.0](../../0.50.0/commands/drawing.view.inspect.md) | metadata changed | output: modified |
 | [0.49.0](../../0.49.0/commands/drawing.view.inspect.md) | unchanged | unchanged |

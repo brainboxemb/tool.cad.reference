@@ -559,6 +559,7 @@ sketch: id or name; plane: as sketch.create; flip?: bool | "x" | "y" as sketch.c
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.redefine.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/sketch.redefine.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.redefine.md) | metadata changed | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.redefine.md) | unchanged | unchanged |

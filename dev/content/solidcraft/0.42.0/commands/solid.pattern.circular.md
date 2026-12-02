@@ -786,6 +786,7 @@ features: [names] | bodies: [names] | components: [names]; axis: X|Y|Z | constru
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/solid.pattern.circular.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/solid.pattern.circular.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.pattern.circular.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/solid.pattern.circular.md) | unchanged | unchanged |

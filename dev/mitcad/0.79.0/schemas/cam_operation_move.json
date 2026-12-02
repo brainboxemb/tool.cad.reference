@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves a CAM operation in its setup's order, or into another setup. Its reference: model_reference {\"command\": \"cam_operation_move\"}.",
+  "examples": [
+    {
+      "cmd": "cam_operation_move",
+      "index": 0,
+      "operation": 4
+    },
+    {
+      "cmd": "cam_operation_move",
+      "index": 1,
+      "operation": 4,
+      "setup": 2
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "cam_operation_move"
+    },
+    "index": {
+      "description": "Its place in the setup's order, from 0",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "operation": {
+      "description": "The operation's id",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "setup": {
+      "description": "Another setup to move it into; its own when left out: its id (a number) or its name",
+      "type": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "operation",
+    "index"
+  ],
+  "title": "cam_operation_move",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

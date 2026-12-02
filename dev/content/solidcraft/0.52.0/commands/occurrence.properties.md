@@ -843,6 +843,7 @@ occurrence: id or name; path?: [occurrence ids] (required if nested under multip
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/occurrence.properties.md) | unchanged | unchanged |
 | 0.52.0 (current) | metadata changed | output: modified |
 | [0.50.0](../../0.50.0/commands/occurrence.properties.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/occurrence.properties.md) | unchanged | unchanged |

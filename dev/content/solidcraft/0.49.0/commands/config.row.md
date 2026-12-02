@@ -383,6 +383,7 @@ name (a row's name, or its id from config.table); from? (row to copy, by name or
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/config.row.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/config.row.md) | unchanged | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/config.row.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

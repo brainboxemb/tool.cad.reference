@@ -146,6 +146,7 @@ id, or all: true; dir?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/doc.recovery_discard.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/doc.recovery_discard.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/doc.recovery_discard.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/doc.recovery_discard.md) | unchanged | unchanged |

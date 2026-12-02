@@ -514,6 +514,7 @@ window?: id (default: last focused) → window; equalizes tile areas, keeping th
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/tab.view.equal_sizes.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.view.equal_sizes.md) | unchanged | output: modified |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/tab.view.equal_sizes.md) | unchanged | unchanged |

@@ -1,0 +1,56 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.remove_spline_point",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Removes a point of a spline; the spline stays, fitted again through the rest or with one control point and one knot fewer. sketch.remove of the point deletes the spline instead. Its reference: model_reference {\"command\": \"sketch.remove_spline_point\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.remove_spline_point",
+          "curve": "c3",
+          "point": "p5",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.remove_spline_point"
+        },
+        "curve": {
+          "description": "The spline (c<n>)",
+          "type": "string"
+        },
+        "point": {
+          "description": "Its fit or control point (p<n>)",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "curve",
+        "point"
+      ],
+      "title": "sketch.remove_spline_point",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.remove_spline_point` | `curve` (a spline), `point` (one of its fit or control points) | the point leaves the spline, which stays: a fitted spline is fitted again through the rest, a spline by control points loses the point and one interior knot; constraints and dimensions on the point go with it (unlike `sketch.remove`, which deletes the spline with its point); refused in words where too few points would remain, for a point another curve uses, a projected or derived offset's curve, and the point where a spline by control points closes; see [Remove Point on a spline](#remove-point-on-a-spline) (mitcad#2326) |\n\n### Sketch commands > Remove Point on a spline\n\n`sketch.remove_spline_point` (mitcad#2326, `sketch/spline_points.rs`),\nthe pair of `sketch.insert_spline_point`: `sketch`, `curve` (a `spline`\nor a `fitted_spline`), `point` (one of the points it lists). One undo\nstep, `Remove Spline Point in <sketch>`; the result's `removed` lists the\npoint and the constraints and dimensions that went with it. The spline\nkeeps its id. `sketch.remove` of the point does not change: it deletes\nevery curve that uses the point, the spline too.\n\n```json\n{\"cmd\": \"sketch.remove_spline_point\", \"sketch\": \"F1\", \"curve\": \"c3\", \"point\": \"p5\"}\n```\n",
+    "truncated": false
+  }
+]

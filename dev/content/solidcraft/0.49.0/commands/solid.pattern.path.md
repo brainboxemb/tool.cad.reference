@@ -692,6 +692,7 @@ features: [names] | bodies: [names]; path_sketch: sketch; path: [curve ids in or
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/solid.pattern.path.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.pattern.path.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.pattern.path.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

@@ -362,6 +362,7 @@ points: [[x,y,z]…] world points (2 or more; a coordinate may be an expression 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.line3d.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.line3d.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.line3d.md) | unchanged | output: modified |

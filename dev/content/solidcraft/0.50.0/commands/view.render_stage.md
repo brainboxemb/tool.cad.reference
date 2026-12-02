@@ -149,6 +149,7 @@ stage: look|light|frame|output → {stage}; per-document UI state, never edits o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/view.render_stage.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/view.render_stage.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/view.render_stage.md) | unchanged | unchanged |

@@ -446,6 +446,7 @@ camera: Camera (current view); hidden?: omit|dashed (default omit); tolerance?: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/file.export_view_dxf.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/file.export_view_dxf.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/file.export_view_dxf.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

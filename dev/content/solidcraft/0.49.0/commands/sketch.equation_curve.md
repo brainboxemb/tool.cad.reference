@@ -351,6 +351,7 @@ x: x(t), y: y(t): formulas of t in the design's expression language and paramete
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.equation_curve.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.equation_curve.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.equation_curve.md) | metadata changed | input: modified |
 | 0.49.0 (current) | unchanged | unchanged |

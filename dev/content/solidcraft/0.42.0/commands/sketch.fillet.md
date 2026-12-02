@@ -432,6 +432,7 @@ point: corner shared by two curves ("l1.end") | points: [corners] (all rounded a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.fillet.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.fillet.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.fillet.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/sketch.fillet.md) | unchanged | unchanged |

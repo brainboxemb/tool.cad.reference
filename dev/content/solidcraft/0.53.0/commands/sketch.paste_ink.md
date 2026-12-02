@@ -1,0 +1,229 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.53.0",
+  "title": "sketch.paste_ink",
+  "type": "reference",
+  "url": "/solidcraft/0.53.0/commands/sketch.paste_ink.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.53.0/commands/sketch.paste_ink.json) · [Exact engine.describe JSON](../../../../solidcraft/0.53.0/describe/sketch.paste_ink.json)
+
+Paste Strokes
+
+## Input JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` strokes ` | ` array ` of ([` CopiedInk `](#input-json-schema-type-copiedink)) | Yes |  | minItems: ` 1 `; maxItems: ` 10000 ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No |  |  |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` strokes `
+
+- ` Array item ` — [` CopiedInk `](#input-json-schema-type-copiedink)
+
+### Referenced types
+
+#### Input JSON Schema type CopiedInk
+
+` object `
+
+A copied stroke in world coordinates, independent of its source sketch.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` diameter ` | ` number ` | Yes |  | minimum: ` 1e-09 `; maximum: ` 1000000000.0 `; format: ` "double" ` |
+| ` points ` | ` array ` of (` array ` of (` number `)) | Yes |  | minItems: ` 2 `; maxItems: ` 500 ` |
+| ` color ` | ` array \| null ` | No |  | minItems: ` 3 `; maxItems: ` 3 ` |
+
+
+#### Input JSON Schema type SketchTarget
+
+` integer ` \| ` string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "CopiedInk": {
+      "additionalProperties": false,
+      "description": "A copied stroke in world coordinates, independent of its source sketch.",
+      "properties": {
+        "color": {
+          "items": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "diameter": {
+          "format": "double",
+          "maximum": 1000000000.0,
+          "minimum": 1e-09,
+          "type": "number"
+        },
+        "points": {
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 500,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "points",
+        "diameter"
+      ],
+      "type": "object"
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "strokes": {
+      "items": {
+        "$ref": "#/$defs/CopiedInk"
+      },
+      "maxItems": 10000,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "strokes"
+  ],
+  "title": "PasteInkParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketch ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` strokes ` | ` array ` of (` string `) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Structure: ` strokes `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "sketch": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "strokes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sketch",
+    "strokes"
+  ],
+  "title": "PasteInkResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+strokes: [{points: world fit points in mm, diameter: width in mm, color?: sRGB bytes}]; sketch?: target (default: active sketch, or a new sketch). Pastes and selects the strokes in one undo step.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "paste",
+  "id": "sketch.paste_ink",
+  "label": "Paste Strokes",
+  "panel": "",
+  "params": "strokes: [{points: world fit points in mm, diameter: width in mm, color?: sRGB bytes}]; sketch?: target (default: active sketch, or a new sketch). Pastes and selects the strokes in one undo step.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.53.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

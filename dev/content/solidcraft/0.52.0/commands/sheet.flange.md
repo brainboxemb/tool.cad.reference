@@ -1550,6 +1550,7 @@ base: sketch + profiles? (omitted: nested outlines keep holes; rule?, flip?) | c
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sheet.flange.md) | metadata changed | input: modified |
 | 0.52.0 (current) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/sheet.flange.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/sheet.flange.md) | unchanged | unchanged |

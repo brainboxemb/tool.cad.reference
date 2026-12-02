@@ -579,6 +579,7 @@ kind?: model|sheet|render|animation (default: the active view's kind); subject?:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/tab.view.open.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/tab.view.open.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/tab.view.open.md) | unchanged | unchanged |

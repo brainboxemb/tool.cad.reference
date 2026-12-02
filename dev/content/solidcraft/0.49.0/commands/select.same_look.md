@@ -132,6 +132,7 @@ body?: world body name, face?: face index; defaults to the current body/face sel
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/select.same_look.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/select.same_look.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/select.same_look.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

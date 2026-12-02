@@ -1,0 +1,361 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "timeline",
+  "referenceKind": "command",
+  "referenceVersion": "0.53.0",
+  "title": "timeline.move_many",
+  "type": "reference",
+  "url": "/solidcraft/0.53.0/commands/timeline.move_many.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.53.0/commands/timeline.move_many.json) · [Exact engine.describe JSON](../../../../solidcraft/0.53.0/describe/timeline.move_many.json)
+
+## Input JSON Schema
+
+Move features and folders (with everything in them) to a place in the timeline and into a folder, together, as one block and one undo step. The block keeps the order its features had. Give at least one of \`features\` and \`groups\`. Refused when a feature that worked would fail, unless \`allow\_errors\` is true.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` position ` | [` SlotNumber `](#input-json-schema-type-slotnumber) | Yes | Where the block goes: the insertion slot among the timeline's features, counted before the block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the end. |  |
+| ` active ` | ` boolean \| null ` | No | True: the moved features end up before the history marker. False: behind it. Other features keep their state. Default: the marker stays where it is. \`null\` is read as absent. |  |
+| ` allow_errors ` | ` boolean \| null ` | No | True: make the move even when it breaks features that worked; they are listed in \`broken\`. Default: false, the move is refused. \`null\` is read as absent. |  |
+| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to move, by id or name. Default: none. |  |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) \| ` null ` | No | The folder to move them into, by id. Default: the top level, also when \`null\`. |  |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move, by id, with their features and nested folders. A folder can't go into itself or one of its own folders. Default: none. |  |
+
+
+### Structure: ` group `
+
+- ` anyOf 1 ` — [` FolderId `](#input-json-schema-type-folderid)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type FeatureList
+
+` array ` of ([` FeatureRef `](#input-json-schema-type-featureref))
+
+Features, each by id or name. minItems: ` 0 `; maxItems: ` 10000 `
+
+- ` Array item ` — [` FeatureRef `](#input-json-schema-type-featureref)
+
+#### Input JSON Schema type FeatureRef
+
+` integer \| string `
+
+A feature by id (a whole number) or by name. minimum: ` 0 `
+
+
+#### Input JSON Schema type FolderId
+
+` integer `
+
+A timeline folder, by id. minimum: ` 0 `
+
+
+#### Input JSON Schema type FolderIds
+
+` array ` of (` integer `)
+
+Timeline folder ids. maxItems: ` 10000 `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `
+
+#### Input JSON Schema type SlotNumber
+
+` number `
+
+exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureList": {
+      "description": "Features, each by id or name.",
+      "items": {
+        "$ref": "#/$defs/FeatureRef"
+      },
+      "maxItems": 10000,
+      "minItems": 0,
+      "type": "array"
+    },
+    "FeatureRef": {
+      "description": "A feature by id (a whole number) or by name.",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "FolderId": {
+      "description": "A timeline folder, by id.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "FolderIds": {
+      "description": "Timeline folder ids.",
+      "items": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 10000,
+      "type": "array"
+    },
+    "SlotNumber": {
+      "exclusiveMaximum": 1000000000.0,
+      "exclusiveMinimum": -1000000000.0,
+      "type": "number"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "features"
+      ]
+    },
+    {
+      "required": [
+        "groups"
+      ]
+    }
+  ],
+  "description": "Move features and folders (with everything in them) to a place in the timeline and into a\nfolder, together, as one block and one undo step. The block keeps the order its features had.\nGive at least one of `features` and `groups`. Refused when a feature that worked would fail,\nunless `allow_errors` is true.",
+  "properties": {
+    "active": {
+      "description": "True: the moved features end up before the history marker. False: behind it. Other\nfeatures keep their state. Default: the marker stays where it is. `null` is read as\nabsent.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "allow_errors": {
+      "description": "True: make the move even when it breaks features that worked; they are listed in `broken`.\nDefault: false, the move is refused. `null` is read as absent.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "features": {
+      "$ref": "#/$defs/FeatureList",
+      "description": "Features to move, by id or name. Default: none."
+    },
+    "group": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FolderId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The folder to move them into, by id. Default: the top level, also when `null`."
+    },
+    "groups": {
+      "$ref": "#/$defs/FolderIds",
+      "description": "Folders to move, by id, with their features and nested folders. A folder can't go into\nitself or one of its own folders. Default: none."
+    },
+    "position": {
+      "$ref": "#/$defs/SlotNumber",
+      "description": "Where the block goes: the insertion slot among the timeline's features, counted before\nthe block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a\nnumber past the end is the end."
+    }
+  },
+  "required": [
+    "position"
+  ],
+  "title": "TimelineMoveManyParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`timeline.move\_many\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id, in the order they now have: those given and those of the folders, each once. |  |
+| ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved, by id. |  |
+| ` position ` | ` integer ` | Yes | The slot asked for, as a whole number of at least 0. | minimum: ` 0 `; format: ` "uint" ` |
+| ` broken ` | ` array \| null ` | No | With \`allow\_errors\`: the features the move broke; empty when it broke none. Absent otherwise. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` broken `
+
+- ` Array item ` — [` BrokenFeature `](#output-json-schema-type-brokenfeature)
+
+### Structure: ` features `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` groups `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### Output JSON Schema type BrokenFeature
+
+` object `
+
+A feature a move broke, which worked before.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes | Why it fails now. |  |
+| ` feature ` | ` string ` | Yes | The feature's name. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BrokenFeature": {
+      "description": "A feature a move broke, which worked before.",
+      "properties": {
+        "error": {
+          "description": "Why it fails now.",
+          "type": "string"
+        },
+        "feature": {
+          "description": "The feature's name.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature",
+        "error"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `timeline.move_many` returns.",
+  "properties": {
+    "broken": {
+      "description": "With `allow_errors`: the features the move broke; empty when it broke none. Absent\notherwise.",
+      "items": {
+        "$ref": "#/$defs/BrokenFeature"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "features": {
+      "description": "The features moved, by id, in the order they now have: those given and those of the\nfolders, each once.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "group": {
+      "description": "The folder they are in now, by id; `null` at the top level.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "groups": {
+      "description": "The folders moved, by id.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "position": {
+      "description": "The slot asked for, as a whole number of at least 0.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "features",
+    "groups",
+    "group",
+    "position"
+  ],
+  "title": "TimelineMoved",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+features?: [id|name], groups?: [folder ids], group?: folder id, position: insertion slot, active?: bool (true = the moved contents end up before the history marker, false = behind it; other features keep their state); atomically changes folder membership and moves all selected contents as one block; refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "reorder",
+  "id": "timeline.move_many",
+  "label": "Move Timeline Items",
+  "panel": "",
+  "params": "features?: [id|name], groups?: [folder ids], group?: folder id, position: insertion slot, active?: bool (true = the moved contents end up before the history marker, false = behind it; other features keep their state); atomically changes folder membership and moves all selected contents as one block; refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.53.0 (current) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/timeline.move_many.md) | metadata changed | input: modified, output: modified |
+| [0.50.0](../../0.50.0/commands/timeline.move_many.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/timeline.move_many.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/timeline.move_many.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/timeline.move_many.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/timeline.move_many.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/timeline.move_many.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.
