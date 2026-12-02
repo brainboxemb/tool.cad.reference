@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Queries",
+    "permitted": true,
+    "purpose": "Gives the default end chamfer of a thread size.",
+    "query": "thread_chamfer",
+    "section": "Queries",
+    "sections": [],
+    "text": "Queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `thread_chamfer` | `designation`, `standard` (`iso_metric` when left out), `internal` (false when left out); for `custom` (mitcad#893) `major` and `pitch` instead of `designation` | the size's default end chamfer ([thread](#thread), mitcad#304): `diameter` (mm, from the size table), `angle` (45, degrees to the axis) |\n\n### Feature definitions > thread\n\n- `chamfer_diameter`: the cone's diameter at the end. When left out it\n  follows the size (a size change changes it; the `thread_chamfer` query\n  gives it): an external thread's minor diameter less P/10, an internal\n  thread's major diameter plus P/10 (from the size table), and further in\n  (out) when a modelled thread's root lies beyond that (a class's minor\n  diameter, a radial clearance), so that no groove reaches the end's\n  plane. A diameter that leaves the cone outside the thread (an external\n  one not smaller than the face and the crest, an internal one not larger\n  than the bore and the crest), or chamfers deeper than the thread is\n  long, fail the feature. Only with `chamfer`.\n",
+    "truncated": false
+  }
+]

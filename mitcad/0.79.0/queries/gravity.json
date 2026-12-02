@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "Gravity > Commands",
+    "permitted": true,
+    "purpose": "Gives the design's gravity direction, where it comes from and which Flex item hangs.",
+    "query": "gravity",
+    "section": "Commands",
+    "sections": [
+      "Gravity"
+    ],
+    "text": "Gravity > Commands\n\n| Query | Fields | Result |\n|---|---|---|\n| `gravity` | | `direction` (null without one), `source`, `source_direction` (what the source gives at the marker now), `hanging` (the uid of the Flex item that hangs, null when none does) |\n\n### Gravity > The direction of gravity\n\nStored in the design file (`gravity`, left out without one) and undone\nas any change: a unit vector in the design's coordinates and what it was\ntaken from.\n\n- Recompute reads the vector only: what it was taken from may change\n  later without the design changing; the `gravity` query says what that\n  gives now (`source_direction`), and `gravity.set` with it again takes\n  it.\n\n### Gravity > Commands\n\n| Command | Fields | Result |\n|---|---|---|\n| `gravity.set` | `direction` [x, y, z] (any length), or `geometry` (a [reference](#references-to-geometry)) with `occurrence` (optional, the path it was picked at) and `reverse` (default false) | the `gravity` query's answer; undo step `Set Gravity` |\n| `gravity.clear` | | the same; undo step `Clear Gravity` |\n",
+    "truncated": false
+  }
+]

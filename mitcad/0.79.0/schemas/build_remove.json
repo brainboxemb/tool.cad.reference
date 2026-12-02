@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Removes a placed part and what it adds. Result: removed (components, features, detached, freed), notices. model_reference {\"section\": \"BUILD: profile assemblies\"} (its Commands and Placement). Its reference: model_reference {\"command\": \"build_remove\"}.",
+  "examples": [
+    {
+      "cmd": "build_remove",
+      "component": "C2"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "build_remove"
+    },
+    "component": {
+      "description": "The part's component (uid or name)",
+      "type": "string"
+    },
+    "set": {
+      "default": false,
+      "description": "The whole spacing set it is in",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "component"
+  ],
+  "title": "build_remove",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

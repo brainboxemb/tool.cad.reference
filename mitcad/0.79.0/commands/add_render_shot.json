@@ -1,0 +1,99 @@
+[
+  {
+    "brief": false,
+    "command": "add_render_shot",
+    "path": "Commands > Render shots",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a shot of the Render workspace: a named camera an image is rendered through. Result: id. Its reference: model_reference {\"command\": \"add_render_shot\"}.",
+      "examples": [
+        {
+          "cmd": "add_render_shot",
+          "eye": [
+            300,
+            -300,
+            200
+          ],
+          "height": 120,
+          "name": "Hero",
+          "perspective": true,
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "up": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "add_render_shot"
+        },
+        "eye": {
+          "description": "Where the camera is, mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "height": {
+          "description": "How much of the design the image shows: its height at the target, mm",
+          "type": "number"
+        },
+        "id": {
+          "description": "Its id (the next free shot<n> when left out)",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name, unique among the shots (Shot<n> when left out)",
+          "type": "string"
+        },
+        "perspective": {
+          "default": true,
+          "description": "A perspective projection; orthographic when false",
+          "type": "boolean"
+        },
+        "target": {
+          "description": "The point it looks at, mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "up": {
+          "description": "Upwards in the image, a vector not along the line of sight",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "add_render_shot",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Render shots",
+    "sections": [],
+    "text": "Commands > Render shots\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_render_shot` | the shot's fields, all optional (the workspace's Save Shot sends the view's camera); `id` when not the next free `shot<n>` | `id`; undo step `Add Shot <name>` |",
+    "truncated": false
+  }
+]

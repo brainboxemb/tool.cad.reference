@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>annotations – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON The eyes of a component’s folders
+Native reference text The eyes of a component’s folders Command Fields Result set_folder_visible component (an id such as C1 or a component’s name; left out: the root, C0), folder (bodies, sketches, construction, or the root’s annotations, mitcad#2041), visible undo step Hide Sketches / Show Bodies / Hide Construction / Hide Annotations unless nothing changes; nothing recomputed; a component that is not there is refused, and annotations of another component than the root (only the root has an Annotations folder) The eye of each component’s Bodies, Sketches and Construction folder in the Browser (GitHub mitcad/Mitcad#292): display state as View › Show’s (View › Show of the whole design , document/display.rs), kept in the design file as &#34;display&#34;: {&#34;folders&#34;: {&#34;C0&#34;: {&#34;sketches&#34;: true}}} (the folders hidden, by component; a component with none hidden left out, the whole object while every folder is shown), per user in a project, an undo step that the project’s versions leave out. A design saved before it opens with every folder shown. The application allows it in read-only documents. A hidden folder leaves everything in it out of the view: bodies the component’s bodies (the instances query and what reads it, as an occurrence’s light bulb does; the command previews too), sketches its sketches (planar and 3D), construction its construction planes, axes, points and Intersection Curves. The component’s folder is one for all its occurrences. No item’s own light bulb (set_feature_visible, set_body_visible) and no body’s Show When condition changes, and they can still be changed while the folder is hidden: showing the folder again shows what they show. annotations (mitcad#2041): the root’s Annotations folder in the Browser, which holds all the design’s annotations (the annotations query’s). Hidden, the application draws none of them in the view and none can be picked there; each one’s own light bulb (set_measurement_visible, edit_annotation’s visible) stays as it is and can still be changed, and the annotations query lists them with their own visible as before. A drawing brings in the annotations by their own light bulbs (drawing_model_items), as a hidden Bodies folder leaves a drawing’s bodies as they are. Kept in the file as &#34;display&#34;: {&#34;folders&#34;: {&#34;C0&#34;: {&#34;annotations&#34;: true}}}. The document query’s display has &#34;folders&#34;: {&#34;C0&#34;: {&#34;bodies&#34;: bool, &#34;sketches&#34;: bool, &#34;construction&#34;: bool, &#34;annotations&#34;: bool}} (true: shown; annotations only in the root’s) for each component with a hidden folder (left out while every folder is shown). Tests: core.model.api (folder_eye_tests.rs: two of five sketches and two of five bodies hidden by their own light bulbs stay so after their folder is hidden, shown, saved and opened; the undo steps and their labels; a light bulb changed under a hidden folder; Show When under it; each component’s own folders; the Annotations folder: one of three annotations hidden by its own light bulb stays so after the folder is hidden, shown, saved and opened, the undo steps Hide Annotations / Show Annotations, another component’s refused), the UI tests tools/ui-folder-eyes-test.sh and tools/ui-annotations-folder-eye-test.sh (also on Windows and macOS)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.79.0/queries/annotations.html" itemprop="url" />
+
+<meta property="og:title" content="annotations">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+The eyes of a component&rsquo;s folders
+Native reference text
+    The eyes of a component&rsquo;s folders
+    
+	
+			
+					Command
+					Fields
+					Result
+			
+	
+	
+			
+					set_folder_visible
+					component (an id such as C1 or a component&rsquo;s name; left out: the root, C0), folder (bodies, sketches, construction, or the root&rsquo;s annotations, mitcad#2041), visible
+					undo step Hide Sketches / Show Bodies / Hide Construction / Hide Annotations unless nothing changes; nothing recomputed; a component that is not there is refused, and annotations of another component than the root (only the root has an Annotations folder)
+			
+	
+
+
+The eye of each component&rsquo;s Bodies, Sketches and Construction folder in
+the Browser (GitHub mitcad/Mitcad#292): display state as View › Show&rsquo;s
+(View › Show of the whole design
+,
+document/display.rs), kept in the design file as &quot;display&quot;: {&quot;folders&quot;: {&quot;C0&quot;: {&quot;sketches&quot;: true}}} (the folders hidden, by
+component; a component with none hidden left out, the whole object
+while every folder is shown), per user in a project, an undo step that
+the project&rsquo;s versions leave out. A design saved before it opens with
+every folder shown. The application allows it in read-only documents.
+A hidden folder leaves everything in it out of the view: bodies the
+component&rsquo;s bodies (the instances query and what reads it, as an
+occurrence&rsquo;s light bulb does; the command previews too), sketches
+its sketches (planar and 3D), construction its construction planes,
+axes, points and Intersection Curves. The component&rsquo;s folder is one for
+all its occurrences. No item&rsquo;s own light bulb (set_feature_visible,
+set_body_visible) and no body&rsquo;s Show When condition changes, and
+they can still be changed while the folder is hidden: showing the
+folder again shows what they show.
+annotations (mitcad#2041): the root&rsquo;s Annotations folder in the
+Browser, which holds all the design&rsquo;s annotations (the annotations
+query&rsquo;s). Hidden, the application draws none of them in the view and
+none can be picked there; each one&rsquo;s own light bulb
+(set_measurement_visible, edit_annotation&rsquo;s visible) stays as it
+is and can still be changed, and the annotations query lists them
+with their own visible as before. A drawing brings in the annotations
+by their own light bulbs (drawing_model_items), as a hidden Bodies
+folder leaves a drawing&rsquo;s bodies as they are. Kept in the file as
+&quot;display&quot;: {&quot;folders&quot;: {&quot;C0&quot;: {&quot;annotations&quot;: true}}}.
+The document query&rsquo;s display has &quot;folders&quot;: {&quot;C0&quot;: {&quot;bodies&quot;: bool, &quot;sketches&quot;: bool, &quot;construction&quot;: bool, &quot;annotations&quot;: bool}}
+(true: shown; annotations only in the root&rsquo;s) for each component with
+a hidden folder (left out while every folder is shown).
+
+Tests: core.model.api (folder_eye_tests.rs: two of five sketches and
+two of five bodies hidden by their own light bulbs stay so after their
+folder is hidden, shown, saved and opened; the undo steps and their
+labels; a light bulb changed under a hidden folder; Show When under it;
+each component&rsquo;s own folders; the Annotations folder: one of three
+annotations hidden by its own light bulb stays so after the folder is
+hidden, shown, saved and opened, the undo steps Hide Annotations /
+Show Annotations, another component&rsquo;s refused), the UI tests
+tools/ui-folder-eyes-test.sh and tools/ui-annotations-folder-eye-test.sh
+(also on Windows and macOS).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.79.0/queries/annotations.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="annotations">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON The eyes of a component’s folders
+Native reference text The eyes of a component’s folders Command Fields Result set_folder_visible component (an id such as C1 or a component’s name; left out: the root, C0), folder (bodies, sketches, construction, or the root’s annotations, mitcad#2041), visible undo step Hide Sketches / Show Bodies / Hide Construction / Hide Annotations unless nothing changes; nothing recomputed; a component that is not there is refused, and annotations of another component than the root (only the root has an Annotations folder) The eye of each component’s Bodies, Sketches and Construction folder in the Browser (GitHub mitcad/Mitcad#292): display state as View › Show’s (View › Show of the whole design , document/display.rs), kept in the design file as &#34;display&#34;: {&#34;folders&#34;: {&#34;C0&#34;: {&#34;sketches&#34;: true}}} (the folders hidden, by component; a component with none hidden left out, the whole object while every folder is shown), per user in a project, an undo step that the project’s versions leave out. A design saved before it opens with every folder shown. The application allows it in read-only documents. A hidden folder leaves everything in it out of the view: bodies the component’s bodies (the instances query and what reads it, as an occurrence’s light bulb does; the command previews too), sketches its sketches (planar and 3D), construction its construction planes, axes, points and Intersection Curves. The component’s folder is one for all its occurrences. No item’s own light bulb (set_feature_visible, set_body_visible) and no body’s Show When condition changes, and they can still be changed while the folder is hidden: showing the folder again shows what they show. annotations (mitcad#2041): the root’s Annotations folder in the Browser, which holds all the design’s annotations (the annotations query’s). Hidden, the application draws none of them in the view and none can be picked there; each one’s own light bulb (set_measurement_visible, edit_annotation’s visible) stays as it is and can still be changed, and the annotations query lists them with their own visible as before. A drawing brings in the annotations by their own light bulbs (drawing_model_items), as a hidden Bodies folder leaves a drawing’s bodies as they are. Kept in the file as &#34;display&#34;: {&#34;folders&#34;: {&#34;C0&#34;: {&#34;annotations&#34;: true}}}. The document query’s display has &#34;folders&#34;: {&#34;C0&#34;: {&#34;bodies&#34;: bool, &#34;sketches&#34;: bool, &#34;construction&#34;: bool, &#34;annotations&#34;: bool}} (true: shown; annotations only in the root’s) for each component with a hidden folder (left out while every folder is shown). Tests: core.model.api (folder_eye_tests.rs: two of five sketches and two of five bodies hidden by their own light bulbs stay so after their folder is hidden, shown, saved and opened; the undo steps and their labels; a light bulb changed under a hidden folder; Show When under it; each component’s own folders; the Annotations folder: one of three annotations hidden by its own light bulb stays so after the folder is hidden, shown, saved and opened, the undo steps Hide Annotations / Show Annotations, another component’s refused), the UI tests tools/ui-folder-eyes-test.sh and tools/ui-annotations-folder-eye-test.sh (also on Windows and macOS).">
+	<meta itemprop="wordCount" content="3909">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="annotations">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON The eyes of a component’s folders
+Native reference text The eyes of a component’s folders Command Fields Result set_folder_visible component (an id such as C1 or a component’s name; left out: the root, C0), folder (bodies, sketches, construction, or the root’s annotations, mitcad#2041), visible undo step Hide Sketches / Show Bodies / Hide Construction / Hide Annotations unless nothing changes; nothing recomputed; a component that is not there is refused, and annotations of another component than the root (only the root has an Annotations folder) The eye of each component’s Bodies, Sketches and Construction folder in the Browser (GitHub mitcad/Mitcad#292): display state as View › Show’s (View › Show of the whole design , document/display.rs), kept in the design file as &#34;display&#34;: {&#34;folders&#34;: {&#34;C0&#34;: {&#34;sketches&#34;: true}}} (the folders hidden, by component; a component with none hidden left out, the whole object while every folder is shown), per user in a project, an undo step that the project’s versions leave out. A design saved before it opens with every folder shown. The application allows it in read-only documents. A hidden folder leaves everything in it out of the view: bodies the component’s bodies (the instances query and what reads it, as an occurrence’s light bulb does; the command previews too), sketches its sketches (planar and 3D), construction its construction planes, axes, points and Intersection Curves. The component’s folder is one for all its occurrences. No item’s own light bulb (set_feature_visible, set_body_visible) and no body’s Show When condition changes, and they can still be changed while the folder is hidden: showing the folder again shows what they show. annotations (mitcad#2041): the root’s Annotations folder in the Browser, which holds all the design’s annotations (the annotations query’s). Hidden, the application draws none of them in the view and none can be picked there; each one’s own light bulb (set_measurement_visible, edit_annotation’s visible) stays as it is and can still be changed, and the annotations query lists them with their own visible as before. A drawing brings in the annotations by their own light bulbs (drawing_model_items), as a hidden Bodies folder leaves a drawing’s bodies as they are. Kept in the file as &#34;display&#34;: {&#34;folders&#34;: {&#34;C0&#34;: {&#34;annotations&#34;: true}}}. The document query’s display has &#34;folders&#34;: {&#34;C0&#34;: {&#34;bodies&#34;: bool, &#34;sketches&#34;: bool, &#34;construction&#34;: bool, &#34;annotations&#34;: bool}} (true: shown; annotations only in the root’s) for each component with a hidden folder (left out while every folder is shown). Tests: core.model.api (folder_eye_tests.rs: two of five sketches and two of five bodies hidden by their own light bulbs stay so after their folder is hidden, shown, saved and opened; the undo steps and their labels; a light bulb changed under a hidden folder; Show When under it; each component’s own folders; the Annotations folder: one of three annotations hidden by its own light bulb stays so after the folder is hidden, shown, saved and opened, the undo steps Hide Annotations / Show Annotations, another component’s refused), the UI tests tools/ui-folder-eyes-test.sh and tools/ui-annotations-folder-eye-test.sh (also on Windows and macOS).">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-commands"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-queries" aria-current="true"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>annotations</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.79.0/queries/annotations.json">Native JSON</a>
+</p>
+<p>The eyes of a component&rsquo;s folders</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="the-eyes-of-a-components-folders">The eyes of a component&rsquo;s folders<span class="hx:absolute hx:-mt-20" id="the-eyes-of-a-components-folders"></span>
+    <a href="#the-eyes-of-a-components-folders" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_folder_visible</code></td>
+					<td><code>component</code> (an id such as <code>C1</code> or a component&rsquo;s name; left out: the root, <code>C0</code>), <code>folder</code> (<code>bodies</code>, <code>sketches</code>, <code>construction</code>, or the root&rsquo;s <code>annotations</code>, mitcad#2041), <code>visible</code></td>
+					<td>undo step <code>Hide Sketches</code> / <code>Show Bodies</code> / <code>Hide Construction</code> / <code>Hide Annotations</code> unless nothing changes; nothing recomputed; a component that is not there is refused, and <code>annotations</code> of another component than the root (<code>only the root has an Annotations folder</code>)</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>The eye of each component&rsquo;s Bodies, Sketches and Construction folder in
+the Browser (GitHub mitcad/Mitcad#292): display state as View › Show&rsquo;s
+(<a href="#view--show-of-the-whole-design-mitcad1287">View › Show of the whole design</a>
+,
+<code>document/display.rs</code>), kept in the design file as <code>&quot;display&quot;: {&quot;folders&quot;: {&quot;C0&quot;: {&quot;sketches&quot;: true}}}</code> (the folders hidden, by
+component; a component with none hidden left out, the whole object
+while every folder is shown), per user in a project, an undo step that
+the project&rsquo;s versions leave out. A design saved before it opens with
+every folder shown. The application allows it in read-only documents.</li>
+<li>A hidden folder leaves everything in it out of the view: <code>bodies</code> the
+component&rsquo;s bodies (the <code>instances</code> query and what reads it, as an
+occurrence&rsquo;s light bulb does; the command previews too), <code>sketches</code>
+its sketches (planar and 3D), <code>construction</code> its construction planes,
+axes, points and Intersection Curves. The component&rsquo;s folder is one for
+all its occurrences. No item&rsquo;s own light bulb (<code>set_feature_visible</code>,
+<code>set_body_visible</code>) and no body&rsquo;s Show When condition changes, and
+they can still be changed while the folder is hidden: showing the
+folder again shows what they show.</li>
+<li><code>annotations</code> (mitcad#2041): the root&rsquo;s Annotations folder in the
+Browser, which holds all the design&rsquo;s annotations (the <code>annotations</code>
+query&rsquo;s). Hidden, the application draws none of them in the view and
+none can be picked there; each one&rsquo;s own light bulb
+(<code>set_measurement_visible</code>, <code>edit_annotation</code>&rsquo;s <code>visible</code>) stays as it
+is and can still be changed, and the <code>annotations</code> query lists them
+with their own <code>visible</code> as before. A drawing brings in the annotations
+by their own light bulbs (<code>drawing_model_items</code>), as a hidden Bodies
+folder leaves a drawing&rsquo;s bodies as they are. Kept in the file as
+<code>&quot;display&quot;: {&quot;folders&quot;: {&quot;C0&quot;: {&quot;annotations&quot;: true}}}</code>.</li>
+<li>The <code>document</code> query&rsquo;s <code>display</code> has <code>&quot;folders&quot;: {&quot;C0&quot;: {&quot;bodies&quot;: bool, &quot;sketches&quot;: bool, &quot;construction&quot;: bool, &quot;annotations&quot;: bool}}</code>
+(true: shown; <code>annotations</code> only in the root&rsquo;s) for each component with
+a hidden folder (left out while every folder is shown).</li>
+</ul>
+<p>Tests: <code>core.model.api</code> (<code>folder_eye_tests.rs</code>: two of five sketches and
+two of five bodies hidden by their own light bulbs stay so after their
+folder is hidden, shown, saved and opened; the undo steps and their
+labels; a light bulb changed under a hidden folder; Show When under it;
+each component&rsquo;s own folders; the Annotations folder: one of three
+annotations hidden by its own light bulb stays so after the folder is
+hidden, shown, saved and opened, the undo steps <code>Hide Annotations</code> /
+<code>Show Annotations</code>, another component&rsquo;s refused), the UI tests
+<code>tools/ui-folder-eyes-test.sh</code> and <code>tools/ui-annotations-folder-eye-test.sh</code>
+(also on Windows and macOS).</p>
+<h2 data-hextra-search-id="queries">Queries<span class="hx:absolute hx:-mt-20" id="queries"></span>
+    <a href="#queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Other queries: <a href="#analysis-queries">analysis</a>
+, <a href="#component-commands-and-queries">components</a>
+,
+<code>dxf_info</code> (<a href="#dxf-into-sketches">DXF</a>
+), <code>cache</code> (<a href="commands-2.md#caches">Caches</a>
+),
+<code>tangent_chains</code> (<a href="commands-2.md#tangent-chains">Tangent chains</a>
+), <code>measurements</code> and
+<code>annotations</code>
+(<a href="commands-2.md#measurement-objects">Measurement objects</a>
+, <a href="commands-2.md#annotations">Annotations</a>
+).</p>
+<h2 data-hextra-search-id="notices">Notices<span class="hx:absolute hx:-mt-20" id="notices"></span>
+    <a href="#notices" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Annotations.</strong> A broken annotation is a warning: its entry in the
+<code>annotations</code> and <code>drawing</code> queries has <code>level</code> <code>warning</code> and a
+<code>notices</code> entry about it, its <code>error</code> the reason as before; one laid out
+with a caveat (<code>warning</code>) likewise.</li>
+</ul>
+<h2 data-hextra-search-id="the-models-items-in-drawing-views">The model&rsquo;s items in drawing views<span class="hx:absolute hx:-mt-20" id="the-models-items-in-drawing-views"></span>
+    <a href="#the-models-items-in-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>drawing_model_items</code></td>
+					<td><code>drawing</code>, <code>sheet</code> (0), <code>views</code> (ids; all the sheet&rsquo;s when left out or empty), <code>sketch_dimensions</code>, <code>model_annotations</code> (each <code>true</code> when left out: switched on; <code>false</code> leaves it as it is)</td>
+					<td><code>views</code> (those acted on), <code>switched</code> (those that changed); one undo step <code>Model Items on Sheet1 of Drawing1</code>, none when nothing changes; refused for a cut sheet, a view the sheet has not, and both <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>keep_drawing_model_items</code></td>
+					<td><code>drawing</code>, <code>view</code>, <code>names</code> (the model annotations the view draws; all of them when left out)</td>
+					<td><code>annotations</code> (the new ids), <code>kept</code>; one undo step <code>Keep Offset1 in Drawing1</code>, <code>Keep 3 model annotations in Drawing1</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="weld-symbols-on-drawing-views">Weld symbols on drawing views<span class="hx:absolute hx:-mt-20" id="weld-symbols-on-drawing-views"></span>
+    <a href="#weld-symbols-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_drawing_annotation</code> with <code>&quot;type&quot;: &quot;weld&quot;</code></td>
+					<td><code>drawing</code>, <code>view</code>, <code>picks</code> (one: an edge, a corner or a point, or a sheet point the view picks there), <code>at</code> (where the reference line starts, sheet mm), <code>weld</code> (below; a fillet on the arrow side when left out), <code>height</code></td>
+					<td><code>annotation</code>; one undo step <code>Add weld symbol 3 to Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>edit_drawing_annotation</code></td>
+					<td><code>weld</code> (the whole symbol: what is not given goes), <code>move</code>, <code>at</code>, <code>picks</code>, <code>height</code></td>
+					<td><code>Edit weld symbol 3 of Drawing1</code>, <code>Move weld symbol 3 of Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>propose_drawing_welds</code></td>
+					<td><code>drawing</code>, <code>view</code>, <code>members</code> (components of BUILD parts) and/or <code>picks</code> (annotation picks on the view, each the member its body is of); every joint the view shows when both are left out; <code>weld</code> (what each new proposal gets; a fillet on the arrow side when left out)</td>
+					<td><code>annotations</code> (the new ids), <code>updated</code> (proposals whose edge was found again), <code>removed</code> (proposals of joints no longer there), <code>skipped</code> (<code>{&quot;joint&quot;, &quot;why&quot;}</code>); one undo step <code>Propose weld symbol 3 in Drawing1</code>, <code>Propose 4 weld symbols in Drawing1</code>, <code>Update the proposed weld symbols of Drawing1</code>; nothing changed, no step</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="hidden-views-and-annotations-and-the-sheets-contents">Hidden views and annotations, and the sheets&rsquo; contents<span class="hx:absolute hx:-mt-20" id="hidden-views-and-annotations-and-the-sheets-contents"></span>
+    <a href="#hidden-views-and-annotations-and-the-sheets-contents" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>What a hidden view takes with it.</strong> A hidden view is still worked out
+with its sheet (the views from it follow its scale, place and turn), but
+nothing of it is drawn: its lines, label, centre marks, retrieved
+dimensions and the model&rsquo;s annotations it would bring in (left to the
+other views), its annotations (whatever their own <code>hidden</code>), the lines,
+arcs and texts drawn in it, and what the views from it draw on it (a
+section&rsquo;s line, a detail&rsquo;s circle). Its projected, section and detail
+views stay drawn, as they show their own projections; a section&rsquo;s line
+and a detail&rsquo;s circle are drawn while both the view and its parent are
+shown, so a hidden section or detail takes its mark off its parent too.
+A laid out section without a parent is marked on the first view drawn
+that sees its plane edge on. The <code>drawing</code> query lists a hidden view
+(<code>hidden: true</code>) without a <code>box</code>, <code>group</code> or <code>label_box</code>, so that the
+application neither draws nor picks it; <code>drawing_pick</code> without a <code>view</code>
+does not find one. An annotation not drawn is listed among the sheet&rsquo;s
+<code>annotations</code> with <code>shown: false</code> (<code>hidden</code>: its own flag), <code>broken</code>
+false and no <code>box</code> or <code>label</code>, and is not laid out (no warning about
+it); a drawn one has <code>shown: true</code>, <code>hidden: false</code>. The export
+(<code>export_drawing</code>, <code>mitcad-cli export-drawing</code>) and File › Print draw the
+sheet as the query does, so they leave hidden items out; reopened, the
+design draws them hidden as it was saved. The title block&rsquo;s bodies,
+material and mass still count a hidden view&rsquo;s bodies: the view is part
+of the drawing.</p>
+<h2 data-hextra-search-id="measurement-objects">Measurement objects<span class="hx:absolute hx:-mt-20" id="measurement-objects"></span>
+    <a href="#measurement-objects" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>measurements</code> query (the same as <code>annotations</code>) lists them in the
+order added: the file form (<code>name</code>, <code>kind</code>, <code>color</code>, <code>visible</code>, <code>a</code>, <code>b</code>,
+and the annotations&rsquo; fields) and, measured at the marker:</p>
+<ul>
+<li>
+<p><code>values</code>: every value the picks have now, by kind (<code>{&quot;distance&quot;: 40, &quot;angle&quot;: 0, &quot;offset&quot;: 40}</code>);</p>
+</li>
+<li>
+<p><code>value</code>: the one of its own <code>kind</code>;</p>
+</li>
+<li>
+<p>where its dimension is drawn, in the design&rsquo;s coordinates: <code>points</code>
+(<code>[p, q]</code>: a length&rsquo;s two ends — the closest points, for <code>offset</code> the
+closest point on <code>a</code> and its foot on <code>b</code>&rsquo;s plane along the normal, for
+<code>axis_distance</code> the <code>axis_points</code>, for <code>center_distance</code> the two
+centres; a <code>radius</code> from the centre to a point of the circle, a
+<code>diameter</code> across it) with, for a circle, <code>center</code>, <code>axis</code> (its unit
+normal) and <code>radius</code>; for an <code>angle</code> <code>arc</code>: <code>{&quot;center&quot;, &quot;from&quot;, &quot;to&quot;}</code>,
+the corner and the unit rays that bound the sector measured (the angle
+between them is the value): where two lines come closest, where two
+planes meet nearest the closest points (the rays in the planes, square
+to where they meet), where a line meets a plane (the line and its shadow
+in the plane); parallel picks have the middle of the closest points and
+no sector;</p>
+</li>
+<li>
+<p>or <code>error</code> instead of <code>value</code> and the geometry: <code>a pick is not there: &lt;why&gt;</code> (a body or a face that is gone, rolled back or no longer named so)
+or <code>the picks have no &lt;kind&gt; now</code>. Such a measurement is broken: it stays
+in the design and is measured again when its picks come back (an undo,
+the marker rolled forward). A broken one is a warning about it (<code>level</code>
+<code>warning</code> and its <code>notices</code>, mitcad#1040), unless its picks (its plane&rsquo;s
+pick, a frame&rsquo;s dimension&rsquo;s picks) name a feature after the timeline
+marker (mitcad#1756: a sketch edited rolls the timeline back to it): then
+it is <code>&quot;rolled_back&quot;: true</code>, with its <code>error</code> and without <code>level</code> or
+<code>notices</code>, rolled back as those features are
+(<code>Document::annotation_rolled_back</code>, <code>MeasurePick::features</code>: a body&rsquo;s
+maker, the features of a face&rsquo;s, an edge&rsquo;s or a vertex&rsquo;s name, a datum
+feature). With the marker at the end a pick that is gone is broken.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="annotations">Annotations<span class="hx:absolute hx:-mt-20" id="annotations"></span>
+    <a href="#annotations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Dimensions and leader notes kept in the design (mitcad#702,
+<code>core/model/src/document/annotations.rs</code>, <code>api/annotations.rs</code>,
+<code>iso286.rs</code>), grown from the <a href="#measurement-objects">measurement objects</a>
+:
+every measurement object is an annotation and the measurement commands are
+short forms of these. ISO 129 style and millimetres. An annotation is a
+dimension (<code>kind</code> one of the measurement kinds) or a leader note (<code>kind</code>
+<code>note</code>); it has the measurement&rsquo;s <code>name</code>, <code>color</code>, <code>visible</code> and picks, and:</p>
+<ul>
+<li>
+<p><strong>A preview</strong> (mitcad#1097). <code>add_annotation</code> with <code>&quot;preview&quot;: true</code>
+checks and places the annotation as it would be added (the same
+checks, the same refusals, the same view&rsquo;s suggestion) and returns it
+as the <code>annotations</code> query will list it once added — its <code>name</code> (the
+next free one), <code>kind</code>, <code>label</code>, <code>drawing</code> laid out after the
+annotations there, its texts&rsquo; height with it among them — with
+<code>&quot;preview&quot;: true</code>, without storing anything: the document and the
+undo stack stay as they were (one that would be broken at once is
+refused with why). The Make tab&rsquo;s Annotate panels draw it,
+dimmed, before Add, so the preview and the annotation added come from
+the same code (<code>core/model-tests/analysis/src/annotation_tests.rs</code>,
+<code>a_preview_is_what_add_annotation_adds_and_changes_nothing</code>).</p>
+</li>
+<li>
+<p><strong>The file.</strong> While every annotation has only the fields of the
+measurement objects of mitcad#649 (a dimension&rsquo;s <code>name</code>, <code>kind</code>,
+<code>color</code>, <code>visible</code>, <code>a</code>, <code>b</code>: plain measurements made through the API)
+they are written as <code>measurements</code>, which older versions read; once one
+has another field, all are written as <code>annotations</code>. Both are read. The
+application&rsquo;s Keep stores a <code>plane</code> and the places from the view, so a
+design with dimensions kept from the view needs this version.</p>
+</li>
+</ul>
+<p>The <code>annotations</code> query lists them as the <code>measurements</code> query does (the
+file form; <code>values</code>, <code>value</code>, <code>points</code> … of a dimension, or <code>error</code>), and,
+where the annotation is not broken:</p>
+<ul>
+<li>
+<p><code>label</code>: a dimension&rsquo;s value in words — <code>main</code> (the own text before, the
+prefix, the value in the document&rsquo;s length unit — written after the
+value unless millimetres — or degrees, a symmetric tolerance <code>±0.1</code> or a
+fit code), <code>upper</code> and <code>lower</code> stacked after it (deviations <code>+0.2</code>
+<code>-0.1</code>, a zero as <code>0</code>; limits; a fit&rsquo;s deviations with <code>brackets</code>; a
+tolerance with the decimals it needs, up to four, both of a stack with
+the same, not the value&rsquo;s),
+<code>after</code>, <code>tolerance</code> (the tolerance alone in words), <code>warning</code>, and
+<code>text</code>, all on one line (<code>Ø20 H7 (+0.021/0) THRU</code>, <code>10.1/9.9</code>); a
+note&rsquo;s <code>lines</code> and <code>text</code> (<code>Deburr / all edges</code>, also when broken);</p>
+</li>
+<li>
+<p><code>deviations</code>: <code>{&quot;upper&quot;, &quot;lower&quot;}</code> of its tolerance (mm or degrees);</p>
+</li>
+<li>
+<p><code>drawing</code>, in the design&rsquo;s coordinates: <code>plane</code> (<code>origin</code>; <code>x</code> and <code>y</code>,
+the unit axes <code>text_offset</code> is along — a length&rsquo;s dimension line and
+across it, the tangent at an angle&rsquo;s arc&rsquo;s middle and its radius there,
+a circle&rsquo;s <code>across</code> of its axis and square to it, a note&rsquo;s text and up —
+and <code>normal</code>; a right-handed frame), <code>line_offset</code> and <code>text_offset</code> (the
+ones in use: dragging adds to them), <code>extension_lines</code> (from a measured point
+to the dimension line: the application leaves a gap at the point and
+runs past the line), <code>dimension_lines</code> (a length&rsquo;s line, run on under
+text moved past an end; a radius from the centre or a diameter across,
+run on to text outside the circle; a note&rsquo;s leader from its text to its
+point), <code>arcs</code> (<code>center</code>, <code>radius</code>, <code>from</code>, <code>to</code> unit rays, <code>normal</code>),
+<code>arrows</code> (<code>tip</code> and the unit <code>direction</code> it points along: outwards at a
+length&rsquo;s ends and on a rim, along an angle&rsquo;s arc, at a note&rsquo;s point),
+<code>center</code> (a circle&rsquo;s, for its centre mark), <code>text</code> (<code>at</code>: its middle
+on the line, or a note&rsquo;s start; <code>direction</code> and <code>up</code>, unit vectors in
+the plane) and <code>text_height</code> (mm, the design&rsquo;s, mitcad#894). A length&rsquo;s
+extension line starts at its measured point, or at its bodies&rsquo; outline
+on the line&rsquo;s side where its pick is a plane. The application keeps the
+text readable within its plane (ISO 129-1), sets it <code>text_height</code> high
+in the plane (at least 9 pixels on screen) and sizes arrowheads by it.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="annotations--datums-and-feature-control-frames">Annotations &gt; Datums and feature control frames<span class="hx:absolute hx:-mt-20" id="annotations--datums-and-feature-control-frames"></span>
+    <a href="#annotations--datums-and-feature-control-frames" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>add_annotation</code> makes a datum of a <code>letter</code> (or <code>kind: &quot;datum&quot;</code>), a
+frame of a <code>frame</code>; <code>edit_annotation</code> changes <code>letter</code>, <code>frame</code> (whole)
+and <code>on</code> (<code>null</code> for a leader again). A datum still named by its letter
+(<code>DatumA</code>) is renamed with a new letter (<code>DatumD</code>); frames referring to a
+datum whose letter changes refer to the new letter (the same step; refused
+when a frame would then refer to a letter twice: <code>Frame1: datum C is referred to twice</code>); the letters a frame refers to and its <code>on</code> are
+stored trimmed. A datum or a frame on a leader stands on a face, an
+edge, an axis or a plane: a vertex or a datum point is refused (<code>a datum label stands on a face, an edge, an axis or a plane, not on a point</code>). Common datums (<code>A-B</code>, one datum from two features) are not
+supported yet: a frame&rsquo;s datum is one label&rsquo;s letter. A datum, a frame
+and a note keep their kind (<code>a frame stays a frame, a dimension a dimension</code>); a letter in use is refused (<code>datum A exists</code>). Files keep
+them as <code>annotations</code>; a file with one letter on two labels is refused
+on load as an edit would refuse it (<code>annotations[1]: datum A is lettered on DatumA and on DatumB</code>, mitcad#713). A frame under a
+dimension whose pick is a vertex, a datum point or a whole body goes
+onto a leader with another pick in the same edit (<code>&quot;on&quot;: null, &quot;a&quot;: …, &quot;at&quot;: …</code>): the check takes the new pick.</p>
+<h2 data-hextra-search-id="drawings-in-the-design">Drawings in the design<span class="hx:absolute hx:-mt-20" id="drawings-in-the-design"></span>
+    <a href="#drawings-in-the-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_drawing</code></td>
+					<td><code>component</code> (uid or name; the root when left out), <code>name</code> (the next free <code>Drawing&lt;n&gt;</code>), the first sheet&rsquo;s <code>size</code>, <code>orientation</code>, <code>projection</code>, <code>title_block</code>, <code>units</code>, <code>annotations</code> (below), <code>layout</code> (instead of an empty sheet: <code>export_drawing</code>&rsquo;s fields without <code>path</code> and <code>format</code>, laid out as the export lays them out; the root&rsquo;s only)</td>
+					<td><code>drawing</code>, <code>name</code>, <code>component</code>, <code>sheets</code>, <code>warnings</code>; undo step <code>Add Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>edit_drawing</code></td>
+					<td><code>drawing</code>, <code>name</code></td>
+					<td>undo step <code>Rename Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>delete_drawing</code></td>
+					<td><code>drawing</code></td>
+					<td>undo step <code>Delete Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>add_drawing_sheet</code></td>
+					<td><code>drawing</code>, <code>sheet</code> (where it goes; the end), <code>name</code> (<code>Sheet&lt;n&gt;</code>), and the sheet&rsquo;s fields; the others are the last sheet&rsquo;s (not its views and text notes, mitcad#742)</td>
+					<td><code>sheet</code>; undo step <code>Add Sheet2 to Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>edit_drawing_sheet</code></td>
+					<td><code>drawing</code>, <code>sheet</code> (0), and the fields to change</td>
+					<td>undo step <code>Edit Sheet1 of Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>delete_drawing_sheet</code></td>
+					<td><code>drawing</code>, <code>sheet</code>; refused for the last one</td>
+					<td>undo step <code>Delete Sheet2 of Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>add_drawing_view</code></td>
+					<td><code>drawing</code>, <code>sheet</code> (0), <code>type</code>, and the fields of its type (below)</td>
+					<td><code>view</code>; undo step <code>Add view 3 to Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>edit_drawing_view</code></td>
+					<td><code>drawing</code>, <code>view</code>, and what changes (below)</td>
+					<td>undo step <code>Move view 3 of Drawing1</code> (a move alone) or <code>Edit view 3 of Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>delete_drawing_view</code></td>
+					<td><code>drawing</code>, <code>view</code></td>
+					<td><code>deleted</code>: the view and the views that come from it; undo step <code>Delete view 3 of Drawing1</code></td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Sheets.</strong> <code>size</code>: <code>A4</code> (default) … <code>A0</code>, <code>ANSI_A</code> … <code>ANSI_E</code>;
+<code>orientation</code>: <code>landscape</code> (default) or <code>portrait</code>; <code>projection</code>:
+<code>third_angle</code> (default) or <code>first_angle</code>; <code>title_block</code>: <code>title</code> (the
+component&rsquo;s name, or the design&rsquo;s: the query&rsquo;s <code>title</code>, else the root&rsquo;s
+name unless it is <code>Root</code>), <code>number</code> (the drawing number; without one the
+block names the bodies drawn), <code>author</code> (<code>DRAWN BY</code>; without one <code>MADE WITH Mitcad</code>), <code>date</code> (today&rsquo;s when drawn); <code>&quot;&quot;</code> clears a field;
+<code>units</code>: a length unit symbol (the design&rsquo;s when left out, <code>&quot;&quot;</code>);
+<code>annotations</code>: <code>{&quot;dimensions&quot;, &quot;hole_table&quot;, &quot;sketch_dimensions&quot;}</code>,
+File › Export Drawing&rsquo;s automatic annotations (all off for a new drawing;
+those of its options for one laid out). A drawing of several sheets
+numbers them in the title block (<code>A3 1/2</code>).</p>
+<p>The <code>drawing</code> query (<code>drawing</code>, <code>sheet</code> (0), <code>geometry</code> (true), <code>title</code>,
+<code>cached</code> (false)) gives the drawing&rsquo;s <code>sheets</code>, each with <code>name</code>, <code>size</code>, <code>orientation</code>,
+<code>projection</code>, <code>width</code>, <code>height</code>, <code>title_block</code>, <code>units</code>, <code>annotations</code> and
+<code>views</code>: <code>id</code>, <code>type</code>, <code>parent</code>, <code>place</code>, <code>scale</code> and <code>scale_text</code>,
+<code>own_scale</code>, <code>automatic_scale</code> (what it would be without its own: its
+parent&rsquo;s, twice that for a detail, 1:1 for a base view), <code>style</code>,
+<code>own_style</code>, <code>no_hidden_lines</code> (why the style&rsquo;s <code>hidden_lines</code> draws
+nothing in it: <code>&quot;isometric&quot;</code> for an isometric view, <code>&quot;section&quot;</code> for a
+section, also for a detail of one; null when the style decides;
+mitcad#2447), <code>label</code>, <code>aligned</code> (<code>&quot;x&quot;</code>, <code>&quot;y&quot;</code> or null), <code>breaks</code>, and a
+base view&rsquo;s <code>direction</code> and <code>subject</code>, a projected view&rsquo;s <code>side</code>, a
+section&rsquo;s <code>letter</code>, <code>hatch</code>, <code>span</code> and <code>bounded</code>, a detail&rsquo;s <code>letter</code> and <code>circle</code>
+(<code>center</code> and <code>radius</code> on the sheet). The sheet asked for is drawn: each
+view&rsquo;s <code>box</code> on the sheet (null when it shows nothing), a base view&rsquo;s
+<code>warnings</code> (the recorded bodies and occurrences that are gone, the rest
+drawn, mitcad#1293), or <code>error</code> (why
+it is not drawn: <code>the body F9.b0 is gone</code> when nothing of its subject is
+left, <code>the occurrence O3 is gone</code>,
+<code>its parent, view 2, is not drawn</code>, a kernel failure) with <code>broken</code> and
+a 30 mm <code>box</code> about its place, so that it can be picked and deleted; the
+sheet&rsquo;s <code>scale</code> (the first base view&rsquo;s) and <code>warnings</code>, and
+with <code>geometry</code> its <code>groups</code> as the export writes them (<code>class</code>, <code>id</code>,
+<code>items</code>: <code>{&quot;line&quot;: [a, b], &quot;pen&quot;}</code>, <code>{&quot;arc&quot;: {&quot;center&quot;, &quot;radius&quot;, &quot;start&quot;, &quot;end&quot;}, &quot;pen&quot;}</code>, <code>{&quot;polyline&quot;: points, &quot;closed&quot;, &quot;pen&quot;}</code>,
+<code>{&quot;fill&quot;: points}</code>, <code>{&quot;shade&quot;: points, &quot;from&quot;, &quot;to&quot;, &quot;colors&quot;}</code> (a
+linear gradient: <code>colors[0]</code> at <code>from</code>, <code>colors[1]</code> at <code>to</code>, sRGB 0–1,
+mitcad#2660), <code>{&quot;text&quot;, &quot;at&quot;, &quot;height&quot;, &quot;angle&quot;, &quot;anchor&quot;}</code>; pens <code>thick</code>, <code>extra_thick</code>, <code>thin</code>,
+<code>hidden</code>, <code>hatch</code>, <code>chain</code>, <code>frame</code>, and for lines and arcs drawn by
+hand <code>dashed_thick</code>, <code>dashed_extra_thick</code>, <code>chain_thick</code>,
+<code>chain_extra_thick</code>, mitcad#1447) and <code>pens</code>, the writers&rsquo; widths and
+dashes of those pens in sheet millimetres (<code>{&quot;thick&quot;: {&quot;width&quot;: 0.35, &quot;dashes&quot;: []}, &quot;extra_thick&quot;: {&quot;width&quot;: 0.7, …}, …}</code>, mitcad#1112 and
+mitcad#1402: the application draws the sheet with them). Groups: <code>view</code> (<code>id</code> <code>view-front</code>, … by its direction,
+<code>view-section</code>, <code>view-detail</code>, else <code>view-V&lt;id&gt;</code>), <code>view-label</code>,
+<code>section-line</code>, <code>detail-circle</code>, the automatic annotations&rsquo; groups,
+<code>frame</code>, <code>title-block</code>. Each view drawn names the <code>group</code> of its lines
+(<code>view-front</code>, mitcad#1997: the application draws them scaled while a
+new scale is worked out).</p>
+<h2 data-hextra-search-id="annotations-on-drawing-views">Annotations on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_drawing_annotation</code></td>
+					<td><code>drawing</code>, <code>view</code>, <code>type</code> (below), <code>picks</code> (picks or sheet points), <code>along</code>, <code>at</code> (a sheet point: a dimension&rsquo;s line and text there, a leader&rsquo;s text, a symbol), <code>format</code>, <code>tolerance</code>, <code>text</code>, <code>letter</code>, <code>frame</code>, <code>finish</code>, <code>weld</code> (a weld symbol&rsquo;s, mitcad#2350), <code>series</code>, <code>terminator</code> (a datum label&rsquo;s, mitcad#1296); a text note: <code>&quot;type&quot;: &quot;text&quot;</code>, <code>sheet</code> (0), <code>at</code>, <code>text</code>, <code>height</code> (3.5 mm)</td>
+					<td><code>annotation</code> (its id), <code>annotations</code> (all of a series); undo step <code>Add dimension 3 to Drawing1</code>, <code>Add note 4 to Drawing1</code>, <code>Add 2 dimensions to Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>edit_drawing_annotation</code></td>
+					<td><code>drawing</code>, <code>annotation</code>, and what changes: <code>move</code> (<code>[dx, dy]</code>, a drag on the sheet), <code>slide</code> (<code>[dx, dy]</code>, a drag of a datum label&rsquo;s triangle or a frame&rsquo;s arrow: its tip slides along its pick, below; mitcad#1295), <code>at</code>, <code>picks</code> (drawn afresh), <code>along</code>, <code>format</code> (the fields that change; <code>null</code> back to the default), <code>tolerance</code> (<code>null</code>: none), <code>text</code>, <code>letter</code>, <code>frame</code>, <code>finish</code>, <code>weld</code>, <code>line_offset</code>, <code>text_offset</code> (<code>null</code>: the default); a text note&rsquo;s <code>text</code>, <code>at</code>, <code>move</code>, <code>height</code></td>
+					<td>undo step <code>Move dimension 3 of Drawing1</code> (a move alone) or <code>Edit dimension 3 of Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>delete_drawing_annotation</code></td>
+					<td><code>drawing</code>, <code>annotation</code> or <code>annotations</code></td>
+					<td><code>deleted</code>; undo step <code>Delete annotation 3 of Drawing1</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>The <code>drawing</code> query&rsquo;s sheet asked for has <code>annotations</code>: each view
+annotation in its file form with <code>view</code>, <code>broken</code>, <code>label</code> (its words on
+one line: <code>40 ±0.1</code>, <code>Ø10 H7</code>, a note&rsquo;s lines joined by <code>/</code>, a datum&rsquo;s
+letter, a frame&rsquo;s cells joined by <code>|</code>), <code>value</code> (a dimension&rsquo;s, mm or
+radians), <code>measured</code> (a dimension&rsquo;s value as the sheet writes it without
+its own texts: its prefix, value and tolerance, <code>40 ±0.1</code>, what a
+<code>format.replace</code> stands in place of; mitcad#1292), <code>warning</code> (a fit code out of range, a datum referred to that no
+label has), <code>box</code> (on the sheet), or <code>error</code>; then the text notes
+(<code>&quot;type&quot;: &quot;text&quot;</code>, <code>text</code>, <code>at</code>, <code>box</code>). Views list <code>center_marks</code>,
+<code>retrieved_dimensions</code> and their annotations&rsquo; ids. Groups: <code>dimension</code>
+(<code>id</code> <code>A3</code>), <code>center-mark</code>, <code>note</code>, <code>datum</code>, <code>feature-control-frame</code>,
+<code>surface-finish</code>, <code>retrieved-dimension</code>. The export draws them and counts
+the dimensions in its <code>dimensions</code>.</p>
+<p>Files: a view&rsquo;s <code>annotations</code> (<code>id</code>, <code>type</code>, <code>picks</code>, <code>along</code>,
+<code>line_offset</code>, <code>text_offset</code>, <code>at</code>, <code>format</code>, <code>tolerance</code>, <code>text</code>,
+<code>letter</code>, <code>frame</code>, <code>finish</code>), <code>center_marks</code>, <code>retrieved_dimensions</code>; a
+sheet&rsquo;s <code>notes</code> (<code>id</code>, <code>text</code>, <code>at</code>, <code>height</code>); left out when empty or
+off. Ids are unique among a drawing&rsquo;s annotations and notes; a drawing&rsquo;s
+datum letters too. A component&rsquo;s copy maps its drawings&rsquo; picks (bodies,
+occurrences, the features in edge and face names).</p>
+<h2 data-hextra-search-id="tables-on-drawing-views">Tables on drawing views<span class="hx:absolute hx:-mt-20" id="tables-on-drawing-views"></span>
+    <a href="#tables-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>drawing</code> query&rsquo;s entry of a table has <code>columns</code> (shown), <code>available</code>
+(<code>column</code> and <code>header</code>: its type&rsquo;s own and a parts list&rsquo;s property
+columns shown), <code>sort</code>, <code>rows</code> (how many), a parts list&rsquo;s
+<code>empty_columns</code> (its shown <code>part_number</code> and <code>description</code> columns
+that have an empty cell, for the panel&rsquo;s hint, mitcad#2138) and <code>label</code>: a hole table&rsquo;s
+rows&rsquo; cells (<code>A1 20 15 Ø6.6 THRU -; A2 60 5 Ø6.6 THRU -</code>, <code>no holes</code>),
+a parts list&rsquo;s numbers, names and quantities (<code>1 Pin x1; 2 Plate x2</code>,
+<code>no components</code>), a balloon&rsquo;s number. Groups: <code>hole-table</code> (its title,
+cells, tags at their holes and its origin&rsquo;s cross), <code>parts-list</code>,
+<code>balloon</code>, each <code>A&lt;id&gt;</code>; the export writes them (PDF, SVG, DXF). File ›
+Export Drawing keeps its own sheet-wide hole table (<code>annotations</code>'
+<code>hole_table</code>: every orthographic view&rsquo;s holes, tagged per view), which
+is not one of these.</p>
+<h2 data-hextra-search-id="drawing-defaults-sketches-patterns-and-turned-views">Drawing defaults, sketches, patterns and turned views<span class="hx:absolute hx:-mt-20" id="drawing-defaults-sketches-patterns-and-turned-views"></span>
+    <a href="#drawing-defaults-sketches-patterns-and-turned-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Lines, arcs and texts outside the model.</strong> <code>add_drawing_annotation</code>
+takes <code>&quot;type&quot;: &quot;line&quot;</code> (<code>points</code>: its two ends), <code>&quot;arc&quot;</code> (<code>points</code>: its
+centre, its start and its end, counter-clockwise from the start; an end
+the way the start lies makes a whole circle) and <code>&quot;text&quot;</code> with a <code>view</code>
+(<code>at</code>, <code>text</code>, <code>height</code>), each with <code>pen</code> (<code>thin</code> (default), <code>thick</code>,
+<code>extra_thick</code> (0.7 mm, ISO 128&rsquo;s extra wide line, mitcad#1402), <code>hidden</code>,
+<code>chain</code>; not a text&rsquo;s) and, instead of a view, a <code>sheet</code> (0):
+points are sheet millimetres. On the sheet they are kept in sheet
+millimetres (a text on the sheet is a text note); in a view in its
+coordinates (model millimetres in the view&rsquo;s plane), so that they move,
+scale and turn with the view; they pick nothing of the model and follow
+nothing else. Their ids are the drawing&rsquo;s annotation ids:
+<code>edit_drawing_annotation</code> takes <code>points</code> (as when added), <code>pen</code>, <code>text</code>,
+<code>height</code>, <code>at</code> (a text&rsquo;s place) and <code>move</code> (a drag on the sheet), undo
+steps <code>Add line 4 to Drawing1</code>, <code>Move arc 5 of Drawing1</code>, <code>Edit text 6 of Drawing1</code>; <code>delete_drawing_annotation</code> deletes them, and a view&rsquo;s
+deletion takes its own along. The <code>drawing</code> query lists them among the
+sheet&rsquo;s <code>annotations</code> in their file form (<code>type</code>, <code>id</code>, <code>from</code> and <code>to</code>;
+<code>center</code>, <code>radius</code>, <code>start</code>, <code>end</code> in radians; <code>text</code>, <code>at</code>, <code>height</code>;
+<code>pen</code>) with <code>view</code> (null on the sheet), <code>label</code> (a text&rsquo;s lines joined by
+<code>/</code>, else <code>line</code> or <code>arc</code>) and <code>box</code>; a view lists their ids under
+<code>sketch</code>. Group: <code>sketch</code> (<code>A&lt;id&gt;</code>). Files: a sheet&rsquo;s and a view&rsquo;s
+<code>sketch</code>, left out when empty. Refused: other annotations&rsquo; fields on
+them, a line of no length, an arc of no size or turning backwards, a
+text without its text or place, a pen for a text, <code>points</code> or <code>pen</code> for
+other annotations, a text in a sheet&rsquo;s <code>sketch</code> in a file.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

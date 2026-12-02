@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Keys a joint's motion at a step of a study (Add Key). Result: joint, motion, step, value. Its reference: model_reference {\"command\": \"set_study_key\"}.",
+  "examples": [
+    {
+      "cmd": "set_study_key",
+      "joint": "Revolute1",
+      "motion": "rz",
+      "step": 50,
+      "study": "Swing",
+      "value": "45 deg"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_study_key"
+    },
+    "joint": {
+      "description": "A joint by its uid or name",
+      "type": "string"
+    },
+    "motion": {
+      "description": "The joint's motion",
+      "enum": [
+        "tx",
+        "ty",
+        "tz",
+        "rx",
+        "ry",
+        "rz"
+      ],
+      "type": "string"
+    },
+    "step": {
+      "description": "The step",
+      "type": "number"
+    },
+    "study": {
+      "description": "The motion study by its name",
+      "type": "string"
+    },
+    "value": {
+      "description": "The value; where the joint is when left out: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "study",
+    "joint",
+    "motion",
+    "step"
+  ],
+  "title": "set_study_key",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

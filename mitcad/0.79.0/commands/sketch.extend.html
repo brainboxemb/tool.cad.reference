@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>sketch.extend – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {“command”: “sketch.extend”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints at array of (number) Yes Near the end to extend: [x, y] in mm, sketch coordinates (numbers only) minItems: 2; maxItems: 2 cmd &#34;sketch.extend&#34; Yes curve string Yes The curve (c&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid) pattern: &#34;^F(0|[1-9][0-9]*)$&#34; Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 9, 0 ], &#34;cmd&#34;: &#34;sketch.extend&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.extend\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 9, 0 ], &#34;cmd&#34;: &#34;sketch.extend&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;Near the end to extend: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.extend&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;curve&#34;, &#34;at&#34; ], &#34;title&#34;: &#34;sketch.extend&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.79.0/commands/sketch.extend.html" itemprop="url" />
+
+<meta property="og:title" content="sketch.extend">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Sketch commands
+Schema-only JSON
+
+Native command JSON Schema
+    Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.extend&rdquo;}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description
+					Constraints
+			
+	
+	
+			
+					at
+					array of (number)
+					Yes
+					Near the end to extend: [x, y] in mm, sketch coordinates (numbers only)
+					minItems: 2; maxItems: 2
+			
+			
+					cmd
+					&quot;sketch.extend&quot;
+					Yes
+					
+					
+			
+			
+					curve
+					string
+					Yes
+					The curve (c&lt;n&gt;)
+					
+			
+			
+					sketch
+					string
+					Yes
+					The sketch (a planar sketch&rsquo;s uid)
+					pattern: &quot;^F(0|[1-9][0-9]*)$&quot;
+			
+	
+
+Structure: at
+    
+Array item — number
+
+Upstream examples (not replay-verified)
+    
+
+[
+  {
+    &#34;at&#34;: [
+      9,
+      0
+    ],
+    &#34;cmd&#34;: &#34;sketch.extend&#34;,
+    &#34;curve&#34;: &#34;c3&#34;,
+    &#34;sketch&#34;: &#34;F1&#34;
+  }
+]
+  
+    
+
+  
+
+
+Exact Native command JSON Schema
+    
+
+{
+  &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
+  &#34;additionalProperties&#34;: false,
+  &#34;description&#34;: &#34;Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.extend\&#34;}.&#34;,
+  &#34;examples&#34;: [
+    {
+      &#34;at&#34;: [
+        9,
+        0
+      ],
+      &#34;cmd&#34;: &#34;sketch.extend&#34;,
+      &#34;curve&#34;: &#34;c3&#34;,
+      &#34;sketch&#34;: &#34;F1&#34;
+    }
+  ],
+  &#34;properties&#34;: {
+    &#34;at&#34;: {
+      &#34;description&#34;: &#34;Near the end to extend: [x, y] in mm, sketch coordinates (numbers only)&#34;,
+      &#34;items&#34;: {
+        &#34;type&#34;: &#34;number&#34;
+      },
+      &#34;maxItems&#34;: 2,
+      &#34;minItems&#34;: 2,
+      &#34;type&#34;: &#34;array&#34;
+    },
+    &#34;cmd&#34;: {
+      &#34;const&#34;: &#34;sketch.extend&#34;
+    },
+    &#34;curve&#34;: {
+      &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    },
+    &#34;sketch&#34;: {
+      &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;,
+      &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;,
+      &#34;type&#34;: &#34;string&#34;
+    }
+  },
+  &#34;required&#34;: [
+    &#34;cmd&#34;,
+    &#34;sketch&#34;,
+    &#34;curve&#34;,
+    &#34;at&#34;
+  ],
+  &#34;title&#34;: &#34;sketch.extend&#34;,
+  &#34;type&#34;: &#34;object&#34;,
+  &#34;x-mitcad-restrictions&#34;: [
+    &#34;Headless: the document handle is required.&#34;,
+    &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;
+  ],
+  &#34;x-mitcad-server&#34;: &#34;headless&#34;
+}
+  
+    
+
+  
+
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.79.0/commands/sketch.extend.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sketch.extend">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {“command”: “sketch.extend”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints at array of (number) Yes Near the end to extend: [x, y] in mm, sketch coordinates (numbers only) minItems: 2; maxItems: 2 cmd &#34;sketch.extend&#34; Yes curve string Yes The curve (c&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid) pattern: &#34;^F(0|[1-9][0-9]*)$&#34; Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 9, 0 ], &#34;cmd&#34;: &#34;sketch.extend&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.extend\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 9, 0 ], &#34;cmd&#34;: &#34;sketch.extend&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;Near the end to extend: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.extend&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;curve&#34;, &#34;at&#34; ], &#34;title&#34;: &#34;sketch.extend&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="5566">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sketch.extend">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Sketch commands
+Schema-only JSON Native command JSON Schema Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {“command”: “sketch.extend”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+Field Type Required here Description Constraints at array of (number) Yes Near the end to extend: [x, y] in mm, sketch coordinates (numbers only) minItems: 2; maxItems: 2 cmd &#34;sketch.extend&#34; Yes curve string Yes The curve (c&lt;n&gt;) sketch string Yes The sketch (a planar sketch’s uid) pattern: &#34;^F(0|[1-9][0-9]*)$&#34; Structure: at Array item — number Upstream examples (not replay-verified) [ { &#34;at&#34;: [ 9, 0 ], &#34;cmd&#34;: &#34;sketch.extend&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; } ] Exact Native command JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.extend\&#34;}.&#34;, &#34;examples&#34;: [ { &#34;at&#34;: [ 9, 0 ], &#34;cmd&#34;: &#34;sketch.extend&#34;, &#34;curve&#34;: &#34;c3&#34;, &#34;sketch&#34;: &#34;F1&#34; } ], &#34;properties&#34;: { &#34;at&#34;: { &#34;description&#34;: &#34;Near the end to extend: [x, y] in mm, sketch coordinates (numbers only)&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;cmd&#34;: { &#34;const&#34;: &#34;sketch.extend&#34; }, &#34;curve&#34;: { &#34;description&#34;: &#34;The curve (c&lt;n&gt;)&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;sketch&#34;: { &#34;description&#34;: &#34;The sketch (a planar sketch&#39;s uid)&#34;, &#34;pattern&#34;: &#34;^F(0|[1-9][0-9]*)$&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;cmd&#34;, &#34;sketch&#34;, &#34;curve&#34;, &#34;at&#34; ], &#34;title&#34;: &#34;sketch.extend&#34;, &#34;type&#34;: &#34;object&#34;, &#34;x-mitcad-restrictions&#34;: [ &#34;Headless: the document handle is required.&#34;, &#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34; ], &#34;x-mitcad-server&#34;: &#34;headless&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-commands" aria-current="true"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-queries"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>sketch.extend</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.79.0/commands/sketch.extend.json">Native JSON</a>
+</p>
+<p>Sketch commands</p>
+<p><a href="/tool.cad.reference/mitcad/0.79.0/schemas/sketch.extend.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;sketch.extend&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
+					<td>Yes</td>
+					<td>Near the end to extend: [x, y] in mm, sketch coordinates (numbers only)</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;sketch.extend&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>curve</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The curve (c&lt;n&gt;)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The sketch (a planar sketch&rsquo;s uid)</td>
+					<td>pattern: <code>&quot;^F(0|[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">9</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.extend&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;curve&#34;</span>: <span style="color:#e6db74">&#34;c3&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Extends the end of a line or arc nearest a place to the next curve. Result: joined (the point reached). Its reference: model_reference {\&#34;command\&#34;: \&#34;sketch.extend\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">9</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;sketch.extend&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;curve&#34;</span>: <span style="color:#e6db74">&#34;c3&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Near the end to extend: [x, y] in mm, sketch coordinates (numbers only)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;sketch.extend&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;curve&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The curve (c&lt;n&gt;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sketch (a planar sketch&#39;s uid)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^F(0|[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;curve&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;at&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;sketch.extend&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sketch commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketch.extend</code></td>
+					<td><code>curve</code>, <code>at</code></td>
+					<td>extends the end nearest <code>at</code> (a line or an arc) to the next curve; an arc extended all the way round becomes a circle; reaching an existing point joins it (a shared end; a projected or computed point holds the end with a point-to-point <code>coincident</code> instead), elsewhere the end lies on the curve; result <code>joined</code>: the point reached, when it joined one (see <a href="#points-that-become-one">Points that become one</a>
+)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="feature-definitions--sketch">Feature definitions &gt; sketch<span class="hx:absolute hx:-mt-20" id="feature-definitions--sketch"></span>
+    <a href="#feature-definitions--sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>
+<p><code>patterns</code>: copy groups, <code>{&quot;id&quot;: &quot;k5&quot;, &quot;type&quot;: &quot;circular&quot;, &quot;center&quot;: &quot;p3&quot;, &quot;count&quot;: 6, &quot;angle&quot;: &quot;d4&quot;, &quot;entities&quot;: [&quot;c2&quot;, &quot;p7&quot;], &quot;copies&quot;: [{&quot;index&quot;: [1, 0], &quot;entities&quot;: {&quot;c2&quot;: &quot;c9&quot;, &quot;p7&quot;: &quot;p10&quot;}}, …]}</code> or
+<code>{&quot;type&quot;: &quot;rectangular&quot;, &quot;direction&quot;: [1, 0], &quot;count&quot;: [3, 2], &quot;symmetric&quot;: [true, false], &quot;spacing&quot;: [&quot;d5&quot;, &quot;d6&quot;], …}</code>, with <code>&quot;direction2&quot;: [0.5, 0.866]</code> when its
+second direction is not a quarter turn counter-clockwise from the first
+(mitcad#1969; left out otherwise, and in older files). Each solve binds every copy to its
+original with the pattern&rsquo;s transform (solver constraints <code>Translated</code>,
+<code>Rotated</code>, <code>TurnedDirection</code>, <code>EqualSize</code>; not stored as constraints),
+so the copies follow the originals and add no degrees of freedom. Each
+copy is bound through its neighbour instance one step toward the
+originals (mitcad#677), so the solve&rsquo;s cost grows about linearly with
+the copies. Slots
+<code>patterns[k5].angle</code>, <code>.spacing1</code>, <code>.spacing2</code>. A new count regenerates
+the copies, keeping those that stay. A <code>symmetric</code> direction (an odd
+count) has the originals at its middle instance: the copies&rsquo; indices
+count from the end against the direction, and the originals are the
+instance <code>[count / 2, 0]</code>. Copies cannot be patterned again or moved on
+their own.</p>
+<ul>
+<li><strong>Circular patterns: Symmetric and radial rows</strong> (mitcad#2693, GitHub
+mitcad/Mitcad#766). A circular record may carry <code>&quot;symmetric&quot;: true</code>
+(an odd <code>count</code>: the originals are the instance <code>[count / 2, 0]</code>, the
+others turned to both sides, the first and last <code>angle / 2</code> from the
+originals for a partial angle; a full turn stays an evenly spaced
+ring) and <code>&quot;radial_count&quot;: 3, &quot;radial_spacing&quot;: &quot;d7&quot;</code> (rows outward:
+the instance <code>[k, j]</code> is the k-th turn moved <code>j</code> radial spacings
+outward along the line from <code>center</code> through the middle of the
+originals&rsquo; points, turned with it; slot <code>patterns[k5].radial_spacing</code>,
+positive). Each key is left out at its default (false, 1, none), so
+older designs read and save as before and keep their placement; an
+older MitCad refuses a design that has one, as an unknown field (no new
+file version). The angle stays signed (negative: clockwise), so a
+flipped direction is a negative angle and an expression-driven angle
+keeps working. An outer row&rsquo;s copy is bound by solver constraints
+<code>MovedOut</code> (its first point that no curve keeps at a distance: turned
+and moved outward along the line through the middle of the source&rsquo;s
+points, which follows the originals and the centre) and
+<code>TurnedVector</code> (its other points next to that one as the source&rsquo;s
+are), with <code>TurnedDirection</code> and <code>EqualSize</code> as above, so the copies
+keep the originals&rsquo; shape and size at every radius and add no
+degrees of freedom. Radial rows need the originals&rsquo; middle away from
+the centre (refused otherwise: <code>radial rows need the patterned objects away from the center</code>).</li>
+<li><strong>Copies deleted, patterns freed</strong> (mitcad#2007, GitHub
+mitcad/Mitcad#432). <code>sketch.remove</code> of a copy (a curve or a point of
+one instance, while its original stays) leaves that instance out:
+its index goes into the record&rsquo;s <code>skipped</code> (<code>&quot;skipped&quot;: [[2, 0]]</code>,
+sorted; left out when none, and in older files; no new file version,
+and an older MitCad refuses a design with one, as an unknown field),
+the pattern makes it
+no more, and the copies of that instance not deleted stay where they
+are as plain sketch geometry. The pattern stays editable:
+<code>sketch.edit_pattern</code> keeps each skip while its index is still an
+instance (a smaller count drops the skips past it; a larger one again
+makes that instance anew). Deleting the last copy, every instance
+left out while an original stays (one <code>sketch.remove</code> or several),
+removes the pattern as Free Pattern does, in the same command and undo
+step (mitcad#2058, GitHub mitcad/Mitcad#471): the originals stay as
+plain sketch geometry, the edit releases the pattern&rsquo;s spacing or
+angle parameters that nothing else uses, and the <code>notes</code> say <code>the pattern was removed with its last copy</code> (the agents&rsquo; text: <code>pattern k5 was removed with its last copy</code>). Every sketch edit does this
+(<code>SketchEdit::sync_patterns</code>), so a design saved with such a record
+(0.66.0) loses it, with the same note, on the next edit of that
+sketch; opening it changes nothing. Deleting an original still takes
+all its copies. <code>sketch.trim</code>, <code>sketch.extend</code>, <code>sketch.fillet</code> and
+<code>sketch.chamfer</code> on a pattern&rsquo;s curve (an original or a copy) first
+free that pattern, as <code>sketch.remove</code> of the pattern (<code>k5</code>) does, in
+the same undo step (<code>SketchEdit::free_patterns_of</code>): the record goes,
+and since the solve bound the copies to their originals without stored
+constraints, every curve keeps its id, shape, shared points and the
+user&rsquo;s constraints; nothing makes the copies again afterwards. The
+command&rsquo;s <code>notes</code> say <code>the pattern's copies are now plain sketch geometry</code> (one for each pattern freed; the agents&rsquo; text names it,
+<code>pattern k5's copies are now plain sketch geometry</code>). Before, a deleted
+or trimmed copy was made again after the edit (a trim left a stray
+piece beside it). Tests:
+<code>core/model-tests/sketch-patterns/src/sketch_pattern_free_2007_tests.rs</code>,
+<code>core/model-tests/sketch-patterns/src/sketch_pattern_last_copy_2058_tests.rs</code>,
+<code>core/model-tests/files-designs/src/sketch_pattern_last_copy_reported_2058_tests.rs</code>
+(a reported design, from <code>MITCAD_MITCAD_REPORTED</code>),
+<code>tools/ui-sketch-pattern-free-test.sh</code>,
+<code>app.ui-windows-sketch-pattern-free</code> and
+<code>app.ui-macos-sketch-pattern-free</code>.</li>
+</ul>
+</li>
+<li>
+<p><code>offsets</code>: <code>{&quot;id&quot;: &quot;k8&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;], &quot;distance&quot;: &quot;d6&quot;, &quot;left&quot;: false, &quot;results&quot;: [&quot;c10&quot;, &quot;c11&quot;], &quot;corners&quot;: [{&quot;join&quot;: 0, &quot;arc&quot;: &quot;c12&quot;}], &quot;derived&quot;: true}</code>: the source chain, the distance (slot
+<code>offsets[k8].distance</code>, not negative; <code>left</code> is the side) and the curves
+made.</p>
+<ul>
+<li>A chain of lines and arcs, or a circle, is offset exactly by
+constraints: the results are ordinary curves, and dragging one drags
+the source along (the distance dimension drives).
+The construction lines across the gap of its arcs and circles are
+listed as <code>helpers</code> (mitcad#358) and go with the results when
+<code>sketch.edit_offset</code> flips the side and makes them again. Each solve
+starts its results where the offset of the source is (mitcad#641), so
+that a source moved before the solve (a linked projection that
+followed its face farther than the distance) keeps them on their side;
+a shared corner starts where the two offset curves cross, an arc&rsquo;s
+free ends at the source&rsquo;s angles, and each helper across an arc&rsquo;s gap
+where the solve holds it (mitcad#890, mitcad#1171: across the arc&rsquo;s
+middle, a circle&rsquo;s level with its centre).</li>
+<li><strong>Free ends stay where they are dragged</strong> (mitcad#2277, GitHub
+mitcad/Mitcad#570): a free end of a result is one no corner of the
+offset (two results&rsquo; shared point, a round corner&rsquo;s arc), no active
+constraint or driving dimension (<code>offset::held_points</code>) and no fixing
+holds: an open chain&rsquo;s first and last result ends. The solve counts
+them free (an arc offset alone has 2 degrees of freedom). The seed put
+them back on the source&rsquo;s ends before every solve, so a drag
+(<code>sketch.drag</code>, or a move of the result) seemed to do nothing: the
+drag&rsquo;s own solve moved the end, and the next solve (the sketch query
+that shows it, the evaluation after the edit) put it back. Now a drag
+of such an end stores how far it lies from where the offset of its
+source&rsquo;s end is, in the record&rsquo;s <code>shifts</code>: <code>[{&quot;point&quot;: &quot;p10&quot;, &quot;by&quot;: 0.1745}]</code>, an arc&rsquo;s end by an angle in radians (counter-clockwise)
+from its source end&rsquo;s angle, a line&rsquo;s end by millimetres along the
+source line&rsquo;s direction (<code>offset::OffsetShift</code>,
+<code>offset::record_shifts</code>, called by <code>SketchEdit::drag_goals</code>). The
+seed places the result with its source as before and then applies
+the shift, so an end nobody dragged (none listed) follows its source&rsquo;s
+end exactly as before, also when the source&rsquo;s span changes with a
+parameter or a projection moves it farther than the distance
+(mitcad#641), and a dragged end keeps its shift. The seed sees the
+source as stored before the solve; when the solve itself moves the
+source (a parameter changed its span), nothing in the solve ties a
+free end to it, so after a solve (not a drag) each free end that no
+curve of the user&rsquo;s joins is placed again from the solved source, by
+its shift, and the sketch is solved once more from there when one lay
+off by more than 1e-7 mm (<code>offset::place_free_ends</code>,
+<code>SketchDef::solve_from</code>). A drag back onto the
+source&rsquo;s end removes it; an offset made again
+(<code>SketchEdit::settle_offsets</code>, <code>sketch.edit_offset</code>) keeps the shifts
+of its ends. An end a constraint or dimension names is left to them
+and its shift is not used. A new offset has none. Tests:
+<code>core/sketch/src/offset_free_ends_2277_tests.rs</code>,
+<code>core/model-tests/files-designs/src/sketch_offset_free_ends_reported_2277_tests.rs</code>
+(the reporter&rsquo;s designs, from <code>MITCAD_MITCAD_REPORTED</code>).</li>
+<li>Where the source curves touch at a corner by their definition (fixed
+curves, a linked projection&rsquo;s, that touch at their shared point;
+curves tangent by a constraint; results of an offset whose corner is
+held so), the solve also holds the results&rsquo; shared corner where the
+result line touches the result arc, or where the two result arcs
+touch (mitcad#890, <code>offset::tangent_corners</code>). The corner was fixed
+only to the second order before: it slid along the line by the square
+root of the solve&rsquo;s rounding (2e-5 mm), the arc ended past the
+touching point and the profile turned there by about 1e-6 rad, so
+that a grid design&rsquo;s offset outlines lost the edges its chamfers name
+and a sweep along them cut its chute into rings after a width change.
+The sketch&rsquo;s <code>dof</code> and <code>fully_constrained</code> count such a corner as
+fixed. Free curves that only happen to touch are not held. A sketch
+that cannot be solved says what contradicts as it would without the
+corners held: the held tangencies restate what the offsets&rsquo; own
+constraints imply, and counted in the failed solve&rsquo;s explanation they
+named every constraint of the offsets.</li>
+<li><strong>An independent set</strong> (mitcad#1171, <code>offset::independent</code>): with its
+corners held, an offset&rsquo;s stored constraints held each tangent corner
+three times (the line at its distance, the arc&rsquo;s radius by its
+helper&rsquo;s length, the tangency), so half of its dimensions were listed
+in <code>redundant</code>, and each helper slid along its arc (a degree of
+freedom per arc). The solve now leaves out what the held corners
+imply: the distance dimension of a result line that touches a result
+arc at a held corner (that arc&rsquo;s circle places it), also its parallel
+when it touches one at both ends, and the helper length of a result
+arc that touches the previous result arc at a held corner (along the
+chain from an arc whose own length holds its radius; a closed chain
+of arcs alone keeps its first arc&rsquo;s length only, and its arcs and
+held corners, which close the loop by themselves, are the offset&rsquo;s
+own and not listed). Each helper&rsquo;s end on an arc
+source is held at the arc&rsquo;s middle, on a circle level with the centre
+(a helper something else constrains too is left as it is). An exact
+offset of a tangent chain, and an offset of that offset, then has
+nothing in <code>redundant</code> and adds no degrees of freedom. Nothing is
+stored: the definition keeps all of the offset&rsquo;s constraints and
+dimensions (the dimensions show the distance as before), an older
+design solves the same way when it is opened, and where a source
+corner no longer touches by its definition the line keeps its own
+constraints. Tests: <code>core/sketch/src/offset_tests.rs</code>,
+<code>core/model-tests/sketch-offset/src/sketch_offset_tangent_corners_890_tests.rs</code>,
+<code>redundant_constraints_are_grouped_by_their_origin</code>
+(<code>core/model-api/src/sketch.rs</code>).</li>
+<li><code>round</code> (mitcad#1774, <code>&quot;round&quot;: true</code>; left out: false) is Corners:
+Round of an offset made by constraints: at each corner where two of
+its curves meet at an angle (two lines, a line and an arc or two arcs,
+mitcad#1786) and the chain turns away from the offset, an arc in <code>corners</code>
+about the source&rsquo;s corner point (that point is its centre) joins the
+two results, tangent to both; see <a href="#rounded-corners-of-offsets-and-partly-implied-constraints">Rounded corners of
+offsets</a>
+.</li>
+<li>A chain with an ellipse, an elliptical arc or a spline is <code>derived</code>:
+its curves are computed from the solved source after every solve
+(lines and arcs exactly, an ellipse or spline as a C1 cubic B-spline
+within 1e-4 mm of the exact offset), with round arcs at outer corners
+and trimmed inner corners. <code>sketch.drag</code> or <code>sketch.move</code> of them
+moves the whole source chain by the same motion.</li>
+<li><strong>Points held on a derived offset</strong> (mitcad#2278, GitHub
+mitcad/Mitcad#569): of the constraints and dimensions, only a
+<code>coincident</code> of a point of the sketch (not one the offset computes)
+with what a derived offset computes refers to it, and it holds the
+point on the exact offset of the source curve, <code>S(t) + d n(t)</code> (<code>n</code>
+the source&rsquo;s unit normal on the offset&rsquo;s side, <code>d</code> the distance,
+read for every solve as a known value), solved with the source in
+the same solve, never on the fitted spline:
+<ul>
+<li>on a result curve, <code>t</code> free within what is kept of that source
+curve (the part the point is on: what is cut where the offset meets
+a neighbour&rsquo;s, and stretches that fold over or vanish, are left
+out; <code>t</code> stays in that part as the source moves);</li>
+<li>at a result&rsquo;s end where nothing follows it (the outer end of an
+open chain or of an open outline, after what is cut and dropped), at
+a round corner arc&rsquo;s end, or where two results join smoothly: <code>t</code> at
+that end of the source curve (the result&rsquo;s own point moves there
+after the solve, so a line ending there closes a profile with the
+offset);</li>
+<li>on a round corner arc: at the distance from the source&rsquo;s corner
+point, between the two curves&rsquo; offset directions there (within the
+arc);</li>
+<li>at a result arc&rsquo;s or a corner arc&rsquo;s centre: at the source arc&rsquo;s
+centre or the source&rsquo;s corner point.
+This applies to the line and arc pieces of a mixed chain too. A
+<code>coincident</code> at a trimmed inner corner (where two results cross and
+are cut, which moves along both as the source changes) is refused in
+words, as are an inner control point of a result spline, a computed
+point on a curve of the sketch, and every other constraint and
+dimension on them (&quot;… is computed from an offset of a spline or an
+ellipse: it takes only a Coincident of a point of the sketch (on its
+curve or at its end); constrain its source for the rest&quot;). A drawing
+tool given one of their points (<code>sketch.add_line</code>&rsquo;s <code>start</code>, a
+rectangle&rsquo;s corner, and every other point input) makes a new point
+there held to it by such a <code>coincident</code>, instead of sharing the
+computed point. Every solve starts a held point where its hold puts it
+with the sources as they are (unless it is fixed or a fixed curve&rsquo;s),
+so that a new <code>coincident</code> moves the point onto the offset and leaves
+the source where it is: a source pulled toward a point far from its
+offset could change the offset&rsquo;s shape until it no longer fitted (an
+ellipse stretched until its offset folded over). A drag of the held
+point moves it along the offset; a
+drag of the offset&rsquo;s own curves still moves the source. Tests:
+<code>core/model-tests/sketch-offset/src/sketch_offset_points_2278_tests.rs</code>,
+<code>core/sketch/src/offset_hold_2278_tests.rs</code>,
+<code>core/solver/tests/planar/offset_points.rs</code>,
+<code>tools/ui-sketch-offset-points-test.sh</code>.
+A chain is closed by a shared point only, not by ends that lie at the
+same place (mitcad#360), when it is made and at every later solve; a
+curve of it is not removed alone (mitcad#361): removing the offset
+leaves its curves as plain geometry (below).</li>
+</ul>
+</li>
+<li>The distance changes only in <code>sketch.edit_offset</code>. The source&rsquo;s
+constraints apply (a fixed source holds its offset). A copy
+(<code>sketch.move</code> with <code>copy</code>) is an ordinary curve that no longer
+follows the source. Each corner&rsquo;s kind is fixed when the offset is
+made: an edit that would change it is refused (as .f3d offsets fail
+likewise), but for the curves that vanish (below).</li>
+<li><strong>Freed from the source</strong> (mitcad#1755, GitHub mitcad/Mitcad#314):
+<code>sketch.trim</code>, <code>sketch.extend</code>, <code>sketch.fillet</code> and <code>sketch.chamfer</code>
+on a curve an offset made (a result or a corner arc, of either kind),
+<code>sketch.convert_projected</code> with one of them, and <code>sketch.remove</code> of the
+offset (<code>k8</code>) first turn all of that offset&rsquo;s curves into plain sketch
+geometry, in the same undo step (<code>SketchEdit::free_offset</code>): the
+record goes, with what tied the curves to the source (each line&rsquo;s
+<code>parallel</code> and <code>line_distance</code>, the helper lines with their points,
+constraints and length dimensions); a result arc or circle about its
+source&rsquo;s centre gets a centre point of its own at the same place (an
+offset of these curves goes round the new one too); the curves keep
+their ids, shapes, shared points and the user&rsquo;s constraints, and a
+tangent corner the solve held (<code>offset::tangent_corners</code>, above) becomes a
+<code>tangent</code> constraint between them. The source is not changed. Nothing
+makes the curves again afterwards: a trimmed curve stays cut when the
+source changes, the distance&rsquo;s parameter is set elsewhere or the
+design is recomputed. The command&rsquo;s <code>notes</code> say <code>the offset is no longer linked to its source</code> (one for each offset freed; the agents'
+text names it, <code>offset k8 is no longer linked to its source</code>).
+Before, Trim on an exact offset&rsquo;s arc was cut at its helper line too,
+a trimmed result could be made again whole from the record when the
+curves that vanish changed, a derived offset&rsquo;s curve was refused, and
+deleting the offset left its curves tied to the source.
+Tests: <code>core/model-tests/sketch-offset/src/sketch_offset_free_1755_tests.rs</code>,
+<code>tools/ui-sketch-offset-trim-test.sh</code> and
+<code>app.ui-windows-sketch-offset-trim</code>.</li>
+<li><strong>What vanishes is left out</strong> (mitcad#1234, both kinds,
+<code>offset::trim</code>): an arc whose offset radius is not above zero (1e-7
+of the chain&rsquo;s size), a curve of another kind whose offset folds over
+(the distance passes its radius of curvature), and then, again until
+none is left, a curve whose offset turns inside out because its
+neighbors&rsquo; offsets cross beyond it (a loop on the source&rsquo;s side).
+The offsets of the curves on either side are cut or run on (lines
+along themselves, arcs round their circles) to where they cross, so
+the overlap on the source&rsquo;s side is trimmed away and the outer
+outline is kept: a hexagon with 2 mm corner arcs offset 2 mm or more
+inward is a sharp hexagon. The record lists those source curves in
+<code>dropped</code> (<code>&quot;dropped&quot;: [&quot;c4&quot;, &quot;c7&quot;]</code>, left out when empty); <code>results</code>
+are those of the others in chain order, and the corners of a derived
+offset count their <code>join</code> between the results. An offset made by
+constraints joins the two results across a curve that vanished at a
+shared point (a coincidence) where their offset curves cross, which
+the results&rsquo; own constraints place, so it stays fully constrained
+when its source is. An open chain keeps its free ends. It fails,
+naming the curve, where the curves on either side do not meet
+(<code>c2 vanishes at this distance, and the offsets of c1 and c3 on either side do not meet</code>: a slot offset inward past its arcs&rsquo; radius, whose
+sides are parallel), where every curve (of a closed chain, all but
+one) vanishes, and where the point they meet at lies nearer than the
+distance to a curve that folds over (only part of it would vanish:
+<code>the offset is larger than c2's radius of curvature on that side</code>).
+The command&rsquo;s result has <code>notes</code> (not <code>warnings</code>): <code>corner arcs c4 and c7 vanish at this distance</code>, which the panel&rsquo;s preview shows as
+information.</li>
+<li><strong>Curves that fold over in places</strong> (mitcad#1938, derived offsets,
+<code>offset::split_folds</code>): a spline, ellipse or elliptical arc whose
+radius of curvature on the offset&rsquo;s side is smaller than the distance
+only in places (a tight bend of a short imported piece, an ellipse&rsquo;s
+ends) is cut there: the stretches whose offset folds over vanish, and
+the parts on either side meet where their offsets cross, or vanish in
+turn when their offsets lie in the overlap, as whole curves do. What is
+left of the curve is still its one result, a spline with a corner (a
+triple knot) where its parts meet; a single closed curve so cut is
+trimmed as a closed chain of its parts (an ellipse offset inward past
+the radius at its ends is a lens). The offset fails only when nothing
+is left, or where the parts of one curve fall into different outlines
+(<code>the offset of a curve whose radius of curvature is smaller than the distance falls apart where it folds over</code>), or a fold ends an open
+chain, where nothing trims it.</li>
+<li><strong>What vanishes changes</strong>: when an edit leaves other curves vanishing
+at the distance (<code>sketch.edit_offset</code> with a distance, or any edit
+that moves or resizes the source), the offset is made again with the
+curves it needs (<code>SketchEdit::settle_offsets</code>; an offset made by
+constraints at once from the source&rsquo;s stored places on a distance
+edit, so that it never solves in a shape that no longer fits). The
+result of a source curve that has one before and after keeps its id,
+so constraints, dimensions and profile regions that name it keep
+working; a curve that comes back gets a new id. The user&rsquo;s
+constraints and dimensions on the results move onto the points made
+again in the same place of their curves; one on a result that
+vanishes is removed (<code>removed</code>) with a warning, <code>k12 is removed: it was on c30, which vanishes at this distance</code>. This replaces &ldquo;an
+offset fails when its topology would change&rdquo; for this case.</li>
+<li><strong>Outside the sketch</strong>: when a parameter set elsewhere (the
+parameters table, an expression) or a linked projection that follows
+its source at a recompute changes what vanishes, the sketch&rsquo;s
+evaluation makes the offsets again the same way
+(<code>offset::retrim_for_evaluation</code>, from the evaluation&rsquo;s solve, or a
+solve of the sources without the offsets&rsquo; curves when the stale
+offsets do not solve): kept results keep their ids, so the profile
+regions and the features made from them follow. The evaluation&rsquo;s
+output carries that definition with the stored one it was made from
+(<code>SketchOutput::retrimmed</code>); the <code>sketch</code> query shows it and the next
+edit of the sketch starts from it and stores it. The notes become the
+feature&rsquo;s information (<code>infos</code>) and the warnings its warnings. While
+the stored definition is the one it was made from, an evaluation
+makes it again the same way, with the same ids.</li>
+<li><strong>Loops away from the joins</strong>: where two neighbors&rsquo; offsets do not
+meet, and after the joins are trimmed, a curve whose offset lies
+wholly nearer the source than the distance (sampled inside its range:
+the overlap on the source&rsquo;s side) is left out too, and the curves on
+either side meet instead; for example the walls of a neck narrower
+than twice the distance, whose offsets pass each other, so that the
+sides on either side of the neck meet at a sharp corner. When nothing
+would be left (a slot&rsquo;s two sides) the offset fails as above.
+Tests:
+<code>core/model-tests/sketch-offset/src/sketch_offset_vanishing_1234_tests.rs</code>,
+<code>tools/ui-sketch-offset-vanishing-test.sh</code> and
+<code>app.ui-windows-sketch-offset-vanishing</code>.</li>
+<li><strong>Lines on one line</strong> (mitcad#1244, both kinds): two lines whose
+offsets lie on one line, running the same way, across what vanished
+(a narrow notch in a straight side that the offset closes) are one
+result, that of the first along the chain: the later line is listed in
+<code>dropped</code> and in <code>merged</code> with the line it runs on along
+(<code>&quot;merged&quot;: [{&quot;curve&quot;: &quot;c13&quot;, &quot;into&quot;: &quot;c1&quot;}]</code>, left out when empty),
+and the result runs on to where the curve after the later line meets
+it (at an open chain&rsquo;s end, to the later line&rsquo;s end). The result is
+held by the first line&rsquo;s constraints, so the sketch stays fully
+constrained. The note says <code>c13's offset runs on along c1's at this distance</code>.</li>
+<li><strong>Several outlines</strong> (mitcad#1244, closed chains, both kinds): across
+a waist narrower than twice the distance between two wider parts, the
+offsets of the curves on either side of the waist do not meet; where
+each meets the offset of a curve on the other side of the waist
+instead (on one line, or crossing no nearer any curve than the
+distance), the outline falls into two there, and so on for each such
+waist. The one record keeps all of them: <code>results</code> stay in the
+source&rsquo;s chain order (with the ids of their source curves as above),
+and <code>outlines</code> lists the results of each closed outline in order
+(<code>&quot;outlines&quot;: [[&quot;c20&quot;, &quot;c21&quot;, &quot;c24&quot;, &quot;c25&quot;], [&quot;c22&quot;, &quot;c23&quot;, &quot;c26&quot;, &quot;c27&quot;]]</code>, left out for one outline or an open chain, whose results
+follow each other in <code>results</code>&rsquo; order). Each outline is joined at
+shared points like a single one, so each is fully constrained when its
+source is; a derived offset&rsquo;s corner arcs count their <code>join</code> by the
+result before them in <code>results</code>. The note says <code>the offset falls into 2 outlines at this distance</code>. A dog-bone offset inward past its waist
+is two outlines, each wall on either side of the waist running on
+along the one across it. Where no such pairing is found the offset
+fails as before, or, made by constraints where no arc collapses, is
+made as before with its curves crossing. An open chain falls into parts
+since mitcad#1246 (below).</li>
+<li><strong>Offsets of offsets</strong> (mitcad#1244): when an offset made by
+constraints is made again (its distance edited, its source changed,
+or at an evaluation), the offsets of its results, and theirs, are made
+again after it from its new results, with their ids, distances and
+sides and the user&rsquo;s constraints as above: an offset of all of its
+results takes all of the new ones (those that come back too), an
+offset of some keeps those that are kept (a result whose source now
+runs on along another&rsquo;s becomes that one&rsquo;s) and notes the others
+(<code>offset k9 is made again without c31, which vanishes at this distance</code>); one whose curves all vanish is removed with a warning.
+An offset of an offset whose middle arc vanishes is no longer refused
+by the definition check.</li>
+<li>The record&rsquo;s <code>merged</code> and <code>outlines</code> are new in mitcad#1244 and left
+out when empty: designs saved before read and solve as before, and a
+design with them is saved and read back the same
+(<code>a_dog_bone_offset_inward_past_its_waist_falls_into_two_outlines</code>).
+Tests: <code>core/model-tests/sketch-offset/src/sketch_offset_outlines_1244_tests.rs</code>.</li>
+<li><strong>Open parts, arcs on one circle, crossing walls, parts too small</strong>
+(mitcad#1246, both kinds, <code>offset::trim</code>):
+<ul>
+<li>An open chain falls into parts as a closed one does (a waist whose
+sides meet across it), and where the offsets on either side of what
+vanished do not meet at all and no such pairing is found, it ends on
+both sides, each part keeping its own end there, when those ends lie
+no nearer any curve than the distance (else it fails as before). The
+record lists every part in <code>outlines</code> and the last result of each
+open one in <code>ends</code> (<code>&quot;ends&quot;: [&quot;c24&quot;, &quot;c29&quot;]</code>, left out when empty);
+an outline whose last result is not in <code>ends</code> closes on its first.
+An open dog-bone (a dog-bone outline without one wall of its waist)
+offset inward past its waist is two open parts. As for any open
+chain, each part&rsquo;s two free ends slide along their curves (two
+degrees of freedom per part); the rest is held as above.</li>
+<li>Two arcs whose offsets lie on one circle, running the same way,
+across what vanished (a notch in a circle that the offset closes)
+are one result, as two lines on one line are (<code>merged</code>): the result
+runs on round the circle to where the curve after the later arc
+meets it. An arc left alone in its outline whose offset circle lies
+no nearer any curve than the distance runs round its whole circle:
+its result is a circle about the arc&rsquo;s centre, held by the helper
+across the arc&rsquo;s middle, so a circle drawn as two arcs with a narrow
+notch, offset outward past it, is one circle, fully constrained.</li>
+<li>Where the offsets of two curves that do not follow each other cross
+at a point no nearer any curve than the distance, and what runs on
+past the crossing lies nearer the source than the distance (the walls
+of a tapered waist, whose offsets cross on the source&rsquo;s side; an
+outline that merely crosses itself is left as it is), the
+outline is split there as across a waist: the first runs into the
+crossing and on along the second, and the curve before the second
+goes on to the one after the first; the loop between is then
+trimmed as above. A dog-bone whose waist is a trapezoid, offset
+inward past its narrow end, is two outlines with no crossing curves.</li>
+<li>An outline left with one curve that cannot close, or what is left of
+a part between two neighbours whose offsets do not meet, which cannot
+close on its own while the curves on either side of it meet (a lobe
+narrower than twice the distance beyond a waist that vanished), is
+left out when anything else is left; it is listed in <code>dropped</code>, and
+the note says <code>the offset leaves out c5, a part too small for this distance</code>.</li>
+<li>The record&rsquo;s <code>ends</code> is new and left out when empty: designs saved
+before read and solve as before.
+Tests: <code>core/model-tests/sketch-offset/src/sketch_offset_open_parts_1246_tests.rs</code>.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="sketch-commands--points-that-become-one">Sketch commands &gt; Points that become one<span class="hx:absolute hx:-mt-20" id="sketch-commands--points-that-become-one"></span>
+    <a href="#sketch-commands--points-that-become-one" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Curves are joined only through a shared point (Offset&rsquo;s chains, the
+chain selection, the free-end markers); two ends held together by a
+point-to-point <code>coincident</code> are two ends. So (mitcad#259, mitcad#260,
+mitcad#1191, <code>sketch/points.rs</code>):</p>
+<ul>
+<li><code>sketch.extend</code>: when the extension&rsquo;s nearest hit lies on an existing
+point (within the tolerance of the full-turn check), the extended end
+becomes that point: a point of the curve reached first, else any other
+(the lower id), never one of the extended curve. A projected point, or
+one a derived offset computes or a pattern makes, is the model&rsquo;s: the
+end is a new point with a point-to-point <code>coincident</code> to it. Elsewhere
+the end point stays (mitcad#362): when only the extended curve ends it
+and it is not fixed, projected, computed or a pattern&rsquo;s, it moves onto
+the curve reached and keeps its id, its constraints and its dimensions
+(the extent constraints of the curve, its length, arc length and
+midpoints, go), and a <code>coincident</code> holds it on the curve; a dimension on
+it whose parameter is a plain number of its own takes the value it now
+measures, one with an expression or a shared parameter keeps its value
+and holds. Any other end is a new point on the curve reached. A hit in
+the middle of a curve (a T junction) is not a split; collinear lines
+stay two lines.</li>
+</ul>
+<h2 data-hextra-search-id="the-work-steps-of-a-sketch">The work steps of a sketch<span class="hx:absolute hx:-mt-20" id="the-work-steps-of-a-sketch"></span>
+    <a href="#the-work-steps-of-a-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Changed items.</strong> Items a later command changes stay with the step
+that made them. A <code>sketch.trim</code> or <code>sketch.extend</code> is a step of its own
+all the same, also when it only shortens or lengthens its <code>curve</code>: the
+step names that curve as <code>changed</code> (and holds what it made, a piece or
+a constraint, as its own). A changed curve deleted later leaves the
+step that changed it too.</li>
+</ul>
+<h2 data-hextra-search-id="extend-to-meet-in-a-sketch">Extend to Meet in a sketch<span class="hx:absolute hx:-mt-20" id="extend-to-meet-in-a-sketch"></span>
+    <a href="#extend-to-meet-in-a-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Refused in words</strong> (the message names no ids; its detail does for
+agents): one curve picked twice, a curve that is no line or arc, parallel
+lines, lines on one line, a line that misses an arc&rsquo;s circle, arcs
+whose circles do not reach each other or that share a centre, meeting
+points where a curve would shrink to nothing, and ends that already meet
+there. A projected curve or one a derived offset computes is refused as
+for <code>sketch.extend</code> (convert it first); a projected one (with the
+<code>reference</code> flag or listed by a linked projection) is named in the
+message by its order, <code>the first picked curve is projected …</code> or <code>the second …</code>, since an ordinary curve drawn over a projected one looks the
+same (mitcad#2840, GitHub mitcad/Mitcad#906); an offset&rsquo;s or a pattern&rsquo;s curve
+is first freed, with <code>sketch.trim</code>&rsquo;s notes (mitcad#1755, mitcad#2007).</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

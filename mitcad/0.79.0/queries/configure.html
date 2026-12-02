@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>configure – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Configurations: options, rows and rules &gt; Commands and queries
+Native reference text Configurations: options, rows and rules &gt; Commands and queries
+Query Fields Result configure values (optional: values to try, as configure’s; nothing changes) options (each option in order, after the cascade of values: name, kind (number or text), unit, value (mm or rad, or the text), text, expression, driven, domain, allowed, restricted_by (the rules that narrow it now)), row (the combination’s row, or null), designation_values ({option: text} as a designation pattern takes them), moves, refused (as configure’s), problems Options of inserted components" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.79.0/queries/configure.html" itemprop="url" />
+
+<meta property="og:title" content="configure">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Configurations: options, rows and rules &gt; Commands and queries
+Native reference text
+    Configurations: options, rows and rules &gt; Commands and queries
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					configure
+					values (optional: values to try, as configure&rsquo;s; nothing changes)
+					options (each option in order, after the cascade of values: name, kind (number or text), unit, value (mm or rad, or the text), text, expression, driven, domain, allowed, restricted_by (the rules that narrow it now)), row (the combination&rsquo;s row, or null), designation_values ({option: text} as a designation pattern takes them), moves, refused (as configure&rsquo;s), problems
+			
+	
+
+Options of inserted components
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.79.0/queries/configure.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="configure">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Configurations: options, rows and rules &gt; Commands and queries
+Native reference text Configurations: options, rows and rules &gt; Commands and queries
+Query Fields Result configure values (optional: values to try, as configure’s; nothing changes) options (each option in order, after the cascade of values: name, kind (number or text), unit, value (mm or rad, or the text), text, expression, driven, domain, allowed, restricted_by (the rules that narrow it now)), row (the combination’s row, or null), designation_values ({option: text} as a designation pattern takes them), moves, refused (as configure’s), problems Options of inserted components">
+	<meta itemprop="wordCount" content="2005">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="configure">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Configurations: options, rows and rules &gt; Commands and queries
+Native reference text Configurations: options, rows and rules &gt; Commands and queries
+Query Fields Result configure values (optional: values to try, as configure’s; nothing changes) options (each option in order, after the cascade of values: name, kind (number or text), unit, value (mm or rad, or the text), text, expression, driven, domain, allowed, restricted_by (the rules that narrow it now)), row (the combination’s row, or null), designation_values ({option: text} as a designation pattern takes them), moves, refused (as configure’s), problems Options of inserted components">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-commands"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-queries" aria-current="true"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>configure</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.79.0/queries/configure.json">Native JSON</a>
+</p>
+<p>Configurations: options, rows and rules &gt; Commands and queries</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Configurations: options, rows and rules &gt; Commands and queries</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>configure</code></td>
+					<td><code>values</code> (optional: values to try, as <code>configure</code>&rsquo;s; nothing changes)</td>
+					<td><code>options</code> (each option in order, after the cascade of <code>values</code>: <code>name</code>, <code>kind</code> (<code>number</code> or <code>text</code>), <code>unit</code>, <code>value</code> (mm or rad, or the text), <code>text</code>, <code>expression</code>, <code>driven</code>, <code>domain</code>, <code>allowed</code>, <code>restricted_by</code> (the rules that narrow it now)), <code>row</code> (the combination&rsquo;s row, or null), <code>designation_values</code> ({option: text} as a designation pattern takes them), <code>moves</code>, <code>refused</code> (as <code>configure</code>&rsquo;s), <code>problems</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Options of inserted components</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>configure</code></td>
+					<td><code>component</code> (an inserted component, a BUILD part or a design linked with its components and options) and optional <code>parameters</code> (values to try, by option, as <code>set_component_parameters</code> takes them) and <code>config</code> (a row to try instead of its own, mitcad#2695; an unknown row is refused with the rows)</td>
+					<td>the <code>configure</code> answer (<code>options</code>, <code>row</code>, <code>designation_values</code>, <code>moves</code>, <code>refused</code>, <code>problems</code>) for that component&rsquo;s source with its values, <code>designation</code>, <code>parameters</code> (its values as written) and <code>error</code> (as <code>library_parts</code> gives them); its bound options are <code>driven</code> and have <code>bound</code> true and <code>parameter</code> (the expression). The tried constants may move; nothing changes</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="a-whole-design-linked-with-its-components">A whole design linked with its components<span class="hx:absolute hx:-mt-20" id="a-whole-design-linked-with-its-components"></span>
+    <a href="#a-whole-design-linked-with-its-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>insert_component</code> linked (the default) of a whole design that has
+components (no <code>parts</code>, not a library part; with <code>parameters</code> or
+<code>config</code> too, see Options below) keeps the design&rsquo;s structure, read only, so that its occurrence can be made
+Flexible (<a href="#flexible-subassemblies-mitcad1793">Flexible subassemblies</a>
+)
+and moves as a flexible copy does:</p>
+<ul>
+<li><strong>Options (mitcad#2695).</strong> With <code>parameters</code> (values of the design&rsquo;s
+user parameters, expressions of <strong>this</strong> design&rsquo;s parameters or
+constants) or <code>config</code> (a row; alone it is <code>parameters: {}</code>) the design
+is kept as a source in <code>library_sources</code> (as a design linked with
+options without components is) and read configured: its row, the
+values, the cascade of its rules (constants move, <code>moves</code>), a closed
+table&rsquo;s row setting its other parameters, its bindings settled; then
+read as above. The link&rsquo;s <code>tree.options</code> records <code>source</code>, <code>config</code>
+(null: the default row), <code>parameters</code> (option → expression text, after
+the cascade&rsquo;s moves; a number given is written in the parameter&rsquo;s unit,
+<code>450 mm</code>), <code>values</code> (the values they had, numbers as mm or rad, texts as
+they are) and <code>error</code> (null, or why the design is not read in the
+values now). The first component of a file is named after it (<code>slide</code>);
+an insert of the same file (the same link path) in the same <code>config</code>
+and <code>parameters</code> texts places another occurrence of that component;
+other options make a new component named after the row (<code>slide (L450)</code>,
+made unique). A copy with options is refused as before; chosen parts
+with options are refused, and <code>set_link_parts</code> of a design linked with
+options too.
+<ul>
+<li><code>set_component_parameters</code> (<code>component</code>, <code>parameters</code> with null
+dropping a value, so that the row&rsquo;s holds, no error when there is
+none; <code>config</code>) configures the kept source again (a design linked
+without options yet reads its file and keeps it) and updates the tree
+in place as Update Link does: uids stay, so a flexible occurrence&rsquo;s
+own values stay within the new limits and joints of this design on
+its parts hold. One undo step, <code>Change Options of slide</code>; the answer
+as for a derived part, <code>part</code> being the linked component&rsquo;s base
+feature.</li>
+<li><strong>Bound values.</strong> An edit of this design&rsquo;s parameters that changes
+the values of a design linked with options reads it again in its
+options in that undo step. A value its rules or closed table do not
+allow (or one that cannot be evaluated) leaves the tree as it was and
+sets <code>error</code> (the rule in words, <code>refused</code>&rsquo;s <code>text</code>); the edit itself
+goes through (decision 11). A later value that is allowed reads it
+again and clears the error.</li>
+<li><strong>Read again</strong> (Update Link, Update All Links, opening): a changed
+file becomes the kept source and is read in the options; when a
+bound value breaks its rules now the tree stays, the options take the
+new source with the <code>error</code>, and <code>messages</code> says so.</li>
+<li><strong>Queries.</strong> The <code>components</code> query gives the linked component of a
+tree <code>link_options</code>: <code>config</code>, <code>parameters</code>, <code>row</code> (the row its values
+match, null when none) and <code>error</code>; null for a tree without options.
+<code>configure</code> with <code>component</code> (and an optional <code>config</code> to try),
+<code>library_parts</code>&rsquo; and <code>parts_list</code>&rsquo;s <code>options</code> give its options as a
+derived part&rsquo;s (<code>part</code> its base feature). <code>link_parts</code> gives a file&rsquo;s
+<code>rows</code> and <code>default_row</code>. <code>links</code> gives it <code>options</code> true.</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="component-libraries--configuration-tables">Component libraries &gt; Configuration tables<span class="hx:absolute hx:-mt-20" id="component-libraries--configuration-tables"></span>
+    <a href="#component-libraries--configuration-tables" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A design&rsquo;s table of sizes and options (<code>configurations</code> in the design
+file, left out when empty) is described in
+<a href="#configurations-options-rows-and-rules">Configurations</a>
+ (mitcad#797):
+its options, open and closed tables, rows, rules, the cascade, the
+<code>configure</code> command and query and <code>check_rules</code>. A library&rsquo;s design is
+inserted in one of its rows (<code>config</code> below). A design written before
+mitcad#798, whose table has <code>selectors</code>, opens as a closed table whose
+options are text parameters made from the selectors.</p>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--the-table">Configurations: options, rows and rules &gt; The table<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--the-table"></span>
+    <a href="#configurations-options-rows-and-rules--the-table" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>configurations</code> in the design file and in <code>set_configurations</code>:</p>
+<ul>
+<li><strong>The row of a combination.</strong> The row whose option values the
+parameters have (all its values in a table without options) is the
+combination&rsquo;s row; it gives the designation, the part
+number and the supplier URL. Any other combination of an open table
+takes the library&rsquo;s designation pattern with the option values in
+braces (<code>ISO 4762 M{Size}x{Length}</code>: a text option&rsquo;s text, a number
+option&rsquo;s number in its unit without the unit, <code>16</code>), as BUILD writes
+<code>{L}</code>. A closed table refuses a combination that is no row, and a
+command that chooses its options (<code>configure</code>, <code>set_parameter</code> of an
+option, the cascade) also sets the row&rsquo;s other <code>parameters</code>, except
+those the command sets itself.</li>
+</ul>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--open-options-of-a-closed-table">Configurations: options, rows and rules &gt; Open options of a closed table<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--open-options-of-a-closed-table"></span>
+    <a href="#configurations-options-rows-and-rules--open-options-of-a-closed-table" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>library_show</code> gives <code>open</code>, and its <code>selectors</code> and <code>selector_values</code>
+(for the pickers that choose by rows) leave the open options out; the
+pickers offer them beside the rows (app/COMMANDS.md, &ldquo;Options of
+library components&rdquo;). The component <code>configure</code> query gives <code>open</code>.</li>
+</ul>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--rules">Configurations: options, rows and rules &gt; Rules<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--rules"></span>
+    <a href="#configurations-options-rows-and-rules--rules" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Rule problems:</strong> a rule without a name, two rules of one name, an
+action of no kind or of two (<code>values</code> with <code>require</code>), an option that is
+not an option of the table, a range action on a text option, a step
+that is not positive, an expression that does not parse or evaluate. An
+empty intersection depends on the values: it is a broken rule (the
+<code>configure</code> query&rsquo;s <code>problems</code>, a refusal), not a problem of the table.</p>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--the-cascade">Configurations: options, rows and rules &gt; The cascade<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--the-cascade"></span>
+    <a href="#configurations-options-rows-and-rules--the-cascade" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>After every change of parameters (<code>set_parameter</code>, <code>apply_configuration</code>,
+<code>configure</code>, the parameters CSV import, <code>set_configurations</code>, and so MCP
+and the CLI, which send those commands), the model goes through the
+options in order:</p>
+<ol>
+<li>
+<p>An option keeps its value when it is allowed.</p>
+</li>
+<li>
+<p>Otherwise it <strong>moves</strong>: a number with a range to the nearest allowed
+value by the step rule of <a href="#parameter-limits">Parameter limits</a>
+; a list
+to the nearest listed value (a number), else to the default row&rsquo;s value
+when it is allowed, else to the first allowed value; a single allowed
+value is chosen by itself.</p>
+</li>
+<li>
+<p>An option the change itself set, an option before the first of those
+(only the later options move; all may when the change set no option),
+and a driven option, is never moved.</p>
+</li>
+</ol>
+<p>When every rule then holds, the change and the moves are <strong>one undo
+step</strong>, and the answer lists the moves: <code>moves</code>, a list of <code>option</code>,
+<code>from</code> and <code>to</code> (the values as text, <code>1500 mm</code>, <code>Black</code>),
+<code>from_expression</code>, <code>to_expression</code> and <code>rule</code> (the rule that moved it),
+and <code>text</code> (<code>Length 1500 mm → 1000 mm: Black is short</code>). When a rule that
+held before the change is broken after it (a <code>require</code>, a <code>forbid</code>, a
+restriction of an option the change set or of a driven one, a closed
+table&rsquo;s combination that is no row), the change is <strong>refused</strong> with the
+rule&rsquo;s name and message (<code>the rule Black is short: does not allow Length = 1500 mm</code>, <code>the rule No red XL: Red is not made in XL</code>, <code>Only these rows: Size M6 and Length 99 is no row</code>), and
+nothing changes. A rule already broken before the change (a file opened
+so, a table just edited) does not refuse it: the <code>configure</code> query
+reports it.</p>
+<h3 data-hextra-search-id="configurations-options-rows-and-rules--commands-and-queries">Configurations: options, rows and rules &gt; Commands and queries<span class="hx:absolute hx:-mt-20" id="configurations-options-rows-and-rules--commands-and-queries"></span>
+    <a href="#configurations-options-rows-and-rules--commands-and-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_configurations</code></td>
+					<td><code>configurations</code> (the table, new or old form; null or an empty table removes it)</td>
+					<td><code>rows</code> (count), <code>options</code> (names, after any migration), <code>added</code> (parameters the migration made), <code>warnings</code>; refused with the first problem; undo step <code>Edit Configurations</code></td>
+			</tr>
+			<tr>
+					<td><code>apply_configuration</code></td>
+					<td><code>name</code> (a row)</td>
+					<td><code>changed</code> (parameters whose values changed), <code>moves</code>; undo step <code>Apply M5x16</code></td>
+			</tr>
+			<tr>
+					<td><code>configure</code></td>
+					<td><code>values</code> ({option: value}, any of the options)</td>
+					<td><code>changed</code>, <code>moves</code>, <code>row</code> (the combination&rsquo;s row or null), <code>refused</code> (null, or <code>{&quot;rule&quot;, &quot;message&quot;, &quot;text&quot;}</code> when the cascade cannot repair the change: then nothing changed); undo step <code>Configure Color = Black</code> (<code>Configure Color = Black, Length = 800 mm</code> for more)</td>
+			</tr>
+	</tbody>
+</table>
+<p>A <strong>value</strong> in <code>configure</code> and in the <code>configure</code> query is a text
+option&rsquo;s text (<code>&quot;Black&quot;</code>), or for a number option a number in mm or rad
+(as <code>set_parameter</code>&rsquo;s <code>value</code>) or a constant expression (<code>&quot;800 mm&quot;</code>);
+<code>configure</code> writes the constant (<code>'Black'</code>, <code>800 mm</code>). An expression with
+parameter references, a driven option and a parameter that is no option
+are refused.</p>
+<p>Tests: <code>core/model-tests/api/src/configurations_tests.rs</code> (<code>values</code> on
+numbers and texts with save, load, undo, renames and the CSV; the
+<code>configure</code> query on list, range and driven options; <code>configure</code>; open
+and closed tables; an old table opened and written new; the design
+note&rsquo;s rules and moves, opposite rules, an empty intersection, refusals
+of <code>set_parameter</code>, driven options and the CSV, renames and deletes,
+Check Rules), <code>expr::limits::tests</code> (snapping to the allowed values),
+<code>library::tests</code> (the designation of a combination that is no row),
+<code>core/model-tests/links/src/library_tests.rs</code> (old tables through
+<code>set_configurations</code> and library parts).</p>
+<h2 data-hextra-search-id="options-of-inserted-components">Options of inserted components<span class="hx:absolute hx:-mt-20" id="options-of-inserted-components"></span>
+    <a href="#options-of-inserted-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A part&rsquo;s rows (mitcad#1812).</strong> The <code>configure</code> query with <code>component</code>
+also gives the rows a derived part may take, for its edit panel:
+<code>rows</code> (the source&rsquo;s configuration rows&rsquo; names, in the table&rsquo;s order;
+empty for a source without rows), <code>config</code> (the part&rsquo;s own row, null
+when it takes the source&rsquo;s default) and <code>default_row</code> (that default,
+null without rows). A BUILD part changes its row with <code>build_edit</code>&rsquo;s
+<code>config</code>, another component with <code>set_component_parameters</code>&rsquo; <code>config</code>.
+It also gives <code>closed</code> (mitcad#1950): whether the source&rsquo;s table is
+closed, so that the edit panel offers an open table&rsquo;s options beside its
+rows (a part cut to length&rsquo;s L beside its stock rows) and a closed
+table&rsquo;s by its rows only, but for its <code>open</code> options (mitcad#1950), which
+the answer lists and the panel offers beside the rows.</p>
+<p>Library commands (<code>core/vcs/src/library/api.rs</code>, <a href="#library-commands">Library
+commands</a>
+):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>library_show</code>, <code>library_build_candidates</code></td>
+					<td></td>
+					<td>a component whose design has options also has <code>options</code> (as the <code>configure</code> query&rsquo;s, in its default row): a chooser per option for the pickers</td>
+			</tr>
+			<tr>
+					<td><code>library_configure</code></td>
+					<td><code>url</code> or <code>id</code>, <code>rev</code> (default the newest version), <code>component</code>, <code>config</code> (default the default row), <code>values</code> ({option: a text option&rsquo;s text, a number in mm or rad, or a constant expression})</td>
+					<td>the <code>configure</code> answer on the component&rsquo;s design with the values tried, and <code>designation</code>, <code>component</code>, <code>library</code>, <code>rev</code>: what Insert from Library and the BUILD pickers show before inserting. A value tried is not moved; one that breaks a rule is <code>refused</code>, and the later options move</td>
+			</tr>
+	</tbody>
+</table>
+<p>Tests: <code>core/model-tests/links/src/component_options_tests.rs</code> (library
+parts bound and constant, the cascade&rsquo;s moves, a bound value that breaks
+a rule, two components of one source, the parts list&rsquo;s designation, the
+<code>configure</code> query, a linked design with options) and
+<code>core/model-tests/build-frames/src/options_tests.rs</code> (a BUILD part&rsquo;s cut
+length through <code>parameters</code>).</p>
+<h2 data-hextra-search-id="configurations-and-tables">Configurations and tables<span class="hx:absolute hx:-mt-20" id="configurations-and-tables"></span>
+    <a href="#configurations-and-tables" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>The domain is the column&rsquo;s distinct non-empty cells, in the table&rsquo;s
+order (<code>values_value</code>, <code>values_text</code> and the <code>configure</code> query&rsquo;s
+<code>domain</code> list them). A text option takes a text column; a number option
+a number column of its dimension (an <code>in</code> column gives <code>0.25 in</code>, the
+cell kept exact) or a unitless one, whose numbers are in the option&rsquo;s
+unit (<code>16</code> in an option in mm is <code>16 mm</code>). Another kind is a problem
+(<code>Screws.Size is a text column, and option Length is a number</code>).</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

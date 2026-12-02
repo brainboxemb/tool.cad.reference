@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Drags an occurrence as far as its joints let it. Result: what moved and the joints' values. Its reference: model_reference {\"command\": \"drag_occurrence\"}.",
+  "examples": [
+    {
+      "cmd": "drag_occurrence",
+      "occurrence": "Arm:1",
+      "point": [
+        50,
+        0,
+        0
+      ],
+      "target": [
+        40,
+        30,
+        0
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drag_occurrence"
+    },
+    "occurrence": {
+      "description": "The occurrence: a path from the root (\"O1/O3\", \"Hinge:1/Arm:1\") or a uid or name",
+      "type": "string"
+    },
+    "point": {
+      "description": "The point dragged, on the occurrence; its origin when left out: [x, y, z] in mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "target": {
+      "description": "Where the point is dragged to: [x, y, z] in mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence",
+    "target"
+  ],
+  "title": "drag_occurrence",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

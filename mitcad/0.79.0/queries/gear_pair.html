@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>gear_pair – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Placement by picked geometry &gt; Gear Pair
+Native reference text Placement by picked geometry &gt; Gear Pair
+Query Fields Result gear_pair first, second (at placements of the two gears, or {&#34;seat&#34;: …}, below), ratio (z2 / z1, the first gear’s speed over the second’s; more than 0); optional kind (spur or helical; both without it), pressure_angle (radians, 20 degrees), modules ([min, max] mm; from 0.5 mm without it), second_series (false), min_teeth (12, at least 5), max_teeth (200), ratio_tolerance (relative, 0.02), max_profile_shift (0.5), max_helix_angle (radians, 30 degrees, at most 45), limit (20), tooth_form (cycloid, mitcad#2607: exact and helix fits only, no profile shifts, the counts the default rolling circles make; not with pressure_angle or max_profile_shift) center_distance (a), axial_offset (the second placement’s origin from the first’s along the first’s axis: the gears’ planes should overlap), warning (when the second axis points the opposite way from the first, mitcad#749: the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way, and then no other, since axial_offset is measured from the wrong end; else when axial_offset is 0.0005 mm or more: the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width), candidates: module, teeth ([z1, z2]), ratio (z2 / z1), ratio_deviation (relative: ratio / asked - 1), fit, undercut ([bool, bool]), corrected (shifts against undercut added to the fit’s own: an exact pair so is “exact, corrected”), profile_shift ([x1, x2], when either is not 0), helix_angle (with helix), first and second (the gear fields to merge into each gear’s definition: kind, module, teeth, pressure_angle (tooth_form instead for cycloidal teeth), profile_shift, helix_angle, left_handed as they apply); an error when the axes are not parallel or meet Placement by picked geometry &gt; Gear Pair The gear_pair query takes two placements (the gears’ axes) and a ratio and lists the gears that fit. The centre distance a is the axes’ distance (they must be parallel). It goes through the standard modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series 1 values 0.3 to 0.9; second_series adds ISO 54 series II) and, for each, through the tooth counts z1 from min_teeth up with z2 the whole numbers nearest z1 * ratio, within ratio_tolerance. Each candidate fits in one of three ways:" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.79.0/queries/gear_pair.html" itemprop="url" />
+
+<meta property="og:title" content="gear_pair">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Placement by picked geometry &gt; Gear Pair
+Native reference text
+    Placement by picked geometry &gt; Gear Pair
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					gear_pair
+					first, second (at placements of the two gears, or {&quot;seat&quot;: …}, below), ratio (z2 / z1, the first gear&rsquo;s speed over the second&rsquo;s; more than 0); optional kind (spur or helical; both without it), pressure_angle (radians, 20 degrees), modules ([min, max] mm; from 0.5 mm without it), second_series (false), min_teeth (12, at least 5), max_teeth (200), ratio_tolerance (relative, 0.02), max_profile_shift (0.5), max_helix_angle (radians, 30 degrees, at most 45), limit (20), tooth_form (cycloid, mitcad#2607: exact and helix fits only, no profile shifts, the counts the default rolling circles make; not with pressure_angle or max_profile_shift)
+					center_distance (a), axial_offset (the second placement&rsquo;s origin from the first&rsquo;s along the first&rsquo;s axis: the gears&rsquo; planes should overlap), warning (when the second axis points the opposite way from the first, mitcad#749: the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way, and then no other, since axial_offset is measured from the wrong end; else when axial_offset is 0.0005 mm or more: the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width), candidates: module, teeth ([z1, z2]), ratio (z2 / z1), ratio_deviation (relative: ratio / asked - 1), fit, undercut ([bool, bool]), corrected (shifts against undercut added to the fit&rsquo;s own: an exact pair so is &ldquo;exact, corrected&rdquo;), profile_shift ([x1, x2], when either is not 0), helix_angle (with helix), first and second (the gear fields to merge into each gear&rsquo;s definition: kind, module, teeth, pressure_angle (tooth_form instead for cycloidal teeth), profile_shift, helix_angle, left_handed as they apply); an error when the axes are not parallel or meet
+			
+	
+
+Placement by picked geometry &gt; Gear Pair
+    The gear_pair query takes two placements (the gears&rsquo; axes) and a
+ratio and lists the gears that fit. The centre distance a is the
+axes&rsquo; distance (they must be parallel). It goes through the standard
+modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series
+1 values 0.3 to 0.9; second_series adds ISO 54 series II) and, for
+each, through the tooth counts z1 from min_teeth up with z2 the
+whole numbers nearest z1 * ratio, within ratio_tolerance. Each
+candidate fits in one of three ways:
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.79.0/queries/gear_pair.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="gear_pair">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Placement by picked geometry &gt; Gear Pair
+Native reference text Placement by picked geometry &gt; Gear Pair
+Query Fields Result gear_pair first, second (at placements of the two gears, or {&#34;seat&#34;: …}, below), ratio (z2 / z1, the first gear’s speed over the second’s; more than 0); optional kind (spur or helical; both without it), pressure_angle (radians, 20 degrees), modules ([min, max] mm; from 0.5 mm without it), second_series (false), min_teeth (12, at least 5), max_teeth (200), ratio_tolerance (relative, 0.02), max_profile_shift (0.5), max_helix_angle (radians, 30 degrees, at most 45), limit (20), tooth_form (cycloid, mitcad#2607: exact and helix fits only, no profile shifts, the counts the default rolling circles make; not with pressure_angle or max_profile_shift) center_distance (a), axial_offset (the second placement’s origin from the first’s along the first’s axis: the gears’ planes should overlap), warning (when the second axis points the opposite way from the first, mitcad#749: the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way, and then no other, since axial_offset is measured from the wrong end; else when axial_offset is 0.0005 mm or more: the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width), candidates: module, teeth ([z1, z2]), ratio (z2 / z1), ratio_deviation (relative: ratio / asked - 1), fit, undercut ([bool, bool]), corrected (shifts against undercut added to the fit’s own: an exact pair so is “exact, corrected”), profile_shift ([x1, x2], when either is not 0), helix_angle (with helix), first and second (the gear fields to merge into each gear’s definition: kind, module, teeth, pressure_angle (tooth_form instead for cycloidal teeth), profile_shift, helix_angle, left_handed as they apply); an error when the axes are not parallel or meet Placement by picked geometry &gt; Gear Pair The gear_pair query takes two placements (the gears’ axes) and a ratio and lists the gears that fit. The centre distance a is the axes’ distance (they must be parallel). It goes through the standard modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series 1 values 0.3 to 0.9; second_series adds ISO 54 series II) and, for each, through the tooth counts z1 from min_teeth up with z2 the whole numbers nearest z1 * ratio, within ratio_tolerance. Each candidate fits in one of three ways:">
+	<meta itemprop="wordCount" content="864">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="gear_pair">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Placement by picked geometry &gt; Gear Pair
+Native reference text Placement by picked geometry &gt; Gear Pair
+Query Fields Result gear_pair first, second (at placements of the two gears, or {&#34;seat&#34;: …}, below), ratio (z2 / z1, the first gear’s speed over the second’s; more than 0); optional kind (spur or helical; both without it), pressure_angle (radians, 20 degrees), modules ([min, max] mm; from 0.5 mm without it), second_series (false), min_teeth (12, at least 5), max_teeth (200), ratio_tolerance (relative, 0.02), max_profile_shift (0.5), max_helix_angle (radians, 30 degrees, at most 45), limit (20), tooth_form (cycloid, mitcad#2607: exact and helix fits only, no profile shifts, the counts the default rolling circles make; not with pressure_angle or max_profile_shift) center_distance (a), axial_offset (the second placement’s origin from the first’s along the first’s axis: the gears’ planes should overlap), warning (when the second axis points the opposite way from the first, mitcad#749: the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way, and then no other, since axial_offset is measured from the wrong end; else when axial_offset is 0.0005 mm or more: the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width), candidates: module, teeth ([z1, z2]), ratio (z2 / z1), ratio_deviation (relative: ratio / asked - 1), fit, undercut ([bool, bool]), corrected (shifts against undercut added to the fit’s own: an exact pair so is “exact, corrected”), profile_shift ([x1, x2], when either is not 0), helix_angle (with helix), first and second (the gear fields to merge into each gear’s definition: kind, module, teeth, pressure_angle (tooth_form instead for cycloidal teeth), profile_shift, helix_angle, left_handed as they apply); an error when the axes are not parallel or meet Placement by picked geometry &gt; Gear Pair The gear_pair query takes two placements (the gears’ axes) and a ratio and lists the gears that fit. The centre distance a is the axes’ distance (they must be parallel). It goes through the standard modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series 1 values 0.3 to 0.9; second_series adds ISO 54 series II) and, for each, through the tooth counts z1 from min_teeth up with z2 the whole numbers nearest z1 * ratio, within ratio_tolerance. Each candidate fits in one of three ways:">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-commands"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-queries" aria-current="true"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>gear_pair</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.79.0/queries/gear_pair.json">Native JSON</a>
+</p>
+<p>Placement by picked geometry &gt; Gear Pair</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Placement by picked geometry &gt; Gear Pair</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>gear_pair</code></td>
+					<td><code>first</code>, <code>second</code> (<code>at</code> placements of the two gears, or <code>{&quot;seat&quot;: …}</code>, below), <code>ratio</code> (z2 / z1, the first gear&rsquo;s speed over the second&rsquo;s; more than 0); optional <code>kind</code> (<code>spur</code> or <code>helical</code>; both without it), <code>pressure_angle</code> (radians, 20 degrees), <code>modules</code> (<code>[min, max]</code> mm; from 0.5 mm without it), <code>second_series</code> (false), <code>min_teeth</code> (12, at least 5), <code>max_teeth</code> (200), <code>ratio_tolerance</code> (relative, 0.02), <code>max_profile_shift</code> (0.5), <code>max_helix_angle</code> (radians, 30 degrees, at most 45), <code>limit</code> (20), <code>tooth_form</code> (<code>cycloid</code>, mitcad#2607: exact and helix fits only, no profile shifts, the counts the default rolling circles make; not with <code>pressure_angle</code> or <code>max_profile_shift</code>)</td>
+					<td><code>center_distance</code> (<code>a</code>), <code>axial_offset</code> (the second placement&rsquo;s origin from the first&rsquo;s along the first&rsquo;s axis: the gears&rsquo; planes should overlap), <code>warning</code> (when the second axis points the opposite way from the first, mitcad#749: <code>the second axis points the opposite way from the first: the gears would be built from their placements in opposite directions; flip one, or pick its shaft nearer its other end, so that both point the same way</code>, and then no other, since <code>axial_offset</code> is measured from the wrong end; else when <code>axial_offset</code> is 0.0005 mm or more: <code>the second placement lies 5 mm along the axis from the first: put the gears in one plane so that they mesh across their face width</code>), <code>candidates</code>: <code>module</code>, <code>teeth</code> (<code>[z1, z2]</code>), <code>ratio</code> (z2 / z1), <code>ratio_deviation</code> (relative: ratio / asked - 1), <code>fit</code>, <code>undercut</code> (<code>[bool, bool]</code>), <code>corrected</code> (shifts against undercut added to the fit&rsquo;s own: an <code>exact</code> pair so is &ldquo;exact, corrected&rdquo;), <code>profile_shift</code> (<code>[x1, x2]</code>, when either is not 0), <code>helix_angle</code> (with <code>helix</code>), <code>first</code> and <code>second</code> (the gear fields to merge into each gear&rsquo;s definition: <code>kind</code>, <code>module</code>, <code>teeth</code>, <code>pressure_angle</code> (<code>tooth_form</code> instead for cycloidal teeth), <code>profile_shift</code>, <code>helix_angle</code>, <code>left_handed</code> as they apply); an error when the axes are not parallel or meet</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="placement-by-picked-geometry--gear-pair">Placement by picked geometry &gt; Gear Pair<span class="hx:absolute hx:-mt-20" id="placement-by-picked-geometry--gear-pair"></span>
+    <a href="#placement-by-picked-geometry--gear-pair" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The <code>gear_pair</code> query takes two placements (the gears&rsquo; axes) and a
+ratio and lists the gears that fit. The centre distance <code>a</code> is the
+axes&rsquo; distance (they must be parallel). It goes through the standard
+modules (ISO 54 series I from 1 mm up, and below 1 mm the DIN 780 series
+1 values 0.3 to 0.9; <code>second_series</code> adds ISO 54 series II) and, for
+each, through the tooth counts <code>z1</code> from <code>min_teeth</code> up with <code>z2</code> the
+whole numbers nearest <code>z1 * ratio</code>, within <code>ratio_tolerance</code>. Each
+candidate fits in one of three ways:</p>
+<ul>
+<li>
+<p><code>exact</code>: <code>m (z1 + z2) / 2 = a</code> (within 1e-6 mm), spur teeth;</p>
+</li>
+<li>
+<p><code>profile_shift</code>: spur teeth whose centre distance with the profile
+shifts&rsquo; working pressure angle is <code>a</code>: <code>inv(aw) = inv(alpha) + 2 tan(alpha) (x1 + x2) / (z1 + z2)</code>, <code>cos(aw) = m (z1 + z2) cos(alpha) / (2 a)</code>. A positive sum goes more to the gear with fewer teeth, a
+negative one more to the other (each gear&rsquo;s share in proportion to the
+other gear&rsquo;s teeth, or to its own when negative); each <code>x</code> within
+<code>max_profile_shift</code> and -1 to 0.8;</p>
+</li>
+<li>
+<p><code>helix</code>: helical teeth whose helix angle makes <code>a</code> exact: <code>cos(beta) = m (z1 + z2) / (2 a)</code>, beta from 5 degrees to <code>max_helix_angle</code>; the
+first gear right-handed, the second left-handed.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="placement-by-picked-geometry--belt-drive">Placement by picked geometry &gt; Belt Drive<span class="hx:absolute hx:-mt-20" id="placement-by-picked-geometry--belt-drive"></span>
+    <a href="#placement-by-picked-geometry--belt-drive" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>belt_drive</code></td>
+					<td><code>first</code>, <code>second</code> (<code>at</code> placements, or seats with their link as <code>gear_pair</code>&rsquo;s), <code>ratio</code> (z2 / z1), <code>profile</code> (<code>gt2_2mm</code>, <code>gt2_3mm</code>, <code>htd_3m</code>, <code>htd_5m</code>, <code>t5</code>, <code>xl</code>); optional <code>belt_lengths</code> (catalogue pitch lengths, mm), <code>whole_teeth</code> (false), <code>min_teeth</code> (the table above), <code>max_teeth</code> (150; at most 1000, mitcad#748: a larger one, meant as &ldquo;no limit&rdquo;, is refused with <code>max_teeth must be at most 1000 teeth, got …</code>; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes), <code>min_teeth_in_mesh</code> (6), <code>ratio_tolerance</code> (0.02), <code>belts</code> (the nearest belts per candidate, 3), <code>limit</code> (20)</td>
+					<td><code>center_distance</code> (<code>C</code>), <code>axial_offset</code>, <code>warning</code> (as <code>gear_pair</code>&rsquo;s: the axes pointing opposite ways, else <code>… put the pulleys in one plane so that they run in one belt's plane</code>), <code>catalogue</code> (<code>given</code>, <code>library</code> or <code>whole_teeth</code>), <code>candidates</code>: <code>teeth</code> (<code>[z1, z2]</code>), <code>ratio</code>, <code>ratio_deviation</code>, <code>pitch_diameters</code>, <code>belt_length</code> (the pitch length at <code>C</code>), <code>teeth_in_mesh</code> (on the smaller pulley), <code>belts</code> (<code>length</code>, <code>teeth</code>, <code>center_distance</code>, <code>travel</code>, <code>fit</code>, and for a library belt <code>library</code>, <code>name</code>, <code>width</code>; the smallest travel first), <code>travel</code> and <code>fit</code> (the first belt&rsquo;s), <code>first</code> and <code>second</code> (<code>kind</code>: <code>toothed</code>, <code>profile</code>, <code>teeth</code>); an error when the axes are not parallel</td>
+			</tr>
+			<tr>
+					<td><code>belt_check</code></td>
+					<td><code>pulleys</code> (two pulley features of one component, as built), optional <code>belt_lengths</code>, <code>whole_teeth</code> (false), <code>belts</code> (3)</td>
+					<td>the same check for a pair of pulleys already made, from their axes as built (their mount frames <code>bore</code>): <code>center_distance</code>, <code>axial_offset</code>, <code>warning</code> (as <code>belt_drive</code>&rsquo;s, the opposite axes included), <code>belt_length</code>, <code>belt_teeth</code>, <code>wrap_angles</code>, <code>teeth_in_mesh</code>, <code>catalogue</code>, <code>belts</code> with their <code>travel</code> and <code>fit</code>, <code>fit</code> (the first belt&rsquo;s); an error when the pulleys share no belt (different profiles, overlapping pitch circles) or their axes are not parallel</td>
+			</tr>
+			<tr>
+					<td><code>place_frame</code></td>
+					<td><code>at</code> (as a feature takes it)</td>
+					<td>where the placement puts a part at the timeline marker: <code>origin</code>, <code>x_axis</code>, <code>y_axis</code>, <code>axis</code> (the normal); with an <code>axis</code> form also <code>seat</code> (as <code>seat_frame</code> gives it; <code>diameter</code> null on an axis on its own); an error with the reason when a reference does not resolve</td>
+			</tr>
+	</tbody>
+</table>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

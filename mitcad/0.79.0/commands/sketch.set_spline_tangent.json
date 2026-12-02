@@ -1,0 +1,92 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.set_spline_tangent",
+    "path": "Sketch commands > Tangent handles of fit point splines",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The tangent of a fit point of a spline through fit points: its own tangent (direction and length, dC/ds in the chord length: 1 is about the speed of an automatic tangent), the tip of its handle dragged to a place (the tip is a third of the neighbouring stretch's chord along the tangent), or automatic again. The point stays; an inner point's two sides stay aligned. At an end a tangency holds, only the length changes; an end a smooth join holds is refused. The sketch query lists each fit point spline's handles. Its reference: model_reference {\"command\": \"sketch.set_spline_tangent\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.set_spline_tangent",
+          "curve": "c3",
+          "point": "p2",
+          "sketch": "F1",
+          "to": [
+            12,
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "automatic": {
+          "default": false,
+          "description": "The tangent automatic again",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "sketch.set_spline_tangent"
+        },
+        "curve": {
+          "description": "The fit point spline (c<n>)",
+          "type": "string"
+        },
+        "point": {
+          "description": "Its fit point (p<n>)",
+          "type": "string"
+        },
+        "side": {
+          "default": "after",
+          "description": "With to: the tip before the point or after it",
+          "enum": [
+            "before",
+            "after"
+          ],
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "tangent": {
+          "description": "Its own tangent [dx, dy]: dC/ds in the chord length",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "to": {
+          "description": "Where the handle's tip is dragged to: [x, y] in mm, sketch coordinates (numbers only)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "curve",
+        "point"
+      ],
+      "title": "sketch.set_spline_tangent",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Tangent handles of fit point splines",
+    "sections": [],
+    "text": "### Tangent handles of fit point splines\n\nBezier-style handles of a `fitted_spline` (mitcad#2627,\n`sketch/spline_tangents.rs`). A fit point's tangent is automatic (the\ncubic through the points chooses it, as before) or its own: the entity's\n`tangents` lists those, `[{\"point\": \"p3\", \"tangent\": [dx, dy]}]`,\neach point once (left out when empty; older designs have none and keep\ntheir shape). The value is `dC/ds` in the chord length `s` (millimetres\nalong the chords between the fit points): its direction is the curve's\nthere, its length the tangent's influence, 1 about the speed of an\nautomatic tangent. It does not depend on the sketch's size, so it stays\nas points move or the sketch scales; a copy, a pattern copy or a Move\nturned or mirrored turns it with the spline.\n\n- The solver keeps that tangent at its point. An inner point's knot is\n  doubled: the curve is C1 there (both sides aligned on the one tangent,\n  the curvature may change) and C2 elsewhere. An end takes it instead of\n  its natural (no curvature) condition, a closed spline's first point\n  instead of the periodic one. The curve still passes through every fit\n  point.\n- Constraints keep acting: at an end a `tangent` constraint holds, the\n  direction is the constraint's and only the tangent's length is kept;\n  at an end a `smooth` constraint holds, the own tangent gives way.\n- `sketch.spline` takes `tangents` (fit points only): one entry per\n  point, `[dx, dy]` or `null` for an automatic one (Fit Point Spline\n  sends the drags made while placing points).\n- The `sketch` query adds `handles` to each solved fit point spline, one\n  per fit point in its order: `point`, `at`, `tangent` (the solved\n  `dC/ds`, own or automatic), `own`, `before` and `after` (the tips:\n  the point minus or plus a third of the neighbouring stretch's chord\n  times the tangent, its Bezier control point; an open spline's start\n  has no `before`, its end no `after`) and `drag`: `free`, `length`\n  (a tangent constraint holds the direction) or `held` (a smooth\n  constraint holds the end).\n- An equation curve (mitcad#2237, mitcad#2741) is a `fitted_spline` its\n  formulas shape: the query lists no `handles` for it, and\n  `sketch.set_spline_tangent` refuses an own tangent on it (\"an equation\n  curve follows its formulas and has\n  no tangent handles: change its formulas\"); `sketch.edit_equation_curve`\n  changes it.\n\n`sketch.set_spline_tangent`: `sketch`, `curve` (a `fitted_spline`),\n`point` (one of its fit points) and one of `tangent` [dx, dy] (its own\ntangent), `to` [x, y] with `side` (`after`, the default, or `before`:\nthat tip dragged to the place; the tangent is three times the tip's\noffset over that side's chord, negated before the point) or `automatic`:\ntrue (automatic again). One undo step, `Change Spline Tangent in\n<sketch>`; the application's handle drag sends one per step and merges\nthem into one. The point stays. Where a tangent constraint holds the\nend, only the length along its direction counts (a tip dragged back over\nthe point is refused). Refused, with the reason in words: another\ncurve, a projected spline or one a derived offset computes, a point\nthat is no fit point of it, a side without a tip, a tangent of no\nlength, and an end a smooth constraint holds.\n\n```json\n{\"cmd\": \"sketch.set_spline_tangent\", \"sketch\": \"F1\", \"curve\": \"c1\", \"point\": \"p3\", \"to\": [10, 20]}\n```\n\nConverting the sketch to a 3D sketch keeps an own tangent at an open\nspline's start or end as a `free` end with that tangent; 3D sketch\nsplines have tangents at their ends only, so inner fit points' own\ntangents become automatic there.\n\n",
+    "truncated": false
+  }
+]
