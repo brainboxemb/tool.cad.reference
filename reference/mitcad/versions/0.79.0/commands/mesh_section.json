@@ -1,0 +1,78 @@
+[
+  {
+    "brief": false,
+    "command": "mesh_section",
+    "path": "Mesh tools for reverse engineering > Mesh sections into sketches",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "A mesh body's section by a sketch's plane as the sketch's lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {\"command\": \"mesh_section\"}.",
+      "examples": [
+        {
+          "body": "F2.b0",
+          "cmd": "mesh_section",
+          "count": 3,
+          "plane": "F4",
+          "spacing": 2
+        },
+        {
+          "body": "F2.b0",
+          "cmd": "mesh_section",
+          "sketch": "F5"
+        }
+      ],
+      "properties": {
+        "body": {
+          "description": "The mesh body (F2.b0)",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "mesh_section"
+        },
+        "count": {
+          "description": "Sections in all (default 1)",
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "plane": {
+          "description": "Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane \"F4\" or a planar face {\"face\", \"body\"}",
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "sketch": {
+          "description": "Into this sketch; or plane",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "spacing": {
+          "description": "mm between neighbouring sections along the first sketch's normal (not 0 with count above 1)",
+          "type": "number"
+        },
+        "tolerance": {
+          "description": "How far a curve may lie from the section's points, mm (more than 0, at most 10; default 0.05)",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cmd",
+        "body"
+      ],
+      "title": "mesh_section",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "sketch or plane, one of the two.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Mesh sections into sketches",
+    "sections": [],
+    "text": "### Mesh sections into sketches\n\n`mesh_section` (`core/model/src/document/mesh_sections.rs`) cuts a mesh\nbody by a sketch's plane and puts the section into the sketch as its own\nlines, arcs and circles; with `count` it makes a series of parallel\nsections, a sketch each:\n\n```json\n{\"cmd\": \"mesh_section\", \"body\": \"F2.b0\", \"plane\": \"F4\", \"tolerance\": 0.05, \"count\": 3, \"spacing\": 2}\n{\"cmd\": \"mesh_section\", \"body\": \"F2.b0\", \"sketch\": \"F5\"}\n```\n\n- `sketch`: the first section goes into it (its plane, in its frame); or\n  `plane` (as `sketch.create` names one: `xy`, a construction plane\n  `\"F4\"`, `{\"face\": …, \"body\": …}`): a new sketch on it in the active\n  component. One of the two.\n- `tolerance` (mm, more than 0 and at most 10; 0.05 by default): how far a\n  curve may lie from the section's points. `count` (1 to 200; 1 by\n  default) sections in all; `spacing` (mm, not 0) between neighbours along\n  the first sketch's normal. The further sketches lie on XY of the first\n  one's component in a frame of their own moved along the normal (they do\n  not follow the first one's plane); a plane of the series that misses the\n  mesh makes no sketch (`missed`).\n- The cut: each triangle the plane crosses gives a segment between the two\n  edges it crosses; segments that share an edge join into polylines,\n  closed ones counter-clockwise. A vertex lying in the plane counts as\n  just above it.\n- The fit: a closed polyline of 8 or more points within the tolerance of\n  one circle is that circle. Otherwise it is cut into runs from its\n  sharpest corner on, each as long as a straight line between its ends or\n  an arc through its ends (its centre on their bisector, fitted to the\n  points between) stays within the tolerance of every point; an arc is\n  taken where it runs half as far again as the line and bulges at least\n  half the tolerance from its chord. A closed polyline's last and first\n  curves are one where they are the same line or arc.\n- The curves are the sketch's own (not linked to the mesh; they stay when\n  it changes, as an inserted drawing's do), neighbouring curves sharing\n  their end points. One undo step for all (`Mesh Section`, `Mesh\n  Sections`); a failure takes back what was made. Refused: a body that is\n  no mesh body (`Mesh Section cuts mesh bodies …`; a sketch's Intersect\n  cuts solids and surfaces), a mesh body after the sketch or in another\n  component, a first plane that does not cut the mesh.\n- Result: `sketches` (uids, the first first), `names`, `curves`, `lines`,\n  `arcs`, `circles`, `missed`.\n\n\n### Feature definitions > Mesh bodies in surface operations\n\nThe geometry facade refuses faces without surfaces too\n(`detail::require_surfaces`: booleans, unions, fillets, chamfers, face\noperations, splits, removed material and joins of near copies, for every\nother caller such as the importers): `join: a mesh body (faces without\nsurfaces) cannot be used; the operation works on solid and surface\nbodies`. A tool's contacts take a mesh body as apart, a mesh face's\n`face_geometry` is `mesh` (not planar), and a sketch's section of a mesh\nface is an error (`mesh_section` cuts a mesh body into sketches instead:\n[Mesh tools for reverse engineering](#mesh-tools-for-reverse-engineering)).\n",
+    "truncated": false
+  }
+]

@@ -1,5 +1,21 @@
 # Mitcad reference
 
+## 0.79.0
+
+Native headless MCP reference captured from released runtime v0.3.10 (upstream [d32d956e](https://github.com/mitcad/Mitcad/tree/d32d956e13ca9d1210e384ea6d89c56c5a747bff)). Two independent read-only sessions returned equal data; see [capture provenance](versions/0.79.0/SOURCE.json) and [capture run 46869431852](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46869431852).
+
+| Native category | Count |
+| --- | ---: |
+| Model commands | 389 |
+| Model commands with native schema | 387 |
+| Queries | 214 |
+| Feature types | 132 |
+| MCP transport tools | 11 |
+
+Seven native lookup gaps (five queries, two feature types) remain recorded in the provenance. The generated adjacent-version comparison against 0.77.0 compares exact native metadata, not runtime compatibility.
+
+Reproduce into a fresh output directory using the [candidate procedure](../../docs/capture.md) with `--backend mitcad --version 0.79.0 --runtime-release v0.3.10 --upstream-commit d32d956e13ca9d1210e384ea6d89c56c5a747bff`.
+
 ## 0.77.0
 
 Native headless MCP reference captured from released runtime v0.3.9 (upstream [92951130](https://github.com/mitcad/Mitcad/tree/929511303975fca2ebf5e2c23c62d466b876a35a)). Two independent read-only sessions returned equal data; see [capture provenance](versions/0.77.0/SOURCE.json) and [capture run 46390623687](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46390623687).

@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "CAM: the values of a milling operation's empty fields",
+    "permitted": true,
+    "purpose": "Gives the values a new or edited milling operation takes for its empty fields, such as its heights, bottom, step down, feeds and stepover, with where each comes from, without changing the design.",
+    "query": "cam_operation_auto",
+    "section": "CAM: the values of a milling operation's empty fields",
+    "sections": [],
+    "text": "CAM: the values of a milling operation's empty fields\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_operation_auto` | `setup` (id or name), `operation` (the id of the operation edited; a new one when left out), `changes` (the fields of `cam_operation_add`'s `operation`, a new one's with `kind` and `tool`; of `cam_operation_edit` for an edited one) | `values`: `{field: entry}` for the fields that can be worked out now |\n\n## CAM: the Auto Bottom of an operation before it is kept\n\nThe `cam_auto_bottom` query gives the depth a milling Contour or Drill\ncuts to with its Bottom left empty, as Generate, the toolpath preview and\nthe post resolve it (see \"Automatic bottom for milling Contour and Drill\"\nin the CAM section), for an operation that is not added or changed yet:\nthe operation panels show the same depth in the empty Bottom field, read\nwith `cam_operation_auto` (mitcad#2813, below). Nothing is changed.\n\n## CAM: the values of a milling operation's empty fields\n\nThe query `cam_operation_auto` gives the values a milling operation takes\nfor its empty fields, before anything is generated; the operation panels\nshow them as their Auto values. They are worked out by the code the\ntoolpath is computed with, so Generate, the toolpath preview and the\npost cut with them. The design is unchanged.\n\n```json\n{\"query\": \"cam_operation_auto\", \"setup\": 1,\n \"changes\": {\"kind\": {\"type\": \"pocket\"}, \"tool\": 1,\n             \"inputs\": [{\"kind\": \"face\", \"body\": \"F1.b0\", \"face\": \"F2:bottom\"}]}}\n```\n\nAn entry is `{value, source}` in millimetres (work Z for the heights and\ndepths, millimetres per minute for the feeds, rpm for the spindle speed);\n`source` is `set` for a value the operation sets. The fields and the\nsources of their empty values:\n",
+    "truncated": false
+  }
+]
