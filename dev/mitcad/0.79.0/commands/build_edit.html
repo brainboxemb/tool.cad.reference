@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>build_edit – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON BUILD: profile assemblies &gt; Commands
+Schema-only JSON Native command JSON Schema Edits a placed part. Result: changed (offset, from, rotate, flip, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model_reference {“section”: “BUILD: profile assemblies”} (its Commands and Placement). Its reference: model_reference {“command”: “build_edit”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/commands/build_edit.html" itemprop="url" />
+
+<meta property="og:title" content="build_edit">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+BUILD: profile assemblies &gt; Commands
+Schema-only JSON
+
+Native command JSON Schema
+    Edits a placed part. Result: changed (offset, from, rotate, flip, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model_reference {&ldquo;section&rdquo;: &ldquo;BUILD: profile assemblies&rdquo;} (its Commands and Placement). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;build_edit&rdquo;}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/commands/build_edit.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="build_edit">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON BUILD: profile assemblies &gt; Commands
+Schema-only JSON Native command JSON Schema Edits a placed part. Result: changed (offset, from, rotate, flip, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model_reference {“section”: “BUILD: profile assemblies”} (its Commands and Placement). Its reference: model_reference {“command”: “build_edit”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+	<meta itemprop="wordCount" content="10597">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="build_edit">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON BUILD: profile assemblies &gt; Commands
+Schema-only JSON Native command JSON Schema Edits a placed part. Result: changed (offset, from, rotate, flip, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model_reference {“section”: “BUILD: profile assemblies”} (its Commands and Placement). Its reference: model_reference {“command”: “build_edit”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-commands" aria-current="true"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-queries"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>build_edit</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.79.0/commands/build_edit.json">Native JSON</a>
+</p>
+<p>BUILD: profile assemblies &gt; Commands</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.79.0/schemas/build_edit.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Edits a placed part. Result: changed (offset, from, rotate, flip, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model_reference {&ldquo;section&rdquo;: &ldquo;BUILD: profile assemblies&rdquo;} (its Commands and Placement). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;build_edit&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;build_edit&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>component</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The part&rsquo;s component (uid or name)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>along</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A member along an edge: its edge, face and offsets; along a sketch line also its align</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Its place again: offset, from (a, b, middle, gap), point (a member by two points: its start), across (in parallel: middle, slot)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>config</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its configuration row</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>cuts</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>refit: its joinery cut anew from where the members are</td>
+					<td>enum: <code>[&quot;refit&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>ends</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Its end cuts: {&ldquo;a&rdquo;: {&ldquo;angle&rdquo;, &ldquo;tilt&rdquo;}, &ldquo;b&rdquo;: &hellip;}; null squares an end, left out keeps it</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>flip</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Which end meets</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The timber frame it is in, laid out again with these fields</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>grade</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>Its own grade; null clears it</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>grain</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>A panel&rsquo;s grain: along its width or height; null: along its longer side (mitcad#2604)</td>
+					<td>enum: <code>[&quot;width&quot;, &quot;height&quot;, null]</code></td>
+			</tr>
+			<tr>
+					<td><code>joint</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>On its own: the condition of the joint an end of a profile along a sketch line is in, kept with the joint (the build_end_meets query reports it); the reference&rsquo;s Joint conditions</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>length</code></td>
+					<td><code>number | string | object</code></td>
+					<td>No</td>
+					<td>Its length: a value detaches, a bind binds: a value, or {&ldquo;bind&rdquo;: {&ldquo;occurrence&rdquo;, &ldquo;geometry&rdquo;}, &ldquo;mode&rdquo;: &ldquo;face&rdquo;/&ldquo;centre&rdquo;/&ldquo;through&rdquo;, &ldquo;add&rdquo;}, or to a picked face {&ldquo;mode&rdquo;: &ldquo;to_face&rdquo;, &ldquo;face&rdquo;: {&ldquo;occurrence&rdquo;, &ldquo;geometry&rdquo;}, &ldquo;offset&rdquo;}, or in parallel the target&rsquo;s {&ldquo;match&rdquo;: &ldquo;target&rdquo;}</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>lie</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A member by two points: its lie again</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>limits</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A part that slides on another (a carriage on its rail): its travel limits again, both sent (each null for its default)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>machining</code></td>
+					<td><code>array</code> of (<code>object</code>)</td>
+					<td>No</td>
+					<td>The part&rsquo;s own end machining, replacing the whole list ([] takes it away): [{&ldquo;end&rdquo;: &ldquo;a&rdquo;/&ldquo;b&rdquo;, &ldquo;hole&rdquo;: {&ldquo;diameter&rdquo;, &ldquo;depth&rdquo;, &ldquo;thread&rdquo;}}]</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Other source parameters by name: values or expressions</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>rotate</code></td>
+					<td><code>number | string</code></td>
+					<td>No</td>
+					<td>Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>shared_mitre</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint&rsquo;s condition mitre</td>
+					<td>enum: <code>[&quot;a&quot;, &quot;b&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>spacing</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The spacing set it is in: its fields changed</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>tilt</code></td>
+					<td><code>number | string</code></td>
+					<td>No</td>
+					<td>A part on a side: its tilt again; 0 squares it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>to</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A member by two points: its end again</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>across</code> — <code>string</code>: enum: <code>[&quot;middle&quot;, &quot;slot&quot;]</code></li>
+<li><code>from</code> — <code>string</code>: enum: <code>[&quot;a&quot;, &quot;b&quot;, &quot;middle&quot;, &quot;gap&quot;]</code></li>
+<li><code>offset</code> — <code>number \| string</code>: The offset: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</li>
+<li><code>point</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-joint">Structure: <code>joint</code><span class="hx:absolute hx:-mt-20" id="structure-joint"></span>
+    <a href="#structure-joint" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>condition</code> — <code>string</code> (required in this object): An L: mitre, butt or square; a T: near_side, far_side or square; enum: <code>[&quot;mitre&quot;, &quot;butt&quot;, &quot;square&quot;, &quot;near_side&quot;, &quot;far_side&quot;]</code></li>
+<li><code>end</code> — <code>string</code> (required in this object): enum: <code>[&quot;a&quot;, &quot;b&quot;]</code></li>
+<li><code>through</code> — <code>string</code>: A butt: the profile that runs through (this one or the other); left out, the one that does now, else the one placed first</li>
+</ul>
+<h3 data-hextra-search-id="structure-limits">Structure: <code>limits</code><span class="hx:absolute hx:-mt-20" id="structure-limits"></span>
+    <a href="#structure-limits" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>max</code> — <code>number \| string</code>: Max: the farthest, from end A; null or left out: flush with end B, following the rail&rsquo;s length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</li>
+<li><code>min</code> — <code>number \| string</code>: Min: where its frame may slide to nearest the rail&rsquo;s end A, from end A; null or left out: flush with end A: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&ldquo;40 mm&rdquo;, &ldquo;w / 2&rdquo;, &ldquo;90 deg&rdquo;)</li>
+</ul>
+<h3 data-hextra-search-id="structure-machining">Structure: <code>machining</code><span class="hx:absolute hx:-mt-20" id="structure-machining"></span>
+    <a href="#structure-machining" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;from&#34;</span>: <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">100</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_edit&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C2&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_edit&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C2&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ends&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;a&#34;</span>: <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#ae81ff">600</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Edits a placed part. Result: changed (offset, from, rotate, flip, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model_reference {\&#34;section\&#34;: \&#34;BUILD: profile assemblies\&#34;} (its Commands and Placement). Its reference: model_reference {\&#34;command\&#34;: \&#34;build_edit\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;from&#34;</span>: <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">100</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_edit&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C2&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_edit&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C2&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;ends&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;a&#34;</span>: <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#ae81ff">600</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;along&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A member along an edge: its edge, face and offsets; along a sketch line also its align&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its place again: offset, from (a, b, middle, gap), point (a member by two points: its start), across (in parallel: middle, slot)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;across&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;middle&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;slot&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;from&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;b&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;middle&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;gap&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The offset: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;point&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;build_edit&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The part&#39;s component (uid or name)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;config&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its configuration row&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cuts&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;refit: its joinery cut anew from where the members are&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;refit&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;ends&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its end cuts: {\&#34;a\&#34;: {\&#34;angle\&#34;, \&#34;tilt\&#34;}, \&#34;b\&#34;: ...}; null squares an end, left out keeps it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;flip&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Which end meets&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The timber frame it is in, laid out again with these fields&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;grade&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its own grade; null clears it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;grain&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A panel&#39;s grain: along its width or height; null: along its longer side (mitcad#2604)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;width&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;height&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;joint&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On its own: the condition of the joint an end of a profile along a sketch line is in, kept with the joint (the build_end_meets query reports it); the reference&#39;s Joint conditions&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;condition&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An L: mitre, butt or square; a T: near_side, far_side or square&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;mitre&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;butt&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;square&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;near_side&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;far_side&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;end&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;b&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;through&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A butt: the profile that runs through (this one or the other); left out, the one that does now, else the one placed first&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;end&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;condition&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;length&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its length: a value detaches, a bind binds: a value, or {\&#34;bind\&#34;: {\&#34;occurrence\&#34;, \&#34;geometry\&#34;}, \&#34;mode\&#34;: \&#34;face\&#34;/\&#34;centre\&#34;/\&#34;through\&#34;, \&#34;add\&#34;}, or to a picked face {\&#34;mode\&#34;: \&#34;to_face\&#34;, \&#34;face\&#34;: {\&#34;occurrence\&#34;, \&#34;geometry\&#34;}, \&#34;offset\&#34;}, or in parallel the target&#39;s {\&#34;match\&#34;: \&#34;target\&#34;}&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;lie&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A member by two points: its lie again&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;limits&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A part that slides on another (a carriage on its rail): its travel limits again, both sent (each null for its default)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;max&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Max: the farthest, from end A; null or left out: flush with end B, following the rail&#39;s length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;min&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Min: where its frame may slide to nearest the rail&#39;s end A, from end A; null or left out: flush with end A: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;machining&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The part&#39;s own end machining, replacing the whole list ([] takes it away): [{\&#34;end\&#34;: \&#34;a\&#34;/\&#34;b\&#34;, \&#34;hole\&#34;: {\&#34;diameter\&#34;, \&#34;depth\&#34;, \&#34;thread\&#34;}}]&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Other source parameters by name: values or expressions&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;rotate&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;shared_mitre&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint&#39;s condition mitre&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;b&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;spacing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The spacing set it is in: its fields changed&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tilt&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A part on a side: its tilt again; 0 squares it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&#34;40 mm\&#34;, \&#34;w / 2\&#34;, \&#34;90 deg\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;to&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A member by two points: its end again&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;component&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;build_edit&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP refuses the forms that read a library: with frame (a timber frame laid out again) or with spacing.fastener.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>BUILD: profile assemblies &gt; Commands</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>build_edit</code></td>
+					<td><code>component</code>, and any of <code>at.offset</code>, <code>at.from</code> (on a side or a rail, mitcad#417: <code>a</code>, <code>b</code> or <code>middle</code>, on a side <code>gap</code>, mitcad#1401; an offset alone is from the part&rsquo;s reference, a <code>from</code> alone keeps the part where it is and recomputes its offset; on a plane or a face, mitcad#2046: <code>at.offset</code> is off it along its normal as <code>build_place</code> takes it, a bound length&rsquo;s ray moving with it, and a <code>from</code> is refused), <code>rotate</code> (quarter turns on a side or an end, any angle on a plane or a face), <code>flip</code> (true or false: which end meets), <code>length</code> (a value detaches, a <code>bind</code> binds), <code>ends</code> (<code>{&quot;a&quot;: {&quot;angle&quot;, &quot;tilt&quot;}, &quot;b&quot;: ...}</code>; null squares an end; the length stays the long point, mitcad#443), <code>tilt</code> (a part on a side, mitcad#444: its tilt again, its ends recut; 0 squares it), <code>config</code>, <code>parameters</code>, <code>machining</code> (<code>[{&quot;end&quot;: &quot;a&quot;/&quot;b&quot;, &quot;hole&quot;: {&quot;diameter&quot;, &quot;depth&quot;, &quot;thread&quot;}}]</code>: the part&rsquo;s own end machining, not a connector&rsquo;s; it replaces the whole list, an empty list takes it away), <code>shared_mitre</code> (<code>a</code> or <code>b</code>, on its own: the shared miter with the end this end meets, mitcad#1940, <em>Ends that meet</em>), <code>limits</code> (a part that slides on another, mitcad#2088: its travel limits again, as <code>build_place</code> takes them, each left out or null for its default; an offset outside the limits is refused), <code>joint</code> (<code>{&quot;end&quot;, &quot;condition&quot;, &quot;through&quot;}</code>, on its own: the condition of the joint an end of a profile along a sketch line is in, mitcad#2200, <em>Joint conditions</em>), <code>grain</code> (a panel&rsquo;s: <code>width</code>, <code>height</code> or null, mitcad#2604, commands.md <em>Panels in the cut list and wood grain</em>)</td>
+					<td><code>changed</code> (<code>offset</code>, <code>from</code>, <code>rotate</code>, <code>flip</code>, <code>detached</code>, <code>length</code>, <code>bound</code>, <code>tilt</code>, <code>ends</code>, <code>config</code>, <code>parameters</code>, <code>machining</code>, <code>limits</code>, <code>grain</code>; a shared miter: <code>ends</code>, <code>length</code>, <code>moved</code>; a joint&rsquo;s condition: <code>joint</code>, <code>along</code>, <code>ends</code>); undo step <code>Edit &lt;name&gt;</code>, a shared miter&rsquo;s <code>Shared miter of &lt;name&gt; and &lt;name&gt;</code>, a joint&rsquo;s <code>Joint of &lt;name&gt; and &lt;name&gt;: &lt;condition&gt;</code>; a part&rsquo;s automatic name follows its new designation in the same step (mitcad#2030, <em>BUILD: a part&rsquo;s automatic name</em>)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="convert-to-features">Convert to Features<span class="hx:absolute hx:-mt-20" id="convert-to-features"></span>
+    <a href="#convert-to-features" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>What is lost.</strong> The component no longer follows its library: its BUILD
+record and its library record go, so library updates and configuration
+rows no longer change it, and the BUILD tools that need a member (spacing,
+fitting fasteners by section, Timber Frame membership, <code>build_edit</code>) no
+longer treat it as one; it is listed with the other parts. What its lists
+showed is kept as properties of the component in the <code>Library</code> set
+(source <code>library</code>): <code>Designation</code>, <code>Supplier</code>, <code>Part number</code>, <code>Material</code>,
+<code>Grade</code> (a member&rsquo;s), <code>Section</code> (<code>45 x 95 mm</code>) and <code>Length</code>; the parts
+list reads a stored <code>Designation</code> and <code>Supplier</code> for a component that is
+no library part. The cut list keeps its row as it was listed (the
+component&rsquo;s <code>listed</code>, saved with it: its row for itself, the section&rsquo;s
+area and its source&rsquo;s stock), counted with the part&rsquo;s quantity, and cuts
+its stock as before. A source no derived part uses any more goes with the
+last one.</p>
+<h2 data-hextra-search-id="build-a-parts-automatic-name">BUILD: a part&rsquo;s automatic name<span class="hx:absolute hx:-mt-20" id="build-a-parts-automatic-name"></span>
+    <a href="#build-a-parts-automatic-name" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A placed BUILD part is named after its designation (<code>Profile 30x30 B8 L=1000</code>, the library&rsquo;s pattern with the part&rsquo;s values; a second part of
+the same designation <code>… L=1000 (1)</code>, as a free component name). The name
+follows the designation while it is automatic:</p>
+<ul>
+<li><strong>When:</strong> every command whose step changes what a part&rsquo;s designation is
+made of: a typed length (<code>build_edit</code>&rsquo;s <code>length</code>, Derived Component&rsquo;s
+Length, Press Pull&rsquo;s Edit Instead on its free end), a bound length that
+follows its face (the face&rsquo;s part edited), an along-edge member&rsquo;s edge or
+offsets (or the face it lies on moving), a length formula&rsquo;s parameters
+(<code>set_parameter</code>), a row or the options (<code>build_edit</code>&rsquo;s <code>config</code>,
+<code>parameters</code>). The part takes the new designation, made unique among the
+components (when two parts trade designations in one step, each takes
+the plain name the other leaves).</li>
+</ul>
+<p><strong>Press Pull on a part&rsquo;s end.</strong> The <code>face_run</code> query (<em>Press Pull
+continued</em>) gives a cut-to-length BUILD part&rsquo;s free end a <code>feature_end</code>:
+<code>{&quot;uid&quot;: &lt;its derived_part&gt;, &quot;name&quot;: &lt;the component's name&gt;, &quot;type&quot;: &quot;derived_part&quot;, &quot;input&quot;: &quot;length&quot;}</code>. The free end is the one its length
+moves: not the end it is placed from (its joint&rsquo;s own frame, <code>end_b</code> for a
+flipped part, else <code>end_a</code>), and neither end while its length is bound (to
+a face, or along an edge). Press Pull then offers <strong>Edit <!-- raw HTML omitted --> Instead</strong>,
+which opens Derived Component at its Length; OK sends <code>build_edit</code> with
+<code>length</code>, so the cut length, the cut list and the name follow.</p>
+<h2 data-hextra-search-id="build-drags-and-travel-limits">BUILD: drags and travel limits<span class="hx:absolute hx:-mt-20" id="build-drags-and-travel-limits"></span>
+    <a href="#build-drags-and-travel-limits" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Drags leave placed parts at their Offset.</strong> The joint BUILD places a
+part with (on a side, an end, a plane or a face; a connector&rsquo;s and its
+fasteners&rsquo;) keeps its driven values under a drag: its Offset, From and
+Rotate change only through Placement (<code>build_edit</code>).</p>
+<p><strong>Travel limits for a carriage.</strong> A part placed by its <code>linear.mate</code> (a
+carriage on its rail, a slider in a slot) whose joint slides along a part
+cut to length gets <code>limits</code> on its slide (<code>limits.tx</code>). A part whose slide
+is along its target frame&rsquo;s z (a bearing on a shaft: a slider along z, or
+a cylindrical joint) gets them the same way on that slide (<code>limits.tz</code>,
+from the shaft&rsquo;s end A along the shaft, mitcad#2317):</p>
+<ul>
+<li>
+<p><code>build_place</code>&rsquo;s and <code>build_edit</code>&rsquo;s <code>limits</code> (<code>{&quot;min&quot;, &quot;max&quot;}</code>, lengths
+from end A to the part&rsquo;s frame, each left out or null for its default)
+set them; <code>limits</code> for a part that does not slide on another is refused
+(<code>… does not slide along another part: it has no travel limits</code>), Min
+greater than Max too;</p>
+</li>
+<li>
+<p>a placement offset outside them is refused in words (<code>the offset puts Carriage beyond its travel on Rail: it goes between Min and Max of its travel limits</code>); a click past them puts the part at the nearer one; a
+<code>build_edit</code> of the limits that leaves the part outside them is refused;</p>
+</li>
+<li>
+<p>a turn (<code>build_edit</code>&rsquo;s <code>rotate</code>) takes the new reach&rsquo;s default for each
+limit that was its default.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="build-profiles-in-parallel">BUILD: profiles in parallel<span class="hx:absolute hx:-mt-20" id="build-profiles-in-parallel"></span>
+    <a href="#build-profiles-in-parallel" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Editing.</strong> <code>build_edit</code> of such a part takes <code>at.offset</code>, <code>at.from</code> (a
+new From alone keeps it where it is), <code>at.across</code> (<code>middle</code>, <code>slot</code>),
+<code>rotate</code> (quarter turns), <code>length</code> (a value, or <code>{&quot;match&quot;: &quot;target&quot;}</code>),
+<code>config</code> and <code>parameters</code>: the part is placed anew on the same side with
+what changed (its joint and its derived part edited), in one undo step
+(<code>Edit &lt;name&gt;</code>; <code>changed</code> lists <code>offset</code>, <code>from</code>, <code>across</code>, <code>rotate</code>,
+<code>length</code>, <code>config</code>, <code>parameters</code>). <code>flip</code>, <code>tilt</code>, <code>to</code>, <code>lie</code>,
+<code>at.point</code> and a bound length are refused; <code>ends</code>, <code>machining</code>, <code>cuts</code>,
+<code>grade</code> and <code>limits</code> go in a <code>build_edit</code> of their own (as for any part).
+<code>at.across</code> and <code>{&quot;match&quot;: &quot;target&quot;}</code> on a part that is not placed in
+parallel are refused.</p>
+<p>Code: <code>core/model-build/src/parallel.rs</code> (<code>plan_parallel</code>,
+<code>contact_override</code>, <code>parallel_of</code>, <code>ParallelCrateOps::edit_parallel</code>),
+<code>place.rs</code> (<code>PlaceKind::Parallel</code>, <code>LengthInput::Match</code>), the record&rsquo;s
+<code>parallel</code> in <code>core/model/src/build/mod.rs</code>, <code>core/model-api/src/build.rs</code>
+(the preview&rsquo;s <code>parallel</code>, <code>build_parts</code>&rsquo; <code>parallel</code>). Tests:
+<code>core/model-tests/build-frames/src/parallel_tests.rs</code> (a 20 x 40 on a
+400 mm 20 x 20 crossmember: matched and typed lengths, the three
+references, above, below and beside, Rotate, a side with two slots
+centred and on a slot, the target moved, turned and longer, a reopened
+file, <code>build_edit</code>, refusals, side and end placements as before). The
+application: app/COMMANDS.md, BUILD, <em>Parallel</em>.</p>
+<h2 data-hextra-search-id="build-carriages-that-move-together">BUILD: carriages that move together<span class="hx:absolute hx:-mt-20" id="build-carriages-that-move-together"></span>
+    <a href="#build-carriages-that-move-together" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong>Stored offset.</strong> The follower&rsquo;s offset (its joint&rsquo;s <code>position</code>,
+BUILD&rsquo;s Placement Offset) is rewritten from where it is after each
+command (in that command&rsquo;s undo step), so <code>build_parts</code> and Placement
+show where it is: a Rigid joint at offset 0 that moves it onto the
+other carriage gives it that carriage&rsquo;s offset. A bearing on a shaft
+(its slide along the shaft frame&rsquo;s z) has no <code>from</code> recorded; its
+offset is from end A, in <code>build_parts</code> as in <code>build_edit</code>; it has
+travel limits along the shaft as a carriage has along its rail
+(<em>BUILD: drags and travel limits</em>, mitcad#2317).</p>
+</li>
+<li>
+<p><strong>Moves.</strong> An edit that changes the offset of one carriage of such a
+set (<code>build_edit</code>&rsquo;s <code>at</code>, a drag, <code>drive_joint</code>, a parameter) moves the
+others with it: their offsets become where the joints put them with
+that carriage at its new offset, solved from where the occurrences
+are. An offset that would take another carriage beyond its travel
+limits is refused: <code>the offset puts Carriage 15:2 beyond its travel: it moves with Carriage 15:1</code>. A drag of either carriage moves both and
+stops both where the first of them reaches a limit. An edit that
+changes the offsets of two carriages of one set is taken as it is.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="panels-in-the-cut-list-and-wood-grain">Panels in the cut list and wood grain<span class="hx:absolute hx:-mt-20" id="panels-in-the-cut-list-and-wood-grain"></span>
+    <a href="#panels-in-the-cut-list-and-wood-grain" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Field of a <code>sheets</code> row</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code></td>
+					<td>as a cut row&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>width</code>, <code>height</code>, <code>thickness</code></td>
+					<td>mm: the panel&rsquo;s box along its design&rsquo;s x, y and z, so its size as cut, the parts in its joints included (a panel grown into a dado or with a tongue, <a href="#panel-joints">Panel joints</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>grain</code></td>
+					<td><code>width</code> or <code>height</code>: which way the grain runs; the part&rsquo;s own (<code>build_edit</code>&rsquo;s <code>grain</code>), else along its longer side (its width on a tie)</td>
+			</tr>
+			<tr>
+					<td><code>grain_set</code></td>
+					<td>whether the grain is the part&rsquo;s own</td>
+			</tr>
+			<tr>
+					<td><code>material</code></td>
+					<td><code>{species, product}</code> of its source&rsquo;s material</td>
+			</tr>
+			<tr>
+					<td><code>machining</code></td>
+					<td>its joinery as the cut rows&rsquo; machining: <code>{kind, size, with, depth}</code> of the dados, rabbets and grooves cut into it and a tongue&rsquo;s shoulders (<code>tongue</code>)</td>
+			</tr>
+			<tr>
+					<td><code>quantity</code>, <code>components</code></td>
+					<td>as a cut row&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>area</code></td>
+					<td>m², width × height over the quantity</td>
+			</tr>
+			<tr>
+					<td><code>volume</code></td>
+					<td>m³, width × height × thickness over the quantity</td>
+			</tr>
+			<tr>
+					<td><code>board_feet</code></td>
+					<td>the volume in board feet (144 cubic inches each, 423.776 per m³)</td>
+			</tr>
+			<tr>
+					<td><code>mass</code></td>
+					<td>each, kg: the material&rsquo;s density × its volume; null without a density</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Grain.</strong> <code>build_edit</code> takes <code>grain</code> for a panel: <code>&quot;width&quot;</code> (along its
+design&rsquo;s x) or <code>&quot;height&quot;</code> (y), kept in its component&rsquo;s BUILD record;
+<code>null</code> (or an empty text) takes it back to along its longer side. Another
+direction is refused (&ldquo;the grain runs along the panel&rsquo;s width or
+height&rdquo;), and so is a part that is no panel (&ldquo;only a panel has a grain
+to set&rdquo;). <code>build_parts</code> gives each part <code>grain</code>: <code>{along, set}</code> for a
+panel, null for other parts. A timber member&rsquo;s grain runs along its
+length.</p>
+<h2 data-hextra-search-id="options-of-inserted-components">Options of inserted components<span class="hx:absolute hx:-mt-20" id="options-of-inserted-components"></span>
+    <a href="#options-of-inserted-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>insert_component</code></td>
+					<td><code>parameters</code> ({option: expression or number}) beside <code>path</code> or <code>library</code>; with <code>path</code> also <code>config</code> (a row; alone it is <code>parameters: {}</code>)</td>
+					<td>as without, plus <code>moves</code> and <code>refused</code></td>
+			</tr>
+			<tr>
+					<td><code>set_component_parameters</code></td>
+					<td><code>component</code>, <code>parameters</code> ({option: expression or number; null removes the component&rsquo;s own value, so the row&rsquo;s holds}), <code>config</code> (another row to start from; not for a BUILD part, whose row is <code>build_edit</code>&rsquo;s)</td>
+					<td><code>component</code>, <code>name</code>, <code>part</code>, <code>moves</code>, <code>refused</code> and the component&rsquo;s options as <code>library_parts</code> gives them; undo step <code>Change Options of Shelf board</code></td>
+			</tr>
+			<tr>
+					<td><code>update_library_parts</code></td>
+					<td>a part with options: its <code>rev</code> and <code>config</code> as for other parts (parts with and without options are changed apart)</td>
+					<td><code>changes</code></td>
+			</tr>
+			<tr>
+					<td><code>build_place</code></td>
+					<td><code>part.parameters</code> ({option: expression}) beside <code>part.config</code>; the command&rsquo;s own <code>parameters</code> win for a name in both, and the cut length is <code>length</code>&rsquo;s</td>
+					<td>as without</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>A part&rsquo;s rows (mitcad#1812).</strong> The <code>configure</code> query with <code>component</code>
+also gives the rows a derived part may take, for its edit panel:
+<code>rows</code> (the source&rsquo;s configuration rows&rsquo; names, in the table&rsquo;s order;
+empty for a source without rows), <code>config</code> (the part&rsquo;s own row, null
+when it takes the source&rsquo;s default) and <code>default_row</code> (that default,
+null without rows). A BUILD part changes its row with <code>build_edit</code>&rsquo;s
+<code>config</code>, another component with <code>set_component_parameters</code>&rsquo; <code>config</code>.
+It also gives <code>closed</code> (mitcad#1950): whether the source&rsquo;s table is
+closed, so that the edit panel offers an open table&rsquo;s options beside its
+rows (a part cut to length&rsquo;s L beside its stock rows) and a closed
+table&rsquo;s by its rows only, but for its <code>open</code> options (mitcad#1950), which
+the answer lists and the panel offers beside the rows.</p>
+<h3 data-hextra-search-id="build-profile-assemblies--sources">BUILD: profile assemblies &gt; Sources<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--sources"></span>
+    <a href="#build-profile-assemblies--sources" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>update_library_parts</code> takes <code>{&quot;source&quot;: &quot;S1&quot;, &quot;rev&quot;: &quot;...&quot;}</code> in its
+<code>changes</code>. The source takes the other version&rsquo;s design and <code>build</code>, and
+every derived part made from it recomputes, in one undo step (<code>Update Profile 30x30 B8 to v1.1.0</code>). A change names a source or a component, not
+both; one command changes sources or components, not both; a source&rsquo;s
+rows are its parts&rsquo; own (<code>build_edit</code>&rsquo;s <code>config</code>). The <code>library_parts</code>
+query lists each source as an entry of <code>parts</code> with <code>source</code>, <code>component</code>
+(null), <code>name</code>, <code>library</code> (the record: <code>library</code>, <code>url</code>, <code>rev</code>,
+<code>component</code>, <code>label</code>, &hellip;), <code>url</code>, <code>rev</code>, <code>label</code>, <code>designation</code> (the
+pattern), <code>build</code>, <code>supplier</code>, <code>part_number</code>, <code>supplier_url</code>, <code>config</code>
+(null), <code>version</code> and <code>uses</code> (the derived parts).</p>
+<h3 data-hextra-search-id="build-profile-assemblies--bound_length">BUILD: profile assemblies &gt; bound_length<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--bound_length"></span>
+    <a href="#build-profile-assemblies--bound_length" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Detaching</strong> (<code>build_edit</code> with a length value) replaces the reference
+with a dimension parameter of the same name, keeps its last value, and
+deletes the feature; the value given is then the length.</li>
+</ul>
+<h3 data-hextra-search-id="build-profile-assemblies--placement">BUILD: profile assemblies &gt; Placement<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--placement"></span>
+    <a href="#build-profile-assemblies--placement" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The component records what BUILD made, in the design file too:</p>
+<ul>
+<li>
+<p><code>adds</code> lists the components and features a connector added (<code>&quot;C5&quot;</code>,
+<code>&quot;F12&quot;</code>): its fasteners, and the holes it machined into the profiles; a
+panel&rsquo;s clamps; a part&rsquo;s own end machining (<code>build_edit</code>&rsquo;s
+<code>machining</code>).</p>
+</li>
+<li>
+<p><strong>A profile on another profile&rsquo;s side</strong> gets a <code>slider</code> joint along the
+slot (<code>slide_axis</code> <code>x</code>, the slot&rsquo;s direction). The joint is between the
+new profile&rsquo;s <code>end_a</code> frame (<code>end_b</code> with <code>flip</code>) and the slot frame,
+flipped:</p>
+<ul>
+<li>its <code>position.tx</code> is the distance of the new part&rsquo;s frame (its
+centre line, for a profile standing on the slot) from the target&rsquo;s
+end A along the slot, bound to the placement&rsquo;s reference <code>from</code>
+(mitcad#417; kept in the component&rsquo;s record, <em>Side placements</em>
+below), so that the part keeps its place from it when the target&rsquo;s
+length changes:
+<ul>
+<li>from end A the offset is to the new part&rsquo;s <strong>near face</strong>
+(mitcad#394): <code>tx</code> is the offset plus the part&rsquo;s reach behind its
+frame (half the section for a profile: offset 0 is flush with end
+A), a number (or the typed expression, shifted);</li>
+<li>from end B the offset is to its far face (far from end A: its face
+nearer end B): <code>tx</code> is <code>L - offset - reach</code>, an expression of the
+target&rsquo;s length
+parameter (<code>d12 - 65</code> for offset 50 of a 30 profile);</li>
+<li>from the middle the offset is of the new part&rsquo;s middle from the
+target&rsquo;s, positive towards end B: <code>tx</code> is <code>L / 2 + offset - middle</code>
+(<code>d12 / 2 + 15</code> for offset 30 of a 30 profile, <code>middle</code> the part&rsquo;s
+middle from its frame);</li>
+</ul>
+</li>
+<li>without an offset the click places it, and its reference and offset
+are stored as if typed (see <em>Side placements</em> below);</li>
+<li>its <code>angle</code> is the rotation about the axis: 0, 90, 180 or 270°;</li>
+<li>a drag does not move it: its slide changes only through Placement
+(<code>build_edit</code>), so a frame stays put (<em>BUILD: drags and travel limits</em>
+below).</li>
+<li>A part that is not a profile (a rail, a plate) mounts with its first
+frame of kind <code>slot</code>, <code>face</code> or <code>hole</code> the same way.</li>
+</ul>
+</li>
+<li>
+<p><strong>The first part,</strong> on a plane, a point or a face, gets a <code>rigid</code> joint
+to that geometry, flipped, with a <code>frame_override</code> origin at <code>point</code>
+(anywhere on the plane, far from its origin too; without <code>point</code> at the
+geometry&rsquo;s own origin: the app&rsquo;s Enter on a chosen plane before the
+click that says where, mitcad#1196);
+without <code>at.geometry</code> it has no joint and is grounded at <code>at.point</code>
+(the origin when left out; the app&rsquo;s Enter without a pick), along the
+host&rsquo;s +Z. <code>at.direction</code> (mitcad#394; the app&rsquo;s X, Y and Z buttons)
+turns it: grounded, its axis runs along it; on a plane or face the
+joint&rsquo;s <code>frame_override</code> turns the frame&rsquo;s z to it (its first axis that
+is not along it keeps the roll), so the part lies on an XY pick along
+X or Y from the click. The picked geometry may be the host&rsquo;s own (its
+origin planes, construction planes and faces) or any occurrence&rsquo;s
+under it, resolved through the occurrence path as joints resolve it.
+The override&rsquo;s origin and axes (the point, <code>at.direction</code>, the face&rsquo;s
+edge alignment and a lying part&rsquo;s lift) are kept in the plane&rsquo;s or the
+face&rsquo;s own frame (<code>frame_override.relative</code>, mitcad#2286), so that the
+part moves and turns with an origin plane, a construction plane or a
+planar face when it moves or turns at a recompute (an offset plane&rsquo;s
+distance edited, a body&rsquo;s height changed); on a planar face they are
+measured from the point of its plane nearest to the component&rsquo;s origin,
+so a face that grows in its plane leaves the part where it is, and only
+the face&rsquo;s movement along its normal (and a turn of its normal) moves
+it. On other geometry (a cylindrical face, an edge, a point) the
+override stays in the host&rsquo;s coordinates. A design saved with the
+absolute override (<code>frame_override.origin</code>, before mitcad#2286) opens
+unchanged and keeps it until the part&rsquo;s next placement edit
+(<code>build_edit</code>&rsquo;s <code>at.offset</code>, <code>rotate</code> or <code>flip</code>), which writes the
+relative form at the same place; <code>build_preview</code>, <code>build_edit</code> and
+<code>build_parts</code>&rsquo; <code>offset</code> read both.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="build-profile-assemblies--commands">BUILD: profile assemblies &gt; Commands<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--commands"></span>
+    <a href="#build-profile-assemblies--commands" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>build_edit</code>&rsquo;s <code>at.offset</code> and <code>at.from</code> are measured the same way: an
+offset alone is from the part&rsquo;s reference; a <code>from</code> alone keeps the part
+where it is and recomputes the offset from the new reference (its
+<code>changed</code> has <code>offset</code> and <code>from</code>).</li>
+</ul>
+<p><strong>Middle of Gap (mitcad#1401).</strong> The profiles standing on a side&rsquo;s slot
+(BUILD profiles whose slider joint is on that slot frame of that target)
+split it into free stretches, each from the far face of the profile
+towards end A (or end A) to the near face of the one towards end B (or
+end B). A part on the side can be centred in one and stay centred there:</p>
+<ul>
+<li>
+<p><code>build_edit</code>&rsquo;s <code>at.from</code> <code>gap</code> keeps the part in place, centred in the
+free stretch it stands in between the other profiles on its slot (its
+offset the distance from that stretch&rsquo;s middle); a profile whose slide
+uses the part&rsquo;s (one centred against it) is left out, so no cycle is
+made. An offset alone on a part from <code>gap</code> is from the middle of the
+stretch it stands in. A wall&rsquo;s <code>from</code> (<em>timber frames</em>) is never <code>gap</code>
+(refused).</p>
+</li>
+<li>
+<p><code>tilt</code> and <code>build_edit</code>&rsquo;s <code>at.offset</code>, <code>at.from</code> and <code>tilt</code> work on it
+as on a slot.</p>
+</li>
+</ul>
+<p><strong>Tilt (mitcad#444).</strong> A profile on a side can lean along its host: a
+brace. <code>tilt</code> (an angle, <code>build_place</code>, <code>build_preview</code>, <code>build_edit</code>;
+0 or left out: square) leans it in the plane of the host&rsquo;s axis and the
+side&rsquo;s normal, positive towards the host&rsquo;s end B, negative towards end A,
+never across the slot. It is from -80° up to 80°; more is refused (<code>the tilt is 85 degrees; it is from -80 up to 80</code>). Only a part on a side
+tilts (a profile standing on the slot with an end); on an end its
+direction turns it, and a tilted part takes no <code>mitre</code>.</p>
+<ul>
+<li>
+<p>The cuts are ordinary end cuts (<code>ends</code>): the cut list shows them and
+<code>build_edit</code>&rsquo;s <code>ends</code> changes them. <code>build_edit</code>&rsquo;s <code>tilt</code> sets the tilt
+again and cuts both ends anew (0: square, square ends); a turn, a flip
+or a new length of a tilted part keeps its tilt and recuts its ends.</p>
+</li>
+<li>
+<p>The cut&rsquo;s <code>tilt</code> comes from the two axes at the moment of placing and
+is stored in each part&rsquo;s <code>ends</code>: the target&rsquo;s end leans towards the new
+part&rsquo;s axis, the new part&rsquo;s end towards the target&rsquo;s. On a side the new
+part&rsquo;s end leans along the slot. Later rotations do not change it;
+<code>build_edit</code> does.</p>
+</li>
+<li>
+<p>Every cut (<code>new</code>, <code>existing</code>, <code>shared</code>, the Ends command&rsquo;s and
+<code>build_edit</code>&rsquo;s <code>ends</code>) keeps the part&rsquo;s length as its long point
+(<em>Ends</em> of the derived part): a mitred part never reaches past its
+length, and <code>build_cut_list</code>&rsquo;s <code>length</code> is the length the body has on
+its long side. Designs made before simply rebuild with this rule.</p>
+</li>
+</ul>
+<p><strong>Ends that meet</strong> (mitcad#1940). Two profiles placed apart (one on the
+other&rsquo;s side near its end, a square corner on an end face, two parts
+placed on planes) meet in a corner when an end of each touches,
+overlaps or comes within 5 mm (<code>near</code>) of the other&rsquo;s section, their
+axes at an angle and less than 0.5 mm apart across the corner&rsquo;s plane
+(<code>build_end_meets</code>). <code>build_edit</code>&rsquo;s <code>shared_mitre</code> (<code>a</code> or <code>b</code>) makes
+there the shared miter a corner placement makes: both ends cut on the
+bisector, each by half the angle between the axes and leaning towards the
+other part, and each end moved to the outer corner, its length the long
+point:</p>
+<ul>
+<li>
+<p>a part&rsquo;s free end moves by its length;</p>
+</li>
+<li>
+<p>the end it is placed by moves by its joint&rsquo;s frame on the other side
+(<code>frame_override.shift</code>, along that frame&rsquo;s axes) and its length, so
+that its other end stays: a part on a side runs through to the other
+part&rsquo;s outer side;</p>
+</li>
+<li>
+<p>a grounded part&rsquo;s end A moves its occurrence and its length;</p>
+</li>
+<li>
+<p>a member along an edge or a sketch line (<em>Members along an edge</em>,
+<em>Along sketch lines</em>, mitcad#1965) moves its end by its edge frame&rsquo;s
+<code>start</code> (end A) or <code>end</code> (end B) offset, so that it still follows the
+edge or the line (<code>changed</code> lists <code>along</code>); two members along sketch
+lines of one component get the condition <code>mitre</code> kept with their joint
+instead (<em>Joint conditions</em>, mitcad#2200), their ends following the
+lines.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="build-profile-assemblies--queries">BUILD: profile assemblies &gt; Queries<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--queries"></span>
+    <a href="#build-profile-assemblies--queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>build_preview</code></td>
+					<td><code>build_place</code>&rsquo;s, <code>build_panel</code>&rsquo;s or <code>build_connect</code>&rsquo;s fields</td>
+					<td>what the command would do, without changing anything. A placing: <code>frame</code> (the new part&rsquo;s own axes at its end A, z running from A to B), <code>place</code> (<code>side</code>, <code>end</code>, <code>frame</code>, <code>geometry</code> or <code>grounded</code>, as <code>auto</code> decided), <code>length</code> (<code>value</code>: the length given, else what the part&rsquo;s ray gives in <code>mode</code>, else the source&rsquo;s default; <code>default</code>; <code>target</code>: what the ray meets first, <code>{occurrence, geometry}</code> with a frame of another BUILD part facing it, or the <code>bind</code> given, null when nothing; and <code>mode</code>), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null; <code>target</code>: the target&rsquo;s end cut), <code>tilt</code> (radians, mitcad#444), <code>snaps</code> (on a side, mitcad#394: <code>{kind, offset, point}</code> for each place a click snaps to: <code>kind</code> <code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code> (mitcad#1401), <code>grid</code>, <code>inline</code> or <code>flush_face</code> (mitcad#1886, with <code>with</code>: <code>{component, occurrence, name}</code>, the profile it lines up with), <code>offset</code> the new part&rsquo;s near face from end A, <code>point</code> where its middle then stands on the slot, in the design), <code>side</code> (on a side: <code>{kind, from, offset, point, width, gap, with, across}</code>: the snap the click took (<code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code>, <code>grid</code>, <code>inline</code>, <code>flush_face</code>; <code>with</code> the profile of a line-up, else null), null between snaps, or <code>clamped</code> when the placement was kept within the target; the reference and the offset from it the click resolved to, or the typed ones, as <code>at.from</code> and <code>at.offset</code> take them (mitcad#417); where the part stands; its width along the slot; <code>across</code>, how it stands across a side with several slots (<code>middle</code>, <code>slot</code>; null on a side with one slot, mitcad#2002); <code>foot</code>, where the part&rsquo;s frame meets the slot, a tilted part&rsquo;s foot long point, in the design; null elsewhere), <code>end</code> (on an end, mitcad#417: <code>{zone, direction, turns, offset, mitre}</code>: <code>zone</code> <code>straight</code> or <code>edge</code> (what the click chose) or <code>given</code> (<code>at.direction</code>); <code>direction</code> the new part&rsquo;s axis in the host&rsquo;s coordinates; <code>turns</code> the four unit vectors square to the target in the host&rsquo;s coordinates, +x, +y, -x, -y of its end frame; <code>offset</code> a corner&rsquo;s offset, null when straight; <code>mitre</code> <code>{cut, angle}</code> the placement will use, the default resolved (<code>cut</code> <code>none</code>, <code>new</code>, <code>existing</code> or <code>shared</code>, <code>angle</code> in radians or null); null elsewhere), <code>host</code> (as <code>build_host</code> answers), <code>designation</code>, <code>warnings</code>. A panel: <code>frame</code>, <code>fits</code>, <code>reason</code>, <code>width</code>, <code>height</code>, <code>bound</code>. A connector: <code>frame</code>, <code>junction</code>, <code>fasteners</code> (<code>{frame, at}</code>), <code>fastener_parts</code>, <code>machining</code> (<code>{component, at, point, diameter, depth, thread}</code>). All: <code>body</code> (<code>&quot;see analysis_shape&quot;</code>) and <code>problems</code> (the refusal the command would give, then nothing else)</td>
+			</tr>
+			<tr>
+					<td><code>build_parts</code></td>
+					<td></td>
+					<td><code>parts</code>: for each BUILD component, <code>component</code>, <code>name</code>, <code>role</code>, <code>source</code>, <code>part</code>, <code>joint</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code>, <code>ends</code>, <code>bound</code> (<code>{feature, parameter, to: {occurrence, geometry}, mode, add}</code>, <code>add</code> the value in mm, a length to a face&rsquo;s offset, mitcad#1630; or null), <code>flip</code>, <code>rotate</code>, <code>tilt</code> (radians, 0 square, mitcad#444), <code>machining</code> (its own, as <code>build_edit</code> takes it), <code>added_by</code>, <code>adds</code>, <code>junction</code>, <code>from</code> (a part on a side or a rail: <code>a</code>, <code>b</code>, <code>middle</code> or <code>gap</code>, else null), <code>gap</code> (from <code>gap</code>, mitcad#1401: the two profiles it is centred between, <code>[a, b]</code>, null for an end; else null), <code>offset</code> (a part on a side or a rail: its offset from <code>from</code> in mm, as <code>build_edit</code>&rsquo;s <code>at.offset</code> takes it, mitcad#1885; a part that slides with no <code>from</code> recorded, a bearing on a shaft: from end A, mitcad#2274; a part on a plane or a face: its offset along the normal, mitcad#2046; else null), <code>ground</code> (true for a part on a plane or a face, mitcad#2046), <code>slides</code> (true for a part that slides on another by its joint, a carriage on its rail, mitcad#2088), <code>limits</code> (such a part on a part cut to length: <code>{min, max, default_min, default_max}</code> in mm from the target&rsquo;s end A to the part&rsquo;s frame, <code>min</code> and <code>max</code> the joint&rsquo;s, null in a design saved without them; else null)</td>
+			</tr>
+			<tr>
+					<td><code>build_junctions</code></td>
+					<td><code>components</code> (optional: only the junctions of these)</td>
+					<td><code>junctions</code>: <code>id</code> (<code>&lt;a's component&gt;:&lt;a's at&gt;|&lt;b's component&gt;:&lt;b's at&gt;</code>, stable while the two parts and their meeting stay), <code>kind</code> (<code>L</code>, <code>T</code>, <code>cross</code>, <code>inline</code>), <code>a</code> and <code>b</code> (<code>component</code>, <code>occurrence</code>, <code>at</code> (<code>end_a</code>, <code>end_b</code>, the slot frame, or <code>side</code> on a closed side), <code>frame</code> (the part&rsquo;s own axes at its end A), <code>at_frame</code> (the <code>at</code> frame)), <code>angle</code> (between the axes), <code>systems</code> (<code>B8/30</code>), <code>space</code> (the free room in the inner corner: <code>{&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}</code>: along a, along b to its farther end, across), <code>connectors</code> (components already there)</td>
+			</tr>
+			<tr>
+					<td><code>build_end_meets</code></td>
+					<td><code>component</code> (optional: the ends it meets of this part only), <code>meets</code> (false: where the ends are only, none met; default true)</td>
+					<td><code>ends</code>: each end of a profile cut to length: <code>component</code>, <code>occurrence</code>, <code>end</code> (<code>a</code>, <code>b</code>), <code>point</code> (where its axis ends), <code>out</code> (its axis out of the part), <code>leans</code> (<code>x</code>, <code>-x</code>, <code>y</code>, <code>-y</code>: where each tilt leans the cut&rsquo;s outward normal), <code>meets</code> (null, or the end it meets in a corner: <code>component</code>, <code>occurrence</code>, <code>end</code>, <code>angle</code> (each end&rsquo;s cut, half the corner), <code>lengthen</code> and <code>other_lengthen</code> (how far each end moves out for the outer corners to meet, negative in), <code>tilt</code> and <code>other_tilt</code> (the shared miter&rsquo;s, each leaning towards the other part), <code>away</code>, <code>across</code> (this end&rsquo;s other tilts: away from the other part, across the corner one way and the other), <code>problem</code> (why <code>shared_mitre</code> would be refused, in words, else null)), <code>why</code> (why it meets none, in words), <code>joint</code> (null, or the joint it is in, mitcad#2200: <code>kind</code> (<code>L</code> or <code>T</code>), <code>component</code> (the other profile), <code>end</code> (an L&rsquo;s other end, a T&rsquo;s null), <code>condition</code> (<code>mitre</code>, <code>butt</code>, <code>square</code>, <code>near_side</code>, <code>far_side</code>), <code>through</code> (a butt&rsquo;s profile that runs through, else null), <code>problem</code> (why the condition cannot be kept and changed, in words, else null), <code>warning</code> (mitcad#2259: stored member sections that are out of date, in words, else null); <em>Joint conditions</em>); <code>near</code> (the gap still taken, mm). <em>Ends that meet</em> (mitcad#1940)</td>
+			</tr>
+			<tr>
+					<td><code>build_cut_list</code></td>
+					<td><code>kerf</code> (optional, default 3 mm)</td>
+					<td><code>rows</code>, one per group of identical results (source, row, length, ends, machining and own features the same): <code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code> (the part&rsquo;s length, its long point: the body&rsquo;s length on the long side of its angled ends, mitcad#443), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null), <code>machining</code> (<code>{at, diameter, depth, thread, connector}</code>: holes from connectors, and the part&rsquo;s own, <code>connector</code> null), <code>features</code> (how many own features the part has: holes, cuts), <code>quantity</code>, <code>mass</code> (each, kg; a section of a typed size, mitcad#1328: the value of its build block&rsquo;s <code>area_parameter</code>, the source&rsquo;s parameter of its area in the part&rsquo;s combination, times the density and the length), <code>components</code>, and for a section of a typed size <code>size</code> (its options&rsquo; values but the length, <code>B 76.2, T 4.8</code>: its rows and stock apart from its source&rsquo;s other sizes). <code>stock</code>: per source and row (and typed size, whose <code>designation</code> is the source&rsquo;s name with its <code>size</code> in parentheses), cut from its longest stock length, <code>{&quot;source&quot;, &quot;designation&quot;, &quot;stock_length&quot;, &quot;pieces&quot;: [lengths in cutting order], &quot;bars&quot; (where each stock piece's cuts end in </code>pieces<code>), &quot;needed&quot;, &quot;offcut&quot;, &quot;too_long&quot;}</code>, longest pieces first into the first stock piece they fit (a kerf after each). <code>kerf</code>. <code>other</code>: the parts list&rsquo;s rows for everything else</td>
+			</tr>
+			<tr>
+					<td><code>build_host</code></td>
+					<td></td>
+					<td>the BUILD host (mitcad#394, <em>Where parts go</em>): <code>component</code> (its uid), <code>name</code>, <code>path</code> (its first occurrence path from the root, uids joined by <code>/</code>, <code>&quot;&quot;</code> for the root) and <code>active</code> (the active component); the app gives paths from it and points in its coordinates</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="build-profile-assemblies--classes">BUILD: profile assemblies &gt; Classes<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--classes"></span>
+    <a href="#build-profile-assemblies--classes" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>build_edit</code>, <code>build_remove</code> and the queries are class <code>model</code>.</li>
+</ul>
+<h3 data-hextra-search-id="build-profile-assemblies--length-to-a-face">BUILD: profile assemblies &gt; Length to a face<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--length-to-a-face"></span>
+    <a href="#build-profile-assemblies--length-to-a-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>build_edit</code> takes the same <code>length</code> (an offset left out is 0); the
+<code>build_parts</code> query names the mode <code>to_face</code> with the offset as <code>add</code>,
+and <code>build_preview</code>&rsquo;s <code>length.target</code> is the face given.</li>
+</ul>
+<h3 data-hextra-search-id="build-profile-assemblies--along-sketch-lines">BUILD: profile assemblies &gt; Along sketch lines<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--along-sketch-lines"></span>
+    <a href="#build-profile-assemblies--along-sketch-lines" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>
+<p><strong>Corners</strong> (<code>corners</code>: <code>mitre</code>, the default, <code>butt</code> or <code>none</code>; <code>true</code>
+and <code>false</code> read as <code>mitre</code> and <code>none</code>, mitcad#2200), in the same undo
+step, each joint&rsquo;s condition kept with it (<em>Joint conditions</em>, below):
+where two ends meet alone at a point, not in line (an L), <code>mitre</code> gives
+both the shared miter (<em>Ends that meet</em>: cut on the bisector, to the
+outer corner) and <code>butt</code> runs the member of the line picked first on to
+the outer corner and stops the other at its side (lines <code>chain</code> adds
+come after the picked ones, in the chain&rsquo;s order); where an end lies on
+another member&rsquo;s line between its ends (a T), it stops at that
+member&rsquo;s near side. Where three or more ends meet at one point, the
+member of the line picked first runs on to the outer corner (unless
+another end there continues its line) and the others stop at its side
+(one in line with it stays square); two of them that would still
+overlap are left square, named in <code>warnings</code>. <code>none</code> leaves every end
+square. Each joint changes afterwards with <code>build_edit</code>&rsquo;s <code>joint</code>; an
+end to a face is Length&rsquo;s <code>to_face</code> (<em>Length to a face</em>). A corner that
+cannot be treated is left as it is, said in <code>warnings</code>.</p>
+</li>
+<li>
+<p><code>build_parts</code> gives a member along a sketch line <code>along.line</code>:
+<code>{&quot;align&quot;, &quot;rotate&quot;, &quot;flip&quot;}</code>. <code>build_edit</code> takes <code>along.align</code>,
+<code>rotate</code> and <code>flip</code> for it (with <code>along</code>&rsquo;s offsets and <code>config</code>), the
+joint&rsquo;s turn and shift worked out again; <code>lie</code> is refused for it. The
+joints it is in keep its section anew in the same undo step.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="build-profile-assemblies--joint-conditions">BUILD: profile assemblies &gt; Joint conditions<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--joint-conditions"></span>
+    <a href="#build-profile-assemblies--joint-conditions" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>How profiles along sketch lines meet (mitcad#2200; code
+<code>core/model-build/src/conditions.rs</code>), kept with each joint and changed
+afterwards in one undo step for both members:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_edit&#34;</span>, <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C3&#34;</span>, <span style="color:#f92672">&#34;joint&#34;</span>: {<span style="color:#f92672">&#34;end&#34;</span>: <span style="color:#e6db74">&#34;b&#34;</span>, <span style="color:#f92672">&#34;condition&#34;</span>: <span style="color:#e6db74">&#34;butt&#34;</span>, <span style="color:#f92672">&#34;through&#34;</span>: <span style="color:#e6db74">&#34;C4&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li>
+<p><strong>Kept</strong>: each end&rsquo;s condition is its edge frame&rsquo;s <code>start_meets</code> or
+<code>end_meets</code> (<em>edge_frame</em>, below): the other member&rsquo;s sketch line and
+both sections across their lines. The edge frame works the end out
+from the lines at every recompute, so an end follows when the member
+it meets moves with its line, and each member keeps following its own
+line (its edge frame&rsquo;s offset, not a detached length). A member edited
+with <code>build_edit</code> (any edit but <code>joint</code> and <code>shared_mitre</code>: <code>along</code>,
+<code>rotate</code>, <code>flip</code>, and a size swap by <code>config</code> or <code>parameters</code> among
+them) gets its sections kept anew in the joints it is in, the others'
+included, in the edit&rsquo;s undo step (mitcad#2234): a T&rsquo;s stem at the
+near side of a member swapped to a wider size stops at its new near
+side, and one undo takes both back. Editing the derived part with
+<code>edit_feature</code> also refreshes the stored sections in the same undo
+step. If an edit elsewhere leaves a stored section out of date,
+<code>build_end_meets</code> describes it in <code>joint.warning</code> (mitcad#2259).</p>
+</li>
+<li>
+<p><strong>A miter follows its corner</strong> (mitcad#2234, mitcad#2259): the edge
+frame measures <code>start_angle</code> or <code>end_angle</code> from both lines at every
+recompute. The derived part uses that angle and leans the cut towards
+the other member, including when it moves to the opposite side. Both
+ends cut on the new bisector and meet at the outer corner. Undo brings
+the old cuts back. An end cut set by hand in <code>build_edit</code>&rsquo;s <code>ends</code>
+keeps its angle and tilt. A miter set before mitcad#2234 keeps its
+angle and tilt until its condition is set again.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="build-profile-assemblies--end-caps">BUILD: profile assemblies &gt; End caps<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--end-caps"></span>
+    <a href="#build-profile-assemblies--end-caps" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Refusals, in words.</strong> A part that is no profile cut to length; an end
+that is mitered (an end cap goes on a square end: square it with Ends
+first; <code>build_edit</code>&rsquo;s <code>ends</code> and <code>shared_mitre</code> refuse to miter an end
+that has a cap); an end another BUILD part is placed on (a library cap,
+a profile on its end); an inset that leaves nothing of the section, or
+that splits a closed section&rsquo;s outline into parts; a chamfer less than
+the corners&rsquo; round, or one that leaves nothing of a straight or curved
+side; a chamfer of a section without corners (round, oval, elliptical);
+an inward cap as long as the member.</p>
+<h3 data-hextra-search-id="build-timber-construction--face-sides">BUILD: timber construction &gt; Face sides<span class="hx:absolute hx:-mt-20" id="build-timber-construction--face-sides"></span>
+    <a href="#build-timber-construction--face-sides" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A <code>face</code> frame of a member (<code>role: &quot;profile&quot;</code>) is a side as a slot frame
+is: <code>build_place</code> (and <code>build_preview</code>, <code>build_edit</code>, <code>build_junctions</code>,
+bound lengths) treat it as one, with these differences:</p>
+<ul>
+<li>
+<p><code>at.geometry</code> may be a face frame (<code>{&quot;mount&quot;: &quot;F7:mount(face_yp)&quot;}</code>) or
+a side face of the member with <code>at.point</code>: the face frame of that side
+(the one on the face&rsquo;s plane when the kernel tells it, else the nearest
+to <code>at.point</code>). A side with a slot frame takes the slot as before; a
+face frame is taken only where a side has no slot frame.</p>
+</li>
+<li>
+<p>The new part sits anywhere along the side: no grid snaps (a member has
+no system); the end and middle snaps, <code>at.offset</code> and <code>at.from</code> (<code>a</code>,
+<code>b</code>, <code>middle</code>), keeping within the length, <code>rotate</code>, <code>flip</code>, <code>tilt</code>,
+<code>mitre</code> (<code>new</code>), bound lengths (<code>face</code>, <code>centre</code>, <code>through</code>), corners
+and shared mitres on an end work as for profiles.</p>
+</li>
+<li>
+<p>Across the side the new part stands centred on the side&rsquo;s centre line.</p>
+</li>
+<li>
+<p>No systems are checked between members (a part without <code>systems</code> fits
+any); a slot connector or nut is refused on a member (<code>a member has no slots</code>).</p>
+</li>
+<li>
+<p>A bound length&rsquo;s ray meets a member&rsquo;s face frames as it meets a
+profile&rsquo;s slot frames.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="build-timber-construction--members-by-two-points">BUILD: timber construction &gt; Members by two points<span class="hx:absolute hx:-mt-20" id="build-timber-construction--members-by-two-points"></span>
+    <a href="#build-timber-construction--members-by-two-points" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>build_place</code> takes <code>to</code> and <code>lie</code>:</p>
+<ul>
+<li>
+<p><code>build_edit</code> of a member by two points takes <code>to</code> (<code>{&quot;point&quot;}</code>), <code>at</code>
+(<code>{&quot;point&quot;}</code>) and <code>lie</code> again: it is placed anew from them (the same
+component, derived part and junctions).</p>
+</li>
+<li>
+<p><strong>Between members</strong> (mitcad#509): without <code>length</code> (and without
+<code>spacing</code>), an end whose point is inside another member cut to length
+(a timber member or a profile; its box), while the other point is not
+on that member, is cut back to where the member&rsquo;s axis meets that
+member&rsquo;s face: a square butt there, so that a member clicked between two
+studs (on their centre lines, as the app&rsquo;s snaps give them) fits between
+them, not into them. A free member (no <code>at.geometry</code>: its axis through
+the points) is cut so too where its point is on a member&rsquo;s face and its
+axis runs through that member (a click on its far side); on the near
+face it ends there already. A member lying on a plane has its axis off
+the points: only a point inside a member counts (members lapped on a
+plane stay so). The far end so cut that meets a member end to end closes
+the corner (<em>Frames of members</em>: a square butt, <code>closing</code>). Ends that
+would meet leave nothing between them: refused (<code>nothing is left between them</code>). The member keeps the points given (<code>build_edit</code> places it anew
+from them, cut again). <code>build_preview</code> answers <code>points</code>: <code>{&quot;start&quot;: {&quot;on&quot;, &quot;name&quot;, &quot;cut&quot;}, &quot;end&quot;: {...}, &quot;lies&quot;: &quot;plane&quot; | &quot;free&quot;}</code>, the
+member each point is on or in (its component and name, or null), whether
+that end was cut back, and whether the member lies on <code>at.geometry</code> or
+is free; its <code>length.value</code> is the length after the cuts.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="build-timber-construction--members-along-an-edge">BUILD: timber construction &gt; Members along an edge<span class="hx:absolute hx:-mt-20" id="build-timber-construction--members-along-an-edge"></span>
+    <a href="#build-timber-construction--members-along-an-edge" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>build_place</code> takes <code>along</code>: a member laid along a straight edge, lying
+on a face beside it (a batten along a plate&rsquo;s edge, flush with it):</p>
+<ul>
+<li><strong>Editing</strong> (<code>build_edit</code>): <code>along</code> (<code>{&quot;occurrence&quot;, &quot;edge&quot;, &quot;face&quot;, &quot;inset&quot;, &quot;start&quot;, &quot;end&quot;, &quot;lift&quot;}</code>, each left out kept) changes the edge
+frame; <code>lie</code> turns the member; <code>config</code> changes its row. With any of
+them the joint&rsquo;s turn and the shift that keeps the member flush and on
+the face are worked out again for the lie and the row&rsquo;s section, and
+<code>parameters</code> and <code>ends</code> may come along; one undo step (<code>Edit &lt;name&gt;</code>),
+<code>changed</code> lists <code>along</code>, <code>lie</code>, <code>config</code>, <code>parameters</code>, <code>ends</code>. The
+edge, the face and the offsets are checked as when placing. <code>length</code>,
+<code>rotate</code>, <code>flip</code>, <code>at</code>, <code>tilt</code>, <code>machining</code>, <code>cuts</code>, <code>to</code> and <code>grade</code>
+are refused with them (edit them apart); <code>along</code> on a member not placed
+along an edge is refused.</li>
+</ul>
+<h3 data-hextra-search-id="build-timber-construction--spacing-sets">BUILD: timber construction &gt; Spacing sets<span class="hx:absolute hx:-mt-20" id="build-timber-construction--spacing-sets"></span>
+    <a href="#build-timber-construction--spacing-sets" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>spacing</code> is <code>{&quot;mode&quot;, &quot;distance&quot;, &quot;count&quot;, &quot;from&quot;, &quot;to&quot;, &quot;along&quot;, &quot;length&quot;, &quot;fit&quot;}</code>:</p>
+<ul>
+<li>
+<p>The span is from the first member&rsquo;s near face to the last one&rsquo;s far
+face. With <code>w</code> the member&rsquo;s width along the set (its box along it):</p>
+<ul>
+<li><code>centre</code>: the members at 0, d, 2d, &hellip; and the last at <code>span - w</code>;
+the count is <code>ceil((span - w) / d) + 1</code> (the last space is at most
+<code>d</code>);</li>
+<li><code>gap</code>: the step is <code>w + gap</code>; with <code>fit</code> <code>cut</code> (the default) the count
+is <code>ceil(span / (w + gap))</code> and the last board is ripped to
+what is left (a <code>rip</code> cut, <em>Joinery</em>, when less than <code>w</code>); with <code>fit</code>
+<code>spread</code> the count is <code>floor((span + gap) / (w + gap))</code> and the gaps
+are widened so that the last board ends at the span. Profiled boards
+that join are laid edge to edge instead (<em>Profiled boards</em> below).</li>
+<li><code>count</code> (optional) fixes the count instead: <code>centre</code> spreads the
+members evenly over the span, <code>gap</code> spreads the gaps; <code>0</code> (in
+<code>build_edit</code>) goes back to the count from the span.</li>
+</ul>
+</li>
+<li>
+<p><strong>Editing the set</strong>: <code>build_edit</code> with <code>spacing</code> (any of its fields; <code>{}</code>
+lays the set out again from the members&rsquo; places now, after the host or
+the span changed) and optionally <code>config</code> acts on the whole set, through
+any of its members: the members are laid out anew in one undo step. The
+first <code>min(old, new)</code> members keep their components (their joints,
+bound lengths and lengths are made anew; connectors and junctions on
+them stay), new ones are added after them, extra ones removed as by
+<code>build_remove</code>. <code>changed</code> has <code>spacing</code> (and <code>config</code>); the answer adds
+<code>set</code> and <code>count</code>.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="build-timber-construction--joinery">BUILD: timber construction &gt; Joinery<span class="hx:absolute hx:-mt-20" id="build-timber-construction--joinery"></span>
+    <a href="#build-timber-construction--joinery" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The cuts are kept in the members&rsquo; derived parts, in <code>cuts</code> (beside
+<code>ends</code>):</p>
+<ul>
+<li><strong>Bound to the members.</strong> The coordinate along the member is an
+expression: of the other member&rsquo;s slide when it slides on this one
+(<code>d20 + 24</code>), else of this member&rsquo;s length when the cut is nearer end B
+(<code>d12 - 148</code>), else a number. So a cut follows a joist moved along its
+beam and a member&rsquo;s end when its length changes. <code>build_edit</code> with
+<code>&quot;cuts&quot;: &quot;refit&quot;</code> cuts the member&rsquo;s joinery anew from where the members
+are now.</li>
+</ul>
+<h3 data-hextra-search-id="build-timber-construction--lists">BUILD: timber construction &gt; Lists<span class="hx:absolute hx:-mt-20" id="build-timber-construction--lists"></span>
+    <a href="#build-timber-construction--lists" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>build_cut_list</code> (a design without timber answers exactly as before):</p>
+<ul>
+<li><code>build_place</code>, <code>build_edit</code> take <code>grade</code> (text; null clears): the
+part&rsquo;s own grade, else its row&rsquo;s <code>material.grade</code>.</li>
+</ul>
+<h3 data-hextra-search-id="build-timber-construction--resting-lying-as-the-host-typed-corners">BUILD: timber construction &gt; Resting, lying as the host, typed corners<span class="hx:absolute hx:-mt-20" id="build-timber-construction--resting-lying-as-the-host-typed-corners"></span>
+    <a href="#build-timber-construction--resting-lying-as-the-host-typed-corners" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Four more rules (code <code>build/place.rs</code>, <code>build/spacing.rs</code>; tests
+<code>build/close_tests.rs</code>, <code>build/timber_tests.rs</code>):</p>
+<ul>
+<li><strong>A member lying on a plane rests on it.</strong> A part placed on the ground
+(<code>place</code> <code>grounded</code>: on the host&rsquo;s XY plane; <code>geometry</code>: on a picked
+plane or planar face) with <code>at.direction</code> along the plane is lifted
+along the plane&rsquo;s normal until its box&rsquo;s lowest point is on the plane:
+it lies on the normal&rsquo;s side (+Z on XY, +Y on XZ, +X on YZ, a face&rsquo;s
+outward side), not centred on the plane, timber and slot profiles
+alike, as <code>lie</code>, <code>rotate</code> and <code>flip</code> turn it. On a picked plane or face
+the lift is in the joint&rsquo;s override&rsquo;s origin (its <code>relative</code> one,
+mitcad#2286; <code>frame_override.origin</code> in older designs) (and a bound
+length&rsquo;s ray starts from the lifted axis); <code>build_edit</code>&rsquo;s <code>rotate</code> and
+<code>flip</code> lift it anew, so it keeps resting. A part standing along the
+normal (or without <code>at.direction</code>) stands on its end as before. An
+<code>at.offset</code> (mitcad#2046) lifts it further, as the override&rsquo;s <code>shift</code>
+apart from the rest.</li>
+</ul>
+<h2 data-hextra-search-id="build-timber-frames">BUILD: timber frames<span class="hx:absolute hx:-mt-20" id="build-timber-frames"></span>
+    <a href="#build-timber-frames" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>A wall</strong> (<code>kind: wall</code>): <code>start</code> and <code>end</code>, its centre line at its
+base (made level with the start); <code>height</code> (default 2400 mm, the
+underside of the bottom plate to the top of the top plate); <code>spacing</code>
+(the studs&rsquo; centre distance, default 600); <code>plates</code> <code>{bottom, top}</code>
+(1 or 2 each, default 1); <code>plate</code> and <code>header</code> (parts, default <code>part</code>);
+<code>openings</code> <code>[{offset, width, height, sill}]</code> (<code>offset</code> from the start
+along the wall to the rough opening&rsquo;s near side, <code>sill</code> its underside&rsquo;s
+height above the base; 0 or left out: a door); <code>joins</code> <code>{start, end, start_on}</code>: the wall frames (any member of each) its ends butt against,
+<code>start_on: end</code> (mitcad#510) when instead that wall&rsquo;s end face butts
+against this wall&rsquo;s side at its start (left out: <code>side</code>); <code>corner</code>
+(mitcad#510): how they meet those walls, <code>butt</code>, <code>lapped</code> or <code>straight</code>
+(mitcad#524: a start on an end face continues in line, its ends
+otherwise butting) (left out:
+<code>lapped</code>, as walls saved before it keep their corners), kept in the
+definition and changed with <code>build_edit</code>.
+<ul>
+<li>The plates lie flat, the studs stand with the larger section size
+across the wall: the wall&rsquo;s depth is the stud&rsquo;s larger size. The end
+studs stand flush with its ends; the others at <code>k × spacing</code> from its
+start (centres), one that would touch the end stud left out.</li>
+<li><strong>Spliced plates</strong> (mitcad#536): a bottom or top plate longer than the
+plate&rsquo;s timber&rsquo;s longest (its <code>length.max</code>, else its longest stock
+length) is made of pieces butted end to end, from end A each as long as
+the longest stock length allows (at most its longest), the last one the
+remainder; each piece at least the timber&rsquo;s least length (and two stud
+thicknesses). Each joint lies over the centre of a stud that bears on
+the plate (one reaching the top plates for a top plate, one standing
+on the bottom plates for a bottom plate: studs, king studs, junction
+studs, trimmer and cripple studs), the farthest that keeps the piece
+within the stock length; where no stud is in reach a <strong>backing stud</strong>
+goes in (full height, <code>stud.splice.&lt;n&gt;</code>, as far along as the piece may
+run, beside the openings&rsquo; framing and the other studs). The joints of
+a second plate (<code>plates.top: 2</code> or <code>plates.bottom: 2</code>) are at least a
+stud spacing from the first&rsquo;s (else a warning, <code>Wall 1: the joints of its top plates are less than a stud spacing apart</code>). A bottom plate is
+cut at its doors first, each run spliced alone. A plate&rsquo;s first piece
+keeps its place (<code>plate.top.0</code>, so a top plate still leads the frame),
+the others <code>plate.top.0.1</code>, <code>plate.top.0.2</code>, &hellip;; a bottom plate&rsquo;s
+pieces are <code>plate.bottom.0.0</code>, <code>plate.bottom.0.1</code>, &hellip; as at its doors.
+The pieces are ordinary members: the cut list lists each, cut from the
+stock. A frame&rsquo;s <code>fastener</code> goes at the junction of each piece with
+the stud under the joint (each piece&rsquo;s end over half the stud); the
+pieces&rsquo; own butt joint is an <code>inline</code> junction, which takes no wood
+fastener (<code>an inline joint takes a plate</code>), so it gets none. The wall is
+refused only when a piece cannot be made at all (no stud and no room
+for a backing stud within reach: <code>Wall 1: its top plate from 0 to 7819 mm is longer than its timber's longest, 6000 mm, and no stud can take a joint between ...</code>) or another member is longer than its
+timber (a stud taller than the stock: <code>Wall 1: the stud stud.start: the length 6904 mm is longer than the part's longest, 6000 mm</code>).
+Plates no longer than the timber&rsquo;s longest stay one piece, as before.
+Tests: <code>core/model-tests/build-timber/src/wall_splice_tests.rs</code>.</li>
+<li>An opening: king studs (full height) and trimmer studs (the bottom
+plate to the header) on each side; a header on edge between the king
+studs on the trimmers, of as many plies as the wall&rsquo;s depth takes
+(<code>floor(depth / thickness)</code>, two 48 mm plies in a 98 wall); a window&rsquo;s
+sill flat between the trimmers; cripple studs at the stud places in
+the opening, above the header and below the sill. A door cuts the
+bottom plates. The studs at the opening&rsquo;s place give way. Refused:
+an opening that does not fit between the end studs, openings whose
+studs overlap, a header above the top plate, a sill below the bottom
+plate.</li>
+<li><strong>Load-bearing or not</strong> (<code>load_bearing</code>, mitcad#519; kept in the
+definition and changed with <code>build_edit</code>): <code>true</code> or left out (as
+walls saved before keep) frames the openings as above; <code>false</code> (a
+partition, the app&rsquo;s default for a new wall) leaves the trimmer studs
+out: the king studs stand at the opening&rsquo;s sides (<code>opening.&lt;n&gt;.king.a</code>
+from <code>offset - thickness</code>, <code>.king.b</code> from <code>offset + width</code>), and one
+header lies flat between them, its wide face down as a plate
+(<code>opening.&lt;n&gt;.header</code>, role <code>flat header</code>, the <code>header</code> part, from
+<code>offset</code> to <code>offset + width</code>); the cripple studs above start at its
+top, the sill and the cripple studs below are as above. The opening&rsquo;s
+framing is a stud narrower on each side, so an opening fits nearer the
+end studs. The preview&rsquo;s <code>roles</code> and the cut list follow it.</li>
+<li><strong>Butting</strong> (<code>corner: butt</code>, mitcad#510): a wall&rsquo;s end in <code>joins</code>
+stops at the face of the wall it names (on the side the wall is on),
+its end stud and plates square against it, neither lapped nor notched.
+That wall is neither run on, lapped nor notched; it gets a backing
+stud on each side of the joining wall (its keys as at a T,
+<code>junction.&lt;wall&gt;.&lt;end&gt;.a</code> and <code>.b</code>), one that would take its end
+stud&rsquo;s place left out, so the sheathing of both walls has a stud
+behind its edges at the junction. With <code>joins.start_on: end</code> that
+wall&rsquo;s end face butts against this wall&rsquo;s side: that wall is not
+changed at all, this one runs from its own start and gets the backing
+studs on each side of that wall&rsquo;s centre line where they fit
+(<code>junction.&lt;that wall&gt;.0.a</code>, <code>.b</code>). Either way the walls stay joined:
+editing one lays the other out again.</li>
+<li><strong>Corners and T-junctions</strong> (<code>corner: lapped</code>, left out): a wall&rsquo;s end
+in <code>joins</code> stops at the face of the wall it names (on the side the
+wall is on); that wall gets a stud for each wall that joins it: where
+the joining wall&rsquo;s centre line
+meets it within that wall&rsquo;s depth of its end, a corner (it runs on to
+the joining wall&rsquo;s outer face, the stud just inside the corner), else
+a T (a stud on each side of the joining wall). A wall that joins
+another one lays that one out again with it. At a corner the plates
+lap (mitcad#493): where each wall has one plate (at the top, and at
+the bottom), both run to the corner&rsquo;s outer faces and are half-lapped
+over the other wall&rsquo;s depth (a <code>half_lap</code> cut each, no <code>junction</code>,
+<code>with</code> the other wall&rsquo;s lead), the joining wall&rsquo;s half outside (the
+upper half of a top plate, the lower half of a bottom plate); with two,
+the joining wall&rsquo;s outer plate (the upper top plate, the lower bottom
+plate) runs over the corner to the other wall&rsquo;s outer face and the other
+wall&rsquo;s stops at the joining wall&rsquo;s inner face, the inner plates as at a
+butt. At a T the plates butt.</li>
+<li><strong>A wall started on another wall&rsquo;s side</strong> (mitcad#493): with <code>square: true</code> and <code>joins.start</code>, <code>start</code> is a point on that wall&rsquo;s side (a
+click; within its depth of its ends) and the wall starts square to it,
+at its base, towards the side the point is on (the end&rsquo;s side when the
+point is on its centre line, else its left). With <code>corner: butt</code>
+(mitcad#510):
+<ul>
+<li><strong>from the side</strong> (<code>side</code>): its centre line starts at the point&rsquo;s
+place along the wall (snapped, or From and Offset, below), but at
+least half its own depth from the wall&rsquo;s end faces (it never hangs
+past an end: its outer face at most flush with the end face); it
+butts against that wall&rsquo;s side, which gets the backing studs;</li>
+<li><strong>from an end</strong> (<code>end</code>): a point on one of the wall&rsquo;s end faces
+(within 0.5 mm of the face and inside its depth, or beyond the end;
+the faces where its plates end now) starts it beyond that end, its
+side against the end face: its centre line half its own depth past
+the face, its start flush with the wall&rsquo;s side away from the side it
+runs to (the end&rsquo;s side first here, then the point&rsquo;s). It stays
+joined to the wall (<code>joins.start_on: end</code>): that wall is not changed,
+the new wall gets the backing studs where it meets it.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>A frame is a component of its own</strong> (mitcad#522). <code>build_frame</code> makes
+a component named after the frame (<code>Wall 1</code>, <code>Floor 1</code>, <code>Roof 1</code>; <code>Wall 1 (1)</code> when a component has that name) in the BUILD host, placed at the
+host&rsquo;s origin, and makes the frame&rsquo;s members, their fasteners and the
+fasteners&rsquo; joints inside it: the host gets one component per frame, not
+its members, and a frame&rsquo;s Joints are only its own. Joints between frames
+(a fastener connected by hand at a junction of two frames&rsquo; members) stay
+in the host, the common parent. Everything that works on a frame takes
+its component as well as any member: <code>build_edit</code> with <code>frame</code> (laid out
+again inside the same component, renamed with the frame), <code>build_preview</code>
+with <code>frame</code> and <code>component</code>, <code>build_remove</code> with <code>set</code> (the members,
+their fasteners and the component when nothing else is left in it; the
+answer&rsquo;s <code>components</code> lists the parts as before, not the component),
+<code>joins</code> and a roof&rsquo;s <code>walls</code>. The definition&rsquo;s points (<code>start</code>, <code>end</code>,
+<code>outline</code>, <code>direction</code>) are in the component&rsquo;s coordinates, the host&rsquo;s
+until the component is moved: a frame moved as one (its occurrence
+moved) is laid out again where it is, and the frames around it read it
+there; a frame edit&rsquo;s points are in the component&rsquo;s coordinates too.
+<code>build_parts</code> gives each member <code>frame_component</code>; the lead&rsquo;s record keeps
+it with the definition (<code>framing.component</code>). <strong>Frames saved before</strong>
+keep their members flat in their host and load and edit unchanged: laid
+out again (MODIFY Timber Frame, or as a frame another one depends on)
+they stay in the host, their fasteners there too; nothing is re-parented,
+so paths other parts&rsquo; joints and bound lengths name stay valid. Only a
+new frame is made as a component. <strong>The cut list</strong> goes by frame: a
+frame&rsquo;s members are grouped only with members of the same frame, each row
+names its frame (<code>frame</code>, null for parts in no frame), the rows of parts
+in no frame first, then each frame&rsquo;s by name; the stock is worked out
+over all of them as before. Tests: <code>core/model-tests/build-frames/src/frame_component_tests.rs</code>.</p>
+<p><strong>Editing a frame.</strong> <code>build_edit</code> with <code>frame</code> (any of the fields above;
+<code>{}</code> lays it out again as it is) and optionally <code>config</code> (the members'
+row) through any member: the frame laid out again with these fields over
+its definition, in one undo step <code>Edit Wall 1</code>. A wall&rsquo;s <code>length</code> moves
+its end along it. The members whose place stays keep their components
+(placed anew, their length, row and cuts; connectors on them stay), new
+places are made, the others removed as by <code>build_remove</code>; the frame&rsquo;s
+fasteners are taken away and driven anew. The frames that depend on it
+are laid out again too: the walls it joins and those that join it
+(before and after the edit), and the roofs on any of these walls; one
+that can no longer be laid out stays as it was, with a warning. The
+answer as <code>build_frame</code>&rsquo;s, with <code>changed</code> (<code>frame</code>, <code>config</code>).
+Members of a frame are otherwise ordinary parts: a member edited alone
+(its length, ends) keeps its change until the frame is laid out again.</p>
+<p><code>build_edit</code> with <code>frame</code> is class <code>remote</code> (the fasteners are read from
+a library).</p>
+<h2 data-hextra-search-id="build-choosing-and-swapping-fasteners">BUILD: choosing and swapping fasteners<span class="hx:absolute hx:-mt-20" id="build-choosing-and-swapping-fasteners"></span>
+    <a href="#build-choosing-and-swapping-fasteners" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A frame&rsquo;s fastener.</strong> <code>build_frame</code> (and a frame&rsquo;s <code>build_edit</code>) takes
+<code>fastener</code> (a wood screw or nail, <em>Wood fasteners</em>) and <code>fastener_count</code>
+(how many at each junction, default 2). With a row in <code>fastener.config</code>
+every junction gets that size (a nail <code>3.1x90</code>); without one each
+junction&rsquo;s are sized from its members, as <code>build_connect</code> sizes them. The
+definition keeps both: a frame laid out again drives the same fastener,
+size and count. The warnings are <code>build_connect</code>&rsquo;s (the first ten).</p>
+<p><strong>A spacing set&rsquo;s fasteners.</strong> <code>build_place</code> with <code>spacing</code> takes
+<code>spacing.fastener</code> and <code>spacing.fastener_count</code> (as a frame&rsquo;s; none: no
+fasteners, the default). Each member is then fastened to its hosts: at
+every junction of a member with a part outside the set that has no
+connector (a joist on the beams it stands on and reaches, a deck board on
+each joist it crosses), <code>fastener_count</code> of them as <code>build_connect</code> drives
+them, in the same undo step as the set. The answer adds <code>fasteners</code>, the
+junctions fastened, and its <code>warnings</code> the fasteners&rsquo;. The set keeps them
+in its definition: <code>build_edit</code> with <code>spacing</code> (which may change
+<code>fastener</code> and <code>fastener_count</code>) takes the set&rsquo;s fasteners away and
+drives them anew with the members, in its one undo step, and answers
+<code>fasteners</code> too; <code>build_remove</code> with <code>&quot;set&quot;: true</code> removes them with the
+set. A set&rsquo;s fasteners are the wood fasteners at junctions of exactly one
+of its members with another part; one connected there by hand is taken
+away with them when the set is laid out again. <code>build_edit</code> with
+<code>spacing.fastener</code> is class <code>remote</code>.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

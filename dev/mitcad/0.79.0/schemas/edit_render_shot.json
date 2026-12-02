@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes the given fields of a shot: name renames it, the camera's fields move it (null: the field's default). Result: changed. Its reference: model_reference {\"command\": \"edit_render_shot\"}.",
+  "examples": [
+    {
+      "cmd": "edit_render_shot",
+      "id": "shot1",
+      "name": "Front"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "edit_render_shot"
+    },
+    "eye": {
+      "description": "Where the camera is, mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "height": {
+      "description": "How much of the design the image shows: its height at the target, mm",
+      "type": "number"
+    },
+    "id": {
+      "description": "The shot (shot1); needed",
+      "type": "string"
+    },
+    "name": {
+      "description": "Its name, unique among the shots (Shot<n> when left out)",
+      "type": "string"
+    },
+    "perspective": {
+      "default": true,
+      "description": "A perspective projection; orthographic when false",
+      "type": "boolean"
+    },
+    "target": {
+      "description": "The point it looks at, mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "up": {
+      "description": "Upwards in the image, a vector not along the line of sight",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "id"
+  ],
+  "title": "edit_render_shot",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

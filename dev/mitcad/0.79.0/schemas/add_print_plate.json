@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a print plate. Result: id, name. Its reference: model_reference {\"command\": \"add_print_plate\"}.",
+  "examples": [
+    {
+      "cmd": "add_print_plate",
+      "name": "Vase"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "add_print_plate"
+    },
+    "name": {
+      "description": "Its name, unique ignoring case; default Plate <n>",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "add_print_plate",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

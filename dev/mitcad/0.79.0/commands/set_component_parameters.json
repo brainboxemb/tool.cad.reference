@@ -1,0 +1,63 @@
+[
+  {
+    "brief": false,
+    "command": "set_component_parameters",
+    "path": "Options of inserted components",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets an inserted (library or linked) component's options. Result: component, name, part, moves, refused and its options as the library_parts query gives them. Its reference: model_reference {\"command\": \"set_component_parameters\"}.",
+      "examples": [
+        {
+          "cmd": "set_component_parameters",
+          "component": "Shelf board",
+          "parameters": {
+            "holes": null,
+            "length": "600 mm"
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_component_parameters"
+        },
+        "component": {
+          "description": "The component: its uid (C2; C0 the root) or name",
+          "type": "string"
+        },
+        "config": {
+          "description": "Another configuration row to start from (not for a BUILD part: build_edit sets its row)",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "default": {},
+          "description": "{option: an expression of this design's parameters or a number}; null removes the component's own value, so the configuration row's holds",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "component"
+      ],
+      "title": "set_component_parameters",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Options of inserted components",
+    "sections": [],
+    "text": "Options of inserted components\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_component_parameters` | `component`, `parameters` ({option: expression or number; null removes the component's own value, so the row's holds}), `config` (another row to start from; not for a BUILD part, whose row is `build_edit`'s) | `component`, `name`, `part`, `moves`, `refused` and the component's options as `library_parts` gives them; undo step `Change Options of Shelf board` |\n\n## BUILD: a part's automatic name\n\nA placed BUILD part is named after its designation (`Profile 30x30 B8\nL=1000`, the library's pattern with the part's values; a second part of\nthe same designation `… L=1000 (1)`, as a free component name). The name\nfollows the designation while it is automatic:\n\n- A library part (not BUILD) keeps its own rule (its options, row or\n  version changed, `set_component_parameters`, `update_links`), with the\n  same comparison: its old designation, or that with ` (k)`.\n\n## A whole design linked with its components\n\n`insert_component` linked (the default) of a whole design that has\ncomponents (no `parts`, not a library part; with `parameters` or\n`config` too, see Options below) keeps the design's structure, read only, so that its occurrence can be made\nFlexible ([Flexible subassemblies](#flexible-subassemblies-mitcad1793))\nand moves as a flexible copy does:\n\n- **Options (mitcad#2695).** With `parameters` (values of the design's\n  user parameters, expressions of **this** design's parameters or\n  constants) or `config` (a row; alone it is `parameters: {}`) the design\n  is kept as a source in `library_sources` (as a design linked with\n  options without components is) and read configured: its row, the\n  values, the cascade of its rules (constants move, `moves`), a closed\n  table's row setting its other parameters, its bindings settled; then\n  read as above. The link's `tree.options` records `source`, `config`\n  (null: the default row), `parameters` (option → expression text, after\n  the cascade's moves; a number given is written in the parameter's unit,\n  `450 mm`), `values` (the values they had, numbers as mm or rad, texts as\n  they are) and `error` (null, or why the design is not read in the\n  values now). The first component of a file is named after it (`slide`);\n  an insert of the same file (the same link path) in the same `config`\n  and `parameters` texts places another occurrence of that component;\n  other options make a new component named after the row (`slide (L450)`,\n  made unique). A copy with options is refused as before; chosen parts\n  with options are refused, and `set_link_parts` of a design linked with\n  options too.\n  - `set_component_parameters` (`component`, `parameters` with null\n    dropping a value, so that the row's holds, no error when there is\n    none; `config`) configures the kept source again (a design linked\n    without options yet reads its file and keeps it) and updates the tree\n    in place as Update Link does: uids stay, so a flexible occurrence's\n    own values stay within the new limits and joints of this design on\n    its parts hold. One undo step, `Change Options of slide`; the answer\n    as for a derived part, `part` being the linked component's base\n    feature.\n  - **Bound values.** An edit of this design's parameters that changes\n    the values of a design linked with options reads it again in its\n    options in that undo step. A value its rules or closed table do not\n    allow (or one that cannot be evaluated) leaves the tree as it was and\n    sets `error` (the rule in words, `refused`'s `text`); the edit itself\n    goes through (decision 11). A later value that is allowed reads it\n    again and clears the error.\n  - **Read again** (Update Link, Update All Links, opening): a changed\n    file becomes the kept source and is read in the options; when a\n    bound value breaks its rules now the tree stays, the options take the\n    new source with the `error`, and `messages` says so.\n  - **Queries.** The `components` query gives the linked component of a\n    tree `link_options`: `config`, `parameters`, `row` (the row its values\n    match, null when none) and `error`; null for a tree without options.\n    `configure` with `component` (and an optional `config` to try),\n    `library_parts`' and `parts_list`'s `options` give its options as a\n    derived part's (`part` its base feature). `link_parts` gives a file's\n    `rows` and `default_row`. `links` gives it `options` true.\n\n### Component libraries > Materials of inserted components\n\nA component inserted with `insert_component`, from a library (`library`)\nor a file (`path`), linked or as a copy, has the materials and\nappearances its source design gives its bodies, so that its masses,\nparts list and looks are those of the source:\n\n- **Linked with options** (`parameters`, [Options of inserted\n  components](#options-of-inserted-components), mitcad#1923): the derived\n  part's bodies take what the source design, in the part's row and\n  values, gives them, by the same rules: when it is inserted, when its\n  source is read again (`update_library_parts` with another version or\n  row, `update_links` and `update_link` for a linked file that changed)\n  and when `set_component_parameters` changes its row. To know which\n  bodies the source shows, its design is evaluated once more then, unless\n  it gives no body a material or an appearance. What it gave each body is\n  recorded on the component's link (`given`); a body whose material or\n  appearance was set by hand, or by a binding, keeps it. Changed values\n  of its options alone do not read the materials again. A copy has the\n  design's own parameters and takes no options (`\"link\": false` with\n  `parameters` is refused); it brings its materials as every copy does.\n\n## Options of inserted components\n\n- **The source's rules hold.** A **bound** value (its expression names\n  this design's parameters, or it is one) is never moved; a **constant**\n  is. The cascade runs when the options are set (insert,\n  `set_component_parameters`, `update_library_parts`, `update_links`):\n  the constants it moves are written into the part and listed in `moves`\n  (`option`, `from`, `to`, `from_expression`, `to_expression`, `rule`,\n  `text`: `Length 1500 mm → 1000 mm: Black is short`). When a bound value\n  breaks a rule, the part fails with the rule (`the rule Black is short:\n  …`): the component has the error status of a failed feature, the answers\n  give it as `refused` (`rule`, `message`, `text`), and the design's own\n  change (`set_parameter` of the bound parameter) goes through. A constant\n  that a later change of a bound value no longer allows is moved in the\n  evaluation, with a warning on the part.\n\n| Query | Fields | Result |\n|---|---|---|\n| `configure` | `component` (an inserted component, a BUILD part or a design linked with its components and options) and optional `parameters` (values to try, by option, as `set_component_parameters` takes them) and `config` (a row to try instead of its own, mitcad#2695; an unknown row is refused with the rows) | the `configure` answer (`options`, `row`, `designation_values`, `moves`, `refused`, `problems`) for that component's source with its values, `designation`, `parameters` (its values as written) and `error` (as `library_parts` gives them); its bound options are `driven` and have `bound` true and `parameter` (the expression). The tried constants may move; nothing changes |\n| `library_parts`, `parts_list` | | a component with options has `options`: `part`, `source`, `config`, `parameters` (its values as written: the part's own expression, or the name of the design's parameter), `row`, `designation`, `error` (the rule a bound value breaks, or why the source cannot be made; null) and `options` (as the `configure` query's) |\n\n**A part's rows (mitcad#1812).** The `configure` query with `component`\nalso gives the rows a derived part may take, for its edit panel:\n`rows` (the source's configuration rows' names, in the table's order;\nempty for a source without rows), `config` (the part's own row, null\nwhen it takes the source's default) and `default_row` (that default,\nnull without rows). A BUILD part changes its row with `build_edit`'s\n`config`, another component with `set_component_parameters`' `config`.\nIt also gives `closed` (mitcad#1950): whether the source's table is\nclosed, so that the edit panel offers an open table's options beside its\nrows (a part cut to length's L beside its stock rows) and a closed\ntable's by its rows only, but for its `open` options (mitcad#1950), which\nthe answer lists and the panel offers beside the rows.\n",
+    "truncated": false
+  }
+]

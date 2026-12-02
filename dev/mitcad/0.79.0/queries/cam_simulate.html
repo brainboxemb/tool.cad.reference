@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>cam_simulate – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON CAM: stock simulation
+Native reference text CAM: stock simulation
+Query Fields Result cam_simulate setup, until ({operation (id), move (index in its toolpath)}; the end when left out), frames (moves to take snapshots after, at most 1000), resolution (mm), max_nodes, tolerance (thicknesses up to it count as none; 0.01 mm), result (heights, the default, or remaining) {setup, work, grid: {origin, step, nx, ny, bottom, top}, until (the last move cut), rapid_cuts: [{message, operation, move, leg, depth, at}], removed (mm³), lowest}; with heights: initial and heights (runs before and after), frames: [{operation, move, runs}] (each the changes since the snapshot before, the first since initial) and part (runs; with bodies); with bodies: remaining: {tolerance, max, mean, volume, area, thickest: [{at, model, thickness}], gouge, gouges, beside, beside_volume, part_nodes, beside_nodes} (the places in work coordinates and in the model, the thickest first, apart by the smallest tool’s diameter). Refused while an operation fails CAM: turning on a lathe cam_simulate: {&#34;turning&#34;: true, work, stock {z, inner, outer}, left, left_at, gouges, rapid_cuts}: the stock’s section cut by the program (radii per Z, resolution apart, 0.05 mm), the most material left over the part, where tools cut into it and rapids that cut. CAM: live tools on a lathe’s C axis cam_simulate: live: per side (the face; each cylinder of the diameter) {side, operations (ids), grid, initial, heights, part (runs, as the milling simulation&#39;s), removed, rapid_cuts, remaining {tolerance, max, mean, volume, thickest, gouge, gouges}}: the live operations cut out of the turned stock (as the turning before the first of them left it) seen from the face, or unrolled on the cylinder with heights the distance from the axis, compared with the setup’s bodies seen the same way. CAM: the Y axis, the B head and the sub-spindle cam_simulate: live has a group per plane (side as above, its map the turned stock seen along the tool), and solid the whole program cut out of the bar in 3D: {step, cubes, initial, volume, milled, left, gouge (mm³), gouges [{at, model}], rapid_cuts [{message, operation (id), at, model}], mesh {vertices (x, y, z in the design), triangles (three vertex indices each)}}. CAM: live tools on the sub-spindle cam_simulate: live has groups of their own for the sub-spindle’s live operations (sub_spindle: true): their maps of the stock as the sub-spindle holds it (the remnant the part-off leaves on the main spindle gone, in its coordinates), their places’ model in the design where the part was; solid cuts them where their sub-spindle coordinates are, the remnant gone at the hand-over. CAM: the sub-spindle’s body, its moving zones and a Z-only control cam_simulate: sub_spindle_hits, the same findings (message, operation, at); without the setup’s placement those of the main spindle’s operations are left out (where the sub-spindle waits is a machine Z).
+An operation on the main spindle after the sub-spindle’s (its first not suppressed one): cam_generate refuses it (state failed, error “It is on the main spindle after the sub-spindle’s operations: move it before them.”) and computes the others; cam_setups and cam_operations give it a problem with the same words; cam_post and cam_simulate refuse the setup with it (“Turn Facing 3: It is on the main spindle after …”)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/queries/cam_simulate.html" itemprop="url" />
+
+<meta property="og:title" content="cam_simulate">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+CAM: stock simulation
+Native reference text
+    CAM: stock simulation
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					cam_simulate
+					setup, until ({operation (id), move (index in its toolpath)}; the end when left out), frames (moves to take snapshots after, at most 1000), resolution (mm), max_nodes, tolerance (thicknesses up to it count as none; 0.01 mm), result (heights, the default, or remaining)
+					{setup, work, grid: {origin, step, nx, ny, bottom, top}, until (the last move cut), rapid_cuts: [{message, operation, move, leg, depth, at}], removed (mm³), lowest}; with heights: initial and heights (runs before and after), frames: [{operation, move, runs}] (each the changes since the snapshot before, the first since initial) and part (runs; with bodies); with bodies: remaining: {tolerance, max, mean, volume, area, thickest: [{at, model, thickness}], gouge, gouges, beside, beside_volume, part_nodes, beside_nodes} (the places in work coordinates and in the model, the thickest first, apart by the smallest tool&rsquo;s diameter). Refused while an operation fails
+			
+	
+
+CAM: turning on a lathe
+    
+cam_simulate: {&quot;turning&quot;: true, work, stock {z, inner, outer}, left, left_at, gouges, rapid_cuts}: the stock&rsquo;s section cut by the
+program (radii per Z, resolution apart, 0.05 mm), the most material
+left over the part, where tools cut into it and rapids that cut.
+
+CAM: live tools on a lathe&rsquo;s C axis
+    
+cam_simulate: live: per side (the face; each cylinder of the
+diameter) {side, operations (ids), grid, initial, heights, part (runs, as the milling simulation&#39;s), removed, rapid_cuts, remaining {tolerance, max, mean, volume, thickest, gouge, gouges}}: the live
+operations cut out of the turned stock (as the turning before the
+first of them left it) seen from the face, or unrolled on the
+cylinder with heights the distance from the axis, compared with the
+setup&rsquo;s bodies seen the same way.
+
+CAM: the Y axis, the B head and the sub-spindle
+    
+cam_simulate: live has a group per plane (side as above,
+its map the turned stock seen along the tool), and solid the whole
+program cut out of the bar in 3D: {step, cubes, initial, volume, milled, left, gouge (mm³), gouges [{at, model}], rapid_cuts [{message, operation (id), at, model}], mesh {vertices (x, y, z in the design), triangles (three vertex indices each)}}.
+
+CAM: live tools on the sub-spindle
+    
+cam_simulate: live has groups of their own for the
+sub-spindle&rsquo;s live operations (sub_spindle: true): their maps of the
+stock as the sub-spindle holds it (the remnant the part-off leaves on
+the main spindle gone, in its coordinates), their places&rsquo; model in
+the design where the part was; solid cuts them where their
+sub-spindle coordinates are, the remnant gone at the hand-over.
+
+CAM: the sub-spindle&rsquo;s body, its moving zones and a Z-only control
+    
+
+cam_simulate: sub_spindle_hits, the same findings (message,
+operation, at); without the setup&rsquo;s placement those of the main
+spindle&rsquo;s operations are left out (where the sub-spindle waits is a
+machine Z).
+
+
+An operation on the main spindle after the sub-spindle&rsquo;s (its
+first not suppressed one): cam_generate refuses it (state
+failed, error &ldquo;It is on the main spindle after the sub-spindle&rsquo;s
+operations: move it before them.&rdquo;) and computes the others;
+cam_setups and cam_operations give it a problem with the same
+words; cam_post and cam_simulate refuse the setup with it
+(&ldquo;Turn Facing 3: It is on the main spindle after …&rdquo;).
+
+
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/queries/cam_simulate.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="cam_simulate">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON CAM: stock simulation
+Native reference text CAM: stock simulation
+Query Fields Result cam_simulate setup, until ({operation (id), move (index in its toolpath)}; the end when left out), frames (moves to take snapshots after, at most 1000), resolution (mm), max_nodes, tolerance (thicknesses up to it count as none; 0.01 mm), result (heights, the default, or remaining) {setup, work, grid: {origin, step, nx, ny, bottom, top}, until (the last move cut), rapid_cuts: [{message, operation, move, leg, depth, at}], removed (mm³), lowest}; with heights: initial and heights (runs before and after), frames: [{operation, move, runs}] (each the changes since the snapshot before, the first since initial) and part (runs; with bodies); with bodies: remaining: {tolerance, max, mean, volume, area, thickest: [{at, model, thickness}], gouge, gouges, beside, beside_volume, part_nodes, beside_nodes} (the places in work coordinates and in the model, the thickest first, apart by the smallest tool’s diameter). Refused while an operation fails CAM: turning on a lathe cam_simulate: {&#34;turning&#34;: true, work, stock {z, inner, outer}, left, left_at, gouges, rapid_cuts}: the stock’s section cut by the program (radii per Z, resolution apart, 0.05 mm), the most material left over the part, where tools cut into it and rapids that cut. CAM: live tools on a lathe’s C axis cam_simulate: live: per side (the face; each cylinder of the diameter) {side, operations (ids), grid, initial, heights, part (runs, as the milling simulation&#39;s), removed, rapid_cuts, remaining {tolerance, max, mean, volume, thickest, gouge, gouges}}: the live operations cut out of the turned stock (as the turning before the first of them left it) seen from the face, or unrolled on the cylinder with heights the distance from the axis, compared with the setup’s bodies seen the same way. CAM: the Y axis, the B head and the sub-spindle cam_simulate: live has a group per plane (side as above, its map the turned stock seen along the tool), and solid the whole program cut out of the bar in 3D: {step, cubes, initial, volume, milled, left, gouge (mm³), gouges [{at, model}], rapid_cuts [{message, operation (id), at, model}], mesh {vertices (x, y, z in the design), triangles (three vertex indices each)}}. CAM: live tools on the sub-spindle cam_simulate: live has groups of their own for the sub-spindle’s live operations (sub_spindle: true): their maps of the stock as the sub-spindle holds it (the remnant the part-off leaves on the main spindle gone, in its coordinates), their places’ model in the design where the part was; solid cuts them where their sub-spindle coordinates are, the remnant gone at the hand-over. CAM: the sub-spindle’s body, its moving zones and a Z-only control cam_simulate: sub_spindle_hits, the same findings (message, operation, at); without the setup’s placement those of the main spindle’s operations are left out (where the sub-spindle waits is a machine Z).
+An operation on the main spindle after the sub-spindle’s (its first not suppressed one): cam_generate refuses it (state failed, error “It is on the main spindle after the sub-spindle’s operations: move it before them.”) and computes the others; cam_setups and cam_operations give it a problem with the same words; cam_post and cam_simulate refuse the setup with it (“Turn Facing 3: It is on the main spindle after …”).">
+	<meta itemprop="wordCount" content="1740">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="cam_simulate">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON CAM: stock simulation
+Native reference text CAM: stock simulation
+Query Fields Result cam_simulate setup, until ({operation (id), move (index in its toolpath)}; the end when left out), frames (moves to take snapshots after, at most 1000), resolution (mm), max_nodes, tolerance (thicknesses up to it count as none; 0.01 mm), result (heights, the default, or remaining) {setup, work, grid: {origin, step, nx, ny, bottom, top}, until (the last move cut), rapid_cuts: [{message, operation, move, leg, depth, at}], removed (mm³), lowest}; with heights: initial and heights (runs before and after), frames: [{operation, move, runs}] (each the changes since the snapshot before, the first since initial) and part (runs; with bodies); with bodies: remaining: {tolerance, max, mean, volume, area, thickest: [{at, model, thickness}], gouge, gouges, beside, beside_volume, part_nodes, beside_nodes} (the places in work coordinates and in the model, the thickest first, apart by the smallest tool’s diameter). Refused while an operation fails CAM: turning on a lathe cam_simulate: {&#34;turning&#34;: true, work, stock {z, inner, outer}, left, left_at, gouges, rapid_cuts}: the stock’s section cut by the program (radii per Z, resolution apart, 0.05 mm), the most material left over the part, where tools cut into it and rapids that cut. CAM: live tools on a lathe’s C axis cam_simulate: live: per side (the face; each cylinder of the diameter) {side, operations (ids), grid, initial, heights, part (runs, as the milling simulation&#39;s), removed, rapid_cuts, remaining {tolerance, max, mean, volume, thickest, gouge, gouges}}: the live operations cut out of the turned stock (as the turning before the first of them left it) seen from the face, or unrolled on the cylinder with heights the distance from the axis, compared with the setup’s bodies seen the same way. CAM: the Y axis, the B head and the sub-spindle cam_simulate: live has a group per plane (side as above, its map the turned stock seen along the tool), and solid the whole program cut out of the bar in 3D: {step, cubes, initial, volume, milled, left, gouge (mm³), gouges [{at, model}], rapid_cuts [{message, operation (id), at, model}], mesh {vertices (x, y, z in the design), triangles (three vertex indices each)}}. CAM: live tools on the sub-spindle cam_simulate: live has groups of their own for the sub-spindle’s live operations (sub_spindle: true): their maps of the stock as the sub-spindle holds it (the remnant the part-off leaves on the main spindle gone, in its coordinates), their places’ model in the design where the part was; solid cuts them where their sub-spindle coordinates are, the remnant gone at the hand-over. CAM: the sub-spindle’s body, its moving zones and a Z-only control cam_simulate: sub_spindle_hits, the same findings (message, operation, at); without the setup’s placement those of the main spindle’s operations are left out (where the sub-spindle waits is a machine Z).
+An operation on the main spindle after the sub-spindle’s (its first not suppressed one): cam_generate refuses it (state failed, error “It is on the main spindle after the sub-spindle’s operations: move it before them.”) and computes the others; cam_setups and cam_operations give it a problem with the same words; cam_post and cam_simulate refuse the setup with it (“Turn Facing 3: It is on the main spindle after …”).">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-commands"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-queries" aria-current="true"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>cam_simulate</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.79.0/queries/cam_simulate.json">Native JSON</a>
+</p>
+<p>CAM: stock simulation</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CAM: stock simulation</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_simulate</code></td>
+					<td><code>setup</code>, <code>until</code> (<code>{operation (id), move (index in its toolpath)}</code>; the end when left out), <code>frames</code> (moves to take snapshots after, at most 1000), <code>resolution</code> (mm), <code>max_nodes</code>, <code>tolerance</code> (thicknesses up to it count as none; 0.01 mm), <code>result</code> (<code>heights</code>, the default, or <code>remaining</code>)</td>
+					<td><code>{setup, work, grid: {origin, step, nx, ny, bottom, top}, until (the last move cut), rapid_cuts: [{message, operation, move, leg, depth, at}], removed (mm³), lowest}</code>; with <code>heights</code>: <code>initial</code> and <code>heights</code> (runs before and after), <code>frames: [{operation, move, runs}]</code> (each the changes since the snapshot before, the first since <code>initial</code>) and <code>part</code> (runs; with bodies); with bodies: <code>remaining: {tolerance, max, mean, volume, area, thickest: [{at, model, thickness}], gouge, gouges, beside, beside_volume, part_nodes, beside_nodes}</code> (the places in work coordinates and in the model, the thickest first, apart by the smallest tool&rsquo;s diameter). Refused while an operation fails</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-turning-on-a-lathe">CAM: turning on a lathe<span class="hx:absolute hx:-mt-20" id="cam-turning-on-a-lathe"></span>
+    <a href="#cam-turning-on-a-lathe" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_simulate</code>:</strong> <code>{&quot;turning&quot;: true, work, stock {z, inner, outer}, left, left_at, gouges, rapid_cuts}</code>: the stock&rsquo;s section cut by the
+program (radii per Z, <code>resolution</code> apart, 0.05 mm), the most material
+left over the part, where tools cut into it and rapids that cut.</li>
+</ul>
+<h2 data-hextra-search-id="cam-live-tools-on-a-lathes-c-axis">CAM: live tools on a lathe&rsquo;s C axis<span class="hx:absolute hx:-mt-20" id="cam-live-tools-on-a-lathes-c-axis"></span>
+    <a href="#cam-live-tools-on-a-lathes-c-axis" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_simulate</code>:</strong> <code>live</code>: per side (the face; each cylinder of the
+diameter) <code>{side, operations (ids), grid, initial, heights, part (runs, as the milling simulation's), removed, rapid_cuts, remaining {tolerance, max, mean, volume, thickest, gouge, gouges}}</code>: the live
+operations cut out of the turned stock (as the turning before the
+first of them left it) seen from the face, or unrolled on the
+cylinder with heights the distance from the axis, compared with the
+setup&rsquo;s bodies seen the same way.</li>
+</ul>
+<h2 data-hextra-search-id="cam-the-y-axis-the-b-head-and-the-sub-spindle">CAM: the Y axis, the B head and the sub-spindle<span class="hx:absolute hx:-mt-20" id="cam-the-y-axis-the-b-head-and-the-sub-spindle"></span>
+    <a href="#cam-the-y-axis-the-b-head-and-the-sub-spindle" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_simulate</code>:</strong> <code>live</code> has a group per plane (<code>side</code> as above,
+its map the turned stock seen along the tool), and <code>solid</code> the whole
+program cut out of the bar in 3D: <code>{step, cubes, initial, volume, milled, left, gouge (mm³), gouges [{at, model}], rapid_cuts [{message, operation (id), at, model}], mesh {vertices (x, y, z in the design), triangles (three vertex indices each)}}</code>.</li>
+</ul>
+<h2 data-hextra-search-id="cam-live-tools-on-the-sub-spindle">CAM: live tools on the sub-spindle<span class="hx:absolute hx:-mt-20" id="cam-live-tools-on-the-sub-spindle"></span>
+    <a href="#cam-live-tools-on-the-sub-spindle" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_simulate</code>:</strong> <code>live</code> has groups of their own for the
+sub-spindle&rsquo;s live operations (<code>sub_spindle: true</code>): their maps of the
+stock as the sub-spindle holds it (the remnant the part-off leaves on
+the main spindle gone, in its coordinates), their places&rsquo; <code>model</code> in
+the design where the part was; <code>solid</code> cuts them where their
+sub-spindle coordinates are, the remnant gone at the hand-over.</li>
+</ul>
+<h2 data-hextra-search-id="cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control">CAM: the sub-spindle&rsquo;s body, its moving zones and a Z-only control<span class="hx:absolute hx:-mt-20" id="cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control"></span>
+    <a href="#cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong><code>cam_simulate</code>:</strong> <code>sub_spindle_hits</code>, the same findings (<code>message</code>,
+<code>operation</code>, <code>at</code>); without the setup&rsquo;s <code>placement</code> those of the main
+spindle&rsquo;s operations are left out (where the sub-spindle waits is a
+machine Z).</p>
+</li>
+<li>
+<p><strong>An operation on the main spindle after the sub-spindle&rsquo;s</strong> (its
+first not suppressed one): <code>cam_generate</code> refuses it (<code>state</code>
+<code>failed</code>, <code>error</code> &ldquo;It is on the main spindle after the sub-spindle&rsquo;s
+operations: move it before them.&rdquo;) and computes the others;
+<code>cam_setups</code> and <code>cam_operations</code> give it a <code>problem</code> with the same
+words; <code>cam_post</code> and <code>cam_simulate</code> refuse the setup with it
+(&ldquo;Turn Facing 3: It is on the main spindle after …&rdquo;).</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="cam-the-sub-spindle-drawn-in-simulate-the-turrets-body-against-it-its-own-profile">CAM: the sub-spindle drawn in Simulate, the turret&rsquo;s body against it, its own profile<span class="hx:absolute hx:-mt-20" id="cam-the-sub-spindle-drawn-in-simulate-the-turrets-body-against-it-its-own-profile"></span>
+    <a href="#cam-the-sub-spindle-drawn-in-simulate-the-turrets-body-against-it-its-own-profile" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong>The lathe check</strong> and <strong><code>cam_simulate</code>&rsquo;s <code>sub_spindle_hits</code></strong>: the
+profile as a third part (&ldquo;Drill 1: the tool runs into the sub-spindle&rsquo;s
+body.&rdquo;); with a <code>turret_body</code>, at each of the tool&rsquo;s points the box
+against the chuck, the housing, the profile and the moving zones, one
+finding per operation and part after the tool&rsquo;s: &ldquo;Turn Facing 2: the
+turret runs into the sub-spindle&rsquo;s chuck.&rdquo;, &ldquo;… the turret runs into the
+sub-spindle&rsquo;s housing.&rdquo;, &ldquo;… the turret runs into the sub-spindle&rsquo;s
+body.&rdquo;, &ldquo;Turn Facing 2: the turret runs into Sub guard, which moves
+with the sub-spindle.&rdquo;; <code>at</code> the tool&rsquo;s place where the view draws it.</p>
+</li>
+<li>
+<p><strong><code>cam_simulate</code>&rsquo;s <code>sub_spindle</code></strong> (null on a lathe without a
+sub-spindle or without a body to draw): <code>outline</code>, its parts as the
+view draws them, each a list of <code>[behind, radius]</code> points along the
+spindle axis behind its jaws&rsquo; face (the chuck, the housing, the
+profile; a part without end as long as its diameter, at least 20 mm),
+and <code>operations</code>, per program operation <code>{id, face}</code>: the work Z of its
+jaws&rsquo; face on the part where the view draws the operation (for the
+sub-spindle&rsquo;s operations where the part was before the hand-over pulled
+it back, at the grip; for the parting off at the grip; for the main
+spindle&rsquo;s where it waits), <code>face</code> null where that is not known
+(without the setup&rsquo;s <code>placement</code>).</p>
+</li>
+</ul>
+<p>Tests: <code>core/cam/src/turning/sub_turret_tests.rs</code> (the data kept and
+refused; the profile&rsquo;s body; the outline and where it is drawn; the
+turret&rsquo;s body against the chuck and a moving zone; a nose of the
+profile), <code>core/model-tests/cam/src/sub_turret_tests.rs</code> (the api: kept
+and refused; <code>cam_simulate</code>&rsquo;s <code>sub_spindle</code> moving through the hand-over;
+the turret&rsquo;s finding at Generate and in the simulation),
+<code>app/tests/cam_sub_drawn.cpp</code> and the UI test
+<code>tools/ui-cam-mill-turn-sub-test.sh</code> with
+<code>app.ui-windows-cam-mill-turn-sub</code> and <code>app.ui-macos-cam-mill-turn-sub</code>.</p>
+<h2 data-hextra-search-id="cam-the-zones-and-the-turret-drawn-in-simulate-the-turret-against-the-main-chuck-and-the-fixed-zones">CAM: the zones and the turret drawn in Simulate, the turret against the main chuck and the fixed zones<span class="hx:absolute hx:-mt-20" id="cam-the-zones-and-the-turret-drawn-in-simulate-the-turret-against-the-main-chuck-and-the-fixed-zones"></span>
+    <a href="#cam-the-zones-and-the-turret-drawn-in-simulate-the-turret-against-the-main-chuck-and-the-fixed-zones" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_simulate</code></strong> of a lathe setup gives besides <code>sub_spindle</code>:
+<code>turret_hits</code>, the turret&rsquo;s findings above (empty without the setup&rsquo;s
+<code>placement</code>); <code>zones</code>, per program operation <code>{id, zones: [{name, moving, min, max}, …]}</code>, the zones as the view draws them while it cuts
+(work coordinates where the view draws the operation: the fixed zones
+with the setup&rsquo;s <code>placement</code> only, those moving with the sub-spindle
+where it is; Y the machine&rsquo;s on a lathe with a Y axis, else 0); and
+<code>turret</code>, per program operation with a turret&rsquo;s body <code>{id, x, z, x_axis}</code>: the box from the tool&rsquo;s point, X along <code>x_axis</code> (the
+machine&rsquo;s X in the work X and Y; null: away from the spindle axis
+through the tool&rsquo;s point, for a live tool on the face or the diameter),
+Z along the work Z.</li>
+</ul>
+<p>Tests: <code>core/cam/src/turning/turret_tests.rs</code> (the bodies of single
+stations kept and refused; the turret&rsquo;s body against the main chuck and
+a fixed zone; the zones&rsquo; Y, fixed and moving; the zones and the turret as
+drawn), <code>core/model-tests/cam/src/turret_tests.rs</code> (the api: kept and
+refused; the hits in Generate and <code>cam_simulate</code>; <code>zones</code> and <code>turret</code>),
+<code>app/tests/cam_machine_drawn.cpp</code> and the UI test
+<code>tools/ui-cam-mill-turn-sub-test.sh</code> with
+<code>app.ui-windows-cam-mill-turn-sub</code> and <code>app.ui-macos-cam-mill-turn-sub</code>.</p>
+<h2 data-hextra-search-id="cam-manual-g-code-in-a-lathe-setup">CAM: manual G-code in a lathe setup<span class="hx:absolute hx:-mt-20" id="cam-manual-g-code-in-a-lathe-setup"></span>
+    <a href="#cam-manual-g-code-in-a-lathe-setup" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_simulate</code></strong> and the lathe check do not see the blocks&rsquo; moves.</li>
+</ul>
+<h2 data-hextra-search-id="cam-turn-finishing-into-undercuts">CAM: Turn Finishing into undercuts<span class="hx:absolute hx:-mt-20" id="cam-turn-finishing-into-undercuts"></span>
+    <a href="#cam-turn-finishing-into-undercuts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The finish takes the undercut in one pass, so with <code>&quot;tool&quot;</code> and <code>&quot;free&quot;</code>
+the depth it goes under the bridged contour (radius, measured along X at
+every point of the contour, between the vertices of an arc too) must not
+pass the insert&rsquo;s depth of cut (the tool&rsquo;s <code>flute_length</code>), unless a
+roughing before it leaves less there (mitcad#2549). The
+operation fails with the depths in words, &ldquo;The undercut is 2 mm deep
+(radius), 1 mm deeper than the insert&rsquo;s depth of cut (1 mm): rough it
+first with a Turn Roughing that plunges, finish it with Don&rsquo;t plunge, or
+with an insert that cuts that deep.&rdquo;, the deepest
+point of the contour as its place (a point, painted on hover), and the
+detail for agents with where it is: &ldquo;The undercut at Z -12 is 2 mm deep
+(radius), 1 mm deeper than the insert&rsquo;s depth of cut (1 mm).&rdquo; (work Z;
+in the raw <code>error</code>&rsquo;s placed tail). A plunging finish is a G70 only where its contour is the
+roughing&rsquo;s (a part without an undercut); otherwise <code>cam_post</code> writes it
+move by move. <code>cam_simulate</code> draws a turning tool&rsquo;s or boring bar&rsquo;s
+trailing edge rising at its back angle behind the nose, so a wall
+steeper than the tool can follow shows as a gouge; a tool without one
+keeps the flat edge behind the nose.</p>
+<h2 data-hextra-search-id="reverse-z-on-a-lathe-setup">Reverse Z on a lathe setup<span class="hx:absolute hx:-mt-20" id="reverse-z-on-a-lathe-setup"></span>
+    <a href="#reverse-z-on-a-lathe-setup" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The direction is decided where the setup&rsquo;s frame is built
+(<code>Document::turn_frame</code>), before anything is derived from it, so:</p>
+<ul>
+<li>the turned profile, the paths, the program, the lathe check and the
+simulation all read that frame (<code>cam_setups</code>, <code>cam_toolpaths</code> and
+<code>cam_simulate</code> give the same <code>work</code>).</li>
+</ul>
+<h2 data-hextra-search-id="cam-points-profiles-for-turning">CAM: Points profiles for turning<span class="hx:absolute hx:-mt-20" id="cam-points-profiles-for-turning"></span>
+    <a href="#cam-points-profiles-for-turning" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A setup without bodies</strong> (none picked and none in the design) turns
+its bar alone, everything given explicitly: the spindle axis (<code>wcs.z</code>,
+an axis; the design&rsquo;s Z when left out), the work zero on it
+(<code>wcs.origin</code> a point; else where the axis passes the design&rsquo;s origin,
+or the axis&rsquo;s own point), and the bar: <code>stock</code> <code>around_bodies</code> with
+<code>lathe.stock_diameter</code> and <code>stock_length</code> (its face <code>top</code> in front of
+the work zero), or a stock <code>body</code>; <code>stock_bore</code> makes it a tube. The
+turned part is the bar from the work zero towards the chuck: Turn Facing
+cuts what is in front of the zero; roughings and finishes need a points
+profile (&ldquo;The setup has no bodies to turn: choose a points profile as
+the operation&rsquo;s geometry.&rdquo;). Without the bar&rsquo;s size <code>cam_setups</code> gives
+the setup&rsquo;s <code>work</code> the error &ldquo;The setup has no bodies to turn: give the
+bar&rsquo;s diameter and length to turn points profiles without a model.&rdquo;. A
+bar that does not reach past the work zero is refused saying what to
+change (<a href="#cam-a-lathe-job-without-a-model-end-to-end-mitcad2816">A lathe job without a model end to
+end</a>
+), and so is
+the sub-spindle&rsquo;s hand-over (&ldquo;The sub-spindle takes a part over only in
+a setup with bodies to turn.&rdquo;). <code>cam_simulate</code> compares the turned stock
+with the profile of the last finish of each side on the main spindle
+(else of the last roughing).</p>
+<h2 data-hextra-search-id="cam-rest-machining-from-earlier-operations">CAM: Rest Machining from earlier operations<span class="hx:absolute hx:-mt-20" id="cam-rest-machining-from-earlier-operations"></span>
+    <a href="#cam-rest-machining-from-earlier-operations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Rest machining (<code>{&quot;type&quot;: &quot;rest&quot;}</code>) can work from what earlier operations
+actually cut instead of what a bigger tool could reach (mitcad#2821,
+GitHub mitcad/Mitcad#883; docs/cam.md, &ldquo;Rest clean-up&rdquo;). The kind&rsquo;s
+<code>source</code>:</p>
+<ul>
+<li><strong>The cut:</strong> those operations&rsquo; toolpaths, computed as <code>cam_generate</code>
+computes them, are cut into the setup&rsquo;s stock on the stock simulation&rsquo;s
+height map (<code>cam_simulate</code>&rsquo;s, an eighth of the smallest tool&rsquo;s
+diameter, this one&rsquo;s too); the rest cuts its pocket loops at each level
+only where its tool meets material left above the level within its
+areas (more than 0.01 mm). Its areas, depths and stock to leave stay its
+own. Nothing left: no moves.</li>
+</ul>
+<h2 data-hextra-search-id="cam-a-lathe-job-without-a-model-end-to-end">CAM: A lathe job without a model end to end<span class="hx:absolute hx:-mt-20" id="cam-a-lathe-job-without-a-model-end-to-end"></span>
+    <a href="#cam-a-lathe-job-without-a-model-end-to-end" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The setup without bodies of <a href="#cam-points-profiles-for-turning-mitcad2766">Points profiles for
+turning</a>
+ carries a whole job
+on an empty design (GitHub mitcad/Mitcad#853): <code>cam_setup_add</code> with
+<code>stock</code> <code>{&quot;kind&quot;: &quot;around_bodies&quot;, &quot;top&quot;: 1}</code> and <code>lathe</code>
+<code>{&quot;stock_diameter&quot;: 30, &quot;stock_length&quot;: 60, &quot;profiles&quot;: [...]}</code>, then
+Turn Facing, and Turn Roughing and Turn Finishing with <code>turning.profile</code>;
+<code>cam_generate</code>, <code>cam_post</code> and <code>cam_simulate</code> as for a modeled part.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

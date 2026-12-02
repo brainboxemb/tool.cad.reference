@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>printable_bearing – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Printable bearings
+Native reference text Printable bearings A printable_bearing feature (mitcad#577; core/model/src/features/printable_bearing.rs the definition, its section, placement and checks, bearing_sizes.rs the standard sizes, api/bearings.rs the queries and the parts list’s purchased rows) makes a deep groove bearing that a 3D printer prints in one piece: an inner race, an outer race and the rolling elements, each a body of its own, with clearances between them so that nothing touches; or a variant that takes bought 6 mm airsoft balls in a snap-in cage. It is a bearing to print, not a bought one (bought bearings are library parts). The application’s Bearing panel makes them (app/COMMANDS.md ). Tests: features::printable_bearing_tests, tools/cli/tests/bearings.json (cli.bearings, and cli.bearings_3mf: the 608’s bodies as the parts of one 3MF object)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/features/printable_bearing.html" itemprop="url" />
+
+<meta property="og:title" content="printable_bearing">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Printable bearings
+Native reference text
+    Printable bearings
+    A printable_bearing feature (mitcad#577;
+core/model/src/features/printable_bearing.rs the definition, its
+section, placement and checks, bearing_sizes.rs the standard sizes,
+api/bearings.rs the queries and the parts list&rsquo;s purchased rows) makes
+a deep groove bearing that a 3D printer prints in one piece: an inner
+race, an outer race and the rolling elements, each a body of its own,
+with clearances between them so that nothing touches; or a variant that
+takes bought 6 mm airsoft balls in a snap-in cage. It is a bearing to
+print, not a bought one (bought bearings are library parts). The
+application&rsquo;s Bearing panel makes them
+(app/COMMANDS.md
+).
+Tests: features::printable_bearing_tests, tools/cli/tests/bearings.json
+(cli.bearings, and cli.bearings_3mf: the 608&rsquo;s bodies as the parts of
+one 3MF object).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/features/printable_bearing.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="printable_bearing">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Printable bearings
+Native reference text Printable bearings A printable_bearing feature (mitcad#577; core/model/src/features/printable_bearing.rs the definition, its section, placement and checks, bearing_sizes.rs the standard sizes, api/bearings.rs the queries and the parts list’s purchased rows) makes a deep groove bearing that a 3D printer prints in one piece: an inner race, an outer race and the rolling elements, each a body of its own, with clearances between them so that nothing touches; or a variant that takes bought 6 mm airsoft balls in a snap-in cage. It is a bearing to print, not a bought one (bought bearings are library parts). The application’s Bearing panel makes them (app/COMMANDS.md ). Tests: features::printable_bearing_tests, tools/cli/tests/bearings.json (cli.bearings, and cli.bearings_3mf: the 608’s bodies as the parts of one 3MF object).">
+	<meta itemprop="wordCount" content="1981">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="printable_bearing">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Printable bearings
+Native reference text Printable bearings A printable_bearing feature (mitcad#577; core/model/src/features/printable_bearing.rs the definition, its section, placement and checks, bearing_sizes.rs the standard sizes, api/bearings.rs the queries and the parts list’s purchased rows) makes a deep groove bearing that a 3D printer prints in one piece: an inner race, an outer race and the rolling elements, each a body of its own, with clearances between them so that nothing touches; or a variant that takes bought 6 mm airsoft balls in a snap-in cage. It is a bearing to print, not a bought one (bought bearings are library parts). The application’s Bearing panel makes them (app/COMMANDS.md ). Tests: features::printable_bearing_tests, tools/cli/tests/bearings.json (cli.bearings, and cli.bearings_3mf: the 608’s bodies as the parts of one 3MF object).">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-commands"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-features" aria-current="true"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-queries"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>printable_bearing</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.79.0/features/printable_bearing.json">Native JSON</a>
+</p>
+<p>Printable bearings</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="printable-bearings">Printable bearings<span class="hx:absolute hx:-mt-20" id="printable-bearings"></span>
+    <a href="#printable-bearings" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A <code>printable_bearing</code> feature (mitcad#577;
+<code>core/model/src/features/printable_bearing.rs</code> the definition, its
+section, placement and checks, <code>bearing_sizes.rs</code> the standard sizes,
+<code>api/bearings.rs</code> the queries and the parts list&rsquo;s purchased rows) makes
+a deep groove bearing that a 3D printer prints in one piece: an inner
+race, an outer race and the rolling elements, each a body of its own,
+with clearances between them so that nothing touches; or a variant that
+takes bought 6 mm airsoft balls in a snap-in cage. It is a bearing to
+print, not a bought one (bought bearings are library parts). The
+application&rsquo;s Bearing panel makes them
+(<a href="../../../app/COMMANDS.md#notes-on-particular-commands">app/COMMANDS.md</a>
+).
+Tests: <code>features::printable_bearing_tests</code>, <code>tools/cli/tests/bearings.json</code>
+(<code>cli.bearings</code>, and <code>cli.bearings_3mf</code>: the 608&rsquo;s bodies as the parts of
+one 3MF object).</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;printable_bearing&#34;</span>, <span style="color:#f92672">&#34;element&#34;</span>: <span style="color:#e6db74">&#34;dumbbell&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#e6db74">&#34;608&#34;</span>, <span style="color:#f92672">&#34;plane&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>, <span style="color:#f92672">&#34;center&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;radial_clearance&#34;</span>: <span style="color:#ae81ff">0.4</span>, <span style="color:#f92672">&#34;axial_clearance&#34;</span>: <span style="color:#ae81ff">0.4</span>, <span style="color:#f92672">&#34;element_gap&#34;</span>: <span style="color:#ae81ff">0.6</span>, <span style="color:#f92672">&#34;chamfer&#34;</span>: <span style="color:#ae81ff">0.4</span>, <span style="color:#f92672">&#34;min_wall&#34;</span>: <span style="color:#ae81ff">1.2</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_component&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;printable_bearing&#34;</span>, <span style="color:#f92672">&#34;element&#34;</span>: <span style="color:#e6db74">&#34;airsoft&#34;</span>, <span style="color:#f92672">&#34;bore&#34;</span>: <span style="color:#ae81ff">15</span>, <span style="color:#f92672">&#34;outside_diameter&#34;</span>: <span style="color:#ae81ff">35</span>, <span style="color:#f92672">&#34;width&#34;</span>: <span style="color:#ae81ff">11</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;flange&#34;</span>: {<span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">39</span>, <span style="color:#f92672">&#34;thickness&#34;</span>: <span style="color:#ae81ff">1.5</span>}, <span style="color:#f92672">&#34;plane&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>, <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;printable_bearing&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#e6db74">&#34;608&#34;</span>, <span style="color:#f92672">&#34;groove&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F6.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F8:side(c1)&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">2</span>, <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;printable_bearing&#34;</span>, <span style="color:#f92672">&#34;seat&#34;</span>: {<span style="color:#f92672">&#34;shaft&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F11.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{F11:end(r{c1})|F11:side(c1)}&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">5</span>}, <span style="color:#f92672">&#34;fit_clearance&#34;</span>: <span style="color:#ae81ff">0.5</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>element</code></td>
+					<td><code>dumbbell</code> (the default): a waisted roller touching each raceway on two flanks, centring itself; <code>roller</code>: a cylinder with chamfered ends, line contact; <code>ball</code>: a printed ball (with conical caps, see below); <code>airsoft</code>: bought airsoft balls in a printed snap-in cage</td>
+			</tr>
+			<tr>
+					<td><code>size</code></td>
+					<td>a standard size: <code>60x</code>/<code>60xx</code>, <code>62x</code>/<code>62xx</code>, <code>63x</code>/<code>63xx</code>, <code>68x</code>/<code>68xx</code>, <code>69x</code>/<code>69xx</code>, <code>160xx</code>, <code>MR..</code> (miniature), <code>R..</code> (inch), <code>F..</code> and <code>MF..</code> (flanged; their flange comes with them). Case and spaces do not matter. Not with <code>bore</code>, <code>outside_diameter</code> and <code>width</code></td>
+			</tr>
+			<tr>
+					<td><code>bore</code>, <code>outside_diameter</code>, <code>width</code></td>
+					<td>custom dimensions (mm), without <code>size</code></td>
+			</tr>
+			<tr>
+					<td><code>flange</code></td>
+					<td><code>diameter</code>, <code>thickness</code>: a flange on the outer race at the face on the plane (an F size&rsquo;s own without it)</td>
+			</tr>
+			<tr>
+					<td><code>element_diameter</code></td>
+					<td>the elements&rsquo; largest diameter (an airsoft ball&rsquo;s, 5.95 mm without it); without it the largest that leaves the races made walls of <code>min_wall</code>, or of a sixth of the section (a quarter of the room with <code>groove</code>) when that is more</td>
+			</tr>
+			<tr>
+					<td><code>element_count</code></td>
+					<td>how many elements, at least 3; the most that fit without it</td>
+			</tr>
+			<tr>
+					<td><code>radial_clearance</code></td>
+					<td>the gap across the cylindrical faces between elements and races (0.4 mm)</td>
+			</tr>
+			<tr>
+					<td><code>axial_clearance</code></td>
+					<td>the gap along the axis at the flanks (0.4 mm); a flank&rsquo;s normal gap is <code>ca sin(a)</code>, 0.2828 mm at 45 degrees</td>
+			</tr>
+			<tr>
+					<td><code>element_gap</code></td>
+					<td>the least gap between neighbouring elements (0.6 mm; airsoft balls <code>2 radial_clearance + min_wall</code>, room for the cage&rsquo;s fingers)</td>
+			</tr>
+			<tr>
+					<td><code>chamfer</code></td>
+					<td>the races&rsquo; 45-degree chamfers at the bore and the outside (0.4 mm)</td>
+			</tr>
+			<tr>
+					<td><code>min_wall</code></td>
+					<td>the thinnest wall a race, an element&rsquo;s waist or ends and a cage may have (1.2 mm)</td>
+			</tr>
+			<tr>
+					<td><code>flank_angle</code></td>
+					<td>the flanks&rsquo; angle from the axis, 10 to 80 degrees (45 degrees): their overhang printed with the axis vertical</td>
+			</tr>
+			<tr>
+					<td><code>plane</code>, <code>center</code>, <code>angle</code></td>
+					<td>where the axis meets its plane (the plane&rsquo;s normal), in the plane&rsquo;s coordinates, the bearing running along the normal from the plane; <code>angle</code> turns the elements (element 1 on the plane&rsquo;s x axis without it). Not with <code>groove</code></td>
+			</tr>
+			<tr>
+					<td><code>groove</code>, <code>offset</code></td>
+					<td>a cylindrical face of a body (<code>{&quot;body&quot;: ..., &quot;face&quot;: ...}</code>): the raceway is cut into it, the body becoming one race (a bore&rsquo;s body the outer race, a shaft&rsquo;s the inner race), <code>offset</code> from the face&rsquo;s low end along its axis (the middle of the face without it); <code>new_body</code> only: the bodies stay in the body&rsquo;s component. The groove runs <code>axial_clearance</code> past the bearing&rsquo;s faces (at the raceway&rsquo;s radius there), so the elements&rsquo; ends keep that gap from its end walls where the body goes on past them. With a bore the inner race&rsquo;s <code>bore</code> (or a size&rsquo;s) is used, with a shaft the outer race&rsquo;s <code>outside_diameter</code></td>
+			</tr>
+			<tr>
+					<td><code>seat</code>, <code>fit_clearance</code></td>
+					<td>on a shaft or in a hole (below): <code>{&quot;shaft&quot;: {&quot;body&quot;: ..., &quot;edge&quot;: ...}, &quot;offset&quot;: 5, &quot;flip&quot;: false, &quot;near&quot;: [x, y, z], &quot;link&quot;: {...}}</code> as <a href="#seats-on-shafts">Seats on shafts</a>
+ takes it; <code>fit_clearance</code> (0.5 mm) for the size that fits. Not with <code>plane</code> or <code>groove</code></td>
+			</tr>
+			<tr>
+					<td><code>operation</code></td>
+					<td><code>new_component</code> (the default: the component named after the size, <code>Bearing 608 (8x22x7)</code>, or its dimensions, <code>Bearing 10x30x9</code>) or <code>new_body</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Values are parameters: numbers in mm (radians for angles; <code>element_count</code>
+unitless) or names and expressions. <code>element_diameter</code>, <code>element_count</code>
+and <code>element_gap</code> are automatic only when left out (mitcad#656): a 0 is
+refused with the reason (<code>must be greater than zero</code>, <code>at least 3</code>, <code>below the 0.2 mm that a printer keeps open</code>), never taken as automatic; a
+design could never store one.</p>
+<ul>
+<li>
+<p><strong>The section.</strong> <code>R</code> the distance from the axis, <code>z</code> along it from the
+face on the plane (the print bed: the bearing prints with its axis
+vertical) to the far face at the width <code>W</code>. The elements turn about
+axes parallel to the bearing&rsquo;s on the pitch circle (radius <code>Rp</code>); each
+race is bounded by one function <code>race(z)</code> of the distance from the
+pitch circle, the inner race at <code>Rp - race(z)</code>, the outer at
+<code>Rp + race(z)</code>, so the two mirror each other. With <code>t</code> the flanks'
+slope (<code>tan(flank_angle)</code>), <code>D</code> and <code>r</code> the elements&rsquo; largest diameter
+and radius, <code>cr</code> and <code>ca</code> the clearances:</p>
+<ul>
+<li><code>dumbbell</code>: from face to face, a V waist <code>h = min(D/4, 0.8 t W/2)</code>
+deep in the middle; the races&rsquo; V ridge reaches into the waist,
+<code>race(z) = min(r + cr, r - h + t ca + t |z - W/2|)</code>;</li>
+<li><code>roller</code>: from face to face, its ends chamfered by <code>k = min(D/4, t W/4)</code> at the flank angle; the races&rsquo; lips over the chamfers,
+<code>race(z) = min(r + cr, r - k + t ca + t z, r - k + t ca + t (W - z))</code>;</li>
+<li><code>ball</code>: a sphere centred at <code>W/2</code> with conical caps tangent to it at
+the flank angle&rsquo;s latitude, cut by the faces: it stands on the bed and
+overhangs by the flank angle at most; <code>race(z) = max(cr, min(r + cr, r / cos(a) + t ca - t |z - W/2|))</code>: a flat <code>cr</code> from the equator and
+flanks along the caps;</li>
+<li><code>airsoft</code>: spheres (bought) in the same grooves, the lands <code>0.55 r</code>
+from the pitch circle instead of <code>cr</code>; the cage a ring above the
+balls to the far face with fingers between them down past their
+equators, its pockets spheres <code>r + cr</code> round the balls whose openings
+at the fingers&rsquo; tips are 0.2 mm narrower than a ball (they snap in).
+The races print in place without balls: the balls go in by hand
+through the crescent with the inner race pushed against the outer
+one, then they are spread out and the cage, printed on its ring,
+snaps in from the far face.</li>
+</ul>
+<p>The races&rsquo; edges at the bore and the outside have 45-degree chamfers;
+a flange lies on the outer race at the face on the plane.</p>
+</li>
+<li>
+<p><strong>Count.</strong> The most elements that fit round the pitch circle with
+<code>element_gap</code> between the widest parts of neighbours; airsoft balls at
+most those that go into the crescent: where the groove bottoms&rsquo; gap
+<code>2 (r + cr) - 2 land cos(phi)</code> holds a ball, an arc of
+<code>2 (pi - acos(cr / land))</code>, touching (one more than the arc over the
+angle between touching balls).</p>
+</li>
+<li>
+<p><strong>Checks</strong> (an error, nothing resized): too many elements for the pitch
+circle (or fewer than 3), a wall of a race, an element or the cage
+below <code>min_wall</code>, a clearance or gap below 0.2 mm, an element not held
+(it must reach 0.2 mm past the ridge, the lips or the lands), an
+overhang steeper than 45 degrees printed with the axis vertical (a
+flank angle above 45 degrees), a printed ball below 3 mm (it sticks or
+rattles) or one that does not reach the bed (<code>D &gt;= W sin(a)</code>), airsoft
+balls that do not fit the section (the walls, the cage&rsquo;s ring above
+them, its width, its fingers), a chamfer not smaller than the walls,
+a flange not larger than the outside or as thick as the width.</p>
+</li>
+<li>
+<p><strong>Faces:</strong> the inner race&rsquo;s <code>side(c1…)</code> (its section&rsquo;s lines from the
+bore&rsquo;s lower chamfer round), the outer race&rsquo;s <code>side(c101…)</code>, the first
+element&rsquo;s <code>side(c201…)</code> and the others&rsquo; <code>inst&lt;k&gt;(…)</code> (copies turned
+about the axis), an airsoft ball&rsquo;s <code>side0</code>, the cage&rsquo;s <code>side(c301…)</code>,
+the raceway cut into a body <code>side(c401…)</code>.</p>
+</li>
+<li>
+<p><strong>Bodies,</strong> in order: the inner race (not with a groove in a shaft),
+the outer race (not with a groove in a bore), the elements from
+element 1 counter-clockwise, the cage.</p>
+</li>
+<li>
+<p><strong>Mount frames:</strong> <code>bore</code> (on the axis at the face on the plane, z the
+axis), <code>face_a</code> (that face, z out of the bearing), <code>face_b</code> (the far
+face, z out of it), taken as <code>{&quot;mount&quot;: &quot;F3:mount(bore)&quot;}</code> as a
+pulley&rsquo;s (<a href="#mount-frames">Mount frames</a>
+).</p>
+</li>
+<li>
+<p><strong>Printing:</strong> the 3MF export writes the bodies as the parts of one
+object in their places, so a slicer prints the bearing in one piece;
+an STL file holds one body. The airsoft balls are bodies too, to see
+and check the bearing; leave them out of the print.</p>
+</li>
+<li>
+<p><strong>Parts list:</strong> an airsoft bearing&rsquo;s balls are a purchased row of
+<code>parts_list</code> after the components&rsquo; rows: <code>name</code> and <code>designation</code>
+<code>Airsoft ball 6 mm</code> (the bought diameter rounded), <code>quantity</code> the balls
+per bearing times the placements of the component they are in (its
+row&rsquo;s quantity; the root&rsquo;s once), <code>component</code> that component,
+<code>purchased</code> true, <code>features</code> the bearings; rows of the same designation
+in one component add up.</p>
+</li>
+<li>
+<p><strong>On a shaft or in a hole</strong> (<code>seat</code>, mitcad#578, <a href="#seats-on-shafts">Seats on
+shafts</a>
+): a shaft&rsquo;s circular end edge or side face,
+or a hole&rsquo;s rim or wall, followed through its topological name. The
+bearing lies on the plane through the seat&rsquo;s origin normal to its axis
+and runs along the axis into the shaft or the hole: on a shaft
+<code>seat.offset</code> is how far from the shaft&rsquo;s end, in a hole how deep (0:
+flush with the face); <code>seat.flip</code> measures from the other end. Without
+<code>size</code> or custom dimensions the bearing takes the standard size whose
+bore fits the shaft (in a hole: whose outside diameter fits the hole)
+within <code>fit_clearance</code> (0.5 mm), the nearest, the table&rsquo;s order among
+sizes as near; none within it is an error (<code>no standard bearing's bore is within 0.5 mm of the 11 mm shaft: choose a size or give custom dimensions</code>). A size given is used as it is. Not with <code>plane</code>, <code>center</code>,
+<code>groove</code> or <code>offset</code>. A new component without a size is named <code>Bearing</code>
+(the panel gives the size it fitted, so its component is named after
+it).</p>
+</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>bearing_values</code></td>
+					<td><code>uid</code> (a bearing feature) or <code>def</code> (a definition as <code>add_feature</code> takes it, without <code>type</code>)</td>
+					<td><code>element</code>, <code>designation</code>, <code>bore</code>, <code>outside_diameter</code>, <code>width</code>, <code>flange</code>, <code>element_diameter</code>, <code>element_count</code>, <code>max_elements</code>, <code>pitch_diameter</code>, <code>radial_clearance</code>, <code>axial_clearance</code>, <code>element_gap</code>, <code>chamfer</code>, <code>min_wall</code>, <code>flank_angle</code>, <code>min_gap</code> (the least normal gap between an element and a race), <code>inner_wall</code>, <code>outer_wall</code> (null for a body&rsquo;s own race), <code>element_wall</code> (an element&rsquo;s thinnest), <code>hold</code> (how far an element reaches past its ridge, lips or lands), <code>max_overhang</code>, <code>raceway_depth</code>; a dumbbell&rsquo;s <code>waist_diameter</code>; airsoft <code>cage</code> (<code>ring</code>, <code>width</code>, <code>pocket_diameter</code>) and <code>purchased</code> (<code>designation</code>, <code>quantity</code>); with <code>groove</code> <code>groove</code> (<code>diameter</code>, <code>race</code>: <code>outer</code> or <code>inner</code>); with <code>seat</code> <code>seat</code> (as the <code>seat_frame</code> query gives it), <code>shaft_diameter</code> (the shaft&rsquo;s or the hole&rsquo;s) and <code>fits</code> (the designations within <code>fit_clearance</code>, the nearest first); <code>component_name</code> with <code>new_component</code>; <code>error</code> when the values make no printable bearing (then only <code>element</code> beside it)</td>
+			</tr>
+			<tr>
+					<td><code>bearing_sizes</code></td>
+					<td><code>fit</code> (<code>bore</code> for a shaft, <code>outside</code> for a hole) with <code>diameter</code> and <code>clearance</code> (0.5 mm), or neither; <code>series</code> (optional)</td>
+					<td><code>sizes</code>: <code>designation</code>, <code>series</code>, <code>bore</code>, <code>outside_diameter</code>, <code>width</code>, <code>flange</code> (<code>diameter</code>, <code>thickness</code>, or null); with <code>fit</code> those within <code>clearance</code> of <code>diameter</code>, the nearest first</td>
+			</tr>
+	</tbody>
+</table>
+<p>The sizes are our own compilation of the standards&rsquo; boundary dimensions:
+ISO 15 for the metric series (the dimension series 18, 19, 00, 10, 02
+and 03 of the deep groove type, and the miniature sizes under their
+common MR designations), ISO 8443 for the flanges of the F and MF sizes,
+ANSI/ABMA 12.2 for the inch R series (converted at 25.4 mm to the inch);
+the widths are the open bearings'.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

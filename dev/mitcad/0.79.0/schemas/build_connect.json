@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Connects the members of a junction with a connector or fastener, or cuts joinery. Result: component, occurrence, adds, warnings (and cuts with joint). model_reference {\"section\": \"BUILD: profile assemblies\"} (its Commands and Placement). Its reference: model_reference {\"command\": \"build_connect\"}.",
+  "examples": [
+    {
+      "cmd": "build_connect",
+      "junction": "C5:end_a|C3:face_xp",
+      "part": {
+        "source": "S2"
+      }
+    },
+    {
+      "cmd": "build_connect",
+      "joint": {
+        "kind": "half_lap"
+      },
+      "junction": "C7:end_b|C6:side"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "build_connect"
+    },
+    "count": {
+      "description": "How many screws or nails (default 2)",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "end": {
+      "description": "A post base's member end",
+      "type": "object"
+    },
+    "fasteners": {
+      "default": true,
+      "description": "Its fasteners too",
+      "type": "boolean"
+    },
+    "joint": {
+      "additionalProperties": false,
+      "description": "Joinery instead of a part",
+      "properties": {
+        "depth": {
+          "description": "The cut's depth: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "housing",
+            "notch",
+            "half_lap"
+          ],
+          "type": "string"
+        },
+        "on": {
+          "description": "The member a notch is cut in",
+          "enum": [
+            "a",
+            "b"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "junction": {
+      "description": "A junction (an id from the build_junctions query); a post base names end instead",
+      "type": "string"
+    },
+    "machining": {
+      "default": true,
+      "description": "The holes it needs",
+      "type": "boolean"
+    },
+    "name": {
+      "description": "Its name",
+      "type": "string"
+    },
+    "part": {
+      "additionalProperties": false,
+      "description": "The connector or wood fastener; left out with joint: {\"source\": \"S<n>\", \"config\"} reuses a source of the design (a library part is {\"library\", \"url\", \"rev\", \"component\", \"config\"}, which MCP refuses)",
+      "properties": {
+        "component": {
+          "description": "A library's component",
+          "type": "string"
+        },
+        "config": {
+          "description": "Its configuration row (a size); left out: the source's default",
+          "type": "string"
+        },
+        "library": {
+          "description": "A library",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Values of its options by name (expressions of the design's parameters); the command's own parameters win",
+          "type": "object"
+        },
+        "rev": {
+          "description": "The library's version",
+          "type": "string"
+        },
+        "source": {
+          "description": "A source of the design",
+          "pattern": "^S[0-9]+$",
+          "type": "string"
+        },
+        "url": {
+          "description": "The library's address",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "side": {
+      "description": "An angle bracket's side of member a",
+      "enum": [
+        "x+",
+        "x-",
+        "y+",
+        "y-"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "build_connect",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "MCP runs it only with part.source, a source the design has (\"S1\": the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

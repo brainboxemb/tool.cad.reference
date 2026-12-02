@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>sheet_process – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Sheet process profiles
+Native reference text Sheet process profiles A sheet part’s process profile says what it is made of and how: its sheet rules hold it with the rules that go with it (the allowance method, the kerf, the flute). Process-specific logic lives in the profile (core/model/src/sheet/process.rs): the commands it offers, its output layers and its joint defaults." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/queries/sheet_process.html" itemprop="url" />
+
+<meta property="og:title" content="sheet_process">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Sheet process profiles
+Native reference text
+    Sheet process profiles
+    A sheet part&rsquo;s process profile says what it is made of and how: its
+sheet rules hold it with the rules that go with it (the allowance method,
+the kerf, the flute). Process-specific logic lives in the profile
+(core/model/src/sheet/process.rs): the commands it offers, its output
+layers and its joint defaults.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/queries/sheet_process.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sheet_process">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Sheet process profiles
+Native reference text Sheet process profiles A sheet part’s process profile says what it is made of and how: its sheet rules hold it with the rules that go with it (the allowance method, the kerf, the flute). Process-specific logic lives in the profile (core/model/src/sheet/process.rs): the commands it offers, its output layers and its joint defaults.">
+	<meta itemprop="wordCount" content="4348">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sheet_process">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Sheet process profiles
+Native reference text Sheet process profiles A sheet part’s process profile says what it is made of and how: its sheet rules hold it with the rules that go with it (the allowance method, the kerf, the flute). Process-specific logic lives in the profile (core/model/src/sheet/process.rs): the commands it offers, its output layers and its joint defaults.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-commands"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-queries" aria-current="true"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>sheet_process</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.79.0/queries/sheet_process.json">Native JSON</a>
+</p>
+<p>Sheet process profiles</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="sheet-process-profiles">Sheet process profiles<span class="hx:absolute hx:-mt-20" id="sheet-process-profiles"></span>
+    <a href="#sheet-process-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A sheet part&rsquo;s <strong>process profile</strong> says what it is made of and how: its
+sheet rules hold it with the rules that go with it (the allowance method,
+the kerf, the flute). Process-specific logic lives in the profile
+(<code>core/model/src/sheet/process.rs</code>): the commands it offers, its output
+layers and its joint defaults.</p>
+<ul>
+<li><code>metal</code> (the default): folds with a bend allowance; hems and reliefs.</li>
+<li><code>board</code> (cardboard, corrugated board, folding carton, corrugated
+polypropylene): folds at creases, with a crease table or a measured
+allowance or deduction per fold; glue flaps, standard boxes, die lines.</li>
+<li><code>laser_sheet</code> (plywood, MDF, acrylic): plates are ordinary solids of the
+sheet&rsquo;s thickness joined by finger joints, T-nut slots or mortises and
+tenons; the one bend it has is a kerf bend (a living hinge).</li>
+</ul>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_feature&#34;</span>,<span style="color:#f92672">&#34;def&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_rules&#34;</span>,<span style="color:#f92672">&#34;process&#34;</span>:<span style="color:#e6db74">&#34;board&#34;</span>,<span style="color:#f92672">&#34;flute&#34;</span>:<span style="color:#e6db74">&#34;C&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thickness&#34;</span>:<span style="color:#ae81ff">4</span>,<span style="color:#f92672">&#34;bend_radius&#34;</span>:<span style="color:#ae81ff">0.5</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;allowance&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;crease_table&#34;</span>,<span style="color:#f92672">&#34;rows&#34;</span>:[
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;thickness&#34;</span>:<span style="color:#ae81ff">4</span>,<span style="color:#f92672">&#34;flute&#34;</span>:<span style="color:#e6db74">&#34;C&#34;</span>,<span style="color:#f92672">&#34;direction&#34;</span>:<span style="color:#e6db74">&#34;across&#34;</span>,<span style="color:#f92672">&#34;deduction&#34;</span>:<span style="color:#ae81ff">3.2</span>},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;thickness&#34;</span>:<span style="color:#ae81ff">4</span>,<span style="color:#f92672">&#34;flute&#34;</span>:<span style="color:#e6db74">&#34;C&#34;</span>,<span style="color:#f92672">&#34;direction&#34;</span>:<span style="color:#e6db74">&#34;along&#34;</span>,<span style="color:#f92672">&#34;side&#34;</span>:<span style="color:#e6db74">&#34;inner&#34;</span>,<span style="color:#f92672">&#34;allowance&#34;</span>:<span style="color:#ae81ff">5.1</span>}]},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;kerf&#34;</span>:<span style="color:#ae81ff">0.1</span>,<span style="color:#f92672">&#34;reference_side&#34;</span>:<span style="color:#e6db74">&#34;front&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;bend_relief&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;round&#34;</span>,<span style="color:#f92672">&#34;width&#34;</span>:<span style="color:#ae81ff">1</span>,<span style="color:#f92672">&#34;depth&#34;</span>:<span style="color:#ae81ff">2</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;corner_relief&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;round&#34;</span>,<span style="color:#f92672">&#34;width&#34;</span>:<span style="color:#ae81ff">1</span>,<span style="color:#f92672">&#34;depth&#34;</span>:<span style="color:#ae81ff">2</span>}}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>process</code> is <code>metal</code>, <code>board</code> or <code>laser_sheet</code>; left out, the rules'
+component&rsquo;s material gives it: the material&rsquo;s own <code>sheet_process</code>
+(<code>create_material</code> and <code>edit_material</code> take it, null takes it away), else
+its class&rsquo;s (metal for Metal, laser sheet for Wood and General Plastic),
+else metal. Board is never guessed from a class: a board material says so
+by its <code>sheet_process</code>.
+<code>kerf</code> (mm, at least 0, default 0) is the width the cutting beam takes
+away: Cut sheets compensate for it, and a kerf bend&rsquo;s slits take it as
+their width. <code>flute</code> names the board&rsquo;s flute for the crease table.</p>
+<h3 data-hextra-search-id="allowance-methods">Allowance methods<span class="hx:absolute hx:-mt-20" id="allowance-methods"></span>
+    <a href="#allowance-methods" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Every method gives a fold an effective K-factor, the neutral surface&rsquo;s
+place in the thickness, so the fold engine, Unfold and the Flat Pattern
+develop each the same way. A measured value is of a 90 degree fold; other
+angles use the same neutral radius (<code>allowance / (pi / 2)</code>), so the K-factor
+is <code>(allowance / (pi / 2) - r) / t</code>.</p>
+<ul>
+<li><code>{&quot;type&quot;:&quot;k_factor&quot;,&quot;k&quot;:0.44}</code>: K in <code>[0,1]</code>.</li>
+<li><code>{&quot;type&quot;:&quot;bend_allowance&quot;,&quot;allowance&quot;:3.5}</code>: the measured flat length of
+a 90 degree fold.</li>
+<li><code>{&quot;type&quot;:&quot;bend_deduction&quot;,&quot;deduction&quot;:0.2}</code>: the measured deduction of a
+90 degree fold; the allowance is <code>2 (r + t) - deduction</code>. A nearly sharp
+crease (a deduction close to 0) needs more than K = 1 gives: the neutral
+surface then lies outside the material, which the fold engine takes (the
+kernel maps the bend&rsquo;s chart by any positive neutral radius). A
+deduction for which the fold develops to 0 mm or less is refused in
+words (&ldquo;the measured fold gives no bend allowance: …&rdquo;).</li>
+<li><code>{&quot;type&quot;:&quot;crease_table&quot;,&quot;flute&quot;:&quot;C&quot;,&quot;direction&quot;:&quot;across&quot;,&quot;rows&quot;:[…]}</code>:
+each row is <code>thickness</code>, optional <code>flute</code>, <code>direction</code> (<code>along</code> or
+<code>across</code> the flutes, <code>any</code> when left out), <code>side</code> (<code>inner</code> when the
+sheet&rsquo;s front ends up inside the fold, <code>outer</code>, <code>any</code>) and exactly one of
+<code>allowance</code> and <code>deduction</code> (of a 90 degree fold). A fold takes, among the
+rows whose flute (the table&rsquo;s, else the rules&rsquo; <code>flute</code>), direction and
+side match (a row&rsquo;s missing flute and <code>any</code> match everything), the one
+of the nearest thickness, a more specific one first. A fold closing
+towards the front (a negative angle) is <code>inner</code>. A table needs rows; a
+row with both values or neither fails the rules. No row for a fold is
+refused in words (&ldquo;the crease table has no row for a fold of 4 mm board
+of flute C across the flutes with the front outside the fold&rdquo;).</li>
+<li><code>{&quot;type&quot;:&quot;kerf_bend&quot;,&quot;slit_length&quot;:20,&quot;gap&quot;:3,&quot;pitch&quot;:1.5}</code> (optional
+<code>slit_width</code>, else the rules&rsquo; <code>kerf</code>): a living hinge, below.</li>
+</ul>
+<p>Rule slots are <code>allowance.k</code>, <code>allowance.allowance</code>, <code>allowance.deduction</code>,
+<code>allowance.rows[i].thickness|allowance|deduction</code>,
+<code>allowance.slit_length|gap|pitch|slit_width</code> and <code>kerf</code>: ordinary
+parameters (K is unitless, the rest lengths).</p>
+<h3 data-hextra-search-id="a-folds-own-allowance">A fold&rsquo;s own allowance<span class="hx:absolute hx:-mt-20" id="a-folds-own-allowance"></span>
+    <a href="#a-folds-own-allowance" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sheet_flange</code>, <code>sheet_bend</code> and <code>sheet_fold</code> take <code>allowance</code>, any of the
+methods above, in place of the rules&rsquo; for that fold (a per-bend override,
+its slots under <code>allowance.</code>). A <code>crease_table</code> without rows picks the
+rules&rsquo; rows in its own <code>direction</code> (and <code>flute</code>, when it names one):</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_fold&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;panel&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;line&#34;</span>:{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F4&#34;</span>,<span style="color:#f92672">&#34;curve&#34;</span>:<span style="color:#e6db74">&#34;c1&#34;</span>},<span style="color:#f92672">&#34;stationary_side&#34;</span>:<span style="color:#e6db74">&#34;left&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;angle&#34;</span>:<span style="color:#ae81ff">1.5707963267948966</span>,<span style="color:#f92672">&#34;allowance&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;crease_table&#34;</span>,<span style="color:#f92672">&#34;direction&#34;</span>:<span style="color:#e6db74">&#34;along&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="commands-by-profile">Commands by profile<span class="hx:absolute hx:-mt-20" id="commands-by-profile"></span>
+    <a href="#commands-by-profile" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>{&quot;query&quot;:&quot;sheet_process&quot;}</code> (optional <code>component</code>, the active one when
+left out; MCP read-only) gives the profile of the component&rsquo;s newest sheet
+rules at the marker, else of its material, and the commands the profiles
+filter:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;component&#34;</span>:<span style="color:#e6db74">&#34;C0&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;process&#34;</span>:<span style="color:#e6db74">&#34;board&#34;</span>,<span style="color:#f92672">&#34;label&#34;</span>:<span style="color:#e6db74">&#34;Board&#34;</span>,<span style="color:#f92672">&#34;source&#34;</span>:<span style="color:#e6db74">&#34;rules&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;commands&#34;</span>:[{<span style="color:#f92672">&#34;command&#34;</span>:<span style="color:#e6db74">&#34;sheet.corner_relief&#34;</span>,<span style="color:#f92672">&#34;available&#34;</span>:<span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;reason&#34;</span>:<span style="color:#e6db74">&#34;Corner reliefs are for metal sheet; this part&#39;s sheet rules are for board.&#34;</span>},
+</span></span><span style="display:flex;"><span>  {<span style="color:#f92672">&#34;command&#34;</span>:<span style="color:#e6db74">&#34;sheet.glue_flap&#34;</span>,<span style="color:#f92672">&#34;available&#34;</span>:<span style="color:#66d9ef">true</span>}, <span style="color:#960050;background-color:#1e0010">…</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>source</code> is <code>rules</code>, <code>material</code> or <code>default</code>. Without sheet rules every
+command is available. The reason is in words, as the disabled command&rsquo;s
+tooltip shows it. Filtered: Corner Relief and Hem (metal); Glue Flap, Standard Box
+and Export Die Line (board); Finger Joint, T-Nut Slot, Kerf Bend and Flat
+Pack (laser sheet). The other sheet commands are offered
+for every profile.</p>
+<p><code>sheet_bodies</code> adds <code>allowance</code> (the method&rsquo;s type), <code>process</code> and <code>kerf</code>
+to each body; <code>k_factor</code> is null for another method than a K-factor.</p>
+<h3 data-hextra-search-id="output-layers">Output layers<span class="hx:absolute hx:-mt-20" id="output-layers"></span>
+    <a href="#output-layers" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A profile writes each meaning on its preset&rsquo;s layer
+(<code>OutputPreset::of</code>): metal <code>CUT_OUTER</code>, <code>CUT_INNER</code>, <code>BEND_UP</code>,
+<code>BEND_DOWN</code>; board&rsquo;s die line <code>CUT</code> (outer and inner), <code>CREASE</code> and
+<code>CREASE_REVERSE</code> (a fold whose inside is on the other side: a reverse
+crease); laser sheet <code>CUT_OUTER</code>, <code>CUT_INNER</code>, <code>SCORE</code>, <code>ENGRAVE</code>.</p>
+<h3 data-hextra-search-id="finger-joint">Finger Joint<span class="hx:absolute hx:-mt-20" id="finger-joint"></span>
+    <a href="#finger-joint" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_feature&#34;</span>,<span style="color:#f92672">&#34;def&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;finger_joint&#34;</span>,<span style="color:#f92672">&#34;bodies&#34;</span>:[<span style="color:#e6db74">&#34;F1.b0&#34;</span>,<span style="color:#e6db74">&#34;F2.b0&#34;</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;finger_width&#34;</span>:<span style="color:#ae81ff">12</span>,<span style="color:#f92672">&#34;clearance&#34;</span>:<span style="color:#ae81ff">0.1</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Laser-sheet plates that meet at an edge get alternating fingers along it
+(<code>core/model/src/features/finger_joint.rs</code>). Plates whose faces lie along
+the component&rsquo;s axes are planned exactly from their boxes, as below; plates
+at any other angle from their slabs (each plate&rsquo;s largest planar face, its
+axes and its thickness behind it): where two plates&rsquo; solids overlap, the
+overlap is divided along the line their planes meet on (the cross product
+of their normals), each segment&rsquo;s slab, wider by the clearance as below,
+kept to the overlap and cut from the plate that does not own it, a third
+plate&rsquo;s overlap at a joint&rsquo;s end kept by the first of the three. Plates at
+an angle that only touch, one&rsquo;s end on the other&rsquo;s face, are joined where
+the end meets the face: the end plate&rsquo;s slab carried on past its end runs
+into the other plate there, and the end plate grows its fingers into it as
+for touching plates below. Plates that neither overlap nor touch are
+refused in words (&ldquo;the plates do not meet: …&rdquo;). Two plates meet where their boxes
+overlap (a corner prism: each plate drawn to the outside of the joint) or
+touch (one plate&rsquo;s end against the other&rsquo;s face). The joint&rsquo;s region is
+the overlap, or for touching plates the end&rsquo;s footprint taken through the
+other plate&rsquo;s thickness, and runs along its longest side. Its length is
+divided into fingers of <code>finger_width</code> (default 2.5 times the joint&rsquo;s
+thickness): the odd count nearest to the length over the width (the larger
+on a tie), or <code>count</code> when given. The first plate in <code>bodies</code> (the second
+with <code>flip</code>) takes the fingers at both ends of an odd count; <code>end_margin</code>
+(default 0) keeps that much at each end whole for it. Each plate&rsquo;s fingers
+keep their size and the other plate&rsquo;s slots are wider by <code>clearance</code>
+(default 0.1 mm) on each side along the joint, so every finger has the
+clearance on both sides. Touching plates: the end&rsquo;s plate grows its
+fingers into the other plate, which loses them with the clearance. With
+more than two bodies every pair that meets is joined; where three plates
+meet (a box&rsquo;s corner) the part of the joint inside the third stays with
+the plate listed first of the three. Both bodies keep their ids. Refused
+in words: fewer than two plates, &ldquo;the two plates do not meet: …&rdquo;, a count
+that is not a whole number from 1 to 1000, &ldquo;the fingers (… mm) are too
+narrow for the clearance of … mm on each side&rdquo;, a plate its slots cut
+apart. Slots are <code>finger_width</code>, <code>count</code>, <code>clearance</code> and <code>end_margin</code>
+(the count unitless). Volumes with OCCT: <code>cli.sheet_laser_joints</code>.</p>
+<h3 data-hextra-search-id="t-nut-slot">T-Nut Slot<span class="hx:absolute hx:-mt-20" id="t-nut-slot"></span>
+    <a href="#t-nut-slot" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_feature&#34;</span>,<span style="color:#f92672">&#34;def&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;t_nut_slot&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F7.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F7:side1&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;mating_body&#34;</span>:<span style="color:#e6db74">&#34;F8.b0&#34;</span>,<span style="color:#f92672">&#34;screw_diameter&#34;</span>:<span style="color:#ae81ff">3</span>,<span style="color:#f92672">&#34;slot_length&#34;</span>:<span style="color:#ae81ff">12</span>,<span style="color:#f92672">&#34;nut_width&#34;</span>:<span style="color:#ae81ff">5.5</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;nut_thickness&#34;</span>:<span style="color:#ae81ff">2.4</span>,<span style="color:#f92672">&#34;nut_distance&#34;</span>:<span style="color:#ae81ff">6</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The screw-and-nut joint of laser sheet, beside Mortise and Tenon&rsquo;s tab and
+slot (<code>features/t_nut_slot.rs</code>): a slot <code>screw_diameter</code> plus the
+<code>clearance</code> (default 0.1 mm) on each side wide and <code>slot_length</code> deep from
+the planar end face, a pocket <code>nut_width</code> plus the clearance on each side
+across it and <code>nut_thickness</code> plus the clearance on each side deep, its
+near side <code>nut_distance</code> from the face, both through the plate&rsquo;s thickness;
+in <code>mating_body</code> (optional) the screw&rsquo;s hole, a cylinder of the slot&rsquo;s
+width along the face&rsquo;s normal through that plate. The face&rsquo;s axes are
+Mortise and Tenon&rsquo;s (x along its longest straight edge). <code>count</code> slots
+(default 1) lie in the middles of equal shares of the face&rsquo;s length.
+Refused in words: a face that is not planar, &ldquo;the nut must be wider than
+the screw&rdquo;, &ldquo;the nut&rsquo;s pocket reaches past the slot&rsquo;s end: make the slot
+longer&rdquo;, slots that do not fit along the face.</p>
+<h3 data-hextra-search-id="cut-sheets-kerf-compensation-and-nesting">Cut sheets: kerf compensation and nesting<span class="hx:absolute hx:-mt-20" id="cut-sheets-kerf-compensation-and-nesting"></span>
+    <a href="#cut-sheets-kerf-compensation-and-nesting" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>add_cut_sheet</code> and <code>edit_cut_sheet</code> take <code>kerf</code> (mm, 0 to 10; 0 or left
+out: none); the <code>drawing</code> query of a cut sheet gives it. <code>export_cut_sheet</code>
+moves each loop&rsquo;s path half the kerf away from the material, outer loops
+out and holes in (<code>cut_sheet::kerf_compensated</code>: each piece moved along
+its normals, a line as a line and an arc as an arc about its centre
+(mitcad#2570), other curves as the lines of their points; where two lines
+meet the corner is mitred, a mitre longer than four times the offset
+bevelled; where an arc meets another piece the path turns about the
+corner outside it or both end where they cross inside it), so the beam
+leaves each part at its size.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;nest_cut_sheet&#34;</span>,<span style="color:#f92672">&#34;drawing&#34;</span>:<span style="color:#e6db74">&#34;CutSheet1&#34;</span>,<span style="color:#f92672">&#34;gap&#34;</span>:<span style="color:#ae81ff">5</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>nest_cut_sheet</code> (and <code>add_cut_sheet</code> with <code>&quot;nest&quot;: true</code>) places every
+part by simple automatic nesting (<code>cut_sheet::nest</code>): each turned so that
+its longer side lies along the sheet&rsquo;s width when it fits so, then in rows
+from the sheet&rsquo;s lower left corner, the tallest first, <code>gap</code> (default 5 mm)
+apart and from the edges. Parts that do not fit on the sheet are warned
+about as before. One undo step, &ldquo;Nest the parts of CutSheet1&rdquo;.</p>
+<h3 data-hextra-search-id="kerf-bends-living-hinges">Kerf bends (living hinges)<span class="hx:absolute hx:-mt-20" id="kerf-bends-living-hinges"></span>
+    <a href="#kerf-bends-living-hinges" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_fold&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;panel&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;line&#34;</span>:{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F4&#34;</span>,<span style="color:#f92672">&#34;curve&#34;</span>:<span style="color:#e6db74">&#34;c3&#34;</span>},<span style="color:#f92672">&#34;stationary_side&#34;</span>:<span style="color:#e6db74">&#34;left&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;angle&#34;</span>:<span style="color:#ae81ff">1.5707963267948966</span>,<span style="color:#f92672">&#34;position&#34;</span>:<span style="color:#e6db74">&#34;bend_line&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;allowance&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;kerf_bend&#34;</span>,<span style="color:#f92672">&#34;slit_length&#34;</span>:<span style="color:#ae81ff">20</span>,<span style="color:#f92672">&#34;gap&#34;</span>:<span style="color:#ae81ff">3</span>,<span style="color:#f92672">&#34;pitch&#34;</span>:<span style="color:#ae81ff">1.5</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>A kerf bend is laser sheet&rsquo;s one bend: a Fold (or Flange or Bend) whose
+allowance, its own or the rules&rsquo;, is <code>kerf_bend</code>. Its neutral surface lies
+in the middle of the thickness (K 0.5), so the strip unfolds to its
+mid-thickness length. Its radius is at least the lattice&rsquo;s least,
+<code>t p / (2 w) - t / 2</code> (<code>SlitLattice::min_radius</code>: a row&rsquo;s slit, <code>w</code> wide,
+closes at most by its width, so the inside surface may shorten by at most
+<code>w / p</code>); a fold without a radius of its own takes the larger of the
+rules&rsquo; radius and that least, and a smaller radius of its own is refused
+in words (&ldquo;the kerf bend&rsquo;s radius (5 mm) is smaller than its slit lattice
+bends to (6.5 mm): space the slits closer or widen them&rdquo;). <code>w</code> is the
+lattice&rsquo;s <code>slit_width</code>, else the rules&rsquo; <code>kerf</code>; without either the bend is
+refused. The bend&rsquo;s record carries the lattice (<code>lattice</code> of the
+<code>sheet_state</code>&rsquo;s bend), and its Flat Pattern bend (<code>flat_pattern</code>&rsquo;s
+<code>bends[].slits</code>) has the slits in place of reliefs and its centre line:
+rows <code>pitch</code> apart across the developed strip (as many as fit, centred),
+each row&rsquo;s slits <code>slit_length</code> long with <code>gap</code> between them and from the
+strip&rsquo;s material ends (its chords: openings of the strip are kept), every
+other row shifted by half a period, pieces shorter than the gap left out.
+The Flat Pattern DXF writes the slits on the inner cut layer. OCCT:
+<code>cli.sheet_kerf_bend</code>.</p>
+<h3 data-hextra-search-id="flat-pack">Flat Pack<span class="hx:absolute hx:-mt-20" id="flat-pack"></span>
+    <a href="#flat-pack" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_flat_pack&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F1.b0&#34;</span>,<span style="color:#f92672">&#34;thickness&#34;</span>:<span style="color:#ae81ff">6</span>,<span style="color:#f92672">&#34;finger_width&#34;</span>:<span style="color:#ae81ff">15</span>,<span style="color:#f92672">&#34;width&#34;</span>:<span style="color:#ae81ff">1000</span>,<span style="color:#f92672">&#34;height&#34;</span>:<span style="color:#ae81ff">600</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>add_flat_pack</code> turns a box solid into the six plates of a laser-cut
+box: the <code>flat_pack</code> feature (<code>features/flat_pack.rs</code>) and a cut sheet with its
+plates nested (<code>add_cut_sheet</code> with <code>nest</code>), one undo step &ldquo;Flat Pack&rdquo;;
+refused, it leaves nothing (mitcad#2527).
+The answer has the feature&rsquo;s <code>uid</code>, its <code>bodies</code>, the cut sheet&rsquo;s
+<code>drawing</code> and its <code>warnings</code>. <code>width</code>, <code>height</code> and <code>kerf</code> are the cut
+sheet&rsquo;s.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;flat_pack&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F1.b0&#34;</span>,<span style="color:#f92672">&#34;thickness&#34;</span>:<span style="color:#ae81ff">6</span>,<span style="color:#f92672">&#34;finger_width&#34;</span>:<span style="color:#ae81ff">15</span>,<span style="color:#f92672">&#34;clearance&#34;</span>:<span style="color:#ae81ff">0.1</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The body must be a rectangular block along the component&rsquo;s axes (its
+volume that of its box; else refused: &ldquo;Flat Pack takes a box: …&rdquo;). Its box
+is the outside of the flat pack, or with <code>inside</code> the room inside it. The
+plates are the bottom, the top, the front (smallest y), the back, the left
+(smallest x) and the right, the bodies <code>F&lt;feature&gt;.b0</code> to <code>.b5</code> in that
+order, each drawn to the outside of its edges, with Finger Joint&rsquo;s plan at
+every edge (a corner of three plates kept by the first in that order); the
+block is removed. <code>finger_width</code> defaults to 2.5 times the thickness,
+<code>clearance</code> to 0.1 mm. A side not longer than twice the thickness is
+refused. OCCT: <code>cli.sheet_flat_pack</code>.</p>
+<h3 data-hextra-search-id="standard-boxes">Standard boxes<span class="hx:absolute hx:-mt-20" id="standard-boxes"></span>
+    <a href="#standard-boxes" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_standard_box&#34;</span>,<span style="color:#f92672">&#34;style&#34;</span>:<span style="color:#e6db74">&#34;fefco_0201&#34;</span>,<span style="color:#f92672">&#34;length&#34;</span>:<span style="color:#ae81ff">300</span>,<span style="color:#f92672">&#34;width&#34;</span>:<span style="color:#ae81ff">200</span>,<span style="color:#f92672">&#34;height&#34;</span>:<span style="color:#ae81ff">150</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;board&#34;</span>:<span style="color:#e6db74">&#34;c_flute&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>A board box of a standard style from its options (<code>sheet_process.rs</code>):
+board rules (<code>process</code> <code>board</code>, a measured <code>bend_deduction</code>), the blank&rsquo;s
+outline as a sketch, its creases as another, a Face of the blank and a
+Fold at every crease, and the Flat Pattern item; one undo step &ldquo;Standard
+Box&rdquo; (refused, it leaves nothing, mitcad#2527). The answer names the <code>rules</code>, <code>outline</code>, <code>creases</code>, <code>face</code>, <code>body</code>
+and <code>folds</code>. <code>length</code>, <code>width</code> and <code>height</code> are inside sizes, mm. The board
+is <code>board</code>, one of <code>sheet_process</code>&rsquo;s <code>boards</code> (folding carton 0.5 mm, E, B,
+C flute and BC double wall corrugated board, corrugated polypropylene 3, 4
+and 5 mm), whose thickness, flute and crease deduction are taken unless
+<code>thickness</code>, <code>flute</code> or <code>deduction</code> are given (the deductions are starting
+values: calibrate them from a folded sample); without a board, <code>thickness</code>
+is needed and the deduction defaults to the thickness. <code>radius</code> (the
+creases&rsquo; inside radius) defaults to an eighth of the thickness,
+<code>glue_flap</code> to 30 mm, <code>tuck</code> to a third of the height, at most 20 mm (a
+folder&rsquo;s: below), <code>tabs</code> (a folder&rsquo;s locking tabs on each turned over
+wall) to the style&rsquo;s. <code>&quot;folded&quot;: false</code> leaves the blank flat with its
+creases.</p>
+<p>Styles: <code>fefco_0201</code>, the regular slotted box (four flaps at each end,
+each half the width deep less the thickness); <code>ecma_a20</code>, the reverse tuck
+end carton (a closing panel with its tuck at the top of one long side and
+at the bottom of the other, dust flaps on the short sides: its tuck and
+lock flaps); <code>fefco_0203</code>, the full overlap slotted box (mitcad#2226:
+every flap the width deep, so that each long panel&rsquo;s flap covers the
+whole end; built the width less the thickness deep, as meeting flaps stop
+a thickness short of the middle; the short panels&rsquo; flaps, which the
+drawing also gives the width deep, are kept to half the length less the
+thickness where the width is more than half the length, so that they do
+not overlap each other); <code>fefco_0206</code>, the slotted box whose short
+panels&rsquo; flaps meet at the middle (half the length deep less the
+thickness) under long panels&rsquo; flaps that overlap fully (the width deep
+less the thickness). In a full overlap box (0203, 0206) the long panels'
+flaps lie one over the other: the second long panel&rsquo;s (the last, beside
+the glue flap) creases lie a thickness and a seam gap further out than
+the first&rsquo;s, its flap outermost. The blank (<code>blank</code>): the four side panels along x (short,
+long, short, long) and the glue flap after the last; creases fold at their
+middle, so two creases are a wall&rsquo;s straight plus one allowance apart; the
+long panels&rsquo; end creases lie a thickness further out than the short
+panels&rsquo;, so their flaps fold over the short panels&rsquo;; the glue flap folds
+under the first panel&rsquo;s free edge and touches it inside; slots between
+the flaps are a thickness wider than the creases&rsquo; strips. The folds run:
+the short panels&rsquo; flaps, then the long panels&rsquo; (a stack outermost first,
+tucks before their closing panels; of a full overlap box the first long
+panel&rsquo;s before the second&rsquo;s), the glue flap, then the walls from the
+far end, so that each crease lies on the flat remainder of the blank&rsquo;s
+panel when it folds and no earlier bend&rsquo;s seam lies past a crease&rsquo;s near
+tangent along its line (a fold refuses that). The slots reach half a crease strip into
+the band, and the walls&rsquo; creases run past the blank at both ends, through
+the slots, so the whole side past a wall&rsquo;s crease folds with it. Sheets
+that lie against each other in the folded box keep a seam gap (a tenth of
+the thickness, at least 0.05 mm), since a sheet body holds no two walls
+touching over a face: the long panels&rsquo; flaps over the short panels&rsquo;, the
+glue flap inside the first panel, a tuck inside its wall. The first
+panel&rsquo;s flaps keep half a slot off its free edge, the glue flap and its
+crease a thickness clear of the flaps&rsquo; creases, and a tuck end&rsquo;s dust flaps
+clear of the tucks. Flaps that touch each other or a panel
+(the glue flap, a tuck inside the opposite wall) build: <code>cli.sheet_board_box</code>
+and <code>cli.sheet_board_polypropylene</code> fold and unfold the first two styles,
+<code>cli.sheet_board_0203</code> and <code>cli.sheet_board_0206</code> the full overlap ones in
+corrugated board and corrugated polypropylene.</p>
+<p>The folders (FEFCO 04, mitcad#2226) have a base W by L with walls on its
+sides and a lid hinged on the back wall (<code>folder.rs</code>); no glue flap.
+<code>fefco_0421</code>: the end walls turned over into the box and locked by tabs
+into slots in the base, the front and back walls&rsquo; dust flaps (half the
+width deep less the thickness) folded between the end walls&rsquo; layers, the
+lid with a tuck inside the front wall. <code>fefco_0427</code>: the 0421 with ears on
+the lid, folded down inside the end walls, and a front flap as deep as the
+box with ears inside the lid&rsquo;s. <code>fefco_0426</code>: the front wall turned over
+and locked by tabs into slots along the front of the base, the end walls
+single with corner flaps that fold between the front wall&rsquo;s layers and
+inside the back wall, the lid with ears and a front flap as deep as the
+box. <code>fefco_0470</code>: the end walls hung on the back wall&rsquo;s ends, each with a
+floor flap lying on the base and turned over with a tab into a slot in
+the floor flap, the front wall&rsquo;s end flaps (the width deep) between the
+end walls&rsquo; layers, the lid with a tuck. <code>fefco_0471</code>: the 0470 with a
+front flap as deep as the box with ears. Readings chosen where the code&rsquo;s
+drawings leave room: <code>length</code>, <code>width</code> and <code>height</code> are the usable inside,
+inside a double wall&rsquo;s inner layer; a turned over wall is two square
+creases with the wall&rsquo;s top between them (the drawings&rsquo; double crease),
+its layers a thickness and two seam gaps apart for the flaps between them,
+the inner layer&rsquo;s free edge a seam gap above the base (or the floor flap)
+with its tabs reaching half the thickness into their slots, each slot the
+tab with a seam gap round it; a wall&rsquo;s <code>tabs</code> (default 2; 3 for 0426, 1
+for 0470 and 0471; at most what leaves each tab twice the thickness wide)
+split it into <code>2 tabs + 1</code> equal parts, the tabs on every second from the
+first; <code>tuck</code> is the lid&rsquo;s tuck or front flap depth below the lid (default
+a third of the height, at most 20 mm, for 0421 and 0470; the height less
+the thickness for the front flaps), refused where it would reach the base;
+the lid spans the inside from the back wall to the front flap (inside the
+front wall), its ears a thickness and a gap inside the end walls, a front
+flap&rsquo;s ears another thickness and gap in; the drawings&rsquo; rounded ear and
+flap corners are cut as chamfers; corner flaps and floor flaps are the
+height deep, at most half the length (a floor flap at most the width); the
+0471 front flap&rsquo;s ears keep, in the blank, clear of the inner end walls,
+so on a box taller than it is wide they cover the flap&rsquo;s lower part. Every
+panel keeps a radius and a seam gap clear of the bends and walls it lies
+beside.</p>
+<p>A folder&rsquo;s blank is a tree of panels on the base: each panel&rsquo;s crease lies
+half a crease strip out from its parent&rsquo;s edge, on a tongue as wide as
+the crease, and the panel is as wide as its crease, so that past a
+crease&rsquo;s ends no material lies in its strip. A crease spans exactly its
+panel&rsquo;s root and its parent&rsquo;s tongue, so that along the fold&rsquo;s stationary
+tangent line the parent&rsquo;s material is the tongue&rsquo;s cut alone (a parent
+edge on that line within the crease would come in more stretches than
+the strip&rsquo;s one: &ldquo;the material along its stationary tangent line comes
+in 3 stretches&rdquo;). A panel with side flaps is half a seam gap wider at its
+root on each such side, out to just past its strip, so that those flaps'
+seams, which lie on its body&rsquo;s sides, fall inside the band that folds
+with it and not on the band&rsquo;s edge, where the fold&rsquo;s cut would meet them
+edge on and lose them (&ldquo;sheet port boundary is missing&rdquo;). The folds run leaves first
+(each crease on the flat remainder when it folds), in an order worked out
+from the blank: a fold comes after the folds whose seams would otherwise
+lie past its near tangent along its line&rsquo;s extent, and after those whose
+flat panels lie in its strip, on its moving side or on the lines through
+its ends. Sizes whose blank would run onto itself or leave a panel no
+room are refused in words. <code>cli.sheet_board_0421</code>, <code>cli.sheet_board_0426</code>,
+<code>cli.sheet_board_0427</code>, <code>cli.sheet_board_0470</code> and <code>cli.sheet_board_0471</code>
+fold, unfold, edit and write the die line of each in corrugated board and
+corrugated polypropylene (the 0427 in polypropylene in
+<code>cli.sheet_board_0427_polypropylene</code>, a script of its own so that each
+script and its round trip have time, mitcad#2495). Its options
+are kept in its rules (<code>standard_box</code>: style, sizes, board and the rest but
+<code>folded</code> and <code>component</code>), so the box is a part with options:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;edit_standard_box&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;height&#34;</span>:<span style="color:#ae81ff">200</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>edit_standard_box</code> makes the box&rsquo;s rules, blank outline and creases again
+from its options with those given changed (null takes an option away),
+one undo step &ldquo;Edit Standard Box&rdquo;; its Face and Folds name the same curves
+and follow. The rules, the sketches, the Face and the Folds it keeps are
+edited together and the box is built again once (mitcad#2495), not once
+for each of them. Options that give the blank other lines within the style
+(another number of a folder&rsquo;s <code>tabs</code>, mitcad#2285) are taken too: the
+outline and creases sketches are made again with the new lines, the Face
+is edited to name the new outline&rsquo;s region, keeping its panel slot 0 and body
+<code>.b0</code> through its <code>panel_slots</code> (its key changes with the
+number of lines), a Fold whose crease the new blank no longer has is
+deleted (refused in words when a later feature uses it), a new crease gets
+a Fold after the box&rsquo;s last, and the box&rsquo;s later features stay where their
+references survive. A flat box (made with <code>&quot;folded&quot;: false</code>, no Folds)
+is edited the same way: its creases sketch, the one <code>add_standard_box</code>
+made after the outline, is made again with the new creases, so the flat
+blank and its drawing show the new box&rsquo;s crease lines, and it stays flat
+(no Folds are added; mitcad#2301). Another <code>style</code> is refused: &ldquo;another style changes the
+shape of the box&rsquo;s blank: make the box again&rdquo;; a refused edit changes
+nothing and leaves no Redo step, the undo and redo steps as they were
+(mitcad#2527). The answer has the box&rsquo;s <code>rules</code>, <code>outline</code>, <code>creases</code>, <code>face</code>
+and <code>folds</code>. With <code>&quot;component&quot;: true</code>, <code>add_standard_box</code> makes the box in a new
+component of its own, activated (<code>FEFCO 0201 Box</code>, <code>ECMA A20 Carton</code>,
+<code>FEFCO 0203 Box</code>, <code>FEFCO 0206 Box</code>, <code>FEFCO 0421 Box</code>, <code>FEFCO 0426 Box</code>,
+<code>FEFCO 0427 Box</code>, <code>FEFCO 0470 Box</code>, <code>FEFCO 0471 Box</code>): a
+part to save into a library; the answer names it as <code>component</code>.</p>
+<p>A <strong>Glue Flap</strong> is a Flange whose wall is tapered, as glue flaps are:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_glue_flap&#34;</span>,<span style="color:#f92672">&#34;taper&#34;</span>:<span style="color:#ae81ff">15</span>,<span style="color:#f92672">&#34;inset&#34;</span>:<span style="color:#ae81ff">2</span>,<span style="color:#f92672">&#34;def&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_flange&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;boundary&#34;</span>:{<span style="color:#f92672">&#34;panel&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},<span style="color:#f92672">&#34;curve&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sketch&#34;</span>,<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F2&#34;</span>,<span style="color:#f92672">&#34;segment&#34;</span>:<span style="color:#e6db74">&#34;c6[c5,c7]&#34;</span>}},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;angle&#34;</span>:<span style="color:#ae81ff">1.5707963267948966</span>,<span style="color:#f92672">&#34;length&#34;</span>:{<span style="color:#f92672">&#34;mode&#34;</span>:<span style="color:#e6db74">&#34;tangent&#34;</span>,<span style="color:#f92672">&#34;value&#34;</span>:<span style="color:#ae81ff">30</span>},<span style="color:#f92672">&#34;position&#34;</span>:<span style="color:#e6db74">&#34;inside&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>add_glue_flap</code> makes the flange&rsquo;s profile sketch on its wall
+(<code>sheet_flange_profile</code>), turns its rectangle into a trapezoid (its root
+along the edge <code>inset</code>, default 0, in from each end, its sides slanting in
+by <code>taper</code> degrees, default 15, 0 to 60) and adds the flange with that
+<code>profile</code>, one undo step &ldquo;Glue Flap&rdquo;; the answer has the flange&rsquo;s <code>uid</code> and
+its <code>profile</code>. A taper and inset that leave no flap are refused in words;
+a refused glue flap leaves nothing, not its profile&rsquo;s plane and sketch
+either (mitcad#2527).
+OCCT: <code>cli.sheet_glue_flap</code>; a <strong>reverse crease</strong> is a fold whose inside is on the
+sheet&rsquo;s back: its crease row is matched as <code>inner</code>/<code>outer</code> by its side, and
+the die line writes it on <code>CREASE_REVERSE</code>.</p>
+<h3 data-hextra-search-id="die-lines">Die lines<span class="hx:absolute hx:-mt-20" id="die-lines"></span>
+    <a href="#die-lines" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;export_die_line&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F4.b0&#34;</span>,<span style="color:#f92672">&#34;path&#34;</span>:<span style="color:#e6db74">&#34;box.pdf&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Writes a sheet&rsquo;s Flat Pattern as a die line: <code>dxf</code> with the layers of its
+profile&rsquo;s output preset (board: <code>CUT</code>, <code>CREASE</code>, <code>CREASE_REVERSE</code>; for
+cutting tables), or <code>pdf</code> (a page at 1:1 with a 10 mm margin: cuts solid,
+creases dashed, reverse creases chain-dotted). The format is <code>format</code> or
+the path&rsquo;s extension. The answer has <code>path</code>, <code>format</code>, <code>body</code>, <code>process</code>
+and the DXF <code>layers</code> with their entity counts. A sheet without a valid
+Flat Pattern is refused with its reasons. CF2 is not written yet.</p>
+<h3 data-hextra-search-id="marks-profile-layers-and-flat-pack-editing">Marks, profile layers and Flat Pack editing<span class="hx:absolute hx:-mt-20" id="marks-profile-layers-and-flat-pack-editing"></span>
+    <a href="#marks-profile-layers-and-flat-pack-editing" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A cut sheet&rsquo;s part takes <code>marks</code> (<code>add_cut_sheet_parts</code> with the parts,
+<code>edit_cut_sheet_part</code> in place of the part&rsquo;s): <code>[{&quot;sketch&quot;:&quot;F9&quot;,&quot;kind&quot;:&quot;engrave&quot;}]</code>,
+<code>kind</code> <code>engrave</code> or <code>score</code>. Each sketch&rsquo;s curves and text outlines
+(construction curves left out) are laid on the part along the face it is
+seen along (on a Flat Pattern part, in its fixed panel&rsquo;s plane, mirrored
+for a back view) and placed with it; <code>export_cut_sheet</code> writes them on the
+part&rsquo;s profile&rsquo;s engrave and score layers (<code>ENGRAVE</code>, <code>SCORE</code> for laser
+sheet and metal; <code>PRINT</code>, <code>SCORE</code> for board) and as SVG layers. A Flat
+Pattern part&rsquo;s bend lines take its profile&rsquo;s bend layers (<code>BEND_UP</code> and
+<code>BEND_DOWN</code> for metal, <code>CREASE</code> and <code>CREASE_REVERSE</code> for board, <code>SCORE</code> for
+laser sheet), and a kerf bend&rsquo;s slits are cut on <code>CUT_INNER</code> in place of its
+line. A part&rsquo;s profile is its body&rsquo;s sheet rules&rsquo;, else its component&rsquo;s
+material&rsquo;s, else metal. The Materials window&rsquo;s <strong>Sheet Process</strong> (By Class,
+naming the class&rsquo;s, or Metal, Board, Laser Sheet) sets a material&rsquo;s
+<code>sheet_process</code> (<code>edit_material</code>). <code>export_die_line</code> takes <code>marks</code> too, laid on the
+Flat Pattern&rsquo;s fixed panel.</p>
+<p>A Flat Pack is edited as any feature (<code>edit_feature</code>), its plates made
+again; its cut sheet keeps its parts.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

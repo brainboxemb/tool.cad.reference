@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>next_datum_letter – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Annotations on drawing views
+Native reference text Annotations on drawing views Dimensions, centre marks and centrelines, leader notes, datum labels, feature control frames and surface finish symbols on a drawing’s views, and text notes on its sheets (mitcad#707 phase 2; core/model/src/drawing/annotate_def.rs, core/model-drawing/src/annotate.rs, api/drawing_annotations.rs). One engine with the annotations of the model (Annotations, mitcad#702): a dimension’s value is written by the same code, with its prefix (Ø, R), decimals, own text (format: decimals, prefix, before, after, replace), tolerance (tolerance: symmetric, deviations, limits or an ISO 286 fit code) and the same checks; a datum label’s letter and a frame’s frame are those of Datums and feature control frames." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/queries/next_datum_letter.html" itemprop="url" />
+
+<meta property="og:title" content="next_datum_letter">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Annotations on drawing views
+Native reference text
+    Annotations on drawing views
+    Dimensions, centre marks and centrelines, leader notes, datum labels,
+feature control frames and surface finish symbols on a drawing&rsquo;s views,
+and text notes on its sheets (mitcad#707 phase 2;
+core/model/src/drawing/annotate_def.rs, core/model-drawing/src/annotate.rs,
+api/drawing_annotations.rs). One
+engine with the annotations of the model (Annotations, mitcad#702): a
+dimension&rsquo;s value is written by the same code, with its prefix (Ø, R),
+decimals, own text (format: decimals, prefix, before, after,
+replace), tolerance (tolerance: symmetric, deviations, limits
+or an ISO 286 fit code) and the same checks; a datum label&rsquo;s letter and
+a frame&rsquo;s frame are those of Datums and feature control frames.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/queries/next_datum_letter.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="next_datum_letter">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Annotations on drawing views
+Native reference text Annotations on drawing views Dimensions, centre marks and centrelines, leader notes, datum labels, feature control frames and surface finish symbols on a drawing’s views, and text notes on its sheets (mitcad#707 phase 2; core/model/src/drawing/annotate_def.rs, core/model-drawing/src/annotate.rs, api/drawing_annotations.rs). One engine with the annotations of the model (Annotations, mitcad#702): a dimension’s value is written by the same code, with its prefix (Ø, R), decimals, own text (format: decimals, prefix, before, after, replace), tolerance (tolerance: symmetric, deviations, limits or an ISO 286 fit code) and the same checks; a datum label’s letter and a frame’s frame are those of Datums and feature control frames.">
+	<meta itemprop="wordCount" content="3366">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="next_datum_letter">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Annotations on drawing views
+Native reference text Annotations on drawing views Dimensions, centre marks and centrelines, leader notes, datum labels, feature control frames and surface finish symbols on a drawing’s views, and text notes on its sheets (mitcad#707 phase 2; core/model/src/drawing/annotate_def.rs, core/model-drawing/src/annotate.rs, api/drawing_annotations.rs). One engine with the annotations of the model (Annotations, mitcad#702): a dimension’s value is written by the same code, with its prefix (Ø, R), decimals, own text (format: decimals, prefix, before, after, replace), tolerance (tolerance: symmetric, deviations, limits or an ISO 286 fit code) and the same checks; a datum label’s letter and a frame’s frame are those of Datums and feature control frames.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-commands"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-queries" aria-current="true"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>next_datum_letter</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.79.0/queries/next_datum_letter.json">Native JSON</a>
+</p>
+<p>Annotations on drawing views</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="annotations-on-drawing-views">Annotations on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Dimensions, centre marks and centrelines, leader notes, datum labels,
+feature control frames and surface finish symbols on a drawing&rsquo;s views,
+and text notes on its sheets (mitcad#707 phase 2;
+<code>core/model/src/drawing/annotate_def.rs</code>, <code>core/model-drawing/src/annotate.rs</code>,
+<code>api/drawing_annotations.rs</code>). One
+engine with the annotations of the model (<em>Annotations</em>, mitcad#702): a
+dimension&rsquo;s value is written by the same code, with its prefix (Ø, R),
+decimals, own text (<code>format</code>: <code>decimals</code>, <code>prefix</code>, <code>before</code>, <code>after</code>,
+<code>replace</code>), tolerance (<code>tolerance</code>: <code>symmetric</code>, <code>deviations</code>, <code>limits</code>
+or an ISO 286 <code>fit</code> code) and the same checks; a datum label&rsquo;s letter and
+a frame&rsquo;s <code>frame</code> are those of <em>Datums and feature control frames</em>.</p>
+<p><strong>Picks are model topology seen through the view.</strong> A pick is
+<code>{&quot;body&quot;, &quot;occurrence&quot;, &quot;edge&quot; | &quot;face&quot;, &quot;point&quot;}</code>: a body the view shows,
+where an occurrence places it (a path from the drawing&rsquo;s component;
+none for its own placement), and one of its edges or round faces by its
+topological name, or a point of an edge (<code>&quot;start&quot;</code>, <code>&quot;end&quot;</code>, <code>&quot;center&quot;</code>:
+a circle&rsquo;s centre, a straight edge&rsquo;s middle; a round face&rsquo;s <code>&quot;center&quot;</code>:
+its axis). Commands take a pick, or a sheet point (<code>[x, y]</code>, mm) where
+the view&rsquo;s nearest pick is found: the bodies&rsquo; named edges
+(<code>Kernel::edge_geometries</code>) and round faces (<code>Kernel::face_geometries</code>,
+cylinders, their ends the body&rsquo;s circles on their axis), projected as
+the view sees them (a circle end on as a circle, from the side as its
+diameter; a round face from the side as its axis between its ends); an
+edge&rsquo;s end or a circle&rsquo;s centre within 2 mm of paper first, else an edge
+or face within 3 mm, of what the type wants (an ordinate a point, a
+circle&rsquo;s rim or a round face giving its centre; an angle a straight
+edge; a radius, a diameter and a centre mark a circle or a round face).
+A view sees what it shows (mitcad#717): an edge&rsquo;s part nearest the click
+must lie inside a detail&rsquo;s circle and outside a break&rsquo;s band (a long edge
+across a band or into a detail is picked where it shows); a section sees
+what lies behind its plane (an edge in front of it is no pick, one across
+it is cut there) and picks a planar face where its plane cuts it (the
+cut face&rsquo;s edge in the face&rsquo;s plane, found again on every draw among the
+projection&rsquo;s cut faces). The cut edges in the face&rsquo;s plane, joined end to
+end, are that face&rsquo;s cut line in pieces (mitcad#1361: a face cut beside a
+hole is cut in two); a click picks the piece under it, <code>{&quot;body&quot;, &quot;face&quot;, &quot;on_cut&quot;: [u, v]}</code>, its middle in the face&rsquo;s own coordinates (as
+<code>on_face</code>&rsquo;s below), found again on every draw as the piece that point
+lies on (one it lies on no piece of makes the annotation broken: <code>the point picked on the cut of the face … lies on no piece of it</code>), and its
+ends (<code>&quot;point&quot;: &quot;start&quot;</code> or <code>&quot;end&quot;</code>, the piece&rsquo;s ends along the line,
+picked as corners where no edge&rsquo;s end is seen) and middle (<code>&quot;center&quot;</code>).
+A face picked without <code>on_cut</code> (older files) is its whole cut line, from
+its first piece&rsquo;s start to its last piece&rsquo;s end across the gaps; no
+<code>point</code> but <code>center</code> goes with it. Picks as near as one
+another (within 0.25 mm of paper) are told apart by the view: the one
+the projection draws as a visible line first, then the one nearest the
+eye. An arc is where it is (seen end on its range of angles, from the
+side its reach), and a whole circle has no start or end to pick. A round
+face reaches between the circles of its own edges (not those of another
+face on its axis). Whenever the
+sheet is drawn each pick is found again by its name
+(<code>Kernel::edge_geometry</code>, <code>Kernel::face_geometry</code>), so the annotation
+follows the model; one that is gone (its body no longer shown by the
+view, its edge or face not in the body, a face that is not round) makes
+the annotation <strong>broken</strong>: it is not drawn or exported, the <code>drawing</code>
+query says why and gives it a small box beside its view, and the sheet&rsquo;s
+warnings say <code>annotation 2 on view 3: the face F4:side(c1) of Body1 is gone</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_drawing_annotation</code></td>
+					<td><code>drawing</code>, <code>view</code>, <code>type</code> (below), <code>picks</code> (picks or sheet points), <code>along</code>, <code>at</code> (a sheet point: a dimension&rsquo;s line and text there, a leader&rsquo;s text, a symbol), <code>format</code>, <code>tolerance</code>, <code>text</code>, <code>letter</code>, <code>frame</code>, <code>finish</code>, <code>weld</code> (a weld symbol&rsquo;s, mitcad#2350), <code>series</code>, <code>terminator</code> (a datum label&rsquo;s, mitcad#1296); a text note: <code>&quot;type&quot;: &quot;text&quot;</code>, <code>sheet</code> (0), <code>at</code>, <code>text</code>, <code>height</code> (3.5 mm)</td>
+					<td><code>annotation</code> (its id), <code>annotations</code> (all of a series); undo step <code>Add dimension 3 to Drawing1</code>, <code>Add note 4 to Drawing1</code>, <code>Add 2 dimensions to Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>edit_drawing_annotation</code></td>
+					<td><code>drawing</code>, <code>annotation</code>, and what changes: <code>move</code> (<code>[dx, dy]</code>, a drag on the sheet), <code>slide</code> (<code>[dx, dy]</code>, a drag of a datum label&rsquo;s triangle or a frame&rsquo;s arrow: its tip slides along its pick, below; mitcad#1295), <code>at</code>, <code>picks</code> (drawn afresh), <code>along</code>, <code>format</code> (the fields that change; <code>null</code> back to the default), <code>tolerance</code> (<code>null</code>: none), <code>text</code>, <code>letter</code>, <code>frame</code>, <code>finish</code>, <code>weld</code>, <code>line_offset</code>, <code>text_offset</code> (<code>null</code>: the default); a text note&rsquo;s <code>text</code>, <code>at</code>, <code>move</code>, <code>height</code></td>
+					<td>undo step <code>Move dimension 3 of Drawing1</code> (a move alone) or <code>Edit dimension 3 of Drawing1</code></td>
+			</tr>
+			<tr>
+					<td><code>delete_drawing_annotation</code></td>
+					<td><code>drawing</code>, <code>annotation</code> or <code>annotations</code></td>
+					<td><code>deleted</code>; undo step <code>Delete annotation 3 of Drawing1</code></td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th><code>type</code></th>
+					<th>Picks</th>
+					<th>Shows</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>linear</code></td>
+					<td>two</td>
+					<td>the distance of the picks along the view&rsquo;s x (<code>&quot;along&quot;: &quot;horizontal&quot;</code>), its y (<code>&quot;vertical&quot;</code>; from the picks when left out: the axis they lie further apart along) or <code>&quot;aligned&quot;</code> (square to a straight edge picked, else along the line between them); a straight edge stands for its middle, its extension line starts at its end nearer the dimension line</td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td>two straight edges or centre lines (mitcad#1693, below)</td>
+					<td>the angle between them as seen, an arc about their corner (refused for parallel ones) with an arrow at each end, each along the chord from its tip to the arc&rsquo;s point an arrow length back so that its base&rsquo;s middle lies on the arc; the value outside the arc&rsquo;s middle, across its bisector, its near edge 1 mm clear of the arc whatever the text&rsquo;s height (mitcad#1433)</td>
+			</tr>
+			<tr>
+					<td><code>radius</code>, <code>diameter</code></td>
+					<td>a circle or a round face, or a centre pattern&rsquo;s circle (mitcad#1693, below)</td>
+					<td>its true radius or diameter: end on, a line from the centre (across for a diameter) to the rim, run on to the text on a shoulder; from the side, a linear dimension across it</td>
+			</tr>
+			<tr>
+					<td><code>ordinate</code></td>
+					<td>an origin and a point</td>
+					<td>the point&rsquo;s coordinate from the origin along the view&rsquo;s x or y (<code>along</code>), on a leader to the origin&rsquo;s level</td>
+			</tr>
+			<tr>
+					<td><code>center_mark</code></td>
+					<td>a circle seen end on, or a round face from the side</td>
+					<td>crossed centre lines beyond the rim, or the face&rsquo;s centreline</td>
+			</tr>
+			<tr>
+					<td><code>centerline</code></td>
+					<td>a round face, two circles or points, or two parallel edges</td>
+					<td>the axis; the line through the centres; the line halfway between the edges, over both</td>
+			</tr>
+			<tr>
+					<td><code>note</code></td>
+					<td>one</td>
+					<td><code>text</code> (lines split at <code>\n</code>) on a shoulder, a leader to the pick&rsquo;s point nearest where it was clicked</td>
+			</tr>
+			<tr>
+					<td><code>datum</code></td>
+					<td>one</td>
+					<td>the letter (<code>letter</code>; the first one neither the drawing&rsquo;s datum labels nor the model&rsquo;s have) in a square on a leader ending in a filled triangle (ISO 5459, mitcad#1294; a filled dot on a face picked face on, <code>terminator</code>, mitcad#1296): the triangle&rsquo;s base along the pick at the tip (an edge&rsquo;s direction, a circle&rsquo;s tangent, a round face&rsquo;s outline; square to the leader on a point), on the square&rsquo;s side of it; the leader from the triangle&rsquo;s apex to the middle of the square&rsquo;s side that faces it (bottom, top, left or right), never through the square or its letter</td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td>one</td>
+					<td><code>frame</code>&rsquo;s cells (the characteristic&rsquo;s symbol drawn as lines, the zone, the datums) on a leader from the end of the frame its arrow lies beyond, else from the middle of its lower or upper side, never through the frame (mitcad#1294)</td>
+			</tr>
+			<tr>
+					<td><code>finish</code></td>
+					<td>one</td>
+					<td>ISO 1302&rsquo;s symbol on the surface: <code>finish</code> <code>{&quot;process&quot;: &quot;any&quot; | &quot;removal&quot; | &quot;no_removal&quot;, &quot;text&quot;: &quot;Ra 1.6&quot;}</code></td>
+			</tr>
+			<tr>
+					<td><code>hole_callout</code></td>
+					<td>a hole&rsquo;s circle seen end on, or its round face from the side (mitcad#2054, below)</td>
+					<td>the lines the model&rsquo;s hole callout writes for that hole (count, <code>Ø</code> or thread, <code>THRU</code> or <code>↧</code> depth, counterbore or countersink), on a shoulder with a leader to the pick, worked out whenever the sheet is drawn; <code>format</code>&rsquo;s <code>before</code>, <code>after</code> and <code>replace</code></td>
+			</tr>
+			<tr>
+					<td><code>weld</code></td>
+					<td>one: an edge, a corner or a joint&rsquo;s edge (mitcad#2350)</td>
+					<td>a weld symbol by ISO 2553 or AWS A2.4 as the drawing&rsquo;s standard says: its arrow side&rsquo;s and other side&rsquo;s welds with their sizes, all around, field weld and tail (<code>weld</code>; <em>Weld symbols on drawing views</em>)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Places are kept in millimetres of paper, relative to the picks, so an
+annotation keeps its look at any scale and moves with its view and the
+model: <code>line_offset</code> (a linear dimension&rsquo;s line across from the middle
+of its picks, an ordinate&rsquo;s level from its origin, an angle&rsquo;s arc
+radius; when left out, a linear dimension&rsquo;s line goes 10 mm beyond the
+view&rsquo;s box on the side of its picks), <code>text_offset</code> (along and across a
+dimension line; a leader&rsquo;s text, a datum&rsquo;s square, a frame, a symbol from
+the arrow&rsquo;s point: 10, 8 by default, a datum&rsquo;s square&rsquo;s lower middle 0,
+12; a circle&rsquo;s text from its centre), <code>at</code> (where a leader&rsquo;s pick was
+clicked, in view millimetres), <code>tip_along</code> (mitcad#1295: where a datum
+label&rsquo;s triangle or a frame&rsquo;s arrow sits along its pick, the fraction of
+the way from the pick&rsquo;s start by its own direction, 0 to 1: an edge from
+its start to its end, an arc from its first end to its second, a round
+face along its axis, a circle seen from the side across from its low
+end; set when the label is added or its picks change, so the tip keeps
+its place on the edge when the model or the view changes; left out on a
+point, a whole circle seen end on, and labels of older files, whose tip
+is the pick&rsquo;s point nearest <code>at</code>). <code>slide</code> moves the tip to the pick&rsquo;s
+point nearest where the drag takes it, clamped to the pick&rsquo;s ends (<code>at</code>
+and <code>tip_along</code> then that point&rsquo;s), the square or the frame keeping its
+<code>text_offset</code>, so it follows; a datum label on a straight edge runs on
+along the edge&rsquo;s line past its ends instead (mitcad#1296, below), and
+one on a face over the face&rsquo;s plane. One undo step, <code>Move datum A of Drawing1</code> (a datum label moved is named by its letter; mitcad#1294);
+refused for the other annotations (tests:
+<code>core/model-drawing/src/annotate.rs</code>, a quarter along an edge made twice
+as long, the slide and its clamp, a frame&rsquo;s arrow, arcs, round faces;
+<code>drawing_annotation_tests.rs</code>, the slide, its undo and a longer edge in
+the model).</p>
+<p><strong>Datum labels on an extension line and on a face</strong> (mitcad#1296, ISO
+5459):</p>
+<ul>
+<li>A datum label on a straight edge may have its tip on the edge&rsquo;s line
+beyond its ends (<code>tip_along</code> below 0 or above 1, reached by <code>slide</code>):
+it then draws its own thin extension line from 1 mm off the edge&rsquo;s
+nearer end to 2 mm past the tip, as an <code>edge_extension</code> draws one. It
+stays an annotation of the edge, its pick unchanged, and keeps its
+fraction when the edge&rsquo;s length changes.</li>
+<li>A Datum Label click inside a planar face&rsquo;s outline, where the view
+sees the face face on and no edge, point or round face is within reach
+(the <code>drawing_pick</code> query&rsquo;s <code>type</code> <code>datum</code>, or its <code>want</code> <code>datum</code>;
+<code>seen</code> <code>face</code>), picks the face with the point: <code>{&quot;body&quot;, &quot;face&quot;, &quot;on_face&quot;: [u, v]}</code>, the point in the face&rsquo;s own coordinates
+(millimetres from its plane&rsquo;s origin along axes chosen from the
+plane&rsquo;s normal, in its body&rsquo;s coordinates), so it keeps its place on
+the face when the model or the view changes. The face nearest the eye
+wins. The tip is that point; <code>slide</code> moves it over the face&rsquo;s plane.
+<code>on_face</code> is refused with an edge or a point.</li>
+<li><code>terminator</code>: <code>&quot;triangle&quot;</code> or <code>&quot;dot&quot;</code> (a filled dot, 1 mm radius,
+the leader from its middle), given on <code>add_drawing_annotation</code> and
+<code>edit_drawing_annotation</code> (<code>null</code>: back to the default); left out, a
+dot on a face picked face on and a triangle on anything else. Only a
+datum label has one.</li>
+</ul>
+<p>Tests: <code>core/model-drawing/src/annotate.rs</code> (a datum a quarter past its
+edge&rsquo;s end with its extension line, on an edge twice as long and before
+the start; a dot on a face, the terminator chosen, the face&rsquo;s axes),
+<code>drawing_annotation_tests.rs</code> (<code>datums_on_an_edges_extension_and_on_a_face_keep_their_place</code>:
+both kinds, the model twice as large, a dot slid, the terminator
+switched and refused for a note), <code>tools/ui-drawing-dimension-spacing-test.sh</code>.</p>
+<p><code>series</code>:
+<code>&quot;baseline&quot;</code> makes a linear dimension from the first pick to each other
+one, their lines 7 mm apart; <code>&quot;chain&quot;</code> from each to the next, in a row.
+An angle&rsquo;s arc keeps a radius of 2 mm at least, whether dragged, placed
+or given as <code>line_offset</code>. The commands move a leader&rsquo;s text exactly as
+told; the application&rsquo;s drag of a note&rsquo;s text, a datum&rsquo;s square or a
+frame first asks <code>drawing_snap</code>, which snaps the leader to multiples of
+45 degrees (<em>Dimension spacing</em>, <em>Leader angles</em>; mitcad#1294).</p>
+<p><strong>Pictorial views</strong> (an isometric view, a projected view from a
+corner, any view that does not look along an axis of its component, and
+their details; mitcad#717): lengths along the view&rsquo;s x or y, ordinates
+and angles would be foreshortened, so a horizontal or vertical linear
+dimension, an ordinate and an angle are refused there (and drawn broken
+when a file has one); a linear dimension is aligned there unless told
+otherwise and measures the true distance of its picks&rsquo; points in 3D (a
+straight edge&rsquo;s middle, a circle&rsquo;s centre); radii and diameters are true
+anyway. A base view along a given direction (not a standard one) that
+looks square at a planar face of a body it shows, and its details, are
+orthographic for the annotations whose picks all lie on such bodies
+(mitcad#718, mitcad#722); the isometric presets and the corner views stay
+pictorial whatever face they look square at. An aligned dimension on any
+view along no axis keeps measuring its picks&rsquo; true distance in 3D (in
+the face&rsquo;s plane the same as the projected one), so a file&rsquo;s aligned
+dimensions keep their values.</p>
+<p><strong>Datum letters</strong> are one set for the model and its drawings: a datum
+label of a drawing takes the first letter that neither the model&rsquo;s nor
+any drawing&rsquo;s datum labels have and no frame refers to (the model&rsquo;s
+<code>next_datum_letter</code>, which counts the drawings&rsquo; too), and a letter in use
+anywhere is refused (<code>datum A exists: DatumA</code>, <code>datum B exists: a datum label of Drawing1</code>), in the model as on a drawing. An edit that keeps an
+annotation&rsquo;s letter is no new claim (a file where two drawings share a
+letter edits as before). A copy of a component (Paste New, Insert
+Component as a copy) gives its drawings&rsquo; datum labels the next free
+letters where theirs are in use in the design, and their frames refer
+to the new letters (mitcad#718). A datum&rsquo;s new letter reaches every frame
+that refers to its old one, in the same undo step (mitcad#745): a model
+datum&rsquo;s (<code>edit_annotation</code> with <code>letter</code>) the model&rsquo;s frames and every
+drawing&rsquo;s, a drawing datum&rsquo;s (<code>edit_drawing_annotation</code> with <code>letter</code>)
+its own drawing&rsquo;s frames, the other drawings&rsquo; and the model&rsquo;s. A frame,
+of the model or of a drawing, warns of a datum no label has only when
+neither the model nor any drawing has that label.</p>
+<p><strong>Views.</strong> <code>add_drawing_view</code> and <code>edit_drawing_view</code> take
+<code>center_marks</code> (on when a view is added: a centre mark on each circle
+the view sees end on that turns half way round at least, a half hole&rsquo;s
+too, concentric ones once, and a centreline on each round face it sees
+from the side whose ends do; inside a detail&rsquo;s circle, outside breaks
+and behind a section&rsquo;s plane only; a view without hidden lines marks only
+the circles and round faces it draws, not the holes the part hides, such
+as a cross hole seen from the side through a bar, mitcad#1286) and
+<code>retrieved_dimensions</code> (off: the
+dimensions of the sketches that shape the bodies the view shows (those
+of the features that made or name them, and of their components'
+features that neither make nor name a body), seen square on, where the
+view shows them (behind a section&rsquo;s plane, in a detail&rsquo;s circle, beside
+breaks), written by #702&rsquo;s engine; the root&rsquo;s drawings; not on pictorial
+views). A component&rsquo;s sketch dimensions are drawn where its occurrences
+put them: once for each placement of its bodies the view shows, through
+that occurrence&rsquo;s transform (mitcad#744; a sketch of the drawing&rsquo;s own
+component that made a body of another component where it is), and the
+square-on test and the section, detail and break filters take them
+there; the sheet&rsquo;s <code>sketch_dimensions</code> place them the same way. A sketch
+dimension a view retrieves is not drawn again by the sheet&rsquo;s
+<code>sketch_dimensions</code>. A view&rsquo;s deletion takes its annotations along.</p>
+<p>The <code>drawing</code> query&rsquo;s sheet asked for has <code>annotations</code>: each view
+annotation in its file form with <code>view</code>, <code>broken</code>, <code>label</code> (its words on
+one line: <code>40 ±0.1</code>, <code>Ø10 H7</code>, a note&rsquo;s lines joined by <code>/</code>, a datum&rsquo;s
+letter, a frame&rsquo;s cells joined by <code>|</code>), <code>value</code> (a dimension&rsquo;s, mm or
+radians), <code>measured</code> (a dimension&rsquo;s value as the sheet writes it without
+its own texts: its prefix, value and tolerance, <code>40 ±0.1</code>, what a
+<code>format.replace</code> stands in place of; mitcad#1292), <code>warning</code> (a fit code out of range, a datum referred to that no
+label has), <code>box</code> (on the sheet), or <code>error</code>; then the text notes
+(<code>&quot;type&quot;: &quot;text&quot;</code>, <code>text</code>, <code>at</code>, <code>box</code>). Views list <code>center_marks</code>,
+<code>retrieved_dimensions</code> and their annotations&rsquo; ids. Groups: <code>dimension</code>
+(<code>id</code> <code>A3</code>), <code>center-mark</code>, <code>note</code>, <code>datum</code>, <code>feature-control-frame</code>,
+<code>surface-finish</code>, <code>retrieved-dimension</code>. The export draws them and counts
+the dimensions in its <code>dimensions</code>.</p>
+<p>The <code>drawing_pick</code> query (<code>drawing</code>, <code>sheet</code> (0), <code>view</code> (the smallest
+drawn view there when left out), <code>at</code>, <code>type</code> or <code>want</code>: <code>any</code>, <code>point</code>,
+<code>line</code>, <code>circle</code>, and since mitcad#1693 <code>dimension</code> (neither given: as
+<code>any</code>, and a centre pattern&rsquo;s circle), <code>round</code> (<code>radius</code>, <code>diameter</code>: a
+circle, a round face or a centre pattern&rsquo;s circle) and <code>straight</code>
+(<code>angle</code>: a straight edge or a centre line the view draws)) gives the pick a click there makes: <code>view</code>, <code>pick</code>,
+<code>seen</code> (<code>point</code>, <code>line</code>, <code>circle</code>, <code>axis</code>), <code>at</code> (its point on the
+sheet) and <code>items</code> to show it (<code>{&quot;point&quot;}</code>, <code>{&quot;line&quot;}</code>, <code>{&quot;circle&quot;: {&quot;center&quot;, &quot;radius&quot;}}</code>, <code>{&quot;arc&quot;: {&quot;center&quot;, &quot;radius&quot;, &quot;start&quot;, &quot;end&quot;}}</code>,
+sheet mm), or <code>&quot;pick&quot;: null</code>. The <code>drawing</code> query also gives
+<code>datum_letters</code>: the letters of the model&rsquo;s and every drawing&rsquo;s datum
+labels, what a frame can refer to.</p>
+<p>Files: a view&rsquo;s <code>annotations</code> (<code>id</code>, <code>type</code>, <code>picks</code>, <code>along</code>,
+<code>line_offset</code>, <code>text_offset</code>, <code>at</code>, <code>format</code>, <code>tolerance</code>, <code>text</code>,
+<code>letter</code>, <code>frame</code>, <code>finish</code>), <code>center_marks</code>, <code>retrieved_dimensions</code>; a
+sheet&rsquo;s <code>notes</code> (<code>id</code>, <code>text</code>, <code>at</code>, <code>height</code>); left out when empty or
+off. Ids are unique among a drawing&rsquo;s annotations and notes; a drawing&rsquo;s
+datum letters too. A component&rsquo;s copy maps its drawings&rsquo; picks (bodies,
+occurrences, the features in edge and face names).</p>
+<p>Classes: the commands and <code>drawing_pick</code> are the model&rsquo;s. Tests:
+the tests in <code>core/model-drawing/src/annotate.rs</code> (measures, layouts, checks, symbols),
+<code>core/model-tests/drawing-views/src/drawing_annotation_tests.rs</code> (dimensions by names and by clicks with
+tolerances and fit codes, the model changed under them, drags, broken
+ones, a diameter end on and from the side, centre marks automatic and on
+request, an ordinate, notes, datum labels, frames, finish symbols, text
+notes, a baseline, the file, the export, refusals), <code>tests/drawing_tools.cpp</code>,
+<code>tools/ui-drawings-test.sh</code>, <code>tools/ui-windows-drawings-test.ps1</code>, and
+<code>core/model-tests/drawing-views/src/pick_tests.rs</code> (mitcad#717: a section&rsquo;s picks behind its plane and
+of the faces it cuts, picks across breaks and into details, edges on one
+another told apart by the eye, arcs and whole circles, a pictorial view&rsquo;s
+refusals and aligned dimension in 3D, an angle&rsquo;s radius kept, a round
+face&rsquo;s own ends and a half hole&rsquo;s centre mark, datum letters shared with
+the model, a component&rsquo;s copied drawing&rsquo;s picks, retrieved dimensions of
+the view&rsquo;s own bodies once), and <code>core/model-tests/drawing-views/src/model_follow_tests.rs</code> (a new
+sheet without the last one&rsquo;s text notes, mitcad#742; views, dimensions
+and balloons following an occurrence moved to another parent, and a
+component&rsquo;s drawing refusing a move out of it, mitcad#743; retrieved
+dimensions of a translated component and of one placed twice,
+mitcad#744; datum letters changed in the model and on a drawing reaching
+every frame, mitcad#745).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

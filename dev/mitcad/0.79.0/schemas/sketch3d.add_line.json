@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A line. Result: made, start, end. Its reference: model_reference {\"command\": \"sketch3d.add_line\"}.",
+  "examples": [
+    {
+      "axis": "x",
+      "cmd": "sketch3d.add_line",
+      "end": [
+        40,
+        0,
+        0
+      ],
+      "length": "w",
+      "sketch": "F1",
+      "start": [
+        0,
+        0,
+        0
+      ],
+      "start_source": "origin"
+    }
+  ],
+  "properties": {
+    "axis": {
+      "description": "Kept along this frame axis",
+      "enum": [
+        "x",
+        "y",
+        "z"
+      ],
+      "type": "string"
+    },
+    "cmd": {
+      "const": "sketch3d.add_line"
+    },
+    "construction": {
+      "default": false,
+      "description": "A construction line",
+      "type": "boolean"
+    },
+    "end": {
+      "description": "Its end: an existing point \"p<n>\", or [x, y, z] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ]
+    },
+    "end_source": {
+      "description": "Attaches the end: \"origin\", or an object that names its kind by its keys ({\"body\", \"vertex\"}, {\"body\", \"edge\", \"at\"}, {\"body\", \"face\"}, {\"sketch\", \"point\"}, {\"sketch\", \"curve\", \"at\"}, {\"feature\"}), with \"occurrence\" (and \"context\") for another component's geometry",
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "frame": {
+      "description": "A rotated placement plane {\"x\", \"normal\"}: axis and offsets along its axes",
+      "type": "object"
+    },
+    "length": {
+      "description": "A driving true length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "offsets": {
+      "description": "Driving signed offsets from start to end along X, Y and Z; null leaves one free",
+      "items": {
+        "type": [
+          "number",
+          "string",
+          "null"
+        ]
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "sense": {
+      "default": "positive",
+      "description": "Along the axis from start to end",
+      "enum": [
+        "positive",
+        "negative"
+      ],
+      "type": "string"
+    },
+    "sketch": {
+      "description": "The 3D sketch (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "start": {
+      "description": "Its start: an existing point \"p<n>\", or [x, y, z] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ]
+    },
+    "start_source": {
+      "description": "Attaches the start: \"origin\", or an object that names its kind by its keys ({\"body\", \"vertex\"}, {\"body\", \"edge\", \"at\"}, {\"body\", \"face\"}, {\"sketch\", \"point\"}, {\"sketch\", \"curve\", \"at\"}, {\"feature\"}), with \"occurrence\" (and \"context\") for another component's geometry",
+      "type": [
+        "string",
+        "object"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "start",
+    "end"
+  ],
+  "title": "sketch3d.add_line",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

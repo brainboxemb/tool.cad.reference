@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Places every part of a cut sheet by simple automatic nesting: each turned so its longer side lies along the sheet's width, in rows from the lower left corner, the tallest first (mitcad#1939). Result: drawing, warnings. Its reference: model_reference {\"command\": \"nest_cut_sheet\"}.",
+  "examples": [
+    {
+      "cmd": "nest_cut_sheet",
+      "drawing": "D1",
+      "gap": 5
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "nest_cut_sheet"
+    },
+    "drawing": {
+      "description": "The cut sheet: its id (D1) or name",
+      "type": "string"
+    },
+    "gap": {
+      "description": "The room between parts and from the edges, mm; 5 when left out",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "nest_cut_sheet",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

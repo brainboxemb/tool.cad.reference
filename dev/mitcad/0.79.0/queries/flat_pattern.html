@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>flat_pattern – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Sheet Unfold, Refold and Flat Pattern &gt; Flat Pattern
+Native reference text Flat Pattern A Flat Pattern is a derived document item, one per sheet-metal body, saved in the design file (flat_patterns). It is not a timeline feature and never a body: body lists, occurrences and physical properties do not see it, and all occurrences of a component share it. It is evaluated on demand at the timeline marker from the body’s current sheet state, so edits made after it was set are included." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/queries/flat_pattern.html" itemprop="url" />
+
+<meta property="og:title" content="flat_pattern">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Sheet Unfold, Refold and Flat Pattern &gt; Flat Pattern
+Native reference text
+    Flat Pattern
+    A Flat Pattern is a derived document item, one per sheet-metal body, saved in
+the design file (flat_patterns). It is not a timeline feature and never a
+body: body lists, occurrences and physical properties do not see it, and all
+occurrences of a component share it. It is evaluated on demand at the timeline
+marker from the body&rsquo;s current sheet state, so edits made after it was set are
+included.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.79.0/queries/flat_pattern.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="flat_pattern">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Sheet Unfold, Refold and Flat Pattern &gt; Flat Pattern
+Native reference text Flat Pattern A Flat Pattern is a derived document item, one per sheet-metal body, saved in the design file (flat_patterns). It is not a timeline feature and never a body: body lists, occurrences and physical properties do not see it, and all occurrences of a component share it. It is evaluated on demand at the timeline marker from the body’s current sheet state, so edits made after it was set are included.">
+	<meta itemprop="wordCount" content="1765">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="flat_pattern">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Sheet Unfold, Refold and Flat Pattern &gt; Flat Pattern
+Native reference text Flat Pattern A Flat Pattern is a derived document item, one per sheet-metal body, saved in the design file (flat_patterns). It is not a timeline feature and never a body: body lists, occurrences and physical properties do not see it, and all occurrences of a component share it. It is evaluated on demand at the timeline marker from the body’s current sheet state, so edits made after it was set are included.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.79.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/" aria-current="true">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-commands"><span>commands</span><small>389</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-features"><span>features</span><small>132</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-queries" aria-current="true"><span>queries</span><small>214</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.79.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a></nav>
+  <h1>flat_pattern</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.79.0/queries/flat_pattern.json">Native JSON</a>
+</p>
+<p>Sheet Unfold, Refold and Flat Pattern &gt; Flat Pattern</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="flat-pattern">Flat Pattern<span class="hx:absolute hx:-mt-20" id="flat-pattern"></span>
+    <a href="#flat-pattern" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A Flat Pattern is a derived document item, one per sheet-metal body, saved in
+the design file (<code>flat_patterns</code>). It is not a timeline feature and never a
+body: body lists, occurrences and physical properties do not see it, and all
+occurrences of a component share it. It is evaluated on demand at the timeline
+marker from the body&rsquo;s current sheet state, so edits made after it was set are
+included.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;set_flat_pattern&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;stationary&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F3&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;x_axis&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;panel_x&#34;</span>},<span style="color:#f92672">&#34;reference_side&#34;</span>:<span style="color:#e6db74">&#34;front&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;remove_flat_pattern&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>set_flat_pattern</code> creates or changes the item; omitted fields keep their
+previous values, and a new item fixes the body&rsquo;s first panel, the panel&rsquo;s own x
+axis and the front side. It fails for a body that has no sheet state at the
+marker or a panel the sheet does not have. Setting the same values again is no
+undo step; each change and <code>remove_flat_pattern</code> is one undo step that
+recomputes nothing.</p>
+<p>Paste New and inserting a copy of a design (mitcad#125) copy the items of the
+copied bodies, split pieces <code>F&lt;cut&gt;.b&lt;k&gt;</code> included, with their settings and the
+fixed panel&rsquo;s feature mapped to its copy; each copy has its own item. A
+component copied as bodies (made from bodies, or linked) has no sheet state
+and no item.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>:<span style="color:#e6db74">&#34;flat_pattern&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Every bend is developed while the fixed panel stays where it is. The drawing
+is in the fixed panel&rsquo;s material coordinates (its chart), so it does not move
+with the body and does not depend on which bends the timeline has opened.
+<code>reference_side: &quot;back&quot;</code> views the back surface: the drawing is mirrored
+(<code>x -&gt; -x</code>). A valid answer has <code>status: &quot;valid&quot;</code>, the source <code>sheet_version</code>,
+<code>stationary</code>, <code>x_axis</code>, <code>reference_side</code>, <code>thickness</code>, the 3D <code>frame</code> of the
+drawing on the viewed surface in the body&rsquo;s coordinates (<code>origin</code>, <code>x_axis</code>,
+<code>y_axis</code>, <code>normal</code>), <code>regions</code> (the union of all developed charts: one closed
+material region, exterior loop first, then holes, as exact bounded curves),
+the developed <code>area</code>, the developed solid&rsquo;s <code>volume</code>, 2D <code>bounds</code>, <code>domains</code>
+(<code>domain</code> and <code>to_flat</code>, each chart&rsquo;s isometry into the drawing) and <code>bends</code>.
+Each bend has <code>bend</code>, signed <code>angle</code>, <code>radius</code>, <code>k_factor</code>, <code>allowance</code>,
+<code>direction</code> (<code>up</code> when its inside is on the viewed side, otherwise <code>down</code>),
+<code>centerlines</code> at <code>u = BA/2</code> and <code>tangents</code> at <code>u = 0</code> and <code>u = BA</code>, each line
+clipped to the bend&rsquo;s remaining material. A sheet without a body or sheet state
+at the marker gives <code>status: &quot;unavailable&quot;</code>; an invalid sheet, a stale or
+inconsistent development, a self-overlap or a developed solid that does not
+build gives <code>invalid</code>; a later failure that blocks the sheet gives <code>blocked</code>.
+They return <code>diagnostics</code> and no <code>regions</code>, so nothing can be exported from
+them. For an invalid or blocked sheet the one diagnostic says why in words,
+as a sheet feature on that sheet does (mitcad#1636): the feature that took
+the sheet meaning away by its name, its reason and a pointer to Sheet Cut
+(<code>this body is no longer sheet metal: Extrude3 changed it in a way its sheet metal cannot hold (it adds material where it crosses a bend); to cut across bends, use Sheet Cut instead</code>), or the feature that failed on a blocked
+sheet (<code>this body's sheet metal is blocked: Move1 failed on it</code>), without
+internal ids; the browser&rsquo;s Flat Pattern row shows it. The sheet&rsquo;s stored
+diagnostics with the features&rsquo; ids are its <code>causes</code> (<code>feature</code>, <code>message</code>),
+for agents. Every other diagnostic is in words too (mitcad#1639): the body
+is &ldquo;this body&rdquo;, the walls a failed development names are named by their
+features as the timeline names them (<code>SheetFlange3</code>, <code>SheetFlange3 (wall 2)</code>, <code>SheetFlange1 (bend)</code>), the feature of an overlay by its name; the
+same diagnostics with the ids (<code>body F3.b0 has no Flat Pattern</code>, <code>panel F6 slot 0 does not develop flat: …</code>) are its <code>details</code>, given only where they
+differ. Omitting <code>body</code> lists every item. Repeated queries reuse the evaluation
+while the sheet state, rules, settings and algorithm are unchanged.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>:<span style="color:#e6db74">&#34;flat_point&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;flat&#34;</span>:[<span style="color:#ae81ff">2.8</span>,<span style="color:#ae81ff">10</span>]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>:<span style="color:#e6db74">&#34;flat_point&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;model&#34;</span>:[<span style="color:#ae81ff">3.5</span>,<span style="color:#ae81ff">10</span>,<span style="color:#ae81ff">-0.5</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>flat_point</code> maps a drawing position to the body (<code>model</code>, on the front
+surface), or a point of the body (inside its material) to the drawing (<code>flat</code>),
+both with the <code>domain</code>, its <code>chart</code> coordinates and the material <code>depth</code> from
+the front surface. A point outside the material fails. Both queries are
+available through MCP&rsquo;s read-only query interface. The DXF export and what
+the command UI asks follow (mitcad#210).</p>
+<h3 data-hextra-search-id="sheet-process-profiles--kerf-bends-living-hinges">Sheet process profiles &gt; Kerf bends (living hinges)<span class="hx:absolute hx:-mt-20" id="sheet-process-profiles--kerf-bends-living-hinges"></span>
+    <a href="#sheet-process-profiles--kerf-bends-living-hinges" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A kerf bend is laser sheet&rsquo;s one bend: a Fold (or Flange or Bend) whose
+allowance, its own or the rules&rsquo;, is <code>kerf_bend</code>. Its neutral surface lies
+in the middle of the thickness (K 0.5), so the strip unfolds to its
+mid-thickness length. Its radius is at least the lattice&rsquo;s least,
+<code>t p / (2 w) - t / 2</code> (<code>SlitLattice::min_radius</code>: a row&rsquo;s slit, <code>w</code> wide,
+closes at most by its width, so the inside surface may shorten by at most
+<code>w / p</code>); a fold without a radius of its own takes the larger of the
+rules&rsquo; radius and that least, and a smaller radius of its own is refused
+in words (&ldquo;the kerf bend&rsquo;s radius (5 mm) is smaller than its slit lattice
+bends to (6.5 mm): space the slits closer or widen them&rdquo;). <code>w</code> is the
+lattice&rsquo;s <code>slit_width</code>, else the rules&rsquo; <code>kerf</code>; without either the bend is
+refused. The bend&rsquo;s record carries the lattice (<code>lattice</code> of the
+<code>sheet_state</code>&rsquo;s bend), and its Flat Pattern bend (<code>flat_pattern</code>&rsquo;s
+<code>bends[].slits</code>) has the slits in place of reliefs and its centre line:
+rows <code>pitch</code> apart across the developed strip (as many as fit, centred),
+each row&rsquo;s slits <code>slit_length</code> long with <code>gap</code> between them and from the
+strip&rsquo;s material ends (its chords: openings of the strip are kept), every
+other row shifted by half a period, pieces shorter than the gap left out.
+The Flat Pattern DXF writes the slits on the inner cut layer. OCCT:
+<code>cli.sheet_kerf_bend</code>.</p>
+<h2 data-hextra-search-id="flat-pattern-views">Flat Pattern views<span class="hx:absolute hx:-mt-20" id="flat-pattern-views"></span>
+    <a href="#flat-pattern-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>drawing</code> query gives a drawn Flat Pattern view <code>flat_pattern</code>:
+<code>body</code>, <code>name</code>, <code>occurrence</code> (null for none), <code>size</code> (the blank&rsquo;s width
+and height in the view, model mm), <code>bends</code> (how many bends have lines),
+<code>up</code> and <code>down</code> (how many lines of each), <code>bend_notes</code>, and <code>bend_lines</code>,
+each with its <code>bend</code> (<code>{&quot;feature&quot;, &quot;slot&quot;}</code>), <code>piece</code>, <code>up</code>, <code>pen</code>
+(<code>chain</code> or <code>phantom</code>), <code>angle</code> (degrees), <code>radius</code>, <code>line</code> (its two ends
+on the sheet) and <code>note</code> (null with the notes off). In the design file
+the view&rsquo;s <code>subject</code> is kept as given.</p>
+<h2 data-hextra-search-id="lofted-flange">Lofted Flange<span class="hx:absolute hx:-mt-20" id="lofted-flange"></span>
+    <a href="#lofted-flange" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>The Flat Pattern (<code>flat_pattern</code>) is the chart laid in the plane touching
+the first ruling: its outline, the folds between facets as <code>bends</code> (each
+one line, its signed <code>angle</code>, <code>radius</code> 0, <code>allowance</code> 0, <code>up</code> or <code>down</code>)
+and, die formed, the lines where flat regions meet formed ones as
+<code>facet_lines</code>. The DXF writes the bends on <code>BEND_UP</code> and <code>BEND_DOWN</code> and
+the facet lines on <code>FACET_LINE</code>; a drawing&rsquo;s flat view draws them as bend
+lines and thin lines.</li>
+</ul>
+<h2 data-hextra-search-id="bead">Bead<span class="hx:absolute hx:-mt-20" id="bead"></span>
+    <a href="#bead" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The sheet keeps its thickness: across the bead the other surface is the
+face&rsquo;s curve offset by the thickness (each bend of the bead has the inside
+radius <code>radius</code>, so the face has <code>radius + thickness</code> where it is the
+outside). Along a line the section is swept straight, about an arc it
+turns about the arc&rsquo;s centre, a corner between two lines turns it on the
+corner&rsquo;s outer side, a round end turns half of it half a turn. The body
+stays a sheet: the bead is kept in the sheet&rsquo;s state (<code>sheet_state</code>&rsquo;s
+<code>overlays</code>, <code>{&quot;type&quot;:&quot;bead&quot;,&quot;feature&quot;:…,&quot;panel&quot;:{…},&quot;side&quot;:&quot;front&quot;, &quot;chains&quot;:[…],&quot;section&quot;:{…}}</code>, the centre lines in the panel&rsquo;s chart) and
+pressed again wherever the panel lies, so Unfold, Refold, a flange or a
+rules edit keep it. The Flat Pattern keeps the blank flat and lists the
+beads (<code>flat_pattern</code>&rsquo;s <code>beads</code>: <code>feature</code>, <code>direction</code> <code>up</code> when the bead
+stands out of the viewed side, <code>outline</code> and <code>centerlines</code> as lines and
+arcs in flat coordinates); the DXF draws them on the layer <code>BEAD</code>.</p>
+<h3 data-hextra-search-id="sheet-metal-command-ui-and-flat-pattern-dxf--sheet-bodies-for-the-browser">Sheet-metal command UI and Flat Pattern DXF &gt; Sheet bodies for the browser<span class="hx:absolute hx:-mt-20" id="sheet-metal-command-ui-and-flat-pattern-dxf--sheet-bodies-for-the-browser"></span>
+    <a href="#sheet-metal-command-ui-and-flat-pattern-dxf--sheet-bodies-for-the-browser" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>{&quot;query&quot;:&quot;sheet_bodies&quot;}</code> lists every sheet-metal body at the marker: <code>body</code>,
+<code>name</code>, <code>status</code>, <code>rules</code> and <code>rules_name</code>, the resolved <code>thickness</code>,
+<code>bend_radius</code> and <code>k_factor</code>, the numbers of <code>panels</code>, <code>bends</code> and <code>open</code>
+bends, and <code>flat_pattern</code>: null without an item, else its <code>status</code> (with
+<code>area</code> and <code>bends</code> when valid, <code>diagnostics</code> otherwise: the reason in words,
+as <code>flat_pattern</code> gives it), <code>shown</code>, <code>stationary</code> and <code>reference_side</code>.</p>
+<h3 data-hextra-search-id="sheet-metal-command-ui-and-flat-pattern-dxf--dxf-export">Sheet-metal command UI and Flat Pattern DXF &gt; DXF export<span class="hx:absolute hx:-mt-20" id="sheet-metal-command-ui-and-flat-pattern-dxf--dxf-export"></span>
+    <a href="#sheet-metal-command-ui-and-flat-pattern-dxf--dxf-export" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>With <code>folds</code> (mitcad#2442), a pattern laid flat by triangulation also has
+the lines its triangles fold along on <code>BEND_UP</code> and <code>BEND_DOWN</code>
+(<a href="#approximate-development-by-triangulation-mitcad2442">Approximate development by
+triangulation</a>
+).
+All four (five) layers are declared even when empty. Coordinates are the
+pattern&rsquo;s frame (the fixed panel&rsquo;s material axes on the viewed side; <code>back</code>
+mirrors <code>x</code>), so the drawing stays put when the body is edited, and are
+written in <code>units</code> (the design&rsquo;s length unit when left out, mitcad#1408;
+<code>mm</code>, <code>cm</code>, <code>m</code>, <code>in</code>, <code>ft</code> and the other units <code>set_units</code> reads; <code>unit</code> is
+its older name) with <code>$INSUNITS</code> and <code>$MEASUREMENT</code> set
+(<a href="commands.md#the-length-unit-of-dxf-exports-mitcad1408">DXF units</a>
+).
+<code>version</code> is <code>r2000</code> (default) or <code>r12</code>. The answer has <code>path</code>, <code>body</code>, <code>unit</code>
+and <code>units</code> (both the unit written), <code>stationary</code>, <code>reference_side</code>, <code>entities</code>, <code>layers</code> (<code>name</code>, <code>entities</code>),
+<code>bends</code> (<code>up</code>, <code>down</code>) and <code>bounds</code> (in the unit). <code>mitcad-cli export-flat</code>
+runs it; MCP&rsquo;s <code>model_export</code> takes <code>format: &quot;dxf&quot;</code> with <code>flat_pattern</code> (the
+body) instead of <code>sketch</code>. The <code>sheet_reference</code>, <code>sheet_seam</code> and
+<code>sheet_bodies</code> queries are MCP read-only queries, and the sheet feature types
+and <code>set_flat_pattern</code>/<code>remove_flat_pattern</code> are MCP model commands.</p>
+<h4 data-hextra-search-id="contour-flange-convert-to-sheet-metal-and-perforate--convert-to-sheet-metal--approximate-development-by-triangulation">Contour Flange, Convert to Sheet Metal and Perforate &gt; Convert to Sheet Metal &gt; Approximate development by triangulation<span class="hx:absolute hx:-mt-20" id="contour-flange-convert-to-sheet-metal-and-perforate--convert-to-sheet-metal--approximate-development-by-triangulation"></span>
+    <a href="#contour-flange-convert-to-sheet-metal-and-perforate--convert-to-sheet-metal--approximate-development-by-triangulation" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The feature informs how approximate the pattern is, for example &ldquo;laid flat
+approximately by 96 triangles: lengths along its edges differ from the
+faces&rsquo; by up to 0.012 mm, across it by up to 0.087 mm&rdquo;. The Flat Pattern
+(<code>flat_pattern</code>) gives it as <code>approximation</code>: <code>method</code> (<code>triangulation</code>),
+<code>triangles</code>, <code>edges</code> (the largest difference, mm, of a length along the
+pattern&rsquo;s edges from the faces&rsquo;), <code>across</code> (of a length across it: the
+faces&rsquo; lines between the edges, the straight lines between them, the
+diagonals not laid), <code>seam</code> (opened at a seam) and <code>folds</code> (<code>start</code>, <code>end</code>
+in flat coordinates and <code>angle</code> in degrees, positive folded towards the
+side seen: where two triangles meet at 0.01° or more); <code>sheet_bodies</code>
+gives it without the folds. <code>export_flat_pattern_dxf</code> with <code>&quot;folds&quot;: true</code>
+writes the fold lines on <code>BEND_UP</code> and <code>BEND_DOWN</code>. The folded body stays
+as it was; sheet features refuse the sheet (&ldquo;the sheet is laid flat
+approximately, by triangulation&rdquo;), <code>flat_point</code> has no place on the body
+for it, and ordinary features take its sheet meaning away. The kernel
+samples each face over its parameters (<code>Kernel::sheet_face_grid</code>). Tests:
+<code>sheet/folded/triangulated_tests.rs</code>, <code>geometry.sheet_face_grid</code>, the CLI
+fixture <code>sheet_convert_triangulated</code>, the UI test
+<code>sheet-convert-triangulated</code>.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>
