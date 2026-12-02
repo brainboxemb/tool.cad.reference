@@ -46,6 +46,7 @@ target: {body: name} | {body: name, face: zero-based model.faces index} | {compo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/appearance.chain.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/appearance.chain.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/appearance.chain.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/appearance.chain.md) | unchanged | unchanged |

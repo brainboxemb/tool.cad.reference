@@ -117,6 +117,7 @@ enabled?: bool (omitted: toggle); temporary component colours, without changing 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/inspect.colored_components.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/inspect.colored_components.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.colored_components.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

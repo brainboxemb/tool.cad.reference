@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A new point. Its reference: model_reference {\"command\": \"sketch.add_point\"}.",
+  "examples": [
+    {
+      "at": [
+        "w/2",
+        5
+      ],
+      "cmd": "sketch.add_point",
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "Where: [x, y]; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "items": {
+        "type": [
+          "number",
+          "string"
+        ]
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "sketch.add_point"
+    },
+    "fixed": {
+      "default": false,
+      "description": "Fixed where it is",
+      "type": "boolean"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "at"
+  ],
+  "title": "sketch.add_point",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

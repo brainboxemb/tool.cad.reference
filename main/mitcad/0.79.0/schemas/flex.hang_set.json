@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes the hanging item's pins, length or damping (one or more of them); changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {\"section\": \"Hanging cables (mitcad#1713)\"}. Its reference: model_reference {\"command\": \"flex.hang_set\"}.",
+  "examples": [
+    {
+      "cmd": "flex.hang_set",
+      "length": 320
+    },
+    {
+      "cmd": "flex.hang_set",
+      "damping": 0.3,
+      "pins": [
+        "n1"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "flex.hang_set"
+    },
+    "damping": {
+      "description": "How strongly the air holds it back, 0 to 1",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "length": {
+      "description": "The item's length, mm",
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "pins": {
+      "description": "The nodes pinned; the others are let go",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "flex.hang_set",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1173,6 +1173,7 @@ first, second, expected_revision?: reset adjacent dock pair to registered defaul
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/panel.reset_pair.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/panel.reset_pair.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/panel.reset_pair.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/panel.reset_pair.md) | unchanged | unchanged |

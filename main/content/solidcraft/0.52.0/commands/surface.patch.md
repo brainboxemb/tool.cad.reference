@@ -1063,6 +1063,7 @@ sketch?: id|name and profiles? (planar patches of sketch regions) or profiles_3d
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/surface.patch.md) | unchanged | input: modified |
 | 0.52.0 (current) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/surface.patch.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/surface.patch.md) | unchanged | unchanged |

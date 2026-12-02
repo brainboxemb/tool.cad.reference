@@ -337,6 +337,7 @@ Start an isolated tool preview. Apply keeps one action; Cancel restores source, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/form.prototype.tool.begin.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

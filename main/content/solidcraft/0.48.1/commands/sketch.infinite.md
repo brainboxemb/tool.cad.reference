@@ -208,6 +208,7 @@ curves: [line ids], value?: bool (default toggles): infinite line type (#1359): 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.infinite.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.infinite.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.infinite.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.infinite.md) | unchanged | unchanged |

@@ -274,6 +274,7 @@ curve: id, at: [x,y] near the end to extend (a line runs on to the nearest curve
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.extend.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.extend.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.extend.md) | unchanged | unchanged |

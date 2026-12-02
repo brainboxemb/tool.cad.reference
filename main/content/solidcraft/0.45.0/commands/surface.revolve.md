@@ -1120,6 +1120,7 @@ sketch?: id|name; curves?: [curve ids] and/or profiles? (as surface.extrude); ax
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/surface.revolve.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/surface.revolve.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/surface.revolve.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/surface.revolve.md) | metadata changed | input: modified |

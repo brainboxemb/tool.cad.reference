@@ -514,6 +514,7 @@ window?: id (default: last focused) → window; fits the visible views in that w
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/tab.view.reset_cameras.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.view.reset_cameras.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/tab.view.reset_cameras.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

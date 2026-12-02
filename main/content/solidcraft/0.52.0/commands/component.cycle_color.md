@@ -158,6 +158,7 @@ component: id or name; saves the next identification colour and turns Component 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/component.cycle_color.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/component.cycle_color.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/component.cycle_color.md) | unchanged | unchanged |

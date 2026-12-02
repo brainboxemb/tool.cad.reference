@@ -226,6 +226,7 @@ open: bool; or by_look?: bool; search?: bool; query?: string (up to 1024 bytes) 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/view.render_browser.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/view.render_browser.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.render_browser.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/view.render_browser.md) | unchanged | unchanged |

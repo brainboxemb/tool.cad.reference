@@ -365,6 +365,7 @@ curves?: [sketch curve ids] (sketch?) | edges?: [[x,y,z]â€¦] | faces?: [[x,y,z]â
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/inspect.minimum_radius.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.minimum_radius.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/inspect.minimum_radius.md) | unchanged | unchanged |

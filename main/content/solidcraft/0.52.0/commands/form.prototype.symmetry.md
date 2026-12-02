@@ -353,6 +353,7 @@ axis?: 0 (YZ), 1 (XZ), 2 (XY), or null to disable. Stable mirrored point partner
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/form.prototype.symmetry.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

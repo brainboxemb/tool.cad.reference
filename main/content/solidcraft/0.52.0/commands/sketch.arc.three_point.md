@@ -545,6 +545,7 @@ start, end, through: [x,y] or point ref (a referenced through point stays on the
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.arc.three_point.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.arc.three_point.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.arc.three_point.md) | unchanged | unchanged |

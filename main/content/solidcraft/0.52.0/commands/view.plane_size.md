@@ -157,6 +157,7 @@ plane: construction plane name; extent: [x0, y0, x1, y1] (mm, in the plane's own
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/view.plane_size.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/view.plane_size.md) | added | not compared |
 

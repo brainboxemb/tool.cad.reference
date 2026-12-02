@@ -316,6 +316,7 @@ enabled?: bool (start or stop recording); reset?: bool (forget what was recorded
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/diagnostics.profile.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/diagnostics.profile.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/diagnostics.profile.md) | unchanged | unchanged |

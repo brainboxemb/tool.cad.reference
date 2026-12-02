@@ -141,6 +141,7 @@ mark: id → removed mark. One undo step.
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.center_mark.remove.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.center_mark.remove.md) | added | not compared |
 

@@ -343,6 +343,7 @@ path, entry: qualified ID, revision: exact content SHA-256; targets?: {bodies?, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/library.apply.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/library.apply.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/library.apply.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/library.apply.md) | unchanged | unchanged |

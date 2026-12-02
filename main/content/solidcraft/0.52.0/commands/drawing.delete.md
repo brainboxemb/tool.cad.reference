@@ -46,6 +46,7 @@ drawing: id → deleted: its id; closed when it was open (one undo step of the m
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.delete.md) | metadata changed | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.delete.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.delete.md) | unchanged | unchanged |

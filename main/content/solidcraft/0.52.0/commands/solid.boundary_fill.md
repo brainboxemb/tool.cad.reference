@@ -575,6 +575,7 @@ tools: [bodies]; cells: [[x,y,z] a point inside each cell to fill (a cell: insid
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/solid.boundary_fill.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.boundary_fill.md) | unchanged | input: modified |
 | [0.49.0](../../0.49.0/commands/solid.boundary_fill.md) | unchanged | unchanged |

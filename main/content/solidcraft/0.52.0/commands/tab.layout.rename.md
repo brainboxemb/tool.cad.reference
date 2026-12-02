@@ -121,6 +121,7 @@ name: a saved view layout; new_name: 1 to 64 characters after trimming, no contr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/tab.layout.rename.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/tab.layout.rename.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/tab.layout.rename.md) | unchanged | unchanged |

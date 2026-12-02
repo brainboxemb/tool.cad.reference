@@ -440,6 +440,7 @@ points: control points (2…500), degree 5; periodic?: boolean (default false): 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.spline.control_point_5.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/sketch.spline.control_point_5.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.spline.control_point_5.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/sketch.spline.control_point_5.md) | unchanged | unchanged |

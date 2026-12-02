@@ -197,6 +197,7 @@ component; mass?: kg; com?: [x, y, z] mm; inertia?: [xx, yy, zz, xy, xz, yz] kg 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/component.physical_override.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/component.physical_override.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/component.physical_override.md) | added | not compared |

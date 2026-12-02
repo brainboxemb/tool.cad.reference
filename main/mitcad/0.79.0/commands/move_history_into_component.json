@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "move_history_into_component",
+    "path": "Moving features into components",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Moves a base feature's history into the component its bodies are in. Result: component, name, features. Its reference: model_reference {\"command\": \"move_history_into_component\"}.",
+      "examples": [
+        {
+          "cmd": "move_history_into_component",
+          "feature": "F3"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "move_history_into_component"
+        },
+        "feature": {
+          "description": "The feature",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "feature"
+      ],
+      "title": "move_history_into_component",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Moving features into components",
+    "sections": [],
+    "text": "Moving features into components\n\n| Command | Fields | Result |\n|---|---|---|\n| `move_history_into_component` | `feature` | `component`, `name`, `features` |\n\n## Selection sets\n\n- **A moved item takes its members along** (mitcad#2219), in the undo\n  step that moves it: the features (and the bodies they made) that\n  `move_to_component` (into new components or a `destination`) or\n  `move_history_into_component` puts into another component are placed by\n  the occurrence path that leads there now, and so are the bodies a\n  `transfer_bodies` moves (seen at its source's path: at its\n  destination's); an occurrence reparented (`reparent_occurrence`) takes\n  the paths through it along (the occurrence's own member and what it\n  places); Save Component as Design with Replace renames the members'\n  references as it renames the comments'. A member that becomes one the\n  set has already is kept once. Undo puts them back with the move. Deleting\n  or rolling back a body transfer later does not take its bodies' members\n  back to the source.\n\n## Decals\n\n- **Its face** is a face reference (`{\"body\", \"face\"}`, see [References\n  to geometry](#references-to-geometry)) with an optional `occurrence`\n  (the body's UID path from the design root). Planar, cylindrical and\n  conical faces take a decal. The face is found again by its topological\n  name at the timeline marker each time the decal is asked for (a face\n  renamed by a sketch change is followed, as references are), so the\n  decal follows it when the model changes; one whose face is gone keeps\n  its settings and says why (`error`) until it is put on another face.\n  The `occurrence` follows the edits that move the body's occurrence or\n  the body (mitcad#2527): Reparent Occurrence, `move_to_component` (also\n  with an explicit `destination`, mitcad#2555) and\n  `move_history_into_component`, a linked design that comes back with\n  its root (mitcad#2441) and Save Component as Design with Replace.\n\n## Construction sets\n\n- **A deleted item leaves its set** in the step that deletes it, and so\n  does an item moved into another component (`move_to_component`,\n  `move_history_into_component`); a deleted component takes its sets\n  along. Undo brings them back with the item. A body that a later feature\n  consumes or that the marker rolls back stays a member, inactive.\n\n## Moving features into components\n\nA design often starts in the root: sketches, extrudes and fillets made\nthere, and components only later. The root then holds modelled bodies\nand components (a hybrid assembly), and Create Components from Bodies\nmoves a body into a component without the features that made it.\n`move_to_component` (mitcad#171, `document/move_features.rs`) moves the\nfeatures themselves into new components placed where they were, as if\nthey had been made there:\n\n- **Cut scopes follow** (mitcad#859): a moved extrusion's `cut_scope`\n  (also a saved one of an extrusion that does not cut) takes the\n  destination as its `context` (the component and its occurrence path)\n  and so do its targets in the component it left; any scope's\n  `excluded_bodies` of the bodies that went name their new place. What\n  the component keeps stays named where it is: an automatic scope's\n  exclusion of it, and another component's cut into it, then name both\n  places. The same holds for an explicit `destination` and for\n  `move_history_into_component`.\n\n- `move_history_into_component` with `feature`, a `component_from_bodies`:\n  the features that made its bodies go into the component it made, which\n  then has their history (Paste New copies it), and the feature goes.\n  Refused when one of them also works on a body that stays.\n",
+    "truncated": false
+  }
+]

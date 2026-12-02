@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a motion link: one joint's motion follows another's. Result: uid, name, parameters, state, solved. Its reference: model_reference {\"command\": \"add_motion_link\"}.",
+  "examples": [
+    {
+      "a": {
+        "joint": "Revolute1",
+        "motion": "rz"
+      },
+      "b": {
+        "joint": "Slider1",
+        "motion": "tz"
+      },
+      "cmd": "add_motion_link",
+      "coupling": {
+        "ratio": 2,
+        "type": "ratio"
+      }
+    }
+  ],
+  "properties": {
+    "a": {
+      "additionalProperties": false,
+      "description": "The leading motion",
+      "properties": {
+        "joint": {
+          "description": "A joint by its uid or name",
+          "type": "string"
+        },
+        "motion": {
+          "description": "The joint's motion",
+          "enum": [
+            "tx",
+            "ty",
+            "tz",
+            "rx",
+            "ry",
+            "rz"
+          ],
+          "type": "string"
+        },
+        "occurrence": {
+          "description": "A joint of a flexible occurrence's component: that occurrence (uid or name), placed in the link's component",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint",
+        "motion"
+      ],
+      "type": "object"
+    },
+    "as_built": {
+      "description": "Without an offset: keep the joints where they are (the default for every coupling but a cam)",
+      "type": "boolean"
+    },
+    "b": {
+      "additionalProperties": false,
+      "description": "The following motion",
+      "properties": {
+        "joint": {
+          "description": "A joint by its uid or name",
+          "type": "string"
+        },
+        "motion": {
+          "description": "The joint's motion",
+          "enum": [
+            "tx",
+            "ty",
+            "tz",
+            "rx",
+            "ry",
+            "rz"
+          ],
+          "type": "string"
+        },
+        "occurrence": {
+          "description": "A joint of a flexible occurrence's component: that occurrence (uid or name), placed in the link's component",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint",
+        "motion"
+      ],
+      "type": "object"
+    },
+    "cmd": {
+      "const": "add_motion_link"
+    },
+    "component": {
+      "description": "The component (uid or name) it goes into; the active component when left out",
+      "type": "string"
+    },
+    "coupling": {
+      "description": "How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {\"section\": \"Motion links\"}",
+      "properties": {
+        "type": {
+          "enum": [
+            "ratio",
+            "gear",
+            "rack_pinion",
+            "screw",
+            "cam"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "name": {
+      "description": "Its name",
+      "type": "string"
+    },
+    "offset": {
+      "description": "b's value where a's is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "reverse": {
+      "default": false,
+      "description": "Reverses the following motion",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "a",
+    "b",
+    "coupling"
+  ],
+  "title": "add_motion_link",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

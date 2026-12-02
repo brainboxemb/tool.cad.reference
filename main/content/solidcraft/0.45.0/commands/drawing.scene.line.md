@@ -308,6 +308,7 @@ sheet: id or name; point_mm: [x, y] on paper; band_mm?: how far from a line the 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.scene.line.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.scene.line.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.scene.line.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.scene.line.md) | unchanged | unchanged |

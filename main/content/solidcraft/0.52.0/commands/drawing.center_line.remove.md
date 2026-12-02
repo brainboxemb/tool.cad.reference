@@ -141,6 +141,7 @@ line: id → removed line. One undo step.
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.center_line.remove.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.center_line.remove.md) | added | not compared |
 

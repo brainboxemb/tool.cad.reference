@@ -948,6 +948,7 @@ sections: [{sketch, curves?: [curve ids], profiles?} | {body, edges: [[x,y,z]]}]
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/surface.loft.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/surface.loft.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/surface.loft.md) | metadata changed | input: modified |
 | 0.49.0 (current) | metadata changed | input: modified |

@@ -1,0 +1,332 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.53.0",
+  "title": "sketch.delete",
+  "type": "reference",
+  "url": "/solidcraft/0.53.0/commands/sketch.delete.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.53.0/commands/sketch.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.53.0/describe/sketch.delete.json)
+
+## Input JSON Schema
+
+Delete curves, points and constraints (dimensions too) from a sketch, by id; a sketch's wires and linked geometry too. The sketch origin cannot be deleted. One undo step.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` entities ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) | Yes | What to delete: curve, point, constraint, wire or link ids. |  |
+| ` preserve_projection_link ` | ` boolean ` | No | Keep identifiable surviving projection edges linked. Default: false, break the remaining link. | default: ` false ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |  |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type SketchEntityIds
+
+` array ` of (` string `) \| ` string `
+
+Ids, as a list of text (at least one, at most 10000) or a single id.
+
+- ` anyOf 1 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+- ` anyOf 2 ` — ` string `
+
+#### Input JSON Schema type SketchTarget
+
+` integer ` \| ` string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchEntityIds": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Ids, as a list of text (at least one, at most 10000) or a single id."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Delete curves, points and constraints (dimensions too) from a sketch, by id; a sketch's\nwires and linked geometry too. The sketch origin cannot be deleted. One undo step.",
+  "properties": {
+    "entities": {
+      "$ref": "#/$defs/SketchEntityIds",
+      "description": "What to delete: curve, point, constraint, wire or link ids."
+    },
+    "preserve_projection_link": {
+      "default": false,
+      "description": "Keep identifiable surviving projection edges linked. Default: false, break the remaining link.",
+      "type": "boolean"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch. Default: the one being edited."
+    }
+  },
+  "required": [
+    "entities"
+  ],
+  "title": "DeleteParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.delete\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` deleted ` | ` integer ` | Yes | How many ids were given (all of them were found). | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |  |
+| ` broken_links ` | ` array ` of ([` BrokenLink `](#output-json-schema-type-brokenlink)) | No | Projections part of which was deleted and whose deleted members could not be recorded: what remained of each is normal geometry now. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` broken_links `
+
+- ` Array item ` — [` BrokenLink `](#output-json-schema-type-brokenlink)
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchSolve `](#output-json-schema-type-sketchsolve)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Output JSON Schema type BrokenLink
+
+` object `
+
+A projection \`sketch.delete\` broke off.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` link ` | ` string ` | Yes | The projection's id. |  |
+| ` why ` | ` string ` | Yes | Why its deleted members could not be recorded. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+#### Output JSON Schema type SketchSolve
+
+` object `
+
+The sketch's solve after an edit.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BrokenLink": {
+      "description": "A projection `sketch.delete` broke off.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "link": {
+          "description": "The projection's id.",
+          "type": "string"
+        },
+        "why": {
+          "description": "Why its deleted members could not be recorded.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "link",
+        "why"
+      ],
+      "type": "object"
+    },
+    "SketchSolve": {
+      "description": "The sketch's solve after an edit.",
+      "properties": {
+        "dof": {
+          "description": "The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "planar_dof": {
+          "description": "For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.",
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "solved": {
+          "description": "Whether the constraints solved, keeping the sketch's orientation.",
+          "type": "boolean"
+        },
+        "wires_solved": {
+          "description": "For a sketch with drawn 3D curves: whether its 3D constraints hold.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "solved",
+        "dof"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.delete` returns.",
+  "properties": {
+    "broken_links": {
+      "description": "Projections part of which was deleted and whose deleted members could not be recorded:\nwhat remained of each is normal geometry now.",
+      "items": {
+        "$ref": "#/$defs/BrokenLink"
+      },
+      "type": "array"
+    },
+    "deleted": {
+      "description": "How many ids were given (all of them were found).",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchSolve"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch's solve; null when it was not solved again."
+    }
+  },
+  "required": [
+    "deleted",
+    "sketch"
+  ],
+  "title": "DeleteResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+entities: [curve, point or constraint ids]; preserve_projection_link?: bool (default false: break what remains of a partially deleted projection into normal geometry). With true, leave deleted source edges out and keep the rest linked where identifiable; otherwise break it off (listed in `broken_links` with why)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "delete",
+  "id": "sketch.delete",
+  "label": "Delete Sketch Entities",
+  "panel": "",
+  "params": "entities: [curve, point or constraint ids]; preserve_projection_link?: bool (default false: break what remains of a partially deleted projection into normal geometry). With true, leave deleted source edges out and keep the rest linked where identifiable; otherwise break it off (listed in `broken_links` with why)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.53.0 (current) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/sketch.delete.md) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/sketch.delete.md) | metadata changed | input: modified, output: modified |
+| [0.49.0](../../0.49.0/commands/sketch.delete.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.delete.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.delete.md) | unchanged | output: modified |
+| [0.43.0](../../0.43.0/commands/sketch.delete.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.delete.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

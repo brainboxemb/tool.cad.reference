@@ -247,6 +247,7 @@ link?: id | links?: [ids] | entities?: [curve or point ids]; sketch?: id|name (d
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.freeze_link.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.freeze_link.md) | added | not compared |
 

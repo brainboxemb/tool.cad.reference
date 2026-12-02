@@ -607,6 +607,7 @@ body (a solid or a surface body); rule?; bends?: [[x,y,z] on sharp edges]. (#674
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sheet.convert.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sheet.convert.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sheet.convert.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sheet.convert.md) | unchanged | unchanged |

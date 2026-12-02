@@ -558,6 +558,7 @@ sheet?: id or name (default: every sheet) → {sheet?, findings: [{kind, sheet, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.check.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.check.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | output: modified |
 | [0.49.0](../../0.49.0/commands/drawing.check.md) | unchanged | unchanged |

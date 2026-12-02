@@ -325,6 +325,7 @@ curve: curve id, point: point ref, offset?: [dx, dy], distance?: mm along real c
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.detach_point.md) | unchanged | input: modified |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

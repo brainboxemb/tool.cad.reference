@@ -401,6 +401,7 @@ set?: front|top (the principal axis nearest `camera`'s view becomes that face; t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/view.frame.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

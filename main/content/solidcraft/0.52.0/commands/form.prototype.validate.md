@@ -314,6 +314,7 @@ tolerance?: active/saved Finish tolerance, 0.01 mm by default. Read-only checks 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/form.prototype.validate.md) | unchanged | output: modified |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

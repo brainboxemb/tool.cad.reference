@@ -565,6 +565,7 @@ cloud: id or name; body: body name (not a mesh body); faces?: [face index] (defa
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/pointcloud.deviation.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/pointcloud.deviation.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/pointcloud.deviation.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/pointcloud.deviation.md) | unchanged | unchanged |

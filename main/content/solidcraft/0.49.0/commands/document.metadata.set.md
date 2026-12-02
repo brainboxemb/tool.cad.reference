@@ -150,6 +150,7 @@ key and value, or values: {key: value, …} (all or nothing, one undo step). Sol
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/document.metadata.set.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/document.metadata.set.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/document.metadata.set.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

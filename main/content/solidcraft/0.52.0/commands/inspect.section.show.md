@@ -198,6 +198,7 @@ section: a saved section's name; it replaces the section on show, so the planes 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/inspect.section.show.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.section.show.md) | added | not compared |
 

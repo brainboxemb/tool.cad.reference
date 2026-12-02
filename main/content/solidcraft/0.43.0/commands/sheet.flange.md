@@ -1259,6 +1259,7 @@ base: sketch + profiles? (rule?, flip?) | contour: sketch + curves (open chain o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sheet.flange.md) | metadata changed | input: modified |
 | [0.52.0](../../0.52.0/commands/sheet.flange.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/sheet.flange.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/sheet.flange.md) | unchanged | unchanged |

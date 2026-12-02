@@ -1094,6 +1094,7 @@ sketch?: id|name; curves?: [curve ids] (open or closed chains of curves meeting 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/surface.extrude.md) | unchanged | input: modified |
 | 0.52.0 (current) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/surface.extrude.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/surface.extrude.md) | unchanged | unchanged |

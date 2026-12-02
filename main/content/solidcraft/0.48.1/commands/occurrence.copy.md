@@ -295,6 +295,7 @@ component (or occurrence): what to place again; path?: validates selected occurr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/occurrence.copy.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/occurrence.copy.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/occurrence.copy.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/occurrence.copy.md) | unchanged | unchanged |

@@ -354,6 +354,7 @@ view: saved view id; edge: model edge pick with optional occurrence path; oversh
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.center_mark.add.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.center_mark.add.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |
 

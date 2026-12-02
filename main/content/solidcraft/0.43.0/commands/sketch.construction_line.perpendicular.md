@@ -456,6 +456,7 @@ Construction line, perpendicular. at: point; through?: second point; curve?, cur
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.construction_line.perpendicular.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.construction_line.perpendicular.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.construction_line.perpendicular.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.construction_line.perpendicular.md) | unchanged | unchanged |

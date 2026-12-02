@@ -458,6 +458,7 @@ parent: a saved view's id; line: {kind: full|half|offset|aligned, points: 2 to 3
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.view.section.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.view.section.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/drawing.view.section.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.view.section.md) | unchanged | unchanged |

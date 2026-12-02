@@ -319,6 +319,7 @@ parent: a saved view's id; offset_mm: [dx, dy], paper mm from the parent's centr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.view.projection_for.md) | metadata changed | input: modified, output: modified |
 | [0.52.0](../../0.52.0/commands/drawing.view.projection_for.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.view.projection_for.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.view.projection_for.md) | unchanged | unchanged |

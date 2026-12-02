@@ -483,6 +483,7 @@ points: [[x,y]…] (2…2000 positions: a path drawn across the sketch). Every p
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.trim.path.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.trim.path.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.trim.path.md) | unchanged | unchanged |

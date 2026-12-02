@@ -1134,6 +1134,7 @@ measure?: bool (include body measurements); sketch_counts?: bool (each sketch al
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/document.inspect.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/document.inspect.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/document.inspect.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/document.inspect.md) | unchanged | unchanged |

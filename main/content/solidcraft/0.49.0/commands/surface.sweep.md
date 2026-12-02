@@ -1060,6 +1060,7 @@ sketch?: id|name; curves?: [curve ids] and/or profiles? (as surface.extrude); pa
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/surface.sweep.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/surface.sweep.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/surface.sweep.md) | metadata changed | input: modified |
 | 0.49.0 (current) | unchanged | unchanged |

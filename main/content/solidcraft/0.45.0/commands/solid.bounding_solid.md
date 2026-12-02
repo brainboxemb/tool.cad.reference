@@ -466,6 +466,7 @@ bodies?: [names] (default: all); margin?: expr; margins?: [-X, +X, -Y, +Y, -Z, +
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/solid.bounding_solid.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.bounding_solid.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.bounding_solid.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/solid.bounding_solid.md) | unchanged | unchanged |

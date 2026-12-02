@@ -1,0 +1,56 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.53.0",
+  "title": "drawing.list",
+  "type": "reference",
+  "url": "/solidcraft/0.53.0/commands/drawing.list.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.53.0/commands/drawing.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.53.0/describe/drawing.list.json)
+
+List Drawings
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+→ drawings: [{id, name, sheets (how many), open}], by name, then id
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "list",
+  "id": "drawing.list",
+  "label": "List Drawings",
+  "panel": "",
+  "params": "→ drawings: [{id, name, sheets (how many), open}], by name, then id",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.53.0 (current) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/drawing.list.md) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/drawing.list.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.list.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/drawing.list.md) | unchanged | unchanged |
+| [0.45.0](../../0.45.0/commands/drawing.list.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

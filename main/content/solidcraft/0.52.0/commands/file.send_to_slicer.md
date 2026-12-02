@@ -46,6 +46,7 @@ slicer: id or name from file.slicers, or a program the user added under Customâ€
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/file.send_to_slicer.md) | unchanged | unchanged |
 | 0.52.0 (current) | metadata changed | unchanged |
 | [0.50.0](../../0.50.0/commands/file.send_to_slicer.md) | metadata changed | unchanged |
 | [0.49.0](../../0.49.0/commands/file.send_to_slicer.md) | unchanged | unchanged |

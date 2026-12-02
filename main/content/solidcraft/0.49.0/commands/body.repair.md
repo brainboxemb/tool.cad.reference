@@ -616,6 +616,7 @@ body: its name (a part the modelling kernel refuses, or an open part that should
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/body.repair.md) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/body.repair.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/body.repair.md) | unchanged | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

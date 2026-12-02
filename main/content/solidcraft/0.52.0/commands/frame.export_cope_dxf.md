@@ -341,6 +341,7 @@ member: retained round-tube member; end: start|end; seam?: angle expression (def
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/frame.export_cope_dxf.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

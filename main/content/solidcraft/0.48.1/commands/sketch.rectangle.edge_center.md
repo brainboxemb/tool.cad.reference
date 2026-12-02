@@ -655,6 +655,7 @@ anchor: [x,y], a point id or "mid:<line>" (the midpoint of one edge); corner: [x
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.rectangle.edge_center.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/sketch.rectangle.edge_center.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.rectangle.edge_center.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.rectangle.edge_center.md) | unchanged | unchanged |

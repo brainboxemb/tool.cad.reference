@@ -1,0 +1,88 @@
+[
+  {
+    "brief": false,
+    "command": "set_body_material",
+    "path": "Commands > Visibility and display",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets a body's material, from the design or a library, with its appearance or keeping the body's. Its reference: model_reference {\"command\": \"set_body_material\"}.",
+      "examples": [
+        {
+          "cmd": "set_body_material",
+          "material": "pla",
+          "uid": "F2.b0"
+        },
+        {
+          "appearance": "keep",
+          "cmd": "set_body_material",
+          "material": null,
+          "uid": "F2.b0"
+        }
+      ],
+      "properties": {
+        "appearance": {
+          "description": "replace: the material's appearance becomes the body's; keep: the body keeps its own; left out: replace unless set by hand",
+          "enum": [
+            "replace",
+            "keep"
+          ],
+          "type": "string"
+        },
+        "appearance_id": {
+          "description": "Instead of appearance: one of the material's appearances for the body (one it does not offer yet joins its list)",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "set_body_material"
+        },
+        "expression": {
+          "description": "Instead of material: an expression whose text names it, which it then follows (model_reference {\"section\": \"Bindings: values from expressions\"}); \"\" removes it",
+          "type": "string"
+        },
+        "library": {
+          "description": "The material is that library's item, copied into the design (or its copy reused) in the same undo step",
+          "enum": [
+            "base",
+            "user",
+            "project"
+          ],
+          "type": "string"
+        },
+        "material": {
+          "description": "A built-in or design material's id (with library: that library's item); null: its component's default",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "The project's folder, when the design is in one (the project library's place)",
+          "type": "string"
+        },
+        "uid": {
+          "description": "The body",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid"
+      ],
+      "title": "set_body_material",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Visibility and display",
+    "sections": [],
+    "text": "Commands > Visibility and display\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_body_material` | `uid`, `material` (a built-in id below or one of the design's [materials](commands-2.md#materials), or null: its component's default, steel when none is set), `appearance` (`replace`: the material's appearance becomes the body's; `keep`: the body keeps its own; left out: replace unless the body's appearance was set by hand, see [Materials](commands-2.md#materials)), or `expression` (a text naming the material; [Bindings](commands-2.md#bindings-values-from-expressions)) | undo step `Set Material of Body1` (material and appearance together); nothing recomputed |\n\nA filament's colour is its appearance\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_body_material` | as in [Visibility and display](#visibility-and-display), and `appearance_id` | `{}`; one undo step `Set Material of Body1` (with the material's list when it grows) |\n\nMaterials\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_body_material` | `uid`, `material`, `appearance`, `library`, `project` | as `set_component_material` with a library; see [Visibility and display](commands.md#visibility-and-display) |\n\nBindings: values from expressions\n\n| Command | `expression` | Undo step |\n|---|---|---|\n| `set_body_material` | a text: a material id, else the name of one material | `Set Material of Body1` |\n\n### Commands > Appearances\n\n- A body without an appearance, or with an id in neither list (an\n  imported one), has the default look. A material carries an appearance\n  (mitcad#640): setting a body's material sets the body's appearance to\n  the material's, unless the body's appearance was set by hand (one that\n  is not its current material's) or `set_body_material` says `keep`; see\n  [Materials](commands-2.md#materials).\n\n#### Import and export > .f3d import with the timeline > Appearances and materials of the file\n\nThe import gives the replayed bodies the file's appearances and\nmaterials, after the replay (part of its undo step):\n\n- A body gets MitCad's material (`set_body_material`) where the file's\n  is one of MitCad's: the same name (its description up to the first\n  comma, or the last part of its classification; also with a grade after\n  it, `Aluminum 6061`; ABS written out) and its density within 2 %.\n  Every material is listed in the report.\n\n## A filament's colour is its appearance\n\n- **A body's appearance.** A body has a material and one of its\n  appearances: `set_body_material` takes `appearance_id`, the appearance\n  for the body (Material ▸ PLA Basic ▸ Black), in the place of\n  `appearance` (`replace` or `keep`, refused together). Without it,\n  `replace` (and the default unless the body's appearance was set by\n  hand) keeps the body's appearance when the new material offers it, else\n  gives the material's default. An appearance is set by hand when the\n  material the body is made of does not offer it; `material_conflicts`\n  lists the bodies whose appearance was set by hand and the new material\n  does not offer.\n\n- **Outside the list.** An appearance a body gets outside the list of the\n  design's material it is made of joins that list for the design, in the\n  same undo step: `set_body_appearance` (the Appearance command; not an\n  `expression`), `set_body_material` and `set_component_material` with an\n  `appearance_id`. A built-in material cannot change in a design: its list\n  stays, and the body's appearance counts as set by hand. The model's own\n  `set_body_appearance` (imports) adds nothing.\n\n- **A library's material** (mitcad#1067; `print_library.rs`,\n  `document/print_library.rs`, `document/library_items.rs`) keeps its\n  whole list: its file carries every appearance of the list that is not\n  the library's, the default's in `appearance` as before and the others\n  in `appearances` (in the list's order; left out when there are none, so\n  a material of one appearance is written as before). `save_to_print_library`,\n  `create_material` and `edit_material` with a `library` carry them from\n  the design (or from the item duplicated). Inserting the item into a\n  design (`copy_from_print_library`, a `library` named by\n  `set_body_material` or `set_component_material`,\n  `update_from_print_library`, `create_material` based on it) brings the\n  whole list: a carried appearance the design does not have is added; one\n  the design has of the same id and look is used; one of the same id and\n  another look comes under a free id (`translucent_blue_1`) in its place of\n  the list, and counts as the same when a newer version is compared.\n  Another of the list that is neither the library's nor carried nor the\n  design's is left out. A *default* that is none of these (mitcad#1242:\n  a slicer import or an older version wrote the item without it) refuses\n  only a change that names it (`appearance`): `edit_material` and\n  `create_material` with a `library` (a rename, a density, print\n  settings, a Duplicate of the item) and `merge_materials` go on. When\n  it is the material's own color, `<id>_colour` of its id or of the one\n  it was copied from (`based_on`), its `-` and `/` as `_`\n  (`generic-tpu-bbl-a1m` → `generic_tpu_bbl_a1m_colour`), it is made\n  again as an import makes it (the library's white plastic in the\n  material's filament color: its own `filament_colour`, else a slicer's\n  `default_filament_colour` it keeps, else the neutral gray `#BFBFBF`;\n  named `<name> color`, an FDM plastic's look) and the file carries it\n  from then on (a design copy showing it gets it too); another id stays\n  the default, carried by none, and the answer's `warnings` names it\n  (`material generic-tpu: there is no appearance lost_look; kept as its\n  default`). `library_items` gives a library material row's\n  `carried_appearances` (`id`, `name`, `base_color`, `display_color`), so\n  that its appearances are named and coloured before the design has them.\n\n### Component libraries > Materials of inserted components\n\nA component inserted with `insert_component`, from a library (`library`)\nor a file (`path`), linked or as a copy, has the materials and\nappearances its source design gives its bodies, so that its masses,\nparts list and looks are those of the source:\n\n- **Linked:** each body of the base feature takes its source's material\n  and appearance as its own (`material`, `appearance` in the `bodies`\n  query), and its entry of the base feature's `bodies` records them.\n  When the link is read again (`update_links`, `update_link`,\n  `update_library_parts` with another version or row), a body whose\n  material is still the one its source gave takes the source's new one;\n  a material set on the inserted body by hand (`set_body_material`) or\n  by a material binding (`set_body_material` with `expression`) stays.\n  Appearances follow the same rule. A link shown by its envelope keeps\n  its bodies' materials as they are.\n\n## Print profiles\n\n- **Chosen in one step.** `set_body_material`, `set_component_material`\n  and `set_property` (the `profile` of `Print Printer` or `Print\n  Process`) take `library` (`base`, `user`, `project`) beside the id, and\n  `project`: the design's copy of that item is used, else the item is\n  copied in, in the same undo step as the choice (named as the choice).\n",
+    "truncated": false
+  }
+]

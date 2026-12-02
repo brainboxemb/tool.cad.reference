@@ -326,6 +326,7 @@ view: id; reference: saved exclusion as returned by inspect, even when lost; all
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.auto_center_mark.include.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.auto_center_mark.include.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |
 

@@ -691,6 +691,7 @@ cloud?: point cloud id or name | occurrence?/occurrences?/path?/paths?: mesh occ
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/scan.align.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

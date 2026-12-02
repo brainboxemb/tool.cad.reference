@@ -1,0 +1,56 @@
+[
+  {
+    "brief": false,
+    "command": "delete_material",
+    "path": "Materials",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes the design's material (or, with library, that library's item). Result: bodies and components that named it (with library: path, kept, removed). Its reference: model_reference {\"command\": \"delete_material\"}.",
+      "examples": [
+        {
+          "cmd": "delete_material",
+          "id": "custom1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "delete_material"
+        },
+        "id": {
+          "description": "The material",
+          "type": "string"
+        },
+        "library": {
+          "description": "user or project: that library's item is deleted",
+          "enum": [
+            "user",
+            "project"
+          ],
+          "type": "string"
+        },
+        "project": {
+          "description": "The project's folder, when the design is in one (the project library's place)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "id"
+      ],
+      "title": "delete_material",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Materials",
+    "sections": [],
+    "text": "Materials\n\n| Command | Fields | Result |\n|---|---|---|\n| `delete_material` | `id`; with `library` see *Items where they live* ([Print profiles](#print-profiles)) | `bodies` and `components` that named it: they use the built-in of the same id when the deleted one took its place, else none of their own; undo step `Delete Material Acme PETG` |\n\nPrint profiles\n\n| Command | Fields | Result |\n|---|---|---|\n| `delete_material`, `delete_print_profile` with `library` | `library`, `project`, `id`, `kind` (a profile's, when needed) | `path` (removed), `kept` (the design's copies that stay, its own unsaved items now), `removed` (unused copies taken out); one undo step with the file |\n\n## Print profiles\n\n- **Deleted from its library.** `delete_material` and\n  `delete_print_profile` with `library` remove the item's file. A design\n  copy that bodies or components use (a material) or an owner chose (a\n  profile) stays as the design's own unsaved item (its `origin` goes);\n  an unused copy goes. The file and the design are one undo step: undo\n  brings the file back.\n\n## Purge volumes\n\nThe design file keeps the pairs set by hand as `\"purge_volumes\": [{\"from\",\n\"to\", \"volume\"}]`, left out when there are none. Deleting a design\nmaterial (`delete_material`, or a library's delete that removes an unused\ncopy) takes its pairs away in the same undo step, so that a new material\nthat gets its id (the first free `custom{n}`) starts computed; undo brings\nthem back with the material (mitcad#758). A design material that took a\nbuilt-in's place keeps them for the built-in of its id.\n",
+    "truncated": false
+  }
+]

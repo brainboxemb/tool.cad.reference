@@ -613,6 +613,7 @@ a, b: {body, point} (two surface bodies of one face each, in either order, a poi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/surface.chamfer.md) | metadata changed | input: modified |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

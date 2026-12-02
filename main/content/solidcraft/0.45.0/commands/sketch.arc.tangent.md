@@ -352,6 +352,7 @@ start: end point of a line or arc ("l1.end"), end: [x,y] or an existing point's 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.arc.tangent.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.arc.tangent.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.arc.tangent.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.arc.tangent.md) | unchanged | unchanged |

@@ -496,6 +496,7 @@ no parameters → views: [{id, kind, name, subject?, active}] of the shown desig
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/tab.view.list.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.view.list.md) | metadata changed | output: modified |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/tab.view.list.md) | unchanged | unchanged |

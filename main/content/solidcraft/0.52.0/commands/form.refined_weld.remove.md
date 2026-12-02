@@ -106,6 +106,7 @@ feature: refined Weld feature ID. Removes the seam as one undoable edit and rest
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/form.refined_weld.remove.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -159,6 +159,7 @@ body: its name, or bodies: several names; show?: bool (default true): false draw
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/body.edge_lines.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

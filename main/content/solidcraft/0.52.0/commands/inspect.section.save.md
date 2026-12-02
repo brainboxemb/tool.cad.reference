@@ -127,6 +127,7 @@ name: what to call the Section Analysis on show (its planes, hidden ones too, an
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/inspect.section.save.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.section.save.md) | added | not compared |
 

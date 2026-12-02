@@ -290,6 +290,7 @@ path?: write the script to this file → script: {commands: [...]} that rebuilds
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/timeline.export_script.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/timeline.export_script.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/timeline.export_script.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/timeline.export_script.md) | unchanged | unchanged |

@@ -463,6 +463,7 @@ row?: a row's id, issued as it reads; set?: without `row`, the texts of a new re
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/drawing.revise.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.revise.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/drawing.revise.md) | unchanged | unchanged |

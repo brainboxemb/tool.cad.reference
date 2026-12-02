@@ -146,6 +146,7 @@ mode: panic | kernel | worker | worker_raw | abort. Checks that crash reports wo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/diagnostics.crash_test.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/diagnostics.crash_test.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/diagnostics.crash_test.md) | unchanged | unchanged |

@@ -1,0 +1,173 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.53.0",
+  "title": "sketch.erase_ink",
+  "type": "reference",
+  "url": "/solidcraft/0.53.0/commands/sketch.erase_ink.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.53.0/commands/sketch.erase_ink.json) · [Exact engine.describe JSON](../../../../solidcraft/0.53.0/describe/sketch.erase_ink.json)
+
+## Input JSON Schema
+
+Strokes to erase in one undo step.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` strokes ` | ` array ` of ([` InkStroke `](#input-json-schema-type-inkstroke)) | Yes |  | minItems: ` 1 `; maxItems: ` 10000 ` |
+
+
+### Structure: ` strokes `
+
+- ` Array item ` — [` InkStroke `](#input-json-schema-type-inkstroke)
+
+### Referenced types
+
+#### Input JSON Schema type InkStroke
+
+` object `
+
+
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) | Yes |  |  |
+| ` wire ` | ` string ` | Yes |  |  |
+
+
+#### Input JSON Schema type SketchTarget
+
+` integer ` \| ` string `
+
+A sketch's feature id (a number, never a name) or its name.
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "InkStroke": {
+      "additionalProperties": false,
+      "properties": {
+        "sketch": {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        "wire": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sketch",
+        "wire"
+      ],
+      "type": "object"
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "A sketch's feature id (a number, never a name) or its name."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strokes to erase in one undo step.",
+  "properties": {
+    "strokes": {
+      "items": {
+        "$ref": "#/$defs/InkStroke"
+      },
+      "maxItems": 10000,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "strokes"
+  ],
+  "title": "EraseInkParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` strokes ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "strokes": {
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "strokes"
+  ],
+  "title": "InkEditResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+strokes: [{sketch: id or name, wire: stroke id}]. Erases the strokes in one undo step.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "eraser",
+  "id": "sketch.erase_ink",
+  "label": "Erase Stroke",
+  "panel": "",
+  "params": "strokes: [{sketch: id or name, wire: stroke id}]. Erases the strokes in one undo step.",
+  "shortcut": "Shift+W",
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.53.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

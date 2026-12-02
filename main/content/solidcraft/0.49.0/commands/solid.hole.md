@@ -46,6 +46,7 @@ position: [x,y,z] on a face (numbers, or length expressions the hole follows) | 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/solid.hole.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.hole.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.hole.md) | metadata changed | unchanged |
 | 0.49.0 (current) | unchanged | unchanged |

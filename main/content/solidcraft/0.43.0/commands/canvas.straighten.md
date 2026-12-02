@@ -237,6 +237,7 @@ canvas: id or name; a, b: two points on the canvas plane [x,y] along a line of t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/canvas.straighten.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/canvas.straighten.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/canvas.straighten.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/canvas.straighten.md) | unchanged | unchanged |

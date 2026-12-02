@@ -898,6 +898,7 @@ face: ref (cylinder, cone, sphere or torus); at?: [x,y,z] where it touches (defa
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/construct.plane.tangent.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/construct.plane.tangent.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/construct.plane.tangent.md) | metadata changed | input: modified |
 | [0.49.0](../../0.49.0/commands/construct.plane.tangent.md) | unchanged | unchanged |

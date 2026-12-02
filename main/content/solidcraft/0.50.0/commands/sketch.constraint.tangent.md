@@ -379,6 +379,7 @@ a, b: curves or sketch axes (x / y: the sketch's own axes, unless a curve has th
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sketch.constraint.tangent.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.constraint.tangent.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sketch.constraint.tangent.md) | unchanged | unchanged |

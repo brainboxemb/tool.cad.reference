@@ -451,6 +451,7 @@ body; faces?: [[x,y,z]] (points on the faces to take out, each its own surface b
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/surface.unstitch.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/surface.unstitch.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/surface.unstitch.md) | unchanged | unchanged |

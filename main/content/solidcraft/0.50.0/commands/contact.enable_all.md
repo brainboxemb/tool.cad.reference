@@ -113,6 +113,7 @@ every occurrence takes part in contact (one set of all)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/contact.enable_all.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/contact.enable_all.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/contact.enable_all.md) | unchanged | unchanged |

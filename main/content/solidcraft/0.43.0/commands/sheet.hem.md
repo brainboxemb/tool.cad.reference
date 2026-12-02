@@ -521,6 +521,7 @@ edges: [[x,y,z] on sheet edges]; length (to the outer face); gap? (inner radius,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.53.0](../../0.53.0/commands/sheet.hem.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sheet.hem.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sheet.hem.md) | unchanged | unchanged |
 | [0.49.0](../../0.49.0/commands/sheet.hem.md) | unchanged | unchanged |
