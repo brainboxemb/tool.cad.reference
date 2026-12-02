@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"mesh_remove\", \"body\": \"F2.b0\",\n \"lassos\": [{\"normal\": [0, 0, 1], \"points\": [[0, 0, 20], [30, 0, 20], [30, 30, 20]]}],\n \"brush\": [[5, 5, 12]], \"radius\": \"2 mm\", \"triangles\": [17, 18], \"through\": false, \"fill\": true}",
+    "feature": "mesh_remove",
+    "path": "Mesh tools for reverse engineering > Remove Region",
+    "permitted": true,
+    "section": "Remove Region",
+    "text": "### Remove Region\n\n```json\n{\"type\": \"mesh_remove\", \"body\": \"F2.b0\",\n \"lassos\": [{\"normal\": [0, 0, 1], \"points\": [[0, 0, 20], [30, 0, 20], [30, 30, 20]]}],\n \"brush\": [[5, 5, 12]], \"radius\": \"2 mm\", \"triangles\": [17, 18], \"through\": false, \"fill\": true}\n```\n\nThe triangles picked are removed; at least one of these picks them:\n\n- `lassos`: polygons of at least 3 points drawn on a plane square to the\n  view (in the component's coordinates), `normal` towards the viewer: the\n  triangles whose centre, seen along the normal, lies inside (even-odd\n  rule), of those facing the viewer (their normals within 85 degrees of\n  `normal`), or all of them with `through`.\n- `brush` with `radius` (mm): the triangles whose centre lies within the\n  radius of a point.\n- `triangles`: numbers in the mesh after its corners are joined (the\n  stored order, triangles without three corners left out).\n\nWith `fill` the holes the removed triangles leave are filled (any size; a\nhole the mesh had before stays). Refused: nothing picked (`the region\npicks no triangle of the mesh`), everything picked (`… nothing would be\nleft`), a brush without radius, a lasso of fewer than 3 points.\nInformation: `Removed 48 triangles; filled 1 hole`. Default name\n`RemoveRegion<n>`.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "brief": false,
+    "command": "add_purchased_item",
+    "path": "Purchased items of a design",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a purchased item to the design: something bought or cut beside its bodies (magnets, a pin cut from filament, screws), listed by the bill of materials as a purchased row of the design, and of every component the design is inserted into with options, as many times as it is placed. Its quantity and length are expressions of the design's parameters, worked out when the items are listed, so they follow parameters, rows and options; a quantity of 0 leaves the row out. One undo step that recomputes nothing. Result: the item with value (quantity, length in mm) and error. Its reference: model_reference {\"command\": \"add_purchased_item\"}.",
+      "examples": [
+        {
+          "cmd": "add_purchased_item",
+          "designation": "Magnet 6x2",
+          "quantity": "4"
+        },
+        {
+          "cmd": "add_purchased_item",
+          "designation": "Hinge pin",
+          "length": "100 mm",
+          "quantity": 2
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "add_purchased_item"
+        },
+        "designation": {
+          "description": "What the bill of materials calls it; one item of the design each",
+          "type": "string"
+        },
+        "length": {
+          "description": "How long each is, when it is cut to a length: a length (a bare number is in the design's length unit): an expression of the design's parameters (\"Cells * 4\", \"if(Magnets; 8; 0)\", \"Width - 2 mm\") or a number",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "part_number": {
+          "description": "The supplier's article number",
+          "type": "string"
+        },
+        "quantity": {
+          "description": "How many per placement of the design: a count, a number without a unit; a fraction is rounded up: an expression of the design's parameters (\"Cells * 4\", \"if(Magnets; 8; 0)\", \"Width - 2 mm\") or a number",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "supplier": {
+          "description": "Who sells it",
+          "type": "string"
+        },
+        "supplier_url": {
+          "description": "Its product page",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "designation",
+        "quantity"
+      ],
+      "title": "add_purchased_item",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Purchased items of a design",
+    "sections": [],
+    "text": "Purchased items of a design\n\n| Command | Fields | Effect |\n|---|---|---|\n| `add_purchased_item` | `designation` (one item of the design each), `quantity` (an expression or a number), `length` (an expression or a number, optional), `supplier`, `part_number`, `supplier_url` | adds the item; undo step `Add Purchased Item Magnet 6x2`, nothing recomputes; refused in words: no designation (`a purchased item needs a designation`), a designation the design has (`the design has a purchased item Magnet 6x2 already`), a quantity that cannot be worked out, has a unit (`the quantity has a unit; it must be a count, a number without a unit`), gives a text or is below 0, a length that is not a length or not more than 0 (while the quantity is more than 0); result the item as the query lists it |\n\n## Purchased items of a design\n\nCode: `core/model/src/document/purchased_items.rs` (`PurchasedItem`,\n`PurchasedRow`, `Document::purchased_items_of`, `purchased_item_rows`,\n`add_purchased_item`, `edit_purchased_item`, `remove_purchased_item`; the\nrenames and the delete refusal through `bindings.rs`),\n`core/model-api/src/purchased_items.rs` (the commands and the query),\n`core/model-api/src/bearings.rs` (`purchased_rows`, the parts list's\npurchased rows) and `core/model-api/src/libraries.rs` (the views). Tests:\n`core/model-tests/links/src/purchased_items_tests.rs` (a design with two\nexpression rows: the parts list's rows and quantities, a parameter change,\na quantity of 0 left out, the commands' refusals and undo, renames, a\nused parameter not deleted, the design file; the design inserted from a\nlibrary with options: an option change, two placements doubling the rows).\n",
+    "truncated": false
+  }
+]

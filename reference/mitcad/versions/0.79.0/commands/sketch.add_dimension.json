@@ -1,0 +1,109 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.add_dimension",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a dimension, driving (with a parameter) or driven. Its reference: model_reference {\"command\": \"sketch.add_dimension\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.add_dimension",
+          "dimension": {
+            "a": "p1",
+            "b": "p2",
+            "type": "distance"
+          },
+          "sketch": "F1",
+          "value": "w"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.add_dimension"
+        },
+        "dimension": {
+          "description": "What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {\"feature\": \"sketch\"} gives each type's fields",
+          "properties": {
+            "type": {
+              "enum": [
+                "distance",
+                "horizontal_distance",
+                "vertical_distance",
+                "point_line_distance",
+                "line_distance",
+                "length",
+                "tangent_distance",
+                "concentric_distance",
+                "angle",
+                "radius",
+                "diameter",
+                "arc_length",
+                "major_radius",
+                "minor_radius",
+                "linear_diameter",
+                "spacing",
+                "tangent_circle_distance",
+                "tangent_point_distance"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "driven": {
+          "default": false,
+          "description": "Only measures",
+          "type": "boolean"
+        },
+        "scale_sketch": {
+          "default": false,
+          "description": "The first driving dimension scales the sketch to itself",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "text": {
+          "description": "Where its value is shown: [x, y] in mm, sketch coordinates (numbers only)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "value": {
+          "description": "Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "dimension"
+      ],
+      "title": "sketch.add_dimension",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.add_dimension` | `dimension`: as in the definition, without `id`, `value`, `driven`; `value` (default: what it measures now), `driven`, `text` [x, y] | |\n\n### Sketch commands > Rounded corners of offsets and partly implied constraints\n\n- **A constraint implied only in part is kept.** `sketch.add_constraint`\n  (and `sketch.add_dimension`, `sketch.set_driven`, `sketch.set_active`\n  and the holds of Move/Copy) refuse what the others imply in full: it\n  raises the solve's redundant count and takes no degree of freedom away\n  (`SketchEdit::require_needed` with `edit::Freedom`; \"the new constraint\n  would over-constrain the sketch: it takes no freedom away, the others\n  already fix all it constrains (a dimension can be added as driven)\"). A\n  constraint that contradicts the others is refused by what blocks it\n  (\"… can't hold with the new constraint\", [Conflicting\n  constraints](#conflicting-constraints)). One that raises the count but\n  takes at least one degree of freedom away is added: the centre of an arc\n  tangent to two parallel offset lines slides along the corner's bisector\n  (its radius is free); a `coincident` of the centre with the corner is two\n  equations of which one (the centre on the bisector) follows from the\n  tangents, and it fixes the radius. Before, it was refused as if the\n  others fixed all it constrains. Where removing older geometric\n  constraints brings the count back, they still go in its favour first\n  ([A constraint that replaces one it makes\n  redundant](#a-constraint-that-replaces-one-it-makes-redundant)); else\n  its redundant part is listed in `redundant` like any other, and undo,\n  the constraint list and the sketch's status show it as any constraint.\n\n### Sketch commands > Placed dimension values follow translated geometry\n\nA dimension's placed value (`text`, set by `sketch.add_dimension` or\n`sketch.set_dimension_text`) moves with its geometry in every\n`sketch.drag` and `sketch.move` (mitcad#2580, GitHub mitcad/Mitcad#739):\n\n- When every point of the geometry a dimension measures (a point\n  itself, a curve's ends, centre and control points; an equal spacing's\n  dimension, its constraint's) moves by the same offset, within 1e-5 mm,\n  the value moves by that offset. It is the offset the solve made, not\n  the one asked for: a move the constraints hold back carries the value\n  as far as the geometry went, a blocked one leaves it in place.\n\n- A dimension to geometry that stays (a fixed point, projected\n  geometry, a point outside the moved set), or whose geometry changes\n  shape (one end of a line dragged), keeps its value where it is; it\n  goes on measuring and spanning its own references.\n\n- A drag in many steps carries the value by each step's offset. The\n  value is part of the sketch, so the same undo step takes back the\n  geometry and the value, and a saved sketch keeps where it is.\n\n- A rotation (`sketch.move` with `rotate`, mitcad#2586) turns placed\n  values too: when the geometry a dimension measures turns and moves as\n  one rigid motion (its points keep their places among themselves within\n  1e-5 mm), the value goes with that motion, about the same centre by the\n  same angle, so it keeps its place beside the geometry, also a value\n  dragged by hand. As with an offset, the motion is the one the solve\n  made. A dimension of a single point (a circle's diameter or radius)\n  turns its value by the rotation when its point is among the moved ones\n  and went where the rotation puts it, also when the circle turns about\n  its own centre; held elsewhere, the value moves by the point's offset.\n  A dimension to geometry that stays, or whose geometry changes shape,\n  keeps its value where it is, as for an offset. `copy` leaves the\n  original geometry and its values as they are; the copies get no\n  dimensions.\n\n- Other drags and moves only translate placed values: a drag that\n  happens to turn a line about one of its ends leaves its value in\n  place.\n\n### Sketch commands > Scaling a sketch\n\n**The first dimension scales the sketch.** `sketch.add_dimension` with\n`\"scale_sketch\": true` (default false; the application sends it while the\npreference *Scale the sketch to its first dimension* is on, its default)\napplies the first-dimension rule to a driving dimension: when the sketch\nwas drawn out of proportion, its geometry is first scaled uniformly about\nthe sketch origin by the dimension's value over what it measures now, as\n`sketch.scale` does, so that the dimension holds; then the dimension is\nadded as usual. Both are one undo step, `Add Dimension to <sketch>`.\n\n## Tangent dimensions between circles\n\n```json\n{\"cmd\": \"sketch.add_dimension\", \"sketch\": \"F1\",\n \"dimension\": {\"type\": \"tangent_circle_distance\", \"a\": \"c3\", \"b\": \"c5\"}, \"value\": 12}\n{\"cmd\": \"sketch.add_dimension\", \"sketch\": \"F1\",\n \"dimension\": {\"type\": \"tangent_point_distance\", \"circle\": \"c3\", \"point\": \"p4\", \"side\": \"inside\"},\n \"driven\": true}\n```\n\nThe Sketch Dimension tool makes them from its right-click menu: Center\nor Tangent for each circle or arc picked, and Driving or Driven for the\ndimension (`app/COMMANDS.md`, Sketch Dimension).\n\n## Tangent dimensions to the far side\n\n```json\n{\"cmd\": \"sketch.add_dimension\", \"sketch\": \"F1\",\n \"dimension\": {\"type\": \"tangent_distance\", \"circle\": \"c5\", \"line\": \"c1\", \"side\": \"far\"},\n \"value\": 30}\n{\"cmd\": \"sketch.add_dimension\", \"sketch\": \"F1\",\n \"dimension\": {\"type\": \"tangent_circle_distance\", \"a\": \"c3\", \"b\": \"c5\", \"side\": \"far\"},\n \"driven\": true}\n```\n\nThe Sketch Dimension tool makes them from its right-click menu's\n**Tangent Far** (`app/COMMANDS.md`, Sketch Dimension).\n\n## References between the entries of a command array\n\nA plate w × h (60 × 40) with its bottom left corner at the origin, a top\nside that sags 10 mm inwards (a clockwise arc of radius 50), fully\nconstrained, extruded by t, in one array; changing w or h afterwards\nmoves the corners they drive ([Point coordinates as\nexpressions](#point-coordinates-as-expressions-mitcad1897)):\n\n```json\n[{\"cmd\": \"add_parameter\", \"name\": \"w\", \"value\": 60},\n {\"cmd\": \"add_parameter\", \"name\": \"h\", \"value\": 40},\n {\"cmd\": \"add_parameter\", \"name\": \"t\", \"value\": 5},\n {\"cmd\": \"sketch.create\", \"as\": \"sk\"},\n {\"cmd\": \"sketch.add_line\", \"sketch\": {\"ref\": \"sk.uid\"}, \"as\": \"l1\",\n  \"start\": [\"0\", \"0\"], \"end\": [\"w\", 0]},\n {\"cmd\": \"sketch.add_line\", \"sketch\": {\"ref\": \"sk.uid\"}, \"as\": \"l2\",\n  \"start\": {\"ref\": \"l1.end\"}, \"end\": [\"w\", \"h\"]},\n {\"cmd\": \"sketch.arc\", \"sketch\": {\"ref\": \"sk.uid\"}, \"as\": \"a1\", \"mode\": \"three_point\",\n  \"start\": {\"ref\": \"l2.end\"}, \"through\": [30, 30], \"end\": [0, \"h\"]},\n {\"cmd\": \"sketch.add_line\", \"sketch\": {\"ref\": \"sk.uid\"}, \"as\": \"l3\",\n  \"start\": {\"ref\": \"a1.end\"}, \"end\": {\"ref\": \"l1.start\"}},\n {\"cmd\": \"sketch.add_constraint\", \"sketch\": {\"ref\": \"sk.uid\"},\n  \"constraint\": {\"type\": \"horizontal\", \"line\": {\"ref\": \"l1.made.0\"}}},\n {\"cmd\": \"sketch.add_constraint\", \"sketch\": {\"ref\": \"sk.uid\"},\n  \"constraint\": {\"type\": \"vertical\", \"line\": {\"ref\": \"l3.made.0\"}}},\n {\"cmd\": \"sketch.add_dimension\", \"sketch\": {\"ref\": \"sk.uid\"},\n  \"dimension\": {\"type\": \"radius\", \"curve\": {\"ref\": \"a1.made.0\"}}},\n {\"cmd\": \"add_feature\", \"as\": \"body\",\n  \"def\": {\"type\": \"extrude\", \"profiles\": [{\"sketch\": {\"ref\": \"sk.uid\"}, \"point\": [30, 10]}],\n          \"extent\": {\"type\": \"distance\", \"distance\": \"t\"}, \"operation\": \"new_body\"}}]\n```\n\nThe arc's `end` is written before `l3` exists, so `l3` starts at\n`{\"ref\": \"a1.end\"}`, the point at (0, h), although the arc is stored from\nthere to (w, h); `l3` closes the outline on `{\"ref\": \"l1.start\"}`. The\ndimension's result has `\"status\": {\"dof\": 0, …}`.\n\n## Point coordinates as expressions\n\n- **Mixed and shared points:** `[\"w\", 5]` holds x and leaves y free;\n  nothing else is fixed or dimensioned, so the sketch's other degrees of\n  freedom are the caller's to constrain. A point given by its id (`\"p3\"`,\n  or a reference) is that existing point, with whatever holds it: only\n  new points take expressions. To make an existing point follow a\n  parameter, add the signed dimension (`sketch.add_dimension`).\n\n## Equal spacing in sketches\n\n`sketch.add_dimension` with `{\"type\": \"spacing\", \"constraint\": \"k4\"}` adds\nthe common spacing to an existing equal spacing (measured: its first\ninterval), `sketch.set_dimension` changes it and `sketch.remove` removes it,\nas for any dimension.\n\n## Signed point dimensions\n\n```json\n{\"cmd\": \"sketch.add_dimension\", \"sketch\": \"F1\", \"value\": \"r * cos(angle)\",\n \"dimension\": {\"type\": \"horizontal_distance\", \"a\": \"p1\", \"b\": \"p3\", \"signed\": true}}\n{\"cmd\": \"sketch.add_dimension\", \"sketch\": \"F1\", \"value\": \"r * sin(angle)\",\n \"dimension\": {\"type\": \"vertical_distance\", \"a\": \"p1\", \"b\": \"p3\", \"signed\": true}}\n```\n\nfollows the parameter `angle` through all four quadrants: a value that\nchanges sign moves `p3` to the other side of `p1`, where an unsigned\ndimension would refuse it. To dimension a point from the sketch origin,\nuse a fixed point at [0, 0] (`sketch.add_point` with `\"fixed\": true`) as\n`a`.\n",
+    "truncated": false
+  }
+]
