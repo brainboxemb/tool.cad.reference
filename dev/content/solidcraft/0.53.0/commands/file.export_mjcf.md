@@ -174,6 +174,7 @@ path → {path, format, files, bodies, joints, equalities, warnings}: the whole 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/file.export_mjcf.md) | metadata changed | input: modified, output: modified |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/file.export_mjcf.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.export_mjcf.md) | added | not compared |

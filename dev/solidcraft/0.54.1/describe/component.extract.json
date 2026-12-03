@@ -1,0 +1,144 @@
+[
+  {
+    "id": "component.extract",
+    "input": {
+      "$defs": {
+        "ComponentRef": {
+          "description": "A component's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Move a component's history, subcomponents and their joints into a design file of its own and\nlink the component to that file, as `component.insert_design` would have made it. The\ncomponent must not be linked already. Anything that crosses the component's boundary is\nrefused. One undo step.",
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/ComponentRef",
+          "description": "The component to extract, by id or name."
+        },
+        "path": {
+          "description": "The design file to write, a `.sc`.",
+          "maxLength": 4095,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "path"
+      ],
+      "title": "ExtractParams",
+      "type": "object"
+    },
+    "label": "Extract to File",
+    "output": {
+      "$defs": {
+        "CopyInfo": {
+          "description": "A component, by id and name.",
+          "properties": {
+            "component": {
+              "description": "The component, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "component",
+            "name"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `component.extract` returns.",
+      "properties": {
+        "bodies": {
+          "description": "The component's bodies, by name.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "component": {
+          "description": "The component, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "copies": {
+          "description": "Components that build the same bodies (see `component.replace_with_link`).",
+          "items": {
+            "$ref": "#/$defs/CopyInfo"
+          },
+          "type": "array"
+        },
+        "feature": {
+          "description": "The Import feature that now holds its bodies, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "file": {
+          "description": "The file written.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "notices": {
+          "description": "What stays behind in this design.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The file as the link stores it.",
+          "type": "string"
+        },
+        "warnings": {
+          "description": "Joints to check.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "component",
+        "feature",
+        "path",
+        "file",
+        "bodies",
+        "notices",
+        "warnings",
+        "copies"
+      ],
+      "title": "ExtractResult",
+      "type": "object"
+    },
+    "params": "component: id or name of a component that is not linked; path: the .sc design to write \u2192 its history, subcomponents and their joints move to that design, and the component becomes linked to it (as component.insert_design makes it); returns path, file, feature, bodies, notices (what stays behind), warnings and copies (components that build the same bodies: see component.replace_with_link)"
+  }
+]

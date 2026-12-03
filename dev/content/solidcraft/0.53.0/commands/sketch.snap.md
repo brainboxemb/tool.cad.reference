@@ -415,6 +415,7 @@ at: [x,y], from?: [x,y] (previous click), radius?: mm (snap distance, default 1)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.snap.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.snap.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.snap.md) | unchanged | unchanged |

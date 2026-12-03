@@ -312,6 +312,7 @@ component: id or name (not the root: use document.metadata.set, which takes mate
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/component.metadata.set.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/component.metadata.set.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/component.metadata.set.md) | metadata changed | input: modified |

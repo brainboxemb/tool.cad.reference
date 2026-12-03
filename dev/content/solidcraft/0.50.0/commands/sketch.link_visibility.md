@@ -262,6 +262,7 @@ link?: id | links?: [ids] | entities?: [curve or point ids]; sketch?: id|name (d
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.link_visibility.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.link_visibility.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.link_visibility.md) | unchanged | unchanged |
 | 0.50.0 (current) | added | not compared |

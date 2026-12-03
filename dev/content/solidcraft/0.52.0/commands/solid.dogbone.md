@@ -868,6 +868,7 @@ edges?: [[x,y,z] point on an inside corner edge | {body, index}]; faces?: [[x,y,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/solid.dogbone.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/solid.dogbone.md) | unchanged | input: modified |
 | 0.52.0 (current) | added | not compared |
 

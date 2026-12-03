@@ -487,6 +487,7 @@ bodies: [names]; factor: expr | factors: [x, y, z] exprs; origin?: [x,y,z]
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/solid.scale.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/solid.scale.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.scale.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.scale.md) | unchanged | input: modified |

@@ -255,6 +255,7 @@ sketch?: the sketch (default: the one being edited). Adds an infinite horizontal
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.crosshairs.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.crosshairs.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 

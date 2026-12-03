@@ -634,6 +634,7 @@ body: solid or surface body name; faces?: [[x,y,z]] (optional points on specific
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/surface.morph.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/surface.morph.md) | unchanged | input: modified |
 | 0.52.0 (current) | added | not compared |
 

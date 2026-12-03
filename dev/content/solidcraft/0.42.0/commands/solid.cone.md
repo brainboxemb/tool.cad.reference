@@ -649,6 +649,7 @@ radius | diameter, height: expr (the base circle, and the top's distance along t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/solid.cone.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/solid.cone.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.cone.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.cone.md) | unchanged | input: modified |

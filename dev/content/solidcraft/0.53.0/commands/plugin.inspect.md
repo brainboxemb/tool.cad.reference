@@ -2486,6 +2486,7 @@ path: plugin package folder; returns inert manifest and approval hash covering m
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/plugin.inspect.md) | unchanged | output: modified |
 | 0.53.0 (current) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/plugin.inspect.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/plugin.inspect.md) | unchanged | output: modified |

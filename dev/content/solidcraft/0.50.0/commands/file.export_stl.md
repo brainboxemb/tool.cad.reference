@@ -345,6 +345,7 @@ path; bodies?: [names] (default: every body); quality?: standard|fine|finest (de
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/file.export_stl.md) | metadata changed | unchanged |
 | [0.53.0](../../0.53.0/commands/file.export_stl.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/file.export_stl.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | input: modified |

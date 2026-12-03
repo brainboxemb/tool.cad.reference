@@ -633,6 +633,7 @@ bodies?: [names]; faces?: [[x,y,z] on faces] (body?: which body, default the nea
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/appearance.assign.md) | metadata changed | input: modified |
 | [0.53.0](../../0.53.0/commands/appearance.assign.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/appearance.assign.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/appearance.assign.md) | unchanged | unchanged |

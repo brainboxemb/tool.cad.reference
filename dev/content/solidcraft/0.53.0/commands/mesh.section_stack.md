@@ -592,6 +592,7 @@ body?: mesh body name (default: the selected mesh body); plane: as sketch.create
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/mesh.section_stack.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/mesh.section_stack.md) | added | not compared |
 

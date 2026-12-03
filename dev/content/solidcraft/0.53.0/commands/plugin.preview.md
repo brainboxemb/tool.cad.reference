@@ -101,6 +101,7 @@ No parameters. For a plugin's own code: preview is true while a plugin dialog's 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/plugin.preview.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/plugin.preview.md) | added | not compared |
 

@@ -551,6 +551,7 @@ face: [x,y,z] on a planar face, or a face name from model.faces; height: expr (a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/solid.dome.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.dome.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/solid.dome.md) | added | not compared |

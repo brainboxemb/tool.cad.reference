@@ -133,6 +133,7 @@ section: a saved section's name, name: the new one
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/inspect.section.rename.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/inspect.section.rename.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.section.rename.md) | added | not compared |

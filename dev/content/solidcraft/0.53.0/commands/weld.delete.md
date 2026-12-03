@@ -122,6 +122,7 @@ id: weld graphic identity → deleted
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/weld.delete.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/weld.delete.md) | added | not compared |
 

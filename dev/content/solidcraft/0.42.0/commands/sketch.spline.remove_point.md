@@ -161,6 +161,7 @@ curve: spline id, point: one of its points (a point id, or the curve's start or 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.spline.remove_point.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.spline.remove_point.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.spline.remove_point.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.spline.remove_point.md) | unchanged | unchanged |

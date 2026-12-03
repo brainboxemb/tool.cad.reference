@@ -317,6 +317,7 @@ mark: id → saved record and current circle or reference status, with a warning
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/drawing.center_mark.inspect.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.center_mark.inspect.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.center_mark.inspect.md) | added | not compared |

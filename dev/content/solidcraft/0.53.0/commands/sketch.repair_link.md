@@ -194,6 +194,7 @@ link: id; ref: a reference as sketch.project takes it (with path?: [occurrence i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.repair_link.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.repair_link.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.repair_link.md) | added | not compared |

@@ -515,6 +515,7 @@ p0, p1: opposite corners [x,y] (a coordinate may be an expression over the desig
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.rectangle.rounded.md) | metadata changed | input: modified |
 | [0.53.0](../../0.53.0/commands/sketch.rectangle.rounded.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.rectangle.rounded.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

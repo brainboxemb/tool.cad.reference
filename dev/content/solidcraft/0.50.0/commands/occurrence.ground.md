@@ -358,6 +358,7 @@ occurrence; grounded?: bool (default toggles) → grounded; transform: placement
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/occurrence.ground.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/occurrence.ground.md) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/occurrence.ground.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

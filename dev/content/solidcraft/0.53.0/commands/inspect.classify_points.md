@@ -342,6 +342,7 @@ body: name; points: 1–256 world-space [x,y,z] in mm; face?: face name or point
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/inspect.classify_points.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/inspect.classify_points.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.classify_points.md) | unchanged | unchanged |

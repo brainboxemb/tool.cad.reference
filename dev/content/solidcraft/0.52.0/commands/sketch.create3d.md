@@ -149,6 +149,7 @@ name?; view?: open Model view id (defaults to focused or most recent Model). Sta
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.create3d.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.create3d.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.create3d.md) | added | not compared |

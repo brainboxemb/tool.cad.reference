@@ -544,6 +544,7 @@ id: the view, or index: its place in tab order (0 first); window?: defaults to t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/tab.view.activate.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.view.activate.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/tab.view.activate.md) | unchanged | unchanged |

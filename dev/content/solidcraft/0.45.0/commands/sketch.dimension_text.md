@@ -307,6 +307,7 @@ dimension: constraint id or parameter name; at: [x,y] text centre (sketch coordi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.dimension_text.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.dimension_text.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.dimension_text.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.dimension_text.md) | unchanged | unchanged |

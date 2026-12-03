@@ -153,6 +153,7 @@ cell: a text cell's name in a sheet's title block; file: a PNG or JPEG as drawin
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/drawing.title_block.logo.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.title_block.logo.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.title_block.logo.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.title_block.logo.md) | unchanged | unchanged |

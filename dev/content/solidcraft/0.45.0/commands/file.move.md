@@ -46,6 +46,7 @@ path, destination; also renames; refuses the current design or its linked files;
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/file.move.md) | metadata changed | output: modified |
 | [0.53.0](../../0.53.0/commands/file.move.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/file.move.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/file.move.md) | unchanged | unchanged |

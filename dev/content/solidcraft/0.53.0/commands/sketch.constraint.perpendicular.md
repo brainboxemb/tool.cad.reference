@@ -306,6 +306,7 @@ a, b: lines or sketch axes (x / y: the sketch's own axes, unless a curve has tha
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.constraint.perpendicular.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.constraint.perpendicular.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/sketch.constraint.perpendicular.md) | metadata changed | unchanged |

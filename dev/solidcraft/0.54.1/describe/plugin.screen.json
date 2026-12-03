@@ -1,0 +1,122 @@
+[
+  {
+    "id": "plugin.screen",
+    "input": {
+      "$defs": {
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Mark the face a live-screen plugin (`screen@0.1`) draws on, or clear it. The face is kept with\nthe design by its persistent name, so it is found again after edits; the app shows the\nplugin's frames on it while the screen runs.",
+      "properties": {
+        "body": {
+          "default": null,
+          "description": "The body the face is on, by name. Omit with `point` to clear the plugin's screen.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "plugin": {
+          "description": "The plugin, by id.",
+          "type": "string"
+        },
+        "point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A point on the face, in mm."
+        }
+      },
+      "required": [
+        "plugin"
+      ],
+      "title": "ScreenParams",
+      "type": "object"
+    },
+    "label": "Plugin Screen",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `plugin.screen` returns.",
+      "properties": {
+        "body": {
+          "description": "The body the screen is on. Absent when it was cleared.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "face": {
+          "description": "The persistent name of the face now marked. Absent when it was cleared.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "plugin": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "plugin"
+      ],
+      "title": "ScreenResult",
+      "type": "object"
+    },
+    "params": "plugin: id of a live-screen plugin (screen@0.1); body?, point?: [x, y, z] in mm on a face of that body (omit both to clear) \u2192 {plugin, body?, face?}: marks the face the plugin's screen is drawn on, kept with the design by the face's persistent name so edits that keep the face keep the screen; one face per plugin, replacing the last; solid bodies only. The app shows the plugin's frames on it while the screen runs"
+  }
+]

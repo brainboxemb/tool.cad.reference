@@ -400,6 +400,7 @@ point | points: [corners] (every corner cut alike; a corner is a point reference
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.chamfer.equal_distance.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.chamfer.equal_distance.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.chamfer.equal_distance.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

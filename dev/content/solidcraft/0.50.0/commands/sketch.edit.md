@@ -199,6 +199,7 @@ sketch: id or name; view?: open Model view id; restore_marker?: nonnegative time
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.edit.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.edit.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.edit.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

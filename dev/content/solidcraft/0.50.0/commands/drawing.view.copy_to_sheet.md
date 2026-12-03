@@ -316,6 +316,7 @@ view: a saved view's id; sheet: id or name; position_mm?: [x, y] for the copy's 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/drawing.view.copy_to_sheet.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.view.copy_to_sheet.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.view.copy_to_sheet.md) | unchanged | unchanged |
 | 0.50.0 (current) | metadata changed | unchanged |

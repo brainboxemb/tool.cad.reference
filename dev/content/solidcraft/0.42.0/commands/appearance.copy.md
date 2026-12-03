@@ -46,6 +46,7 @@ target: appearance.chain target. Copies its resolved look to a transient session
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/appearance.copy.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/appearance.copy.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/appearance.copy.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/appearance.copy.md) | unchanged | unchanged |

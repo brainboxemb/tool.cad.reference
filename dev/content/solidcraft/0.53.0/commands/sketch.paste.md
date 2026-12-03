@@ -257,6 +257,7 @@ at?: [x, y] (sketch point the copy's centre goes to) | translate?: [x, y]; witho
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.paste.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.paste.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.paste.md) | unchanged | unchanged |

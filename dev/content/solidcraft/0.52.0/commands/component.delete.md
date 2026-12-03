@@ -162,6 +162,7 @@ component: deletes it, its subcomponents, occurrences and features
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/component.delete.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/component.delete.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/component.delete.md) | unchanged | unchanged |

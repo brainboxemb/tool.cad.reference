@@ -300,6 +300,7 @@ strokes: [{sketch: id or name, wire: stroke id}]; one of by: [dx,dy,dz] or matri
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.move_ink.md) | unchanged | unchanged |
 | 0.53.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

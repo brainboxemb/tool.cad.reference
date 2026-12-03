@@ -155,6 +155,7 @@ view: id|name (or none: back to the assembled placement) — shown only; the des
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/explode.show.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/explode.show.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/explode.show.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/explode.show.md) | unchanged | unchanged |

@@ -536,6 +536,7 @@ edges: [[x,y,z] on sheet edges]; length (to the outer face); gap? (between the l
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sheet.hem.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sheet.hem.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sheet.hem.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

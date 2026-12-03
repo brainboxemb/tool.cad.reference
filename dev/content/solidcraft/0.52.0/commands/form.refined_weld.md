@@ -341,6 +341,7 @@ features: two saved independent Form feature IDs; edges?: one directed free logi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/form.refined_weld.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/form.refined_weld.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 

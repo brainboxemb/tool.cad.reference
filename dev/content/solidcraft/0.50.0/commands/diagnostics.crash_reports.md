@@ -222,6 +222,7 @@ limit?: number (default 20). Lists this computer's crash reports, newest first: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/diagnostics.crash_reports.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/diagnostics.crash_reports.md) | metadata changed | output: modified |
 | [0.52.0](../../0.52.0/commands/diagnostics.crash_reports.md) | unchanged | output: modified |
 | 0.50.0 (current) | unchanged | unchanged |

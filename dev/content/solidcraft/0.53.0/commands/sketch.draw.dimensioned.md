@@ -412,6 +412,7 @@ command: sketch creation command, params: object, dimensions: object of role to 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.draw.dimensioned.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.draw.dimensioned.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.draw.dimensioned.md) | unchanged | unchanged |

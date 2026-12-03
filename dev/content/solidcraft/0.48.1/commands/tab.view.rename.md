@@ -523,6 +523,7 @@ name?: 1 to 64 characters after trimming, no control characters (left out, the w
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/tab.view.rename.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/tab.view.rename.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.view.rename.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/tab.view.rename.md) | unchanged | unchanged |

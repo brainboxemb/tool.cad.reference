@@ -204,6 +204,7 @@ constraint: dimension id, driven?: bool (default toggles); a driving dimension g
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.toggle_driven.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.toggle_driven.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.toggle_driven.md) | unchanged | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/sketch.toggle_driven.md) | unchanged | unchanged |

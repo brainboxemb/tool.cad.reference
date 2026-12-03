@@ -260,6 +260,7 @@ ordered typed rules, rows and active state
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/config.rules.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/config.rules.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/config.rules.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/config.rules.md) | unchanged | unchanged |

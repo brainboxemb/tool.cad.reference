@@ -272,6 +272,7 @@ camera?: Camera (default: current session camera or home view) → camera; turns
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/view.isometric.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/view.isometric.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/view.isometric.md) | unchanged | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/view.isometric.md) | unchanged | unchanged |

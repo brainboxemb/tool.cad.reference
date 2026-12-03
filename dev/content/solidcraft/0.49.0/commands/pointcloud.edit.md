@@ -523,6 +523,7 @@ cloud: id or name; name?; visible?; point_size?: pixels (0.5…16); color_by?: f
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/pointcloud.edit.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/pointcloud.edit.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/pointcloud.edit.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/pointcloud.edit.md) | unchanged | unchanged |

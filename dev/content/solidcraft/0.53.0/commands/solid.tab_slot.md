@@ -946,6 +946,7 @@ tab_plates: [plate] (the plates that get tabs; a plate is a body name or {body, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/solid.tab_slot.md) | unchanged | unchanged |
 | 0.53.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.
