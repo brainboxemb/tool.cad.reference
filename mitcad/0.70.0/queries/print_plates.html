@@ -101,8 +101,8 @@ Native JSON Print plates
 Native reference text Print plates mitcad#1050 (core/model/src/print_plates.rs, document/print_plates.rs, exchange/plates.rs, api/print_plates.rs): the design carries the plates it prints on, so that the 3MF goes to the slicer laid out and ready to print, with each plate’s own settings.
 A plate has an id (plate1, the first free number; never another plate’s while the design has it), a name (Plate 1; unique ignoring case), its items and its own values. A design has at most 36 plates. The file keeps them as print_plates ([{&#34;id&#34;, &#34;name&#34;, &#34;items&#34;: [{&#34;body&#34;: &#34;F1.b0&#34;, &#34;count&#34;: 4}, {&#34;occurrence&#34;: [&#34;O1&#34;, &#34;O4&#34;]}], &#34;values&#34;: {&#34;spiral_vase&#34;: true}}], a count of 1 left out); an item whose body or occurrence is gone stays on its plate. What goes on a plate: a body (the body itself, printed count times, each copy a piece of its own at its first shown placement) or an occurrence by its path (its printed bodies as assembled, count copies, each a piece). An item is on one plate at most: putting it on another moves it. What no item names goes on the first plate: each shown placement of a printed body without a body item that no occurrence item takes, each a piece of its own (a body that no occurrence places when its light bulb and its component’s Bodies folder show it). A body with no shown placement (hidden, or placed only in hidden occurrences) goes on no plate and is not exported (mitcad#2222): hiding a helper or reference body keeps it out of the plates’ 3MF, as hiding does for the other exports. A body item keeps its rule (its first shown placement, else its first), so a hidden body put on a plate on purpose still prints; an occurrence item prints its shown placements, all of them when none is shown. The print_plates query, plate_layout, the export and Send to Slicer’s plates follow. Layout: automatic within each plate by the export’s arranger (Print bed faces ): each piece on its print bed face, else the automatic orientation’s, dropped onto the bed, the pieces side by side along X, the row centred on the plate. With center: false the pieces keep their places in X and Y, but the copies of an item with a count are still set apart (mitcad#1311): each further copy beside the one before it along X, from the first copy’s place. Neighbours lie apart by the spacing beyond their brims , by the settings on their plate. Plate settings: process values of the key map (the Print Process set, not the keys kept per slicer), in its JSON form, as a profile keeps them. The plate is a level of the settings order: profile &lt; plate &lt; component &lt; occurrence &lt; body. Its values come after the design’s own (the root’s values and its profiles) and before every component’s, occurrence’s and body’s, so a body’s own value still wins. A body prints on the plate of its own item, else of the outermost occurrence item of its placement, else the first plate (none without plates); print_settings gives a value from the plate as {&#34;from&#34;: &#34;plate&#34;, &#34;plate&#34;: &#34;plate2&#34;, &#34;level&#34;: &#34;plate&#34;, &#34;owner_name&#34;: &#34;Vase&#34;} and names the plate (&#34;plate&#34;: {&#34;id&#34;, &#34;name&#34;}, null without one). Commands, each one undo step that recomputes nothing (a plate by its id or name):">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" as="style" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" rel="stylesheet" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
 
   
 
@@ -212,7 +212,7 @@ A plate has an id (plate1, the first free number; never another plate’s while 
 </div>
 
 
-<div class="reference-shell">
+<div class="reference-shell reference-shell--scoped">
   
 
 
@@ -260,8 +260,7 @@ A plate has an id (plate1, the first free number; never another plate’s while 
 </aside>
 
 
-
-<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
   <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
   <h1>print_plates</h1>
   

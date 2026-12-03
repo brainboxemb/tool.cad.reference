@@ -108,8 +108,8 @@ Native JSON Queries
 Native reference text Queries
 Query Fields Result evaluate expression, kind: length (default), angle or unitless; parameter (optional, Parameter limits ) value (mm or rad), text (in the document’s unit, &#34;40 mm&#34;), references (parameter names used), expression (with decimal points: &#34;d1 * 1,5&#34; gives &#34;d1 * 1.5&#34;); with parameter also limited, limited_value, limited_text Values An expression in a length slot reads its bare numbers in the document’s length unit, as evaluate reads them (mitcad#1452): in a design in inches &#34;0.875&#34; is 22.225 mm, for a new parameter and for the slot’s own one alike. A slot’s own length parameter made in another length unit (before set_units changed the document’s) takes the document’s unit with a new expression, so &#34;0.25 * 2&#34; typed into a dimension made in millimetres is 12.7 mm, not 0.5 mm; a number keeps its unit, and a parameter a slot names by name is never changed. JSON numbers stay millimetres in every design: a client that takes lengths in the design’s unit converts them, or writes them as texts (&#34;0.875&#34;, &#34;0.875 in&#34;); positions (corner, center, at) take numbers only. Tests: inch_entry_tests (core/model-tests/api). Queries evaluate reads the expression as a value slot of that kind does: a bare number takes the document’s unit of the kind (&#34;90&#34; as an angle is 90 degrees); a result of the wrong dimensions, a syntax error or an unknown name rejects the query with the reason. Refused expressions in words While it is typed. formula_help’s error has message in the same words (table_lenght is not a parameter. Did you mean table_length?), detail with the offset and start and end, the UTF-8 byte range a field marks; a selection’s error is in words with its detail beside it. Its optional unit (&#34;mm&#34;, &#34;deg&#34;, &#34;mm^2&#34;, &#34;&#34; for a number, &#34;Text&#34;) checks the value in that unit, in place of kind’s: Add User Parameter checks a new parameter’s expression with it before OK. The evaluate query’s refusal of an expression (a value field’s check) is in the same form as a command’s. Printed fit parameters {&#34;query&#34;:&#34;printed_fit_parameters&#34;} returns the table as an array of name, field, features, value (millimetres), unit and comment. The panel’s evaluate query can pass &#34;printed_fits&#34;:true to evaluate not-yet-created fit names against a temporary parameter copy. Without that opt-in, unknown names remain errors. Definition-based gear_values, pulley_values and bearing_values also understand these prospective defaults; none of these queries changes the document.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" as="style" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" rel="stylesheet" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
 
   
 
@@ -219,7 +219,7 @@ Query Fields Result evaluate expression, kind: length (default), angle or unitle
 </div>
 
 
-<div class="reference-shell">
+<div class="reference-shell reference-shell--scoped">
   
 
 
@@ -267,8 +267,7 @@ Query Fields Result evaluate expression, kind: length (default), angle or unitle
 </aside>
 
 
-
-<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
   <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a></nav>
   <h1>evaluate</h1>
   

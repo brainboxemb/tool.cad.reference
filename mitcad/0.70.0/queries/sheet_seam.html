@@ -78,8 +78,8 @@ Native reference text Picks as semantic references {&#34;query&#34;:&#34;sheet_r
 Native JSON Sheet-metal command UI and Flat Pattern DXF &gt; Picks as semantic references
 Native reference text Picks as semantic references {&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;face&#34;:&#34;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&#34;} {&#34;query&#34;:&#34;sheet_reference&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;edge&#34;:&#34;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&#34;,&#34;at&#34;:[5,10,0]} {&#34;query&#34;:&#34;sheet_seam&#34;,&#34;body&#34;:&#34;F3.b0&#34;,&#34;stationary&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:0},&#34;moving&#34;:{&#34;feature&#34;:&#34;F3&#34;,&#34;slot&#34;:1}} sheet_reference names what a face or edge of a sheet body picked in the view stands for. Sheet faces are named by their domains: sheet_front(&lt;slot&gt;) and sheet_back for a panel, sheet_bend_front/sheet_bend_back for a bend, and sheet_side&lt;slot&gt;(&lt;curve&gt;) (sheet_bend_side on a bend) for the wall along a boundary curve, whose key is &lt;S&gt;:sheet_curve(&lt;segment&gt;) for a sketch curve or &lt;G&gt;:sheet_curve(&lt;slot&gt;) for a generated one. The answer has body and domain ({kind, id}); a wall, or the edge between a wall and its own panel’s surface, adds boundary (the Flange/Bend form {panel, curve, piece?}), pieces (how many pieces of the curve the panel has) and straight; the edge between two walls of one panel adds corner (the Corner Round/Chamfer form, incoming and outgoing in the contour’s direction, with pieces when the curves have several) and straight. When a curve has several pieces, at (a point of the pick in the body’s coordinates) chooses the nearest; without it piece is left out and the feature reports the ambiguity. The kernel joins the coplanar caps of panels that meet at a seam into one face named after one of them: on a panel’s surface, an at outside the named panel’s material that lies on another panel’s surface picks that panel. A face of another kind, a domain the sheet does not have or a body that is no sheet at the marker fail. sheet_seam gives the two boundaries of the registered seam two panels share (a coplanar seam a Bend can fold), stationary first; none or several fail.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" as="style" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" rel="stylesheet" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
 
   
 
@@ -189,7 +189,7 @@ Native reference text Picks as semantic references {&#34;query&#34;:&#34;sheet_r
 </div>
 
 
-<div class="reference-shell">
+<div class="reference-shell reference-shell--scoped">
   
 
 
@@ -237,8 +237,7 @@ Native reference text Picks as semantic references {&#34;query&#34;:&#34;sheet_r
 </aside>
 
 
-
-<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
   <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a></nav>
   <h1>sheet_seam</h1>
   

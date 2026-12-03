@@ -93,8 +93,8 @@ Native reference text Move face {&#34;type&#34;: &#34;move_face&#34;, &#34;body&
 Native JSON Move face
 Native reference text Move face {&#34;type&#34;: &#34;move_face&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;faces&#34;: [&#34;F2:side(c1)&#34;], &#34;transform&#34;: {&#34;type&#34;: &#34;translate_xyz&#34;, &#34;x&#34;: -1.856, &#34;y&#34;: 0, &#34;z&#34;: -0.361}} Moves faces of one body by a rigid motion (mitcad#343; the .f3d import’s moved faces). transform is a move’s (move, align, scale : free, translate_xyz, translate_along, rotate, point_to_point, point_to_position); it must be a rotation and a translation and must move something. Each face keeps its surface, moved; the neighbouring faces stay on their surfaces and extend or shorten up to the moved ones: an edge between a moved face and one that stays becomes their surfaces’ intersection next to the edge carried with its moved face, or next to the edge where it was where that is nearer, running the nearer one’s way, and the vertices follow (mitcad#2547: the edge where it was gave the way before, and a filleted boss moved on its block further than its corners’ radius failed; mitcad#2543: an arc moved across its chord further than its radius came out the long way round). A rod’s side moved square to its axis, its ends planes square to it, moves the whole rod. All faces of a boss (its wall, its top and a rounding or bevel at the top) moved along the plate it is joined to slide the boss, its foot following on the plate, also when the move is longer than the boss is wide (mitcad#2543). Every face keeps its names, and the body keeps its faces, edges and vertices: a motion that would make a face vanish or split, or leave an edge’s faces apart near it, fails (“the neighbouring faces cannot follow the moved faces”); one that takes the moved faces over the edge of a face that stays (a boss moved off the side of its block) says “the moved faces would reach past the edge of a face around them” where a face that stays comes out invalid on its own, else “the moved faces would run past the boundary of a neighbouring face” where the moved edges cross the boundary of a face that stays, unless the faces bound a feature that moves whole (below). A corner of a moved face on an edge that stays goes where the moved surface crosses that edge’s line next to the corner carried with the face, or next to the corner where it was where that is nearer (mitcad#2632, GitHub mitcad/Mitcad#769): a curved face crosses the line twice, and an arc ending a block at an angle to its sides (not tangent) moved out further than its centre lies behind its ends had its corner taken to the far crossing and failed (“an edge of a moved face does not reach its vertices”); a tangent arc’s circle touches the line once.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" as="style" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" rel="stylesheet" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
 
   
 
@@ -204,7 +204,7 @@ Native reference text Move face {&#34;type&#34;: &#34;move_face&#34;, &#34;body&
 </div>
 
 
-<div class="reference-shell">
+<div class="reference-shell reference-shell--scoped">
   
 
 
@@ -252,8 +252,7 @@ Native reference text Move face {&#34;type&#34;: &#34;move_face&#34;, &#34;body&
 </aside>
 
 
-
-<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
   <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a></nav>
   <h1>move_face</h1>
   
