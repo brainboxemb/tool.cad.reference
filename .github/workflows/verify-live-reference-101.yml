@@ -1,0 +1,96 @@
+name: Verify live reference publication (#101)
+on:
+  push:
+    branches:
+      - issue/101-live-check
+    paths:
+      - '.github/workflows/verify-live-reference-101.yml'
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Confirm deployed pages and native evidence over HTTPS
+        run: |
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import json, re, time
+          from urllib.parse import urljoin
+          from urllib.request import Request, urlopen
+
+          base = "https://brainboxemb.github.io/tool.cad.reference/"
+          expected = "main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css"
+
+          def read(url):
+              request = Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "CAD-reference-live-verifier"})
+              with urlopen(request, timeout=30) as response:
+                  assert response.status == 200, (url, response.status)
+                  return response.read()
+
+          for attempt in range(12):
+              try:
+                  for lane in ("", "dev/"):
+                      root = base + lane
+                      home = read(root).decode()
+                      assert expected in home, (lane, "stale stylesheet")
+                      css = read(root + "css/compiled/" + expected).decode()
+                      assert "scrollbar-gutter:stable both-edges" in css
+                  break
+              except Exception as error:
+                  print(f"Publication check {attempt + 1}: {error}", flush=True)
+                  if attempt == 11:
+                      raise
+                  time.sleep(10)
+
+          for lane in ("", "dev/"):
+              root = base + lane
+              index = json.loads(read(root + "index.json"))
+              release = next(v for v in index["solidcraft"] if v["version"] == "0.54.1")
+              assert release["describe"]["command_count"] == 1028
+              assert release["describe"]["input_schema_count"] == 963
+              assert release["describe"]["output_schema_count"] == 961
+              assert release["changes"] == {"added": 16, "removed": 0, "changed": 63}
+              assert release["schema_changes"] == {"added": 16, "removed": 0, "changed": 109}
+              for route in ("solidcraft/", "mitcad/", "solidcraft/0.54.1/", "solidcraft/0.54.1/commands/solid.vertex_chamfer.html", "solidcraft/0.54.1/changes.html"):
+                  html = read(root + route).decode()
+                  assert expected in html and "reference-shell" in html, (lane, route)
+                  print("HTTP 200 and shared stylesheet:", root + route)
+              for record in ("commands.json", "DESCRIBE_SOURCE.json", "describe/solid.vertex_chamfer.json"):
+                  source = Path("reference/solidcraft/versions/0.54.1") / record
+                  published = read(root + "solidcraft/0.54.1/" + record)
+                  assert published == source.read_bytes(), (lane, record)
+                  print("Exact public source:", lane + record, sha256(published).hexdigest())
+          PY
+      - name: Install Chromium for public layout verification
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Measure live site with classic scrollbars
+        env:
+          PYTHONPATH: modules/pages/src
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from cad_reference_pages.check_layout import check_classic_scrollbar_alignment
+          out = Path("live-layout-evidence")
+          out.mkdir()
+          with sync_playwright() as pw:
+              with pw.chromium.launch(ignore_default_args=["--hide-scrollbars"]) as browser:
+                  check_classic_scrollbar_alignment(browser, "https://brainboxemb.github.io/tool.cad.reference/", out)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-layout-evidence
+          path: live-layout-evidence
+          if-no-files-found: warn
