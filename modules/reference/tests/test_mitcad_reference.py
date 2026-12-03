@@ -30,7 +30,7 @@ class MitcadReferenceTests(unittest.TestCase):
             mitcad_content(dest, dest / "content", item)
             base = dest / "content/mitcad/0.70.0"
             self.assertIn("Native command JSON Schema", (base / "commands/add_feature.md").read_text())
-            self.assertIn("native lookup gap", (base / "_index.md").read_text())
+            self.assertIn("Native lookup gap", (base / "_index.md").read_text())
             self.assertIn("No schema or description is inferred", (base / "queries/autoselect_profiles.md").read_text())
             self.assertTrue((base / "features/box.md").is_file())
             self.assertTrue((base / "tools/model_command.md").is_file())

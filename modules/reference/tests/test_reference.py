@@ -62,6 +62,24 @@ class ReferenceTests(unittest.TestCase):
             self.assertFalse(list(a.rglob("*.html")))
             nav = json.loads((a / "data/reference_navigation.json").read_text())
             self.assertEqual(sum(row["count"] for row in nav["solidcraft"]["categories"]["0.50.0"]), 930)
+            for version, count in (("0.70.0", 345), ("0.77.0", 378), ("0.79.0", 389)):
+                groups = nav["mitcad"]["commandGroups"][version]
+                self.assertEqual(sum(group["count"] for group in groups), count)
+                self.assertGreater(len(groups), 4)
+                self.assertIn("Commands: Sketch commands", {group["name"] for group in groups})
+                catalog = (a / f"content/mitcad/{version}/_index.md").read_text()
+                self.assertIn("### Commands: Sketch commands", catalog)
+                self.assertIn("| Entry ID | Contract | Native summary / fields |", catalog)
+                native = json.loads((a / f"mitcad/{version}/index.json").read_text())
+                for kind, names in native.items():
+                    for name in names:
+                        self.assertEqual(catalog.count(f"]({kind}/{name}.md)"), 1)
+                self.assertIn(r"[sketch.add\_rectangle](commands/sketch.add_rectangle.md)", catalog)
+                self.assertIn("Fields: corner, height, sketch, width.", catalog)
+                metadata, _ = json.JSONDecoder().raw_decode(
+                    (a / f"content/mitcad/{version}/commands/sketch.add_rectangle.md").read_text()
+                )
+                self.assertEqual(metadata["referenceGroup"], "Commands: Sketch commands")
             for page, prefix in ((a / "content/_index.md", "solidcraft/"),
                                  (a / "content/solidcraft/_index.md", "")):
                 overview = page.read_text()
