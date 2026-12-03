@@ -1,0 +1,398 @@
+[
+  {
+    "id": "occurrence.align",
+    "input": {
+      "$defs": {
+        "AlignPick": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3"
+            },
+            {
+              "pattern": "^[Oo][Rr][Ii][Gg][Ii][Nn]$",
+              "type": "string"
+            },
+            {
+              "properties": {
+                "at": {
+                  "$ref": "#/$defs/Point3"
+                },
+                "snap": {
+                  "enum": [
+                    "vertex",
+                    "edge_mid",
+                    "face_center",
+                    "circle_center"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "at"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A world point [x, y, z], \"origin\", or a snap point {\"snap\": \"vertex\"|\"edge_mid\"|\"face_center\"|\"circle_center\", \"at\": [x, y, z]}."
+        },
+        "AlignPlane": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            },
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "properties": {
+                "normal": {
+                  "$ref": "#/$defs/Direction3"
+                },
+                "origin": {
+                  "$ref": "#/$defs/PointExpr3"
+                }
+              },
+              "required": [
+                "normal"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "origin": {
+                  "$ref": "#/$defs/PointExpr3"
+                },
+                "x_dir": {
+                  "$ref": "#/$defs/Direction3"
+                },
+                "y_dir": {
+                  "$ref": "#/$defs/Direction3"
+                }
+              },
+              "required": [
+                "x_dir",
+                "y_dir"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "XY, XZ, YZ, a construction plane name or feature id, or an explicit plane {origin?, normal} / {origin?, x_dir, y_dir}."
+        },
+        "Direction3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A direction: [x, y, z] or {\"x\", \"y\", \"z\"}. Only which way it points counts, so it has no unit."
+        },
+        "IdOrName": {
+          "description": "A feature's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        },
+        "OccurrenceList": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdOrName"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/IdOrName"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array"
+            }
+          ],
+          "description": "An occurrence id/name, or 1 to 64 occurrence ids/names."
+        },
+        "OccurrencePath": {
+          "description": "An exact placement path: 1 to 64 occurrence ids from the root down.",
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "OccurrencePaths": {
+          "description": "1 to 64 exact occurrence placement paths.",
+          "items": {
+            "$ref": "#/$defs/OccurrencePath"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        },
+        "PointExpr3": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LengthExpr"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "$ref": "#/$defs/LengthExpr"
+                },
+                "y": {
+                  "$ref": "#/$defs/LengthExpr"
+                },
+                "z": {
+                  "$ref": "#/$defs/LengthExpr"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point: [x, y, z] or {\"x\", \"y\", \"z\"}, each a number in mm or a length expression."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Align one or more component occurrence placements in world coordinates without modifying\nshared component geometry.",
+      "properties": {
+        "capture": {
+          "description": "Capture the aligned position immediately (default: `true`); `false` leaves it pending.",
+          "type": "boolean"
+        },
+        "flip": {
+          "description": "Flip face/plane normal alignment so normals point the same way instead of meeting opposite.",
+          "type": "boolean"
+        },
+        "from": {
+          "$ref": "#/$defs/AlignPick",
+          "description": "Source point (`[x, y, z]`, `\"origin\"`, or `{snap, at}`)."
+        },
+        "from_face": {
+          "$ref": "#/$defs/Point3",
+          "description": "Point on a planar source face in world coordinates (turns to meet `to_face` or `to_plane`)."
+        },
+        "from_plane": {
+          "$ref": "#/$defs/AlignPlane",
+          "description": "Source plane (`XY`, `XZ`, `YZ`, a construction plane, or `{origin, normal}`)."
+        },
+        "move_grounded": {
+          "description": "Allow aligning a grounded occurrence while keeping it grounded (default: `false`).",
+          "type": "boolean"
+        },
+        "occurrence": {
+          "$ref": "#/$defs/IdOrName",
+          "description": "A single occurrence to align, by id or name (optionally disambiguated by `path`)."
+        },
+        "occurrences": {
+          "$ref": "#/$defs/OccurrenceList",
+          "description": "One or more occurrences to align together, by id or name."
+        },
+        "path": {
+          "$ref": "#/$defs/OccurrencePath",
+          "description": "Exact placement path `[occ_id, ...]` of a single occurrence."
+        },
+        "paths": {
+          "$ref": "#/$defs/OccurrencePaths",
+          "description": "Exact placement paths `[[occ_id, ...], ...]` of one or more occurrences to align together."
+        },
+        "to": {
+          "$ref": "#/$defs/AlignPick",
+          "description": "Destination point (`[x, y, z]`, `\"origin\"`, or `{snap, at}`)."
+        },
+        "to_face": {
+          "$ref": "#/$defs/Point3",
+          "description": "Point on a planar destination face in world coordinates."
+        },
+        "to_plane": {
+          "$ref": "#/$defs/AlignPlane",
+          "description": "Destination plane (`XY`, `XZ`, `YZ`, a construction plane, or `{origin, normal}`)."
+        }
+      },
+      "title": "OccurrenceAlignParams",
+      "type": "object"
+    },
+    "label": "Align Occurrence",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Result of `occurrence.align`.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "occurrences": {
+          "description": "Occurrence ids whose placements were updated, in order.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "paths": {
+          "description": "Exact placement paths aligned, in order.",
+          "items": {
+            "items": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "pending": {
+          "description": "True when `capture: false` kept the aligned positions as pending moves.",
+          "type": "boolean"
+        },
+        "shared": {
+          "description": "Aligned paths that sit inside a component placed more than once: they moved in every\nplacement of it. Left out when there are none.",
+          "items": {
+            "items": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "world_transform": {
+          "description": "World-space rigid transform applied (column-major 4\u00d74 matrix).",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrences",
+        "paths",
+        "world_transform",
+        "pending"
+      ],
+      "title": "OccurrenceAlignResult",
+      "type": "object"
+    },
+    "params": "occurrence?, occurrences?, path?, paths?: placements to move together; from | from_face | from_plane; to | to_face | to_plane; flip?: bool; capture?: bool (default true); move_grounded?: bool (default false). Moves only the chosen occurrence placements in world coordinates without changing shared component geometry; a placement inside a component placed more than once moves in every placement of it, and the reply's `shared` lists those paths"
+  }
+]

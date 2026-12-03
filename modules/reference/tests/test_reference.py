@@ -45,7 +45,7 @@ class ReferenceTests(unittest.TestCase):
             self.assertEqual(len(json.loads((a / "solidcraft/0.50.0/index.json").read_text())), 930)
             self.assertTrue((a / "solidcraft/0.50.0/commands/solid.box.json").is_file())
             self.assertTrue(any((a / "solidcraft/0.50.0").glob("changes-from-*.json")))
-            expected = {"0.42.0":647,"0.43.0":658,"0.45.0":819,"0.48.1":866,"0.49.0":886,"0.50.0":930,"0.52.0":994,"0.53.0":1012}
+            expected = {"0.42.0":647,"0.43.0":658,"0.45.0":819,"0.48.1":866,"0.49.0":886,"0.50.0":930,"0.52.0":994,"0.53.0":1012,"0.54.1":1028}
             previous = None
             for version, count in expected.items():
                 entry = versions[version]
@@ -98,6 +98,20 @@ class ReferenceTests(unittest.TestCase):
                 for field in ("changes", "schema_changes"):
                     delta = newest[field]
                     self.assertIn(f"[0.52.0: +{delta['added']} / −{delta['removed']} / {delta['changed']} changed]({prefix}0.53.0/changes.md)", overview)
+            release = versions["0.54.1"]
+            self.assertEqual(release["compared_to"], "0.53.0")
+            self.assertEqual(release["schema_compared_to"], "0.53.0")
+            self.assertEqual(release["describe"]["input_schema_count"], 963)
+            self.assertEqual(release["describe"]["output_schema_count"], 961)
+            self.assertEqual(release["changes"], {"added": 16, "removed": 0, "changed": 63})
+            for page, prefix in ((a / "content/_index.md", "solidcraft/"),
+                                 (a / "content/solidcraft/_index.md", "")):
+                overview = page.read_text()
+                self.assertIn(f"[0.54.1]({prefix}0.54.1/_index.md) | 1028 | 963 / 961", overview)
+                self.assertLess(overview.index("[0.54.1]"), overview.index("[0.53.0]"))
+                for field in ("changes", "schema_changes"):
+                    delta = release[field]
+                    self.assertIn(f"[0.53.0: +{delta['added']} / −{delta['removed']} / {delta['changed']} changed]({prefix}0.54.1/changes.md)", overview)
             mitcad = (a / "content/mitcad/_index.md").read_text()
             newer = next(item for item in index["mitcad"] if item["version"] == "0.77.0")
             self.assertEqual(newer["native_compared_to"], "0.70.0")
@@ -152,6 +166,7 @@ class ReferenceTests(unittest.TestCase):
                 ("solidcraft", "0.52.0", "4ae1032cb75d15c45d07621107834ada04294aa7"),
                 ("mitcad", "0.77.0", "929511303975fca2ebf5e2c23c62d466b876a35a"),
                 ("solidcraft", "0.53.0", "3e72c48cab23928618506027d7832d0477d56b56"),
+                ("solidcraft", "0.54.1", "c8cf30aafdb524964e11f46a48bc2ccd4009da0f"),
                 ("mitcad", "0.79.0", "d32d956e13ca9d1210e384ea6d89c56c5a747bff"),
             ):
                 catalog = (a / f"content/{backend}/{version}/_index.md").read_text()
