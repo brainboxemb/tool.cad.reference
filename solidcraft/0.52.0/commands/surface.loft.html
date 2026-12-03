@@ -207,7 +207,7 @@ Referenced types
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema A surface body through sections in order, ruled between two and smooth through three or more, with no caps. One undo step.
 Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 Field Type Required here Description Constraints sections array of (object | object) Yes The sections in order, 2 to 50, all open or all closed. Each is one chain: {“sketch”, “curves”?, “profiles”?} (a profile without holes, or curves meeting end to end) or {“body”, “edges”} (points on a chain of a body’s edges; the face the chain bounds is the surface that end repeats). minItems: 2; maxItems: 50 body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. continuity array of (string) No How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes. minItems: 2; maxItems: 2 crown array | null No How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both. minItems: 2; maxItems: 2 faced boolean | null No Through planar sketch sections, the walls face out of the region closed sections bound, as `solid.loft`’s faces do, and along an open section’s direction crossed with its sketch normal, as `surface.extrude`’s. Default: true. False keeps each wall along its skinned surface’s normal, as surface lofts saved before it build. default: null name string | null No The feature’s name in the timeline. default: null participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. rail_fit RailFit | null No How the rails reshape the sections. Default: scale. Used only with `rails`. rails LoftRails | null No stays_surface boolean | null No A result whose shells close stays a surface body, which Stitch makes a solid. Default: true. False makes a solid of it, as features saved before it keep. default: null Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: continuity Array item — string: pattern: &#34;^\\s*[gG][0-3]\\s*$&#34; Structure: crown Array item — number: minimum: -0.9; maximum: 3.0 Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: rail_fit anyOf 1 — RailFit anyOf 2 — null Structure: rails anyOf 1 — LoftRails anyOf 2 — null Structure: sections Array item — object | object anyOf 1 — object curves — string | array of (string) | null anyOf 1 — string anyOf 2 — array of (string): maxItems: 1000 Further nesting: see exact JSON Schema. anyOf 3 — null profiles — Profiles sketch — SketchRef (required in this object) anyOf 2 — object body — string (required in this object) edges — array of (Point3 ) (required in this object): minItems: 1; maxItems: 10000 Array item — Point3 Referenced types Input JSON Schema type LoftRails array of (object)">
-	<meta itemprop="wordCount" content="3878">
+	<meta itemprop="wordCount" content="3882">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="surface.loft">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema A surface body through sections in order, ruled between two and smooth through three or more, with no caps. One undo step.
@@ -339,6 +339,8 @@ Field Type Required here Description Constraints sections array of (object | obj
       <a class="reference-category" href="/tool.cad.reference/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.54.1/">0.54.1</a>
       
         <a href="/tool.cad.reference/solidcraft/0.53.0/">0.53.0</a>
       
@@ -1969,6 +1971,12 @@ Field Type Required here Description Constraints sections array of (object | obj
 			</tr>
 	</thead>
 	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.54.1/commands/surface.loft.html">0.54.1</a>
+</td>
+					<td>unchanged</td>
+					<td>input: modified</td>
+			</tr>
 			<tr>
 					<td><a href="/tool.cad.reference/solidcraft/0.53.0/commands/surface.loft.html">0.53.0</a>
 </td>

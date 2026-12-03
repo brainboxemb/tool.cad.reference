@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>surface.midsurface_analyze – CAD Reference</title>
+  <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Propose the mid-surface pairs of a thin-walled solid, without changing the design: each pair of faces that face each other across material, with its thickness, area, aspect, confidence and notes; every other face with the reason it is in no pair (a rim of a wall is accounted for); the wall thicknesses found, with a limit suggested for each; and what building the confident pairs would leave out." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.54.1/commands/surface.midsurface_analyze.html" itemprop="url" />
+
+<meta property="og:title" content="surface.midsurface_analyze">
+<meta
+  property="og:description"
+  content="
+    
+      Registry JSON
+ · Exact engine.describe JSON
+
+Input JSON Schema
+    Propose the mid-surface pairs of a thin-walled solid, without changing the design: each pair of faces that face each other across material, with its thickness, area, aspect, confidence and notes; every other face with the reason it is in no pair (a rim of a wall is accounted for); the wall thicknesses found, with a limit suggested for each; and what building the confident pairs would leave out.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.54.1/commands/surface.midsurface_analyze.html"><meta property="article:section" content="solidcraft">
+
+
+
+
+	<meta itemprop="name" content="surface.midsurface_analyze">
+	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Propose the mid-surface pairs of a thin-walled solid, without changing the design: each pair of faces that face each other across material, with its thickness, area, aspect, confidence and notes; every other face with the reason it is in no pair (a rim of a wall is accounted for); the wall thicknesses found, with a limit suggested for each; and what building the confident pairs would leave out.">
+	<meta itemprop="wordCount" content="4760">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="surface.midsurface_analyze">
+	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Propose the mid-surface pairs of a thin-walled solid, without changing the design: each pair of faces that face each other across material, with its thickness, area, aspect, confidence and notes; every other face with the reason it is in no pair (a rim of a wall is accounted for); the wall thicknesses found, with a limit suggested for each; and what building the confident pairs would leave out.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" as="style" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" rel="stylesheet" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.54.1</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.54.1/" aria-current="true">0.54.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.53.0/">0.53.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.52.0/">0.52.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.50.0/">0.50.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.49.0/">0.49.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.48.1/">0.48.1</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.45.0/">0.45.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.43.0/">0.43.0</a>
+      
+        <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Namespaces</p>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=appearance#commands"><span>appearance</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=assembly#commands"><span>assembly</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=body#commands"><span>body</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=browser#commands"><span>browser</span><small>16</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=canvas#commands"><span>canvas</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=component#commands"><span>component</span><small>35</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=config#commands"><span>config</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=construct#commands"><span>construct</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=contact#commands"><span>contact</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=diagnostics#commands"><span>diagnostics</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=doc#commands"><span>doc</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=document#commands"><span>document</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=drawing#commands"><span>drawing</span><small>139</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=edit#commands"><span>edit</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=engine#commands"><span>engine</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=explode#commands"><span>explode</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=expr#commands"><span>expr</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=face#commands"><span>face</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=file#commands"><span>file</span><small>32</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=form#commands"><span>form</span><small>36</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=frame#commands"><span>frame</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=inspect#commands"><span>inspect</span><small>36</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=joint#commands"><span>joint</span><small>21</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=layout#commands"><span>layout</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=library#commands"><span>library</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=material#commands"><span>material</span><small>8</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=mesh#commands"><span>mesh</span><small>3</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=model#commands"><span>model</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=motion#commands"><span>motion</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=note#commands"><span>note</span><small>4</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=occurrence#commands"><span>occurrence</span><small>9</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=panel#commands"><span>panel</span><small>25</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=parameters#commands"><span>parameters</span><small>13</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=parts#commands"><span>parts</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=plastic#commands"><span>plastic</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=plugin#commands"><span>plugin</span><small>15</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=pointcloud#commands"><span>pointcloud</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=pulley#commands"><span>pulley</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=render#commands"><span>render</span><small>65</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=scan#commands"><span>scan</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=select#commands"><span>select</span><small>10</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=selection#commands"><span>selection</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=settings#commands"><span>settings</span><small>7</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=shaft_spline#commands"><span>shaft_spline</span><small>1</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=sheet#commands"><span>sheet</span><small>20</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=sketch#commands"><span>sketch</span><small>162</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=solid#commands"><span>solid</span><small>44</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=storage#commands"><span>storage</span><small>5</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=surface#commands" aria-current="true"><span>surface</span><small>24</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=tab#commands"><span>tab</span><small>31</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=timeline#commands"><span>timeline</span><small>26</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=ui#commands"><span>ui</span><small>6</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=view#commands"><span>view</span><small>60</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=weld#commands"><span>weld</span><small>2</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.54.1/?namespace=window#commands"><span>window</span><small>1</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="solidcraft">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/solidcraft/">solidcraft</a> / <a href="/tool.cad.reference/solidcraft/0.54.1/">0.54.1</a></nav>
+  <h1>surface.midsurface_analyze</h1>
+  
+  
+  <div class="reference-markdown"><p><a href="/tool.cad.reference/solidcraft/0.54.1/commands/surface.midsurface_analyze.json">Registry JSON</a>
+ · <a href="/tool.cad.reference/solidcraft/0.54.1/describe/surface.midsurface_analyze.json">Exact engine.describe JSON</a>
+</p>
+<h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
+    <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Propose the mid-surface pairs of a thin-walled solid, without changing the design: each pair of faces that face each other across material, with its thickness, area, aspect, confidence and notes; every other face with the reason it is in no pair (a rim of a wall is accounted for); the wall thicknesses found, with a limit suggested for each; and what building the confident pairs would leave out.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>body</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The solid, by name.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>max_thickness</code></td>
+					<td><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+ | <code>null</code></td>
+					<td>No</td>
+					<td>The thickest wall to pair across. A wall is taken when its thickness (a drafted wall&rsquo;s thickest section, two faces tilted apart) is no more than this plus the analysis&rsquo;s tolerance (about a millionth of the body&rsquo;s size), so a wall reported a hair over it can still be taken. Default: the suggestion from a first look at the body.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>min_aspect</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>Walls whose span is less than this many times their thickness (a drafted wall&rsquo;s thickest) need a decision. Default: 5.</td>
+					<td>default: <code>null</code>; format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>min_thickness</code></td>
+					<td><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+ | <code>null</code></td>
+					<td>No</td>
+					<td>The thinnest wall to pair across. A wall is taken when its thickness (a drafted wall&rsquo;s thinnest section) is no less than this less the analysis&rsquo;s tolerance. Default: 0.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-max_thickness">Structure: <code>max_thickness</code><span class="hx:absolute hx:-mt-20" id="structure-max_thickness"></span>
+    <a href="#structure-max_thickness" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-min_thickness">Structure: <code>min_thickness</code><span class="hx:absolute hx:-mt-20" id="structure-min_thickness"></span>
+    <a href="#structure-min_thickness" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
+<li><code>anyOf 2</code> — <code>null</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="input-json-schema-type-lengthexpr">Input JSON Schema type LengthExpr<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-lengthexpr"></span>
+    <a href="#input-json-schema-type-lengthexpr" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code> | <code>string</code></p>
+<p>A length: a number in the design&rsquo;s length unit, or an expression such as &ldquo;w / 2&rdquo; or &ldquo;30 mm&rdquo;.</p>
+<ul>
+<li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
+<li><code>anyOf 2</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></li>
+</ul>
+<h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
+    <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;LengthExpr&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMaximum&#34;</span>: <span style="color:#ae81ff">1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">-1000000000.0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxLength&#34;</span>: <span style="color:#ae81ff">4096</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A length: a number in the design&#39;s length unit, or an expression such as \&#34;w / 2\&#34; or \&#34;30 mm\&#34;.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Propose the mid-surface pairs of a thin-walled solid, without changing the design: each pair\nof faces that face each other across material, with its thickness, area, aspect, confidence\nand notes; every other face with the reason it is in no pair (a rim of a wall is accounted\nfor); the wall thicknesses found, with a limit suggested for each; and what building the\nconfident pairs would leave out.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The solid, by name.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;max_thickness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The thickest wall to pair across. A wall is taken when its thickness (a drafted wall&#39;s\nthickest section, two faces tilted apart) is no more than this plus the analysis&#39;s\ntolerance (about a millionth of the body&#39;s size), so a wall reported a hair over it can\nstill be taken. Default: the suggestion from a first look at the body.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;min_aspect&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Walls whose span is less than this many times their thickness (a drafted wall&#39;s thickest)\nneed a decision. Default: 5.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;min_thickness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;anyOf&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/LengthExpr&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The thinnest wall to pair across. A wall is taken when its thickness (a drafted wall&#39;s\nthinnest section) is no less than this less the analysis&#39;s tolerance. Default: 0.&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;body&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;MidsurfaceAnalyzeParams&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
+    <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `surface.midsurface_analyze` returns.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>body</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The body analysed.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>clusters</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-midsurfacecluster"><code>MidsurfaceCluster</code></a>
+)</td>
+					<td>Yes</td>
+					<td>The wall thicknesses found, thinnest first.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>completeness</code></td>
+					<td><a href="#output-json-schema-type-midsurfacecompleteness"><code>MidsurfaceCompleteness</code></a>
+</td>
+					<td>Yes</td>
+					<td>What building the confident pairs would cover.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>joints</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-midsurfacejoint"><code>MidsurfaceJoint</code></a>
+)</td>
+					<td>Yes</td>
+					<td>Where a flat wall meets a round one, or two round walls meet, each two walls once: a proposed circle joint, meeting tangentially, or not joined and why (the build&rsquo;s warning says which joints a build made).</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>leftovers</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-midsurfaceleftover"><code>MidsurfaceLeftover</code></a>
+)</td>
+					<td>Yes</td>
+					<td>The faces in no pair, each with its reason; rims (the thin ends of paired walls) among them are accounted for by their pairs.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>max_thickness</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The thickness limit the analysis used: the thickest wall it pairs across, mm (the given `max_thickness` or the suggestion), not a measured thickness (see `pairs`).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>min_thickness</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The thickness limit the analysis used: the thinnest wall it pairs across, mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>pairs</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-midsurfacepair"><code>MidsurfacePair</code></a>
+)</td>
+					<td>Yes</td>
+					<td>The pairs, in the order `rim` leftovers refer to.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>param_warnings</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>No</td>
+					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-clusters">Structure: <code>clusters</code><span class="hx:absolute hx:-mt-20" id="structure-clusters"></span>
+    <a href="#structure-clusters" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <a href="#output-json-schema-type-midsurfacecluster"><code>MidsurfaceCluster</code></a>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-joints">Structure: <code>joints</code><span class="hx:absolute hx:-mt-20" id="structure-joints"></span>
+    <a href="#structure-joints" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <a href="#output-json-schema-type-midsurfacejoint"><code>MidsurfaceJoint</code></a>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-leftovers">Structure: <code>leftovers</code><span class="hx:absolute hx:-mt-20" id="structure-leftovers"></span>
+    <a href="#structure-leftovers" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <a href="#output-json-schema-type-midsurfaceleftover"><code>MidsurfaceLeftover</code></a>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-pairs">Structure: <code>pairs</code><span class="hx:absolute hx:-mt-20" id="structure-pairs"></span>
+    <a href="#structure-pairs" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <a href="#output-json-schema-type-midsurfacepair"><code>MidsurfacePair</code></a>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
+    <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>string</code></li>
+</ul>
+<h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="output-json-schema-type-midsurfacecluster">Output JSON Schema type MidsurfaceCluster<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-midsurfacecluster"></span>
+    <a href="#output-json-schema-type-midsurfacecluster" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A wall thickness found among the confident pairs.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>area</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The pairs&rsquo; total area, mm².</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>pairs</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many pairs.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>suggested_limit</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>A `max_thickness` that takes this wall thickness and thinner ones and, where a limit can part them, no thicker one: short of the next thicker pair (more than the analysis&rsquo;s tolerance past it); where the next lies within that tolerance, the cluster&rsquo;s own (half as much again), which takes the next as well.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>thickness</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The thickness, mm (the thinnest in the cluster).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>up_to</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The thickest in the cluster, mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="output-json-schema-type-midsurfacecompleteness">Output JSON Schema type MidsurfaceCompleteness<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-midsurfacecompleteness"></span>
+    <a href="#output-json-schema-type-midsurfacecompleteness" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>Where each face goes when the confident pairs are built.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>faces</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>How many faces the body has.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>paired</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>Faces in the confident pairs.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>rims</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>Faces that are the thin ends of those walls.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>uncovered</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-midsurfaceuncovered"><code>MidsurfaceUncovered</code></a>
+)</td>
+					<td>Yes</td>
+					<td>Every other face, with its reason: nothing is left out silently.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="output-json-schema-type-midsurfacejoint">Output JSON Schema type MidsurfaceJoint<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-midsurfacejoint"></span>
+    <a href="#output-json-schema-type-midsurfacejoint" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>Where a flat wall meets a round wall, or two round walls meet, and how the analysis proposes their sheets meet.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>kind</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>`circle` (proposed: the flat wall is square to the round wall&rsquo;s axis, and a build of both pairs joins the sheets on the circle where the flat wall&rsquo;s halfway plane meets the round wall&rsquo;s halfway cylinder), `tangent` (the faces meet smoothly, as a bend and its leg: the sheets meet on the tangent line, no joint to make) or `not_joined` (see `why`). This is the analysis, made before any pairs are chosen: whether a build made the joint is in that build&rsquo;s warning (a build that leaves either pair out, finds that the flat wall does not reach all the way round the round wall, or cannot carry the round sheet&rsquo;s end to the plane, says the joint was not made).</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>pairs</code></td>
+					<td><code>array</code> of (<code>integer</code>)</td>
+					<td>Yes</td>
+					<td>The flat wall&rsquo;s pair and the round wall&rsquo;s, as indices into `pairs`; for two round walls, their two pairs, the lower index first.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>centre</code></td>
+					<td><code>array | null</code></td>
+					<td>No</td>
+					<td>For `circle`: the proposed joint circle&rsquo;s centre, on the round wall&rsquo;s axis in the flat wall&rsquo;s halfway plane.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>radius</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>For `circle`: the proposed joint circle&rsquo;s radius, the round wall&rsquo;s halfway radius, mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>why</code></td>
+					<td><code>string | null</code></td>
+					<td>No</td>
+					<td>For `not_joined`: why, in words (a flat wall along the round wall&rsquo;s axis or across it at a slant, a round wall that does not go all the way round its axis, and two round walls meeting, are not joined yet; a round wall that is not built).</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="output-json-schema-type-midsurfaceleftover">Output JSON Schema type MidsurfaceLeftover<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-midsurfaceleftover"></span>
+    <a href="#output-json-schema-type-midsurfaceleftover" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A face in no pair.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>face</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The face&rsquo;s index in the body.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>reason</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>`rim` (the thin end of a paired wall: accounted for), `not_plane_or_cylinder`, `out_of_range` (a face looks back, `gap` mm away, past `max_thickness`), `too_thin` (a face looks back nearer than `min_thickness`), `no_overlap` (a face looks back within the limits but the two do not overlap), `too_steep` (a planar face looks back across material within the limits, but the two lean `draft` degrees apart, past the 10 degrees a drafted wall may have), `unchecked` (a planar face tilted toward it looks back, but the candidate could not be checked exactly: what the two share, or a ray between them meeting a face the kernel cannot test; the pair is not proposed, and the completeness entry says which), or `no_facing_face` (also for two planar faces leaning 45 degrees or more apart: a chamfer or a slope is not looked at as a wall).</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>draft</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>For `too_steep`: the angle between the two faces, degrees.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>gap</code></td>
+					<td><code>number | null</code></td>
+					<td>No</td>
+					<td>For `out_of_range`, `too_thin` and `no_overlap`: how far away the facing face is, mm. When the two are drafted (tilted apart), measured across the wall between them: for `out_of_range` its thickest (or, for a wall far past the limit, a thickness it is at least; for drafted faces that share no area, the least distance across, an estimate of the gap; for drafted faces too far apart with a face between them, the greatest distance across, which may span more than one wall: neither is one wall&rsquo;s thickness), for `too_thin` its thinnest, for `no_overlap` the least it would be between the two faces. For `too_steep`: the wall&rsquo;s thinnest, mm.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>pairs</code></td>
+					<td><code>array</code> of (<code>integer</code>)</td>
+					<td>No</td>
+					<td>For `rim`: the pairs (indices into `pairs`) whose walls hold it.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="output-json-schema-type-midsurfacepair">Output JSON Schema type MidsurfacePair<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-midsurfacepair"></span>
+    <a href="#output-json-schema-type-midsurfacepair" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>One proposed pair of faces.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>area</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The sheet&rsquo;s area before its joints are made, mm² (a slanted bore&rsquo;s hole is its exact section on the halfway plane, an ellipse).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>aspect</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The square root of the area over the thickness (`thickest`): below `min_aspect`, not shell-like.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>confidence</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>`high` (built by default) or `review` (needs a decision: see `notes`).</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>coverage</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The share of the smaller face the other covers, 0 to 1.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>draft</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The angle between the two faces, degrees: 0 for a flat or round wall; more than 0.5 and at most 10 for a drafted wall (two planes tilted apart, its sheet on the plane bisecting them).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>faces</code></td>
+					<td><code>array</code> of (<code>integer</code>)</td>
+					<td>Yes</td>
+					<td>The two faces&rsquo; indices in the body.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>filled_over</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>Openings that do not go straight through (in one face only, a boss&rsquo;s foot or a pocket; or closed or narrowing between the faces, a counterbored bore) the sheet is filled over, mm², before its joints are made: a round wall joined to it (see `joints`) takes back its foot.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>notes</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
+					<td>Yes</td>
+					<td>Why the pair needs a decision, in words.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>points</code></td>
+					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
+					<td>Yes</td>
+					<td>A point inside each face: what `pairs` takes to build this pair.</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>round</code></td>
+					<td><code>boolean</code></td>
+					<td>Yes</td>
+					<td>Whether the wall is round (two coaxial cylinders).</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>thickest</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The wall&rsquo;s thickest over the sheet (the area `thickness` is taken over), mm: `thickness` for a flat or round wall. Read as `thinnest` is. `aspect` is read against it.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>thickness</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The wall&rsquo;s thickness, mm. For a drafted wall, its mean over the sheet (what the sheet carries), measured along the sheet&rsquo;s normal: over what the two faces&rsquo; outlines share less the openings through both, an opening in one face only (filled over, see `filled_over`) counted as the wall the two planes bound there. `thinnest` and `thickest` give its range over the same area.</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>thickness_gradient</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
+					<td>Yes</td>
+					<td>How the thickness changes across the sheet, mm per mm (a vector in world coordinates): the wall at a point `p` of the sheet (on its plane, such as a mesh node of the mid-surface) is `thickness + thickness_gradient · (p - thickness_origin)` thick. `[0, 0, 0]` for a flat or round wall. For a drafted wall it lies in the sheet, square to the line where the two faces&rsquo; planes meet, pointing the way the wall gets thicker (away from that line), and is `2 tan(draft / 2)` long: it is linear across the sheet, so this is exact, and an FE shell model reads its element or node thicknesses from it (the mean alone is wrong for a taper). Both fields are the pair&rsquo;s own, over its sheet before the joints: where a joint moves the sheet&rsquo;s edge into a neighbouring wall (a leg into its base plate), the field there extrapolates this pair&rsquo;s two planes; it does not measure the neighbour.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>thickness_origin</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
+					<td>Yes</td>
+					<td>A point (mm, world coordinates) where the wall is `thickness` thick: for a drafted wall the centroid of its sheet before the joints, where its mean holds; for a flat wall a point of its mid-plane, for a round one a point of its axis. With `thickness_gradient` it gives the thickness anywhere on the sheet.</td>
+					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
+			</tr>
+			<tr>
+					<td><code>thinnest</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The wall&rsquo;s thinnest over the sheet (the area `thickness` is taken over), mm: `thickness` for a flat or round wall. Where that area has a curved edge it is read through points on the edge at a sag s of 1e-4 × the body&rsquo;s size (its bounding-box diagonal, mm), never under 1e-4 mm: on an arc within s × 2 tan(draft / 2), under a micrometre for most parts. The points are a sample, not a bound: on a spline edge with an S-bend the value can be off by more. The thickness limits take a pair when its thinnest and thickest both lie within them (and the analysis&rsquo;s tolerance).</td>
+					<td>format: <code>&quot;double&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="output-json-schema-type-midsurfaceuncovered">Output JSON Schema type MidsurfaceUncovered<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-midsurfaceuncovered"></span>
+    <a href="#output-json-schema-type-midsurfaceuncovered" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<p>A face that building the confident pairs leaves uncovered.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>face</code></td>
+					<td><code>integer</code></td>
+					<td>Yes</td>
+					<td>The face&rsquo;s index in the body.</td>
+					<td>minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>why</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Why, in words.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>finished_sketch</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Name of the sketch finished before this edit started.</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
+    <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$defs&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MidsurfaceCluster&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A wall thickness found among the confident pairs.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;area&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The pairs&#39; total area, mm².&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;pairs&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many pairs.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;suggested_limit&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A `max_thickness` that takes this wall thickness and thinner ones and, where a limit can\npart them, no thicker one: short of the next thicker pair (more than the analysis&#39;s\ntolerance past it); where the next lies within that tolerance, the cluster&#39;s own (half as\nmuch again), which takes the next as well.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;thickness&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The thickness, mm (the thinnest in the cluster).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;up_to&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The thickest in the cluster, mm.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thickness&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;up_to&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;area&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;pairs&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;suggested_limit&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MidsurfaceCompleteness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where each face goes when the confident pairs are built.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;faces&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How many faces the body has.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;paired&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Faces in the confident pairs.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rims&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Faces that are the thin ends of those walls.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;uncovered&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Every other face, with its reason: nothing is left out silently.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MidsurfaceUncovered&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;faces&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;paired&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;rims&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;uncovered&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MidsurfaceJoint&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where a flat wall meets a round wall, or two round walls meet, and how the analysis proposes\ntheir sheets meet.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;centre&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;For `circle`: the proposed joint circle&#39;s centre, on the round wall&#39;s axis in the flat\nwall&#39;s halfway plane.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;array&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`circle` (proposed: the flat wall is square to the round wall&#39;s axis, and a build of both\npairs joins the sheets on the circle where the flat wall&#39;s halfway plane meets the round\nwall&#39;s halfway cylinder), `tangent` (the faces meet smoothly, as a bend and its leg: the\nsheets meet on the tangent line, no joint to make) or `not_joined` (see `why`). This is the\nanalysis, made before any pairs are chosen: whether a build made the joint is in that\nbuild&#39;s warning (a build that leaves either pair out, finds that the flat wall does not\nreach all the way round the round wall, or cannot carry the round sheet&#39;s end to the plane,\nsays the joint was not made).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;pairs&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The flat wall&#39;s pair and the round wall&#39;s, as indices into `pairs`; for two round walls,\ntheir two pairs, the lower index first.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;radius&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;For `circle`: the proposed joint circle&#39;s radius, the round wall&#39;s halfway radius, mm.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;why&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;For `not_joined`: why, in words (a flat wall along the round wall&#39;s axis or across it at a\nslant, a round wall that does not go all the way round its axis, and two round walls\nmeeting, are not joined yet; a round wall that is not built).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;pairs&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;kind&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MidsurfaceLeftover&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A face in no pair.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;draft&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;For `too_steep`: the angle between the two faces, degrees.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The face&#39;s index in the body.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;gap&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;For `out_of_range`, `too_thin` and `no_overlap`: how far away the facing face is, mm. When\nthe two are drafted (tilted apart), measured across the wall between them: for\n`out_of_range` its thickest (or, for a wall far past the limit, a thickness it is at\nleast; for drafted faces that share no area, the least distance across, an estimate of\nthe gap; for drafted faces too far apart with a face between them, the greatest distance\nacross, which may span more than one wall: neither is one wall&#39;s thickness), for\n`too_thin` its thinnest, for `no_overlap` the least it would be between the two faces.\nFor `too_steep`: the wall&#39;s thinnest, mm.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;pairs&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;For `rim`: the pairs (indices into `pairs`) whose walls hold it.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;reason&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`rim` (the thin end of a paired wall: accounted for), `not_plane_or_cylinder`,\n`out_of_range` (a face looks back, `gap` mm away, past `max_thickness`), `too_thin` (a face\nlooks back nearer than `min_thickness`), `no_overlap` (a face looks back within the limits\nbut the two do not overlap), `too_steep` (a planar face looks back across material within\nthe limits, but the two lean `draft` degrees apart, past the 10 degrees a drafted wall may\nhave), `unchecked` (a planar face tilted toward it looks back, but the candidate could not be\nchecked exactly: what the two share, or a ray between them meeting a face the kernel cannot\ntest; the pair is not proposed, and the completeness entry says which), or\n`no_facing_face` (also for two planar faces leaning 45 degrees or more apart: a chamfer or\na slope is not looked at as a wall).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;face&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;reason&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MidsurfacePair&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One proposed pair of faces.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;area&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The sheet&#39;s area before its joints are made, mm² (a slanted bore&#39;s hole is its exact\nsection on the halfway plane, an ellipse).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;aspect&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The square root of the area over the thickness (`thickest`): below `min_aspect`, not\nshell-like.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;confidence&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;`high` (built by default) or `review` (needs a decision: see `notes`).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;coverage&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The share of the smaller face the other covers, 0 to 1.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;draft&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The angle between the two faces, degrees: 0 for a flat or round wall; more than 0.5 and at\nmost 10 for a drafted wall (two planes tilted apart, its sheet on the plane bisecting them).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;faces&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The two faces&#39; indices in the body.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;filled_over&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Openings that do not go straight through (in one face only, a boss&#39;s foot or a pocket; or\nclosed or narrowing between the faces, a counterbored bore) the sheet is filled over, mm²,\nbefore its joints are made: a round wall joined to it (see `joints`) takes back its foot.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;notes&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why the pair needs a decision, in words.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;points&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point inside each face: what `pairs` takes to build this pair.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;round&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Whether the wall is round (two coaxial cylinders).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;thickest&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The wall&#39;s thickest over the sheet (the area `thickness` is taken over), mm: `thickness`\nfor a flat or round wall. Read as `thinnest` is. `aspect` is read against it.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;thickness&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The wall&#39;s thickness, mm. For a drafted wall, its mean over the sheet (what the sheet\ncarries), measured along the sheet&#39;s normal: over what the two faces&#39; outlines share less\nthe openings through both, an opening in one face only (filled over, see\n`filled_over`) counted as the wall the two planes bound there. `thinnest` and\n`thickest` give its range over the same area.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;thickness_gradient&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How the thickness changes across the sheet, mm per mm (a vector in world coordinates):\nthe wall at a point `p` of the sheet (on its plane, such as a mesh node of the\nmid-surface) is `thickness + thickness_gradient · (p - thickness_origin)` thick.\n`[0, 0, 0]` for a flat or round wall. For a drafted wall it lies in the sheet, square to\nthe line where the two faces&#39; planes meet, pointing the way the wall gets thicker (away\nfrom that line), and is `2 tan(draft / 2)` long: it is linear across the sheet, so this\nis exact, and an FE shell model reads its element or node thicknesses from it (the mean\nalone is wrong for a taper). Both fields are the pair&#39;s own, over its sheet before the joints: where a joint\nmoves the sheet&#39;s edge into a neighbouring wall (a leg into its base plate), the field\nthere extrapolates this pair&#39;s two planes; it does not measure the neighbour.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;thickness_origin&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A point (mm, world coordinates) where the wall is `thickness` thick: for a drafted wall\nthe centroid of its sheet before the joints, where its mean holds; for a flat wall a point\nof its mid-plane, for a round one a point of its axis. With `thickness_gradient` it gives\nthe thickness anywhere on the sheet.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">3</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;thinnest&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The wall&#39;s thinnest over the sheet (the area `thickness` is taken over), mm: `thickness`\nfor a flat or round wall. Where that area has a curved edge it is read through points on\nthe edge at a sag s of 1e-4 × the body&#39;s size (its bounding-box diagonal, mm), never under\n1e-4 mm: on an arc within s × 2 tan(draft / 2), under a micrometre for most parts. The\npoints are a sample, not a bound: on a spline edge with an S-bend the value can be off by\nmore. The thickness limits take a pair when its thinnest and thickest both lie within\nthem (and the analysis&#39;s tolerance).&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;faces&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;points&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thickness&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thinnest&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thickest&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;draft&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thickness_origin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thickness_gradient&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;area&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;coverage&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;aspect&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;confidence&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;round&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;filled_over&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;notes&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;MidsurfaceUncovered&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A face that building the confident pairs leaves uncovered.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;face&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The face&#39;s index in the body.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;uint&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;why&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Why, in words.&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;face&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;why&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What `surface.midsurface_analyze` returns.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;body&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The body analysed.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;clusters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The wall thicknesses found, thinnest first.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MidsurfaceCluster&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;completeness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MidsurfaceCompleteness&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What building the confident pairs would cover.&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finished_sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Name of the sketch finished before this edit started.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;joints&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where a flat wall meets a round one, or two round walls meet, each two walls once: a\nproposed circle joint, meeting tangentially, or not joined and why (the build&#39;s warning\nsays which joints a build made).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MidsurfaceJoint&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;leftovers&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The faces in no pair, each with its reason; rims (the thin ends of paired walls) among\nthem are accounted for by their pairs.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MidsurfaceLeftover&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;max_thickness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The thickness limit the analysis used: the thickest wall it pairs across, mm (the given\n`max_thickness` or the suggestion), not a measured thickness (see `pairs`).&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;min_thickness&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The thickness limit the analysis used: the thinnest wall it pairs across, mm.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;double&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pairs&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The pairs, in the order `rim` leftovers refer to.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$ref&#34;</span>: <span style="color:#e6db74">&#34;#/$defs/MidsurfacePair&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;param_warnings&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;body&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;max_thickness&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;min_thickness&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;pairs&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;leftovers&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;clusters&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;joints&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;completeness&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;MidsurfaceAnalysis&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>
+    <a href="#registry-metadata" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Native parameter summary:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>body; max_thickness?: expr (default: the suggestion from a first look); min_thickness?: expr (default 0); min_aspect?: number (default 5). Read-only: the proposed pairs (faces, points, thickness, thinnest, thickest, draft in degrees, area, coverage, aspect, confidence high|review, notes), the faces in no pair with their reasons (a rim of a wall is accounted for), the wall thicknesses found with a suggested max_thickness each, and what building the confident pairs leaves out</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;disabled_reason&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;enabled&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;icon&#34;</span>: <span style="color:#e6db74">&#34;surface_offset&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;surface.midsurface_analyze&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;label&#34;</span>: <span style="color:#e6db74">&#34;Midsurface Analysis&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;panel&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;params&#34;</span>: <span style="color:#e6db74">&#34;body; max_thickness?: expr (default: the suggestion from a first look); min_thickness?: expr (default 0); min_aspect?: number (default 5). Read-only: the proposed pairs (faces, points, thickness, thinnest, thickest, draft in degrees, area, coverage, aspect, confidence high|review, notes), the faces in no pair with their reasons (a rim of a wall is accounted for), the wall thicknesses found with a suggested max_thickness each, and what building the confident pairs leaves out&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;shortcut&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tab&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="version-history">Version history<span class="hx:absolute hx:-mt-20" id="version-history"></span>
+    <a href="#version-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Registry</th>
+					<th>Typed schema</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0.54.1 (current)</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.53.0/commands/surface.midsurface_analyze.html">0.53.0</a>
+</td>
+					<td>metadata changed</td>
+					<td>input: modified, output: modified</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.52.0/commands/surface.midsurface_analyze.html">0.52.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.50.0/commands/surface.midsurface_analyze.html">0.50.0</a>
+</td>
+					<td>added</td>
+					<td>not compared</td>
+			</tr>
+	</tbody>
+</table>
+<p>Metadata changes are not a compatibility guarantee.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

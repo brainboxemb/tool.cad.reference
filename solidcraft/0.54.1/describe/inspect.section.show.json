@@ -1,0 +1,104 @@
+[
+  {
+    "id": "inspect.section.show",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Show a saved section in place of the one on show (`inspect.section.show`).",
+      "properties": {
+        "section": {
+          "description": "The saved section, by name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section"
+      ],
+      "title": "SectionNamedParams",
+      "type": "object"
+    },
+    "label": "Show Saved Section Analysis",
+    "output": {
+      "$defs": {
+        "SectionPlaneState": {
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "hidden": {
+              "type": "boolean"
+            },
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "normal": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "origin": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "origin",
+            "normal",
+            "hidden"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `inspect.section.show` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "hatch": {
+          "description": "Whether the cut faces are hatched.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "planes": {
+          "description": "Every plane of the section by id, hidden ones included.",
+          "items": {
+            "$ref": "#/$defs/SectionPlaneState"
+          },
+          "type": "array"
+        },
+        "section": {
+          "description": "The saved section now on show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "planes",
+        "hatch"
+      ],
+      "title": "SectionShown",
+      "type": "object"
+    },
+    "params": "section: a saved section's name; it replaces the section on show, so the planes follow it. One undo step"
+  }
+]

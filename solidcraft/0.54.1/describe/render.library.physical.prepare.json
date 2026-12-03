@@ -1,0 +1,214 @@
+[
+  {
+    "id": "render.library.physical.prepare",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Plan a material from a built-in physical reference profile, without making it: a\n`material.create` call that carries the profile's density and its native card, the receipts\nof the sources it came from, and what the card leaves out. Nothing is created or assigned.\nA profile with no single supported density is refused: nothing is guessed.",
+      "properties": {
+        "acknowledge_reference": {
+          "const": true,
+          "description": "Must be true: the profile is a reference to review, not a grade to rely on.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "The physical profile, as `render.library.list` gives it with `kind` `physical_profiles`.",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name for the material: trimmed, 1 to 128 bytes, without control characters.",
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "acknowledge_reference"
+      ],
+      "title": "PhysicalPrepareParams",
+      "type": "object"
+    },
+    "label": "Prepare Physical Reference",
+    "output": {
+      "$defs": {
+        "PlannedCommand": {
+          "description": "A command to run, not run yet.",
+          "properties": {
+            "command": {
+              "description": "Always `material.create`.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "params": {
+              "$ref": "#/$defs/PlannedMaterial"
+            }
+          },
+          "required": [
+            "command",
+            "params"
+          ],
+          "type": "object"
+        },
+        "PlannedMaterial": {
+          "description": "`material.create`'s parameters, as planned.",
+          "properties": {
+            "density_g_cm3": {
+              "description": "The profile's density, in g/cm\u00b3.",
+              "format": "double",
+              "type": "number"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "name": {
+              "description": "The name asked for.",
+              "type": "string"
+            },
+            "physical_card": {
+              "description": "The profile's native physical material card.",
+              "properties": {
+                "designation": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "properties": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "schema_version": {
+                  "type": "integer"
+                },
+                "sources": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "schema_version",
+                "designation",
+                "family",
+                "properties",
+                "sources"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "name",
+            "density_g_cm3",
+            "physical_card"
+          ],
+          "type": "object"
+        },
+        "ProfileReceipts": {
+          "description": "The SHA-256 digests of the physical profile data read.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "native_cards_sha256": {
+              "type": "string"
+            },
+            "profiles_sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profiles_sha256",
+            "native_cards_sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `render.library.physical.prepare` returns: a plan, not a change.",
+      "properties": {
+        "assigned_bodies": {
+          "description": "Always empty: no body is assigned.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "command": {
+          "$ref": "#/$defs/PlannedCommand",
+          "description": "The `material.create` call that would make the material."
+        },
+        "document_changed": {
+          "description": "Always false.",
+          "type": "boolean"
+        },
+        "extended_profile": {
+          "additionalProperties": true,
+          "description": "The profile as its catalog holds it, unchanged.",
+          "type": "object"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "native_validation": {
+          "description": "The native card's check."
+        },
+        "not_projected": {
+          "description": "The profile's properties the card leaves out, each with why."
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "profile_id": {
+          "description": "The profile's id.",
+          "type": "string"
+        },
+        "receipts": {
+          "$ref": "#/$defs/ProfileReceipts",
+          "description": "The SHA-256 digests of the profiles and cards read."
+        },
+        "requirements": {
+          "description": "What to do before running it.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "status": {
+          "description": "Always `plan_only_not_executed`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "profile_id",
+        "receipts",
+        "native_validation",
+        "not_projected",
+        "extended_profile",
+        "document_changed",
+        "assigned_bodies",
+        "command",
+        "requirements"
+      ],
+      "title": "PhysicalPlan",
+      "type": "object"
+    },
+    "params": "id: named built-in physical profile, name: proposed new material label, acknowledge_reference:true. Read-only loss-aware creation plan using native ValidatedCard admission and one point density; returns source receipts, extended fields and omissions. Does not execute material.create, assign bodies or infer effective-part physics."
+  }
+]

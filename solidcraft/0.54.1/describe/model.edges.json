@@ -1,0 +1,131 @@
+[
+  {
+    "id": "model.edges",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "List a body's edges or faces, with what picks each one.",
+      "properties": {
+        "body": {
+          "description": "The body, by name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "title": "BodyListParams",
+      "type": "object"
+    },
+    "label": "List Edges",
+    "output": {
+      "$defs": {
+        "ModelEdge": {
+          "description": "One edge of a body.",
+          "properties": {
+            "end": {
+              "description": "Where it ends; `null` for an edge with no points.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "index": {
+              "description": "Its index, which changes when the body is rebuilt differently.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "length": {
+              "description": "Its length (mm).",
+              "format": "double",
+              "type": "number"
+            },
+            "mid": {
+              "description": "The point halfway along it, which picks it.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "name": {
+              "description": "Its name, `<face A>|<face B>` from the faces it joins (numbered when repeated); `null`\nwhen it has none.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "start": {
+              "description": "Where it starts; `null` for an edge with no points.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "index",
+            "name",
+            "mid",
+            "length",
+            "start",
+            "end"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `model.edges` returns.",
+      "properties": {
+        "body": {
+          "description": "The body's name.",
+          "type": "string"
+        },
+        "edges": {
+          "description": "Its edges, in the kernel's order.",
+          "items": {
+            "$ref": "#/$defs/ModelEdge"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "body",
+        "edges"
+      ],
+      "title": "ModelEdges",
+      "type": "object"
+    },
+    "params": "body: name"
+  }
+]

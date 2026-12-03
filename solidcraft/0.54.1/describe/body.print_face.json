@@ -1,0 +1,109 @@
+[
+  {
+    "id": "body.print_face",
+    "input": {
+      "$defs": {
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Mark the flat face of a body at a point as the body's print face, or clear it. A slicer\nexport (`file.send_to_slicer`, `file.save_mesh` with `slicer`, `file.open_in_easyprint`), and an\nSTL or 3MF export with `lay_on_print_faces` (`file.export`, `file.export_stl`, `file.export_3mf`,\n`file.save_mesh`), lays the body on its print face: turned so the face points down and lies at\nZ = 0, the centre of mass over the origin. A body has one print face at most; marking another\nreplaces it.",
+      "properties": {
+        "body": {
+          "description": "The body, by name. Solid bodies only: a mesh body can't have a print face yet.",
+          "type": "string"
+        },
+        "point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A point on the flat face to mark, in mm. Default: none, which clears the body's print face."
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "title": "PrintFaceParams",
+      "type": "object"
+    },
+    "label": "Print Face",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `body.print_face` returns.",
+      "properties": {
+        "body": {
+          "description": "The body.",
+          "type": "string"
+        },
+        "face": {
+          "description": "The persistent name of the face now marked. Absent when the print face was cleared.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "title": "PrintFaceResult",
+      "type": "object"
+    },
+    "params": "body: its name; point?: [x, y, z] on a flat face of it, in mm (omit to clear) \u2192 {body, face?}: marks the face a slicer export (file.send_to_slicer, file.save_mesh with slicer, file.open_in_easyprint), or an STL or 3MF export with lay_on_print_faces (file.export, file.export_stl, file.export_3mf, file.save_mesh), lays the body on: turned so the face points down at Z = 0, the centre of mass over the origin. One per body, replacing the last; flat faces of solid bodies only. A print face that is gone or no longer flat is reported in the export's warnings, and the body exported as it lies"
+  }
+]
