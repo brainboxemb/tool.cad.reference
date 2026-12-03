@@ -1,0 +1,33 @@
+[
+  {
+    "id": "settings.profile.list",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`settings.profile.list`: no parameters. The app answers it; without an app the call does nothing.",
+      "title": "ProfileListParams",
+      "type": "object"
+    },
+    "label": "Settings Profiles",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `settings.profile.list` returns: the echo, which is empty. The app answers with\n`profiles` and `active` instead, as its `params` text says.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "ProfileListResult",
+      "type": "object"
+    },
+    "params": "\u2192 profiles: [name], active: name|null; handled by the app"
+  }
+]
