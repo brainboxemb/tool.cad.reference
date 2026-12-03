@@ -105,8 +105,8 @@ Native command reference has no JSON Schema for this entry.
 Native reference text Print profiles
 Command Fields Result import_print_profile path, dialect, into (design the default, user, project), project, choose (into the design: the root chooses the printer and process read; true by default) into the design (one undo step Import Print Settings plate.3mf): printers, processes (id, name), materials (id, name: a name the design already holds is numbered, PLA (2), PLA (3), …; colour: its appearance’s #RRGGBB; source: the file it came from, mitcad#1728), chosen; into a library: items (kind, id, name, version, path); both dialect and report: mapped, mapped_keys, kept, kept_keys, left_out, problems, log A filament’s variants per printer and nozzle Import. import_print_profile and import_slicer_presets merge the presets of one filament into one material: the same name before its @ (any case: “Shop PLA @Bench X”, “Shop PLA @Bench Y 0.6 nozzle”) and the same colour. A preset is for the printers it is compatible with (its slicer’s compatible_printers), else for the printer its name’s @ part names (&#34;@Bench X 0.6 nozzle&#34;, “@MK4 0.6”; a bare last number is a nozzle only when it has a decimal point and is 0.1 to 2 mm, so “@Ender 3” is the printer Ender 3), else for any. A preset for any printer is the base and the others its variants with the values that differ from it; without one the base is the values all of them share and each preset’s other values its variants. A preset for several printers gives each a variant. Two presets for any printer, and a filament of one preset, stay as they were. The merged material is named as the filament; each variant keeps its preset’s own filament_settings_id, so that a slicer finds its preset. A project’s purge volumes follow its merged materials. Print profiles Headless MCP import. model_command permits import_print_profile and import_slicer_presets into the design only (into omitted or design). project paths and library targets are refused. Source paths, including folder, selected presets and every inherited preset, must stay inside the configured workspace; relative paths start there. The live connection continues to refuse these file commands. MCP reads neither installed slicer folders nor print libraries. For inherited JSON use import_slicer_presets with a copied data folder containing user/&lt;account&gt;/ and/or system/; import_print_profile can infer this folder when its preset lies in the same layout. A standalone inherited JSON file or a missing base is refused. All array sources are checked before any entry runs, under the command memory guard. A whole call shares a limit of 4,096 file reads, 4,096 directory entries and 64 MiB of input bytes plus expanded preset snapshots, including repeated sources in an array. The existing package reader also bounds unpacked entries and reads archives in memory without extracting files.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" as="style" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" rel="stylesheet" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
 
   
 
@@ -216,7 +216,7 @@ Command Fields Result import_print_profile path, dialect, into (design the defau
 </div>
 
 
-<div class="reference-shell">
+<div class="reference-shell reference-shell--scoped">
   
 
 
@@ -264,8 +264,7 @@ Command Fields Result import_print_profile path, dialect, into (design the defau
 </aside>
 
 
-
-<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
   <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a></nav>
   <h1>import_print_profile</h1>
   

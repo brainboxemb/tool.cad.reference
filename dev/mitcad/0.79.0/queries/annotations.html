@@ -106,8 +106,8 @@ Native reference text The eyes of a component’s folders Command Fields Result 
 Native JSON The eyes of a component’s folders
 Native reference text The eyes of a component’s folders Command Fields Result set_folder_visible component (an id such as C1 or a component’s name; left out: the root, C0), folder (bodies, sketches, construction, or the root’s annotations, mitcad#2041), visible undo step Hide Sketches / Show Bodies / Hide Construction / Hide Annotations unless nothing changes; nothing recomputed; a component that is not there is refused, and annotations of another component than the root (only the root has an Annotations folder) The eye of each component’s Bodies, Sketches and Construction folder in the Browser (GitHub mitcad/Mitcad#292): display state as View › Show’s (View › Show of the whole design , document/display.rs), kept in the design file as &#34;display&#34;: {&#34;folders&#34;: {&#34;C0&#34;: {&#34;sketches&#34;: true}}} (the folders hidden, by component; a component with none hidden left out, the whole object while every folder is shown), per user in a project, an undo step that the project’s versions leave out. A design saved before it opens with every folder shown. The application allows it in read-only documents. A hidden folder leaves everything in it out of the view: bodies the component’s bodies (the instances query and what reads it, as an occurrence’s light bulb does; the command previews too), sketches its sketches (planar and 3D), construction its construction planes, axes, points and Intersection Curves. The component’s folder is one for all its occurrences. No item’s own light bulb (set_feature_visible, set_body_visible) and no body’s Show When condition changes, and they can still be changed while the folder is hidden: showing the folder again shows what they show. annotations (mitcad#2041): the root’s Annotations folder in the Browser, which holds all the design’s annotations (the annotations query’s). Hidden, the application draws none of them in the view and none can be picked there; each one’s own light bulb (set_measurement_visible, edit_annotation’s visible) stays as it is and can still be changed, and the annotations query lists them with their own visible as before. A drawing brings in the annotations by their own light bulbs (drawing_model_items), as a hidden Bodies folder leaves a drawing’s bodies as they are. Kept in the file as &#34;display&#34;: {&#34;folders&#34;: {&#34;C0&#34;: {&#34;annotations&#34;: true}}}. The document query’s display has &#34;folders&#34;: {&#34;C0&#34;: {&#34;bodies&#34;: bool, &#34;sketches&#34;: bool, &#34;construction&#34;: bool, &#34;annotations&#34;: bool}} (true: shown; annotations only in the root’s) for each component with a hidden folder (left out while every folder is shown). Tests: core.model.api (folder_eye_tests.rs: two of five sketches and two of five bodies hidden by their own light bulbs stay so after their folder is hidden, shown, saved and opened; the undo steps and their labels; a light bulb changed under a hidden folder; Show When under it; each component’s own folders; the Annotations folder: one of three annotations hidden by its own light bulb stays so after the folder is hidden, shown, saved and opened, the undo steps Hide Annotations / Show Annotations, another component’s refused), the UI tests tools/ui-folder-eyes-test.sh and tools/ui-annotations-folder-eye-test.sh (also on Windows and macOS).">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" as="style" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" rel="stylesheet" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
 
   
 
@@ -217,7 +217,7 @@ Native reference text The eyes of a component’s folders Command Fields Result 
 </div>
 
 
-<div class="reference-shell">
+<div class="reference-shell reference-shell--scoped">
   
 
 
@@ -265,8 +265,7 @@ Native reference text The eyes of a component’s folders Command Fields Result 
 </aside>
 
 
-
-<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
   <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a></nav>
   <h1>annotations</h1>
   

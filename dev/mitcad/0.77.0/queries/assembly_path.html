@@ -75,8 +75,8 @@ Native JSON Assembly paths
 Native reference text Assembly paths
 Query Fields Result assembly_path body (the body that moves, as measure takes a body: a uid or name, or {&#34;body&#34;, &#34;occurrence&#34;} for an occurrence’s body as that occurrence places it, by ids or names), against (the bodies it moves past, the same way; at least one), and either slide {direction (a vector in the design’s coordinates, or an axis reference whose direction is taken: &#34;z&#34;, a construction axis, a straight edge, a cylindrical face), distance (mm; negative: against the direction)} or turn {axis (an axis reference, or {&#34;origin&#34;, &#34;direction&#34;} in the design’s coordinates), angle (radians, right-hand rule about the axis; negative: the other way)}; optional steps (1 to 1000 equal steps the path is measured at, default 20), tolerance (mm of motion of the body’s farthest point, 0.000 001 to 1, default 0.001), min_volume (mm³, the smallest overlap that counts, as interference’s; default 1e-6), max_probes (1 to 1 000 000 positions measured at most; default no limit) and time_limit (s the search may measure, more than 0 to 86 400; default 300) body and against ({body, name, occurrence}), motion (slide or turn), unit (mm or rad: the unit of every position), length, steps, tolerance, resolution (the tolerance in the path’s unit), hit (null: the body goes all the way; else {step (the first step at or past the contact deeper than the tolerance; 0 when the body overlaps another before it moves), at (the furthest position found clear: how far the body goes, within resolution of the contact; at_deg too for a turn), contact (the first position found overlapping), at_start, bodies ({body, name, occurrence, volume_at_step: mm³ of overlap at that step} the bodies it runs into), faces ({moving_face, face (topological names), body, occurrence, distance, on_moving, on_other} the pairs of faces that meet, measured at at), point (where they meet, design coordinates), faces_error when the kernel could not measure the faces}), min_clearance ({clearance (mm), at, closest (the body nearest there)}: the smallest clearance before the hit, 0 with a hit; null when the body overlaps at the start), path ({at, clearance} at each step from the start up to the hit), touches_at_end (the body meets another within the tolerance of the path’s end: its seat, no hit), certified, probes (positions measured), stopped (null: the search ran to its end; else {limit (probes or time), checked_to (the path is checked from the start up to this position), message (for an agent)}: a partial answer) Assembly paths The assembly_path query (mitcad#1737) checks the way a body goes into place, where interference checks bodies only where they are: the body is slid along a direction or turned about an axis, and the answer gives the first position where it runs into one of the other bodies (a contact deeper than the tolerance), the bodies and faces that meet there, and the clearance along the path. A push-fit peg slid into its hole, a part with a lug tried past a rim, a keyed part turned from its key angle. It runs on the exact shapes and changes nothing.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" as="style" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.9a2a234cae3bf64e06ceacc3b40010790a62151c902b48e872d385ba94c1b58c.css" rel="stylesheet" integrity="sha256-miojTK479k4GzqzDtAAQeQpiFRyQK0joctOFupTBtYw=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" as="style" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.71c6454049d285eb987179dc935881bac5fe170b29e4c4c918b646d6989e8235.css" rel="stylesheet" integrity="sha256-ccZFQEnSheuYcXnck1iBusX&#43;Fwsp5MTJGLZG1piegjU=" />
 
   
 
@@ -186,7 +186,7 @@ Query Fields Result assembly_path body (the body that moves, as measure takes a 
 </div>
 
 
-<div class="reference-shell">
+<div class="reference-shell reference-shell--scoped">
   
 
 
@@ -234,8 +234,7 @@ Query Fields Result assembly_path body (the body that moves, as measure takes a 
 </aside>
 
 
-
-<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8" data-kind="command" data-backend="mitcad">
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
   <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a></nav>
   <h1>assembly_path</h1>
   
