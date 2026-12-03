@@ -1,0 +1,97 @@
+[
+  {
+    "id": "settings.profile.import",
+    "input": {
+      "$defs": {
+        "ProfileNameOrNull": {
+          "description": "A settings profile's name: 1 to 64 characters, without control characters. Surrounding whitespace is trimmed away, so the name that is kept can be shorter. `null` is the same as leaving it out.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ProfilePathOrNull": {
+          "description": "A file path: not blank, at most 4096 bytes. `null` is the same as leaving it out.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "profile"
+          ]
+        }
+      ],
+      "description": "`settings.profile.import`: add a profile from a file or a document, without switching to it.\nOne of `path` or `profile` is needed; the handler refuses giving both, in its own words.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/ProfileNameOrNull",
+          "description": "What to call the new profile. The app makes the name it uses unique.\nDefault: the name the profile document carries."
+        },
+        "path": {
+          "$ref": "#/$defs/ProfilePathOrNull",
+          "description": "The file to read the profile from. Give this or `profile`."
+        },
+        "profile": {
+          "default": null,
+          "description": "The profile to add, as `settings.profile.export` answers with one. Give this or `path`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "title": "ProfileImportParams",
+      "type": "object"
+    },
+    "label": "Import Settings Profile",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `settings.profile.import` returns: the source it read, and the name when one was given.\nThe app answers with the name it added the profile under, as its `params` text says.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name the profile is added under, when the call gave one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The file the profile was read from, when `path` was given.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile": {
+          "description": "The document that was added, when `profile` was given.",
+          "type": "object"
+        }
+      },
+      "title": "ProfileImportResult",
+      "type": "object"
+    },
+    "params": "path: file | profile: `solidcraft-profile/1` document, name?: 1..64 characters \u2192 name; adds the profile without switching to it"
+  }
+]

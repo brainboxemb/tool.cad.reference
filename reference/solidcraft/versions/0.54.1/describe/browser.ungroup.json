@@ -1,0 +1,57 @@
+[
+  {
+    "id": "browser.ungroup",
+    "input": {
+      "$defs": {
+        "GroupId": {
+          "description": "A browser group's id (see `browser.group`).",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Remove a group: its items and child groups go up to the group that holds it, or the folder,\nin the place the group had. One undo step.",
+      "properties": {
+        "group": {
+          "$ref": "#/$defs/GroupId"
+        }
+      },
+      "required": [
+        "group"
+      ],
+      "title": "BrowserUngroupParams",
+      "type": "object"
+    },
+    "label": "Ungroup",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `browser.ungroup` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "group": {
+          "description": "The group that is gone.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "group"
+      ],
+      "title": "BrowserUngrouped",
+      "type": "object"
+    },
+    "params": "group: id (its items and child groups go up to the group that holds it, or the folder)"
+  }
+]
