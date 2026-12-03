@@ -29,6 +29,7 @@ def verify(site, out):
                 for size, width, height in (("desktop", 1440, 960), ("mobile", 390, 844)):
                     context = browser.new_context(viewport={"width":width,"height":height}, device_scale_factor=1, color_scheme="light")
                     page = context.new_page()
+                    landing_edges = {}
                     def visit(route, label):
                         response = page.goto(base + route, wait_until="networkidle")
                         assert response and response.ok, route
@@ -36,7 +37,22 @@ def verify(site, out):
                         page.evaluate("document.fonts.ready")
                         metrics = page.evaluate("({viewport:innerWidth, content:document.documentElement.scrollWidth})")
                         assert metrics["content"] <= metrics["viewport"] + 2, (route, size, metrics)
-                        results.append({"page":route,"size":size,**metrics})
+                        edges = page.evaluate("""() => {
+                            const rect = selector => {
+                                const r = document.querySelector(selector).getBoundingClientRect();
+                                return {left:r.left, right:r.right, width:r.width};
+                            };
+                            return {header:rect('.hextra-max-navbar-width'),
+                                    shell:rect('.reference-shell'), body:rect('.reference-body')};
+                        }""")
+                        lane = "dev" if route.startswith("dev/") else "stable"
+                        if route in ("", "dev/"):
+                            landing_edges[lane] = edges["body"]
+                        for edge in ("left", "right"):
+                            assert abs(edges["header"][edge] - edges["shell"][edge]) <= 2, (route, size, edges)
+                            assert abs(edges["shell"][edge] - landing_edges[lane][edge]) <= 2, (route, size, edges)
+                        assert abs(edges["body"]["right"] - edges["shell"]["right"]) <= 2, (route, size, edges)
+                        results.append({"page":route,"size":size,**metrics,"edges":edges})
                         page.screenshot(path=str(out / f"{size}-{label}.png"), animations="disabled")
                     def check_palette(label):
                         # Test both theme states independently of the OS preference.
