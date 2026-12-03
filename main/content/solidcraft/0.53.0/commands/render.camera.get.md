@@ -218,6 +218,7 @@ No parameters. Returns the explicitly defined current view camera, or null if th
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/render.camera.get.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/render.camera.get.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/render.camera.get.md) | unchanged | unchanged |

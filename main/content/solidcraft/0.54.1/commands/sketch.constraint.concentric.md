@@ -1,0 +1,319 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.54.1",
+  "title": "sketch.constraint.concentric",
+  "type": "reference",
+  "url": "/solidcraft/0.54.1/commands/sketch.constraint.concentric.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.54.1/commands/sketch.constraint.concentric.json) · [Exact engine.describe JSON](../../../../solidcraft/0.54.1/describe/sketch.constraint.concentric.json)
+
+## Input JSON Schema
+
+Give two circles or arcs one centre, or put a circle's or an arc's centre on a sketch point (the origin too), in either order.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | A circle's or arc's id, or a sketch point's id, or a model edge or vertex. |  |
+| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The other circle or arc, or the sketch point, as \`a\`. |  |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. | default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type Point3
+
+` array ` of (` number `) \| ` object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### Input JSON Schema type SketchKey
+
+` integer ` \| ` string `
+
+A sketch's feature id (a whole number, 0 or more) or its name.
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+#### Input JSON Schema type SketchOperand
+
+` string ` \| ` not specified ` \| ` not specified `
+
+A sketch point or curve by its id, or a model edge \{"edge": \[x, y, z\], "body"?\} or vertex \{"vertex": \[x, y, z\], "body"?\}, projected into the sketch first.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` not specified ` \| ` not specified `
+    - ` body ` — ` string `
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3)
+    - ` anyOf 1 ` — ` not specified `
+    - ` anyOf 2 ` — ` not specified `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "SketchKey": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "A sketch's feature id (a whole number, 0 or more) or its name."
+    },
+    "SketchOperand": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "edge"
+              ]
+            },
+            {
+              "required": [
+                "vertex"
+              ]
+            }
+          ],
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "edge": {
+              "$ref": "#/$defs/Point3"
+            },
+            "vertex": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point or curve by its id, or a model edge {\"edge\": [x, y, z], \"body\"?} or vertex {\"vertex\": [x, y, z], \"body\"?}, projected into the sketch first."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Give two circles or arcs one centre, or put a circle's or an arc's centre on a sketch point\n(the origin too), in either order.",
+  "properties": {
+    "a": {
+      "$ref": "#/$defs/SketchOperand",
+      "description": "A circle's or arc's id, or a sketch point's id, or a model edge or vertex."
+    },
+    "b": {
+      "$ref": "#/$defs/SketchOperand",
+      "description": "The other circle or arc, or the sketch point, as `a`."
+    },
+    "if_redundant": {
+      "default": null,
+      "description": "`refuse` (in any case) refuses the call when the sketch already determines the new\nconstraint, instead of keeping it as a redundant one (any other text keeps it).\nRead only when the constraint turns out redundant.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchKey"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "required": [
+    "a",
+    "b"
+  ],
+  "title": "ConcentricParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.constraint.horizontal\_vertical\`, \`horizontal\`, \`vertical\`, \`parallel\`, \`perpendicular\`, \`collinear\`, \`concentric\` and \`midpoint\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The new constraint's id. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |  |
+
+
+### Structure: ` determined_by `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.constraint.horizontal_vertical`, `horizontal`, `vertical`, `parallel`, `perpendicular`, `collinear`,\n`concentric` and `midpoint` return.",
+  "properties": {
+    "constraint": {
+      "description": "The new constraint's id.",
+      "type": "string"
+    },
+    "determined_by": {
+      "description": "With `redundant`: the constraints that determine it, as \"id (Name)\".",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "redundant": {
+      "description": "`true` when other constraints already determined it: it is kept, shown as redundant (not\nwhen `if_redundant` is `refuse`, which refuses the call instead). Absent otherwise.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "constraint",
+    "sketch"
+  ],
+  "title": "ConstraintResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+a, b: two circles/arcs, or a circle/arc and a sketch point (including origin), in either order; the point and the curve's centre become coincident; any of them may be a model edge {edge: [x,y,z], body?} or vertex {vertex: [x,y,z], body?}, projected into the sketch first (reported in created)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "c_concentric",
+  "id": "sketch.constraint.concentric",
+  "label": "Concentric",
+  "panel": "CONSTRAINTS",
+  "params": "a, b: two circles/arcs, or a circle/arc and a sketch point (including origin), in either order; the point and the curve's centre become coincident; any of them may be a model edge {edge: [x,y,z], body?} or vertex {vertex: [x,y,z], body?}, projected into the sketch first (reported in created)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.54.1 (current) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/sketch.constraint.concentric.md) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/sketch.constraint.concentric.md) | unchanged | output: modified |
+| [0.50.0](../../0.50.0/commands/sketch.constraint.concentric.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.constraint.concentric.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.constraint.concentric.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.constraint.concentric.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.constraint.concentric.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.constraint.concentric.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

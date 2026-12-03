@@ -944,6 +944,7 @@ path; format?: stl|stla|obj|step|3mf|3mf-tagged|glb|usd|3dm|urdf|mjcf|sdf|json, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/file.export.md) | metadata changed | input: modified, output: modified |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/file.export.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/file.export.md) | metadata changed | input: modified, output: modified |

@@ -237,6 +237,7 @@ name?; study? (edit an existing one); steps? (timeline length, default 100); key
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/motion.study.md) | metadata changed | input: modified, output: modified |
 | 0.53.0 (current) | metadata changed | input: modified |
 | [0.52.0](../../0.52.0/commands/motion.study.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/motion.study.md) | unchanged | unchanged |

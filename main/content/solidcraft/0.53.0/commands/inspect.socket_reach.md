@@ -403,6 +403,7 @@ edge: [x,y,z] (a point on a circular edge: a hole's rim, a bolt head's or a nut'
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/inspect.socket_reach.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/inspect.socket_reach.md) | added | not compared |
 

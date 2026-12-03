@@ -122,6 +122,7 @@ balloon: its id → {balloon}. The part it numbered keeps its row in the parts l
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/drawing.balloon.delete.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.balloon.delete.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.balloon.delete.md) | added | not compared |

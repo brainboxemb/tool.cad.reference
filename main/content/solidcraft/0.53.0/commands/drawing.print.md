@@ -1196,6 +1196,7 @@ path: a .pdf file → as drawing.export's for a pdf. The whole drawing as one ve
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/drawing.print.md) | unchanged | output: modified |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.print.md) | metadata changed | output: modified |
 | [0.50.0](../../0.50.0/commands/drawing.print.md) | unchanged | output: modified |

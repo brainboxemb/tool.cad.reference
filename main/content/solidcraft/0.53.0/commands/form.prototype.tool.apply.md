@@ -337,6 +337,7 @@ Native parameter summary:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/form.prototype.tool.apply.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/form.prototype.tool.apply.md) | added | not compared |
 

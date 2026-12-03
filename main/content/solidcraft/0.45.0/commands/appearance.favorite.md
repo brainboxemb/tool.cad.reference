@@ -46,6 +46,7 @@ look: appearance.assign look; favorite: bool → validated look and preference r
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/appearance.favorite.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/appearance.favorite.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/appearance.favorite.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/appearance.favorite.md) | unchanged | unchanged |

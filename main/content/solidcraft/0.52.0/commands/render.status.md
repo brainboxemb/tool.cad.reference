@@ -617,6 +617,7 @@ job?: {session, serial, generation}. Non-blocking progress, errors and captured 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/render.status.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.status.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.status.md) | unchanged | unchanged |

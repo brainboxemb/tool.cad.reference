@@ -591,6 +591,7 @@ path_sketch: sketch; path: [curve ids in order]; path_body?: body name; path_edg
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/solid.pipe.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.pipe.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.pipe.md) | unchanged | unchanged |

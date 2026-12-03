@@ -1,0 +1,165 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "view",
+  "referenceKind": "command",
+  "referenceVersion": "0.54.1",
+  "title": "view.rename",
+  "type": "reference",
+  "url": "/solidcraft/0.54.1/commands/view.rename.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.54.1/commands/view.rename.json) · [Exact engine.describe JSON](../../../../solidcraft/0.54.1/describe/view.rename.json)
+
+## Input JSON Schema
+
+Rename a named view. One undo step.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name, 1 to 128 characters once surrounding spaces are cut; no other view may have it. |  |
+| ` view ` | [` ViewKey `](#input-json-schema-type-viewkey) | Yes | The view to rename, by name. |  |
+
+
+### Referenced types
+
+#### Input JSON Schema type NewName
+
+` string `
+
+Text of 1 to 128 characters once surrounding spaces are cut.
+
+
+#### Input JSON Schema type ViewKey
+
+` string `
+
+A named view's name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "NewName": {
+      "description": "Text of 1 to 128 characters once surrounding spaces are cut.",
+      "type": "string"
+    },
+    "ViewKey": {
+      "description": "A named view's name.",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Rename a named view. One undo step.",
+  "properties": {
+    "name": {
+      "$ref": "#/$defs/NewName",
+      "description": "The new name, 1 to 128 characters once surrounding spaces are cut; no other view may\nhave it."
+    },
+    "view": {
+      "$ref": "#/$defs/ViewKey",
+      "description": "The view to rename, by name."
+    }
+  },
+  "required": [
+    "view",
+    "name"
+  ],
+  "title": "ViewRenameParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`view.rename\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` view ` | ` string ` | Yes | The view's name now, without surrounding spaces. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `view.rename` returns.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "view": {
+      "description": "The view's name now, without surrounding spaces.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "view"
+  ],
+  "title": "ViewRenamed",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+view: name, name
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "rename",
+  "id": "view.rename",
+  "label": "Rename Named View",
+  "panel": "",
+  "params": "view: name, name",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.54.1 (current) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/view.rename.md) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/view.rename.md) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/view.rename.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/view.rename.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/view.rename.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/view.rename.md) | unchanged | input: modified |
+| [0.43.0](../../0.43.0/commands/view.rename.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/view.rename.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

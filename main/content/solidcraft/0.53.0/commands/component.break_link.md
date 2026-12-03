@@ -277,6 +277,7 @@ component: id or name of a linked component — its design's history comes in an
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/component.break_link.md) | unchanged | unchanged |
 | 0.53.0 (current) | metadata changed | input: modified, output: modified |
 | [0.52.0](../../0.52.0/commands/component.break_link.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/component.break_link.md) | metadata changed | unchanged |

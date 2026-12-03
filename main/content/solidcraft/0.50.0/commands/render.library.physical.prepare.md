@@ -346,6 +346,7 @@ id: named built-in physical profile, name: proposed new material label, acknowle
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/render.library.physical.prepare.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.library.physical.prepare.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.library.physical.prepare.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

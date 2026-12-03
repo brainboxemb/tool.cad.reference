@@ -1217,6 +1217,7 @@ first, second, first_size, second_size, expected_revision?: conserve adjacent do
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/panel.resize_pair.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/panel.resize_pair.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/panel.resize_pair.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

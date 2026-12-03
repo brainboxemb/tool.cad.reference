@@ -144,6 +144,7 @@ angle_deg?: 1…179 (default 30), body?: solid body name (default: every shown s
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/select.sharp_edges.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/select.sharp_edges.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/select.sharp_edges.md) | unchanged | unchanged |

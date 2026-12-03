@@ -385,6 +385,7 @@ balloon: its id, one that reads lost or ambiguous; pick: {edge}, the edge it poi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/drawing.balloon.repair.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.balloon.repair.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.balloon.repair.md) | unchanged | unchanged |

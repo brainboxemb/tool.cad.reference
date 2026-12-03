@@ -115,6 +115,7 @@ index: integer 0..7, oldest first; must be retained. Selects a completed result 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/render.result.select.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.result.select.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.result.select.md) | unchanged | unchanged |

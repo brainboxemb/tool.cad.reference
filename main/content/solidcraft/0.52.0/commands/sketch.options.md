@@ -430,6 +430,7 @@ sketch?: id|name (default active); any of show_profile, show_points, show_dimens
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.options.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.options.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.options.md) | metadata changed | input: modified, output: modified |

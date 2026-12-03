@@ -296,6 +296,7 @@ features?: [id|name], joints?: [id|name], groups?: [ids], group?: id (omit or nu
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/timeline.move_to_group.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/timeline.move_to_group.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/timeline.move_to_group.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/timeline.move_to_group.md) | unchanged | unchanged |

@@ -379,6 +379,7 @@ faces: active logical IDs; counts?: [U,V], powers of two 1..16. Shape-preserving
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/form.prototype.refine.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/form.prototype.refine.md) | added | not compared |
 

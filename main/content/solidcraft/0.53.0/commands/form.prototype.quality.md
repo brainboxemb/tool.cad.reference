@@ -353,6 +353,7 @@ levels: 0..4; changes preview refinement without changing the cage.
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/form.prototype.quality.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/form.prototype.quality.md) | added | not compared |
 

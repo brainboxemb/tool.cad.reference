@@ -268,6 +268,7 @@ No parameters. Authoritative product-scene metadata, without modelling overlays 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/render.scene.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.scene.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.scene.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.scene.md) | unchanged | unchanged |

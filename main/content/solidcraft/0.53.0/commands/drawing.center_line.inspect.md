@@ -315,6 +315,7 @@ line: id → saved record and current endpoints or reference status, with a warn
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/drawing.center_line.inspect.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.center_line.inspect.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.center_line.inspect.md) | added | not compared |

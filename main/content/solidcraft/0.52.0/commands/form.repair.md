@@ -114,6 +114,7 @@ feature: saved associated Form id. Explicitly open structurally valid retained s
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/form.repair.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/form.repair.md) | unchanged | unchanged |
 | 0.52.0 (current) | added | not compared |
 

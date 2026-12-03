@@ -197,6 +197,7 @@ body: its name; point?: [x, y, z] on a flat face of it, in mm (omit to clear) â†
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/body.print_face.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/body.print_face.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/body.print_face.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/body.print_face.md) | unchanged | unchanged |

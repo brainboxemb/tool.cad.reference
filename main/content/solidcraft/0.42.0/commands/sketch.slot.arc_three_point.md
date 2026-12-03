@@ -281,6 +281,7 @@ start, through, end: points on the centre arc, width; returns centre_arc and mid
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.slot.arc_three_point.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.slot.arc_three_point.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.slot.arc_three_point.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.slot.arc_three_point.md) | unchanged | unchanged |

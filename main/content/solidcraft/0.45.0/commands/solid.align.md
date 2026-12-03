@@ -1381,6 +1381,7 @@ bodies: [names]; from: [x,y,z] | "origin" | {snap: vertex|edge_mid|face_center|c
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/solid.align.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/solid.align.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.align.md) | unchanged | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.align.md) | unchanged | unchanged |

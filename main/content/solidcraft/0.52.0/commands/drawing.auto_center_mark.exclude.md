@@ -354,6 +354,7 @@ view: id; edge: model edge pick with optional occurrence path. Refused on a view
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/drawing.auto_center_mark.exclude.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.auto_center_mark.exclude.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/drawing.auto_center_mark.exclude.md) | added | not compared |

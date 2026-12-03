@@ -239,6 +239,7 @@ joint; index?: value index (default 0); effort?: N or N m; velocity?: m/s or rad
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/joint.dynamics.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/joint.dynamics.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/joint.dynamics.md) | unchanged | unchanged |

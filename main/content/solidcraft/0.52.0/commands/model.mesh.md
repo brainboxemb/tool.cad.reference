@@ -172,6 +172,7 @@ body, tolerance?: finite positive chord tolerance in mm (default 0.05); evaluate
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/model.mesh.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/model.mesh.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/model.mesh.md) | unchanged | unchanged |

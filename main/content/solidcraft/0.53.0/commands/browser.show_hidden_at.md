@@ -150,6 +150,7 @@ origin: [x, y, z] mm, direction: [x, y, z] (a ray in world space; the app casts 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/browser.show_hidden_at.md) | unchanged | unchanged |
 | 0.53.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

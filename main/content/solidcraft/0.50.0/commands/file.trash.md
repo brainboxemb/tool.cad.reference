@@ -129,6 +129,7 @@ path; refuses the current design or its linked files; system Trash only, never p
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/file.trash.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/file.trash.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/file.trash.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

@@ -613,6 +613,7 @@ a, b: {body, point} (two bodies, in either order, a point [x,y,z] mm on each fac
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/surface.chamfer.md) | unchanged | unchanged |
 | 0.53.0 (current) | metadata changed | input: modified |
 | [0.52.0](../../0.52.0/commands/surface.chamfer.md) | added | not compared |
 

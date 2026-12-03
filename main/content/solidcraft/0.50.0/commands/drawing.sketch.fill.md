@@ -399,6 +399,7 @@ sketch: exact sheet-sketch id; boundary: complete canonical outer and holes curv
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/drawing.sketch.fill.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.sketch.fill.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.sketch.fill.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

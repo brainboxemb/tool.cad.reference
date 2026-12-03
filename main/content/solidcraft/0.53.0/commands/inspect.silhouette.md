@@ -359,6 +359,7 @@ view?: front|back|left|right|top|bottom|iso (default front); or camera?: {target
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/inspect.silhouette.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/inspect.silhouette.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/inspect.silhouette.md) | unchanged | unchanged |

@@ -441,6 +441,7 @@ body? (default: the last sheet body) — all bends; fixed?: [x,y,z] on the flat 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sheet.unfold.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sheet.unfold.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sheet.unfold.md) | unchanged | unchanged |

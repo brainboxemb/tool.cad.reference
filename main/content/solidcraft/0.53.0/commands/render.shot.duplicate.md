@@ -195,6 +195,7 @@ name, new_name, expected_revision:u64. Copies exact saved setup and resource ref
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/render.shot.duplicate.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.shot.duplicate.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.shot.duplicate.md) | unchanged | unchanged |

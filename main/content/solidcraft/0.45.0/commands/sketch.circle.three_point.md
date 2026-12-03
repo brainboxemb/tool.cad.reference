@@ -507,6 +507,7 @@ p0, p1, p2: [x,y] or point ref (a referenced point stays on the circle); constru
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.circle.three_point.md) | metadata changed | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.circle.three_point.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.circle.three_point.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.circle.three_point.md) | unchanged | unchanged |

@@ -1810,6 +1810,7 @@ path: plugin .zip, approval?: exact hash from a reviewed dry run (mismatch refus
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/plugin.install.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/plugin.install.md) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/plugin.install.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/plugin.install.md) | unchanged | output: modified |

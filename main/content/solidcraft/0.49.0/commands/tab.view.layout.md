@@ -564,6 +564,7 @@ layout: single|side_by_side|stacked|large_and_two|grid; window?: id (default: la
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/tab.view.layout.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/tab.view.layout.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.view.layout.md) | unchanged | output: modified |
 | [0.50.0](../../0.50.0/commands/tab.view.layout.md) | unchanged | unchanged |

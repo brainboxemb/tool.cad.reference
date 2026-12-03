@@ -297,6 +297,7 @@ text?: what the names hold, ignoring case (with * for any text or ? for any one 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/browser.find.md) | metadata changed | input: modified, output: modified |
 | [0.53.0](../../0.53.0/commands/browser.find.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/browser.find.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/browser.find.md) | unchanged | unchanged |

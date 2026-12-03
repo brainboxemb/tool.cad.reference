@@ -102,6 +102,7 @@ position: finite number, clamped to 0.05..0.95. Transient comparison divider req
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/render.compare.divider.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.compare.divider.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.compare.divider.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.compare.divider.md) | unchanged | unchanged |

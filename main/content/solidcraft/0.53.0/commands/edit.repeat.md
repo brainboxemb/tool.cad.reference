@@ -85,6 +85,7 @@ Starts the last tool or dialog started in the app again, with its defaults (a to
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/edit.repeat.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/edit.repeat.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/edit.repeat.md) | unchanged | unchanged |

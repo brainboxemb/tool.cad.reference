@@ -109,6 +109,7 @@ paused: bool → {paused}; pause or resume this document's live Render preview; 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/view.render_live.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/view.render_live.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/view.render_live.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

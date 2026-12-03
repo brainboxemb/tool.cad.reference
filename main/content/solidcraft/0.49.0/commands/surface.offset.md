@@ -510,6 +510,7 @@ faces: [[x,y,z]] (points on the faces); body?; distance: expr (signed, along the
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/surface.offset.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/surface.offset.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/surface.offset.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/surface.offset.md) | metadata changed | input: modified |

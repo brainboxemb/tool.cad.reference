@@ -440,6 +440,7 @@ a, b: joints that turn (revolute), b driven by a; ra, rb: the gears' pitch radii
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/joint.gear.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/joint.gear.md) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/joint.gear.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/joint.gear.md) | unchanged | unchanged |

@@ -394,6 +394,7 @@ a, b: lines or circles/arcs; or curves: [2 to 200 lines or circles/arcs], each m
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.constraint.equal.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.constraint.equal.md) | metadata changed | input: modified |
 | [0.52.0](../../0.52.0/commands/sketch.constraint.equal.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.constraint.equal.md) | unchanged | unchanged |

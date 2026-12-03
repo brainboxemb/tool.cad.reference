@@ -442,6 +442,7 @@ text: string (\n breaks lines), or text_expression: the words built from text pa
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.text.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.text.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.text.md) | metadata changed | input: modified, output: modified |
 | [0.50.0](../../0.50.0/commands/sketch.text.md) | unchanged | unchanged |

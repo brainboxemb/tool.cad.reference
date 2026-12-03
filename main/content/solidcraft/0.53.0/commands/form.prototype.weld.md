@@ -442,6 +442,7 @@ other: {kind:draft,part} or {kind:feature,feature}; first_edge,second_edge. Iden
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/form.prototype.weld.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/form.prototype.weld.md) | added | not compared |
 

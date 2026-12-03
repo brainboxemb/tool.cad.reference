@@ -1209,6 +1209,7 @@ bodies: [names]; translate?: [x,y,z] (length exprs or numbers, applied after rot
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/solid.move.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/solid.move.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/solid.move.md) | metadata changed | input: modified |
 | [0.50.0](../../0.50.0/commands/solid.move.md) | unchanged | unchanged |

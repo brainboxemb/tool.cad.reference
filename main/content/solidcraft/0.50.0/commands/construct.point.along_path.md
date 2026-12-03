@@ -849,6 +849,7 @@ path: edge or sketch curve ref; t: expr, 0…1 along it (default 0.5); name?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/construct.point.along_path.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/construct.point.along_path.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/construct.point.along_path.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

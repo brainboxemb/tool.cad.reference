@@ -368,6 +368,7 @@ center, radius (to vertices), sides, angle?: deg; connect?: bool (default true: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.polygon.inscribed.md) | metadata changed | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.polygon.inscribed.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.polygon.inscribed.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |

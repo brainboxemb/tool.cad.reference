@@ -178,6 +178,7 @@ No parameters. Returns {schema_version: 1, default_backend: builtin, backends: [
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/render.backends.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.backends.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.backends.md) | unchanged | unchanged |

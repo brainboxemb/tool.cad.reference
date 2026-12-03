@@ -624,6 +624,7 @@ job?: {session, serial, generation}, default the active render.batch job. Reques
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/render.cancel.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.cancel.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/render.cancel.md) | unchanged | unchanged |

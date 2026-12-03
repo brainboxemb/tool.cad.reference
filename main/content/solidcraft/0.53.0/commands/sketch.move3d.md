@@ -317,6 +317,7 @@ wire: drawn 3D curve or point id, index?: fit point, or control point of a contr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.move3d.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.move3d.md) | unchanged | unchanged |
 | [0.50.0](../../0.50.0/commands/sketch.move3d.md) | unchanged | unchanged |

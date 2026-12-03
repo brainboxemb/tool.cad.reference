@@ -297,6 +297,7 @@ curves: [{sketch, curve}…] (curves of other sketches), face: [x,y,z] point on 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.54.1](../../0.54.1/commands/sketch.project_to_surface.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.project_to_surface.md) | metadata changed | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.project_to_surface.md) | unchanged | unchanged |
 | 0.50.0 (current) | unchanged | unchanged |
