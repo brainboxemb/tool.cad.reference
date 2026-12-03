@@ -1,0 +1,37 @@
+[
+  {
+    "brief": false,
+    "command": "flex.hang_cancel",
+    "path": "Hanging cables",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Ends the hanging session and puts the item back as it was; the design does not change. Result: cancelled (whether an item hung). model_reference {\"section\": \"Hanging cables (mitcad#1713)\"}. Its reference: model_reference {\"command\": \"flex.hang_cancel\"}.",
+      "examples": [
+        {
+          "cmd": "flex.hang_cancel"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "flex.hang_cancel"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "flex.hang_cancel",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Hanging cables",
+    "sections": [],
+    "text": "Hanging cables\n\n| Command | Fields | Result |\n|---|---|---|\n| `flex.hang_cancel` | | `cancelled`: whether an item hung; the design is not changed |\n\n## Hanging cables\n\n- **The session.** Runtime state of the document, as a preview is: the\n  design does not change until the lock, and any change of it (an edit,\n  an undo, another item let hang) ends the session, but `gravity.set`:\n  with a new direction the item goes on hanging, awake, its gravity the\n  new one and its obstacles the bodies as they are after the change\n  (`Document::hang_follow_gravity`), so that a panel can turn gravity\n  while the item hangs; `gravity.clear` lets it go. No simulation ever\n  runs in a recompute. `flex.hang_step`, `flex.hang_set` and\n  `flex.hang_cancel` change only the session: they run without a design\n  change's work (no policy, failures or warnings before and after, no\n  comments' places, no `recomputed` or `error` in their answers), so that\n  a step can run many times a second.\n",
+    "truncated": false
+  }
+]

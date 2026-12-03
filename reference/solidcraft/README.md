@@ -11,6 +11,8 @@ Imported byte-for-byte from [Forge main at 11d876a](https://github.com/brainboxe
 | [0.49.0](versions/0.49.0/SOURCE.md) | Complete registry + full describe |
 | [0.50.0](versions/0.50.0/SOURCE.md) | Complete registry + full describe |
 | [0.52.0](versions/0.52.0/SOURCE.md) | Complete registry + full describe |
+| [0.53.0](versions/0.53.0/SOURCE.md) | Complete registry + full describe |
+| [0.54.1](versions/0.54.1/SOURCE.md) | Complete registry + full describe |
 
 The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. Registry diffs use exact JSON registry fields; the historic 0.42.0 Markdown is never used as a registry. The 0.42.0 canonical capture has its own SOURCE.md. Describe snapshots are retained separately and automatically compared across adjacent fully captured versions.
 
@@ -31,7 +33,13 @@ Both missing registries were captured and independently re-read for equality in 
 | 0.49.0 | 886 | 821 | 819 |
 | 0.50.0 | 930 | 864 | 862 |
 | 0.52.0 | 994 | 929 | 927 |
+| 0.53.0 | 1012 | 947 | 945 |
+| 0.54.1 | 1028 | 963 | 961 |
 
 0.52.0 was captured from released runtime v0.3.9 with two matching native reads; see [registry provenance](versions/0.52.0/SOURCE.md), [describe provenance](versions/0.52.0/DESCRIBE_SOURCE.json) and [capture run 46390623687](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46390623687). Reproduce into a fresh output directory using the [candidate procedure](../../docs/capture.md) with `--backend solidcraft --version 0.52.0 --runtime-release v0.3.9 --upstream-commit 4ae1032cb75d15c45d07621107834ada04294aa7`.
+
+0.53.0 was captured from released runtime v0.3.10 with independently matching native reads; see [registry provenance](versions/0.53.0/SOURCE.md), [describe provenance](versions/0.53.0/DESCRIBE_SOURCE.json) and [capture run 46869431852](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46869431852). Reproduce into a fresh output directory using the [candidate procedure](../../docs/capture.md) with `--backend solidcraft --version 0.53.0 --runtime-release v0.3.10 --upstream-commit 3e72c48cab23928618506027d7832d0477d56b56`. The capture qualifies native API metadata, not geometry behavior; the [Slot-family finding](https://github.com/brainboxemb/lib.py.solidcraft.forge/issues/1038) remains separate.
+
+0.54.1 was captured from released runtime v0.3.11 with independently matching native reads; see [registry provenance](versions/0.54.1/SOURCE.md), [describe provenance](versions/0.54.1/DESCRIBE_SOURCE.json) and [capture run 47076236074](https://github.com/brainboxemb/tool.cad.reference/actions/runs/47076236074). Reproduce into a fresh output directory using the [candidate procedure](../../docs/capture.md) with `--backend solidcraft --version 0.54.1 --runtime-release v0.3.11 --upstream-commit c8cf30aafdb524964e11f46a48bc2ccd4009da0f`. The registry adds 16 command IDs, removes none and changes 63 existing records relative to 0.53.0. These metadata differences do not establish geometry compatibility or performance.
 
 Generated schema differences are available as schema-changes-from-<version>.json and .md in the build branch and as readable version-page sections. Exact metadata changes (including documentation changes) are not a breaking-change classification.

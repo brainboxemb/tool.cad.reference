@@ -23,7 +23,7 @@
       <a class="reference-category" href="{{ $catalog }}">All entries</a>
       {{ range index $entry.categories $version }}
         {{ $href := printf "%s#category-%s" $catalog .name }}
-        {{ if eq $backend "solidcraft" }}{{ $href = printf "%s?namespace=%s#commands" $catalog (.name | urlquery) }}{{ end }}
+        {{ if eq $backend "solidcraft" }}{{ $href = printf "%s?namespace=%s#commands" $catalog (.name | urlquery) }}{{ else }}{{ $href = printf "%s?namespace=%s#category-%s" $catalog (.name | urlquery) .name }}{{ end }}
         <a class="reference-category" href="{{ $href }}"{{ if eq .name $category }} aria-current="true"{{ end }}><span>{{ .name }}</span><small>{{ .count }}</small></a>
       {{ end }}
       {{ if and (eq $backend "mitcad") (eq $category "commands") }}

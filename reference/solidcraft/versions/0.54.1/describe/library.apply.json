@@ -1,0 +1,224 @@
+[
+  {
+    "id": "library.apply",
+    "input": {
+      "$defs": {
+        "LibraryFace": {
+          "additionalProperties": false,
+          "description": "A face, by its body and a point on it.",
+          "properties": {
+            "body": {
+              "description": "The body's name.",
+              "type": "string"
+            },
+            "point": {
+              "description": "A point on the face.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "body",
+            "point"
+          ],
+          "type": "object"
+        },
+        "LibraryTargets": {
+          "additionalProperties": false,
+          "description": "What a library entry is copied onto: at most 1024 targets in all.",
+          "properties": {
+            "bodies": {
+              "default": [],
+              "description": "Bodies, by name.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "components": {
+              "default": [],
+              "description": "Components, by name.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "faces": {
+              "default": [],
+              "description": "Faces, each by its body and a point on it (each coordinate finite and under 1e9 in size).",
+              "items": {
+                "$ref": "#/$defs/LibraryFace"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Copy one library entry, at an exact revision, into this design in one undo step: an\nappearance onto bodies, faces or components, or a physical material (assigned to bodies).",
+      "properties": {
+        "entry": {
+          "description": "The entry's qualified id, as `library.inspect` lists it (at most 129 bytes).",
+          "type": "string"
+        },
+        "name": {
+          "description": "For a physical material: the name to give it in this design (1 to 128 bytes). Default:\nthe entry's name. A material of that name already in the design is reused if it is the\nsame, and refused if it differs. An appearance entry refuses it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "description": "The library file.",
+          "type": "string"
+        },
+        "revision": {
+          "description": "The entry's revision, as `library.inspect` lists it: the SHA-256 of its content, 64 hex\ndigits. An entry whose content has changed since is refused.",
+          "type": "string"
+        },
+        "targets": {
+          "$ref": "#/$defs/LibraryTargets",
+          "default": {
+            "bodies": [],
+            "components": [],
+            "faces": []
+          },
+          "description": "What to copy it onto. An appearance needs at least one target; a physical material takes\nbodies only, and with none it is only added to the design."
+        }
+      },
+      "required": [
+        "path",
+        "entry",
+        "revision"
+      ],
+      "title": "LibraryApplyParams",
+      "type": "object"
+    },
+    "label": "Apply Local Library Entry",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `library.apply` returns.",
+      "properties": {
+        "copied": {
+          "description": "Always true: the entry's values were copied into the design, which keeps no link to the\nfile.",
+          "type": "boolean"
+        },
+        "entry": {
+          "description": "The entry copied.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "description": "An appearance: what appearance.assign assigned it to, and the look.",
+              "properties": {
+                "appearance": {
+                  "description": "The look assigned: name, colour (`#rrggbb`), opacity and pbr when it has one.",
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "bodies": {
+                  "description": "The bodies.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "components": {
+                  "description": "The components.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "faces": {
+                  "description": "The faces, each by its body and the point given.",
+                  "items": {
+                    "properties": {
+                      "body": {
+                        "type": "string"
+                      },
+                      "point": {
+                        "items": {
+                          "type": "number"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "bodies",
+                "faces",
+                "components",
+                "appearance"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "A physical material: its name in this design, whether one already there was reused, and the bodies it was assigned to.",
+              "properties": {
+                "bodies": {
+                  "description": "The bodies.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "material": {
+                  "type": "string"
+                },
+                "reused": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "material",
+                "reused",
+                "bodies"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "What was done with it."
+        },
+        "revision": {
+          "description": "Its revision.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entry",
+        "revision",
+        "copied",
+        "result"
+      ],
+      "title": "LibraryApplied",
+      "type": "object"
+    },
+    "params": "path, entry: qualified ID, revision: exact content SHA-256; targets?: {bodies?, faces?: [{body,point}], components?}; name?: physical material name on import. Copies values in one undo step; material conflicts are explicit"
+  }
+]

@@ -261,7 +261,7 @@ def _mitcad_command_group(pages):
 def _mitcad_catalog_row(category, key, value, gap):
     entry = link(key, f"{category}/{key}.md")
     if gap:
-        return entry, "Lookup gap", "Native reference lookup returned an error."
+        return entry, "Native lookup gap", "Native reference lookup returned an error."
     if category == "tools":
         schema = value.get("inputSchema")
         description = value.get("description", "")

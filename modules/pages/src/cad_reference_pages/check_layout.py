@@ -15,6 +15,61 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_classic_scrollbar_alignment(browser, base, out):
+    """Use visible, classic scrollbars, unlike the default headless browser."""
+    results = []
+    context = browser.new_context(device_scale_factor=1, color_scheme="light")
+    page = context.new_page()
+    try:
+        for width in (1440, 1100):
+            for lane in ("", "dev/"):
+                page.set_viewport_size({"width": width, "height": 960})
+                page.goto(base + lane, wait_until="networkidle")
+                page.add_style_tag(content="html::-webkit-scrollbar { width: 16px; }")
+                page.evaluate("document.fonts.ready")
+                height = max(1200, page.evaluate("document.documentElement.scrollHeight") + 80)
+                page.set_viewport_size({"width": width, "height": height})
+                landing = None
+                for route in ("", "solidcraft/", "mitcad/", "solidcraft/0.53.0/"):
+                    if route:
+                        response = page.goto(base + lane + route, wait_until="networkidle")
+                        assert response and response.ok, lane + route
+                        page.add_style_tag(content="html::-webkit-scrollbar { width: 16px; }")
+                    page.locator(".reference-body").wait_for()
+                    page.evaluate("document.fonts.ready")
+                    metrics = page.evaluate("""() => {
+                        const root = document.documentElement;
+                        const rect = selector => {
+                            const r = document.querySelector(selector).getBoundingClientRect();
+                            return {left:r.left, right:r.right, width:r.width};
+                        };
+                        return {viewport:innerWidth, clientWidth:root.clientWidth,
+                                clientHeight:root.clientHeight, scrollHeight:root.scrollHeight,
+                                header:rect('.hextra-max-navbar-width'),
+                                shell:rect('.reference-shell'), body:rect('.reference-body')};
+                    }""")
+                    label = f"{lane or 'stable/'}{route}"
+                    if not route:
+                        landing = metrics
+                        assert metrics["scrollHeight"] <= metrics["clientHeight"], (width, label, metrics)
+                    if route == "solidcraft/0.53.0/":
+                        assert metrics["scrollHeight"] > metrics["clientHeight"], (width, label, metrics)
+                        assert metrics["viewport"] - metrics["clientWidth"] >= 16, (width, label, metrics)
+                    for edge in ("left", "right"):
+                        assert abs(metrics["header"][edge] - metrics["shell"][edge]) <= 1, (width, label, metrics)
+                        assert abs(metrics["shell"][edge] - landing["shell"][edge]) <= 1, (width, label, metrics)
+                    assert abs(metrics["shell"]["left"] + metrics["shell"]["right"] - width) <= 1, (width, label, metrics)
+                    if route != "solidcraft/0.53.0/":
+                        assert abs(metrics["body"]["left"] - landing["body"]["left"]) <= 1, (width, label, metrics)
+                    results.append({"page": lane + route, "size": width, **metrics})
+                    page.screenshot(path=str(out / f"classic-{width}-{label.strip('/').replace('/', '-')}.png"),
+                                    animations="disabled")
+    finally:
+        context.close()
+    (out / "classic-scrollbar-results.json").write_text(json.dumps(results, indent=2) + "\n")
+    print("Classic scrollbar alignment:", json.dumps(results))
+
+
 def verify(site, out):
     out.mkdir(parents=True, exist_ok=True)
     results = []
@@ -29,6 +84,7 @@ def verify(site, out):
                 for size, width, height in (("desktop", 1440, 960), ("mobile", 390, 844)):
                     context = browser.new_context(viewport={"width":width,"height":height}, device_scale_factor=1, color_scheme="light")
                     page = context.new_page()
+                    landing_edges = {}
                     def visit(route, label):
                         response = page.goto(base + route, wait_until="networkidle")
                         assert response and response.ok, route
@@ -36,7 +92,22 @@ def verify(site, out):
                         page.evaluate("document.fonts.ready")
                         metrics = page.evaluate("({viewport:innerWidth, content:document.documentElement.scrollWidth})")
                         assert metrics["content"] <= metrics["viewport"] + 2, (route, size, metrics)
-                        results.append({"page":route,"size":size,**metrics})
+                        edges = page.evaluate("""() => {
+                            const rect = selector => {
+                                const r = document.querySelector(selector).getBoundingClientRect();
+                                return {left:r.left, right:r.right, width:r.width};
+                            };
+                            return {header:rect('.hextra-max-navbar-width'),
+                                    shell:rect('.reference-shell'), body:rect('.reference-body')};
+                        }""")
+                        lane = "dev" if route.startswith("dev/") else "stable"
+                        if route in ("", "dev/"):
+                            landing_edges[lane] = edges["body"]
+                        for edge in ("left", "right"):
+                            assert abs(edges["header"][edge] - edges["shell"][edge]) <= 2, (route, size, edges)
+                            assert abs(edges["shell"][edge] - landing_edges[lane][edge]) <= 2, (route, size, edges)
+                        assert abs(edges["body"]["right"] - edges["shell"]["right"]) <= 2, (route, size, edges)
+                        results.append({"page":route,"size":size,**metrics,"edges":edges})
                         page.screenshot(path=str(out / f"{size}-{label}.png"), animations="disabled")
                     def check_palette(label):
                         # Test both theme states independently of the OS preference.
@@ -75,15 +146,15 @@ def verify(site, out):
                             lane_index = json.loads((site / lane / "index.json").read_text())
                             solid_versions = [entry for entry in lane_index["solidcraft"] if entry["registry"]]
                             assert rows.first.locator("td").nth(0).inner_text() == solid_versions[-1]["version"]
-                            if solid_versions[-1]["version"] == "0.52.0":
+                            if len(solid_versions) >= 2 and solid_versions[-1].get("describe"):
                                 latest = solid_versions[-1]
-                                assert latest["compared_to"] == "0.50.0"
-                                assert latest["schema_compared_to"] == "0.50.0"
+                                assert latest["compared_to"] == solid_versions[-2]["version"]
+                                assert latest["schema_compared_to"] == solid_versions[-2]["version"]
                                 assert rows.first.locator("td").nth(1).inner_text() == str(latest["describe"]["command_count"])
                                 for field in ("changes", "schema_changes"):
                                     delta = latest[field]
                                     assert f"+{delta['added']} / −{delta['removed']} / {delta['changed']} changed" in rows.first.inner_text()
-                                assert page.request.get(base + lane + "solidcraft/0.52.0/changes.html").ok
+                                assert page.request.get(base + lane + f"solidcraft/{latest['version']}/changes.html").ok
                             assert "Baseline" in rows.last.inner_text()
                             href = base + lane + "solidcraft/0.50.0/changes.html"
                             diff = historical.locator('a[href$="/0.50.0/changes.html"]').first
@@ -106,13 +177,13 @@ def verify(site, out):
                         assert "Baseline" in native.inner_text()
                         mitcad_versions = [entry for entry in lane_index["mitcad"] if entry["native_reference"]]
                         assert native_rows.first.locator("td").nth(0).inner_text() == mitcad_versions[-1]["version"]
-                        if mitcad_versions[-1]["version"] == "0.77.0":
+                        if len(mitcad_versions) >= 2:
                             latest = mitcad_versions[-1]
-                            assert latest["native_compared_to"] == "0.70.0"
+                            assert latest["native_compared_to"] == mitcad_versions[-2]["version"]
                             totals = {key: sum(delta[key] for delta in latest["native_changes"].values())
                                       for key in ("added", "removed", "changed")}
                             assert f"+{totals['added']} / −{totals['removed']} / {totals['changed']} changed" in native_rows.first.inner_text()
-                            assert page.request.get(base + lane + "mitcad/0.77.0/native-changes-from-0.70.0.json").ok
+                            assert page.request.get(base + lane + f"mitcad/{latest['version']}/native-changes-from-{latest['native_compared_to']}.json").ok
                         explanation = page.get_by_role("heading", name="Where does this information come from?")
                         assert explanation.count() == 1
                         assert page.locator('.reference-markdown a[href="https://github.com/mitcad/Mitcad/blob/main/docs/mcp.md"]').count() == 1
@@ -285,7 +356,7 @@ def verify(site, out):
                         check_structure_landing(target_link, f"nested-rules-{section}")
                         assert page.locator(target).evaluate("(e) => e.open")
                     for lane in ("", "dev/"):
-                        for version, command_count in (("0.70.0", 345), ("0.77.0", 378)):
+                        for version, command_count in (("0.70.0", 345), ("0.77.0", 378), ("0.79.0", 389)):
                             visit(lane + f"mitcad/{version}/?namespace=commands", f"{lane.replace('/', '')}-mitcad-{version}-commands")
                             assert page.locator("#namespace").input_value() == "commands"
                             assert page.locator(".command:visible").count() == command_count
@@ -313,7 +384,9 @@ def verify(site, out):
                     if size == "mobile":
                         page.locator(".reference-sidebar summary").click()
                     page.locator('.reference-sidebar a[href$="#category-features"]').click()
-                    page.wait_for_url("**/dev/mitcad/0.70.0/#category-features")
+                    page.wait_for_url("**/dev/mitcad/0.70.0/?namespace=features#category-features")
+                    assert page.locator("#namespace").input_value() == "features"
+                    assert page.locator(".command:visible").count() == 118
                     assert page.locator("#category-features").count() == 1
                     visit("dev/mitcad/0.70.0/features/box.html", "mitcad-feature")
                     assert page.locator(".native-markdown pre").count() >= 1
@@ -341,6 +414,8 @@ def verify(site, out):
                     page.screenshot(path=str(out / f"{size}-change-detail.png"), animations="disabled")
                     context.close()
                 browser.close()
+                with pw.chromium.launch(ignore_default_args=["--hide-scrollbars"]) as classic:
+                    check_classic_scrollbar_alignment(classic, base, out)
         finally:
             server.shutdown()
             server.server_close()

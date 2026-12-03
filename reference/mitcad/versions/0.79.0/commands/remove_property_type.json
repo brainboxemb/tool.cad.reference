@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "remove_property_type",
+    "path": "Properties",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Removes an own property type. Result: converted (how many properties keep their values under its base type). Its reference: model_reference {\"command\": \"remove_property_type\"}.",
+      "examples": [
+        {
+          "cmd": "remove_property_type",
+          "name": "Finish"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "remove_property_type"
+        },
+        "name": {
+          "description": "The type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "name"
+      ],
+      "title": "remove_property_type",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Properties",
+    "sections": [],
+    "text": "Properties\n\n| Command | Fields | Result |\n|---|---|---|\n| `remove_property_type` | `name` | `converted`: how many properties keep their values under its base type |",
+    "truncated": false
+  }
+]
