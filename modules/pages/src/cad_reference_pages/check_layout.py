@@ -15,6 +15,61 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_classic_scrollbar_alignment(browser, base, out):
+    """Use visible, classic scrollbars, unlike the default headless browser."""
+    results = []
+    context = browser.new_context(device_scale_factor=1, color_scheme="light")
+    page = context.new_page()
+    try:
+        for width in (1440, 1100):
+            for lane in ("", "dev/"):
+                page.set_viewport_size({"width": width, "height": 960})
+                page.goto(base + lane, wait_until="networkidle")
+                page.add_style_tag(content="html::-webkit-scrollbar { width: 16px; }")
+                page.evaluate("document.fonts.ready")
+                height = max(1200, page.evaluate("document.documentElement.scrollHeight") + 80)
+                page.set_viewport_size({"width": width, "height": height})
+                landing = None
+                for route in ("", "solidcraft/", "mitcad/", "solidcraft/0.53.0/"):
+                    if route:
+                        response = page.goto(base + lane + route, wait_until="networkidle")
+                        assert response and response.ok, lane + route
+                        page.add_style_tag(content="html::-webkit-scrollbar { width: 16px; }")
+                    page.locator(".reference-body").wait_for()
+                    page.evaluate("document.fonts.ready")
+                    metrics = page.evaluate("""() => {
+                        const root = document.documentElement;
+                        const rect = selector => {
+                            const r = document.querySelector(selector).getBoundingClientRect();
+                            return {left:r.left, right:r.right, width:r.width};
+                        };
+                        return {viewport:innerWidth, clientWidth:root.clientWidth,
+                                clientHeight:root.clientHeight, scrollHeight:root.scrollHeight,
+                                header:rect('.hextra-max-navbar-width'),
+                                shell:rect('.reference-shell'), body:rect('.reference-body')};
+                    }""")
+                    label = f"{lane or 'stable/'}{route}"
+                    if not route:
+                        landing = metrics
+                        assert metrics["scrollHeight"] <= metrics["clientHeight"], (width, label, metrics)
+                    if route == "solidcraft/0.53.0/":
+                        assert metrics["scrollHeight"] > metrics["clientHeight"], (width, label, metrics)
+                        assert metrics["viewport"] - metrics["clientWidth"] >= 16, (width, label, metrics)
+                    for edge in ("left", "right"):
+                        assert abs(metrics["header"][edge] - metrics["shell"][edge]) <= 1, (width, label, metrics)
+                        assert abs(metrics["shell"][edge] - landing["shell"][edge]) <= 1, (width, label, metrics)
+                    assert abs(metrics["shell"]["left"] + metrics["shell"]["right"] - width) <= 1, (width, label, metrics)
+                    if route != "solidcraft/0.53.0/":
+                        assert abs(metrics["body"]["left"] - landing["body"]["left"]) <= 1, (width, label, metrics)
+                    results.append({"page": lane + route, "size": width, **metrics})
+                    page.screenshot(path=str(out / f"classic-{width}-{label.strip('/').replace('/', '-')}.png"),
+                                    animations="disabled")
+    finally:
+        context.close()
+    (out / "classic-scrollbar-results.json").write_text(json.dumps(results, indent=2) + "\n")
+    print("Classic scrollbar alignment:", json.dumps(results))
+
+
 def verify(site, out):
     out.mkdir(parents=True, exist_ok=True)
     results = []
@@ -339,6 +394,8 @@ def verify(site, out):
                     page.screenshot(path=str(out / f"{size}-change-detail.png"), animations="disabled")
                     context.close()
                 browser.close()
+                with pw.chromium.launch(ignore_default_args=["--hide-scrollbars"]) as classic:
+                    check_classic_scrollbar_alignment(classic, base, out)
         finally:
             server.shutdown()
             server.server_close()
