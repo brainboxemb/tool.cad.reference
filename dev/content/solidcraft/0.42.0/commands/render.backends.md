@@ -12,9 +12,21 @@
 
 Render Backends
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (1b1e940c)](https://github.com/tangency-labs/solidcraft/tree/1b1e940cc48e4d1d5d01971a4be20e2e55647066)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | No parameters. Returns \{schema\_version: 1, default\_backend: builtin, backends: \[\{id, label, availability, executors: \[\{id, availability, profiles, limits, scratch\}\]\}\]\}. Metadata only; does not start rendering or probe a GPU. See docs/render-backends.md |
 
 ## Output JSON Schema
 

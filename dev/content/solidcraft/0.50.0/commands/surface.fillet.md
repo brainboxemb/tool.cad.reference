@@ -12,9 +12,23 @@
 
 Surface Fillet
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (eeb366c2)](https://github.com/tangency-labs/solidcraft/tree/eeb366c2ff276987a15c043d63b9072b58274703)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | planned: a, b: \{body, point\} (two faces of separate bodies that meet or cross; the points pick the side the ball rolls on); |
+| 2 | radius: expr; |
+| 3 | trim?: both\|first\|none |
 
 ## Output JSON Schema
 

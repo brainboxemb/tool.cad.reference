@@ -12,9 +12,28 @@
 
 Surface Extrude
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (1b1e940c)](https://github.com/tangency-labs/solidcraft/tree/1b1e940cc48e4d1d5d01971a4be20e2e55647066)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | sketch?: id\|name; |
+| 2 | curves?: \[curve ids\] (open or closed chains of curves meeting end to end) and/or profiles? (their boundaries; the default when no curves are given); |
+| 3 | distance: expr; |
+| 4 | direction?: positive\|negative\|symmetric (symmetric: distance is the total, split evenly around the start plane, as solid.extrude); |
+| 5 | convention?: total\_distance\|legacy\_per\_side (as solid.extrude; default total\_distance; legacy\_per\_side: the distance on each side, as older symmetric surface extrudes keep); |
+| 6 | distance2?: expr; |
+| 7 | start\_offset?: expr; |
+| 8 | name?, body\_name? (a surface body: walls only, no caps) |
 
 ## Output JSON Schema
 

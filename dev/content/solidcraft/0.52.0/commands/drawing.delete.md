@@ -12,9 +12,21 @@
 
 Delete Drawing
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (4ae1032c)](https://github.com/tangency-labs/solidcraft/tree/4ae1032cb75d15c45d07621107834ada04294aa7)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | drawing: id → deleted: its id; closed when it was open (one undo step of the model) |
 
 ## Output JSON Schema
 

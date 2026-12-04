@@ -12,9 +12,22 @@
 
 Drawing Properties
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (4ae1032c)](https://github.com/tangency-labs/solidcraft/tree/4ae1032cb75d15c45d07621107834ada04294aa7)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | → metadata: the drawing's properties as saved (other tools' keys too); |
+| 2 | properties: project, part\_number, revision, author, organization, description, material, finish and license, each its text or null. The design properties' rules (document.metadata). |
 
 ## Output JSON Schema
 

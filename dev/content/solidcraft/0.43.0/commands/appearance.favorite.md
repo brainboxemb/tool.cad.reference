@@ -12,9 +12,22 @@
 
 Favorite Look
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (8ba46e9e)](https://github.com/tangency-labs/solidcraft/tree/8ba46e9e2181396a9b5903b98031399aef61cf26)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | look: appearance.assign look; |
+| 2 | favorite: bool → validated look and preference request; UI library preference only, no document change or dialogs. |
 
 ## Output JSON Schema
 

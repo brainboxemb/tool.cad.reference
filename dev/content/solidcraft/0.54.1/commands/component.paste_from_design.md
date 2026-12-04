@@ -12,9 +12,23 @@
 
 Paste from Another Design
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (c8cf30aa)](https://github.com/tangency-labs/solidcraft/tree/c8cf30aafdb524964e11f46a48bc2ccd4009da0f)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | component?: where it goes (default: the active one); |
+| 2 | component\_path?: its placement (default: the active one, else its only one); |
+| 3 | placement?: \`world\` (default) or \`origin\`, where copied components go: at the same world coordinates, or with the first one's origin on the target's origin, the others kept where they are from it (bodies always keep their world coordinates). Pastes what was copied in another design: its bodies as imported bodies (no history) in one Import feature, or its components as independent copies with their history, appearances, joints and motion (as \`component.paste\_new\`); the user parameters they use come along, renamed \`w\_2\` when taken. A component that uses what isn't in it (another body, sketch or parameter) is refused, saying what. Returns \`bodies\` and \`feature\`, or the pasted components' \`paths\` |
 
 ## Output JSON Schema
 

@@ -10,6 +10,10 @@
 
 [Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.create.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.create.json)
 
+**Typed schema status:** Input — Available; Output — Native null.
+
+[Recorded upstream source (e8ce12ef)](https://github.com/tangency-labs/solidcraft/tree/e8ce12ef78fe76281a04b7242a9ce059ff7d5067)
+
 ## Input JSON Schema
 
 Make a drawing of the design from a template, with ids of its own, and open it.

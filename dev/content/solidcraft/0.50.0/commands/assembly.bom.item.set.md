@@ -12,9 +12,24 @@
 
 Change Item Number
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (eeb366c2)](https://github.com/tangency-labs/solidcraft/tree/eeb366c2ff276987a15c043d63b9072b58274703)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | component?, levels?, group\_by?, group\_children?, show\_purchased\_contents?, show\_suppressed\_parts?: the view, as assembly.bom takes them; |
+| 2 | row: the row's item as the view shows it now ("3", or "1.2" under row 1); |
+| 3 | item?: 1 to 999999 (a number another row has is allowed: both are marked duplicate); |
+| 4 | locked?: true\|false (a renumber keeps a locked number). A view not numbered yet is numbered first, every row keeping the number it shows. One undo step → the view as assembly.bom gives it, with duplicates: \[item numbers used twice at the row's level\] |
 
 ## Output JSON Schema
 

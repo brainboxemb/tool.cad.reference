@@ -10,6 +10,10 @@
 
 [Registry JSON](../../../../solidcraft/0.54.1/commands/drawing.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.54.1/describe/drawing.set.json)
 
+**Typed schema status:** Input — Available; Output — Native null.
+
+[Recorded upstream source (c8cf30aa)](https://github.com/tangency-labs/solidcraft/tree/c8cf30aafdb524964e11f46a48bc2ccd4009da0f)
+
 ## Input JSON Schema
 
 Change the open drawing's own settings: one undo step.

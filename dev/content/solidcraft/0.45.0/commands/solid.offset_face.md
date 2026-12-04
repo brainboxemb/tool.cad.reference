@@ -12,9 +12,23 @@
 
 Offset Face
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (e8ce12ef)](https://github.com/tangency-labs/solidcraft/tree/e8ce12ef78fe76281a04b7242a9ce059ff7d5067)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | faces: \[\[x,y,z\] points on faces (planar or curved), or face names from model.faces\]; |
+| 2 | distance: expr (positive: outward); |
+| 3 | body? |
 
 ## Output JSON Schema
 

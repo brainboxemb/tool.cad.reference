@@ -12,9 +12,44 @@
 
 Hole
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (c8cf30aa)](https://github.com/tangency-labs/solidcraft/tree/c8cf30aafdb524964e11f46a48bc2ccd4009da0f)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | position: \[x,y,z\] on a face of a body (numbers, or length expressions the hole follows; a position on no face is refused: the hole starts at that face, its depths are measured from it, and material above it (a body over it, a taller wall beside it) is left standing) \| sketch + points: \[sketch point ids\] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) \| sketch alone (every sketch point: standalone points and circle centres); |
+| 2 | flip?: bool (sketch points: drill to the other side); |
+| 3 | single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there); |
+| 4 | direction?: \[x,y,z\], each a number or an expression with no unit ("-sin(t)") the hole follows as the parameters change (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in \`targets\`; one that leaves the face is mirrored into it; ignored with sketch points unless single); |
+| 5 | diameter \| thread (a tapped hole: any thread the thread service reads that has an internal side, drilled with the service's drill: the standard's table drill (ISO 2306 for ISO metric, UNC, UNF, G and Rp; the federal handbook H28's for classes 1B and 2B nearest 75% of thread for the Unified series; the Pg rule), else the thread's internal minor diameter to 0.001 mm, a taper thread's at its small end; a \`diameter\` given with it chooses another drill, one the thread takes as its standards give it: the drilled hole is the internal thread's minor diameter, so within the minor diameter limits of \`thread\_class\` where the class gives them (M8 in 6H: 6.647 to 6.912 mm, ISO 965-1), else from the thread's basic minor diameter to the service's drill (M8: 6.647 to 6.8 mm), a taper thread's from its drill to its minor diameter at the gauge plane) \| clearance: "M6" with fit?: close\|normal\|loose (ISO 273); |
+| 6 | head?: "ISO 4762" (socket head) \| "ISO 7380-1" (button head) \| "ISO 10642" (countersunk head) (with clearance: the recess the screw's head sits in. A cap screw's: a counterbore, so type defaults to counterbore; its diameter is the head's dk plus head\_gap each side, its depth the head's k plus head\_gap; a cb\_diameter or cb\_depth given keeps its value. A countersunk head's: a countersink, so type defaults to countersink; 90° unless cs\_angle is given, its diameter the head's dk plus head\_gap each side, so the head sits head\_gap below the face; a cs\_diameter given keeps its value); |
+| 7 | head\_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them); |
+| 8 | depth? (default through all; measured from the snapped entry face by default, not from \`position\`: the face it enters, or for a sketch point inside a body the sketch plane; with measure\_from: "position", from \`position\` itself along the hole's axis) \| to?: \[x,y,z\] (To Object: drill to that face or point); |
+| 9 | measure\_from?: "entry\_face" (default) \| "position" (where \`depth\`, \`cb\_depth\` start: the face the hole enters, or the explicit \`position\` along the axis, which may then lie above the face (the depths reach that much less far into the material) or inside the body (that much further), with \`direction\` given for a position off every face; a depth that would end at or above the entry face is refused; \`thread\_depth\` still counts from the wall's entry; with \`to\` the hole ends at the To Object and cb\_depth is still measured from position; among several bodies the entry is the nearest face the axis meets from the position; not with \`references\`); |
+| 10 | references?: \[\{edge: \[x,y,z\] on a straight edge of the face, distance: expr\}\] (at most two; the centre goes that far from each edge's line, in the face's plane, and follows the edges; with a numeric position only), or \[\{circle: \[x,y,z\] on a circle or arc edge, offset?: \[x,y\] lengths\}\] (the only reference: the centre goes on the circle's centre, put on the hole's face (the circle may lie at another height), moved X and Y square to its axis (X along world X projected, else world Y), and follows the edge); |
+| 11 | type?: simple\|drilled\|counterbore\|countersink; |
+| 12 | tip\_angle?; |
+| 13 | cb\_diameter?, cb\_depth? (measured from the same place as depth: the snapped entry face by default, \`position\` with measure\_from), bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm); |
+| 14 | cs\_diameter?, cs\_angle?; |
+| 15 | far?: \{type: counterbore, cb\_diameter, cb\_depth\} \| \{type: countersink, cs\_diameter, cs\_angle? (default 90°)\} \| "same" (the type's own counterbore or countersink) (a seat on the far side, cut into the face where the hole comes out of the part for the last time along its axis; needs Through All, or a depth or \`to\` that ends on that face); |
+| 16 | thread?: the tapped thread's designation as the thread service reads it, of any of its series: "M6", "M7x0.9", "1/4-20 UNC", "1/4-32 UNEF", "1/4-20 BSW", "G 1/4", "Rp 1/4", "Rc 1/4", "1/4-18 NPT", "Pg 9", "Tr20x4", "1/2-10 ACME", or a custom thread off the standards' lists, "Custom \<d\>x\<P\>x\<angle\>" for a V (20 to 90 degrees) or "Custom \<symbol\>\<d\>x\<P\>" for Tr, Acme, S, Butt or Square, in mm ("Custom 10x1.5x60", "Custom Tr20x2.5"), drilled to its basic minor diameter (cosmetic unless modeled; a designation without a class suffix: the class is \`thread\_class\`); |
+| 17 | series?: the series the thread is of, by its key (iso\_metric\_coarse, iso\_metric\_fine, mj, unc, unf, unef, un\_constant\_pitch, uns, unj, npt, nptf, npsm, npsl, npsh, bspp\_g, bspt\_r, pg, acme, stub\_acme, trapezoidal, square, buttress\_metric, buttress\_inch, whitworth\_bsw, whitworth\_bsf, ba, knuckle, sti\_inch, sti\_metric, custom) or the catalogue's name for it ("UNC", "Whitworth BSW", "Custom"); with it the designation must name a thread of that series; needs thread; |
+| 18 | hand?: right\|left (the tapped thread's hand; default right; needs thread); |
+| 19 | thread\_class?: the tapped thread's tolerance class, saved for drawings, bounding a \`diameter\` given (within its minor diameter limits) and, with modeled, the size the thread is made at (the middle of its tolerances): one of the internal classes the thread service gives the thread (ISO metric: 4H, 5G, 5H, 6G, 6H, 7G, 7H, 8G or 8H where ISO 965 gives the size them; Unified: 2B and 3B, and 1B for UNC and UNF from 1/4 in; Acme: 2G, 3G, 4G and, from 1/2 in, 2C to 6C); a thread the service gives no class (G, Rp, Rc, NPT, Pg, BA, the knuckle thread) takes none; empty for none; needs thread); |
+| 20 | thread\_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall); |
+| 21 | modeled?: bool (needs thread: the tapped thread cut into the wall as solid.thread's modelled one, the wall first set to the thread's minor diameter (the middle of thread\_class's limits, else the basic one; a taper thread's wall stays as drilled), then the groove between its teeth, the thread service's (at the middle of the class with one); a knuckle thread is refused, its round form being no polygon: it is cosmetic only; default false: listed only); |
+| 22 | ease\_out?: expr\|standard\|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508's runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread\_depth, or clear of a blind hole's bottom); |
+| 23 | targets?: \[body\] (the bodies to drill; holes at the points of a sketch on a body's face default to that body, found along the holes' direction on it alone; explicit targets or participants override, \["\*"\] every body); |
+| 24 | old\_surface\_start?: bool (sketch points: a point inside a body starts the hole at the body's surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited) |
 
 ## Output JSON Schema
 

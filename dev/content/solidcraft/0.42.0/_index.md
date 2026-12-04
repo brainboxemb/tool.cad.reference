@@ -19,6 +19,48 @@
 
 [Capture provenance](../../../solidcraft/0.42.0/DESCRIBE_SOURCE.json)
 
+## Schema gaps (35 commands)
+
+Native null means the backend returned no typed schema. Field absent means the captured response omitted the field; not captured means no describe record is available. None of these states establishes whether a command works.
+
+| Command | Input schema | Output schema |
+| --- | --- | --- |
+| [appearance.chain](commands/appearance.chain.md) | Native null | Native null |
+| [appearance.copy](commands/appearance.copy.md) | Native null | Native null |
+| [appearance.favorite](commands/appearance.favorite.md) | Native null | Native null |
+| [appearance.paste](commands/appearance.paste.md) | Native null | Native null |
+| [appearance.replace](commands/appearance.replace.md) | Native null | Native null |
+| [component.copy\_bodies](commands/component.copy_bodies.md) | Native null | Native null |
+| [component.cycle\_color](commands/component.cycle_color.md) | Native null | Native null |
+| [component.paste\_from\_design](commands/component.paste_from_design.md) | Native null | Native null |
+| [face.delete](commands/face.delete.md) | Native null | Native null |
+| [file.open\_in\_easyprint](commands/file.open_in_easyprint.md) | Native null | Native null |
+| [file.send\_to\_slicer](commands/file.send_to_slicer.md) | Native null | Native null |
+| [inspect.compare\_picture](commands/inspect.compare_picture.md) | Native null | Native null |
+| [occurrence.reparent](commands/occurrence.reparent.md) | Native null | Native null |
+| [render.aging.describe](commands/render.aging.describe.md) | Native null | Native null |
+| [render.backends](commands/render.backends.md) | Native null | Native null |
+| [render.effects.describe](commands/render.effects.describe.md) | Native null | Native null |
+| [render.scene](commands/render.scene.md) | Native null | Native null |
+| [select.same\_look](commands/select.same_look.md) | Native null | Native null |
+| [sketch.move\_points](commands/sketch.move_points.md) | Native null | Native null |
+| [solid.draft](commands/solid.draft.md) | Native null | Native null |
+| [solid.hole](commands/solid.hole.md) | Native null | Native null |
+| [solid.loft](commands/solid.loft.md) | Native null | Native null |
+| [solid.mirror](commands/solid.mirror.md) | Native null | Native null |
+| [solid.offset\_face](commands/solid.offset_face.md) | Native null | Native null |
+| [solid.pattern.path](commands/solid.pattern.path.md) | Native null | Native null |
+| [solid.pattern.rectangular](commands/solid.pattern.rectangular.md) | Native null | Native null |
+| [solid.shell](commands/solid.shell.md) | Native null | Native null |
+| [solid.thread](commands/solid.thread.md) | Native null | Native null |
+| [surface.extrude](commands/surface.extrude.md) | Native null | Native null |
+| [surface.fillet](commands/surface.fillet.md) | Native null | Native null |
+| [surface.revolve](commands/surface.revolve.md) | Native null | Native null |
+| [view.fit](commands/view.fit.md) | Native null | Native null |
+| [view.home](commands/view.home.md) | Native null | Native null |
+| [view.perspective](commands/view.perspective.md) | Native null | Native null |
+| [view.render\_stage](commands/view.render_stage.md) | Native null | Native null |
+
 ## Command registry
 
 ### appearance
