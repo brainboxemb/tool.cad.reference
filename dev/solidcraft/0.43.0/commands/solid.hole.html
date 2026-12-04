@@ -10,10 +10,9 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>solid.hole – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Hole
-Input JSON Schema Upstream returned null: no typed schema is published for this field.
-Output JSON Schema Upstream returned null: no typed schema is published for this field.
-Registry metadata Native parameter summary:
-position: [x,y,z] on a face (numbers, or length expressions the hole follows) | sketch &#43; points: [sketch point ids] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) | sketch alone (every sketch point: standalone points and circle centres); flip?: bool (sketch points: drill to the other side); single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there); direction?: [x,y,z] (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in `targets`; one that leaves the face is mirrored into it; ignored with sketch points unless single); diameter | thread (a tapped hole, drilled with the tap maker&#39;s tabulated drill: ISO metric (a custom metric size: major minus pitch), UNC/UNF, G, Rp, Rc 1/16 to 4, NPT 1/16 to 3; a `diameter` given with it chooses another drill, from the thread&#39;s minor diameter to 5% over the tap maker&#39;s) | clearance: &#34;M6&#34; with fit?: close|normal|loose (ISO 273); head?: &#34;ISO 4762&#34; (socket head) | &#34;ISO 7380-1&#34; (button head) (with clearance: a counterbore the screw&#39;s head sits in, so type defaults to counterbore; its diameter is the head&#39;s dk plus head_gap each side, its depth the head&#39;s k plus head_gap; a cb_diameter or cb_depth given keeps its value); head_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them); depth? (default through all) | to?: [x,y,z] (To Object: drill to that face or point); references?: [{edge: [x,y,z] on a straight edge of the face, distance: expr}] (at most two; the centre goes that far from each edge&#39;s line, in the face&#39;s plane, and follows the edges; with a numeric position only); type?: simple|drilled|counterbore|countersink; tip_angle?; cb_diameter?, cb_depth?, bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm); cs_diameter?, cs_angle?; thread?: &#34;M6&#34;, &#34;1/4-20 UNC&#34;, &#34;G 1/4&#34;, &#34;Rp 1/4&#34;, &#34;Rc 1/4&#34; or &#34;1/4-18 NPT&#34; (cosmetic unless modeled); hand?: right|left (the tapped thread&#39;s hand; default right; needs thread); thread_class?: the tapped thread&#39;s tolerance class, saved for drawings and changing no geometry (ISO metric: 6H, 5H, 7G, or a pitch and minor diameter class such as 5H6H; UNC/UNF: 1B, 2B or 3B; G, Rp, Rc and NPT take none; needs thread);thread_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall); modeled?: bool (needs thread: the tapped thread cut into the wall, the groove between its teeth, as solid.thread&#39;s modelled one; default false: listed only); ease_out?: expr|standard|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508&#39;s runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread_depth, or clear of a blind hole&#39;s bottom); targets?: [body] (the bodies to drill; holes at the points of a sketch on a body&#39;s face default to that body, found along the holes&#39; direction on it alone; explicit targets or participants override, [&#34;*&#34;] every body); old_surface_start?: bool (sketch points: a point inside a body starts the hole at the body&#39;s surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited) { &#34;disabled_reason&#34;: null, &#34;enabled&#34;: true, &#34;icon&#34;: &#34;hole&#34;, &#34;id&#34;: &#34;solid.hole&#34;, &#34;label&#34;: &#34;Hole&#34;, &#34;panel&#34;: &#34;CREATE&#34;, &#34;params&#34;: &#34;position: [x,y,z] on a face (numbers, or length expressions the hole follows) | sketch &#43; points: [sketch point ids] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) | sketch alone (every sketch point: standalone points and circle centres); flip?: bool (sketch points: drill to the other side); single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there); direction?: [x,y,z] (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in `targets`; one that leaves the face is mirrored into it; ignored with sketch points unless single); diameter | thread (a tapped hole, drilled with the tap maker&#39;s tabulated drill: ISO metric (a custom metric size: major minus pitch), UNC/UNF, G, Rp, Rc 1/16 to 4, NPT 1/16 to 3; a `diameter` given with it chooses another drill, from the thread&#39;s minor diameter to 5% over the tap maker&#39;s) | clearance: \&#34;M6\&#34; with fit?: close|normal|loose (ISO 273); head?: \&#34;ISO 4762\&#34; (socket head) | \&#34;ISO 7380-1\&#34; (button head) (with clearance: a counterbore the screw&#39;s head sits in, so type defaults to counterbore; its diameter is the head&#39;s dk plus head_gap each side, its depth the head&#39;s k plus head_gap; a cb_diameter or cb_depth given keeps its value); head_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them); depth? (default through all) | to?: [x,y,z] (To Object: drill to that face or point); references?: [{edge: [x,y,z] on a straight edge of the face, distance: expr}] (at most two; the centre goes that far from each edge&#39;s line, in the face&#39;s plane, and follows the edges; with a numeric position only); type?: simple|drilled|counterbore|countersink; tip_angle?; cb_diameter?, cb_depth?, bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm); cs_diameter?, cs_angle?; thread?: \&#34;M6\&#34;, \&#34;1/4-20 UNC\&#34;, \&#34;G 1/4\&#34;, \&#34;Rp 1/4\&#34;, \&#34;Rc 1/4\&#34; or \&#34;1/4-18 NPT\&#34; (cosmetic unless modeled); hand?: right|left (the tapped thread&#39;s hand; default right; needs thread); thread_class?: the tapped thread&#39;s tolerance class, saved for drawings and changing no geometry (ISO metric: 6H, 5H, 7G, or a pitch and minor diameter class such as 5H6H; UNC/UNF: 1B, 2B or 3B; G, Rp, Rc and NPT take none; needs thread);thread_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall); modeled?: bool (needs thread: the tapped thread cut into the wall, the groove between its teeth, as solid.thread&#39;s modelled one; default false: listed only); ease_out?: expr|standard|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508&#39;s runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread_depth, or clear of a blind hole&#39;s bottom); targets?: [body] (the bodies to drill; holes at the points of a sketch on a body&#39;s face default to that body, found along the holes&#39; direction on it alone; explicit targets or participants override, [\&#34;*\&#34;] every body); old_surface_start?: bool (sketch points: a point inside a body starts the hole at the body&#39;s surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited)&#34;, &#34;shortcut&#34;: &#34;H&#34;, &#34;tab&#34;: &#34;SOLID&#34; } Version history Version Registry Typed schema 0.54.1 metadata changed unchanged 0.53.0 unchanged unchanged 0.52.0 unchanged unchanged 0.50.0 metadata changed unchanged 0.49.0 unchanged unchanged 0.48.1 metadata changed unchanged 0.45.0 unchanged unchanged 0.43.0 (current) metadata changed unchanged 0.42.0 baseline not compared Metadata changes are not a compatibility guarantee." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/solid.hole.html" itemprop="url" />
+Typed schema status: Input — Native null; Output — Native null.
+Recorded upstream source (8ba46e9e) Input JSON Schema Upstream returned null: no typed schema is published for this field.
+Derived parameter reference Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/solid.hole.html" itemprop="url" />
 
 <meta property="og:title" content="solid.hole">
 <meta
@@ -24,106 +23,13 @@ position: [x,y,z] on a face (numbers, or length expressions the hole follows) | 
  · Exact engine.describe JSON
 
 Hole
+Typed schema status: Input — Native null; Output — Native null.
+Recorded upstream source (8ba46e9e)
+
 Input JSON Schema
     Upstream returned null: no typed schema is published for this field.
-Output JSON Schema
-    Upstream returned null: no typed schema is published for this field.
-Registry metadata
-    Native parameter summary:
-
-
-position: [x,y,z] on a face (numbers, or length expressions the hole follows) | sketch &#43; points: [sketch point ids] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) | sketch alone (every sketch point: standalone points and circle centres); flip?: bool (sketch points: drill to the other side); single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there); direction?: [x,y,z] (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in `targets`; one that leaves the face is mirrored into it; ignored with sketch points unless single); diameter | thread (a tapped hole, drilled with the tap maker&#39;s tabulated drill: ISO metric (a custom metric size: major minus pitch), UNC/UNF, G, Rp, Rc 1/16 to 4, NPT 1/16 to 3; a `diameter` given with it chooses another drill, from the thread&#39;s minor diameter to 5% over the tap maker&#39;s) | clearance: &#34;M6&#34; with fit?: close|normal|loose (ISO 273); head?: &#34;ISO 4762&#34; (socket head) | &#34;ISO 7380-1&#34; (button head) (with clearance: a counterbore the screw&#39;s head sits in, so type defaults to counterbore; its diameter is the head&#39;s dk plus head_gap each side, its depth the head&#39;s k plus head_gap; a cb_diameter or cb_depth given keeps its value); head_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them); depth? (default through all) | to?: [x,y,z] (To Object: drill to that face or point); references?: [{edge: [x,y,z] on a straight edge of the face, distance: expr}] (at most two; the centre goes that far from each edge&#39;s line, in the face&#39;s plane, and follows the edges; with a numeric position only); type?: simple|drilled|counterbore|countersink; tip_angle?; cb_diameter?, cb_depth?, bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm); cs_diameter?, cs_angle?; thread?: &#34;M6&#34;, &#34;1/4-20 UNC&#34;, &#34;G 1/4&#34;, &#34;Rp 1/4&#34;, &#34;Rc 1/4&#34; or &#34;1/4-18 NPT&#34; (cosmetic unless modeled); hand?: right|left (the tapped thread&#39;s hand; default right; needs thread); thread_class?: the tapped thread&#39;s tolerance class, saved for drawings and changing no geometry (ISO metric: 6H, 5H, 7G, or a pitch and minor diameter class such as 5H6H; UNC/UNF: 1B, 2B or 3B; G, Rp, Rc and NPT take none; needs thread);thread_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall); modeled?: bool (needs thread: the tapped thread cut into the wall, the groove between its teeth, as solid.thread&#39;s modelled one; default false: listed only); ease_out?: expr|standard|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508&#39;s runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread_depth, or clear of a blind hole&#39;s bottom); targets?: [body] (the bodies to drill; holes at the points of a sketch on a body&#39;s face default to that body, found along the holes&#39; direction on it alone; explicit targets or participants override, [&#34;*&#34;] every body); old_surface_start?: bool (sketch points: a point inside a body starts the hole at the body&#39;s surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited)
-  
-    
-
-  
-
-
-
-
-{
-  &#34;disabled_reason&#34;: null,
-  &#34;enabled&#34;: true,
-  &#34;icon&#34;: &#34;hole&#34;,
-  &#34;id&#34;: &#34;solid.hole&#34;,
-  &#34;label&#34;: &#34;Hole&#34;,
-  &#34;panel&#34;: &#34;CREATE&#34;,
-  &#34;params&#34;: &#34;position: [x,y,z] on a face (numbers, or length expressions the hole follows) | sketch &#43; points: [sketch point ids] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) | sketch alone (every sketch point: standalone points and circle centres); flip?: bool (sketch points: drill to the other side); single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there); direction?: [x,y,z] (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in `targets`; one that leaves the face is mirrored into it; ignored with sketch points unless single); diameter | thread (a tapped hole, drilled with the tap maker&#39;s tabulated drill: ISO metric (a custom metric size: major minus pitch), UNC/UNF, G, Rp, Rc 1/16 to 4, NPT 1/16 to 3; a `diameter` given with it chooses another drill, from the thread&#39;s minor diameter to 5% over the tap maker&#39;s) | clearance: \&#34;M6\&#34; with fit?: close|normal|loose (ISO 273); head?: \&#34;ISO 4762\&#34; (socket head) | \&#34;ISO 7380-1\&#34; (button head) (with clearance: a counterbore the screw&#39;s head sits in, so type defaults to counterbore; its diameter is the head&#39;s dk plus head_gap each side, its depth the head&#39;s k plus head_gap; a cb_diameter or cb_depth given keeps its value); head_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them); depth? (default through all) | to?: [x,y,z] (To Object: drill to that face or point); references?: [{edge: [x,y,z] on a straight edge of the face, distance: expr}] (at most two; the centre goes that far from each edge&#39;s line, in the face&#39;s plane, and follows the edges; with a numeric position only); type?: simple|drilled|counterbore|countersink; tip_angle?; cb_diameter?, cb_depth?, bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm); cs_diameter?, cs_angle?; thread?: \&#34;M6\&#34;, \&#34;1/4-20 UNC\&#34;, \&#34;G 1/4\&#34;, \&#34;Rp 1/4\&#34;, \&#34;Rc 1/4\&#34; or \&#34;1/4-18 NPT\&#34; (cosmetic unless modeled); hand?: right|left (the tapped thread&#39;s hand; default right; needs thread); thread_class?: the tapped thread&#39;s tolerance class, saved for drawings and changing no geometry (ISO metric: 6H, 5H, 7G, or a pitch and minor diameter class such as 5H6H; UNC/UNF: 1B, 2B or 3B; G, Rp, Rc and NPT take none; needs thread);thread_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall); modeled?: bool (needs thread: the tapped thread cut into the wall, the groove between its teeth, as solid.thread&#39;s modelled one; default false: listed only); ease_out?: expr|standard|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508&#39;s runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread_depth, or clear of a blind hole&#39;s bottom); targets?: [body] (the bodies to drill; holes at the points of a sketch on a body&#39;s face default to that body, found along the holes&#39; direction on it alone; explicit targets or participants override, [\&#34;*\&#34;] every body); old_surface_start?: bool (sketch points: a point inside a body starts the hole at the body&#39;s surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited)&#34;,
-  &#34;shortcut&#34;: &#34;H&#34;,
-  &#34;tab&#34;: &#34;SOLID&#34;
-}
-  
-    
-
-  
-
-
-Version history
-    
-	
-			
-					Version
-					Registry
-					Typed schema
-			
-	
-	
-			
-					0.54.1
-
-					metadata changed
-					unchanged
-			
-			
-					0.53.0
-
-					unchanged
-					unchanged
-			
-			
-					0.52.0
-
-					unchanged
-					unchanged
-			
-			
-					0.50.0
-
-					metadata changed
-					unchanged
-			
-			
-					0.49.0
-
-					unchanged
-					unchanged
-			
-			
-					0.48.1
-
-					metadata changed
-					unchanged
-			
-			
-					0.45.0
-
-					unchanged
-					unchanged
-			
-			
-					0.43.0 (current)
-					metadata changed
-					unchanged
-			
-			
-					0.42.0
-
-					baseline
-					not compared
-			
-	
-
-Metadata changes are not a compatibility guarantee.
+Derived parameter reference
+    Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
     
   ">
 <meta
@@ -138,18 +44,16 @@ Metadata changes are not a compatibility guarantee.
 
 	<meta itemprop="name" content="solid.hole">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Hole
-Input JSON Schema Upstream returned null: no typed schema is published for this field.
-Output JSON Schema Upstream returned null: no typed schema is published for this field.
-Registry metadata Native parameter summary:
-position: [x,y,z] on a face (numbers, or length expressions the hole follows) | sketch &#43; points: [sketch point ids] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) | sketch alone (every sketch point: standalone points and circle centres); flip?: bool (sketch points: drill to the other side); single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there); direction?: [x,y,z] (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in `targets`; one that leaves the face is mirrored into it; ignored with sketch points unless single); diameter | thread (a tapped hole, drilled with the tap maker&#39;s tabulated drill: ISO metric (a custom metric size: major minus pitch), UNC/UNF, G, Rp, Rc 1/16 to 4, NPT 1/16 to 3; a `diameter` given with it chooses another drill, from the thread&#39;s minor diameter to 5% over the tap maker&#39;s) | clearance: &#34;M6&#34; with fit?: close|normal|loose (ISO 273); head?: &#34;ISO 4762&#34; (socket head) | &#34;ISO 7380-1&#34; (button head) (with clearance: a counterbore the screw&#39;s head sits in, so type defaults to counterbore; its diameter is the head&#39;s dk plus head_gap each side, its depth the head&#39;s k plus head_gap; a cb_diameter or cb_depth given keeps its value); head_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them); depth? (default through all) | to?: [x,y,z] (To Object: drill to that face or point); references?: [{edge: [x,y,z] on a straight edge of the face, distance: expr}] (at most two; the centre goes that far from each edge&#39;s line, in the face&#39;s plane, and follows the edges; with a numeric position only); type?: simple|drilled|counterbore|countersink; tip_angle?; cb_diameter?, cb_depth?, bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm); cs_diameter?, cs_angle?; thread?: &#34;M6&#34;, &#34;1/4-20 UNC&#34;, &#34;G 1/4&#34;, &#34;Rp 1/4&#34;, &#34;Rc 1/4&#34; or &#34;1/4-18 NPT&#34; (cosmetic unless modeled); hand?: right|left (the tapped thread&#39;s hand; default right; needs thread); thread_class?: the tapped thread&#39;s tolerance class, saved for drawings and changing no geometry (ISO metric: 6H, 5H, 7G, or a pitch and minor diameter class such as 5H6H; UNC/UNF: 1B, 2B or 3B; G, Rp, Rc and NPT take none; needs thread);thread_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall); modeled?: bool (needs thread: the tapped thread cut into the wall, the groove between its teeth, as solid.thread&#39;s modelled one; default false: listed only); ease_out?: expr|standard|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508&#39;s runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread_depth, or clear of a blind hole&#39;s bottom); targets?: [body] (the bodies to drill; holes at the points of a sketch on a body&#39;s face default to that body, found along the holes&#39; direction on it alone; explicit targets or participants override, [&#34;*&#34;] every body); old_surface_start?: bool (sketch points: a point inside a body starts the hole at the body&#39;s surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited) { &#34;disabled_reason&#34;: null, &#34;enabled&#34;: true, &#34;icon&#34;: &#34;hole&#34;, &#34;id&#34;: &#34;solid.hole&#34;, &#34;label&#34;: &#34;Hole&#34;, &#34;panel&#34;: &#34;CREATE&#34;, &#34;params&#34;: &#34;position: [x,y,z] on a face (numbers, or length expressions the hole follows) | sketch &#43; points: [sketch point ids] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) | sketch alone (every sketch point: standalone points and circle centres); flip?: bool (sketch points: drill to the other side); single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there); direction?: [x,y,z] (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in `targets`; one that leaves the face is mirrored into it; ignored with sketch points unless single); diameter | thread (a tapped hole, drilled with the tap maker&#39;s tabulated drill: ISO metric (a custom metric size: major minus pitch), UNC/UNF, G, Rp, Rc 1/16 to 4, NPT 1/16 to 3; a `diameter` given with it chooses another drill, from the thread&#39;s minor diameter to 5% over the tap maker&#39;s) | clearance: \&#34;M6\&#34; with fit?: close|normal|loose (ISO 273); head?: \&#34;ISO 4762\&#34; (socket head) | \&#34;ISO 7380-1\&#34; (button head) (with clearance: a counterbore the screw&#39;s head sits in, so type defaults to counterbore; its diameter is the head&#39;s dk plus head_gap each side, its depth the head&#39;s k plus head_gap; a cb_diameter or cb_depth given keeps its value); head_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them); depth? (default through all) | to?: [x,y,z] (To Object: drill to that face or point); references?: [{edge: [x,y,z] on a straight edge of the face, distance: expr}] (at most two; the centre goes that far from each edge&#39;s line, in the face&#39;s plane, and follows the edges; with a numeric position only); type?: simple|drilled|counterbore|countersink; tip_angle?; cb_diameter?, cb_depth?, bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm); cs_diameter?, cs_angle?; thread?: \&#34;M6\&#34;, \&#34;1/4-20 UNC\&#34;, \&#34;G 1/4\&#34;, \&#34;Rp 1/4\&#34;, \&#34;Rc 1/4\&#34; or \&#34;1/4-18 NPT\&#34; (cosmetic unless modeled); hand?: right|left (the tapped thread&#39;s hand; default right; needs thread); thread_class?: the tapped thread&#39;s tolerance class, saved for drawings and changing no geometry (ISO metric: 6H, 5H, 7G, or a pitch and minor diameter class such as 5H6H; UNC/UNF: 1B, 2B or 3B; G, Rp, Rc and NPT take none; needs thread);thread_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall); modeled?: bool (needs thread: the tapped thread cut into the wall, the groove between its teeth, as solid.thread&#39;s modelled one; default false: listed only); ease_out?: expr|standard|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508&#39;s runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread_depth, or clear of a blind hole&#39;s bottom); targets?: [body] (the bodies to drill; holes at the points of a sketch on a body&#39;s face default to that body, found along the holes&#39; direction on it alone; explicit targets or participants override, [\&#34;*\&#34;] every body); old_surface_start?: bool (sketch points: a point inside a body starts the hole at the body&#39;s surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited)&#34;, &#34;shortcut&#34;: &#34;H&#34;, &#34;tab&#34;: &#34;SOLID&#34; } Version history Version Registry Typed schema 0.54.1 metadata changed unchanged 0.53.0 unchanged unchanged 0.52.0 unchanged unchanged 0.50.0 metadata changed unchanged 0.49.0 unchanged unchanged 0.48.1 metadata changed unchanged 0.45.0 unchanged unchanged 0.43.0 (current) metadata changed unchanged 0.42.0 baseline not compared Metadata changes are not a compatibility guarantee.">
-	<meta itemprop="wordCount" content="1193">
+Typed schema status: Input — Native null; Output — Native null.
+Recorded upstream source (8ba46e9e) Input JSON Schema Upstream returned null: no typed schema is published for this field.
+Derived parameter reference Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.">
+	<meta itemprop="wordCount" content="1813">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="solid.hole">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Hole
-Input JSON Schema Upstream returned null: no typed schema is published for this field.
-Output JSON Schema Upstream returned null: no typed schema is published for this field.
-Registry metadata Native parameter summary:
-position: [x,y,z] on a face (numbers, or length expressions the hole follows) | sketch &#43; points: [sketch point ids] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) | sketch alone (every sketch point: standalone points and circle centres); flip?: bool (sketch points: drill to the other side); single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there); direction?: [x,y,z] (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in `targets`; one that leaves the face is mirrored into it; ignored with sketch points unless single); diameter | thread (a tapped hole, drilled with the tap maker&#39;s tabulated drill: ISO metric (a custom metric size: major minus pitch), UNC/UNF, G, Rp, Rc 1/16 to 4, NPT 1/16 to 3; a `diameter` given with it chooses another drill, from the thread&#39;s minor diameter to 5% over the tap maker&#39;s) | clearance: &#34;M6&#34; with fit?: close|normal|loose (ISO 273); head?: &#34;ISO 4762&#34; (socket head) | &#34;ISO 7380-1&#34; (button head) (with clearance: a counterbore the screw&#39;s head sits in, so type defaults to counterbore; its diameter is the head&#39;s dk plus head_gap each side, its depth the head&#39;s k plus head_gap; a cb_diameter or cb_depth given keeps its value); head_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them); depth? (default through all) | to?: [x,y,z] (To Object: drill to that face or point); references?: [{edge: [x,y,z] on a straight edge of the face, distance: expr}] (at most two; the centre goes that far from each edge&#39;s line, in the face&#39;s plane, and follows the edges; with a numeric position only); type?: simple|drilled|counterbore|countersink; tip_angle?; cb_diameter?, cb_depth?, bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm); cs_diameter?, cs_angle?; thread?: &#34;M6&#34;, &#34;1/4-20 UNC&#34;, &#34;G 1/4&#34;, &#34;Rp 1/4&#34;, &#34;Rc 1/4&#34; or &#34;1/4-18 NPT&#34; (cosmetic unless modeled); hand?: right|left (the tapped thread&#39;s hand; default right; needs thread); thread_class?: the tapped thread&#39;s tolerance class, saved for drawings and changing no geometry (ISO metric: 6H, 5H, 7G, or a pitch and minor diameter class such as 5H6H; UNC/UNF: 1B, 2B or 3B; G, Rp, Rc and NPT take none; needs thread);thread_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall); modeled?: bool (needs thread: the tapped thread cut into the wall, the groove between its teeth, as solid.thread&#39;s modelled one; default false: listed only); ease_out?: expr|standard|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508&#39;s runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread_depth, or clear of a blind hole&#39;s bottom); targets?: [body] (the bodies to drill; holes at the points of a sketch on a body&#39;s face default to that body, found along the holes&#39; direction on it alone; explicit targets or participants override, [&#34;*&#34;] every body); old_surface_start?: bool (sketch points: a point inside a body starts the hole at the body&#39;s surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited) { &#34;disabled_reason&#34;: null, &#34;enabled&#34;: true, &#34;icon&#34;: &#34;hole&#34;, &#34;id&#34;: &#34;solid.hole&#34;, &#34;label&#34;: &#34;Hole&#34;, &#34;panel&#34;: &#34;CREATE&#34;, &#34;params&#34;: &#34;position: [x,y,z] on a face (numbers, or length expressions the hole follows) | sketch &#43; points: [sketch point ids] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) | sketch alone (every sketch point: standalone points and circle centres); flip?: bool (sketch points: drill to the other side); single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there); direction?: [x,y,z] (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in `targets`; one that leaves the face is mirrored into it; ignored with sketch points unless single); diameter | thread (a tapped hole, drilled with the tap maker&#39;s tabulated drill: ISO metric (a custom metric size: major minus pitch), UNC/UNF, G, Rp, Rc 1/16 to 4, NPT 1/16 to 3; a `diameter` given with it chooses another drill, from the thread&#39;s minor diameter to 5% over the tap maker&#39;s) | clearance: \&#34;M6\&#34; with fit?: close|normal|loose (ISO 273); head?: \&#34;ISO 4762\&#34; (socket head) | \&#34;ISO 7380-1\&#34; (button head) (with clearance: a counterbore the screw&#39;s head sits in, so type defaults to counterbore; its diameter is the head&#39;s dk plus head_gap each side, its depth the head&#39;s k plus head_gap; a cb_diameter or cb_depth given keeps its value); head_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them); depth? (default through all) | to?: [x,y,z] (To Object: drill to that face or point); references?: [{edge: [x,y,z] on a straight edge of the face, distance: expr}] (at most two; the centre goes that far from each edge&#39;s line, in the face&#39;s plane, and follows the edges; with a numeric position only); type?: simple|drilled|counterbore|countersink; tip_angle?; cb_diameter?, cb_depth?, bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm); cs_diameter?, cs_angle?; thread?: \&#34;M6\&#34;, \&#34;1/4-20 UNC\&#34;, \&#34;G 1/4\&#34;, \&#34;Rp 1/4\&#34;, \&#34;Rc 1/4\&#34; or \&#34;1/4-18 NPT\&#34; (cosmetic unless modeled); hand?: right|left (the tapped thread&#39;s hand; default right; needs thread); thread_class?: the tapped thread&#39;s tolerance class, saved for drawings and changing no geometry (ISO metric: 6H, 5H, 7G, or a pitch and minor diameter class such as 5H6H; UNC/UNF: 1B, 2B or 3B; G, Rp, Rc and NPT take none; needs thread);thread_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall); modeled?: bool (needs thread: the tapped thread cut into the wall, the groove between its teeth, as solid.thread&#39;s modelled one; default false: listed only); ease_out?: expr|standard|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508&#39;s runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread_depth, or clear of a blind hole&#39;s bottom); targets?: [body] (the bodies to drill; holes at the points of a sketch on a body&#39;s face default to that body, found along the holes&#39; direction on it alone; explicit targets or participants override, [\&#34;*\&#34;] every body); old_surface_start?: bool (sketch points: a point inside a body starts the hole at the body&#39;s surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited)&#34;, &#34;shortcut&#34;: &#34;H&#34;, &#34;tab&#34;: &#34;SOLID&#34; } Version history Version Registry Typed schema 0.54.1 metadata changed unchanged 0.53.0 unchanged unchanged 0.52.0 unchanged unchanged 0.50.0 metadata changed unchanged 0.49.0 unchanged unchanged 0.48.1 metadata changed unchanged 0.45.0 unchanged unchanged 0.43.0 (current) metadata changed unchanged 0.42.0 baseline not compared Metadata changes are not a compatibility guarantee.">
+Typed schema status: Input — Native null; Output — Native null.
+Recorded upstream source (8ba46e9e) Input JSON Schema Upstream returned null: no typed schema is published for this field.
+Derived parameter reference Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.">
 
     <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
     <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
@@ -505,8 +409,107 @@ position: [x,y,z] on a face (numbers, or length expressions the hole follows) | 
  · <a href="/tool.cad.reference/dev/solidcraft/0.43.0/describe/solid.hole.json">Exact engine.describe JSON</a>
 </p>
 <p>Hole</p>
+<p><strong>Typed schema status:</strong> Input — Native null; Output — Native null.</p>
+<p><a href="https://github.com/tangency-labs/solidcraft/tree/8ba46e9e2181396a9b5903b98031399aef61cf26">Recorded upstream source (8ba46e9e)</a>
+</p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Upstream returned null: no typed schema is published for this field.</p>
+<h2 data-hextra-search-id="derived-parameter-reference">Derived parameter reference<span class="hx:absolute hx:-mt-20" id="derived-parameter-reference"></span>
+    <a href="#derived-parameter-reference" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Group</th>
+					<th>Native parameter declaration</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>position: [x,y,z] on a face (numbers, or length expressions the hole follows) | sketch + points: [sketch point ids] (one hole each, perpendicular to the sketch, into the material on whichever side of the sketch plane it is) | sketch alone (every sketch point: standalone points and circle centres);</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>flip?: bool (sketch points: drill to the other side);</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>single?: bool (with one sketch point: a Single hole that follows the point, drilled into the face there);</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>direction?: [x,y,z] (default: into the face, against its outward normal; where faces of several bodies meet there, the face of a body in `targets`; one that leaves the face is mirrored into it; ignored with sketch points unless single);</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>diameter | thread (a tapped hole, drilled with the tap maker&rsquo;s tabulated drill: ISO metric (a custom metric size: major minus pitch), UNC/UNF, G, Rp, Rc 1/16 to 4, NPT 1/16 to 3; a `diameter` given with it chooses another drill, from the thread&rsquo;s minor diameter to 5% over the tap maker&rsquo;s) | clearance: &ldquo;M6&rdquo; with fit?: close|normal|loose (ISO 273);</td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>head?: &ldquo;ISO 4762&rdquo; (socket head) | &ldquo;ISO 7380-1&rdquo; (button head) (with clearance: a counterbore the screw&rsquo;s head sits in, so type defaults to counterbore; its diameter is the head&rsquo;s dk plus head_gap each side, its depth the head&rsquo;s k plus head_gap; a cb_diameter or cb_depth given keeps its value);</td>
+			</tr>
+			<tr>
+					<td>7</td>
+					<td>head_gap?: length (default 0.5 mm; an expression with parameters is kept, so the recess follows them);</td>
+			</tr>
+			<tr>
+					<td>8</td>
+					<td>depth? (default through all) | to?: [x,y,z] (To Object: drill to that face or point);</td>
+			</tr>
+			<tr>
+					<td>9</td>
+					<td>references?: [{edge: [x,y,z] on a straight edge of the face, distance: expr}] (at most two; the centre goes that far from each edge&rsquo;s line, in the face&rsquo;s plane, and follows the edges; with a numeric position only);</td>
+			</tr>
+			<tr>
+					<td>10</td>
+					<td>type?: simple|drilled|counterbore|countersink;</td>
+			</tr>
+			<tr>
+					<td>11</td>
+					<td>tip_angle?;</td>
+			</tr>
+			<tr>
+					<td>12</td>
+					<td>cb_diameter?, cb_depth?, bridge?: length (counterbore: two 3D-printing bridge layers this thick below its floor, a slot along X then a square; e.g. 0.2 mm);</td>
+			</tr>
+			<tr>
+					<td>13</td>
+					<td>cs_diameter?, cs_angle?;</td>
+			</tr>
+			<tr>
+					<td>14</td>
+					<td>thread?: &ldquo;M6&rdquo;, &ldquo;1/4-20 UNC&rdquo;, &ldquo;G 1/4&rdquo;, &ldquo;Rp 1/4&rdquo;, &ldquo;Rc 1/4&rdquo; or &ldquo;1/4-18 NPT&rdquo; (cosmetic unless modeled);</td>
+			</tr>
+			<tr>
+					<td>15</td>
+					<td>hand?: right|left (the tapped thread&rsquo;s hand; default right; needs thread);</td>
+			</tr>
+			<tr>
+					<td>16</td>
+					<td>thread_class?: the tapped thread&rsquo;s tolerance class, saved for drawings and changing no geometry (ISO metric: 6H, 5H, 7G, or a pitch and minor diameter class such as 5H6H; UNC/UNF: 1B, 2B or 3B; G, Rp, Rc and NPT take none; needs thread);</td>
+			</tr>
+			<tr>
+					<td>17</td>
+					<td>thread_depth?: positive length independent of drill depth (default: full useful cylindrical wall; must fit that wall);</td>
+			</tr>
+			<tr>
+					<td>18</td>
+					<td>modeled?: bool (needs thread: the tapped thread cut into the wall, the groove between its teeth, as solid.thread&rsquo;s modelled one; default false: listed only);</td>
+			</tr>
+			<tr>
+					<td>19</td>
+					<td>ease_out?: expr|standard|short (modelled tapped threads: the inner end, towards the bottom, fades out over this length, ISO 3508&rsquo;s runout, standard 2.5 P, short 1.25 P; without it the groove stops square at thread_depth, or clear of a blind hole&rsquo;s bottom);</td>
+			</tr>
+			<tr>
+					<td>20</td>
+					<td>targets?: [body] (the bodies to drill; holes at the points of a sketch on a body&rsquo;s face default to that body, found along the holes&rsquo; direction on it alone; explicit targets or participants override, [&quot;*&quot;] every body);</td>
+			</tr>
+			<tr>
+					<td>21</td>
+					<td>old_surface_start?: bool (sketch points: a point inside a body starts the hole at the body&rsquo;s surface whatever plane the sketch lies on, as designs saved before #11538 drilled; set on those holes, keeps them as they were when edited)</td>
+			</tr>
+	</tbody>
+</table>
 <h2 data-hextra-search-id="output-json-schema">Output JSON Schema<span class="hx:absolute hx:-mt-20" id="output-json-schema"></span>
     <a href="#output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Upstream returned null: no typed schema is published for this field.</p>
 <h2 data-hextra-search-id="registry-metadata">Registry metadata<span class="hx:absolute hx:-mt-20" id="registry-metadata"></span>

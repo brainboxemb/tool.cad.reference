@@ -164,6 +164,14 @@
 
   if (root.dataset.kind === 'catalog') {
     const solid = root.dataset.backend === 'solidcraft';
+    if (solid) {
+      const gaps = [...body.children].find(e => e.tagName === 'H2' && e.textContent.trim().startsWith('Schema gaps ('));
+      if (gaps) {
+        const section = disclosure(gaps, 'api-disclosure');
+        section.id = 'schema-gaps';
+        section.querySelectorAll('table').forEach(t => wrapTable(t, 'reference-table'));
+      }
+    }
     const headings = [...body.children].filter(e => e.tagName === (solid ? 'H3' : 'H2'));
     const groups = headings.map(heading => {
       const name = heading.textContent.split(' (')[0].trim();
@@ -222,6 +230,8 @@
       if (Object.hasOwn(schemaSections, name)) {
         const section = groupHeading(heading, 'section', 'api-section');
         section.id = schemaSections[name];
+      } else if (name === 'Derived parameter reference') {
+        groupHeading(heading, 'section', 'api-section').id = 'parameter-reference';
       } else if (name === 'Registry metadata') {
         const registry = disclosure(heading, 'api-disclosure');
         registry.id = 'registry';
@@ -300,7 +310,7 @@
       const nav = document.createElement('nav');
       nav.className = 'section-links';
       nav.setAttribute('aria-label', 'Jump to API sections');
-      for (const [id,label] of [['input','Input'],['output','Output'],['native-schema','Schema'],
+      for (const [id,label] of [['input','Input'],['parameter-reference','Parameters'],['output','Output'],['native-schema','Schema'],
                                 ['native-reference','Native reference'],['registry','Registry'],['history','Version history']]) {
         if (!body.querySelector('#'+id)) continue;
         const a = document.createElement('a');
