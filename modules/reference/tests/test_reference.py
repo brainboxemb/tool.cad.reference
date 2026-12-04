@@ -198,6 +198,22 @@ class ReferenceTests(unittest.TestCase):
             for needle in ("## Input JSON Schema", "## Output JSON Schema", "## Version history", "LengthExpr", "Required here"):
                 self.assertIn(needle, body)
             self.assertNotIn("<table", body)
+            self.assertNotIn("Derived parameter reference", body)
+            for version in ("0.43.0", "0.54.1"):
+                base = a / "solidcraft" / version
+                catalog = (a / "content/solidcraft" / version / "_index.md").read_text()
+                for key in ("solid.hole", "solid.loft"):
+                    native = base / "describe" / f"{key}.json"
+                    original = ROOT / "reference/solidcraft/versions" / version / "describe" / f"{key}.json"
+                    self.assertEqual(native.read_bytes(), original.read_bytes())
+                    command = (a / "content/solidcraft" / version / "commands" / f"{key}.md").read_text()
+                    self.assertIn("## Derived parameter reference", command)
+                    self.assertIn("| Group | Native parameter declaration |", command)
+                    self.assertIn("Input — Native null; Output — Native null.", command)
+                    self.assertIn("Recorded upstream source", command)
+                    self.assertIn(f"| [{key}](commands/{key}.md) | Native null | Native null |", catalog)
+                    self.assertIn("Upstream returned null", command)
+                    self.assertIn("## Registry metadata", command)
             self.assertTrue((doc.parent / "../../../../solidcraft/0.50.0/describe/solid.box.json").resolve().is_file())
             files = sorted(p.relative_to(a) for p in a.rglob("*") if p.is_file())
             self.assertEqual(files, sorted(p.relative_to(b) for p in b.rglob("*") if p.is_file()))

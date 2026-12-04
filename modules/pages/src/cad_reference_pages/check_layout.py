@@ -210,6 +210,28 @@ def verify(site, out):
                             assert page.request.get(evidence.evaluate("(e) => e.href")).ok
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
                             page.screenshot(path=str(out / f"{size}-{lane.replace('/', '')}-{backend}-{topic}-research.png"), animations="disabled")
+                    for lane in ("", "dev/"):
+                        scope = "dev" if lane else "stable"
+                        for version in ("0.43.0", "0.54.1"):
+                            visit(lane + f"solidcraft/{version}/", f"{scope}-{version}-schema-gaps")
+                            gaps = page.locator("#schema-gaps")
+                            assert gaps.count() == 1
+                            gaps.locator("summary").click()
+                            hole = gaps.locator('a[href$="/commands/solid.hole.html"]')
+                            assert hole.count() == 1
+                            assert "Native null" in hole.locator("xpath=../..").inner_text()
+                            assert hole.evaluate("(e) => e.href") == base + lane + f"solidcraft/{version}/commands/solid.hole.html"
+                            hole.click()
+                            page.wait_for_url("**/solid.hole.html")
+                            params = page.locator("#parameter-reference")
+                            assert params.locator("tbody tr").count() >= 10
+                            assert "sketch + points" in params.inner_text()
+                            assert "Native null" in page.locator(".reference-markdown").inner_text()
+                            assert page.locator("#input").get_by_text("Upstream returned null", exact=False).count() == 1
+                            assert page.locator("#output").get_by_text("Upstream returned null", exact=False).count() == 1
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+                            params.locator("h2").scroll_into_view_if_needed()
+                            page.screenshot(path=str(out / f"{size}-{scope}-{version}-hole-parameters.png"), animations="disabled")
                     visit("solidcraft/0.50.0/?namespace=appearance", "appearance-catalog")
                     page.locator("#filter").fill("appearance.assign")
                     appearance = page.locator(".command:visible").filter(has=page.locator('a[href$="/commands/appearance.assign.html"]'))

@@ -8,6 +8,7 @@ from .release_overview import release_overview
 from .changes_markdown import comparison_pages
 from .markdown import fence, link, read, table, text, write_page
 from .schema_markdown import schema_markdown
+from .parameter_markdown import parameter_reference, schema_status
 from cad_reference_mitcad.snapshot import schema_for
 
 
@@ -122,6 +123,11 @@ def solidcraft_content(out, content, item, history):
     relative = prefix / "_index.md"
     ids = read(base / "index.json")
     groups = {}
+    gaps = []
+    source = base / "SOURCE.md"
+    match = (re.search(r"^- Upstream commit: `([0-9a-f]{40})`$", source.read_text(encoding="utf-8"), re.MULTILINE)
+             if source.is_file() else None)
+    commit = match.group(1) if match else None
     for key in ids:
         record = read(base / "commands" / f"{key}.json")
         group = key.split(".", 1)[0]
@@ -131,29 +137,38 @@ def solidcraft_content(out, content, item, history):
         describe = prefix / "describe" / f"{key}.json"
         sources = [link("Registry JSON", native_link(doc, raw))]
         lines = []
+        captured = None
         if (out / describe).is_file():
             matches = [row for row in read(out / describe) if row.get("id") == key]
             if len(matches) != 1:
                 raise ValueError(f"Incorrect describe evidence: {key}")
             sources.append(link("Exact engine.describe JSON", native_link(doc, describe)))
-            schema = matches[0].get("input")
-            if not isinstance(schema, dict) or not schema.get("description"):
-                lines.extend([text(record.get("label", key)), ""])
-            for field in ("input", "output"):
-                if field in matches[0]:
-                    lines.extend(schema_markdown(matches[0][field], f"{field.title()} JSON Schema"))
-        else:
-            lines.extend([text(record.get("label", key)), "", "Typed schema not captured for this version and command.", ""])
+            captured = matches[0]
+        schema = captured.get("input") if captured is not None else None
+        if not isinstance(schema, dict) or not schema.get("description"):
+            lines.extend([text(record.get("label", key)), ""])
+        statuses = tuple(schema_status(captured, field) for field in ("input", "output"))
+        if any(status != "Available" for status in statuses):
+            gaps.append((link(key, f"commands/{key}.md"), *statuses))
+            lines.extend(["**Typed schema status:** Input — " + statuses[0]
+                          + "; Output — " + statuses[1] + ".", "",
+                          *upstream_source("solidcraft", commit)])
+        for field in ("input", "output"):
+            heading = f"{field.title()} JSON Schema"
+            if captured is not None and field in captured:
+                lines.extend(schema_markdown(captured[field], heading))
+            else:
+                reason = ("Typed schema not captured for this version and command."
+                          if captured is None else "The captured response does not contain this schema field.")
+                lines.extend(["## " + heading, "", reason, ""])
+            if field == "input" and schema is None:
+                lines.extend(parameter_reference(record.get("params")))
         lines[:0] = [" · ".join(sources), ""]
         lines.extend(["## Registry metadata", "", "Native parameter summary:", "", fence(str(record.get("params", "")), "text"), "", fence(record), "", *schema_history(history.get(key, []), version, key)])
         write_page(content, doc, key, lines, referenceBackend="solidcraft", referenceVersion=version, referenceCategory=group, referenceKind="command")
     lines = [f"{len(ids)} registered commands.", "", link("Full registry JSON", native_link(relative, prefix / "commands.json")), "",
              link("Source evidence", native_link(relative, prefix / "SOURCE.md")), ""]
-    source = base / "SOURCE.md"
-    if source.is_file():
-        match = re.search(r"^- Upstream commit: `([0-9a-f]{40})`$", source.read_text(encoding="utf-8"), re.MULTILINE)
-        if match:
-            lines.extend(upstream_source("solidcraft", match.group(1)))
+    lines.extend(upstream_source("solidcraft", commit))
     if "describe" in item:
         coverage = item["describe"]
         lines.extend([f'{coverage["input_schema_count"]} input and {coverage["output_schema_count"]} output schemas.',
@@ -176,6 +191,14 @@ def solidcraft_content(out, content, item, history):
                                 *comparison_pages(content, prefix, old, version, read(base / (name + ".json")),
                                                   typed=field.startswith("schema"))])
         write_page(content, prefix / "changes.md", f"SolidCraft {version} changes", changes, referenceBackend="solidcraft", referenceVersion=version, referenceKind="changes")
+    lines.extend([f"## Schema gaps ({len(gaps)} commands)", "",
+                  "Native null means the backend returned no typed schema. Field absent means the captured "
+                  "response omitted the field; not captured means no describe record is available. "
+                  "None of these states establishes whether a command works.", ""])
+    if gaps:
+        lines.extend(table(("Command", "Input schema", "Output schema"), gaps))
+    else:
+        lines.extend(["All registered commands have captured input and output schemas.", ""])
     lines.extend(["## Command registry", ""])
     for group, records in sorted(groups.items()):
         lines.extend(["### " + group, "", *table(("Command ID", "Label", "Parameter summary"), [
