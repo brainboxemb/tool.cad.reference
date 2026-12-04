@@ -18,7 +18,7 @@ class ParameterMarkdownTests(unittest.TestCase):
         self.assertIn("cb_diameter?, cb_depth?, name?", clauses[4])
 
     def test_escaped_quotes_curly_quotes_and_apostrophes(self):
-        value = 'name: "a\\";b"; note: “x;y”; thread (maker\\\'s drill); depth?'
+        value = 'name: "a\\";b"; note: “x;y”; thread?: (maker\\\'s drill); depth?'
         clauses = parameter_clauses(value)
         self.assertEqual(len(clauses), 4)
         self.assertEqual("".join(clauses), value)
