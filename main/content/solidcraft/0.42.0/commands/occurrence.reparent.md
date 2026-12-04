@@ -12,9 +12,24 @@
 
 Move to Component
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (1b1e940c)](https://github.com/tangency-labs/solidcraft/tree/1b1e940cc48e4d1d5d01971a4be20e2e55647066)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | occurrence; |
+| 2 | path?: exact placement; |
+| 3 | parent: component id or name (0 or "root" for the design); |
+| 4 | parent\_path?: the parent's placement to place it by (default: its only one, else the active one; every instance of the parent gets it). The placement keeps its world position; a move that would break a feature is refused |
 
 ## Output JSON Schema
 

@@ -12,9 +12,24 @@
 
 Convert STL to STEP
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (4ae1032c)](https://github.com/tangency-labs/solidcraft/tree/4ae1032cb75d15c45d07621107834ada04294aa7)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | input: STL (.stl) file path; |
+| 2 | output: STEP (.step or .stp) file path; |
+| 3 | units?: mm\|cm\|m\|in\|ft (default mm); |
+| 4 | tolerance?: length expression (default 0.05 mm); → \{input, path, bytes, format, converted\_bodies\}: converts the STL in a temporary design, leaving the open design unchanged |
 
 ## Output JSON Schema
 

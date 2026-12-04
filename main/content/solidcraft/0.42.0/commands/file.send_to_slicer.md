@@ -12,9 +12,25 @@
 
 Send to Slicer
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (1b1e940c)](https://github.com/tangency-labs/solidcraft/tree/1b1e940cc48e4d1d5d01971a4be20e2e55647066)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | slicer: id or name from file.slicers, or a program the user added under Custom…; |
+| 2 | bodies?: \[names\] (default: the selected bodies); |
+| 3 | wait?: block\|return\|no (default block: a slicer that drops a file at a cold start is started alone and the call waits up to 10 s for it to be ready, then sends; return: start it and answer \{starting\}; no: send now); |
+| 4 | single\_instance?: bool (default true: PrusaSlicer, SuperSlicer and Cura load the file in the window that is open); |
+| 5 | format?: 3mf\|stl\|3mf-tagged (default 3mf, in millimetres; STL if that can't be written) → saves the bodies in this user's slicer folder and opens the file in the slicer. The file name stays the same for the same design and bodies, so sending again replaces it (use the slicer's Reload from disk) |
 
 ## Output JSON Schema
 

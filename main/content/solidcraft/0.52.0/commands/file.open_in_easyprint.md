@@ -12,9 +12,23 @@
 
 Open with EasyPrint
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (4ae1032c)](https://github.com/tangency-labs/solidcraft/tree/4ae1032cb75d15c45d07621107834ada04294aa7)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | consent: bool (required: true only once the user has agreed to upload the model to Printables' servers; it stays there for 30 minutes and opening it needs a Printables sign-in); |
+| 2 | bodies?: \[names\] (default: the selected bodies); |
+| 3 | format?: 3mf\|stl (default 3mf, in millimetres) → uploads the bodies to EasyPrint, Printables' slicer in the browser, and opens it in the browser. 100 MB at most. Works in the desktop app and the browser build; the CLI has no way to upload yet |
 
 ## Output JSON Schema
 

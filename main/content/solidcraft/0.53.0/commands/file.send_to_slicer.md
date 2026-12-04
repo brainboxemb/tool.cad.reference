@@ -12,9 +12,21 @@
 
 Send to Slicer
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (3e72c48c)](https://github.com/tangency-labs/solidcraft/tree/3e72c48cab23928618506027d7832d0477d56b56)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | slicer: id or name from file.slicers, or a program the user added under Custom…; bodies?: \[names\] (default: the selected bodies); wait?: block\|return\|no (default block: a slicer that drops a file at a cold start is started alone and the call waits up to 10 s for it to be ready, then sends; return: start it and answer \{starting\}; no: send now); single\_instance?: bool (default true: PrusaSlicer, SuperSlicer and Cura load the file in the window that is open); format?: 3mf\|stl\|3mf-tagged\|step (default 3mf, in millimetres; a 3MF that can't be written goes as STL; step: the bodies as exact B-rep with their colours, which the slicer meshes itself, for slicers that read STEP); name?: the file's name without extension, as the slicer shows it (default: the design's name and a code that tells designs and body selections apart; a given name is used as it is, so two sends under one name share one file; not used with copy\_to, whose file is named after the design; refused when it is blank, over 240 bytes, starts or ends with a space or a dot, holds / \\ : \* ? " \< \> \| or a control character, or is a name Windows keeps for a device, such as CON or NUL); copy\_to?: a folder to keep the file in instead (made if missing): it is named after the design with the next free -v\<N\>, and the reply has \`version\` and \`copy\`; copy\_overwrite?: bool (default false; with copy\_to: one file named after the design, replaced each time) → saves the bodies in this user's slicer folder and opens the file in the slicer. The file name stays the same for the same design and bodies, so sending again replaces it (use the slicer's Reload from disk); with copy\_to the slicer opens the file in that folder instead |
 
 ## Output JSON Schema
 

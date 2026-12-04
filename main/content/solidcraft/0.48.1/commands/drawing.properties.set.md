@@ -12,9 +12,21 @@
 
 Change Drawing Properties
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (e5bc9288)](https://github.com/tangency-labs/solidcraft/tree/e5bc9288aab2f6f1d8661afc6d9702d75a6e171e)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | key and value, or values: \{key: value, …\} (all or nothing, one undo step), as document.metadata.set takes them → metadata, changed: \[keys\] |
 
 ## Output JSON Schema
 

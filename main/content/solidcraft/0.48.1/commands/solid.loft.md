@@ -12,9 +12,24 @@
 
 Loft
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (e5bc9288)](https://github.com/tangency-labs/solidcraft/tree/e5bc9288aab2f6f1d8661afc6d9702d75a6e171e)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | sections: \[\{sketch, profiles?\} \| \{sketch, point: id\} (an apex)\] (2…50, in order; matching hole counts, no holes at an apex); |
+| 2 | rails?: \[\{sketch, curves: \[ids in order\]\}\] (one or two guide rails from the first section to the last, through every section's outline: the loft follows them between the sections; not with sections that have holes); |
+| 3 | rail\_fit?: scale\|stretch (default scale: with one rail the sections grow evenly with the rail's distance from their middle, with two with the distance between the rails; stretch: only that way); |
+| 4 | operation?, touching?, targets? (Join excludes hidden bodies from automatic targets; explicit targets or participants may include them), name?, body\_name? |
 
 ## Output JSON Schema
 

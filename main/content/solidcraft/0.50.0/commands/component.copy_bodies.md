@@ -12,9 +12,23 @@
 
 Paste Bodies
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (eeb366c2)](https://github.com/tangency-labs/solidcraft/tree/eeb366c2ff276987a15c043d63b9072b58274703)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | bodies: \[names, as the Browser shows them: a body seen in another placement of its component (\`Cube (B:2)\`) is copied from there\]; |
+| 2 | component?: where the copies go (default: the active one); |
+| 3 | component\_path?: its placement to place them by (default: its only one, else the active one; a component placed more than once gets them in every instance). Each copy stays where its body is in the world; the copies' names come back as \`bodies\` |
 
 ## Output JSON Schema
 

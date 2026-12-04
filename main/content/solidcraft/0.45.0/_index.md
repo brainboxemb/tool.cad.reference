@@ -21,6 +21,96 @@
 
 [Version changes](changes.md) — Registry from 0.43.0: +161 / −0 / 76 changed · Typed from 0.43.0: +161 / −0 / 127 changed
 
+## Schema gaps (83 commands)
+
+Native null means the backend returned no typed schema. Field absent means the captured response omitted the field; not captured means no describe record is available. None of these states establishes whether a command works.
+
+| Command | Input schema | Output schema |
+| --- | --- | --- |
+| [appearance.chain](commands/appearance.chain.md) | Native null | Native null |
+| [appearance.favorite](commands/appearance.favorite.md) | Native null | Native null |
+| [appearance.paste](commands/appearance.paste.md) | Native null | Native null |
+| [appearance.replace](commands/appearance.replace.md) | Native null | Native null |
+| [assembly.bom.item.set](commands/assembly.bom.item.set.md) | Native null | Native null |
+| [assembly.bom.renumber](commands/assembly.bom.renumber.md) | Native null | Native null |
+| [component.copy\_bodies](commands/component.copy_bodies.md) | Native null | Native null |
+| [component.paste\_from\_design](commands/component.paste_from_design.md) | Native null | Native null |
+| [drawing.annotations.align](commands/drawing.annotations.align.md) | Native null | Native null |
+| [drawing.annotations.space](commands/drawing.annotations.space.md) | Native null | Native null |
+| [drawing.balloon](commands/drawing.balloon.md) | Native null | Native null |
+| [drawing.balloon.auto](commands/drawing.balloon.auto.md) | Native null | Native null |
+| [drawing.centre\_mark](commands/drawing.centre_mark.md) | Native null | Native null |
+| [drawing.check.planned](commands/drawing.check.planned.md) | Native null | Native null |
+| [drawing.close](commands/drawing.close.md) | Native null | Native null |
+| [drawing.create](commands/drawing.create.md) | Available | Native null |
+| [drawing.datum](commands/drawing.datum.md) | Native null | Native null |
+| [drawing.delete](commands/drawing.delete.md) | Native null | Native null |
+| [drawing.dimension](commands/drawing.dimension.md) | Native null | Native null |
+| [drawing.dimension.chain](commands/drawing.dimension.chain.md) | Native null | Native null |
+| [drawing.dimension.from\_model.planned](commands/drawing.dimension.from_model.planned.md) | Native null | Native null |
+| [drawing.dimension.suggest](commands/drawing.dimension.suggest.md) | Native null | Native null |
+| [drawing.dimension.tidy](commands/drawing.dimension.tidy.md) | Native null | Native null |
+| [drawing.export.planned](commands/drawing.export.planned.md) | Native null | Native null |
+| [drawing.gdt](commands/drawing.gdt.md) | Native null | Native null |
+| [drawing.hatch](commands/drawing.hatch.md) | Native null | Native null |
+| [drawing.hole\_callout](commands/drawing.hole_callout.md) | Native null | Native null |
+| [drawing.image](commands/drawing.image.md) | Native null | Native null |
+| [drawing.inspect](commands/drawing.inspect.md) | Native null | Native null |
+| [drawing.leader](commands/drawing.leader.md) | Native null | Native null |
+| [drawing.line](commands/drawing.line.md) | Native null | Native null |
+| [drawing.list](commands/drawing.list.md) | Native null | Native null |
+| [drawing.note](commands/drawing.note.md) | Native null | Native null |
+| [drawing.note.chamfer](commands/drawing.note.chamfer.md) | Native null | Native null |
+| [drawing.open](commands/drawing.open.md) | Native null | Native null |
+| [drawing.parts\_list](commands/drawing.parts_list.md) | Native null | Native null |
+| [drawing.parts\_list.renumber](commands/drawing.parts_list.renumber.md) | Native null | Native null |
+| [drawing.print](commands/drawing.print.md) | Native null | Native null |
+| [drawing.properties](commands/drawing.properties.md) | Native null | Native null |
+| [drawing.properties.remove](commands/drawing.properties.remove.md) | Native null | Native null |
+| [drawing.properties.set](commands/drawing.properties.set.md) | Native null | Native null |
+| [drawing.replace\_model](commands/drawing.replace_model.md) | Native null | Native null |
+| [drawing.resources](commands/drawing.resources.md) | Native null | Native null |
+| [drawing.revise.planned](commands/drawing.revise.planned.md) | Native null | Native null |
+| [drawing.revision](commands/drawing.revision.md) | Native null | Native null |
+| [drawing.revision.tag.add.planned](commands/drawing.revision.tag.add.planned.md) | Native null | Native null |
+| [drawing.revision\_table](commands/drawing.revision_table.md) | Native null | Native null |
+| [drawing.set](commands/drawing.set.md) | Available | Native null |
+| [drawing.sheet\_sketch](commands/drawing.sheet_sketch.md) | Native null | Native null |
+| [drawing.surface\_texture](commands/drawing.surface_texture.md) | Native null | Native null |
+| [drawing.table.edit.planned](commands/drawing.table.edit.planned.md) | Native null | Native null |
+| [drawing.update.planned](commands/drawing.update.planned.md) | Native null | Native null |
+| [drawing.view.auxiliary.planned](commands/drawing.view.auxiliary.planned.md) | Native null | Native null |
+| [drawing.view.base.planned](commands/drawing.view.base.planned.md) | Native null | Native null |
+| [drawing.view.break](commands/drawing.view.break.md) | Native null | Native null |
+| [drawing.view.copy\_to\_sheet.planned](commands/drawing.view.copy_to_sheet.planned.md) | Native null | Native null |
+| [drawing.view.detail](commands/drawing.view.detail.md) | Native null | Native null |
+| [drawing.view.draft](commands/drawing.view.draft.md) | Native null | Native null |
+| [drawing.view.flat\_pattern](commands/drawing.view.flat_pattern.md) | Native null | Native null |
+| [drawing.view.move\_to\_sheet.planned](commands/drawing.view.move_to_sheet.planned.md) | Native null | Native null |
+| [drawing.view.pictorial](commands/drawing.view.pictorial.md) | Native null | Native null |
+| [drawing.view.projected.planned](commands/drawing.view.projected.planned.md) | Native null | Native null |
+| [drawing.view.section.planned](commands/drawing.view.section.planned.md) | Native null | Native null |
+| [drawing.views.align](commands/drawing.views.align.md) | Native null | Native null |
+| [drawing.weld](commands/drawing.weld.md) | Native null | Native null |
+| [face.delete](commands/face.delete.md) | Native null | Native null |
+| [file.copy](commands/file.copy.md) | Native null | Native null |
+| [file.move](commands/file.move.md) | Native null | Native null |
+| [file.open\_in\_easyprint](commands/file.open_in_easyprint.md) | Native null | Native null |
+| [file.send\_to\_slicer](commands/file.send_to_slicer.md) | Native null | Native null |
+| [file.trash](commands/file.trash.md) | Native null | Native null |
+| [inspect.compare\_picture](commands/inspect.compare_picture.md) | Native null | Native null |
+| [occurrence.reparent](commands/occurrence.reparent.md) | Native null | Native null |
+| [solid.draft](commands/solid.draft.md) | Native null | Native null |
+| [solid.hole](commands/solid.hole.md) | Native null | Native null |
+| [solid.loft](commands/solid.loft.md) | Native null | Native null |
+| [solid.offset\_face](commands/solid.offset_face.md) | Native null | Native null |
+| [solid.shell](commands/solid.shell.md) | Native null | Native null |
+| [solid.thread](commands/solid.thread.md) | Native null | Native null |
+| [surface.fillet](commands/surface.fillet.md) | Native null | Native null |
+| [view.fit](commands/view.fit.md) | Native null | Native null |
+| [view.home](commands/view.home.md) | Native null | Native null |
+| [view.render\_stage](commands/view.render_stage.md) | Native null | Native null |
+
 ## Command registry
 
 ### appearance

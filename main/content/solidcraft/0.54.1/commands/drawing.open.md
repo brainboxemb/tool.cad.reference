@@ -12,9 +12,21 @@
 
 Open Drawing
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (c8cf30aa)](https://github.com/tangency-labs/solidcraft/tree/c8cf30aafdb524964e11f46a48bc2ccd4009da0f)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | drawing: id (from drawing.list) or name (one only one drawing has) → as drawing.inspect. The drawing commands then change it; the model's wait until drawing.close |
 
 ## Output JSON Schema
 

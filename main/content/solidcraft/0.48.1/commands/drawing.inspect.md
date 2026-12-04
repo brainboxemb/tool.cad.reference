@@ -12,9 +12,21 @@
 
 Inspect Drawing
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (e5bc9288)](https://github.com/tangency-labs/solidcraft/tree/e5bc9288aab2f6f1d8661afc6d9702d75a6e171e)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | → \{id, name, units, projection, updates: automatic or deferred, language, font, line\_group, view\_letters: \{reuse, given\} (whether a deleted view's letter is given again, and how many letters have been given), font\_note: why its text is set in the built-in font instead (the font isn't on this computer, or can't be set on paper), or null, font\_fallbacks: which font set each script of its title blocks' text that the drawing's font lacks, as lines such as "Kana set in BIZ UDPGothic", properties, sources: \[\{id, path?: another design's file, as this design's file keeps it; none for the design itself\}\], sheets: \[\{id, name, size\_mm, orientation, title\_block (its definition, or null), title\_block\_cells: \[\{name, text, value?, notes?\}\] (each text cell as the sheet shows it, a cell that shows a logo, its \`image\` in \`title\_block\`, left out: its fields' values, nothing for one with none, or the text typed over it with the value it hides as \`value\`; \`notes\` are what doesn't fit on paper, each \{fit: chars (with count and max), height or width\}, shown whole, or \{refused: why\} for a label or value the drawing's font can't set, left off the sheet), title\_block\_overrides, dpi, line\_group (its own, or null for the drawing's), documents, excluded, views: \[\{id, kind: base\|projected\|section, parent?, side?, label, dimensions: \[ids\], balloons: \[ids\], notes: \[ids\]\}\], base views by id, each followed by those projected or cut from it, notes: \[ids\] (on the sheet itself), tables, images, revision\_tags: \[ids\], each list by id: what the sheet shows, as the Browser lists it\}\], symbols: \[\{id, name, prompts: \[keys\]\}\], revisions: \{rows: \[\{row, revision, description, designer, checker, date, hidden\}\], the oldest first (the newest is the drawing's revision), next: the revision a new row gets\}\}. Read-only. |
 
 ## Output JSON Schema
 

@@ -12,9 +12,21 @@
 
 Cycle Component Color
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (1b1e940c)](https://github.com/tangency-labs/solidcraft/tree/1b1e940cc48e4d1d5d01971a4be20e2e55647066)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | component: id or name; saves the next identification colour and turns Component Colors on; shared by every instance, separate from appearances |
 
 ## Output JSON Schema
 

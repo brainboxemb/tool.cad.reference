@@ -12,9 +12,25 @@
 
 Shell
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (1b1e940c)](https://github.com/tangency-labs/solidcraft/tree/1b1e940cc48e4d1d5d01971a4be20e2e55647066)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | faces: \[\[x,y,z\] points on the faces to remove, or face names from model.faces; none: a closed hollow body\]; |
+| 2 | thickness: expr; |
+| 3 | direction?: inside\|outside\|both; |
+| 4 | tangent\_chain?: bool (also open faces joined smoothly to the picked ones); |
+| 5 | body? (needed with no faces when there are several bodies) |
 
 ## Output JSON Schema
 

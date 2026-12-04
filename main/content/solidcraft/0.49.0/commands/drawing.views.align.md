@@ -12,9 +12,19 @@
 
 Align Views
 
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (10e6242c)](https://github.com/tangency-labs/solidcraft/tree/10e6242c3a94e942c8fc11e78965ef1cd21e4856)
+
 ## Input JSON Schema
 
 Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+No native parameter text available.
 
 ## Output JSON Schema
 
