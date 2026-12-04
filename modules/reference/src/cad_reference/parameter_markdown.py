@@ -1,4 +1,6 @@
 """Conservative reading aid for native registry prose, not a parameter grammar."""
+import re
+
 from .markdown import table, text
 
 
@@ -12,10 +14,11 @@ def schema_status(captured, field):
 
 
 def parameter_clauses(value):
-    """Split only at top-level semicolons, retaining every character.
+    """Split at top-level semicolons before parameter-like declarations.
 
-    Alternatives, comma groups and nested constraints stay together. If the
-    notation is unbalanced, keep the entire original summary as one clause.
+    Retain every character. Alternatives, comma groups and nested constraints
+    stay together. Tolerate stray closing punctuation in native prose; if an
+    opening delimiter is unresolved or mismatched, keep the original summary.
     """
     stack = []
     closing = {"(": ")", "[": "]", "{": "}"}
@@ -37,9 +40,10 @@ def parameter_clauses(value):
         elif char in closing:
             stack.append(closing[char])
         elif char in closing.values():
-            if not stack or stack.pop() != char:
+            if stack and stack.pop() != char:
                 return [value]
-        elif char == ";" and not stack and value[index + 1:].strip():
+        elif char == ";" and not stack and re.match(
+                r"\s*[A-Za-z_][\w.]*(?:\?|\s*[:|,]|\s*$)", value[index + 1:]):
             clauses.append(value[start:index + 1])
             start = index + 1
     if stack or quote is not None:
@@ -51,7 +55,7 @@ def parameter_reference(value):
     """Render native prose without guessing types, defaults or required fields."""
     lines = ["## Derived parameter reference", "",
              "Reading aid derived from the native registry parameter summary, not a JSON Schema. "
-             "Alternatives and related fields stay together; types, requiredness and defaults "
+             "Groups are visual only; types, requiredness and defaults "
              "are not inferred. See Registry metadata for the exact native text.", ""]
     if not isinstance(value, str) or not value.strip():
         return lines + ["No native parameter text available.", ""]

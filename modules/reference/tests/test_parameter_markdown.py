@@ -24,8 +24,15 @@ class ParameterMarkdownTests(unittest.TestCase):
         self.assertEqual("".join(clauses), value)
 
     def test_unbalanced_notation_fails_closed(self):
-        for value in ("a; b: [1,2; c", "a; b: ]", 'a; name: "unclosed; b'):
+        for value in ("a; b: [1,2; c", "a; b: [1,2)", 'a; name: "unclosed; b'):
             self.assertEqual(parameter_clauses(value), [value])
+
+    def test_stray_closing_punctuation_in_native_prose(self):
+        value = "class?: tolerance (standard); a thread takes none; needs thread); depth?: length"
+        clauses = parameter_clauses(value)
+        self.assertEqual(len(clauses), 2)
+        self.assertEqual("".join(clauses), value)
+        self.assertIn("needs thread)", clauses[0])
 
     def test_projection_is_not_a_schema(self):
         body = "\n".join(parameter_reference("position: [x,y,z] | sketch; depth?"))
