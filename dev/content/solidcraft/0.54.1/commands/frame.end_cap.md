@@ -627,6 +627,7 @@ faces: [{face:[x,y,z],body,index,path?}] planar end faces of frame members, pick
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/frame.end_cap.md) | unchanged | output: modified |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/frame.end_cap.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/frame.end_cap.md) | unchanged | unchanged |

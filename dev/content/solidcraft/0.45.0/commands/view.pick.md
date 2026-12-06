@@ -249,6 +249,7 @@ rays: [{origin: [x,y,z], dir: [x,y,z]}] (at most 1024); all?: bool (every body e
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/view.pick.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.pick.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/view.pick.md) | metadata changed | input: modified |
 | [0.52.0](../../0.52.0/commands/view.pick.md) | unchanged | unchanged |

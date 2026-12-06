@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a 3D sketch at the timeline marker. Result: uid, name. Its reference: model_reference {\"command\": \"sketch3d.create\"}.",
+  "examples": [
+    {
+      "cmd": "sketch3d.create"
+    },
+    {
+      "cmd": "sketch3d.create",
+      "name": "Route",
+      "support": "xz"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch3d.create"
+    },
+    "name": {
+      "description": "Its name; default the next 3DSketch<n>",
+      "type": "string"
+    },
+    "support": {
+      "description": "What its frame follows: xy (the default), xz, yz, a construction plane \"F5\" or a planar face {\"face\", \"body\"}",
+      "type": [
+        "string",
+        "object"
+      ]
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "sketch3d.create",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -318,6 +318,7 @@ feature: id|name | features: [id|name] | groups: [timeline folder ids] (a folder
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/timeline.delete.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/timeline.delete.md) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/timeline.delete.md) | unchanged | unchanged |

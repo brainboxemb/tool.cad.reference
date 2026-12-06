@@ -123,6 +123,7 @@ Native parameter summary:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/edit.checkpoint.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/edit.checkpoint.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/edit.checkpoint.md) | metadata changed | output: modified |

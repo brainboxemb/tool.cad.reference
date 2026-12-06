@@ -756,6 +756,7 @@ body: name; plane: XY|XZ|YZ|plane name|{origin, normal} — or tool: {body, poin
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/solid.split_body.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/solid.split_body.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/solid.split_body.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.split_body.md) | metadata changed | input: modified |

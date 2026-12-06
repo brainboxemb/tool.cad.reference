@@ -1,0 +1,586 @@
+[
+  {
+    "id": "inspect.tolerance_stack",
+    "input": {
+      "$defs": {
+        "CoatingEffect": {
+          "description": "How surface coating buildup shifts the 1D stackup clearance.",
+          "oneOf": [
+            {
+              "const": "reduce_clearance",
+              "description": "Coating adds material on every coated surface and always reduces mating clearance\n(shrinks internal bores/slots and enlarges external pins/tabs) by\n`\u2212|sign| \u00b7 coating_surfaces \u00b7 coating_thickness`.",
+              "type": "string"
+            },
+            {
+              "const": "add_to_dimension",
+              "description": "Coating increases this contributor's dimension by `+coating_surfaces \u00b7 coating_thickness`\nbefore multiplying by `sign` (for spacers or shims whose coating opens a gap).",
+              "type": "string"
+            }
+          ]
+        },
+        "StackContributorInput": {
+          "additionalProperties": false,
+          "description": "One dimensional contributor in a 1D tolerance stackup chain.",
+          "properties": {
+            "coating_effect": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CoatingEffect"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "How coating buildup affects the stack clearance (default `reduce_clearance`)."
+            },
+            "coating_surfaces": {
+              "default": null,
+              "description": "Number of coated surfaces on this contributor (0 to 16; defaults to `1` when\n`coating_thickness > 0`, else `0`; use `2` for a cylindrical diameter).",
+              "format": "uint32",
+              "maximum": 16,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "coating_thickness": {
+              "default": null,
+              "description": "Nominal coating buildup thickness per coated surface in mm (non-negative, default `0.0`;\ne.g. `0.025` mm for Type III hardcoat anodize buildup).",
+              "format": "double",
+              "minimum": 0.0,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "coating_tolerance": {
+              "default": null,
+              "description": "Symmetric `\u00b1` tolerance on per-surface coating thickness in mm (non-negative, at most\n`coating_thickness`, default `0.0`).",
+              "format": "double",
+              "minimum": 0.0,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "distribution": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ToleranceDistribution"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Statistical distribution across this contributor's tolerance band (default `normal`)."
+            },
+            "minus": {
+              "default": null,
+              "description": "Lower tolerance deviation in mm (e.g. `-0.025`, or positive for ISO interference fits).\nMust satisfy `minus <= plus`.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "name": {
+              "default": null,
+              "description": "Display name for this contributor (defaults to `item_<index>`).",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "nominal": {
+              "default": null,
+              "description": "Nominal dimension in mm. Provide either `nominal` or `parameter`, not both.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "parameter": {
+              "default": null,
+              "description": "Name of a numeric design parameter (evaluated in mm) to use as the nominal value.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "plus": {
+              "default": null,
+              "description": "Upper tolerance deviation in mm (e.g. `+0.025`, or `0.0` / negative for ISO shaft fits).\nMust satisfy `minus <= plus`.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sigma_level": {
+              "default": null,
+              "description": "Process sigma level spanning the tolerance half-width for `normal` contributors (e.g. `3.0`\nfor `\u00b13\u03c3` / `C_p = 1.0`, `6.0` for Six Sigma; default `3.0`, range `(0, 12]`).",
+              "format": "double",
+              "maximum": 12.0,
+              "minimum": 0.0,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sign": {
+              "default": null,
+              "description": "Sensitivity / direction coefficient in the stack equation `G = \u03a3 sign_i \u00b7 x_i` (default\n`+1.0`; use `+1` for gap-opening features like bores/slots and `-1` for gap-closing\nfeatures like pins/tabs). Must be finite and non-zero.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "tolerance": {
+              "default": null,
+              "description": "Symmetric bilateral tolerance `\u00b1t` in mm (non-negative). Cannot be combined with `plus` or\n`minus`.",
+              "format": "double",
+              "minimum": 0.0,
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "ToleranceDistribution": {
+          "description": "Statistical distribution assumed across a contributor's tolerance band.",
+          "oneOf": [
+            {
+              "const": "normal",
+              "description": "Gaussian distribution centred on the tolerance band midpoint with `\u00b1sigma_level\u00b7\u03c3` spanning\nthe band (default: `3\u03c3`, `C_p = 1.0`).",
+              "type": "string"
+            },
+            {
+              "const": "uniform",
+              "description": "Uniform distribution over `[midpoint \u2212 half_band, midpoint + half_band]`.",
+              "type": "string"
+            },
+            {
+              "const": "triangular",
+              "description": "Symmetric triangular distribution over `[midpoint \u2212 half_band, midpoint + half_band]`.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`inspect.tolerance_stack`: 1D worst-case, RSS and Monte Carlo fit/clearance stackup analysis.",
+      "properties": {
+        "contributors": {
+          "description": "Ordered list of 1 to 256 dimensional contributors forming the 1D chain.",
+          "items": {
+            "$ref": "#/$defs/StackContributorInput"
+          },
+          "type": "array"
+        },
+        "min_clearance": {
+          "default": null,
+          "description": "Minimum required clearance in mm below which a build is counted as binding/interfering\n(default `0.0`).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rss_sigma": {
+          "default": null,
+          "description": "Sigma multiplier for the RSS interval `mean \u00b1 rss_sigma \u00b7 std_dev` (default `3.0`, range\n`(0, 12]`).",
+          "format": "double",
+          "maximum": 12.0,
+          "minimum": 0.0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "seed": {
+          "default": null,
+          "description": "Deterministic PRNG seed for the Monte Carlo simulation (default `42`).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "trials": {
+          "default": null,
+          "description": "Number of deterministic Monte Carlo trials (1 to 500000, default `10000`).",
+          "format": "uint64",
+          "maximum": 500000,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "contributors"
+      ],
+      "title": "ToleranceStackParams",
+      "type": "object"
+    },
+    "label": "Tolerance Stackup",
+    "output": {
+      "$defs": {
+        "MonteCarloSummary": {
+          "description": "Deterministic-seed Monte Carlo simulation summary.",
+          "properties": {
+            "bind_count": {
+              "description": "Count of trials with `clearance < min_clearance`.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "max": {
+              "description": "Maximum observed clearance across all trials in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "mean": {
+              "description": "Sample mean clearance in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "min": {
+              "description": "Minimum observed clearance across all trials in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "p01": {
+              "description": "1st percentile clearance in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "p05": {
+              "description": "5th percentile clearance in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "p50": {
+              "description": "50th percentile (median) clearance in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "p95": {
+              "description": "95th percentile clearance in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "p99": {
+              "description": "99th percentile clearance in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "p_bind": {
+              "description": "Empirical bind probability `bind_count / trials`.",
+              "format": "double",
+              "type": "number"
+            },
+            "seed": {
+              "description": "PRNG seed used.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "std_dev": {
+              "description": "Sample standard deviation in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "trials": {
+              "description": "Number of trials simulated.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "trials",
+            "seed",
+            "mean",
+            "std_dev",
+            "min",
+            "max",
+            "p01",
+            "p05",
+            "p50",
+            "p95",
+            "p99",
+            "bind_count",
+            "p_bind"
+          ],
+          "type": "object"
+        },
+        "RssSummary": {
+          "description": "Root-sum-square (statistical) clearance summary.",
+          "properties": {
+            "binds": {
+              "description": "Whether `min < min_clearance`.",
+              "type": "boolean"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "max": {
+              "description": "Statistical upper bound `mean + sigma_multiplier \u00b7 std_dev` in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "mean": {
+              "description": "Mean clearance in mm (using each contributor's tolerance-band midpoint and coating shift).",
+              "format": "double",
+              "type": "number"
+            },
+            "min": {
+              "description": "Statistical lower bound `mean \u2212 sigma_multiplier \u00b7 std_dev` in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "p_bind_analytical": {
+              "description": "Normal-approximation probability `P(clearance < min_clearance)` (exact for all-normal\nchains).",
+              "format": "double",
+              "type": "number"
+            },
+            "sigma_multiplier": {
+              "description": "Sigma multiplier applied for `min` and `max`.",
+              "format": "double",
+              "type": "number"
+            },
+            "std_dev": {
+              "description": "Combined 1\u03c3 standard deviation in mm.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "mean",
+            "std_dev",
+            "sigma_multiplier",
+            "min",
+            "max",
+            "p_bind_analytical",
+            "binds"
+          ],
+          "type": "object"
+        },
+        "StackContributorReport": {
+          "description": "Per-contributor breakdown in the stackup reply.",
+          "properties": {
+            "coating_shift": {
+              "description": "Net shift applied to the stack clearance by surface coating buildup in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "distribution": {
+              "$ref": "#/$defs/ToleranceDistribution",
+              "description": "Distribution used for this contributor."
+            },
+            "effective_mean": {
+              "description": "Mean contribution to the stack clearance (including coating shift) in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "minus": {
+              "description": "Lower tolerance deviation in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "name": {
+              "description": "Contributor name.",
+              "type": "string"
+            },
+            "nominal": {
+              "description": "Nominal dimension in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "parameter": {
+              "description": "Linked design parameter name when resolved from the open document.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "plus": {
+              "description": "Upper tolerance deviation in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "sign": {
+              "description": "Sensitivity / direction coefficient.",
+              "format": "double",
+              "type": "number"
+            },
+            "std_dev": {
+              "description": "1\u03c3 standard deviation contributed to the stack clearance in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "variance_share_pct": {
+              "description": "Share of total stack variance (`\u03c3_i\u00b2 / \u03c3_total\u00b2 \u00d7 100`, or `0` if total variance is zero).",
+              "format": "double",
+              "type": "number"
+            },
+            "worst_case_half_band": {
+              "description": "Worst-case half-band contributed to the stack (dimension + coating) in mm.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "name",
+            "nominal",
+            "plus",
+            "minus",
+            "sign",
+            "effective_mean",
+            "worst_case_half_band",
+            "coating_shift",
+            "std_dev",
+            "variance_share_pct",
+            "distribution"
+          ],
+          "type": "object"
+        },
+        "ToleranceDistribution": {
+          "description": "Statistical distribution assumed across a contributor's tolerance band.",
+          "oneOf": [
+            {
+              "const": "normal",
+              "description": "Gaussian distribution centred on the tolerance band midpoint with `\u00b1sigma_level\u00b7\u03c3` spanning\nthe band (default: `3\u03c3`, `C_p = 1.0`).",
+              "type": "string"
+            },
+            {
+              "const": "uniform",
+              "description": "Uniform distribution over `[midpoint \u2212 half_band, midpoint + half_band]`.",
+              "type": "string"
+            },
+            {
+              "const": "triangular",
+              "description": "Symmetric triangular distribution over `[midpoint \u2212 half_band, midpoint + half_band]`.",
+              "type": "string"
+            }
+          ]
+        },
+        "WorstCaseSummary": {
+          "description": "Worst-case clearance summary.",
+          "properties": {
+            "binds": {
+              "description": "Whether `min < min_clearance` (worst-case bind or interference).",
+              "type": "boolean"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "half_band": {
+              "description": "Half-width `(max \u2212 min) / 2` in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "max": {
+              "description": "Maximum possible clearance in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "min": {
+              "description": "Minimum possible clearance in mm.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "half_band",
+            "binds"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "`inspect.tolerance_stack`'s reply.",
+      "properties": {
+        "coating_shift_total": {
+          "description": "Total clearance shift from surface coating buildup in mm.",
+          "format": "double",
+          "type": "number"
+        },
+        "contributors": {
+          "description": "Per-contributor breakdown and variance sensitivity shares.",
+          "items": {
+            "$ref": "#/$defs/StackContributorReport"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "min_clearance": {
+          "description": "Clearance threshold below which a build is counted as binding/interfering in mm.",
+          "format": "double",
+          "type": "number"
+        },
+        "monte_carlo": {
+          "$ref": "#/$defs/MonteCarloSummary",
+          "description": "Deterministic-seed Monte Carlo simulation results."
+        },
+        "nominal": {
+          "description": "Nominal clearance in mm including surface coating buildup.",
+          "format": "double",
+          "type": "number"
+        },
+        "nominal_uncoated": {
+          "description": "Nominal clearance in mm before surface coating buildup.",
+          "format": "double",
+          "type": "number"
+        },
+        "rss": {
+          "$ref": "#/$defs/RssSummary",
+          "description": "Root-sum-square statistical bounds and analytical normal-sum bind probability."
+        },
+        "worst_case": {
+          "$ref": "#/$defs/WorstCaseSummary",
+          "description": "Worst-case bounds and interference flag."
+        }
+      },
+      "required": [
+        "nominal",
+        "nominal_uncoated",
+        "coating_shift_total",
+        "min_clearance",
+        "worst_case",
+        "rss",
+        "monte_carlo",
+        "contributors"
+      ],
+      "title": "ToleranceStackReply",
+      "type": "object"
+    },
+    "params": "contributors: [{name?, nominal? (mm) | parameter? (design parameter name), tolerance? (\u00b1mm) | plus?/minus? (mm), sign?: +1|-1|number (default 1), coating_thickness?: mm (default 0), coating_tolerance?: \u00b1mm (default 0), coating_surfaces?: 0..=16, coating_effect?: reduce_clearance|add_to_dimension, distribution?: normal|uniform|triangular, sigma_level?: (0, 12] (default 3)}], min_clearance?: mm (default 0), rss_sigma?: (0, 12] (default 3), trials?: 1..=500000 (default 10000), seed?: u64 (default 42) \u2192 nominal, nominal_uncoated, coating_shift_total, min_clearance, worst_case: {min, max, half_band, binds}, rss: {mean, std_dev, sigma_multiplier, min, max, p_bind_analytical, binds}, monte_carlo: {trials, seed, mean, std_dev, min, max, p01, p05, p50, p95, p99, bind_count, p_bind}, contributors: [{...}]"
+  }
+]

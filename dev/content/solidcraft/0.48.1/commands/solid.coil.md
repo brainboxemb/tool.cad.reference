@@ -1189,6 +1189,7 @@ diameter; two of revolutions (or turns), height, pitch; section_size; section?: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/solid.coil.md) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/solid.coil.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/solid.coil.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/solid.coil.md) | metadata changed | input: modified |

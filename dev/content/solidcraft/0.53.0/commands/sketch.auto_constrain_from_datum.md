@@ -216,6 +216,7 @@ datum: point ref (default origin); like AutoConstrain with positions measured fr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.auto_constrain_from_datum.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.auto_constrain_from_datum.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.auto_constrain_from_datum.md) | unchanged | unchanged |

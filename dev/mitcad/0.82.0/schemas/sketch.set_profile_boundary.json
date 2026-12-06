@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Profile Boundary: curves of the face outline a sketch got when it was made (a projection marked automatic) bound profiles as the user's own curves do, or no longer. A chosen circle of the outline inside an area the user's curves close (an inset of the outline) makes a hole in it; the curves stay linked to the face's edges. The choice is saved in the projection's boundaries. Refused in words for a curve that is not of the automatic outline. Its reference: model_reference {\"command\": \"sketch.set_profile_boundary\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.set_profile_boundary",
+      "curves": [
+        "c12",
+        "c14"
+      ],
+      "sketch": "F3"
+    }
+  ],
+  "properties": {
+    "boundary": {
+      "default": true,
+      "description": "They bound profiles",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "sketch.set_profile_boundary"
+    },
+    "curves": {
+      "description": "The outline's curves (c<n>)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "curves"
+  ],
+  "title": "sketch.set_profile_boundary",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

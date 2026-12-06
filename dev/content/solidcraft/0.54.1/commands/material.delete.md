@@ -166,6 +166,7 @@ material: a material defined in this design; replace?: material for the bodies a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/material.delete.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/material.delete.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/material.delete.md) | unchanged | unchanged |

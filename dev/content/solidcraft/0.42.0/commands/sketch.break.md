@@ -328,6 +328,7 @@ curve: id, at: [x,y] (split at intersections; at a point where the curve ends an
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.break.md) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/sketch.break.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.break.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.break.md) | unchanged | unchanged |

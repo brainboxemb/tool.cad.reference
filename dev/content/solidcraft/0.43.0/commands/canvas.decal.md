@@ -472,6 +472,7 @@ path | data; face: [x,y,z] on a planar face (the image is centred there), or the
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/canvas.decal.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/canvas.decal.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/canvas.decal.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/canvas.decal.md) | unchanged | unchanged |

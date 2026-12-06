@@ -132,6 +132,7 @@ origin: a named joint origin; frame: bool: robot exports write it as a frame of 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/joint.origin_frame.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/joint.origin_frame.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/joint.origin_frame.md) | unchanged | unchanged |

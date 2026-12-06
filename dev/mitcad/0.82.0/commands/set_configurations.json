@@ -1,0 +1,186 @@
+[
+  {
+    "brief": false,
+    "command": "set_configurations",
+    "path": "Configurations: options, rows and rules > Commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets the design's configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {\"command\": \"set_configurations\"}.",
+      "examples": [
+        {
+          "cmd": "set_configurations",
+          "configurations": {
+            "options": [
+              "Size"
+            ],
+            "rows": [
+              {
+                "name": "M5",
+                "values": {
+                  "Size": "'M5'"
+                }
+              },
+              {
+                "name": "M6",
+                "values": {
+                  "Size": "'M6'"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "cmd": "set_configurations",
+          "configurations": null
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_configurations"
+        },
+        "configurations": {
+          "additionalProperties": false,
+          "description": "The table; null or an empty table removes it (model_reference {\"section\": \"Configurations: options, rows and rules\"})",
+          "properties": {
+            "closed": {
+              "default": false,
+              "description": "Only the rows' combinations are valid",
+              "type": "boolean"
+            },
+            "default": {
+              "description": "The row a design is inserted in; the first when left out",
+              "type": "string"
+            },
+            "open": {
+              "description": "A closed table's open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "options": {
+              "description": "The options: user parameters' names in choice order",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "parameters": {
+              "description": "The other parameters a closed table's rows set",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "rows": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "designation": {
+                    "description": "How a bill of materials names a part made in this row",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Unique in the table (M5x16)",
+                    "type": "string"
+                  },
+                  "part_number": {
+                    "description": "The supplier's article number",
+                    "type": "string"
+                  },
+                  "select": {
+                    "description": "An old table's selector values; migrated into values",
+                    "type": "object"
+                  },
+                  "supplier_url": {
+                    "description": "The supplier's product page (https)",
+                    "type": "string"
+                  },
+                  "values": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Expressions by parameter: the options' constants ('M5', \"16 mm\") and a closed table's other parameters",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "rules": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "comment": {
+                    "type": "string"
+                  },
+                  "else": {
+                    "description": "Actions when the condition does not hold",
+                    "items": {
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "enabled": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "then": {
+                    "description": "Actions: an option's restriction (option with values, exclude, min, max, step), require (with message), forbid, in_table with columns, or warn (a message: the combination is allowed, and configure and the form report the warning)",
+                    "items": {
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "when": {
+                    "description": "A condition (Color = 'Black'); true when left out",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "selectors": {
+              "description": "An old table's cascaded choices; migrated to options",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "set_configurations",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Commands and queries",
+    "sections": [],
+    "text": "Configurations: options, rows and rules > Commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_configurations` | `configurations` (the table, new or old form; null or an empty table removes it) | `rows` (count), `options` (names, after any migration), `added` (parameters the migration made), `warnings`; refused with the first problem; undo step `Edit Configurations` |\n\n## Filling a closed table\n\n**Add Option on a closed table with rows** is `set_configurations` with\nthe option in `options` and every row's value of it (the application gives\neach row the parameter's current value, a parameter column keeps its\nrows' values): a closed table refuses an option that a row has no value of\n(`M3: no value for Color`).\n\n### Configurations: options, rows and rules > The table\n\n`configurations` in the design file and in `set_configurations`:\n\n| Field | |\n|---|---|\n| `options` | names of user parameters, in choice order: the order in which the cascade repairs them and the choosers show them |\n| `closed` | default false. An **open** table allows every combination the rules allow; a **closed** table allows only its rows' combinations |\n| `parameters` | other parameters the rows set (a closed table only, as tables did before mitcad#798) |\n| `default` | a row's name; the first row when left out |\n| `rows` | presets: `name` (unique; what `apply_configuration`, `library.config`, BUILD's `build.rows` and `derived_part.config` name), `values` ({parameter: expression}: the options' constants and a closed table's `parameters`), and optional `designation`, `part_number`, `supplier_url` |\n| `rules` | see [Rules](#rules) (mitcad#799) |\n\n- **The UI's words** (mitcad#968, docs/ui-conventions.md\n  \"Configurations\"): the JSON keeps its names, and the window, the\n  Configuration bar and the user guide say **Possible values** for a\n  domain, **Allowed values** for `allowed`, **By formula** for a driven\n  option, **row** (configuration row) for a row and **Only these rows**\n  for `closed`; a closed table's restriction is named `Only these rows`\n  in `moves`, `refused` and `restricted_by`.\n\n- **Options.** An option is a user parameter. Its expression is a\n  constant (`'Black'`, `1200 mm`, `1`); choosing a value writes that\n  constant. An option whose expression is a formula is **driven**: it is\n  shown as driven (By formula), it is never moved, and a rule it breaks\n  refuses the change that made it so.\n\n- **Domain.** What an option can be before rules: a **list** (its\n  parameter's `values` limit, [Allowed values](#allowed-values)), else a\n  **range** (its `min`, `max` and `step`, [Parameter\n  limits](#parameter-limits)), else **free**.\n\n- **Rows.** In an open table a row sets options only; an option a row\n  leaves out keeps its value. In a closed table each row gives every\n  option a value, and no two rows the same combination. A row's option\n  values are constants.\n\n- **The row of a combination.** The row whose option values the\n  parameters have (all its values in a table without options) is the\n  combination's row; it gives the designation, the part\n  number and the supplier URL. Any other combination of an open table\n  takes the library's designation pattern with the option values in\n  braces (`ISO 4762 M{Size}x{Length}`: a text option's text, a number\n  option's number in its unit without the unit, `16`), as BUILD writes\n  `{L}`. A closed table refuses a combination that is no row, and a\n  command that chooses its options (`configure`, `set_parameter` of an\n  option, the cascade) also sets the row's other `parameters`, except\n  those the command sets itself.\n\n- **Problems** (`problems` of the queries; `set_configurations` and\n  opening a file refuse the table with the first): an option or parameter\n  that does not exist, is not a user parameter, or is listed twice; a\n  parameter that is both; an option of an open table among `parameters`\n  of rows (an open table's rows set options only); a row without a name,\n  two rows with the same name, a value for a parameter not in the table, a\n  row option value that is not a constant, a closed table's row without a\n  value for an option (`A: no value for Size`), two rows of a closed table\n  with the same combination (`B: another row has the same Size and\n  Length`), a value its parameter refuses (unit, cycle, syntax, a strict\n  limit: `A: d = 1 deg: …`), a default that is no row, and the rules'\n  problems ([Rules](#rules)).\n\n- **Old tables.** A table with `selectors` (before mitcad#798) opens as a\n  closed table: each selector becomes a text parameter of its name (the\n  next free name, `Size2`, when a parameter already has it, with a\n  warning), each row's `select` becomes its values of those options (as\n  texts: `\"Size\": \"'M5'\"`), and the new options take the values of the\n  row the parameters have (else of the default row). Row names, the\n  default, `parameters` and their values stay. An old table without\n  selectors (its rows chosen by name) is closed too: a table with\n  `parameters` and no `options` is always read as closed. The file is written in the\n  new form from then on; `set_configurations` reads the old form the same\n  way (the new parameters and the table are one undo step).\n\n### Configurations: options, rows and rules > Rules\n\n**Where a rule problem is** (mitcad#1064): the `configurations` query's\n`rule_problems` gives each rule problem as `index` (the rule's index in\n`rules`), `rule` (its name), `place`, `level` and `message` (the words of\n`problems`). `place` is `when`; an action of the then or else as\n`then.0` or `else.1` (an action of two kinds or of none, an action that\nnames no option, an `in_table` problem); or the part of an action:\n`then.0.option` (no option of the table), `then.0.values.2` and\n`then.0.exclude.0` (a listed value, by its index), `then.0.min`,\n`then.0.max`, `then.0.step`, `then.0.require`. It is null for the rule\nitself (no name, a name another rule has). `level` is `error` for the\nproblems above, and `warning` for a value outside its option's domain,\nwhich is no problem of the table and refuses nothing: a value of\n`values` or `exclude` that is no value of the option (`the rule Colors:\nvalues: Green is not one of the values of Color`), a `min` above all of\nits values or a `max` below all of them. The rule editor marks the block\nat the place. With `rules`, the query checks rules that are not set yet,\nas `set_configurations` would (the editor asks it where a refused rule is\nwrong).\n\n### Configurations: options, rows and rules > The cascade\n\nAfter every change of parameters (`set_parameter`, `apply_configuration`,\n`configure`, the parameters CSV import, `set_configurations`, and so MCP\nand the CLI, which send those commands), the model goes through the\noptions in order:\n\n1. An option keeps its value when it is allowed.\n\n2. Otherwise it **moves**: a number with a range to the nearest allowed\n   value by the step rule of [Parameter limits](#parameter-limits); a list\n   to the nearest listed value (a number), else to the default row's value\n   when it is allowed, else to the first allowed value; a single allowed\n   value is chosen by itself.\n\n3. An option the change itself set, an option before the first of those\n   (only the later options move; all may when the change set no option),\n   and a driven option, is never moved.\n\n### Configurations: options, rows and rules > Commands and queries\n\nTests: `core/model-tests/api/src/configurations_tests.rs` (`values` on\nnumbers and texts with save, load, undo, renames and the CSV; the\n`configure` query on list, range and driven options; `configure`; open\nand closed tables; an old table opened and written new; the design\nnote's rules and moves, opposite rules, an empty intersection, refusals\nof `set_parameter`, driven options and the CSV, renames and deletes,\nCheck Rules), `expr::limits::tests` (snapping to the allowed values),\n`library::tests` (the designation of a combination that is no row),\n`core/model-tests/links/src/library_tests.rs` (old tables through\n`set_configurations` and library parts).\n",
+    "truncated": false
+  }
+]

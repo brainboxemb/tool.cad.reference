@@ -107,6 +107,7 @@ fill: exact fill id. Removes that fill in one drawing undo step.
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.fill.delete.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.fill.delete.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.fill.delete.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |

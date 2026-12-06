@@ -252,6 +252,7 @@ sheet: id or name; kind: parts_list (at the top right; lists the component its s
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.table.add.md) | unchanged | input: modified |
 | [0.54.1](../../0.54.1/commands/drawing.table.add.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.table.add.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.table.add.md) | unchanged | unchanged |

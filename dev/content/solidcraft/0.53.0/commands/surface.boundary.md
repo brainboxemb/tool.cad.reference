@@ -903,6 +903,7 @@ Either a loop of one sketch's curves — sketch?: id|name (default: the sketch b
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/surface.boundary.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/surface.boundary.md) | unchanged | unchanged |
 | 0.53.0 (current) | metadata changed | input: modified |
 | [0.52.0](../../0.52.0/commands/surface.boundary.md) | unchanged | unchanged |

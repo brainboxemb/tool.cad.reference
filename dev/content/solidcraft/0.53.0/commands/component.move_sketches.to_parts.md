@@ -275,6 +275,7 @@ sketches?: [ids or names] (default: every sketch in the design) → moved, staye
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/component.move_sketches.to_parts.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/component.move_sketches.to_parts.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/component.move_sketches.to_parts.md) | unchanged | unchanged |

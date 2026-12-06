@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Detach a Reference Geometry (reference_faces) or Reference Edges from its sources (mitcad#3200, mitcad#3360): it keeps the body or curve it has now and no longer follows them; one undo step. Result: feature, linked (false), status. Its reference: model_reference {\"command\": \"detach_reference\"}.",
+  "examples": [
+    {
+      "cmd": "detach_reference",
+      "feature": "F5"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "detach_reference"
+    },
+    "feature": {
+      "description": "The reference_faces or reference_edges feature, linked and built at the marker",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "feature"
+  ],
+  "title": "detach_reference",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

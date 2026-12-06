@@ -1468,6 +1468,7 @@ quiet?, filters (a joint is kept when it passes every one given): kinds?: [types
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/joint.list.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/joint.list.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/joint.list.md) | metadata changed | output: modified |
 | 0.52.0 (current) | unchanged | unchanged |

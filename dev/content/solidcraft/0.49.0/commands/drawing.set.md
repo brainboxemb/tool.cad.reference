@@ -163,6 +163,7 @@ name?, language?: a BCP 47 tag, units?: "follow_model" or one length unit such a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.set.md) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/drawing.set.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.set.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.set.md) | unchanged | unchanged |

@@ -1,0 +1,147 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "named_selection",
+  "referenceKind": "command",
+  "referenceVersion": "0.56.0",
+  "title": "named_selection.update",
+  "type": "reference",
+  "url": "/solidcraft/0.56.0/commands/named_selection.update.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.56.0/commands/named_selection.update.json) · [Exact engine.describe JSON](../../../../solidcraft/0.56.0/describe/named_selection.update.json)
+
+## Input JSON Schema
+
+Replace a named selection's items with the items given, or with what is selected now. One undo step.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` selection ` | ` string ` | Yes | The named selection, by name. |  |
+| ` items ` | ` array \| null ` | No | The items, as \`select.set\` takes them. Default: the current selection. | default: ` null ` |
+
+
+### Structure: ` items `
+
+- ` Array item ` — ` any `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Replace a named selection's items with the items given, or with what is selected now. One\nundo step.",
+  "properties": {
+    "items": {
+      "default": null,
+      "description": "The items, as `select.set` takes them. Default: the current selection.",
+      "items": true,
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "selection": {
+      "description": "The named selection, by name.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "selection"
+  ],
+  "title": "SelectionUpdateParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`named\_selection.save\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` count ` | ` integer ` | Yes | How many items it holds. | minimum: ` 0 `; format: ` "uint" ` |
+| ` selection ` | ` string ` | Yes | The name the selection was kept under. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `named_selection.save` returns.",
+  "properties": {
+    "count": {
+      "description": "How many items it holds.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "selection": {
+      "description": "The name the selection was kept under.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "selection",
+    "count"
+  ],
+  "title": "SelectionSaved",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+selection: name; items?: [as select.set takes them] (default: the current selection)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "select",
+  "id": "named_selection.update",
+  "label": "Update Named Selection",
+  "panel": "",
+  "params": "selection: name; items?: [as select.set takes them] (default: the current selection)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.56.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

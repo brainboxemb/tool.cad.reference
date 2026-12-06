@@ -327,6 +327,7 @@ center, start: centre arc start, end: direction of the centre arc end (counter-c
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.slot.arc_center.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.slot.arc_center.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.slot.arc_center.md) | unchanged | unchanged |

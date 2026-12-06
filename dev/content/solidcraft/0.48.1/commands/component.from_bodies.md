@@ -198,6 +198,7 @@ bodies: [names] → one new component per body, named after it
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/component.from_bodies.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/component.from_bodies.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/component.from_bodies.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/component.from_bodies.md) | unchanged | unchanged |

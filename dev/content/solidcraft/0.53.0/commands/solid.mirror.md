@@ -690,6 +690,7 @@ features: [names] | bodies: [names] (combine?: join with the original; placement
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/solid.mirror.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/solid.mirror.md) | metadata changed | input: modified |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.mirror.md) | metadata changed | input: modified |

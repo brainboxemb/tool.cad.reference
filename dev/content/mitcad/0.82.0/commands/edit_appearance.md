@@ -1,0 +1,326 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "commands",
+  "referenceKind": "command",
+  "referenceVersion": "0.82.0",
+  "title": "edit_appearance",
+  "type": "reference",
+  "url": "/mitcad/0.82.0/commands/edit_appearance.html"
+}
+
+Commands · headless MCP
+
+[Native JSON](../../../../mitcad/0.82.0/commands/edit_appearance.json)
+
+Commands \> Appearances
+
+[Schema-only JSON](../../../../mitcad/0.82.0/schemas/edit_appearance.json)
+
+## Native command JSON Schema
+
+Changes the given parameters of a document appearance (id). Its reference: model\_reference \{"command": "edit\_appearance"\}.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` cmd ` | ` "edit_appearance" ` | Yes |  |  |
+| ` base_color ` | ` array ` of (` number `) | No | The base colour: sRGB \[r, g, b\], each in \[0, 1\] | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` based_on ` | ` string ` | No | create\_appearance only: the library or document appearance whose parameters it starts from (the defaults without it) |  |
+| ` class ` | ` string \| null ` | No | Its class; null or other: none | enum: ` ["metal", "plastic", "fdm_plastic", "resin", "wood", "other", null] ` |
+| ` coat ` | ` number ` | No | Clear coat, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` coat_roughness ` | ` number ` | No | The clear coat's roughness, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` emission ` | ` number ` | No | Emitted light, 0 to 1000 | minimum: ` 0 `; maximum: ` 1000 ` |
+| ` emission_color ` | ` array ` of (` number `) | No | The emitted light's colour: sRGB \[r, g, b\], each in \[0, 1\] | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` id ` | ` string ` | No | create: its id (letters, digits, \_ and -; the next free custom\<n\> when left out); edit: the appearance changed (needed: the API refuses an edit without it) | pattern: ` "^[A-Za-z0-9_-]+$" ` |
+| ` ior ` | ` number ` | No | The index of refraction, 1 to 5 | minimum: ` 1 `; maximum: ` 5 ` |
+| ` metalness ` | ` number ` | No | Metalness, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` name ` | ` string ` | No | Its name (Appearance\<n\> when left out) |  |
+| ` opacity ` | ` number ` | No | Opacity, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` roughness ` | ` number ` | No | Roughness, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` specular ` | ` number ` | No | Specular, 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+| ` texture ` | ` object \| null ` | No | The texture, or null for none: an image repeated over the body (path, or data: the image's bytes as base64 with path the file's name), size \[width, height\] in mm (default \[100, 100\]), rotation (radians), projection, and the set's other maps (normal, roughness, metalness, occlusion: each \{path or data, channel, factor\}) and source |  |
+| ` transmission ` | ` number ` | No | Transmission (see-through like glass), 0 to 1 | minimum: ` 0 `; maximum: ` 1 ` |
+
+
+### Structure: ` base_color `
+
+- ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 1 `
+
+### Structure: ` emission_color `
+
+- ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 1 `
+
+### Structure: ` texture `
+
+- ` data ` — ` string `: The image's bytes as base64 (embedded: no file is read)
+- ` metalness ` — ` object `: The metalness map
+- ` normal ` — ` object `: The normal map
+- ` occlusion ` — ` object `: The occlusion map
+- ` path ` — ` string ` (required in this object): The image file, relative to the design file's folder or absolute; with data, the name of the file the image came from
+- ` projection ` — ` string `: How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body's own texture coordinates); enum: ` ["box", "planar", "uv"] `
+- ` rotation ` — ` number `: The image's rotation, radians
+- ` roughness ` — ` object `: The roughness map
+- ` size ` — ` array ` of (` number `): One repeat of the image on the body, \[width, height\] in mm; minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `
+- ` source ` — ` object `: Where the set came from: \{id, asset, resolution, license, url\}
+
+### Upstream examples (not replay-verified)
+
+```json
+[
+  {
+    "cmd": "edit_appearance",
+    "id": "red_gloss",
+    "roughness": 0.4,
+    "texture": null
+  }
+]
+```
+
+### Exact Native command JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes the given parameters of a document appearance (id). Its reference: model_reference {\"command\": \"edit_appearance\"}.",
+  "examples": [
+    {
+      "cmd": "edit_appearance",
+      "id": "red_gloss",
+      "roughness": 0.4,
+      "texture": null
+    }
+  ],
+  "properties": {
+    "base_color": {
+      "description": "The base colour: sRGB [r, g, b], each in [0, 1]",
+      "items": {
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "based_on": {
+      "description": "create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it)",
+      "type": "string"
+    },
+    "class": {
+      "description": "Its class; null or other: none",
+      "enum": [
+        "metal",
+        "plastic",
+        "fdm_plastic",
+        "resin",
+        "wood",
+        "other",
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cmd": {
+      "const": "edit_appearance"
+    },
+    "coat": {
+      "description": "Clear coat, 0 to 1",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "coat_roughness": {
+      "description": "The clear coat's roughness, 0 to 1",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "emission": {
+      "description": "Emitted light, 0 to 1000",
+      "maximum": 1000,
+      "minimum": 0,
+      "type": "number"
+    },
+    "emission_color": {
+      "description": "The emitted light's colour: sRGB [r, g, b], each in [0, 1]",
+      "items": {
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "id": {
+      "description": "create: its id (letters, digits, _ and -; the next free custom<n> when left out); edit: the appearance changed (needed: the API refuses an edit without it)",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "type": "string"
+    },
+    "ior": {
+      "description": "The index of refraction, 1 to 5",
+      "maximum": 5,
+      "minimum": 1,
+      "type": "number"
+    },
+    "metalness": {
+      "description": "Metalness, 0 to 1",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "name": {
+      "description": "Its name (Appearance<n> when left out)",
+      "type": "string"
+    },
+    "opacity": {
+      "description": "Opacity, 0 to 1",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "roughness": {
+      "description": "Roughness, 0 to 1",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "specular": {
+      "description": "Specular, 0 to 1",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "texture": {
+      "description": "The texture, or null for none: an image repeated over the body (path, or data: the image's bytes as base64 with path the file's name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set's other maps (normal, roughness, metalness, occlusion: each {path or data, channel, factor}) and source",
+      "properties": {
+        "data": {
+          "description": "The image's bytes as base64 (embedded: no file is read)",
+          "type": "string"
+        },
+        "metalness": {
+          "description": "The metalness map",
+          "type": "object"
+        },
+        "normal": {
+          "description": "The normal map",
+          "type": "object"
+        },
+        "occlusion": {
+          "description": "The occlusion map",
+          "type": "object"
+        },
+        "path": {
+          "description": "The image file, relative to the design file's folder or absolute; with data, the name of the file the image came from",
+          "type": "string"
+        },
+        "projection": {
+          "description": "How it is put onto a body: box (from the three axes, the default), planar (along Z), uv (the body's own texture coordinates)",
+          "enum": [
+            "box",
+            "planar",
+            "uv"
+          ],
+          "type": "string"
+        },
+        "rotation": {
+          "description": "The image's rotation, radians",
+          "type": "number"
+        },
+        "roughness": {
+          "description": "The roughness map",
+          "type": "object"
+        },
+        "size": {
+          "description": "One repeat of the image on the body, [width, height] in mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "source": {
+          "description": "Where the set came from: {id, asset, resolution, license, url}",
+          "type": "object"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "transmission": {
+      "description": "Transmission (see-through like glass), 0 to 1",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "edit_appearance",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "id is needed.",
+    "MCP refuses a texture (or texture map) read from a file (path without data): give the image as data (base64).",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Native reference text
+
+Commands > Appearances
+
+| Command | Fields | Result |
+|---|---|---|
+| `edit_appearance` | `id`, `name` and any parameters (`"texture": null` removes the texture) | undo step `Edit Appearance Red` unless nothing changes; the library's are refused (copy one with `based_on`) |
+
+### Commands > Textures
+
+- `"data"` in a `create_appearance` or `edit_appearance` texture embeds the
+  image: base64 of a PNG or JPEG file (checked by its first bytes; at most
+  32 MB). `path` then names the file it came from. The `appearances` query
+  lists an embedded texture with `"embedded": true` and `"image_sha256"`
+  (the digest of the image file) instead of its data; that form sent back
+  keeps the embedded image (`"embedded": true` without `data` keeps the
+  image the appearance has, or that of `based_on` for a new one; refused
+  when there is none), so the application changes a texture's size or
+  rotation without sending the image again. A texture without `data` and
+  `embedded` reads its file again.
+
+### Commands > Texture map sets
+
+is an optional object of the texture, `{"path", "data"}`, a PNG or JPEG
+file as the base colour's: `path` relative to the design file's folder or
+absolute, `data` (base64, at most 32 MB per image, each map one image)
+embeds it. The maps share the base colour's `size`, `rotation` and
+`projection`; a set needs its base colour image. A map left out of an
+`edit_appearance` texture is removed (the texture is replaced as a
+whole). A grey map (`roughness`, `metalness`, `occlusion`) may take its
+values from one colour channel of its image, `"channel": "red"`,
+`"green"` or `"blue"` (mitcad#1862), where an image packs several maps,
+as a glTF file's image of roughness (green) and metalness (blue), whose
+occlusion is red; without it the image's grey value counts. Versions
+before it refuse `channel`. The `roughness` and `metalness` maps may
+scale their values by a `"factor"` from 0 to 1 (mitcad#1874: glTF's
+`roughnessFactor` and `metallicFactor`, which multiply its image's
+channels); without it the map's values count as they are. Another map
+with a factor, or a factor outside 0 to 1, is refused
+(`texture: normal: only the roughness and metalness maps take a factor`,
+`texture: roughness: the factor must be from 0 to 1, got 1.5`). Versions
+before it refuse `factor`.

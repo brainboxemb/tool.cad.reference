@@ -1304,6 +1304,7 @@ setup?: saved name OR settings?: full RenderSetup. A typed job selects raster/cp
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/render.preflight.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.preflight.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/render.preflight.md) | unchanged | unchanged |

@@ -1157,6 +1157,7 @@ Exactly one of topology or project: typed parameters of that Form command. Every
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/form.prototype.tool.preview.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/form.prototype.tool.preview.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/form.prototype.tool.preview.md) | added | not compared |

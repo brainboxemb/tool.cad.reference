@@ -622,6 +622,7 @@ body (a solid or a surface body); rule?; bends?: [[x,y,z] on sharp edges]. (#674
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sheet.convert.md) | metadata changed | input: modified, output: modified |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sheet.convert.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sheet.convert.md) | unchanged | unchanged |

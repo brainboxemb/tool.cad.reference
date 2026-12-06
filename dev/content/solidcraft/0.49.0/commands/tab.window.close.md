@@ -166,6 +166,7 @@ window: a pop-out id → returned: view ids sent back to the main window, in ord
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/tab.window.close.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/tab.window.close.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/tab.window.close.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.window.close.md) | unchanged | unchanged |

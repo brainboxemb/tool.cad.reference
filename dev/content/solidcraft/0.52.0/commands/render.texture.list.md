@@ -163,6 +163,7 @@ No parameters. Lists bounded design-owned texture digests, byte counts, dimensio
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/render.texture.list.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.texture.list.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.texture.list.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |

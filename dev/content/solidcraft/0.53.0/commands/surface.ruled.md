@@ -746,6 +746,7 @@ body; edges: [[x,y,z]] (points on a chain of its edges, open or closed); distanc
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/surface.ruled.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/surface.ruled.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/surface.ruled.md) | unchanged | unchanged |

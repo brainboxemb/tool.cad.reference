@@ -466,6 +466,7 @@ Construction line, angle. at: point; through?: second point; curve?, curve2?: sk
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.construction_line.angle.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.construction_line.angle.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.construction_line.angle.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |

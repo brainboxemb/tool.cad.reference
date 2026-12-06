@@ -959,6 +959,7 @@ occurrence: id|name; point: [x,y,z] (where its point goes, world); at?: [x,y,z] 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/joint.reach.md) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/joint.reach.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/joint.reach.md) | metadata changed | input: modified, output: modified |
 | 0.52.0 (current) | unchanged | unchanged |

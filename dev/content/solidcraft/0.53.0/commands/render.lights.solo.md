@@ -118,6 +118,7 @@ id?: kind:slot light address; solo:bool. Enabling requires an id; false clears s
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/render.lights.solo.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.lights.solo.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.lights.solo.md) | unchanged | unchanged |

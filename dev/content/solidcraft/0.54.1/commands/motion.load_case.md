@@ -2524,6 +2524,7 @@ occurrence: id|name (the part; it must be in a moving rigid group); simulation: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/motion.load_case.md) | unchanged | unchanged |
 | 0.54.1 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

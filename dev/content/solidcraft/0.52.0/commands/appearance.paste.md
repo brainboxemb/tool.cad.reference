@@ -487,6 +487,7 @@ bodies/faces/components: appearance.assign targets, and no look keys: the look i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/appearance.paste.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/appearance.paste.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/appearance.paste.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | input: modified |

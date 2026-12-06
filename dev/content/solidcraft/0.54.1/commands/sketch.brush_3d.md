@@ -395,6 +395,7 @@ points: [[x,y,z]…] world fit points in mm; diameter?: brush diameter in mm (de
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.brush_3d.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | output: modified |
 | [0.53.0](../../0.53.0/commands/sketch.brush_3d.md) | added | not compared |
 

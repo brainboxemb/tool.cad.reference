@@ -1,0 +1,378 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.56.0",
+  "title": "sketch.constraint.parallel",
+  "type": "reference",
+  "url": "/solidcraft/0.56.0/commands/sketch.constraint.parallel.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.56.0/commands/sketch.constraint.parallel.json) · [Exact engine.describe JSON](../../../../solidcraft/0.56.0/describe/sketch.constraint.parallel.json)
+
+## Input JSON Schema
+
+Make two lines, or a line and a sketch axis, parallel. Two different lines are needed. In a 3D sketch, also a drawn 3D line and a plane.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` ParallelOperand `](#input-json-schema-type-paralleloperand) | Yes | A line's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`), or a model edge. In a 3D sketch also a plane: \`xy\`, \`yz\` or \`xz\`, a construction plane's name, or a planar model face \`\{face: \[x, y, z\], body?\}\`. |  |
+| ` b ` | [` ParallelOperand `](#input-json-schema-type-paralleloperand) | Yes | The other line or plane, as \`a\`. |  |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. | default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type ParallelOperand
+
+` string ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` object `
+
+A sketch line by its id, or a model edge \{"edge": \[x, y, z\], "body"?\} or vertex \{"vertex": \[x, y, z\], "body"?\}, projected into the sketch first. In a 3D sketch also a plane: xy, yz or xz, a construction plane's name, or a planar model face \{"face": \[x, y, z\], "body"?\}.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
+    - ` axis ` — ` string `: enum: ` ["X", "Y", "Z"] `
+    - ` body ` — ` string `
+    - ` curve ` — ` string `
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3)
+    - ` point ` — ` string `
+    - ` sketch ` — [` SketchKey `](#input-json-schema-type-sketchkey)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3)
+    - ` anyOf 1 ` — ` not specified `
+    - ` anyOf 2 ` — ` not specified `
+    - ` anyOf 3 ` — ` not specified `
+    - ` anyOf 4 ` — ` not specified `
+    - ` anyOf 5 ` — ` not specified `
+- ` anyOf 3 ` — ` object `
+    - ` body ` — ` string `
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+
+#### Input JSON Schema type Point3
+
+` array ` of (` number `) \| ` object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### Input JSON Schema type SketchKey
+
+` integer ` \| ` string `
+
+A sketch's feature id (a whole number, 0 or more) or its name.
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "ParallelOperand": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "edge"
+              ]
+            },
+            {
+              "required": [
+                "vertex"
+              ]
+            },
+            {
+              "required": [
+                "sketch",
+                "curve"
+              ]
+            },
+            {
+              "required": [
+                "sketch",
+                "point"
+              ]
+            },
+            {
+              "required": [
+                "axis"
+              ]
+            }
+          ],
+          "properties": {
+            "axis": {
+              "enum": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "curve": {
+              "type": "string"
+            },
+            "edge": {
+              "$ref": "#/$defs/Point3"
+            },
+            "point": {
+              "type": "string"
+            },
+            "sketch": {
+              "$ref": "#/$defs/SketchKey"
+            },
+            "vertex": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "type": "object"
+        },
+        {
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "face": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "face"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch line by its id, or a model edge {\"edge\": [x, y, z], \"body\"?} or vertex {\"vertex\": [x, y, z], \"body\"?}, projected into the sketch first. In a 3D sketch also a plane: xy, yz or xz, a construction plane's name, or a planar model face {\"face\": [x, y, z], \"body\"?}."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "SketchKey": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "A sketch's feature id (a whole number, 0 or more) or its name."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Make two lines, or a line and a sketch axis, parallel. Two different lines are needed. In\na 3D sketch, also a drawn 3D line and a plane.",
+  "properties": {
+    "a": {
+      "$ref": "#/$defs/ParallelOperand",
+      "description": "A line's id, or `x` / `y` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in `created`), or a model edge. In a 3D sketch also a plane: `xy`, `yz` or `xz`, a construction plane's name, or a planar model face `{face: [x, y, z], body?}`."
+    },
+    "b": {
+      "$ref": "#/$defs/ParallelOperand",
+      "description": "The other line or plane, as `a`."
+    },
+    "if_redundant": {
+      "default": null,
+      "description": "`refuse` (in any case) refuses the call when the sketch already determines the new\nconstraint, instead of keeping it as a redundant one (any other text keeps it).\nRead only when the constraint turns out redundant.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchKey"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "required": [
+    "a",
+    "b"
+  ],
+  "title": "ParallelParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.constraint.horizontal\_vertical\`, \`horizontal\`, \`vertical\`, \`parallel\`, \`perpendicular\`, \`collinear\`, \`concentric\` and \`midpoint\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The new constraint's id. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |  |
+
+
+### Structure: ` determined_by `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.constraint.horizontal_vertical`, `horizontal`, `vertical`, `parallel`, `perpendicular`, `collinear`,\n`concentric` and `midpoint` return.",
+  "properties": {
+    "constraint": {
+      "description": "The new constraint's id.",
+      "type": "string"
+    },
+    "determined_by": {
+      "description": "With `redundant`: the constraints that determine it, as \"id (Name)\".",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "redundant": {
+      "description": "`true` when other constraints already determined it: it is kept, shown as redundant (not\nwhen `if_redundant` is `refuse`, which refuses the call instead). Absent otherwise.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "constraint",
+    "sketch"
+  ],
+  "title": "ConstraintResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+a, b: lines or sketch axes (x / y: the sketch's own axes, unless a curve has that id; an axis becomes a linked construction line on it, reported in created); in a 3D sketch, two lines at least one a drawn 3D line (the other may be an included straight model edge or a 2D line), or a drawn 3D line and a plane: xy / yz / xz, a construction plane's name, or {face: [x,y,z], body?} on a planar model face; any of them may be a model edge {edge: [x,y,z], body?} or vertex {vertex: [x,y,z], body?}, projected into the sketch first (reported in created)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "c_parallel",
+  "id": "sketch.constraint.parallel",
+  "label": "Parallel",
+  "panel": "CONSTRAINTS",
+  "params": "a, b: lines or sketch axes (x / y: the sketch's own axes, unless a curve has that id; an axis becomes a linked construction line on it, reported in created); in a 3D sketch, two lines at least one a drawn 3D line (the other may be an included straight model edge or a 2D line), or a drawn 3D line and a plane: xy / yz / xz, a construction plane's name, or {face: [x,y,z], body?} on a planar model face; any of them may be a model edge {edge: [x,y,z], body?} or vertex {vertex: [x,y,z], body?}, projected into the sketch first (reported in created)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.56.0 (current) | unchanged | input: modified |
+| [0.54.1](../../0.54.1/commands/sketch.constraint.parallel.md) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/sketch.constraint.parallel.md) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/sketch.constraint.parallel.md) | unchanged | output: modified |
+| [0.50.0](../../0.50.0/commands/sketch.constraint.parallel.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/sketch.constraint.parallel.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.constraint.parallel.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.constraint.parallel.md) | metadata changed | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.constraint.parallel.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.constraint.parallel.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -960,6 +960,7 @@ a, b: body names (default: the two selected bodies, or the design's only two), i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/inspect.compare.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/inspect.compare.md) | metadata changed | input: modified, output: modified |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/inspect.compare.md) | unchanged | unchanged |

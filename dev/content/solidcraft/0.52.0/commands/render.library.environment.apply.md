@@ -334,6 +334,7 @@ id: HDR-*; name: saved setup; set?: typed CPU/GPU setup patch; rotation_rad?: au
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/render.library.environment.apply.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.library.environment.apply.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.library.environment.apply.md) | unchanged | input: modified |
 | 0.52.0 (current) | unchanged | unchanged |

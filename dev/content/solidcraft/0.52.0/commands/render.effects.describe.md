@@ -165,6 +165,7 @@ Empty object. Read-only original photographic/creative filter defaults and const
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/render.effects.describe.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.effects.describe.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.effects.describe.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |

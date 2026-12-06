@@ -1,0 +1,226 @@
+[
+  {
+    "id": "inspect.isocurve",
+    "input": {
+      "$defs": {
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The isoparametric curves of faces, u = const and v = const of each face's surface, cut to its\ntrims; `faces` unless `clear`.",
+      "properties": {
+        "add": {
+          "default": null,
+          "description": "Keep the faces already shown.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "clear": {
+          "default": null,
+          "description": "Turn the analysis off.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "count": {
+          "default": null,
+          "description": "How many curves each way (default 8; 1 to 100).",
+          "maximum": 100,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "faces": {
+          "items": {
+            "$ref": "#/$defs/Point3"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "title": "IsocurveParams",
+      "type": "object"
+    },
+    "label": "Isocurve Analysis",
+    "output": {
+      "$defs": {
+        "AnalysisCleared": {
+          "description": "What a view analysis's `clear` returns.",
+          "properties": {
+            "analysis": {
+              "description": "The analysis turned off.",
+              "type": "string"
+            },
+            "cleared": {
+              "type": "boolean"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "param_warnings": {
+              "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "analysis",
+            "cleared"
+          ],
+          "type": "object"
+        },
+        "IsoFace": {
+          "description": "One face whose isocurves are shown.",
+          "properties": {
+            "body": {
+              "description": "The body, by name.",
+              "type": "string"
+            },
+            "count": {
+              "description": "Curves asked for each way.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "face": {
+              "description": "The face's index in the body.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "u_curves": {
+              "description": "Curves along u (v = const) and along v (u = const), as cut to the face.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "v_curves": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "body",
+            "face",
+            "count",
+            "u_curves",
+            "v_curves"
+          ],
+          "type": "object"
+        },
+        "Isocurves": {
+          "description": "The isocurves of the faces `inspect.isocurve` picked.",
+          "properties": {
+            "curves": {
+              "description": "Each isoparametric curve as points along it, `count` each way per face.",
+              "items": {
+                "items": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "faces": {
+              "description": "Each face picked.",
+              "items": {
+                "$ref": "#/$defs/IsoFace"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "param_warnings": {
+              "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "curves",
+            "faces"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Isocurves"
+        },
+        {
+          "$ref": "#/$defs/AnalysisCleared"
+        }
+      ],
+      "description": "What `inspect.isocurve` returns: the curves, or the analysis turned off.",
+      "title": "IsocurveReply"
+    },
+    "params": "faces: [[x,y,z]\u2026] points on faces (1\u2026100); count?: whole number of curves each way, 1\u2026100 (default 8); add?: true keeps the faces already shown; clear?: true turns the analysis off. \u2192 each face's isoparametric curves, u = const and v = const of its surface, evenly spaced across it and cut to its trims, as points (`curves`) and per face (`faces`); the viewport draws them"
+  }
+]

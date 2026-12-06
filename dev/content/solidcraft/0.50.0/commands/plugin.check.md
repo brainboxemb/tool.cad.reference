@@ -490,6 +490,7 @@ path: plugin package folder or .zip; checks it as Install and a call would (mani
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/plugin.check.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/plugin.check.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/plugin.check.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/plugin.check.md) | unchanged | output: modified |

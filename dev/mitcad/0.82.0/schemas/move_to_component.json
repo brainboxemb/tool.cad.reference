@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own. Result: components (component, occurrence, name, bodies, features each; created with an explicit destination). The move_to_component query previews it. Its reference: model_reference {\"command\": \"move_to_component\"}.",
+  "examples": [
+    {
+      "bodies": [
+        "F2.b0"
+      ],
+      "cmd": "move_to_component",
+      "name": "Bracket"
+    },
+    {
+      "cmd": "move_to_component",
+      "groups": [
+        [
+          "F2.b0"
+        ],
+        [
+          "F4.b0"
+        ]
+      ],
+      "names": [
+        "Base",
+        "Lid"
+      ]
+    },
+    {
+      "bodies": [
+        "F2.b0"
+      ],
+      "cmd": "move_to_component",
+      "destination": {
+        "kind": "new",
+        "name": "Pin",
+        "parent": "C1",
+        "parent_occurrence": "O1"
+      }
+    }
+  ],
+  "properties": {
+    "bodies": {
+      "description": "The bodies to move (body uids, F2.b0)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "cmd": {
+      "const": "move_to_component"
+    },
+    "component": {
+      "description": "The component: its uid (C2; C0 the root) or name",
+      "type": "string"
+    },
+    "destination": {
+      "description": "An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "component": {
+              "pattern": "^C[0-9]+$",
+              "type": "string"
+            },
+            "kind": {
+              "const": "existing"
+            },
+            "occurrence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "component",
+            "occurrence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "new"
+            },
+            "name": {
+              "type": "string"
+            },
+            "parent": {
+              "pattern": "^C[0-9]+$",
+              "type": "string"
+            },
+            "parent_occurrence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "parent",
+            "parent_occurrence"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "features": {
+      "description": "Instead of bodies: the features to move (F3)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "groups": {
+      "description": "Instead: groups of bodies, a component of each",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "name": {
+      "description": "The new component's name (one component)",
+      "type": "string"
+    },
+    "names": {
+      "description": "The components' names, one per group",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "source_occurrence": {
+      "description": "Where the bodies are seen; default the first path to their component: occurrence ids from the root, \"O1/O4\"; \"\" the root itself",
+      "type": "string"
+    },
+    "together": {
+      "default": false,
+      "description": "Bodies a feature ties go into one component",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "move_to_component",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

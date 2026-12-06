@@ -243,6 +243,7 @@ entities: [one or two sketch entity ids]: applies the constraint the geometry ne
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.constrainer.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.constrainer.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.constrainer.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.constrainer.md) | unchanged | unchanged |

@@ -582,6 +582,7 @@ points: [[x,y] | "l1.end" | {at, ref}…] (x and y each a number or an expressio
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.line.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.line.md) | metadata changed | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.line.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.line.md) | unchanged | unchanged |

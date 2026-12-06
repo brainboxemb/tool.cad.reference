@@ -1300,6 +1300,7 @@ target: native_host, expected_revision?: native close redocks without cancelling
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/panel.native_close.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/panel.native_close.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/panel.native_close.md) | unchanged | unchanged |

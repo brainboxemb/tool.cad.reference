@@ -362,6 +362,7 @@ points: [[x,y,z]…] world fit points (2 or more, coordinates numbers or express
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.spline3d.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.spline3d.md) | unchanged | output: modified |
 | [0.53.0](../../0.53.0/commands/sketch.spline3d.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |

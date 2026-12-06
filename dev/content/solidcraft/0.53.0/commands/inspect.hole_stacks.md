@@ -484,6 +484,7 @@ bodies?: [names] (default all but standard parts); diameters?: [[min, max]] (mm;
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/inspect.hole_stacks.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/inspect.hole_stacks.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/inspect.hole_stacks.md) | unchanged | unchanged |

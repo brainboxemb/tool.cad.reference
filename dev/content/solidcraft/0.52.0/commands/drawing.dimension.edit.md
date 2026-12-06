@@ -346,6 +346,7 @@ dimension: its id; set: {offset_mm?, text?: centred or {at: [x, y]}, decimals?: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.dimension.edit.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.dimension.edit.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.dimension.edit.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |

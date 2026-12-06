@@ -1,0 +1,388 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.56.0",
+  "title": "sketch.constraint.symmetry",
+  "type": "reference",
+  "url": "/solidcraft/0.56.0/commands/sketch.constraint.symmetry.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.56.0/commands/sketch.constraint.symmetry.json) · [Exact engine.describe JSON](../../../../solidcraft/0.56.0/describe/sketch.constraint.symmetry.json)
+
+## Input JSON Schema
+
+Make two points, two lines or two circles or arcs mirror images about a line or a sketch axis (\`line\`), or about a point (\`point\`): each pair then joined by a construction line that the point is the middle of.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The first point or curve (circles and arcs mirror their centres). It stays; the second moves onto its mirror image. |  |
+| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The second point or curve, as \`a\`. |  |
+| ` line ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The symmetry line's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`). A point's id (or \`origin\`) instead makes the symmetry about that point. Read when \`point\` is not given. |  |
+| ` mode ` | [` SymmetryMode `](#input-json-schema-type-symmetrymode) | No | Defaults to \`endpoints\`. Use \`lines\` with two lines and a symmetry line or sketch axis. | default: ` "endpoints" ` |
+| ` point ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The point the symmetry is about. When the key is given (\`null\` too), \`line\` is ignored. |  |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |  |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type Point3
+
+` array ` of (` number `) \| ` object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### Input JSON Schema type SketchKey
+
+` integer ` \| ` string `
+
+A sketch's feature id (a whole number, 0 or more) or its name.
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+#### Input JSON Schema type SketchOperand
+
+` string ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
+
+A sketch point or curve by its id, or a model edge \{"edge": \[x, y, z\], "body"?\} or vertex \{"vertex": \[x, y, z\], "body"?\}, projected into the sketch first.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
+    - ` axis ` — ` string `: enum: ` ["X", "Y", "Z"] `
+    - ` body ` — ` string `
+    - ` curve ` — ` string `
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3)
+    - ` point ` — ` string `
+    - ` sketch ` — [` SketchKey `](#input-json-schema-type-sketchkey)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3)
+    - ` anyOf 1 ` — ` not specified `
+    - ` anyOf 2 ` — ` not specified `
+    - ` anyOf 3 ` — ` not specified `
+    - ` anyOf 4 ` — ` not specified `
+    - ` anyOf 5 ` — ` not specified `
+
+#### Input JSON Schema type SymmetryMode
+
+` "endpoints" ` \| ` "lines" `
+
+The geometry to mirror when the operands are lines.
+
+- ` oneOf 1 ` — ` "endpoints" `: Mirror both endpoint pairs.
+- ` oneOf 2 ` — ` "lines" `: Mirror the lines while leaving the endpoints free to slide along them.
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "SketchKey": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "A sketch's feature id (a whole number, 0 or more) or its name."
+    },
+    "SketchOperand": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "edge"
+              ]
+            },
+            {
+              "required": [
+                "vertex"
+              ]
+            },
+            {
+              "required": [
+                "sketch",
+                "curve"
+              ]
+            },
+            {
+              "required": [
+                "sketch",
+                "point"
+              ]
+            },
+            {
+              "required": [
+                "axis"
+              ]
+            }
+          ],
+          "properties": {
+            "axis": {
+              "enum": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "curve": {
+              "type": "string"
+            },
+            "edge": {
+              "$ref": "#/$defs/Point3"
+            },
+            "point": {
+              "type": "string"
+            },
+            "sketch": {
+              "$ref": "#/$defs/SketchKey"
+            },
+            "vertex": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point or curve by its id, or a model edge {\"edge\": [x, y, z], \"body\"?} or vertex {\"vertex\": [x, y, z], \"body\"?}, projected into the sketch first."
+    },
+    "SymmetryMode": {
+      "description": "The geometry to mirror when the operands are lines.",
+      "oneOf": [
+        {
+          "const": "endpoints",
+          "description": "Mirror both endpoint pairs.",
+          "type": "string"
+        },
+        {
+          "const": "lines",
+          "description": "Mirror the lines while leaving the endpoints free to slide along them.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "line"
+      ]
+    },
+    {
+      "required": [
+        "point"
+      ]
+    }
+  ],
+  "description": "Make two points, two lines or two circles or arcs mirror images about a line or a sketch axis\n(`line`), or about a point (`point`): each pair then joined by a construction line that the\npoint is the middle of.",
+  "properties": {
+    "a": {
+      "$ref": "#/$defs/SketchOperand",
+      "description": "The first point or curve (circles and arcs mirror their centres). It stays; the second\nmoves onto its mirror image."
+    },
+    "b": {
+      "$ref": "#/$defs/SketchOperand",
+      "description": "The second point or curve, as `a`."
+    },
+    "line": {
+      "$ref": "#/$defs/SketchOperand",
+      "description": "The symmetry line's id, or `x` / `y` for the sketch's own axis (a curve with that id wins;\nan axis becomes a linked construction line, reported in `created`). A point's id (or\n`origin`) instead makes the symmetry about that point. Read when `point` is not given."
+    },
+    "mode": {
+      "$ref": "#/$defs/SymmetryMode",
+      "default": "endpoints",
+      "description": "Defaults to `endpoints`. Use `lines` with two lines and a symmetry line or sketch axis."
+    },
+    "point": {
+      "$ref": "#/$defs/SketchOperand",
+      "description": "The point the symmetry is about. When the key is given (`null` too), `line` is ignored."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchKey"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "required": [
+    "a",
+    "b"
+  ],
+  "title": "SymmetryParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.constraint.symmetry\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraints added: one Symmetric for two points, two for two lines in endpoints mode, one SymmetricLines in lines mode, or a Symmetric and an Equal for two circles or arcs. About a point, one Midpoint constraint for each pair, on a new construction line (reported in \`created\`). |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.constraint.symmetry` returns.",
+  "properties": {
+    "constraints": {
+      "description": "The constraints added: one Symmetric for two points, two for two lines in endpoints mode,\none SymmetricLines in lines mode, or a Symmetric and an Equal for two circles or arcs.\nAbout a point, one Midpoint constraint for each pair, on\na new construction line (reported in `created`).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "constraints",
+    "sketch"
+  ],
+  "title": "SymmetryResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+a, b: two points or two curves (circles/arcs mirror their centres); mode?: endpoints (default) mirrors line ends, lines mirrors two supporting lines about an axis and leaves their ends free to slide; line: symmetry line id, or x / y for the sketch's own axes (a curve with that id wins; an axis becomes a linked construction line on it, reported in created); or point (or a point id as line, "origin" too): symmetric about that point, each pair joined by a construction line it is the midpoint of; any of them may be a model edge {edge: [x,y,z], body?} or vertex {vertex: [x,y,z], body?}, projected into the sketch first (reported in created)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "c_symmetry",
+  "id": "sketch.constraint.symmetry",
+  "label": "Symmetry",
+  "panel": "CONSTRAINTS",
+  "params": "a, b: two points or two curves (circles/arcs mirror their centres); mode?: endpoints (default) mirrors line ends, lines mirrors two supporting lines about an axis and leaves their ends free to slide; line: symmetry line id, or x / y for the sketch's own axes (a curve with that id wins; an axis becomes a linked construction line on it, reported in created); or point (or a point id as line, \"origin\" too): symmetric about that point, each pair joined by a construction line it is the midpoint of; any of them may be a model edge {edge: [x,y,z], body?} or vertex {vertex: [x,y,z], body?}, projected into the sketch first (reported in created)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.56.0 (current) | unchanged | input: modified |
+| [0.54.1](../../0.54.1/commands/sketch.constraint.symmetry.md) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/sketch.constraint.symmetry.md) | metadata changed | input: modified, output: modified |
+| [0.52.0](../../0.52.0/commands/sketch.constraint.symmetry.md) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/sketch.constraint.symmetry.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.constraint.symmetry.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.constraint.symmetry.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.constraint.symmetry.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.constraint.symmetry.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.constraint.symmetry.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -2186,6 +2186,7 @@ view?: front (default), back, top, bottom, left, right, iso (= iso_front_right),
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.view.snapshot.md) | metadata changed | input: modified |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.view.snapshot.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.view.snapshot.md) | metadata changed | input: modified |

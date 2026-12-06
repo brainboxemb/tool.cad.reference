@@ -377,6 +377,7 @@ view: a saved view's id; sketch?: a sketch's id or name (only its dimensions); f
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.dimension.from_model.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.dimension.from_model.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.dimension.from_model.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.dimension.from_model.md) | unchanged | unchanged |

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes the design's material (or, with library, that library's item). Result: bodies and components that named it (with library: path, kept, removed). Its reference: model_reference {\"command\": \"delete_material\"}.",
+  "examples": [
+    {
+      "cmd": "delete_material",
+      "id": "custom1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "delete_material"
+    },
+    "id": {
+      "description": "The material",
+      "type": "string"
+    },
+    "library": {
+      "description": "user or project: that library's item is deleted",
+      "enum": [
+        "user",
+        "project"
+      ],
+      "type": "string"
+    },
+    "project": {
+      "description": "The project's folder, when the design is in one (the project library's place)",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "id"
+  ],
+  "title": "delete_material",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
