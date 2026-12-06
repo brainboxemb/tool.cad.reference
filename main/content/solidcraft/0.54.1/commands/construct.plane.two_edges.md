@@ -896,6 +896,7 @@ a, b: straight edge or line refs in one plane; name?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/construct.plane.two_edges.md) | unchanged | input: modified, output: modified |
 | 0.54.1 (current) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/construct.plane.two_edges.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/construct.plane.two_edges.md) | unchanged | unchanged |

@@ -134,6 +134,7 @@ document_id?: optional guard naming the expected active design's id (from docume
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/document.close.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/document.close.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/document.close.md) | added | not compared |

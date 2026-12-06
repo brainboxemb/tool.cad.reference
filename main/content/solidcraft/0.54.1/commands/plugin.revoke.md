@@ -119,6 +119,7 @@ id: plugin id; takes back everything approved for it and keeps it installed: it 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/plugin.revoke.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/plugin.revoke.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/plugin.revoke.md) | unchanged | unchanged |

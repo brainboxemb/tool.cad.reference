@@ -286,6 +286,7 @@ bodies?: [names] (default all): the centre of mass (uniform density) of each and
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/inspect.center_of_mass.md) | metadata changed | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/inspect.center_of_mass.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/inspect.center_of_mass.md) | unchanged | unchanged |

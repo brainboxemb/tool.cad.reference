@@ -256,6 +256,7 @@ name: typed raytrace setup, set?: setup patch, kind: floor_wall or cyclorama, re
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/render.stage.backdrop.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.stage.backdrop.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/render.stage.backdrop.md) | unchanged | unchanged |

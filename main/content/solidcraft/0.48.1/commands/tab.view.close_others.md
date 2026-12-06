@@ -525,6 +525,7 @@ id?: the view to keep (default: active); window?: id (default: the named view's 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/tab.view.close_others.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/tab.view.close_others.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/tab.view.close_others.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.view.close_others.md) | unchanged | output: modified |

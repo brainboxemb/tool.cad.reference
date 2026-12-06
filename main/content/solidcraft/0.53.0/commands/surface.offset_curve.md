@@ -333,6 +333,7 @@ face: [x,y,z] (a point on the face; from a sketch curve the offset goes toward t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/surface.offset_curve.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/surface.offset_curve.md) | unchanged | unchanged |
 | 0.53.0 (current) | added | not compared |
 

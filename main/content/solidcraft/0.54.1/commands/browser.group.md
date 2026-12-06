@@ -247,6 +247,7 @@ folder?: bodies|sketches|construction; component?: id (default 0); parent?: grou
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/browser.group.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/browser.group.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/browser.group.md) | unchanged | unchanged |

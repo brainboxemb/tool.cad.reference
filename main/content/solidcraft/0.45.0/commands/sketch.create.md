@@ -632,6 +632,7 @@ plane: XY|XZ|YZ (sketch x, y along world +X, +Y on XY; +X, -Z on XZ; +Y, +Z on Y
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.create.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.create.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.create.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/sketch.create.md) | unchanged | unchanged |

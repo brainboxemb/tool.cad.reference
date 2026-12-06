@@ -207,6 +207,7 @@ sketch: exact encoded sketch id in the open drawing. Enters that sheet sketch wi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.sketch.edit.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.sketch.edit.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.sketch.edit.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.sketch.edit.md) | unchanged | unchanged |

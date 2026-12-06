@@ -72,6 +72,7 @@ face: [x,y,z] on a cylindrical face; form?: metric|trapezoidal|acme|buttress|but
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/solid.thread.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/solid.thread.md) | metadata changed | input: modified, output: modified |
 | [0.53.0](../../0.53.0/commands/solid.thread.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.thread.md) | metadata changed | input: introduced, output: introduced |

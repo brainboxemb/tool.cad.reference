@@ -452,6 +452,7 @@ body: surface name (the body whose face is rebuilt); faces?: [[x,y,z]] (points o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/surface.match.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/surface.match.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/surface.match.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |

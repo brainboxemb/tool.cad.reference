@@ -330,6 +330,7 @@ window?: pop-out id (default: current or last focused pop-out) → window, optio
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/window.options.use_as_default.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/window.options.use_as_default.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/window.options.use_as_default.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/window.options.use_as_default.md) | unchanged | unchanged |

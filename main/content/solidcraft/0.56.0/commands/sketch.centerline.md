@@ -1,0 +1,222 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.56.0",
+  "title": "sketch.centerline",
+  "type": "reference",
+  "url": "/solidcraft/0.56.0/commands/sketch.centerline.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.56.0/commands/sketch.centerline.json) · [Exact engine.describe JSON](../../../../solidcraft/0.56.0/describe/sketch.centerline.json)
+
+## Input JSON Schema
+
+Make lines centerlines (an axis: not in profiles), or ordinary lines again.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curves ` | [` LineIds `](#input-json-schema-type-lineids) | Yes | The lines, by id. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
+| ` value ` | ` boolean \| null ` | No | True makes them centerlines, false ordinary lines. Default: each line switches. | default: ` null ` |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type LineIds
+
+` string ` \| ` array ` of (` string `)
+
+The lines, by id: one id or a list of ids.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+#### Input JSON Schema type SketchTarget
+
+` integer ` \| ` string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "LineIds": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        }
+      ],
+      "description": "The lines, by id: one id or a list of ids."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Make lines centerlines (an axis: not in profiles), or ordinary lines again.",
+  "properties": {
+    "curves": {
+      "$ref": "#/$defs/LineIds",
+      "description": "The lines, by id."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    },
+    "value": {
+      "default": null,
+      "description": "True makes them centerlines, false ordinary lines. Default: each line switches.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "curves"
+  ],
+  "title": "CenterlineParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.centerline\` and \`sketch.infinite\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` integer ` | Yes | How many lines were changed. | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.centerline` and `sketch.infinite` return.",
+  "properties": {
+    "changed": {
+      "description": "How many lines were changed.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "created": {
+      "description": "What it added: `{points, curves, constraints, dimensions}`."
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "changed",
+    "sketch"
+  ],
+  "title": "LineTypeResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+curves: [line ids], value?: bool (default toggles): centerline line type (not in profiles; an axis)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "centerline",
+  "id": "sketch.centerline",
+  "label": "Centerline",
+  "panel": "CREATE",
+  "params": "curves: [line ids], value?: bool (default toggles): centerline line type (not in profiles; an axis)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.56.0 (current) | unchanged | unchanged |
+| [0.54.1](../../0.54.1/commands/sketch.centerline.md) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/sketch.centerline.md) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/sketch.centerline.md) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/sketch.centerline.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.centerline.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.centerline.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.centerline.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.centerline.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.centerline.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

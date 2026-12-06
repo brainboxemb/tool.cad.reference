@@ -1428,6 +1428,7 @@ size: expr (a cell's inscribed diameter; not with shape sketch); web: expr (the 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/solid.cell_grid.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/solid.cell_grid.md) | metadata changed | input: modified |
 | 0.53.0 (current) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/solid.cell_grid.md) | metadata changed | input: modified |

@@ -136,6 +136,7 @@ path: a .scdwg file (a .json path gets a .scdwg file beside it with the same ste
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.template.save.md) | metadata changed | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.template.save.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.template.save.md) | metadata changed | unchanged |

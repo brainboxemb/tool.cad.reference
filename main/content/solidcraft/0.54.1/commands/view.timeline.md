@@ -117,6 +117,7 @@ visible?: bool (omitted: toggle) → visible?; show or hide the History timeline
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/view.timeline.md) | unchanged | unchanged |
 | 0.54.1 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

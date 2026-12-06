@@ -1,0 +1,240 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.56.0",
+  "title": "sketch.constraint.pierce",
+  "type": "reference",
+  "url": "/solidcraft/0.56.0/commands/sketch.constraint.pierce.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.56.0/commands/sketch.constraint.pierce.json) · [Exact engine.describe JSON](../../../../solidcraft/0.56.0/describe/sketch.constraint.pierce.json)
+
+## Input JSON Schema
+
+Hold a point of the sketch being edited where a curve of an earlier sketch crosses this sketch's plane (a Pierce constraint). The point follows the curve when that sketch changes.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` object ` | Yes | The pierced curve: \`\{sketch, curve\}\`, an earlier sketch (its id or name) and the id of one of its curves. |  |
+| ` point ` | ` string ` | Yes | The point of this sketch (its id, or \`\<curve\>.start\` / \`.end\` / \`.center\`). |  |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (any case) refuses the constraint when the others already determine it. Anything else keeps it, shown dimmed as redundant. Read only then. | default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |  |
+
+
+### Structure: ` curve `
+
+- ` curve ` — ` string ` (required in this object)
+- ` sketch ` — ` integer ` \| ` string ` (required in this object)
+    - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+    - ` anyOf 2 ` — ` string `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type SketchTarget
+
+` integer ` \| ` string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Hold a point of the sketch being edited where a curve of an earlier sketch crosses this\nsketch's plane (a Pierce constraint). The point follows the curve when that sketch changes.",
+  "properties": {
+    "curve": {
+      "additionalProperties": false,
+      "description": "The pierced curve: `{sketch, curve}`, an earlier sketch (its id or name) and the id of one\nof its curves.",
+      "properties": {
+        "curve": {
+          "type": "string"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sketch",
+        "curve"
+      ],
+      "type": "object"
+    },
+    "if_redundant": {
+      "default": null,
+      "description": "`refuse` (any case) refuses the constraint when the others already determine it. Anything\nelse keeps it, shown dimmed as redundant. Read only then.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "point": {
+      "description": "The point of this sketch (its id, or `<curve>.start` / `.end` / `.center`).",
+      "type": "string"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "required": [
+    "point",
+    "curve"
+  ],
+  "title": "PierceParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.constraint.horizontal\_vertical\`, \`horizontal\`, \`vertical\`, \`parallel\`, \`perpendicular\`, \`collinear\`, \`concentric\` and \`midpoint\` return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The new constraint's id. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |  |
+
+
+### Structure: ` determined_by `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.constraint.horizontal_vertical`, `horizontal`, `vertical`, `parallel`, `perpendicular`, `collinear`,\n`concentric` and `midpoint` return.",
+  "properties": {
+    "constraint": {
+      "description": "The new constraint's id.",
+      "type": "string"
+    },
+    "determined_by": {
+      "description": "With `redundant`: the constraints that determine it, as \"id (Name)\".",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "redundant": {
+      "description": "`true` when other constraints already determined it: it is kept, shown as redundant (not\nwhen `if_redundant` is `refuse`, which refuses the call instead). Absent otherwise.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "constraint",
+    "sketch"
+  ],
+  "title": "ConstraintResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+point: a point of this sketch; curve: {sketch, curve}, a curve of an earlier sketch (its id or name, and the curve's id) that crosses this sketch's plane: the point is held where it crosses (the first crossing along the curve) and follows the curve when that sketch changes
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "c_pierce",
+  "id": "sketch.constraint.pierce",
+  "label": "Pierce",
+  "panel": "",
+  "params": "point: a point of this sketch; curve: {sketch, curve}, a curve of an earlier sketch (its id or name, and the curve's id) that crosses this sketch's plane: the point is held where it crosses (the first crossing along the curve) and follows the curve when that sketch changes",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.56.0 (current) | unchanged | unchanged |
+| [0.54.1](../../0.54.1/commands/sketch.constraint.pierce.md) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/sketch.constraint.pierce.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

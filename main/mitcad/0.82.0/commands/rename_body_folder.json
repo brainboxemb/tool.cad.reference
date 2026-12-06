@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "rename_body_folder",
+    "path": "Folders of a component's occurrences",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Renames a folder of a component's Bodies folder in the browser: every body of the component in it takes the new name. Refused when another of its folders has the name. Result: folder. Its reference: model_reference {\"command\": \"rename_body_folder\"}.",
+      "examples": [
+        {
+          "cmd": "rename_body_folder",
+          "component": "C0",
+          "folder": "Glass",
+          "name": "Panes"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "rename_body_folder"
+        },
+        "component": {
+          "description": "The component: its uid (C2; C0 the root) or name",
+          "type": "string"
+        },
+        "folder": {
+          "description": "The folder's name",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its new name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "component",
+        "folder",
+        "name"
+      ],
+      "title": "rename_body_folder",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Folders of a component's occurrences",
+    "sections": [],
+    "text": "Folders of a component's occurrences\n\n| Command | Fields | Effect |\n|---|---|---|\n| `rename_body_folder` | `component` (uid or name), `folder`, `name` | the same for a folder of the component's Bodies folder: every body of the component at the marker in it takes the name |\n\n## Folders of a component's occurrences\n\nCode: `core/model/src/document/occurrence_folders.rs`\n(`Document::set_occurrence_folder`, `rename_occurrence_folder`,\n`rename_body_folder`), `core/model/src/document/reparent.rs` (`take`), the\nbrowser's rows in `app/browser/BrowserPanel.cpp` and\n`app/browser/BrowserOrder.cpp`. Tests: `core.model`\n(`core/model-tests/assembly/src/occurrence_folder_tests.rs`), `app.unit`\n(`browser_roles.cpp`, `browser_order.cpp`), the UI test\n`tools/ui-browser-folders-test.sh`.\n",
+    "truncated": false
+  }
+]

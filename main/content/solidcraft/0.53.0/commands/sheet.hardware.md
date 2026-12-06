@@ -806,6 +806,7 @@ kind: nut|flush_nut|stud|standoff; thread: "M3" (ISO metric coarse; the sizes ea
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sheet.hardware.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/sheet.hardware.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/sheet.hardware.md) | added | not compared |

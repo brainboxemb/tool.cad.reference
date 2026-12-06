@@ -547,6 +547,7 @@ study: id|name; step (0…steps) — sets the joints to the study's values there
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/motion.play.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/motion.play.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/motion.play.md) | unchanged | unchanged |

@@ -191,6 +191,7 @@ No parameters → {screens: [{plugin, body, face, status: set | lost, problem?}]
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/plugin.screens.md) | unchanged | unchanged |
 | 0.54.1 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

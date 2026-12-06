@@ -417,6 +417,7 @@ tag: a tag's id → as tag.add. A row's delete leaves its tags, showing the revi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.revision.tag.delete.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.revision.tag.delete.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.revision.tag.delete.md) | unchanged | unchanged |

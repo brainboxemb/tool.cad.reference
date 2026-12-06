@@ -467,6 +467,7 @@ tag: a tag's id; set: {sheet?, at?, size_mm?, text?: text, or null to show the r
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.revision.tag.edit.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.revision.tag.edit.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.revision.tag.edit.md) | unchanged | unchanged |

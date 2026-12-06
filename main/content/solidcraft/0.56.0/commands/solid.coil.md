@@ -1,0 +1,1849 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "solid",
+  "referenceKind": "command",
+  "referenceVersion": "0.56.0",
+  "title": "solid.coil",
+  "type": "reference",
+  "url": "/solidcraft/0.56.0/commands/solid.coil.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.56.0/commands/solid.coil.json) · [Exact engine.describe JSON](../../../../solidcraft/0.56.0/describe/solid.coil.json)
+
+## Input JSON Schema
+
+Add a coil: a section swept along a helix. Give two of \`revolutions\` (or \`turns\`), \`height\` and \`pitch\`. The section is either made from \`diameter\` and \`section\_size\`, or taken from \`sketch\`. One undo step.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` all_bodies_touched ` | ` boolean ` | No | True with no \`targets\`: a Join, Cut or Intersect takes every body it touches each time the model rebuilds, hidden or not, without a default of its own: the window's All. |  |
+| ` axis ` | [` CoilAxis `](#input-json-schema-type-coilaxis) | No | The direction the helix climbs: X, Y, Z or \`\[x, y, z\]\`, each a number or an expression with no unit (\`\["0", "-sin(t)", "-cos(t)"\]\`), which the coil follows as the parameters change (a parameter added as a plain number is a length: divide it by its unit, \`"n / 1 mm"\`); or an axis reference in the same forms as Revolve. Default: Z. |  |
+| ` base ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | A point on the helix's axis, where it starts. Default: the origin. |  |
+| ` body_name ` | ` string \| null ` | No | The new body's name. | default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |  |
+| ` clockwise ` | ` boolean \| null ` | No | Turn clockwise about the selected axis without changing axial propagation. Default: false. | default: ` null ` |
+| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The helix's diameter, greater than zero. Refused with \`sketch\`. Without \`sketch\` it is required unless \`axis\` is a circular edge, a cylinder face or a flat end face with a round outline, whose diameter the coil then takes and follows. |  |
+| ` end_cut ` | [` CoilEndCutParam `](#input-json-schema-type-coilendcutparam) \| ` null ` | No | Where the wire ends: in a plane through the axis (axial, the default) or square to the wire. Refused with \`sketch\`. |  |
+| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The height of the helix along \`axis\`. Not used when \`revolutions\` (or \`turns\`) and \`pitch\` are both given. |  |
+| ` height_measure ` | [` CoilHeightMeasureParam `](#input-json-schema-type-coilheightmeasureparam) \| ` null ` | No | What \`height\` measures: the helix's centre line (the default) or the coil overall, end to end, where the section reaches past the centre line at both ends. With \`overall\`, the command works out the centre-line height that gives it. Needs \`height\`, refused with \`sketch\`; with square ends it needs \`pitch\` too. |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. | default: ` null ` |
+| ` operation ` | [` Operation `](#input-json-schema-type-operation) \| ` null ` | No | How the coil combines with existing bodies. Default: new. |  |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |  |
+| ` pitch ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance along \`axis\` between one turn and the next. |  |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which profile of \`sketch\` to sweep: exactly one closed profile without holes must result. Default: all of them. Needs \`sketch\`. |  |
+| ` reversed ` | ` boolean ` | No | Climb in the opposite direction along the axis, independently of \`clockwise\`. Default: false. |  |
+| ` revolutions ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The number of turns, greater than zero; it may be fractional. |  |
+| ` section ` | [` CoilSectionParam `](#input-json-schema-type-coilsectionparam) \| ` null ` | No | Refused with \`sketch\`. |  |
+| ` section_position ` | [` CoilSectionPositionParam `](#input-json-schema-type-coilsectionpositionparam) \| ` null ` | No | Refused with \`sketch\`. |  |
+| ` section_size ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The section's diameter when circular, or its side when square or triangular, greater than zero. The section must stay clear of the coil's axis. Required without \`sketch\`; refused with it. |  |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | A sketch whose profile is the section. Its plane is the section plane, so its placement sets the radius and the start phase. |  |
+| ` start_angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Where around the axis the section starts. Default: 0. Refused with \`sketch\`. |  |
+| ` targets ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies a join, cut or intersect works on. Default: every body in the active component. Ignored when \`participants\` lists bodies. |  |
+| ` turns ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The number of turns, when \`revolutions\` is not given. |  |
+
+
+### Structure: ` body_names `
+
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` diameter `
+
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` end_cut `
+
+- ` anyOf 1 ` — [` CoilEndCutParam `](#input-json-schema-type-coilendcutparam)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` height `
+
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` height_measure `
+
+- ` anyOf 1 ` — [` CoilHeightMeasureParam `](#input-json-schema-type-coilheightmeasureparam)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` operation `
+
+- ` anyOf 1 ` — [` Operation `](#input-json-schema-type-operation)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` participants `
+
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` pitch `
+
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` revolutions `
+
+- ` anyOf 1 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` section `
+
+- ` anyOf 1 ` — [` CoilSectionParam `](#input-json-schema-type-coilsectionparam)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` section_position `
+
+- ` anyOf 1 ` — [` CoilSectionPositionParam `](#input-json-schema-type-coilsectionpositionparam)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` section_size `
+
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchRef `](#input-json-schema-type-sketchref)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` start_angle `
+
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` targets `
+
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` turns `
+
+- ` anyOf 1 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type AngleExpr
+
+` number ` \| ` string `
+
+An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### Input JSON Schema type AxisDirExpr
+
+` string ` \| ` array ` of (` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr)) \| ` object `
+
+An axis: X, Y or Z (any case), or a direction \[x, y, z\] that isn't zero, each a number or an expression with no unit such as "-sin(t)" (a parameter added as a plain number is a length: "n / 1 mm").
+
+- ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[XYZxyz][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+- ` anyOf 2 ` — ` array ` of (` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr)): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr)
+        - ` anyOf 1 ` — ` number `
+        - ` anyOf 2 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
+- ` anyOf 3 ` — ` object `
+    - ` x ` — ` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr) (required in this object)
+        - ` anyOf 1 ` — ` number `
+        - ` anyOf 2 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
+    - ` y ` — ` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr) (required in this object)
+        - ` anyOf 1 ` — ` number `
+        - ` anyOf 2 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
+    - ` z ` — ` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr) (required in this object)
+        - ` anyOf 1 ` — ` number `
+        - ` anyOf 2 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
+
+#### Input JSON Schema type CoilAxis
+
+` object ` \| [` AxisDirExpr `](#input-json-schema-type-axisdirexpr) \| [` RevolveAxis `](#input-json-schema-type-revolveaxis) & ` string ` \| ` object `
+
+X, Y or Z (any case), a non-zero direction \[x, y, z\] of numbers or unitless expressions, a named or picked axis in the same forms as Revolve, a flat end face (\`\{face: \[x, y, z\]\}\`: the coil starts at its centre and grows along its outward normal), or an edge on a specific occurrence. Use the tagged sketch\_axis form for the profile sketch's x or y axis. A placed edge names the definition body and persistent edge and records the pick point in the body's frame.
+
+- ` anyOf 1 ` — ` object `
+    - ` at ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+    - ` author_path ` — ` array ` of (` integer `): maxItems: ` 65 `
+        - ` Array item ` — ` integer `: minimum: ` 1 `
+    - ` body ` — ` string ` (required in this object)
+    - ` name ` — ` string ` (required in this object)
+    - ` path ` — ` array ` of (` integer `) (required in this object): maxItems: ` 65 `
+        - ` Array item ` — ` integer `: minimum: ` 1 `
+    - ` type ` — ` enum ` (required in this object): enum: ` ["placed_edge"] `
+- ` anyOf 2 ` — [` AxisDirExpr `](#input-json-schema-type-axisdirexpr) \| [` RevolveAxis `](#input-json-schema-type-revolveaxis) & ` string ` \| ` object `
+    - ` anyOf 1 ` — [` AxisDirExpr `](#input-json-schema-type-axisdirexpr)
+    - ` anyOf 2 ` — [` RevolveAxis `](#input-json-schema-type-revolveaxis) & ` string ` \| ` object `
+        - ` allOf 1 ` — [` RevolveAxis `](#input-json-schema-type-revolveaxis)
+        - ` allOf 2 ` — ` string ` \| ` object `
+            - ` anyOf 1 ` — ` string `: minLength: ` 1 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+            - ` anyOf 2 ` — ` object `
+
+#### Input JSON Schema type CoilEndCutParam
+
+` string `
+
+Where the wire ends: axial (the default), in a plane through the coil's axis, or square, across the wire. Any case. enum: ` ["axial", "square"] `
+
+
+#### Input JSON Schema type CoilHeightMeasureParam
+
+` string `
+
+What \`height\` measures: center\_line (the default; centre\_line is an alias), the helix's own height from the section's centre at one end to the other, or overall, end to end, from where the wire starts along the axis to where it stops. Any case. enum: ` ["center_line", "centre_line", "overall"] `
+
+
+#### Input JSON Schema type CoilSectionParam
+
+` string `
+
+The shape swept along the helix: circular (the default; circle is an alias), square, or triangle (triangular is an alias): an equilateral triangle pointing at the axis, for a thread-like groove or thread. Any case. enum: ` ["circular", "circle", "square", "triangle", "triangular"] `
+
+
+#### Input JSON Schema type CoilSectionPositionParam
+
+` string `
+
+Where the section sits against the coil's diameter: center (the default; on and on\_center are aliases) on it, inside it or outside it. Any case. enum: ` ["inside", "center", "on", "on_center", "outside"] `
+
+
+#### Input JSON Schema type Direction3
+
+` array ` of (` number `) \| ` object `
+
+A direction: \[x, y, z\] or \{"x", "y", "z"\}. Only which way it points counts, so it has no unit.
+
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### Input JSON Schema type IdOrName
+
+` number \| string `
+
+A feature's id (a number) or its name.
+
+
+#### Input JSON Schema type LengthExpr
+
+` number ` \| ` string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### Input JSON Schema type NumberExpr
+
+` number ` \| ` string `
+
+A number with no unit, or an expression such as "k / 2".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### Input JSON Schema type Operation
+
+` string `
+
+How the feature combines with existing bodies: new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, '\_' and '-'. enum: ` ["new", "join", "cut", "intersect", "new_body", "newbody", "new_component", "newcomponent", "union", "add", "subtract", "difference", "intersection"] `
+
+
+#### Input JSON Schema type Point2
+
+` array ` of (` number `) \| ` object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### Input JSON Schema type Point3
+
+` array ` of (` number `) \| ` object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### Input JSON Schema type PointExpr3
+
+` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` object `
+
+A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
+
+- ` anyOf 1 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
+- ` anyOf 2 ` — ` object `
+    - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` y ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` z ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+
+#### Input JSON Schema type Profiles
+
+` string ` \| ` integer ` \| ` array ` of (` integer `) \| ` array ` of (` object `) \| ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `) \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
+
+Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
+
+- ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 3 ` — ` array ` of (` integer `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 4 ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` object `
+        - ` point ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
+- ` anyOf 5 ` — ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array ` of (` string `) \| ` object ` \| ` object `
+        - ` anyOf 1 ` — ` array ` of (` string `): minItems: ` 1 `
+            - ` Array item ` — ` string `
+        - ` anyOf 2 ` — ` object `
+            - ` curves ` — ` string ` \| ` array ` of (` string `) (required in this object)
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 3 ` — ` object `
+            - ` loops ` — ` array ` of (` object `) (required in this object): minItems: ` 1 `
+                - Further nesting: see exact JSON Schema.
+- ` anyOf 6 ` — ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `: Internal selections written by the app.
+    - ` anyOf 1 ` — ` object `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
+    - ` anyOf 2 ` — ` object `
+        - ` links ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["text_regions"] `
+    - ` anyOf 3 ` — ` object `
+        - ` links ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["linked_faces"] `
+    - ` anyOf 4 ` — ` object `
+        - ` loops ` — ` array ` of (` array ` of (` object `)) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 512 `
+                - Further nesting: see exact JSON Schema.
+        - ` type ` — ` enum ` (required in this object): enum: ` ["sided_curves"] `
+    - ` anyOf 5 ` — ` object `
+        - ` offset_boundaries ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+    - ` anyOf 6 ` — ` object `
+        - ` associations ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
+
+#### Input JSON Schema type RevolveAxis
+
+` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
+
+The axis to turn about: a sketch line's id or name (a line of the profile's sketch wins over a construction axis of the same name); \{"sketch"?: an id or name, "curve": an id\} — a line of that sketch, which the revolve follows when that sketch is edited; x or y, the sketch's own axes; X, Y or Z, the world axes (any other case is a name); a construction axis's name, which the revolve follows when it is edited; \{"type": "world", "axis": X, Y or Z\}, as timeline.inspect gives one back; \{"origin"?: \[x, y, z\] (numbers or length expressions; default: the world origin), "dir": \[x, y, z\]\}, which the revolve follows when parameters change; or an edge or face of a body (\{"edge": \[x, y, z\]\} or \{"face": \[x, y, z\]\}, a point on a straight or circular edge, or on a cylinder, cone or torus face, or as saved: \{"type": "edge" or "face", "at", "name"?\}), about whose axis it turns, followed as the model changes.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` object `
+    - ` axis ` — ` enum ` (required in this object): enum: ` ["x", "y"] `
+    - ` type ` — ` enum ` (required in this object): enum: ` ["sketch_axis"] `
+- ` anyOf 3 ` — ` object `
+    - ` axis ` — ` enum ` (required in this object): enum: ` ["X", "Y", "Z"] `
+    - ` type ` — ` enum ` (required in this object): enum: ` ["world"] `
+- ` anyOf 4 ` — ` object `
+    - ` curve ` — ` string ` (required in this object)
+    - ` sketch ` — [` IdOrName `](#input-json-schema-type-idorname)
+- ` anyOf 5 ` — ` object `
+    - ` dir ` — [` Direction3 `](#input-json-schema-type-direction3) (required in this object)
+    - ` origin ` — [` PointExpr3 `](#input-json-schema-type-pointexpr3)
+- ` anyOf 6 ` — ` object `
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+- ` anyOf 7 ` — ` object `
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+- ` anyOf 8 ` — ` object `
+    - ` type ` — ` enum ` (required in this object): enum: ` ["edge", "face"] `
+
+#### Input JSON Schema type SketchRef
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+#### Input JSON Schema type StringList
+
+` string ` \| ` array ` of (` string `)
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "AngleExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "An angle: a number of degrees, or an expression such as \"30 deg\" or \"a / 2\"."
+    },
+    "AxisDirExpr": {
+      "anyOf": [
+        {
+          "pattern": "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[XYZxyz][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/NumberExpr"
+              }
+            ]
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/NumberExpr"
+                }
+              ]
+            },
+            "y": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/NumberExpr"
+                }
+              ]
+            },
+            "z": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/NumberExpr"
+                }
+              ]
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "An axis: X, Y or Z (any case), or a direction [x, y, z] that isn't zero, each a number or an expression with no unit such as \"-sin(t)\" (a parameter added as a plain number is a length: \"n / 1 mm\")."
+    },
+    "CoilAxis": {
+      "anyOf": [
+        {
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/Point3"
+            },
+            "author_path": {
+              "items": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxItems": 65,
+              "type": "array"
+            },
+            "body": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "path": {
+              "items": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxItems": 65,
+              "type": "array"
+            },
+            "type": {
+              "enum": [
+                "placed_edge"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "body",
+            "path",
+            "at",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AxisDirExpr"
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/RevolveAxis"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    },
+                    {
+                      "type": "object"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "not": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "placed_edge"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "description": "X, Y or Z (any case), a non-zero direction [x, y, z] of numbers or unitless expressions, a named or picked axis in the same forms as Revolve, a flat end face (`{face: [x, y, z]}`: the coil starts at its centre and grows along its outward normal), or an edge on a specific occurrence. Use the tagged sketch_axis form for the profile sketch's x or y axis. A placed edge names the definition body and persistent edge and records the pick point in the body's frame."
+    },
+    "CoilEndCutParam": {
+      "description": "Where the wire ends: axial (the default), in a plane through the coil's axis, or square, across the wire. Any case.",
+      "enum": [
+        "axial",
+        "square"
+      ],
+      "type": "string"
+    },
+    "CoilHeightMeasureParam": {
+      "description": "What `height` measures: center_line (the default; centre_line is an alias), the helix's own height from the section's centre at one end to the other, or overall, end to end, from where the wire starts along the axis to where it stops. Any case.",
+      "enum": [
+        "center_line",
+        "centre_line",
+        "overall"
+      ],
+      "type": "string"
+    },
+    "CoilSectionParam": {
+      "description": "The shape swept along the helix: circular (the default; circle is an alias), square, or triangle (triangular is an alias): an equilateral triangle pointing at the axis, for a thread-like groove or thread. Any case.",
+      "enum": [
+        "circular",
+        "circle",
+        "square",
+        "triangle",
+        "triangular"
+      ],
+      "type": "string"
+    },
+    "CoilSectionPositionParam": {
+      "description": "Where the section sits against the coil's diameter: center (the default; on and on_center are aliases) on it, inside it or outside it. Any case.",
+      "enum": [
+        "inside",
+        "center",
+        "on",
+        "on_center",
+        "outside"
+      ],
+      "type": "string"
+    },
+    "Direction3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A direction: [x, y, z] or {\"x\", \"y\", \"z\"}. Only which way it points counts, so it has no unit."
+    },
+    "IdOrName": {
+      "description": "A feature's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "NumberExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A number with no unit, or an expression such as \"k / 2\"."
+    },
+    "Operation": {
+      "description": "How the feature combines with existing bodies: new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, '_' and '-'.",
+      "enum": [
+        "new",
+        "join",
+        "cut",
+        "intersect",
+        "new_body",
+        "newbody",
+        "new_component",
+        "newcomponent",
+        "union",
+        "add",
+        "subtract",
+        "difference",
+        "intersection"
+      ],
+      "type": "string"
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "PointExpr3": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/LengthExpr"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            "y": {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            "z": {
+              "$ref": "#/$defs/LengthExpr"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point: [x, y, z] or {\"x\", \"y\", \"z\"}, each a number in mm or a length expression."
+    },
+    "Profiles": {
+      "anyOf": [
+        {
+          "pattern": "^[Aa][Ll][Ll]$",
+          "type": "string"
+        },
+        {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "properties": {
+              "point": {
+                "$ref": "#/$defs/Point2"
+              }
+            },
+            "required": [
+              "point"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "properties": {
+                  "curves": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "curves"
+                ],
+                "type": "object"
+              },
+              {
+                "not": {
+                  "required": [
+                    "curves"
+                  ]
+                },
+                "properties": {
+                  "loops": {
+                    "items": {
+                      "properties": {
+                        "curves": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "items": {
+                                "type": "string"
+                              },
+                              "minItems": 1,
+                              "type": "array"
+                            }
+                          ]
+                        },
+                        "outer": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "curves"
+                      ],
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "loops"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "not": {
+            "items": {
+              "required": [
+                "point"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "array"
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "whole_boundaries"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "links": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "type": {
+                  "enum": [
+                    "text_regions"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "links"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "links": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "type": {
+                  "enum": [
+                    "linked_faces"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "links"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "loops": {
+                  "items": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "curve": {
+                          "type": "string"
+                        },
+                        "side": {
+                          "enum": [
+                            "inside",
+                            "outside",
+                            "left",
+                            "right",
+                            "both"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "curve",
+                        "side"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 512,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "type": {
+                  "enum": [
+                    "sided_curves"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "loops"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "whole_boundaries"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "properties": {
+                "offset_boundaries": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "offset_boundaries"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "required": [
+                  "offset_boundaries"
+                ]
+              },
+              "properties": {
+                "associations": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "type": {
+                  "enum": [
+                    "offset_boundaries"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "associations"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "Internal selections written by the app."
+        }
+      ],
+      "description": "Which sketch profiles to use: \"all\" (the default, any case), an index, or a list of indices, of {\"point\": [x, y]} inside a profile, or of curve selections (a list of curve ids, {\"curves\": [ids]} or {\"loops\": [...]}). Picks by index or point are stored by the curves around the profile."
+    },
+    "RevolveAxis": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "edge"
+                ]
+              },
+              {
+                "required": [
+                  "face"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "axis": {
+              "enum": [
+                "x",
+                "y"
+              ]
+            },
+            "type": {
+              "enum": [
+                "sketch_axis"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "axis"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "edge"
+                ]
+              },
+              {
+                "required": [
+                  "face"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "axis": {
+              "enum": [
+                "X",
+                "Y",
+                "Z"
+              ]
+            },
+            "type": {
+              "enum": [
+                "world"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "axis"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "required": [
+                      "edge"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "face"
+                    ]
+                  }
+                ]
+              },
+              {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "edge",
+                      "face",
+                      "sketch_axis",
+                      "world"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "curve": {
+              "type": "string"
+            },
+            "sketch": {
+              "$ref": "#/$defs/IdOrName"
+            }
+          },
+          "required": [
+            "curve"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "required": [
+                      "edge"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "face"
+                    ]
+                  }
+                ]
+              },
+              {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "edge",
+                      "face",
+                      "sketch_axis",
+                      "world"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "dir": {
+              "$ref": "#/$defs/Direction3"
+            },
+            "origin": {
+              "$ref": "#/$defs/PointExpr3"
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "required": [
+              "type"
+            ]
+          },
+          "properties": {
+            "face": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "face"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "required": [
+              "type"
+            ]
+          },
+          "properties": {
+            "edge": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "edge",
+                "face"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "The axis to turn about: a sketch line's id or name (a line of the profile's sketch wins over a construction axis of the same name); {\"sketch\"?: an id or name, \"curve\": an id} — a line of that sketch, which the revolve follows when that sketch is edited; x or y, the sketch's own axes; X, Y or Z, the world axes (any other case is a name); a construction axis's name, which the revolve follows when it is edited; {\"type\": \"world\", \"axis\": X, Y or Z}, as timeline.inspect gives one back; {\"origin\"?: [x, y, z] (numbers or length expressions; default: the world origin), \"dir\": [x, y, z]}, which the revolve follows when parameters change; or an edge or face of a body ({\"edge\": [x, y, z]} or {\"face\": [x, y, z]}, a point on a straight or circular edge, or on a cylinder, cone or torus face, or as saved: {\"type\": \"edge\" or \"face\", \"at\", \"name\"?}), about whose axis it turns, followed as the model changes."
+    },
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Add a coil: a section swept along a helix. Give two of `revolutions` (or `turns`), `height` and\n`pitch`. The section is either made from `diameter` and `section_size`, or taken from `sketch`.\nOne undo step.",
+  "properties": {
+    "all_bodies_touched": {
+      "description": "True with no `targets`: a Join, Cut or Intersect takes every body it touches each time\nthe model rebuilds, hidden or not, without a default of its own: the window's All.",
+      "type": "boolean"
+    },
+    "axis": {
+      "$ref": "#/$defs/CoilAxis",
+      "description": "The direction the helix climbs: X, Y, Z or `[x, y, z]`, each a number or an expression\nwith no unit (`[\"0\", \"-sin(t)\", \"-cos(t)\"]`), which the coil follows as the parameters\nchange (a parameter added as a plain number is a length: divide it by its unit,\n`\"n / 1 mm\"`); or an axis reference in the same forms as Revolve. Default: Z."
+    },
+    "base": {
+      "$ref": "#/$defs/PointExpr3",
+      "description": "A point on the helix's axis, where it starts. Default: the origin."
+    },
+    "body_name": {
+      "default": null,
+      "description": "The new body's name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_names": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Names for the new bodies, in order."
+    },
+    "clockwise": {
+      "default": null,
+      "description": "Turn clockwise about the selected axis without changing axial propagation. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "diameter": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The helix's diameter, greater than zero. Refused with `sketch`. Without `sketch` it is\nrequired unless `axis` is a circular edge, a cylinder face or a flat end face with a round\noutline, whose diameter the coil then takes and follows."
+    },
+    "end_cut": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoilEndCutParam"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Where the wire ends: in a plane through the axis (axial, the default) or square to the\nwire. Refused with `sketch`."
+    },
+    "height": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The height of the helix along `axis`. Not used when `revolutions` (or `turns`) and `pitch`\nare both given."
+    },
+    "height_measure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoilHeightMeasureParam"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What `height` measures: the helix's centre line (the default) or the coil overall, end to\nend, where the section reaches past the centre line at both ends. With `overall`, the\ncommand works out the centre-line height that gives it. Needs `height`, refused with\n`sketch`; with square ends it needs `pitch` too."
+    },
+    "name": {
+      "default": null,
+      "description": "The feature's name in the timeline.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "operation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Operation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How the coil combines with existing bodies. Default: new."
+    },
+    "participants": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature."
+    },
+    "pitch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The distance along `axis` between one turn and the next."
+    },
+    "profiles": {
+      "$ref": "#/$defs/Profiles",
+      "description": "Which profile of `sketch` to sweep: exactly one closed profile without holes must result.\nDefault: all of them. Needs `sketch`."
+    },
+    "reversed": {
+      "description": "Climb in the opposite direction along the axis, independently of `clockwise`. Default: false.",
+      "type": "boolean"
+    },
+    "revolutions": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NumberExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The number of turns, greater than zero; it may be fractional."
+    },
+    "section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoilSectionParam"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Refused with `sketch`."
+    },
+    "section_position": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoilSectionPositionParam"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Refused with `sketch`."
+    },
+    "section_size": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The section's diameter when circular, or its side when square or triangular, greater than zero. The\nsection must stay clear of the coil's axis. Required without `sketch`; refused with it."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A sketch whose profile is the section. Its plane is the section plane, so its placement\nsets the radius and the start phase."
+    },
+    "start_angle": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AngleExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Where around the axis the section starts. Default: 0. Refused with `sketch`."
+    },
+    "targets": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies a join, cut or intersect works on. Default: every body in the active component.\nIgnored when `participants` lists bodies."
+    },
+    "turns": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NumberExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The number of turns, when `revolutions` is not given."
+    }
+  },
+  "title": "CoilParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What a feature command returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |  |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |  |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |  |
+| ` feature ` | ` integer ` | Yes | The new feature's id. | minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. | format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |  |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |  |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` note ` | ` string \| null ` | No | An informational message when a hole's start moved to the first face. |  |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` changed_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` notice `
+
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` removed_bodies `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### Output JSON Schema type FeatureNotice
+
+` object `
+
+Something a feature's result tells the user without stopping them, with an action to take.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |  |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |  |
+| ` message ` | ` string ` | Yes | The text to show. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+#### Output JSON Schema type NoticeAction
+
+` object `
+
+A command a notice offers to run.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |  |
+| ` label ` | ` string ` | Yes | The action's label. |  |
+| ` params ` | ` not specified ` | Yes | Its parameters. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureNotice": {
+      "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NoticeAction",
+          "description": "The command that changes the feature as the notice offers."
+        },
+        "contact": {
+          "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "message": {
+          "description": "The text to show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "contact",
+        "action"
+      ],
+      "type": "object"
+    },
+    "NoticeAction": {
+      "description": "A command a notice offers to run.",
+      "properties": {
+        "command": {
+          "description": "The command's id.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The action's label.",
+          "type": "string"
+        },
+        "params": {
+          "description": "Its parameters."
+        }
+      },
+      "required": [
+        "label",
+        "command",
+        "params"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a feature command returns.",
+  "properties": {
+    "bodies": {
+      "description": "Every body after the feature.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "changed_bodies": {
+      "description": "Bodies that were there before and now have other geometry.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created_bodies": {
+      "description": "The bodies the feature made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "feature": {
+      "description": "The new feature's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "ms": {
+      "description": "How long the feature took to evaluate, in milliseconds.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "The new feature's name.",
+      "type": "string"
+    },
+    "note": {
+      "description": "An informational message when a hole's start moved to the first face.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureNotice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed_bodies": {
+      "description": "Bodies that are gone.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "warning": {
+      "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "feature",
+    "name",
+    "bodies",
+    "created_bodies",
+    "changed_bodies",
+    "removed_bodies",
+    "warning",
+    "ms"
+  ],
+  "title": "FeatureResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+diameter (optional when axis is a circular edge, a cylinder face or a flat end face with a round outline: it then follows that circle); two of revolutions (or turns), height, pitch; height_measure?: center_line|overall (what height measures: the helix's centre line, the default, or end to end; overall with square ends needs pitch); section_size (a circle's diameter, a square's or an equilateral triangle's side); section?: circular|square|triangle (a triangle points at the axis); section_position?: inside|center|outside; base?: [x,y,z] (numbers in mm or length expressions; default: the origin); axis?: X|Y|Z|[x,y,z]|revolve axis reference|{face: [x,y,z]} on a flat end face (the coil starts at the face's centre, or its round outline's, and grows along its outward normal; reversed grows into the body) (default Z; use {type: sketch_axis, axis: x|y} for the profile sketch's axis; picked references supply their base and stay linked); start_angle?; clockwise?: bool; reversed?: bool (grow against the axis; the hand set by clockwise is kept); end_cut?: axial|square (the wire's ends in a plane through the axis, the default, or square to the wire); sketch? (a sketch; its plane is the section plane, so its placement sets the radius and start phase), profiles? (default: all; one closed profile without holes); operation?, targets?, name?, body_name?
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "coil",
+  "id": "solid.coil",
+  "label": "Coil",
+  "panel": "CREATE",
+  "params": "diameter (optional when axis is a circular edge, a cylinder face or a flat end face with a round outline: it then follows that circle); two of revolutions (or turns), height, pitch; height_measure?: center_line|overall (what height measures: the helix's centre line, the default, or end to end; overall with square ends needs pitch); section_size (a circle's diameter, a square's or an equilateral triangle's side); section?: circular|square|triangle (a triangle points at the axis); section_position?: inside|center|outside; base?: [x,y,z] (numbers in mm or length expressions; default: the origin); axis?: X|Y|Z|[x,y,z]|revolve axis reference|{face: [x,y,z]} on a flat end face (the coil starts at the face's centre, or its round outline's, and grows along its outward normal; reversed grows into the body) (default Z; use {type: sketch_axis, axis: x|y} for the profile sketch's axis; picked references supply their base and stay linked); start_angle?; clockwise?: bool; reversed?: bool (grow against the axis; the hand set by clockwise is kept); end_cut?: axial|square (the wire's ends in a plane through the axis, the default, or square to the wire); sketch? (a sketch; its plane is the section plane, so its placement sets the radius and start phase), profiles? (default: all; one closed profile without holes); operation?, targets?, name?, body_name?",
+  "shortcut": null,
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.56.0 (current) | unchanged | input: modified, output: modified |
+| [0.54.1](../../0.54.1/commands/solid.coil.md) | unchanged | input: modified |
+| [0.53.0](../../0.53.0/commands/solid.coil.md) | unchanged | input: modified |
+| [0.52.0](../../0.52.0/commands/solid.coil.md) | metadata changed | input: modified |
+| [0.50.0](../../0.50.0/commands/solid.coil.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/solid.coil.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/solid.coil.md) | metadata changed | input: modified, output: modified |
+| [0.45.0](../../0.45.0/commands/solid.coil.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/solid.coil.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/solid.coil.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

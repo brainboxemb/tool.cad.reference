@@ -1,0 +1,46 @@
+[
+  {
+    "id": "drawing.symbol.placed.delete",
+    "input": {
+      "$defs": {
+        "DrawingPlacedSymbolId": {
+          "description": "A placed symbol's id: 13 characters of lowercase Crockford base32.",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What `drawing.symbol.placed.delete` takes.",
+      "properties": {
+        "placement": {
+          "$ref": "#/$defs/DrawingPlacedSymbolId"
+        }
+      },
+      "required": [
+        "placement"
+      ],
+      "title": "PlacedDeleteParams",
+      "type": "object"
+    },
+    "label": "Delete Placed Symbol",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `drawing.symbol.placed.delete` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "placement": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "placement"
+      ],
+      "title": "PlacedDeleteResult",
+      "type": "object"
+    },
+    "params": "placement: its id \u2192 {placement}. Its symbol stays. One undo step; no model is evaluated."
+  }
+]

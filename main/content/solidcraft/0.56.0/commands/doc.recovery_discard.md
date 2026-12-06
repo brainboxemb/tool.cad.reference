@@ -1,0 +1,160 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "doc",
+  "referenceKind": "command",
+  "referenceVersion": "0.56.0",
+  "title": "doc.recovery_discard",
+  "type": "reference",
+  "url": "/solidcraft/0.56.0/commands/doc.recovery_discard.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.56.0/commands/doc.recovery_discard.json) · [Exact engine.describe JSON](../../../../solidcraft/0.56.0/describe/doc.recovery_discard.json)
+
+## Input JSON Schema
+
+Delete one autosaved design, or all of them.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` all ` | ` boolean \| null ` | No | Delete every entry left by an app that is no longer running. Default: false. | default: ` null ` |
+| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value. | default: ` null ` |
+| ` id ` | ` string \| null ` | No | The entry to delete: an \`id\` from \`doc.recovery\_list\`. Needed unless \`all\` is true, and ignored then. | default: ` null ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Delete one autosaved design, or all of them.",
+  "properties": {
+    "all": {
+      "default": null,
+      "description": "Delete every entry left by an app that is no longer running. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "dir": {
+      "default": null,
+      "description": "The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "default": null,
+      "description": "The entry to delete: an `id` from `doc.recovery_list`. Needed unless `all` is true, and\nignored then.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "RecoveryDiscardParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`doc.recovery\_discard\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` discarded ` | ` array ` of (` string `) | Yes | The ids deleted. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` discarded `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `doc.recovery_discard` returns.",
+  "properties": {
+    "discarded": {
+      "description": "The ids deleted.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "discarded"
+  ],
+  "title": "RecoveryDiscardResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+id, or all: true; dir?
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "doc.recovery_discard",
+  "label": "Discard Recovered Design",
+  "panel": "",
+  "params": "id, or all: true; dir?",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.56.0 (current) | unchanged | unchanged |
+| [0.54.1](../../0.54.1/commands/doc.recovery_discard.md) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/doc.recovery_discard.md) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/doc.recovery_discard.md) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/doc.recovery_discard.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/doc.recovery_discard.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/doc.recovery_discard.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/doc.recovery_discard.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/doc.recovery_discard.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/doc.recovery_discard.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

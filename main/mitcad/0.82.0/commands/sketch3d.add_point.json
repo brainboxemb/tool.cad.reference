@@ -1,0 +1,74 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.add_point",
+    "path": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "A new point. Result: made. Its reference: model_reference {\"command\": \"sketch3d.add_point\"}.",
+      "examples": [
+        {
+          "at": [
+            "w",
+            0,
+            "h"
+          ],
+          "cmd": "sketch3d.add_point",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "at": {
+          "description": "Where: [x, y, z]; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "sketch3d.add_point"
+        },
+        "fixed": {
+          "default": false,
+          "description": "Fixed where it is",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The 3D sketch (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "source": {
+          "description": "Attached to a source point, or put on a source curve or face: \"origin\", or an object that names its kind by its keys ({\"body\", \"vertex\"}, {\"body\", \"edge\", \"at\"}, {\"body\", \"face\"}, {\"sketch\", \"point\"}, {\"sketch\", \"curve\", \"at\"}, {\"feature\"}), with \"occurrence\" (and \"context\") for another component's geometry",
+          "type": [
+            "string",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "at"
+      ],
+      "title": "sketch3d.add_point",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "sections": [],
+    "text": "3D sketches: `spatial_sketch` and `sketch3d`\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.add_point` | `at` [x, y, z] (its coordinates may be expressions, mitcad#1912), `source` (optional: a source point the point is attached to, or a source curve or a face of a body it is put on; see \"Linked references\" and \"Points on faces\" below), `fixed` (default false: a Fix where it is) | `made` the point |\n\n### 3D sketches: `spatial_sketch` and `sketch3d` > Linked references of 3D sketches\n\n`sketch3d.add_point`'s `source`, `sketch3d.add_line`'s and\n`sketch3d.add_arc`'s `start_source` and `end_source`, and an `attach`\nrelation of `sketch3d.add_constraint` take every source: a curve source\nputs the point on the curve. `sketch3d.detach` removes a point's\nattachment or its relations with reference curves, and a record nothing\nuses any more goes with its last user (also when its last relation is\nremoved or its last point deleted). The `sketch3d` query lists the records\nin `references`: [{`id` (`k3` or `c7`), `kind` (`point`, `curve`, or\n`face` for an On Face relation, mitcad#1549),\n`source`, `body`, `occurrence` (the link's source path), `mode` (`include`\nor `project`), `users` (the attached point, or the relations with the\nreference curve), `status` (`ok`, `failed` with its `message`, or `unknown`\nwhen the last evaluation stopped before it)}].\n\n### 3D sketches: `spatial_sketch` and `sketch3d` > Points on faces of 3D sketches\n\n`sketch3d.add_point`'s `source`, `sketch3d.add_line`'s and\n`sketch3d.add_arc`'s `start_source` and `end_source`, and an `on_face`\nrelation of `sketch3d.add_constraint` (`{\"type\": \"on_face\", \"point\":\n\"p3\", \"source\": {...}}`) put a point on a face. `sketch3d.detach` removes\na point's On Face relations with its other links. The `sketch3d` query\nlists each On Face relation in `constraints` and in `references` with\n`kind` `face`, its `body`, `occurrence`, `users` (the point) and `status`.\n\n## Point coordinates as expressions in 3D sketches\n\nA 3D sketch's drawing commands take coordinates written as expressions as\nthe planar ones do ([Point coordinates as\nexpressions](#point-coordinates-as-expressions-mitcad1897)): a new point's\n`[x, y, z]` coordinate is a number (millimetres in the sketch's frame) or a\ntext, an expression of the document's parameters read as a dimension's\nvalue is (`[\"w\", 0, \"h / 2\"]`). The fields: `sketch3d.add_point`'s `at`,\nand the point inputs of `sketch3d.add_line`, `sketch3d.add_arc` (`start`,\n`end`, a centre arc's `center`), `sketch3d.add_circle`,\n`sketch3d.add_spline`, `sketch3d.add_ellipse`, `sketch3d.add_rectangle`\nand `sketch3d.add_polygon`.\n\n- **Refused in words**, the sketch as it was: an expression that does not\n  evaluate (`at.x: …`); a text where the command makes no point of its own,\n  a place only: a three-point arc's `through`, a three-point rectangle's\n  `c`, a circumscribed polygon's `vertex`, a text's `at` and `frame`\n  (`through: the command makes no point of its own there, so its\n  coordinates cannot follow parameters: give numbers, and dimension a point\n  afterwards`); `sketch3d.add_point`'s `at` given as a point id. On a point\n  that is also fixed or attached the solve refuses a contradiction, or\n  lists the redundant dimension in `status`'s `redundant`.\n",
+    "truncated": false
+  }
+]

@@ -136,6 +136,7 @@ mode: faces|bodies|features|parts|components|sketch → mode; what a click on th
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/select.mode.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/select.mode.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/select.mode.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/select.mode.md) | unchanged | unchanged |

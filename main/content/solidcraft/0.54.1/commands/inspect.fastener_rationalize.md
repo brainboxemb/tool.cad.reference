@@ -304,6 +304,7 @@ max_orphan_count?: whole number (default 2: a SKU with that many fasteners or fe
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/inspect.fastener_rationalize.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/inspect.fastener_rationalize.md) | added | not compared |
 

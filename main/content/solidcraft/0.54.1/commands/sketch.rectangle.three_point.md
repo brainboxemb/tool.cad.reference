@@ -360,6 +360,7 @@ p0, p1: first edge; p2: point on the opposite edge; equal?: bool (default false;
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.rectangle.three_point.md) | unchanged | unchanged |
 | 0.54.1 (current) | metadata changed | input: modified |
 | [0.53.0](../../0.53.0/commands/sketch.rectangle.three_point.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.rectangle.three_point.md) | unchanged | unchanged |

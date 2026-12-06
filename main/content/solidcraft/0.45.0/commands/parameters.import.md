@@ -193,6 +193,7 @@ text: CSV (header with name, expression, unit?, comment?) or JSON [{name, expres
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/parameters.import.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/parameters.import.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/parameters.import.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/parameters.import.md) | unchanged | unchanged |

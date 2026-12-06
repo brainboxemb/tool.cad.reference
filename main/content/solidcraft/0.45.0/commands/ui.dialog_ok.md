@@ -73,6 +73,7 @@ Runs OK in the feature dialog open in the app, as Enter does; bind it to a key i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/ui.dialog_ok.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/ui.dialog_ok.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/ui.dialog_ok.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/ui.dialog_ok.md) | unchanged | unchanged |

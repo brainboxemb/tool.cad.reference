@@ -389,6 +389,7 @@ name, set: typed CPU/GPU setup patch with hdr/environment unset; path: scoped HD
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/render.settings.capture_hdr.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.settings.capture_hdr.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/render.settings.capture_hdr.md) | unchanged | unchanged |

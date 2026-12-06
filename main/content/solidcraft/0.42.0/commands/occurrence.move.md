@@ -715,6 +715,7 @@ occurrence; path?: exact placement; space?: local|world (default local); transla
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/occurrence.move.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/occurrence.move.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/occurrence.move.md) | metadata changed | input: modified |
 | [0.52.0](../../0.52.0/commands/occurrence.move.md) | unchanged | unchanged |

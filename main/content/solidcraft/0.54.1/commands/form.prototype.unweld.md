@@ -378,6 +378,7 @@ edges: one separating interior seam; separate?: true; name?. Refined Unweld reta
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/form.prototype.unweld.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/form.prototype.unweld.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/form.prototype.unweld.md) | added | not compared |

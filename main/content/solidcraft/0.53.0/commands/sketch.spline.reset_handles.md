@@ -161,6 +161,7 @@ curve: fit point spline id: removes its tangent handles (the handle points, thei
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.spline.reset_handles.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.spline.reset_handles.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.spline.reset_handles.md) | unchanged | unchanged |

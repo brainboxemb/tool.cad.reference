@@ -1161,6 +1161,7 @@ expected_revision?: resolve the focused shared panel control in the live host
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/panel.move.next_zone.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/panel.move.next_zone.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/panel.move.next_zone.md) | unchanged | unchanged |

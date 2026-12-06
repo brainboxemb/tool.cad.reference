@@ -383,6 +383,7 @@ center: slot centre, end: one arc centre, width: number or expression (an expres
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.slot.center_point.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.slot.center_point.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.slot.center_point.md) | unchanged | unchanged |

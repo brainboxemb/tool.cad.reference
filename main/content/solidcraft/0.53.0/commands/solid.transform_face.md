@@ -676,6 +676,7 @@ face: [x,y,z] or name from model.faces; body?; translate?: [dx,dy,dz]; axis?: X|
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/solid.transform_face.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/solid.transform_face.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/solid.transform_face.md) | added | not compared |

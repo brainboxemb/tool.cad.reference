@@ -1,0 +1,150 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.56.0",
+  "title": "drawing.center_line.remove",
+  "type": "reference",
+  "url": "/solidcraft/0.56.0/commands/drawing.center_line.remove.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.56.0/commands/drawing.center_line.remove.json) · [Exact engine.describe JSON](../../../../solidcraft/0.56.0/describe/drawing.center_line.remove.json)
+
+Remove Center Line
+
+## Input JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` line ` | [` DrawingCentreLineId `](#input-json-schema-type-drawingcentrelineid) | Yes |  |  |
+
+
+### Referenced types
+
+#### Input JSON Schema type DrawingCentreLineId
+
+` string `
+
+Centre line id, in lowercase Crockford base32; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawingCentreLineId": {
+      "description": "Centre line id, in lowercase Crockford base32",
+      "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "line": {
+      "$ref": "#/$defs/DrawingCentreLineId"
+    }
+  },
+  "required": [
+    "line"
+  ],
+  "title": "LineParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of (` string `) | Yes |  |  |
+| ` line ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+
+
+### Structure: ` changed `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "changed": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "line",
+    "changed"
+  ],
+  "title": "ChangeResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+line: id → removed line. One undo step.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "delete",
+  "id": "drawing.center_line.remove",
+  "label": "Remove Center Line",
+  "panel": "",
+  "params": "line: id → removed line. One undo step.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.56.0 (current) | unchanged | unchanged |
+| [0.54.1](../../0.54.1/commands/drawing.center_line.remove.md) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/drawing.center_line.remove.md) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/drawing.center_line.remove.md) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/drawing.center_line.remove.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

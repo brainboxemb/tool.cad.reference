@@ -1050,6 +1050,7 @@ sheet: id or name; format?: svg (default) | png | pdf | dxf (millimetres, layers
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/drawing.export.md) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/drawing.export.md) | unchanged | output: modified |
 | [0.53.0](../../0.53.0/commands/drawing.export.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/drawing.export.md) | metadata changed | output: modified |

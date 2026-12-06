@@ -377,6 +377,7 @@ path: the design that changed (.sc); root: a folder scanned recursively for the 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/assembly.propagate.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/assembly.propagate.md) | added | not compared |
 

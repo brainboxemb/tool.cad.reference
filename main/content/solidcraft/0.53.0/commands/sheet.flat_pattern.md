@@ -1188,6 +1188,7 @@ body? → flat size, outline loops and cut-outs (flat coordinates, as point list
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sheet.flat_pattern.md) | metadata changed | output: modified |
 | [0.54.1](../../0.54.1/commands/sheet.flat_pattern.md) | metadata changed | input: modified, output: modified |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sheet.flat_pattern.md) | unchanged | output: modified |

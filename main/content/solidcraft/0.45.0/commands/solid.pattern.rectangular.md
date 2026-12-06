@@ -659,6 +659,7 @@ features: [names] | bodies: [names] | components: [names]; dir1: [x,y,z]; count1
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/solid.pattern.rectangular.md) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/solid.pattern.rectangular.md) | metadata changed | input: modified, output: modified |
 | [0.53.0](../../0.53.0/commands/solid.pattern.rectangular.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.pattern.rectangular.md) | metadata changed | input: modified |

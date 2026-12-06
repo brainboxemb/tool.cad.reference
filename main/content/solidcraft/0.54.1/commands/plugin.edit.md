@@ -474,6 +474,7 @@ plugin, entry, params: open the normal form through ui.start; scripts and MCP re
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/plugin.edit.md) | unchanged | output: modified |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/plugin.edit.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/plugin.edit.md) | unchanged | unchanged |

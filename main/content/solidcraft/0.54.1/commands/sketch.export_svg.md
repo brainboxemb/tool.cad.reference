@@ -214,6 +214,7 @@ sketch?: id|name (default active); path?: file to write (else the SVG text is re
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.export_svg.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.export_svg.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/sketch.export_svg.md) | unchanged | unchanged |

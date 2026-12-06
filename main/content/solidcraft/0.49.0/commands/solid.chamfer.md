@@ -618,6 +618,7 @@ edges: [[x,y,z] | {body, index}] ; distance: expr; tangent_chain?: bool (default
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/solid.chamfer.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/solid.chamfer.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/solid.chamfer.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/solid.chamfer.md) | unchanged | unchanged |

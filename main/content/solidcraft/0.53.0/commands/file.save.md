@@ -316,6 +316,7 @@ path? (default: current file; a name that opens as another kind of file, such as
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/file.save.md) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/file.save.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/file.save.md) | unchanged | unchanged |

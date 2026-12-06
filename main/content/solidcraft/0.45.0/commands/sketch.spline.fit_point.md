@@ -440,6 +440,7 @@ points: [[x,y] or point refs…] (2…500): the spline passes through them; each
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.spline.fit_point.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.spline.fit_point.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.spline.fit_point.md) | unchanged | input: modified |
 | [0.52.0](../../0.52.0/commands/sketch.spline.fit_point.md) | unchanged | unchanged |

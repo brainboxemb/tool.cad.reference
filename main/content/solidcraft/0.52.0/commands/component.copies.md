@@ -188,6 +188,7 @@ component: id or name of a linked component → copies: [{component, name}], the
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/component.copies.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/component.copies.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/component.copies.md) | unchanged | unchanged |
 | 0.52.0 (current) | unchanged | unchanged |

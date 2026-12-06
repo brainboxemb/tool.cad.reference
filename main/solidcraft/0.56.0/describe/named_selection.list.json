@@ -1,0 +1,71 @@
+[
+  {
+    "id": "named_selection.list",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`named_selection.list` takes no parameters.",
+      "title": "SelectionListParams",
+      "type": "object"
+    },
+    "label": "List Named Selections",
+    "output": {
+      "$defs": {
+        "SelectionEntry": {
+          "description": "A named selection, as `named_selection.list` gives it.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "generated": {
+              "description": "Whether SolidCraft made the name (then it follows an update); left out when not.",
+              "type": "boolean"
+            },
+            "items": {
+              "description": "Its items, as `select.set` takes them.",
+              "items": true,
+              "type": "array"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "items"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `named_selection.list` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "selections": {
+          "description": "The design's named selections, in the order they were made.",
+          "items": {
+            "$ref": "#/$defs/SelectionEntry"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "selections"
+      ],
+      "title": "SelectionListResult",
+      "type": "object"
+    },
+    "params": ""
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "plugin.preview",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Ask whether the plugin run under way is a live preview (`plugin.preview`).",
+      "title": "PreviewParams",
+      "type": "object"
+    },
+    "label": "Plugin Preview",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "preview": {
+          "description": "True while a plugin dialog's live preview runs the entry on a scratch design that is\nthrown away; false in a run whose result is kept.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "preview"
+      ],
+      "title": "PreviewResult",
+      "type": "object"
+    },
+    "params": "No parameters. For a plugin's own code: preview is true while a plugin dialog's live preview runs the entry on a scratch design that is thrown away, so the entry can leave out detail the preview does not need (small holes, fastener models); false in a run whose result is kept. Needs no command group"
+  }
+]

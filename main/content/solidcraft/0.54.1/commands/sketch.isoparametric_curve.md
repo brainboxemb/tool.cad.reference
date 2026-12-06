@@ -313,6 +313,7 @@ face: [x,y,z] point on the face (the curve passes through it), body?, direction?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.isoparametric_curve.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.isoparametric_curve.md) | metadata changed | input: modified |
 | [0.52.0](../../0.52.0/commands/sketch.isoparametric_curve.md) | unchanged | unchanged |

@@ -1,0 +1,104 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.edit_equation_curve",
+    "path": "Equation curves in a sketch",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Edit Equation Curve: changes an equation curve's mode, formulas, range, tolerance or construction; each field left out stays as it is. Its points are placed again, as many as the tolerance needs; the start point, and the end point of an open curve, keep their ids, so geometry joined there stays joined. Refused as sketch.equation_curve refuses. Result: as sketch.equation_curve's. Its reference: model_reference {\"command\": \"sketch.edit_equation_curve\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.edit_equation_curve",
+          "curve": "c9",
+          "sketch": "F1",
+          "y": "x^2/10"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.edit_equation_curve"
+        },
+        "construction": {
+          "default": false,
+          "description": "Construction geometry (left out of profiles)",
+          "type": "boolean"
+        },
+        "curve": {
+          "description": "The equation curve (c<n>, the sketch query's equations)",
+          "type": "string"
+        },
+        "end": {
+          "description": "The end of the range: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "mode": {
+          "description": "explicit: y of x; parametric: x and y of t; polar: r of the angle t",
+          "enum": [
+            "explicit",
+            "parametric",
+            "polar"
+          ],
+          "type": "string"
+        },
+        "r": {
+          "description": "A polar curve's r(t)",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "start": {
+          "description": "The start of the range: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "tolerance": {
+          "description": "How far the spline may be from the formulas, mm",
+          "type": "number"
+        },
+        "variable_unit": {
+          "description": "What the variable is: none a plain number, length or angle (as sketch.equation_curve's)",
+          "enum": [
+            "none",
+            "length",
+            "angle"
+          ],
+          "type": "string"
+        },
+        "x": {
+          "description": "A parametric curve's x(t)",
+          "type": "string"
+        },
+        "y": {
+          "description": "An explicit curve's y(x), a parametric curve's y(t)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "curve"
+      ],
+      "title": "sketch.edit_equation_curve",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Equation curves in a sketch",
+    "sections": [],
+    "text": "Equation curves in a sketch\n\n| command | fields | result |\n|---|---|---|\n| `sketch.edit_equation_curve` | `sketch`, `curve`; any of `mode`, `x`, `y`, `r`, `start`, `end`, `tolerance`, `construction`, `variable_unit` (each left out stays as it is; the formulas a new mode does not use are dropped) | as `sketch.equation_curve`'s, without `made` |\n\n### Sketch commands > Tangent handles of fit point splines\n\n- An equation curve (mitcad#2237, mitcad#2741) is a `fitted_spline` its\n  formulas shape: the query lists no `handles` for it, and\n  `sketch.set_spline_tangent` refuses an own tangent on it (\"an equation\n  curve follows its formulas and has\n  no tangent handles: change its formulas\"); `sketch.edit_equation_curve`\n  changes it.\n\n## Equation curves in a sketch\n\n```json\n{\"cmd\": \"sketch.equation_curve\", \"sketch\": \"F1\", \"mode\": \"parametric\",\n \"x\": \"r*(cos(t)+t*sin(t))\", \"y\": \"r*(sin(t)-t*cos(t))\", \"start\": 0, \"end\": 2}\n{\"cmd\": \"sketch.equation_curve\", \"sketch\": \"F1\", \"mode\": \"polar\",\n \"r\": \"a + b*t\", \"start\": \"0 deg\", \"end\": \"720 deg\"}\n{\"cmd\": \"sketch.edit_equation_curve\", \"sketch\": \"F1\", \"curve\": \"c9\", \"y\": \"x^2/10\"}\n```\n\n- **Kept joined across an edit.** `sketch.edit_equation_curve` keeps the\n  start point's id, and an open curve's end point's, so geometry joined\n  there stays joined; points it no longer needs are deleted with the\n  constraints on them, unless another curve uses them (they then stay, no\n  longer fixed).\n\n### Equation curves in a sketch > Equation curve variables with a unit\n\n- **`sketch.edit_equation_curve`** keeps the unit when `variable_unit` is\n  left out; a unit given changes how the range kept and the formulas\n  read.\n",
+    "truncated": false
+  }
+]

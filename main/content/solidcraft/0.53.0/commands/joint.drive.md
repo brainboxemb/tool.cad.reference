@@ -1058,6 +1058,7 @@ joint: id|name; value | values: [angles in deg or expressions, distances] (value
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/joint.drive.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/joint.drive.md) | metadata changed | output: modified |
 | 0.53.0 (current) | unchanged | output: modified |
 | [0.52.0](../../0.52.0/commands/joint.drive.md) | unchanged | unchanged |

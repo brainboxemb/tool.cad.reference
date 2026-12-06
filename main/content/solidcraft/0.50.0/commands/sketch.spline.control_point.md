@@ -454,6 +454,7 @@ points: control points (2…500), cubic; periodic?: boolean (default false): clo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/sketch.spline.control_point.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.spline.control_point.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.spline.control_point.md) | metadata changed | input: modified |
 | [0.52.0](../../0.52.0/commands/sketch.spline.control_point.md) | unchanged | unchanged |

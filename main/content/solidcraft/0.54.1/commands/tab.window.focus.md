@@ -111,6 +111,7 @@ window: a window id, including 0 for the main window → window; brings it forwa
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.56.0](../../0.56.0/commands/tab.window.focus.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/tab.window.focus.md) | unchanged | unchanged |
 | [0.52.0](../../0.52.0/commands/tab.window.focus.md) | unchanged | unchanged |

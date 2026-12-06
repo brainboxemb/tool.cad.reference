@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Gives a component (not the root) one of the application's eight component palette colors, which its Browser rows, timeline band, Component Colors and section caps take, or the automatic color again. Result: component, color. Its reference: model_reference {\"command\": \"set_component_color\"}.",
+  "examples": [
+    {
+      "cmd": "set_component_color",
+      "color": 3,
+      "component": "C2"
+    },
+    {
+      "cmd": "set_component_color",
+      "color": null,
+      "component": "C2"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_component_color"
+    },
+    "color": {
+      "description": "The palette's color, 0 to 7; null or left out: the automatic one",
+      "maximum": 7,
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "component": {
+      "description": "The component: its uid (C2; C0 the root) or name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "component"
+  ],
+  "title": "set_component_color",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

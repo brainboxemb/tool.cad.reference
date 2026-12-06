@@ -1,0 +1,1523 @@
+[
+  {
+    "id": "motion.simulate",
+    "input": {
+      "$defs": {
+        "AdaptiveIntegrator": {
+          "additionalProperties": false,
+          "description": "Dormand\u2013Prince 5(4) with error control.",
+          "properties": {
+            "abs_tol": {
+              "description": "Absolute error tolerance (default 1e-6).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_step": {
+              "description": "Largest step, s (default: the output interval).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_step": {
+              "description": "Smallest step, s (default 1e-9).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rel_tol": {
+              "description": "Relative error tolerance (default 1e-6).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "type": {
+              "$ref": "#/$defs/AdaptiveTag"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "AdaptiveTag": {
+          "description": "The adaptive integrator's name.",
+          "enum": [
+            "adaptive"
+          ],
+          "type": "string"
+        },
+        "AnchorParam": {
+          "additionalProperties": false,
+          "description": "A point of a part, or of the ground.",
+          "properties": {
+            "occurrence": {
+              "$ref": "#/$defs/IdOrName",
+              "description": "The occurrence (id or name); a grounded one, or 0 (the root), is the ground."
+            },
+            "point": {
+              "description": "The point in world mm where the run starts (default: the part's centre of mass, or the\nworld origin on the ground).",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "occurrence"
+          ],
+          "type": "object"
+        },
+        "DamperModelParam": {
+          "description": "How a damper's force follows the compression and its speed.",
+          "oneOf": [
+            {
+              "const": "linear",
+              "description": "`c\u00b7v`, with `c` in N\u00b7s/mm (N\u00b7m\u00b7s/rad on an angle).",
+              "type": "string"
+            },
+            {
+              "const": "quadratic",
+              "description": "`c\u00b7v\u00b2`, with `c` in N\u00b7s\u00b2/mm\u00b2 (N\u00b7m\u00b7s\u00b2/rad\u00b2 on an angle).",
+              "type": "string"
+            },
+            {
+              "const": "table",
+              "description": "A force-stroke curve, `table`: [[stroke, force], ...]. It does not depend on the speed, except that it ramps up\nfrom nothing at rest to its full value over the first mm/s (deg/s) of compression speed (more with a long step on a\nlight mass), so that a damper under a steady push settles instead of chattering.",
+              "type": "string"
+            }
+          ]
+        },
+        "DamperParam": {
+          "additionalProperties": false,
+          "description": "An end-of-stroke damper at one limit of a joint value. It is a force element that starts\n`stroke` before the limit and is compressed as the value goes on toward it: while the\ncompression grows it resists with a force of the compression speed (`c\u00b7v`, `c\u00b7v\u00b2`) or of the\ncompression (`table`), and its return spring pushes back. The joint's end-stop behind it takes\nover where the stroke is used up (the damper has bottomed out, and the run says so).",
+          "properties": {
+            "bound": {
+              "$ref": "#/$defs/LimitBound",
+              "description": "Which limit the damper is at."
+            },
+            "c": {
+              "description": "The coefficient of \"linear\" and \"quadratic\" (\u2265 0).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "index": {
+              "description": "Which of its values (default 0).",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "joint": {
+              "$ref": "#/$defs/IdOrName",
+              "description": "The joint (id or name); it must be simulated and have a limit at `bound`."
+            },
+            "max_energy_per_hour_j": {
+              "description": "What it can absorb in an hour, J: the run warns when the energy it absorbed, over the\nsimulated time and extrapolated to an hour, is more.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_energy_per_impact_j": {
+              "description": "What the damper can absorb in one impact, J: the run warns of an impact that absorbs more.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "model": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DamperModelParam"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "How its force follows the compression and speed (default \"linear\" with `c`, or \"table\" with `table`)."
+            },
+            "return_spring": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ReturnSpringParam"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The internal return spring (default none)."
+            },
+            "stroke": {
+              "description": "How far it can be compressed, mm (degrees on an angle); at most the width of the limits\n(less the other damper's stroke, if the joint has one at the other limit too).",
+              "format": "double",
+              "type": "number"
+            },
+            "table": {
+              "description": "The points [stroke, force] of \"table\" (stroke in mm or degrees, from 0, increasing; force in N or N\u00b7m, \u2265 0): linear in between, held outside; the force ramps up with the speed over the first mm/s (deg/s), lengthened with a long fixed step on a light mass.",
+              "items": {
+                "items": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "joint",
+            "bound",
+            "stroke"
+          ],
+          "type": "object"
+        },
+        "DriveParam": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointDrive"
+            },
+            {
+              "$ref": "#/$defs/StudyDrive"
+            }
+          ],
+          "description": "A drive: a joint value on a profile, or a motion study."
+        },
+        "EndStopOverride": {
+          "additionalProperties": false,
+          "description": "One limit (or both limits) of a joint value that stops differently from the rest.",
+          "properties": {
+            "bound": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/LimitBound"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Which limit (default both)."
+            },
+            "damping": {
+              "description": "Its damping (needs a stiffness, here or in `end_stops`).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "index": {
+              "description": "Which of its values (default 0).",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "joint": {
+              "$ref": "#/$defs/IdOrName",
+              "description": "The joint (id or name); it must be simulated and have the limit."
+            },
+            "stiffness": {
+              "description": "A compliant end-stop with this stiffness (> 0).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "joint"
+          ],
+          "type": "object"
+        },
+        "EndStopsParam": {
+          "additionalProperties": false,
+          "description": "How the joints' motion limits stop the motion. Each saved limit of a simulated joint is a rigid\nstop by default (a hard stop with no bounce: the value that reaches it loses its speed toward\nit, and the impact is reported); a `stiffness` makes them compliant, one-sided spring-dampers\nthat only push back, both limits of a value alike. A compliant end-stop a value starts past\npushes it back at once. A value that a drive or a motion link imposes keeps its rigid stops\n(the run says so).",
+          "properties": {
+            "damping": {
+              "description": "Damping of the compliant end-stops (default 0), N\u00b7s/mm or N\u00b7m\u00b7s/rad; needs `stiffness`.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "limits": {
+              "description": "End-stops that differ from the others, each {joint, index?, bound?, stiffness?, damping?}.",
+              "items": {
+                "$ref": "#/$defs/EndStopOverride"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "stiffness": {
+              "description": "Makes every end-stop compliant: its stiffness, N/mm on a length, N\u00b7m/rad on an angle (> 0).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "FixedIntegrator": {
+          "description": "A fixed-step integrator's name.",
+          "oneOf": [
+            {
+              "const": "rk4",
+              "description": "Classical fourth-order Runge\u2013Kutta with the run's `step`.",
+              "type": "string"
+            }
+          ]
+        },
+        "ForceParam": {
+          "description": "A force element.",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "description": "A motor: an effort (N\u00b7m on an angular value, N on a linear one) along a joint value, on a\nprofile; it pushes B's side forward.",
+              "properties": {
+                "effort": {
+                  "$ref": "#/$defs/ProfileParam"
+                },
+                "index": {
+                  "format": "uint",
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "joint": {
+                  "$ref": "#/$defs/IdOrName"
+                },
+                "type": {
+                  "const": "motor",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "joint",
+                "effort"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "A spring and damper on a joint value: it pushes back by `stiffness\u00b7(value \u2212 rest) +\ndamping\u00b7rate`. Angular values: N\u00b7m/rad and N\u00b7m\u00b7s/rad, `rest` in degrees. Linear values:\nN/mm and N\u00b7s/mm, `rest` in mm.",
+              "properties": {
+                "damping": {
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "index": {
+                  "format": "uint",
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "joint": {
+                  "$ref": "#/$defs/IdOrName"
+                },
+                "rest": {
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "stiffness": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "type": {
+                  "const": "joint_spring",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "joint",
+                "stiffness"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "A spring and damper between two points: its tension is `stiffness\u00b7(length \u2212 free_length) +\ndamping\u00b7(rate of length) + preload`. Stiffness in N/mm, damping in N\u00b7s/mm, free_length in\nmm, preload in N.",
+              "properties": {
+                "a": {
+                  "$ref": "#/$defs/AnchorParam"
+                },
+                "b": {
+                  "$ref": "#/$defs/AnchorParam"
+                },
+                "damping": {
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "free_length": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "preload": {
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "stiffness": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "type": {
+                  "const": "spring",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "a",
+                "b",
+                "stiffness",
+                "free_length"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "A constant force (N, world) at a point of a moving part, and a constant torque (N\u00b7m, world).",
+              "properties": {
+                "force": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "occurrence": {
+                  "$ref": "#/$defs/IdOrName"
+                },
+                "point": {
+                  "description": "World mm where the run starts (default: the centre of mass).",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "torque": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "const": "load",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "occurrence"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "IdOrName": {
+          "description": "A feature's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "IntegratorParam": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FixedIntegrator"
+            },
+            {
+              "$ref": "#/$defs/AdaptiveIntegrator"
+            }
+          ],
+          "description": "\"rk4\", or an adaptive integrator."
+        },
+        "JointDrive": {
+          "additionalProperties": false,
+          "description": "A joint value made to follow a profile.",
+          "properties": {
+            "index": {
+              "description": "Which of its values (default 0).",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "joint": {
+              "$ref": "#/$defs/IdOrName",
+              "description": "The joint (id or name); it must be simulated."
+            },
+            "profile": {
+              "$ref": "#/$defs/ProfileParam"
+            }
+          },
+          "required": [
+            "joint",
+            "profile"
+          ],
+          "type": "object"
+        },
+        "LimitBound": {
+          "description": "Which end of a joint value's limits.",
+          "oneOf": [
+            {
+              "const": "min",
+              "description": "The lower limit: stops the value going down.",
+              "type": "string"
+            },
+            {
+              "const": "max",
+              "description": "The upper limit: stops the value going up.",
+              "type": "string"
+            }
+          ]
+        },
+        "ProfileParam": {
+          "description": "A value along time (s). Its numbers are in the units of what it describes: degrees (and\ndegrees per second) for an angular drive, mm for a linear one, N\u00b7m for a motor on an angular\nvalue, N for one on a linear value. `phase` is in degrees and `frequency` in Hz.",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "description": "`value`.",
+              "properties": {
+                "type": {
+                  "const": "constant",
+                  "type": "string"
+                },
+                "value": {
+                  "format": "double",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "`value + rate\u00b7t` (value default: a drive's joint value now, 0 for a motor).",
+              "properties": {
+                "rate": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "type": {
+                  "const": "linear",
+                  "type": "string"
+                },
+                "value": {
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "rate"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "From `from` to `to` between `start` (default 0) and `start + duration`, along a cycloidal\nstep whose speed and acceleration start and end at zero.",
+              "properties": {
+                "duration": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "from": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "start": {
+                  "default": 0.0,
+                  "format": "double",
+                  "type": "number"
+                },
+                "to": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "type": {
+                  "const": "ramp",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "from",
+                "to",
+                "duration"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "`offset + amplitude\u00b7sin(2\u03c0\u00b7frequency\u00b7t + phase)`.",
+              "properties": {
+                "amplitude": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "frequency": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "offset": {
+                  "default": 0.0,
+                  "format": "double",
+                  "type": "number"
+                },
+                "phase": {
+                  "default": 0.0,
+                  "format": "double",
+                  "type": "number"
+                },
+                "type": {
+                  "const": "harmonic",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "amplitude",
+                "frequency"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "[time, value] points, times increasing: linear in between, held before the first and\nafter the last.",
+              "properties": {
+                "points": {
+                  "items": {
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "type": {
+                  "const": "table",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "points"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "ReturnSpringParam": {
+          "additionalProperties": false,
+          "description": "A damper's internal return spring: it pushes the value back out by `stiffness\u00b7x + preload`\n(x the compression) whatever the speed.",
+          "properties": {
+            "preload": {
+              "description": "Its force at the start of the stroke, N or N\u00b7m (default 0).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "stiffness": {
+              "description": "N/mm on a length, N\u00b7m/rad on an angle (\u2265 0).",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "stiffness"
+          ],
+          "type": "object"
+        },
+        "StudyDrive": {
+          "additionalProperties": false,
+          "description": "The joint values of a motion study followed as drives.",
+          "properties": {
+            "duration": {
+              "description": "Seconds the study's whole timeline takes (default: the simulated duration).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "study": {
+              "$ref": "#/$defs/IdOrName",
+              "description": "The motion study (id or name)."
+            }
+          },
+          "required": [
+            "study"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Simulate the assembly's moving rigid groups as rigid bodies under gravity, through its joints\nand motion links, from where they are now and at rest. Read-only: the design does not move.",
+      "properties": {
+        "dampers": {
+          "description": "End-of-stroke dampers at joint limits, each {joint, index?, bound, stroke, model?, c?, table?,\nreturn_spring?, max_energy_per_impact_j?, max_energy_per_hour_j?}; the run reports every\nimpact and warns when one exceeds a damper's energy capacity.",
+          "items": {
+            "$ref": "#/$defs/DamperParam"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "drives": {
+          "description": "Imposed motions: joint values made to follow a profile (the run reports what they take),\neach {joint, index?, profile} or {study, duration?}. Units: degrees for angular values and\nmm for linear ones (rates per second); the profile should start at the joint's own value.",
+          "items": {
+            "$ref": "#/$defs/DriveParam"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "duration": {
+          "description": "Simulated time, s (> 0, at most 3600).",
+          "format": "double",
+          "type": "number"
+        },
+        "end_stops": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EndStopsParam"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the joints' motion limits stop the motion (a rigid stop by default, or a compliant\nend-stop with a stiffness and damping): {stiffness?, damping?, limits?: [{joint, index?,\nbound?, stiffness?, damping?}]}."
+        },
+        "forces": {
+          "description": "Force elements: motors, joint springs, springs between two parts and loads. Units: N, N\u00b7m,\nmm, degrees, N/mm, N\u00b7m/rad (see each).",
+          "items": {
+            "$ref": "#/$defs/ForceParam"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "gravity": {
+          "description": "Gravity, mm/s\u00b2 (default [0, 0, \u22129806.65]: standard gravity along \u2212Z).",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "include_reactions": {
+          "description": "Return the force and torque each joint puts on its B side at every sample (default false).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "integrator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IntegratorParam"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the equations are stepped: \"rk4\" (default: fixed steps of `step`) or an adaptive\nDormand\u2013Prince 5(4) with error control, {\"type\": \"adaptive\", \"rel_tol\"?, \"abs_tol\"?,\n\"min_step\"?, \"max_step\"?} (tolerances default 1e-6, steps 1e-9 s to the output interval;\n`step` is then unused)."
+        },
+        "output_interval": {
+          "description": "Time between the samples returned, s (default: duration / 100; at least the step with \"rk4\").",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "output_path": {
+          "description": "Also write the whole result, samples included, to this JSON file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "step": {
+          "description": "Integration step, s (default 0.001).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "study": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdOrName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A motion study followed as drives over the simulated duration (as `drives: [{study}]`)."
+        },
+        "summary_only": {
+          "description": "Return the `summary` only, no samples (default false).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "use_joint_dynamics": {
+          "description": "Apply the damping of `joint.dynamics` as a damper on each joint value (default false: joint\ndynamics are ignored; friction is not simulated).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "duration"
+      ],
+      "title": "SimulateParams",
+      "type": "object"
+    },
+    "label": "Simulate Motion",
+    "output": {
+      "$defs": {
+        "DriveSample": {
+          "description": "What a drive takes at one time.",
+          "properties": {
+            "effort": {
+              "description": "What the drive applies along the value: N\u00b7m for an angle, N for a distance.",
+              "format": "double",
+              "type": "number"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "index": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "joint": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "power_w": {
+              "description": "Effort times rate, W.",
+              "format": "double",
+              "type": "number"
+            },
+            "velocity": {
+              "description": "The value's rate: degrees/s for an angle, mm/s for a distance.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "joint",
+            "index",
+            "effort",
+            "velocity",
+            "power_w"
+          ],
+          "type": "object"
+        },
+        "DriveSummary": {
+          "description": "A drive over the run.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "index": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "joint": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_effort": {
+              "description": "Largest absolute effort over the output samples (N\u00b7m or N).",
+              "format": "double",
+              "type": "number"
+            },
+            "max_power_w": {
+              "description": "Largest absolute power, W.",
+              "format": "double",
+              "type": "number"
+            },
+            "rms_effort": {
+              "format": "double",
+              "type": "number"
+            },
+            "rms_power_w": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "joint",
+            "index",
+            "max_effort",
+            "rms_effort",
+            "max_power_w",
+            "rms_power_w"
+          ],
+          "type": "object"
+        },
+        "GroupPose": {
+          "description": "A rigid group's frame at one time (world, mm): its origin and unit axes.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "group": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "origin": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "x": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "y": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "z": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "group",
+            "origin",
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        },
+        "ImpactElement": {
+          "description": "What took the impact.",
+          "oneOf": [
+            {
+              "const": "end_stop",
+              "description": "The rigid stop at a joint limit (a hard stop with no bounce).",
+              "type": "string"
+            },
+            {
+              "const": "compliant_stop",
+              "description": "A compliant end-stop at a joint limit.",
+              "type": "string"
+            },
+            {
+              "const": "damper",
+              "description": "A damper.",
+              "type": "string"
+            }
+          ]
+        },
+        "ImpactReport": {
+          "description": "One impact of a joint value on an end-stop or a damper.",
+          "properties": {
+            "absorbed_energy_j": {
+              "description": "The energy the impact took out of the motion, J: the kinetic energy a rigid stop took\nfrom what it stopped, or what the damping dissipated during the contact (a damper's\nreturn spring gives its part back).",
+              "format": "double",
+              "type": "number"
+            },
+            "arrival_speed": {
+              "description": "The speed of the value toward the stop on arrival: degrees/s on an angle, mm/s on a length.",
+              "format": "double",
+              "type": "number"
+            },
+            "bottomed_out": {
+              "description": "Whether the damper was compressed to the end of its stroke (dampers only).",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "bound": {
+              "$ref": "#/$defs/LimitBound",
+              "description": "Which limit: \"min\" or \"max\"."
+            },
+            "element": {
+              "$ref": "#/$defs/ImpactElement",
+              "description": "What took the impact."
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "impulse": {
+              "description": "The impulse of a rigid end-stop, N\u00b7s or N\u00b7m\u00b7s.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "index": {
+              "description": "Which of its values.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "joint": {
+              "description": "The joint, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "peak_force": {
+              "description": "The greatest force (N) or torque (N\u00b7m) a damper or compliant stop put on the value, at the\ninstants the run stepped through; left out for a rigid end-stop (its force is an impulse).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "stroke_used": {
+              "description": "A damper's deepest compression, or a compliant stop's penetration: mm or degrees.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "time": {
+              "description": "When the value reached it, s.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "time",
+            "joint",
+            "index",
+            "bound",
+            "element",
+            "arrival_speed",
+            "absorbed_energy_j"
+          ],
+          "type": "object"
+        },
+        "JointReaction": {
+          "description": "What a joint puts on its B side at one time.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "force": {
+              "description": "World force, N.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "joint": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "torque": {
+              "description": "World torque about the joint frame's origin, N\u00b7m.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "joint",
+            "force",
+            "torque"
+          ],
+          "type": "object"
+        },
+        "JointSummary": {
+          "description": "A joint's reaction over the run.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "joint": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_force_n": {
+              "description": "Largest force magnitude over the output samples, N.",
+              "format": "double",
+              "type": "number"
+            },
+            "max_torque_nm": {
+              "description": "Largest torque magnitude over the output samples, N\u00b7m.",
+              "format": "double",
+              "type": "number"
+            },
+            "rms_force_n": {
+              "description": "Root mean square of the force magnitude over the output samples, N.",
+              "format": "double",
+              "type": "number"
+            },
+            "rms_torque_nm": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "joint",
+            "max_force_n",
+            "rms_force_n",
+            "max_torque_nm",
+            "rms_torque_nm"
+          ],
+          "type": "object"
+        },
+        "JointValues": {
+          "description": "A joint's values at one time, in the units `joint.list` gives (degrees and mm).",
+          "properties": {
+            "at_stop": {
+              "description": "Which of `values` sit at a saved limit (present only when the joint has saved limits).",
+              "items": {
+                "type": "boolean"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "joint": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "values": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "joint",
+            "values"
+          ],
+          "type": "object"
+        },
+        "LimitBound": {
+          "description": "Which end of a joint value's limits.",
+          "oneOf": [
+            {
+              "const": "min",
+              "description": "The lower limit: stops the value going down.",
+              "type": "string"
+            },
+            {
+              "const": "max",
+              "description": "The upper limit: stops the value going up.",
+              "type": "string"
+            }
+          ]
+        },
+        "SimulatedGroup": {
+          "description": "A moving rigid group of the run.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "group": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "mass_kg": {
+              "format": "double",
+              "type": "number"
+            },
+            "occurrences": {
+              "description": "Its occurrences (as `assembly.mass_properties` lists them).",
+              "items": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "group",
+            "occurrences",
+            "mass_kg"
+          ],
+          "type": "object"
+        },
+        "SimulationEnergy": {
+          "description": "Energies at one time, J.",
+          "properties": {
+            "dissipated": {
+              "description": "Energy taken out since the start by dampers (only with `forces` or `use_joint_dynamics`).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "input": {
+              "description": "Work put in since the start by drives, motors and loads (only when the run has any).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "kinetic": {
+              "format": "double",
+              "type": "number"
+            },
+            "potential": {
+              "description": "Gravity's potential energy, zero at the world origin.",
+              "format": "double",
+              "type": "number"
+            },
+            "spring": {
+              "description": "Energy stored in springs, joint springs included (only with `forces` or `use_joint_dynamics`).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kinetic",
+            "potential"
+          ],
+          "type": "object"
+        },
+        "SimulationSample": {
+          "description": "The assembly at one time.",
+          "properties": {
+            "drives": {
+              "description": "What each drive takes, in the order given (when there are drives).",
+              "items": {
+                "$ref": "#/$defs/DriveSample"
+              },
+              "type": "array"
+            },
+            "energy": {
+              "$ref": "#/$defs/SimulationEnergy"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "groups": {
+              "description": "Every moving rigid group's frame.",
+              "items": {
+                "$ref": "#/$defs/GroupPose"
+              },
+              "type": "array"
+            },
+            "joints": {
+              "items": {
+                "$ref": "#/$defs/JointValues"
+              },
+              "type": "array"
+            },
+            "reactions": {
+              "description": "Every simulated joint's reaction (when `include_reactions` is true).",
+              "items": {
+                "$ref": "#/$defs/JointReaction"
+              },
+              "type": "array"
+            },
+            "time": {
+              "description": "s.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "time",
+            "groups",
+            "joints",
+            "energy"
+          ],
+          "type": "object"
+        },
+        "SimulationSummary": {
+          "description": "Peaks and root mean squares over the output samples (each counting once).",
+          "properties": {
+            "drives": {
+              "items": {
+                "$ref": "#/$defs/DriveSummary"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "joints": {
+              "items": {
+                "$ref": "#/$defs/JointSummary"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "joints"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `motion.simulate` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/SimulatedGroup"
+          },
+          "type": "array"
+        },
+        "impacts": {
+          "description": "Every impact on a joint limit's end-stop or on a damper, by time (when there are any; at most\nthe first 1000 are listed, with a warning).",
+          "items": {
+            "$ref": "#/$defs/ImpactReport"
+          },
+          "type": "array"
+        },
+        "joints": {
+          "description": "The joints simulated (between two rigid groups, one at least moving), by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "links": {
+          "description": "The motion links simulated, by index.",
+          "items": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "max_constraint_error": {
+          "description": "Maximum absolute constraint-equation residual at output samples.\nTranslation equations use mm. Angular links use radians, and axis alignment\nequations use dimensionless residuals.",
+          "format": "double",
+          "type": "number"
+        },
+        "output_path": {
+          "description": "The file the whole result was written to.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "redundant_equations": {
+          "description": "Joint equations that repeat others (a planar linkage of revolutes).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "samples": {
+          "description": "Empty with `summary_only`.",
+          "items": {
+            "$ref": "#/$defs/SimulationSample"
+          },
+          "type": "array"
+        },
+        "steps": {
+          "description": "Integration steps taken.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SimulationSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Peaks and RMS values (with drives, forces, `include_reactions` or `summary_only`)."
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "groups",
+        "joints",
+        "links",
+        "samples",
+        "steps",
+        "max_constraint_error",
+        "redundant_equations"
+      ],
+      "title": "SimulateResult",
+      "type": "object"
+    },
+    "params": "duration: s (> 0, at most 3600); step?: s (default 0.001); output_interval?: s (default duration/100, at least the step with rk4); gravity?: [x,y,z] mm/s\u00b2 (default [0,0,-9806.65]); integrator?: \"rk4\" (default, fixed steps) or {type: \"adaptive\", rel_tol?, abs_tol?, min_step?, max_step?} (Dormand-Prince 5(4); tolerances default 1e-6, steps 1e-9 s to output_interval); drives?: [{joint: id|name, index?: 0, profile} or {study: id|name, duration?: s (default the simulated duration)}] (a joint value made to follow a profile; the profile's numbers are degrees for angular values and mm for linear ones, rates per second; profile: {type: constant, value} | {type: linear, value? (default the joint's value now; 0 for a motor), rate} | {type: ramp, from, to, start?, duration} (cycloidal) | {type: harmonic, offset?, amplitude, frequency (Hz), phase? (deg)} | {type: table, points: [[s, value], ...]}; start it at the joint's own value; a study's steps are spread over its duration, two keys at one step are refused; table and study drives change speed abruptly at their points, so the efforts reported miss the impulses there; driving a motion link's follower warns); study?: id|name (as drives: [{study}]); forces?: [{type: motor, joint, index?, effort: profile (N\u00b7m on angles, N on lengths)} | {type: joint_spring, joint, index?, stiffness (N\u00b7m/rad or N/mm), damping? (N\u00b7m\u00b7s/rad or N\u00b7s/mm), rest? (deg or mm)} | {type: spring, a: {occurrence, point?}, b: {occurrence, point?}, stiffness (N/mm), damping? (N\u00b7s/mm), free_length (mm), preload? (N)} | {type: load, occurrence, point?, force? [N], torque? [N\u00b7m]}] (points are world mm at the start, default the centre of mass, or the world origin on the ground: occurrence 0 or a grounded one); use_joint_dynamics?: bool (default false: apply the damping of joint.dynamics; its friction is not simulated); end_stops?: {stiffness? (N/mm or N\u00b7m/rad: compliant end-stops), damping? (N\u00b7s/mm or N\u00b7m\u00b7s/rad), limits?: [{joint, index?, bound?: min|max, stiffness?, damping?}]} (a joint value's saved limits are rigid stops by default; with a stiffness they are one-sided spring-dampers that only push back, both limits of a value alike, and one a value starts past pushes it back at once; a driven or linked value keeps its rigid stops, with a warning); dampers?: [{joint, index?, bound: min|max, stroke (mm or deg, at most the travel between the limits), model?: linear|quadratic|table, c? (N\u00b7s/mm, N\u00b7s\u00b2/mm\u00b2; N\u00b7m\u00b7s/rad, N\u00b7m\u00b7s\u00b2/rad\u00b2 on an angle), table?: [[stroke, force], ...] (mm or deg, N or N\u00b7m), return_spring?: {stiffness, preload?}, max_energy_per_impact_j?, max_energy_per_hour_j?}] (an end-of-stroke damper starts a stroke before the limit it is at: while the compression grows it resists with c\u00b7v, c\u00b7v\u00b2 or the table's force (which ramps up from nothing over the first mm/s or deg/s of speed, longer with a long fixed step on a light mass), only then, and the return spring pushes back; the limit's stop takes over where the stroke is used up (bottomed out); a damper on a driven or linked value is left out with a warning; a warning says when an impact absorbs more than the per-impact capacity, or the energy absorbed over the run, extrapolated to an hour, more than the per-hour one); include_reactions?: bool (default false: per sample reactions: [{joint, force: [N], torque: [N\u00b7m]}], what the joint puts on its B side, world, about the joint frame's origin; the torque leaves out what drives, motors, joint springs, end-stops and dampers apply about the joint's free axis); summary_only?: bool (default false: no samples, only the summary); output_path?: file path (also writes the whole result, samples included, as JSON; the files an agent may write only) \u2192 groups: [{group, occurrences, mass_kg}] (the moving rigid groups, as assembly.mass_properties finds them), joints: [ids] and links: [indices] simulated, samples: [{time, groups: [{group, origin, x, y, z}] (each moving group's frame, world mm), joints: [{joint, values, at_stop?}] (deg and mm; at_stop: which of the joint's values sit at a saved limit), energy: {kinetic, potential (gravity only), input? (J of work put in by drives, motors and loads, when there are any), spring?, dissipated? (J stored in springs and taken out by dampers and stops, with forces, use_joint_dynamics, compliant end_stops or dampers)}, drives?: [{joint, index, effort (N\u00b7m or N), velocity (deg/s or mm/s), power_w}] (what each drive takes), reactions? (with include_reactions)}], summary? (with drives, forces, include_reactions or summary_only: {joints: [{joint, max_force_n, rms_force_n, max_torque_nm, rms_torque_nm}], drives: [{joint, index, max_effort, rms_effort, max_power_w, rms_power_w}]}, peaks are absolute values and RMS values are over the output samples), impacts? (each arrival on a limit's stop, a compliant end-stop or a damper, by time: [{time, joint, index, bound: min|max, element: end_stop|compliant_stop|damper, arrival_speed (deg/s or mm/s), peak_force? (N or N\u00b7m, dampers and compliant stops), impulse? (N\u00b7s or N\u00b7m\u00b7s, rigid stops), absorbed_energy_j (a rigid stop takes the kinetic energy of what it stops, also counted as dissipated), stroke_used? (deg or mm), bottomed_out? (dampers)}]), output_path?, steps, max_constraint_error (the maximum absolute equation residual at output samples, in mm for translations, radians for angular links and dimensionless for axis alignment), redundant_equations, warnings. Starts where the assembly is, at rest, every body at its material's density; revolute, slider, cylindrical, planar, ball and rigid joints between rigid groups, and gear, rack-and-pinion and screw links; a joint's saved limits stop and hold its values in the run (a hard stop with no bounce, unless end_stops makes them compliant; a ball joint's limits are left out with a warning); a joint inside one rigid group or between fixed groups is left out. Read-only: the design does not move"
+  }
+]
