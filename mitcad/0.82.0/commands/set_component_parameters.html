@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>set_component_parameters – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Options of inserted components
+Schema-only JSON Native command JSON Schema Sets an inserted (library or linked) component’s options, in all its occurrences (and its variants, which differ only in values kept per occurrence), or with occurrence in that one only: it moves to the component of those values, one the design has or a new one, and a component left without occurrences goes. Result: component, name, part, moves, refused and its options as the library_parts query gives them; with occurrence also occurrence, reused and removed. Its reference: model_reference {“command”: “set_component_parameters”}." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.82.0/commands/set_component_parameters.html" itemprop="url" />
+
+<meta property="og:title" content="set_component_parameters">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Options of inserted components
+Schema-only JSON
+
+Native command JSON Schema
+    Sets an inserted (library or linked) component&rsquo;s options, in all its occurrences (and its variants, which differ only in values kept per occurrence), or with occurrence in that one only: it moves to the component of those values, one the design has or a new one, and a component left without occurrences goes. Result: component, name, part, moves, refused and its options as the library_parts query gives them; with occurrence also occurrence, reused and removed. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_component_parameters&rdquo;}.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.82.0/commands/set_component_parameters.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="set_component_parameters">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Options of inserted components
+Schema-only JSON Native command JSON Schema Sets an inserted (library or linked) component’s options, in all its occurrences (and its variants, which differ only in values kept per occurrence), or with occurrence in that one only: it moves to the component of those values, one the design has or a new one, and a component left without occurrences goes. Result: component, name, part, moves, refused and its options as the library_parts query gives them; with occurrence also occurrence, reused and removed. Its reference: model_reference {“command”: “set_component_parameters”}.">
+	<meta itemprop="wordCount" content="2764">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="set_component_parameters">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Options of inserted components
+Schema-only JSON Native command JSON Schema Sets an inserted (library or linked) component’s options, in all its occurrences (and its variants, which differ only in values kept per occurrence), or with occurrence in that one only: it moves to the component of those values, one the design has or a new one, and a component left without occurrences goes. Result: component, name, part, moves, refused and its options as the library_parts query gives them; with occurrence also occurrence, reused and removed. Its reference: model_reference {“command”: “set_component_parameters”}.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.82.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/" aria-current="true">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-commands" aria-current="true"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-queries"><span>queries</span><small>237</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a></nav>
+  <h1>set_component_parameters</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.82.0/commands/set_component_parameters.json">Native JSON</a>
+</p>
+<p>Options of inserted components</p>
+<p><a href="/tool.cad.reference/mitcad/0.82.0/schemas/set_component_parameters.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sets an inserted (library or linked) component&rsquo;s options, in all its occurrences (and its variants, which differ only in values kept per occurrence), or with occurrence in that one only: it moves to the component of those values, one the design has or a new one, and a component left without occurrences goes. Result: component, name, part, moves, refused and its options as the library_parts query gives them; with occurrence also occurrence, reused and removed. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_component_parameters&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;set_component_parameters&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>component</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The component: its uid (C2; C0 the root) or name</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>config</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Another configuration row to start from (not for a BUILD part: build_edit sets its row)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>occurrence</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>One occurrence of the component only (uid, name or path); component may then be left out</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>{option: an expression of this design&rsquo;s parameters or a number; true or false for a boolean option}; null removes the component&rsquo;s own value, so the configuration row&rsquo;s holds</td>
+					<td>default: <code>{}</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;Shelf board&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;holes&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#e6db74">&#34;600 mm&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;Shelf board:2&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#e6db74">&#34;800 mm&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Sets an inserted (library or linked) component&#39;s options, in all its occurrences (and its variants, which differ only in values kept per occurrence), or with occurrence in that one only: it moves to the component of those values, one the design has or a new one, and a component left without occurrences goes. Result: component, name, part, moves, refused and its options as the library_parts query gives them; with occurrence also occurrence, reused and removed. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_component_parameters\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;Shelf board&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;holes&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#e6db74">&#34;600 mm&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;Shelf board:2&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#e6db74">&#34;800 mm&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The component: its uid (C2; C0 the root) or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;config&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Another configuration row to start from (not for a BUILD part: build_edit sets its row)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;One occurrence of the component only (uid, name or path); component may then be left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;boolean&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: {},
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;{option: an expression of this design&#39;s parameters or a number; true or false for a boolean option}; null removes the component&#39;s own value, so the configuration row&#39;s holds&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;set_component_parameters&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Options of inserted components</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_component_parameters</code></td>
+					<td><code>component</code>, <code>parameters</code> ({option: expression or number, or <code>true</code>/<code>false</code> for 1/0 as in <code>insert_component</code>, mitcad#2691; null removes the component&rsquo;s own value, so the row&rsquo;s holds}), <code>config</code> (another row to start from; not for a BUILD part, whose row is <code>build_edit</code>&rsquo;s)</td>
+					<td><code>component</code>, <code>name</code>, <code>part</code>, <code>moves</code>, <code>refused</code> and the component&rsquo;s options as <code>library_parts</code> gives them; undo step <code>Change Options of Shelf board</code></td>
+			</tr>
+			<tr>
+					<td><code>set_component_parameters</code></td>
+					<td>(mitcad#2691) <code>occurrence</code> (uid, name or path; <code>component</code> may then be left out)</td>
+					<td>that occurrence moves to the component of the new values (one the design has, else a new one) and a component left without occurrences goes: also <code>occurrence</code>, <code>reused</code>, <code>removed</code>. Without it, variants change too</td>
+			</tr>
+			<tr>
+					<td><code>set_component_parameters</code>, <code>set_occurrence_parameters</code></td>
+					<td>(mitcad#2691)</td>
+					<td>a name the model gave follows the values (<code>Cable box 60 (A)</code> with Width 80: <code>Cable box 80 (A)</code>); a name typed stays. In a design not saved yet a linked file is read from the folder its insert&rsquo;s <code>base</code> gave</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="build-a-parts-automatic-name">BUILD: a part&rsquo;s automatic name<span class="hx:absolute hx:-mt-20" id="build-a-parts-automatic-name"></span>
+    <a href="#build-a-parts-automatic-name" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A placed BUILD part is named after its designation (<code>Profile 30x30 B8 L=1000</code>, the library&rsquo;s pattern with the part&rsquo;s values; a second part of
+the same designation <code>… L=1000 (1)</code>, as a free component name). The name
+follows the designation while it is automatic:</p>
+<ul>
+<li>A library part (not BUILD) keeps its own rule (its options, row or
+version changed, <code>set_component_parameters</code>, <code>update_links</code>), with the
+same comparison: its old designation, or that with <code> (k)</code>.</li>
+</ul>
+<h2 data-hextra-search-id="a-whole-design-linked-with-its-components">A whole design linked with its components<span class="hx:absolute hx:-mt-20" id="a-whole-design-linked-with-its-components"></span>
+    <a href="#a-whole-design-linked-with-its-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>insert_component</code> linked (the default) of a whole design that has
+components (no <code>parts</code>, not a library part; with <code>parameters</code> or
+<code>config</code> too, see Options below) keeps the design&rsquo;s structure, read only, so that its occurrence can be made
+Flexible (<a href="#flexible-subassemblies-mitcad1793">Flexible subassemblies</a>
+)
+and moves as a flexible copy does:</p>
+<ul>
+<li><strong>Options (mitcad#2695).</strong> With <code>parameters</code> (values of the design&rsquo;s
+user parameters, expressions of <strong>this</strong> design&rsquo;s parameters or
+constants) or <code>config</code> (a row; alone it is <code>parameters: {}</code>) the design
+is kept as a source in <code>library_sources</code> (as a design linked with
+options without components is) and read configured: its row, the
+values, the cascade of its rules (constants move, <code>moves</code>), a closed
+table&rsquo;s row setting its other parameters, its bindings settled; then
+read as above. The link&rsquo;s <code>tree.options</code> records <code>source</code>, <code>config</code>
+(null: the default row), <code>parameters</code> (option → expression text, after
+the cascade&rsquo;s moves; a number given is written in the parameter&rsquo;s unit,
+<code>450 mm</code>), <code>values</code> (the values they had, numbers as mm or rad, texts as
+they are) and <code>error</code> (null, or why the design is not read in the
+values now). The first component of a file is named after it (<code>slide</code>);
+an insert of the same file (the same link path) in the same <code>config</code>
+and <code>parameters</code> texts places another occurrence of that component;
+other options make a new component named after the row (<code>slide (L450)</code>,
+made unique). A copy with options is refused as before; chosen parts
+with options are refused, and <code>set_link_parts</code> of a design linked with
+options too.
+<ul>
+<li><code>set_component_parameters</code> (<code>component</code>, <code>parameters</code> with null
+dropping a value, so that the row&rsquo;s holds, no error when there is
+none; <code>config</code>) configures the kept source again (a design linked
+without options yet reads its file and keeps it) and updates the tree
+in place as Update Link does: uids stay, so a flexible occurrence&rsquo;s
+own values stay within the new limits and joints of this design on
+its parts hold. One undo step, <code>Change Options of slide</code>; the answer
+as for a derived part, <code>part</code> being the linked component&rsquo;s base
+feature.</li>
+<li><strong>Bound values.</strong> An edit of this design&rsquo;s parameters that changes
+the values of a design linked with options reads it again in its
+options in that undo step. A value its rules or closed table do not
+allow (or one that cannot be evaluated) leaves the tree as it was and
+sets <code>error</code> (the rule in words, <code>refused</code>&rsquo;s <code>text</code>); the edit itself
+goes through (decision 11). A later value that is allowed reads it
+again and clears the error.</li>
+<li><strong>Read again</strong> (Update Link, Update All Links, opening): a changed
+file becomes the kept source and is read in the options; when a
+bound value breaks its rules now the tree stays, the options take the
+new source with the <code>error</code>, and <code>messages</code> says so.</li>
+<li><strong>Queries.</strong> The <code>components</code> query gives the linked component of a
+tree <code>link_options</code>: <code>config</code>, <code>parameters</code>, <code>row</code> (the row its values
+match, null when none), <code>closed</code> (mitcad#2691: whether the source&rsquo;s
+rows are its only combinations; an open table&rsquo;s rows are presets) and
+<code>error</code>; null for a tree without options.
+<code>configure</code> with <code>component</code> (and an optional <code>config</code> to try),
+<code>library_parts</code>&rsquo; and <code>parts_list</code>&rsquo;s <code>options</code> give its options as a
+derived part&rsquo;s (<code>part</code> its base feature). <code>link_parts</code> gives a file&rsquo;s
+<code>rows</code> and <code>default_row</code>. <code>links</code> gives it <code>options</code> true.</li>
+</ul>
+</li>
+</ul>
+<h2 data-hextra-search-id="library-designs-of-several-parts">Library designs of several parts<span class="hx:absolute hx:-mt-20" id="library-designs-of-several-parts"></span>
+    <a href="#library-designs-of-several-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Options stay shared.</strong> Each component records its part and the insert
+it came with (the component&rsquo;s <code>library.part</code>: <code>id</code>, <code>name</code> and
+<code>together</code>, the first part&rsquo;s component). <code>set_component_parameters</code> (Edit
+Options&hellip;) on any of them changes the options and the row of every part
+inserted with it, as one undo step; <code>update_library_parts</code> takes every
+part inserted with a changed one to the same version and row, each
+taking its bodies as that version&rsquo;s <code>parts</code> name them (a version without
+the part is refused). Parts inserted apart keep their own options.</li>
+</ul>
+<h2 data-hextra-search-id="joints-of-library-parts-with-options-and-between-parts">Joints of library parts with options and between parts<span class="hx:absolute hx:-mt-20" id="joints-of-library-parts-with-options-and-between-parts"></span>
+    <a href="#joints-of-library-parts-with-options-and-between-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Its options change in place.</strong> <code>set_component_parameters</code> (Edit
+Options&hellip;, undo <code>Change Options of Hinge box</code>), a change of this
+design&rsquo;s parameters its values are bound to, and <code>update_library_parts</code>
+with another version or row read it again in place, as Update Link
+reads a linked file: its joints keep their uids, a flexible occurrence
+keeps its own values within the new limits, parts and joints the design
+no longer has go with a line. Another version becomes the source the
+design keeps, configured in the same values; a value its rules no
+longer allow is refused for that part. <code>update_library_parts</code> takes
+such parts alone: change the others apart. <code>component_options</code> and
+<code>configure</code> show its options as a linked file&rsquo;s.</li>
+</ul>
+<p>Code: <code>Document::insert_library_tree_with_options</code>,
+<code>Document::update_library_tree_options</code>, <code>TreeOrigin</code> and <code>tree_file</code> in
+<code>core/model/src/document/link_tree_options.rs</code> (dispatched from
+<code>insert_library_read</code>, <code>set_component_parameters</code> and
+<code>update_library_parts</code>; <code>library_link_updates</code> leaves these parts to their
+kept source); <code>part_joints</code> and <code>DocState::join_parts</code> in
+<code>core/model/src/document/design_parts.rs</code> (called from
+<code>insert_with_options</code> in <code>component_options.rs</code>); the frames in
+<code>evaluate_source</code> and <code>joint_frame_name</code> in
+<code>core/model/src/features/derived_part.rs</code>. Tests:
+<code>core/model-tests/links/src/library_joint_options_tests.rs</code> (mock kernel,
+a box whose hinge opens from 0 to its option Open, built by a script of
+commands, in a library in memory: inserted with Open 60°, its components
+and hinge kept, driven to 60° in a flexible occurrence and refused at
+80°, Edit Options to 90° in place with the hinge&rsquo;s uid and own value
+kept, another version, saved and opened without a read; bound to a
+parameter of the design that widens; as a design of two parts, joined by
+the hinge, driven to 90° and refused at 120°, undone in one step; with
+options, the options&rsquo; limit; a part alone without the hinge).</p>
+<h2 data-hextra-search-id="one-part-of-a-library-design-inserted-alone">One part of a library design inserted alone<span class="hx:absolute hx:-mt-20" id="one-part-of-a-library-design-inserted-alone"></span>
+    <a href="#one-part-of-a-library-design-inserted-alone" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Paste New of a part.</strong> A linked component is copied as its bodies (a
+base feature) without its library record, so a copy of a part&rsquo;s
+occurrence joins no options group: Edit Options on the parts inserted
+together leaves it as it is, and it has no options of its own
+(<code>set_component_parameters</code> on it is refused). Copy and Paste
+(<code>copy_occurrence</code>) places the same component again, which stays in its
+group as every occurrence of it does.</li>
+</ul>
+<h2 data-hextra-search-id="punch-forms-of-components-and-vertices-as-points">Punch: forms of components and vertices as points<span class="hx:absolute hx:-mt-20" id="punch-forms-of-components-and-vertices-as-points"></span>
+    <a href="#punch-forms-of-components-and-vertices-as-points" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A form of a component.</strong> The tool body <code>T</code> is pressed in a thickness
+thick, as a dimple is: <code>T</code> is joined (less anything below the sheet&rsquo;s
+middle), and the region under <code>T</code>&rsquo;s surface moved a thickness into the
+material is cut: the box under the face, from the other surface, less
+the air outside <code>T</code> grown by the thickness on every side
+(<code>Kernel::offset_solid</code>, its corners sharp). The cutting body is cut as it
+is. Both are made once in the component&rsquo;s coordinates and placed at
+every point by the punch&rsquo;s frame (<code>u</code> the component&rsquo;s X, <code>v</code> its Y, <code>w</code>
+its Z), the faces of the joined tool at the <code>k</code>-th point (from 1) named
+<code>&lt;punch&gt;:inst&lt;2k-1&gt;(&lt;face&gt;)</code> and those of the cut tool
+<code>&lt;punch&gt;:inst&lt;2k&gt;(&lt;face&gt;)</code>. A punch of a component&rsquo;s form takes no sizes
+of its own (&ldquo;a form of a component takes its sizes from the component&rsquo;s
+options, not from the punch&rdquo;): a change of the component&rsquo;s options
+(<code>set_component_parameters</code>) or of a parameter its bodies use changes its
+bodies and the punch follows, since it reads them where it is in the
+timeline (the component&rsquo;s features come before it).</p>
+<h3 data-hextra-search-id="component-libraries--materials-of-inserted-components">Component libraries &gt; Materials of inserted components<span class="hx:absolute hx:-mt-20" id="component-libraries--materials-of-inserted-components"></span>
+    <a href="#component-libraries--materials-of-inserted-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A component inserted with <code>insert_component</code>, from a library (<code>library</code>)
+or a file (<code>path</code>), linked or as a copy, has the materials and
+appearances its source design gives its bodies, so that its masses,
+parts list and looks are those of the source:</p>
+<ul>
+<li><strong>Linked with options</strong> (<code>parameters</code>, <a href="#options-of-inserted-components">Options of inserted
+components</a>
+, mitcad#1923): the derived
+part&rsquo;s bodies take what the source design, in the part&rsquo;s row and
+values, gives them, by the same rules: when it is inserted, when its
+source is read again (<code>update_library_parts</code> with another version or
+row, <code>update_links</code> and <code>update_link</code> for a linked file that changed)
+and when <code>set_component_parameters</code> changes its row. To know which
+bodies the source shows, its design is evaluated once more then, unless
+it gives no body a material or an appearance. What it gave each body is
+recorded on the component&rsquo;s link (<code>given</code>); a body whose material or
+appearance was set by hand, or by a binding, keeps it. Changed values
+of its options alone do not read the materials again. A copy has the
+design&rsquo;s own parameters and takes no options (<code>&quot;link&quot;: false</code> with
+<code>parameters</code> is refused); it brings its materials as every copy does.</li>
+</ul>
+<h2 data-hextra-search-id="options-of-inserted-components">Options of inserted components<span class="hx:absolute hx:-mt-20" id="options-of-inserted-components"></span>
+    <a href="#options-of-inserted-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>The source&rsquo;s rules hold.</strong> A <strong>bound</strong> value (its expression names
+this design&rsquo;s parameters, or it is one) is never moved; a <strong>constant</strong>
+is. The cascade runs when the options are set (insert,
+<code>set_component_parameters</code>, <code>update_library_parts</code>, <code>update_links</code>):
+the constants it moves are written into the part and listed in <code>moves</code>
+(<code>option</code>, <code>from</code>, <code>to</code>, <code>from_expression</code>, <code>to_expression</code>, <code>rule</code>,
+<code>text</code>: <code>Length 1500 mm → 1000 mm: Black is short</code>). When a bound value
+breaks a rule, the part fails with the rule (<code>the rule Black is short: …</code>): the component has the error status of a failed feature, the answers
+give it as <code>refused</code> (<code>rule</code>, <code>message</code>, <code>text</code>), and the design&rsquo;s own
+change (<code>set_parameter</code> of the bound parameter) goes through. A constant
+that a later change of a bound value no longer allows is moved in the
+evaluation, with a warning on the part.</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>configure</code></td>
+					<td><code>component</code> (an inserted component, a BUILD part or a design linked with its components and options) and optional <code>parameters</code> (values to try, by option, as <code>set_component_parameters</code> takes them) and <code>config</code> (a row to try instead of its own, mitcad#2695; an unknown row is refused with the rows)</td>
+					<td>the <code>configure</code> answer (<code>options</code>, <code>row</code>, <code>designation_values</code>, <code>moves</code>, <code>refused</code>, <code>problems</code>) for that component&rsquo;s source with its values, <code>designation</code>, <code>parameters</code> (its values as written) and <code>error</code> (as <code>library_parts</code> gives them); its bound options are <code>driven</code> and have <code>bound</code> true and <code>parameter</code> (the expression). The tried constants may move; nothing changes</td>
+			</tr>
+			<tr>
+					<td><code>configure</code></td>
+					<td><code>library</code> (mitcad#2691: as <code>insert_component</code>&rsquo;s) and <code>values</code> (to try)</td>
+					<td><code>library_configure</code>&rsquo;s answer, read from the library on this computer; nothing changes</td>
+			</tr>
+			<tr>
+					<td><code>configure</code></td>
+					<td><code>component</code> or <code>library</code></td>
+					<td>also <code>warnings</code> (mitcad#2691), as the design&rsquo;s own</td>
+			</tr>
+			<tr>
+					<td><code>form</code></td>
+					<td>(mitcad#2691) <code>component</code> (or <code>occurrence</code>)</td>
+					<td>the source&rsquo;s form in the component&rsquo;s values: a bound field is <code>driven</code> with <code>bound</code> and <code>parameter</code>; <code>parameters</code>, <code>config</code>, <code>row</code>, <code>designation</code>, <code>error</code>, <code>variants</code></td>
+			</tr>
+			<tr>
+					<td><code>form</code></td>
+					<td>(mitcad#2691) <code>library</code>, <code>values</code> (as <code>insert_component</code>&rsquo;s <code>parameters</code>)</td>
+					<td>the form before it is inserted, with <code>moves</code>, <code>refused</code>, <code>library</code>, <code>rev</code>, <code>component</code>; nothing changes</td>
+			</tr>
+			<tr>
+					<td><code>parts_list</code></td>
+					<td>(mitcad#2691)</td>
+					<td>components with options count in one row by source, values (per-occurrence ones left out) and designation</td>
+			</tr>
+			<tr>
+					<td><code>components</code></td>
+					<td>(mitcad#2691)</td>
+					<td>a component with options whose source keeps values per occurrence: <code>per_occurrence</code> ({parameter: text}); one with variants: <code>variants</code> (<code>name</code>, the Browser entry&rsquo;s; <code>components</code>, the family in the design&rsquo;s order)</td>
+			</tr>
+			<tr>
+					<td><code>library_parts</code>, <code>parts_list</code></td>
+					<td></td>
+					<td>a component with options has <code>options</code>: <code>part</code>, <code>source</code>, <code>config</code>, <code>parameters</code> (its values as written: the part&rsquo;s own expression, or the name of the design&rsquo;s parameter), <code>row</code>, <code>designation</code>, <code>error</code> (the rule a bound value breaks, or why the source cannot be made; null) and <code>options</code> (as the <code>configure</code> query&rsquo;s)</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>A part&rsquo;s rows (mitcad#1812).</strong> The <code>configure</code> query with <code>component</code>
+also gives the rows a derived part may take, for its edit panel:
+<code>rows</code> (the source&rsquo;s configuration rows&rsquo; names, in the table&rsquo;s order;
+empty for a source without rows), <code>config</code> (the part&rsquo;s own row, null
+when it takes the source&rsquo;s default) and <code>default_row</code> (that default,
+null without rows). A BUILD part changes its row with <code>build_edit</code>&rsquo;s
+<code>config</code>, another component with <code>set_component_parameters</code>&rsquo; <code>config</code>.
+It also gives <code>closed</code> (mitcad#1950): whether the source&rsquo;s table is
+closed, so that the edit panel offers an open table&rsquo;s options beside its
+rows (a part cut to length&rsquo;s L beside its stock rows) and a closed
+table&rsquo;s by its rows only, but for its <code>open</code> options (mitcad#1950), which
+the answer lists and the panel offers beside the rows. <code>rows_by_options</code>
+(mitcad#2691) tells that the options&rsquo; values choose the row, as the
+design&rsquo;s <code>configure</code> answer does: Edit Options then offers no row
+chooser beside the options.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

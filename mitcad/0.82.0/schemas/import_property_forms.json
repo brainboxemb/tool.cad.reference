@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Reads the forms of a forms file (the property_forms query's file) into the design: each one new, or replacing the form of its name. A form that cannot be kept refuses the file. One undo step, none when nothing changes. Result: names. Its reference: model_reference {\"command\": \"import_property_forms\"}.",
+  "examples": [
+    {
+      "cmd": "import_property_forms",
+      "text": "{\"format\": \"mitcad-property-forms\", \"version\": 1, \"forms\": [{\"name\": \"Finish\", \"fields\": [{\"set\": \"Manufacturing\", \"key\": \"Finish\", \"editor\": \"choice\", \"choices\": [\"Painted\", \"Raw\"]}]}]}"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "import_property_forms"
+    },
+    "text": {
+      "description": "The forms file's text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "text"
+  ],
+  "title": "import_property_forms",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

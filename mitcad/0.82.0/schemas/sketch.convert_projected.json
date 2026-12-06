@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Makes projected curves and points ordinary free sketch geometry; of profiles, the projected curves of their boundaries and the face's edges that bound them. Its reference: model_reference {\"command\": \"sketch.convert_projected\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.convert_projected",
+      "entities": [
+        "c4"
+      ],
+      "sketch": "F2"
+    },
+    {
+      "cmd": "sketch.convert_projected",
+      "profiles": [
+        "r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}"
+      ],
+      "sketch": "F2"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch.convert_projected"
+    },
+    "entities": {
+      "description": "The curves and points (c<n>, p<n>)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "profiles": {
+      "description": "Region keys of the sketch's profiles (r{...})",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch"
+  ],
+  "title": "sketch.convert_projected",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

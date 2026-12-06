@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "add_rigid_group",
+    "path": "Joints > Commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a rigid group: occurrences that move as one. Result: uid, name. Its reference: model_reference {\"command\": \"add_rigid_group\"}.",
+      "examples": [
+        {
+          "cmd": "add_rigid_group",
+          "name": "Fastener",
+          "occurrences": [
+            "Bolt:1",
+            "Nut:1"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "add_rigid_group"
+        },
+        "component": {
+          "description": "The component (uid or name) it goes into; the active component when left out",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name",
+          "type": "string"
+        },
+        "occurrences": {
+          "description": "The occurrences (uids or names), placed in the group's component",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrences"
+      ],
+      "title": "add_rigid_group",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Commands and queries",
+    "sections": [],
+    "text": "Joints > Commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_rigid_group` | `occurrences` (two or more, placed in the component), `name`, `component`; the members' placements at the marker are recorded (`relative`, mitcad#2946) | `uid`, `name` |\n\n## Rigid Groups hold where they were made\n\nA rigid group joins its members into one unit for the joints after it\n(see [What recompute does](#what-recompute-does)). Made after the joints\nthat place its members, as a group made in a grown assembly usually is\n(GitHub mitcad/Mitcad#929), it held nothing: a drive, a drag or an\nanimation of such a joint re-solved it at its own point of the timeline,\nwhere the group was not yet in effect, so the joint moved its member and\nleft the others behind. Now the group records where its members are and\nholds them there wherever it is in the timeline:\n\n- **Recorded.** `add_rigid_group`, `add_feature`, `add_feature_at`,\n  `edit_feature`, `edit_features` and their previews give a\n  `rigid_group` without `relative` its members' placements at the\n  marker: each member after the first in the first member's coordinates\n  (`relative`, rows as an occurrence's transform). An edit that keeps\n  the same members in the same order keeps the record the group has; a\n  definition that gives `relative` keeps it (one per member after the\n  first, rigid, or the feature fails). Imported groups are added the same\n  way. A group saved without the record (by earlier versions) joins its\n  members as before.\n",
+    "truncated": false
+  }
+]

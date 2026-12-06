@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>add_drawing_annotation – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Weld symbols on drawing views
+Schema-only JSON Native command JSON Schema Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, …), a text note on a sheet (type text without view), or a line, arc or text drawn on the sheet or in a view. Result: the annotation’s id (ids for a series). Its reference: model_reference {“command”: “add_drawing_annotation”}." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.82.0/commands/add_drawing_annotation.html" itemprop="url" />
+
+<meta property="og:title" content="add_drawing_annotation">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Weld symbols on drawing views
+Schema-only JSON
+
+Native command JSON Schema
+    Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, &hellip;), a text note on a sheet (type text without view), or a line, arc or text drawn on the sheet or in a view. Result: the annotation&rsquo;s id (ids for a series). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_drawing_annotation&rdquo;}.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.82.0/commands/add_drawing_annotation.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="add_drawing_annotation">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Weld symbols on drawing views
+Schema-only JSON Native command JSON Schema Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, …), a text note on a sheet (type text without view), or a line, arc or text drawn on the sheet or in a view. Result: the annotation’s id (ids for a series). Its reference: model_reference {“command”: “add_drawing_annotation”}.">
+	<meta itemprop="wordCount" content="5355">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="add_drawing_annotation">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Weld symbols on drawing views
+Schema-only JSON Native command JSON Schema Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, …), a text note on a sheet (type text without view), or a line, arc or text drawn on the sheet or in a view. Result: the annotation’s id (ids for a series). Its reference: model_reference {“command”: “add_drawing_annotation”}.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.82.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/" aria-current="true">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-commands" aria-current="true"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-queries"><span>queries</span><small>237</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a></nav>
+  <h1>add_drawing_annotation</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.82.0/commands/add_drawing_annotation.json">Native JSON</a>
+</p>
+<p>Weld symbols on drawing views</p>
+<p><a href="/tool.cad.reference/mitcad/0.82.0/schemas/add_drawing_annotation.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, &hellip;), a text note on a sheet (type text without view), or a line, arc or text drawn on the sheet or in a view. Result: the annotation&rsquo;s id (ids for a series). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;add_drawing_annotation&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;add_drawing_annotation&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>drawing</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The drawing: its id (D1) or name</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>type</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, bend_table, dimension (its picks choose the type), text, line, arc or hatch (a closed area of a view)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>along</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A linear dimension&rsquo;s direction</td>
+					<td>enum: <code>[&quot;horizontal&quot;, &quot;vertical&quot;, &quot;aligned&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>A hatch&rsquo;s angle, degrees (45 when left out)</td>
+					<td>enum: <code>[45, 135]</code></td>
+			</tr>
+			<tr>
+					<td><code>at</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
+					<td>No</td>
+					<td>Where its dimension line or text goes; a text note&rsquo;s place: [x, y] in sheet mm</td>
+					<td>minItems: <code>2</code>; maxItems: <code>2</code></td>
+			</tr>
+			<tr>
+					<td><code>balloons</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>A parts list&rsquo;s balloons, one on each row&rsquo;s bodies the view shows</td>
+					<td>default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>finish</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A surface finish symbol (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>format</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Its value&rsquo;s format: prefix, decimals, own text, fit (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A feature control frame (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>height</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>Its letters&rsquo; height, mm</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>letter</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A datum label&rsquo;s letter</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>pattern</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A line&rsquo;s or an arc&rsquo;s pattern (over pen)</td>
+					<td>enum: <code>[&quot;continuous&quot;, &quot;dashed&quot;, &quot;chain&quot;, &quot;phantom&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>pen</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A line&rsquo;s or an arc&rsquo;s pen by its older name</td>
+					<td>enum: <code>[&quot;thin&quot;, &quot;thick&quot;, &quot;extra_thick&quot;, &quot;hidden&quot;, &quot;chain&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>picks</code></td>
+					<td><code>array</code> of (<code>object | array</code>)</td>
+					<td>No</td>
+					<td>What it is attached to: picks of model topology seen in the view ({&ldquo;body&rdquo;, &ldquo;occurrence&rdquo;, &ldquo;edge&rdquo; or &ldquo;face&rdquo;, &ldquo;point&rdquo;: start|end|center, &hellip;}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>points</code></td>
+					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
+					<td>No</td>
+					<td>A line&rsquo;s two ends, an arc&rsquo;s centre, start and end, sheet mm</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>refs</code></td>
+					<td><code>array</code> of (<code>object | null</code>)</td>
+					<td>No</td>
+					<td>A line&rsquo;s or an arc&rsquo;s points in a view: one per point, the pick its click snapped to (drawing_pick with want snap: an edge&rsquo;s end, a straight edge&rsquo;s middle, a circle&rsquo;s center) or null; the point follows it</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>series</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Linear dimensions made at once: from the first pick to each other one (baseline) or from each to the next (chain)</td>
+					<td>enum: <code>[&quot;baseline&quot;, &quot;chain&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>sheet</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>A text note&rsquo;s, a line&rsquo;s or an arc&rsquo;s sheet, from 0 (default 0)</td>
+					<td>minimum: <code>0</code></td>
+			</tr>
+			<tr>
+					<td><code>spacing</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>A hatch&rsquo;s spacing, paper mm, 0.5 to 20 (2.5 when left out)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>table</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A hole table&rsquo;s, a parts list&rsquo;s or a bend table&rsquo;s settings (at: its place) (model_reference {&ldquo;section&rdquo;: &ldquo;Tables on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>terminator</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A datum label&rsquo;s terminator; by its pick when left out</td>
+					<td>enum: <code>[&quot;triangle&quot;, &quot;dot&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>text</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A note&rsquo;s or a text&rsquo;s words</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>tolerance</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>Its tolerance (model_reference {&ldquo;section&rdquo;: &ldquo;Annotations on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>view</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>The view it is on (every type but a sheet&rsquo;s text note, line and arc)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>weld</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>A weld symbol&rsquo;s welds, sizes and tail; a fillet on the arrow side when left out (model_reference {&ldquo;section&rdquo;: &ldquo;Weld symbols on drawing views&rdquo;})</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>width</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A line&rsquo;s or an arc&rsquo;s width (over pen)</td>
+					<td>enum: <code>[&quot;thin&quot;, &quot;thick&quot;, &quot;extra_thick&quot;]</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
+    <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-picks">Structure: <code>picks</code><span class="hx:absolute hx:-mt-20" id="structure-picks"></span>
+    <a href="#structure-picks" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object \| array</code></li>
+</ul>
+<h3 data-hextra-search-id="structure-points">Structure: <code>points</code><span class="hx:absolute hx:-mt-20" id="structure-points"></span>
+    <a href="#structure-points" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>array</code> of (<code>number</code>): minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-refs">Structure: <code>refs</code><span class="hx:absolute hx:-mt-20" id="structure-refs"></span>
+    <a href="#structure-refs" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object \| null</code></li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">20</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;Break sharp edges&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;text&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;along&#34;</span>: <span style="color:#e6db74">&#34;horizontal&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">120</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">170</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;picks&#34;</span>: [
+</span></span><span style="display:flex;"><span>      [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">100</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">150</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">140</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">150</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;linear&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;points&#34;</span>: [
+</span></span><span style="display:flex;"><span>      [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">60</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;line&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;width&#34;</span>: <span style="color:#e6db74">&#34;thick&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, ...), a text note on a sheet (type text without view), or a line, arc or text drawn on the sheet or in a view. Result: the annotation&#39;s id (ids for a series). Its reference: model_reference {\&#34;command\&#34;: \&#34;add_drawing_annotation\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">20</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;text&#34;</span>: <span style="color:#e6db74">&#34;Break sharp edges&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;text&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;along&#34;</span>: <span style="color:#e6db74">&#34;horizontal&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;at&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">120</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">170</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;picks&#34;</span>: [
+</span></span><span style="display:flex;"><span>        [
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">100</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">150</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        [
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">140</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">150</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;linear&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;points&#34;</span>: [
+</span></span><span style="display:flex;"><span>        [
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        [
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">60</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;line&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;width&#34;</span>: <span style="color:#e6db74">&#34;thick&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;along&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A linear dimension&#39;s direction&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;horizontal&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;vertical&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;aligned&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;angle&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A hatch&#39;s angle, degrees (45 when left out)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">45</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">135</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where its dimension line or text goes; a text note&#39;s place: [x, y] in sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;balloons&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A parts list&#39;s balloons, one on each row&#39;s bodies the view shows&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;drawing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The drawing: its id (D1) or name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;finish&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A surface finish symbol (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;format&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its value&#39;s format: prefix, decimals, own text, fit (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;frame&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A feature control frame (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;height&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its letters&#39; height, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;letter&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A datum label&#39;s letter&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pattern&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line&#39;s or an arc&#39;s pattern (over pen)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;continuous&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dashed&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;chain&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;phantom&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;pen&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line&#39;s or an arc&#39;s pen by its older name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thick&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;extra_thick&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;hidden&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;chain&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;picks&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;What it is attached to: picks of model topology seen in the view ({\&#34;body\&#34;, \&#34;occurrence\&#34;, \&#34;edge\&#34; or \&#34;face\&#34;, \&#34;point\&#34;: start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;points&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line&#39;s two ends, an arc&#39;s centre, start and end, sheet mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;refs&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line&#39;s or an arc&#39;s points in a view: one per point, the pick its click snapped to (drawing_pick with want snap: an edge&#39;s end, a straight edge&#39;s middle, a circle&#39;s center) or null; the point follows it&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;series&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Linear dimensions made at once: from the first pick to each other one (baseline) or from each to the next (chain)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;baseline&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;chain&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sheet&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A text note&#39;s, a line&#39;s or an arc&#39;s sheet, from 0 (default 0)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;spacing&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A hatch&#39;s spacing, paper mm, 0.5 to 20 (2.5 when left out)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;table&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A hole table&#39;s, a parts list&#39;s or a bend table&#39;s settings (at: its place) (model_reference {\&#34;section\&#34;: \&#34;Tables on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;terminator&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A datum label&#39;s terminator; by its pick when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;triangle&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;dot&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;text&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A note&#39;s or a text&#39;s words&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its tolerance (model_reference {\&#34;section\&#34;: \&#34;Annotations on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, bend_table, dimension (its picks choose the type), text, line, arc or hatch (a closed area of a view)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;view&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The view it is on (every type but a sheet&#39;s text note, line and arc)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;weld&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A weld symbol&#39;s welds, sizes and tail; a fillet on the arrow side when left out (model_reference {\&#34;section\&#34;: \&#34;Weld symbols on drawing views\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;width&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A line&#39;s or an arc&#39;s width (over pen)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thin&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;thick&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;extra_thick&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;drawing&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;type&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Weld symbols on drawing views</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_drawing_annotation</code> with <code>&quot;type&quot;: &quot;weld&quot;</code></td>
+					<td><code>drawing</code>, <code>view</code>, <code>picks</code> (one: an edge, a corner or a point, or a sheet point the view picks there), <code>at</code> (where the reference line starts, sheet mm), <code>weld</code> (below; a fillet on the arrow side when left out), <code>height</code></td>
+					<td><code>annotation</code>; one undo step <code>Add weld symbol 3 to Drawing1</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Annotations on drawing views</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add_drawing_annotation</code></td>
+					<td><code>drawing</code>, <code>view</code>, <code>type</code> (below), <code>picks</code> (picks or sheet points), <code>along</code>, <code>at</code> (a sheet point: a dimension&rsquo;s line and text there, a leader&rsquo;s text, a symbol), <code>format</code>, <code>tolerance</code>, <code>text</code>, <code>letter</code>, <code>frame</code>, <code>finish</code>, <code>weld</code> (a weld symbol&rsquo;s, mitcad#2350), <code>series</code>, <code>terminator</code> (a datum label&rsquo;s, mitcad#1296); a text note: <code>&quot;type&quot;: &quot;text&quot;</code>, <code>sheet</code> (0), <code>at</code>, <code>text</code>, <code>height</code> (3.5 mm)</td>
+					<td><code>annotation</code> (its id), <code>annotations</code> (all of a series); undo step <code>Add dimension 3 to Drawing1</code>, <code>Add note 4 to Drawing1</code>, <code>Add 2 dimensions to Drawing1</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="dimension-spacing">Dimension spacing<span class="hx:absolute hx:-mt-20" id="dimension-spacing"></span>
+    <a href="#dimension-spacing" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>drawing_snap</code></td>
+					<td><code>command</code>: an <code>add_drawing_annotation</code> with its <code>at</code>, or an <code>edit_drawing_annotation</code> with its <code>move</code>; <code>free</code> (false): placed as given, only the result&rsquo;s description</td>
+					<td><code>at</code> (a new one) or <code>move</code> (a drag): the snapped place, or the one given; <code>snapped</code>; <code>line_offset</code> and <code>text_offset</code> that place gives; <code>family</code> and <code>beyond</code> (its distance as its family measures it, when it has one); when snapped <code>spacing</code>, <code>multiple</code> and <code>from</code> (the dimension the spacing came from). A note&rsquo;s, a datum label&rsquo;s or a frame&rsquo;s drag (<em>Leader angles</em>, below): <code>move</code>, <code>snapped</code>, <code>text_offset</code>, and when snapped <code>angle</code>. What else is no dimension (a table, a line drawn outside the model; a note&rsquo;s placing click) gets the place given and <code>&quot;snapped&quot;: false</code>. Another command is refused</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="read-only-bom-grouping">Read-only BOM grouping<span class="hx:absolute hx:-mt-20" id="read-only-bom-grouping"></span>
+    <a href="#read-only-bom-grouping" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A drawing parts-list annotation&rsquo;s <code>table.group_identical</code> boolean uses the
+same comparison, defaults to false, and can be supplied to
+<code>add_drawing_annotation</code> or <code>edit_drawing_annotation</code>. It is saved with the
+table as usual, with every source key and placement retaining the grouped
+item number for balloons. Row levels, sorting and shown property columns
+continue to apply.</p>
+<h2 data-hextra-search-id="dimensions-chosen-by-their-picks">Dimensions chosen by their picks<span class="hx:absolute hx:-mt-20" id="dimensions-chosen-by-their-picks"></span>
+    <a href="#dimensions-chosen-by-their-picks" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>add_drawing_annotation</code> with <code>&quot;type&quot;: &quot;dimension&quot;</code> makes the dimension
+its picks choose (<em>Annotations on drawing views</em>; the application&rsquo;s
+Dimension tool sends it with its Type Auto, the default):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Picks</th>
+					<th>Makes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>one circle (whole) seen end on or from the side, or one round face seen from the side</td>
+					<td><code>diameter</code></td>
+			</tr>
+			<tr>
+					<td>one arc</td>
+					<td><code>radius</code></td>
+			</tr>
+			<tr>
+					<td>one straight edge</td>
+					<td><code>linear</code> from its <code>start</code> to its <code>end</code> (two picks of it are kept: its length)</td>
+			</tr>
+			<tr>
+					<td>one piece of a section&rsquo;s cut line (<code>on_cut</code>, mitcad#1361)</td>
+					<td><code>linear</code> from the piece&rsquo;s <code>start</code> to its <code>end</code>, as a straight edge&rsquo;s</td>
+			</tr>
+			<tr>
+					<td>two straight edges that are not parallel (on a view seen from an angle: none)</td>
+					<td><code>angle</code></td>
+			</tr>
+			<tr>
+					<td>any other two</td>
+					<td><code>linear</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="line-styles-in-drawing-views">Line styles in drawing views<span class="hx:absolute hx:-mt-20" id="line-styles-in-drawing-views"></span>
+    <a href="#line-styles-in-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The long dash double dotted pattern.</strong> Every pattern takes <code>phantom</code>
+now (ISO 128 type 05, the phantom line: 12, 1.5, 0.5, 1.5, 0.5, 1.5 mm),
+the lines and arcs drawn by hand too (<code>add_drawing_annotation</code>,
+<code>edit_drawing_annotation</code>; <em>Drawing defaults, sketches, patterns and
+turned views</em>), written as <code>width</code> and <code>pattern</code> in files. Pens of the
+<code>drawing</code> query: <code>phantom</code>, <code>phantom_thick</code>, <code>phantom_extra_thick</code>.</p>
+<h2 data-hextra-search-id="a-drawn-lines-own-edge-the-hovered-body-and-the-previews-value">A drawn line&rsquo;s own edge, the hovered body and the preview&rsquo;s value<span class="hx:absolute hx:-mt-20" id="a-drawn-lines-own-edge-the-hovered-body-and-the-previews-value"></span>
+    <a href="#a-drawn-lines-own-edge-the-hovered-body-and-the-previews-value" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The preview&rsquo;s value.</strong> <code>drawing_snap</code>&rsquo;s answer to a placing click
+(<code>add_drawing_annotation</code> with <code>at</code>) also gives <code>label</code>, what the
+annotation writes there as the sheet writes it (a dimension&rsquo;s value with
+its prefix, decimals and tolerance, its own words before and after), and
+a dimension&rsquo;s <code>value</code> (mm or radians); neither when it would be broken.</p>
+<h2 data-hextra-search-id="a-drawings-own-hole-callouts">A drawing&rsquo;s own hole callouts<span class="hx:absolute hx:-mt-20" id="a-drawings-own-hole-callouts"></span>
+    <a href="#a-drawings-own-hole-callouts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A drawing annotation of the type <code>hole_callout</code> (<code>add_drawing_annotation</code>
+on a view, as the other leaders) writes a hole&rsquo;s size information on a
+leader note, picked on the view instead of a hole table:</p>
+<ul>
+<li>
+<p><strong>Its pick</strong> is one circle seen end on, or a round face seen from the
+side, of a hole, picked as a center mark&rsquo;s is (<code>drawing_pick</code> with
+<code>&quot;type&quot;: &quot;hole_callout&quot;</code> wants a circle or a round face). <code>at</code> is where
+its text goes; it is drawn as a note is, the text on a shoulder at the
+end of a leader with an arrow, in the drawing&rsquo;s letters (<code>height</code>: its
+own).</p>
+</li>
+<li>
+<p><strong>Its arrow</strong> (mitcad#2212): on a circle seen end on its text is kept
+from the hole&rsquo;s centre, as a diameter dimension&rsquo;s is (<code>text_offset</code>:
+the shoulder from the centre, paper mm; stored with
+<code>&quot;text_from_center&quot;: true</code>), and the arrow lands where the line from the
+shoulder to the centre crosses the circle, so the leader always points
+at the centre: placed left of the hole the arrow is on its left, and a
+drag of the text (<code>shift</code>) takes the arrow round the hole; the 45°
+snap of a leader&rsquo;s drag (<code>drawing_snap</code>) turns it about the centre.
+Without <code>at</code> its text goes up and right of the circle&rsquo;s right side. On
+a round face seen from the side the arrow stays at the pick&rsquo;s point
+nearest where it was clicked, its text kept from it. A callout written
+before keeps its text where it was drawn: its <code>text_offset</code> (from where
+its arrow was) is read so when it is drawn, its arrow then pointing at
+the centre, and stored from the centre at its next move;
+<code>edit_drawing_annotation</code>&rsquo;s <code>text_offset</code> is from the centre.</p>
+</li>
+<li>
+<p><strong>Its lines</strong> are the model&rsquo;s hole callout&rsquo;s (<em>Hole callouts</em>,
+<code>api/hole_callouts.rs</code>, the engine <code>mitcad_model_drawing::compose::hole_callout</code>),
+worked out whenever the sheet is drawn, so that they follow the hole&rsquo;s
+size, depth and thread: the count of the feature&rsquo;s holes (<code>4x</code>), the
+thread of a tapped hole or <code>Ø</code> and the drill, <code>THRU</code> or <code>↧</code> and the
+depth, then the counterbore (<code>⌴ Ø11 ↧ 6.8</code>) or countersink
+(<code>⌵ Ø12 × 90°</code>); a round face of a thread feature its thread; on a
+circle that is no hole feature&rsquo;s, the circle&rsquo;s <code>Ø</code>. In the sheet&rsquo;s
+length unit.</p>
+</li>
+<li>
+<p><strong>Its own texts</strong> are <code>format</code>&rsquo;s <code>before</code>, <code>after</code> and <code>replace</code>, as a
+dimension&rsquo;s (<code>edit_drawing_annotation</code>&rsquo;s <code>format</code>; no <code>decimals</code>,
+<code>prefix</code> or <code>tolerance</code>, no <code>text</code>: refused). <code>before</code> goes in front of
+the first line and <code>after</code> after the last, a space between; a line
+break in either makes a line of its own (the lines of <code>before</code> but its
+last stand above the first line, the lines of <code>after</code> but its first
+below the last). A line break at the end of <code>before</code> puts all its lines
+above the first line (<code>&quot;TYP\n&quot;</code>: <code>TYP</code> on a line of its own), one at
+the start of <code>after</code> all its lines below the last (<code>&quot;\n2 PLACES&quot;</code>;
+mitcad#2212); <code>edit_drawing_annotation</code> keeps such a line break, the
+spaces around it and further empty lines trimmed, and the sheet trims
+each line&rsquo;s spaces and drops empty lines. They are kept while the
+hole&rsquo;s lines change. <code>replace</code> puts the drawing&rsquo;s own text (its lines
+split at line breaks) in place of the hole&rsquo;s lines, <code>before</code> and
+<code>after</code> kept, so that it no longer follows the hole while set; an empty
+one (<code>null</code>) is the hole&rsquo;s lines again.</p>
+</li>
+<li>
+<p><strong>The <code>drawing</code> query</strong> gives its entry the hole&rsquo;s lines as they are
+now, <code>lines</code>, and on one line each (split at <code>\n</code>) <code>measured</code>, what
+<code>replace</code> takes the place of (the panel&rsquo;s placeholder and Measured
+row); <code>label</code> is what the sheet writes, its lines joined by <code>/</code>.</p>
+</li>
+<li>
+<p><strong>Refused</strong> when its pick gives no hole or circle, with the reason in
+words (<code>a hole callout points at a hole: a circle seen end on, or a round face seen from the side</code>); one whose hole is gone is broken as
+the other annotations are.</p>
+</li>
+<li>
+<p>One undo step each: <code>Add hole callout 3 to Drawing1</code>, <code>Edit hole callout 3 of Drawing1</code>, <code>Move hole callout 3 of Drawing1</code>. Kept in the
+design file with its pick and <code>format</code>; drawn into the PDF, SVG, DXF
+and DWG exports and prints as the sheet draws it (its group <code>hole-callout</code>).</p>
+</li>
+<li>
+<p><code>keep_drawing_model_items</code> keeps a model hole callout as a drawing
+<code>hole_callout</code> on the same pick (<em>The model&rsquo;s items in drawing views</em>).</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="parameters-in-drawings-texts">Parameters in drawings&rsquo; texts<span class="hx:absolute hx:-mt-20" id="parameters-in-drawings-texts"></span>
+    <a href="#parameters-in-drawings-texts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Where.</strong> A text note on the sheet (<code>add_drawing_annotation</code> <code>type</code>
+<code>text</code> without a view), a text drawn in a view (<code>text</code> with a view), a
+leader note (<code>note</code>) and a title block field&rsquo;s <code>text</code> (as
+<code>edit_drawing_title_block</code> and a template give it). In a note or a text
+only the references are filled in: its other braces are its own words
+(<code>{title}</code> stays <code>{title}</code>). In a title block field the reference is one
+more of the names in braces beside <code>{title}</code>, <code>{material}</code> and the
+properties (<code>drawing_templates.rs</code>), whose meaning does not change.</li>
+</ul>
+<h2 data-hextra-search-id="bend-order">Bend Order<span class="hx:absolute hx:-mt-20" id="bend-order"></span>
+    <a href="#bend-order" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Drawings</strong>: a Flat Pattern view&rsquo;s bend notes start with the bend&rsquo;s
+number (<code>1: UP 90° R3</code>); the <code>drawing</code> query lists its <code>bend_lines</code> in
+the bend order, each with <code>number</code>. A table annotation <code>bend_table</code>
+(<code>add_drawing_annotation</code> with <code>at</code> and an optional <code>table</code>, as a hole
+table; no picks) lists the bends of the Flat Pattern its view shows, a
+row per bend in the bend order: the columns <code>order</code>, <code>direction</code> (<code>UP</code>,
+<code>DOWN</code>), <code>angle</code> (<code>90°</code>) and <code>radius</code> (in the sheet&rsquo;s units), any of
+them in any order (<code>columns</code>), sorted by <code>order</code> unless <code>sort</code> names
+another, its title <code>BENDS (mm)</code> unless <code>title</code> is given; tags, origin,
+levels and grouping are refused. A view that shows no Flat Pattern is
+refused (<code>a bend table lists the bends of a Flat Pattern: this view shows no Flat Pattern; …</code>). Its <code>drawing</code> query entry has <code>columns</code>,
+<code>available</code>, <code>sort</code>, <code>rows</code> and <code>cells</code> (the rows&rsquo; texts). Code:
+<code>core/model-api/src/drawing_bend_table.rs</code>, <code>drawing_flat.rs</code>
+(<code>bend_numbers</code>), <code>tables_def.rs</code> (<code>BEND_COLUMNS</code>, <code>check_bends</code>).</li>
+</ul>
+<h2 data-hextra-search-id="drawing-picks-on-edges-and-faces-stored-as-splines">Drawing picks on edges and faces stored as splines<span class="hx:absolute hx:-mt-20" id="drawing-picks-on-edges-and-faces-stored-as-splines"></span>
+    <a href="#drawing-picks-on-edges-and-faces-stored-as-splines" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A drawing reads the edges and faces of the bodies its views show
+(<code>DrawingAnnotationsOps::geometry_kept</code>, the body geometry <code>drawing_pick</code>,
+the Dimension tool and <code>add_drawing_annotation</code> pick from) as the <code>edges</code>
+and <code>faces</code> queries do (<a href="#faces-and-edges-with-geometry">Faces and edges with
+geometry</a>
+, mitcad#1863): an edge stored as
+a B-spline or Bezier curve within 1e-6 mm of a line or a circle is that
+line or circle, and a face stored as a B-spline, Bezier, revolution or
+extrusion surface within 1e-6 mm of a plane or a cylinder is that one
+(<code>face_lists::recognise_listed_edges</code> and <code>recognise_listed_faces</code>, which
+ask <code>Kernel::recognised_edge_geometries</code> and
+<code>Kernel::recognised_face_geometries</code> about the stored ones only). A body
+folded by <code>sheet_fold</code> or a sheet feature stores its flanges&rsquo; planes, its
+bends&rsquo; cylinders and its holes&rsquo; rims as splines, and so does the developed
+blank of a Flat Pattern view; before, a hole&rsquo;s rim was picked as the chord
+between its ends (<code>drawing_pick</code> with <code>want</code> <code>circle</code> or <code>round</code> found
+nothing) and no diameter, radius or angle could be placed on such a body
+(GitHub mitcad/Mitcad#1115). Now, in the folded views and in a Flat
+Pattern view:</p>
+<ul>
+<li>
+<p>a hole&rsquo;s rim seen end on, or its wall, gives its diameter, a rounded
+slot&rsquo;s end and a bend&rsquo;s arc seen end on their true radius, and a hole&rsquo;s
+wall seen from the side its diameter, to the Diameter and Radius types
+and to the Dimension tool&rsquo;s Auto;</p>
+</li>
+<li>
+<p>two straight flange edges give the angle between them as the view sees
+it, to the Angle type and to Auto;</p>
+</li>
+<li>
+<p>linear dimensions are picked as before, now on the edges&rsquo; true lines.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="lines-and-arcs-that-follow-their-snaps-and-hatch">Lines and arcs that follow their snaps, and Hatch<span class="hx:absolute hx:-mt-20" id="lines-and-arcs-that-follow-their-snaps-and-hatch"></span>
+    <a href="#lines-and-arcs-that-follow-their-snaps-and-hatch" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>References.</strong> <code>add_drawing_annotation</code> of a <code>line</code> or an <code>arc</code> with a
+<code>view</code> takes <code>refs</code>: one per point of <code>points</code> (a line&rsquo;s two ends; an
+arc&rsquo;s centre, start and end), each the <code>pick</code> a <code>drawing_pick</code> with
+<code>&quot;want&quot;: &quot;snap&quot;</code> answered for that click (an edge&rsquo;s end, a straight
+edge&rsquo;s middle, a circle&rsquo;s or an arc&rsquo;s centre: a pick with <code>point</code>, or an
+extreme point) or <code>null</code> where the click snapped to nothing or onto a
+centre line&rsquo;s foot (a pick alone does not find that again). Each given
+pick is checked on the view: refused when it is a whole edge or face
+(&ldquo;its second end refers to a point of the model: …&rdquo;), when the view does
+not show it, or when the point is not where it lies (an arc&rsquo;s end: not
+in its direction from the centre). The points are kept as before: where
+the item was drawn.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>, <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>, <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;line&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;points&#34;</span>: [[<span style="color:#ae81ff">130</span>, <span style="color:#ae81ff">165</span>], [<span style="color:#ae81ff">150</span>, <span style="color:#ae81ff">135</span>]],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;refs&#34;</span>: [{<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{…|…}&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: <span style="color:#e6db74">&#34;end&#34;</span>},
+</span></span><span style="display:flex;"><span>          {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{…|…}&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: <span style="color:#e6db74">&#34;center&#34;</span>}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>, <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>, <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;hatch&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#ae81ff">135</span>, <span style="color:#ae81ff">160</span>], <span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#ae81ff">135</span>, <span style="color:#f92672">&#34;spacing&#34;</span>: <span style="color:#ae81ff">2.5</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Code: <code>core/model/src/drawing/annotate_def.rs</code> (<code>SketchItem</code>&rsquo;s <code>refs</code>,
+<code>Hatch</code>, <code>through</code>, <code>arc_through</code>), <code>core/model-api/src/drawing_view_sketch.rs</code>
+(<code>followed</code>, <code>bounding_curves</code>, <code>hatch_area</code>),
+<code>core/model-api/src/drawing_annotations.rs</code> (<code>add_sketch_item</code>,
+<code>edit_sketch_item</code>, <code>checked_refs</code>, <code>drawn_followed</code>, the sheet&rsquo;s draw),
+<code>core/model-drawing/src/annotate.rs</code> (<code>lay_out_hatch</code>). Tests:
+<code>core/model-tests/drawing/src/view_sketch_follow_tests.rs</code> (a plate&rsquo;s
+top view: a line from a corner to an edge&rsquo;s middle and an arc about the
+hole&rsquo;s centre after the length and the hole&rsquo;s place change, the edge
+gone; lines and arcs without references; the view scaled and turned; a
+hatch in the outline without its hole, in an area two drawn lines close,
+where none closes, in the SVG and DXF files),
+<code>core/model-api/src/drawing_view_sketch.rs</code> (unit tests).</p>
+<h2 data-hextra-search-id="drawing-picks-take-only-what-the-view-draws">Drawing picks take only what the view draws<span class="hx:absolute hx:-mt-20" id="drawing-picks-take-only-what-the-view-draws"></span>
+    <a href="#drawing-picks-take-only-what-the-view-draws" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>GitHub mitcad/Mitcad#1098: a dimension from a board&rsquo;s edge to a small
+through hole&rsquo;s centre could take a point next to the centre that the view
+does not draw: with a first pick (<code>from</code>), the hole circle&rsquo;s extreme point
+on the line from it lies within 2 mm of paper of a click by the centre,
+and as it lies on the drawn circle it was ranked before the centre; or the
+point where the hole&rsquo;s seam, seen end on, meets the rim. <code>drawing_pick</code>
+(and <code>add_drawing_annotation</code>&rsquo;s picks given as sheet points, which use the
+same picker) now take only what the view draws, for every <code>type</code> and
+<code>want</code> but <code>snap</code>:</p>
+<ul>
+<li>
+<p><strong>Left out of a click</strong>: a seam (an edge between a face and itself) and
+its ends, unless the seam lies on a visible line of the view where the
+click is nearest it (a revolved body&rsquo;s outer outline, mitcad#1909); an
+edge the view sees end on (a point) and its ends (a corner there is
+still the drawn edges&rsquo; ends that meet there); a whole circle&rsquo;s rim
+point (an extreme point of a whole circle or round face seen end on, a
+hole&rsquo;s; an arc&rsquo;s, a silhouette&rsquo;s and a round face&rsquo;s seen from the side
+stay, as they stand for a drawn line, such as the top of a bend&rsquo;s
+outline); a centre (<code>&quot;point&quot;: &quot;center&quot;</code>) unless a centre
+mark or a centre line the view draws (its automatic ones, its centre
+mark, centre pattern and centreline annotations) passes within 0.05 mm
+of paper of it. A circle within reach is taken instead, and a
+dimension to it measures to its centre; <code>want: point</code> still takes a
+circle&rsquo;s centre through its circle. Where no centre lies within the
+click&rsquo;s reach, the centres stay for a click on a centre mark&rsquo;s line
+(mitcad#1338).</p>
+</li>
+<li>
+<p><strong><code>choices</code></strong> (a press held still, &ldquo;The choices of a press held still on
+a view&rdquo;) lists them all: also the circles&rsquo; and round faces&rsquo; rim points
+along the view&rsquo;s x and y without <code>from</code>. With <code>choices</code> the answer has
+<code>choices</code> also when the click itself takes nothing (<code>&quot;pick&quot;: null</code>) but
+something undrawn lies within reach; with nothing there, neither.</p>
+</li>
+<li>
+<p><strong>Words</strong>: each answer (the click&rsquo;s and each choice) has <code>seam: true</code>
+for a seam or a point of one, <code>rim: true</code> for a whole circle&rsquo;s rim point, and
+<code>feature</code>, the name of the feature that made the round face (a cylinder
+or a torus) the pick is of or bounds (<code>Hole1</code> for a hole&rsquo;s circle,
+centre, rim point or seam), so that the application can name a centre
+and a point beside it differently.</p>
+</li>
+<li>
+<p><strong>Unchanged</strong>: picks already stored (an annotation&rsquo;s <code>pick</code> objects)
+resolve as before, drawn or not; <code>snap</code> takes any point.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="annotations-on-drawing-views">Annotations on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Datum labels on an extension line and on a face</strong> (mitcad#1296, ISO
+5459):</p>
+<ul>
+<li><code>terminator</code>: <code>&quot;triangle&quot;</code> or <code>&quot;dot&quot;</code> (a filled dot, 1 mm radius,
+the leader from its middle), given on <code>add_drawing_annotation</code> and
+<code>edit_drawing_annotation</code> (<code>null</code>: back to the default); left out, a
+dot on a face picked face on and a triangle on anything else. Only a
+datum label has one.</li>
+</ul>
+<h2 data-hextra-search-id="tables-on-drawing-views">Tables on drawing views<span class="hx:absolute hx:-mt-20" id="tables-on-drawing-views"></span>
+    <a href="#tables-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>add_drawing_annotation</code> takes a table&rsquo;s place, <code>at</code> (its upper left
+corner on the sheet, mm; needed), and <code>table</code>, its settings:</p>
+<ul>
+<li>
+<p><code>columns</code>: the columns shown, in order. A hole table&rsquo;s: <code>tag</code>, <code>x</code>,
+<code>y</code>, <code>size</code> (<code>Ø6.6</code>, with a counterbore or countersink), <code>depth</code>
+(<code>THRU</code> or the depth), <code>thread</code> (the designation, <code>-</code> without). A
+parts list&rsquo;s own: <code>item</code>, <code>quantity</code>, <code>name</code> (a library part&rsquo;s
+designation, else the component&rsquo;s name), <code>part_number</code> (the parts
+list&rsquo;s: the component&rsquo;s own <code>Part number</code>, else its library or BUILD
+entry&rsquo;s, mitcad#2138), <code>description</code>
+(the property <code>Description</code>), <code>material</code> (the computed <code>Material</code>);
+any other column is a property of the components, <code>Key</code> or
+<code>Set/Key</code>, as the <code>parts_list</code> query&rsquo;s <code>properties</code> give them (its
+header the key in capitals). Left out: all of a hole table&rsquo;s; <code>item</code>,
+<code>quantity</code>, <code>name</code>, <code>description</code>, <code>material</code> of a parts list&rsquo;s.</p>
+</li>
+<li>
+<p><code>sort</code> (a column; a hole table&rsquo;s tags, a parts list&rsquo;s names when left
+out or <code>null</code>) and <code>descending</code> (false): numbers first, by value, then
+tags by their letters and numbers, then other text alphabetically
+(cells alike in that order by their texts as they are). A table sorts
+by a column it does not show too (mitcad#718). A parts list is
+numbered in that order; sorted by <code>item</code>, it is numbered by name and
+<code>descending</code> lists it from the last number up.</p>
+</li>
+<li>
+<p>A hole table&rsquo;s <code>tags</code>: <code>by_size</code> (default: a letter per size, depth
+and thread, A, B, … without I, O and Q, then AA, AB, …, and a number
+per hole of it along the view&rsquo;s x and then y: A1, A2, B1) or <code>numbers</code>
+(1, 2, … in that order); <code>origin</code> when it has no pick: <code>corner</code>
+(default: the view&rsquo;s lower left corner, marked with a cross) or <code>model</code>
+(the drawing&rsquo;s component&rsquo;s origin). Its X and Y are measured along the
+view&rsquo;s axes from its origin, in the sheet&rsquo;s unit; a picked origin is a
+point of the model, found again on every draw.</p>
+</li>
+<li>
+<p>A parts list&rsquo;s <code>levels</code>: <code>top</code> (default: the components of the
+occurrences right below the view&rsquo;s subject: a view of an occurrence
+lists what is in it, as do its balloons) or <code>parts</code> (the components
+whose bodies the view shows, at any depth); the bodies of the drawing&rsquo;s
+own component are rows of their own (their name and material). On a
+section, a detail or a broken view it lists only the bodies the view
+shows something of: those whose own projection keeps a line behind
+the plane, inside the circle or beside the breaks (mitcad#718). The
+components&rsquo; BOM Structures act on its rows and balloons
+(<a href="commands.md#bom-structure-and-the-bill-of-materials-views-mitcad1985">mitcad#1985</a>
+).</p>
+</li>
+<li>
+<p><code>title</code>: over the table; <code>HOLES (mm)</code> (the sheet&rsquo;s unit) and <code>PARTS LIST</code> when left out or <code>null</code>.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="drawing-defaults-sketches-patterns-and-turned-views">Drawing defaults, sketches, patterns and turned views<span class="hx:absolute hx:-mt-20" id="drawing-defaults-sketches-patterns-and-turned-views"></span>
+    <a href="#drawing-defaults-sketches-patterns-and-turned-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The drawing&rsquo;s decimals and letters.</strong> <code>add_drawing</code> and
+<code>edit_drawing</code> take <code>decimals</code> (0 to 6) and <code>text_height</code> (paper mm,
+more than 0 and at most 100); <code>edit_drawing</code> takes <code>null</code> for none (undo
+step <code>Edit Drawing1</code>; <code>Rename Drawing1</code> for a name alone). They are what
+every dimension and annotation of the drawing takes unless it has its
+own: a dimension&rsquo;s value its <code>format</code>&rsquo;s <code>decimals</code> (else the drawing&rsquo;s,
+else as many as it needs, up to three), and the retrieved sketch
+dimensions the drawing&rsquo;s; an annotation&rsquo;s letters (dimensions, leaders,
+datum labels, frames, finish symbols, balloons, tables, whose cells and
+rows grow with them) its own <code>height</code>, else the drawing&rsquo;s, else 3.5 mm;
+a text note&rsquo;s and a text&rsquo;s likewise. <code>add_drawing_annotation</code> and
+<code>edit_drawing_annotation</code> take <code>height</code> for every annotation now
+(<code>null</code>: the drawing&rsquo;s again; before, a text note&rsquo;s only). The
+<code>drawing</code> query gives the drawing&rsquo;s <code>decimals</code> and <code>text_height</code> (null
+when none). File: the drawing&rsquo;s <code>defaults</code> (<code>decimals</code>, <code>text_height</code>),
+an annotation&rsquo;s <code>height</code>; left out when none.</p>
+<p><strong>Lines, arcs and texts outside the model.</strong> <code>add_drawing_annotation</code>
+takes <code>&quot;type&quot;: &quot;line&quot;</code> (<code>points</code>: its two ends), <code>&quot;arc&quot;</code> (<code>points</code>: its
+centre, its start and its end, counter-clockwise from the start; an end
+the way the start lies makes a whole circle) and <code>&quot;text&quot;</code> with a <code>view</code>
+(<code>at</code>, <code>text</code>, <code>height</code>), each with <code>pen</code> (<code>thin</code> (default), <code>thick</code>,
+<code>extra_thick</code> (0.7 mm, ISO 128&rsquo;s extra wide line, mitcad#1402), <code>hidden</code>,
+<code>chain</code>; not a text&rsquo;s) and, instead of a view, a <code>sheet</code> (0):
+points are sheet millimetres. On the sheet they are kept in sheet
+millimetres (a text on the sheet is a text note); in a view in its
+coordinates (model millimetres in the view&rsquo;s plane), so that they move,
+scale and turn with the view; they pick nothing of the model and follow
+nothing else. Their ids are the drawing&rsquo;s annotation ids:
+<code>edit_drawing_annotation</code> takes <code>points</code> (as when added), <code>pen</code>, <code>text</code>,
+<code>height</code>, <code>at</code> (a text&rsquo;s place) and <code>move</code> (a drag on the sheet), undo
+steps <code>Add line 4 to Drawing1</code>, <code>Move arc 5 of Drawing1</code>, <code>Edit text 6 of Drawing1</code>; <code>delete_drawing_annotation</code> deletes them, and a view&rsquo;s
+deletion takes its own along. The <code>drawing</code> query lists them among the
+sheet&rsquo;s <code>annotations</code> in their file form (<code>type</code>, <code>id</code>, <code>from</code> and <code>to</code>;
+<code>center</code>, <code>radius</code>, <code>start</code>, <code>end</code> in radians; <code>text</code>, <code>at</code>, <code>height</code>;
+<code>pen</code>) with <code>view</code> (null on the sheet), <code>label</code> (a text&rsquo;s lines joined by
+<code>/</code>, else <code>line</code> or <code>arc</code>) and <code>box</code>; a view lists their ids under
+<code>sketch</code>. Group: <code>sketch</code> (<code>A&lt;id&gt;</code>). Files: a sheet&rsquo;s and a view&rsquo;s
+<code>sketch</code>, left out when empty. Refused: other annotations&rsquo; fields on
+them, a line of no length, an arc of no size or turning backwards, a
+text without its text or place, a pen for a text, <code>points</code> or <code>pen</code> for
+other annotations, a text in a sheet&rsquo;s <code>sketch</code> in a file.</p>
+<p><strong>A drawn line&rsquo;s width and pattern (mitcad#1447).</strong> A line&rsquo;s or an arc&rsquo;s
+pen is a <code>width</code> (<code>thin</code> (default, 0.18 mm), <code>thick</code> (0.35 mm),
+<code>extra_thick</code> (0.7 mm)) and a <code>pattern</code> (<code>continuous</code> (default),
+<code>dashed</code> (3 mm dashes, 1 mm gaps), <code>chain</code> (long dash dotted, 12, 1.5,
+0.5, 1.5 mm)), any width with any pattern; the dashes are the same at
+every width. <code>add_drawing_annotation</code> and <code>edit_drawing_annotation</code> take
+both (an edit changes the one given and keeps the other), and still take
+<code>pen</code>: <code>thin</code>, <code>thick</code> and <code>extra_thick</code> are that width and continuous,
+<code>hidden</code> thin and dashed, <code>chain</code> thin and chain; given with <code>width</code> or
+<code>pattern</code>, <code>pen</code> sets both first and those change their part. Refused
+where <code>pen</code> is (a text, other annotations: &ldquo;no points or pen&rdquo;), and an
+unknown width or pattern. The <code>drawing</code> query gives every line and arc
+its <code>width</code> and <code>pattern</code> beside its file form. Files: a pen one of the
+five names says exactly is written as before, as <code>pen</code> (left out when
+thin and continuous), so that a file of those pens is the same as before
+and older versions read it; the four other combinations are written as
+<code>width</code> and <code>pattern</code> (older versions do not read a file that has one). Old files'
+<code>pen</code> is read as above: nothing an existing drawing draws changes. The
+sheet draws a combination with its width&rsquo;s line width and its pattern&rsquo;s
+dashes (the drawing query&rsquo;s pens <code>thin</code>, <code>thick</code>, <code>extra_thick</code>,
+<code>hidden</code>, <code>chain</code> as before, and <code>dashed_thick</code>, <code>dashed_extra_thick</code>,
+<code>chain_thick</code>, <code>chain_extra_thick</code>), and so do the PDF and SVG files; DXF
+and DWG put each new combination on a layer of its own (<code>HIDDEN_THICK</code>,
+<code>HIDDEN_EXTRA_THICK</code>, <code>SECTION_LINE_THICK</code>, <code>SECTION_LINE_EXTRA_THICK</code>;
+<code>export_drawing</code>&rsquo;s layers). Model edges, hatching, section lines and the frame keep their
+fixed pens.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

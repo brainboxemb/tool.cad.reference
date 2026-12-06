@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>extract_contours – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Survey point clouds
+Schema-only JSON Native command JSON Schema Makes the contour lines of a point cloud’s ground (design Z up) as sketches, one on a horizontal plane at each elevation of the interval between the ground’s lowest and highest heights, from every point the cloud keeps collected into a height grid of the given cell. Its reference: model_reference {“command”: “extract_contours”}." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.82.0/commands/extract_contours.html" itemprop="url" />
+
+<meta property="og:title" content="extract_contours">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Survey point clouds
+Schema-only JSON
+
+Native command JSON Schema
+    Makes the contour lines of a point cloud&rsquo;s ground (design Z up) as sketches, one on a horizontal plane at each elevation of the interval between the ground&rsquo;s lowest and highest heights, from every point the cloud keeps collected into a height grid of the given cell. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;extract_contours&rdquo;}.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.82.0/commands/extract_contours.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="extract_contours">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Survey point clouds
+Schema-only JSON Native command JSON Schema Makes the contour lines of a point cloud’s ground (design Z up) as sketches, one on a horizontal plane at each elevation of the interval between the ground’s lowest and highest heights, from every point the cloud keeps collected into a height grid of the given cell. Its reference: model_reference {“command”: “extract_contours”}.">
+	<meta itemprop="wordCount" content="1626">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="extract_contours">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Survey point clouds
+Schema-only JSON Native command JSON Schema Makes the contour lines of a point cloud’s ground (design Z up) as sketches, one on a horizontal plane at each elevation of the interval between the ground’s lowest and highest heights, from every point the cloud keeps collected into a height grid of the given cell. Its reference: model_reference {“command”: “extract_contours”}.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.82.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/" aria-current="true">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-commands" aria-current="true"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-queries"><span>queries</span><small>237</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a></nav>
+  <h1>extract_contours</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.82.0/commands/extract_contours.json">Native JSON</a>
+</p>
+<p>Survey point clouds</p>
+<p><a href="/tool.cad.reference/mitcad/0.82.0/schemas/extract_contours.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Makes the contour lines of a point cloud&rsquo;s ground (design Z up) as sketches, one on a horizontal plane at each elevation of the interval between the ground&rsquo;s lowest and highest heights, from every point the cloud keeps collected into a height grid of the given cell. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;extract_contours&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cell</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>The height grid&rsquo;s cell, mm: the analysis&rsquo; resolution</td>
+					<td>exclusiveMinimum: <code>0</code></td>
+			</tr>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;extract_contours&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>interval</code></td>
+					<td><code>number</code></td>
+					<td>Yes</td>
+					<td>Between neighbouring elevations, mm</td>
+					<td>exclusiveMinimum: <code>0</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The point cloud by its name (PointCloud1; point_clouds query)</td>
+					<td>minLength: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>base</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>An elevation the contours pass through, mm; 0 when left out</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>boundary</code></td>
+					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
+					<td>No</td>
+					<td>A polygon of the design&rsquo;s XY plane, mm, inside which the ground is taken; the whole cloud when left out</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>profiles</code></td>
+					<td><code>array</code> of (<code>object</code>)</td>
+					<td>No</td>
+					<td>Closed sketch profiles seen from above as the boundary instead of a polygon (a profile&rsquo;s holes are outside it), each {&ldquo;sketch&rdquo;: &ldquo;F&lt;n&gt;&rdquo;, &ldquo;region&rdquo;: &ldquo;r{&hellip;}&rdquo;} as the profiles query gives them</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>tolerance</code></td>
+					<td><code>number</code></td>
+					<td>No</td>
+					<td>How far a thinned line may stray from the contour, mm; a quarter of the cell when left out</td>
+					<td>minimum: <code>0</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-boundary">Structure: <code>boundary</code><span class="hx:absolute hx:-mt-20" id="structure-boundary"></span>
+    <a href="#structure-boundary" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>array</code> of (<code>number</code>): minItems: <code>2</code>; maxItems: <code>2</code>
+<ul>
+<li><code>Array item</code> — <code>number</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="structure-profiles">Structure: <code>profiles</code><span class="hx:absolute hx:-mt-20" id="structure-profiles"></span>
+    <a href="#structure-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Array item</code> — <code>object</code>
+<ul>
+<li><code>region</code> — <code>string</code> (required in this object)</li>
+<li><code>sketch</code> — <code>string</code> (required in this object)</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cell&#34;</span>: <span style="color:#ae81ff">250</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;extract_contours&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;interval&#34;</span>: <span style="color:#ae81ff">500</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;PointCloud1&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Makes the contour lines of a point cloud&#39;s ground (design Z up) as sketches, one on a horizontal plane at each elevation of the interval between the ground&#39;s lowest and highest heights, from every point the cloud keeps collected into a height grid of the given cell. Its reference: model_reference {\&#34;command\&#34;: \&#34;extract_contours\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cell&#34;</span>: <span style="color:#ae81ff">250</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;extract_contours&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;interval&#34;</span>: <span style="color:#ae81ff">500</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;PointCloud1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;base&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;An elevation the contours pass through, mm; 0 when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;boundary&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A polygon of the design&#39;s XY plane, mm, inside which the ground is taken; the whole cloud when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;maxItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;minItems&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cell&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The height grid&#39;s cell, mm: the analysis&#39; resolution&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;extract_contours&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;interval&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Between neighbouring elevations, mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;exclusiveMinimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The point cloud by its name (PointCloud1; point_clouds query)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;profiles&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Closed sketch profiles seen from above as the boundary instead of a polygon (a profile&#39;s holes are outside it), each {\&#34;sketch\&#34;: \&#34;F&lt;n&gt;\&#34;, \&#34;region\&#34;: \&#34;r{...}\&#34;} as the profiles query gives them&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;region&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;sketch&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;sketch&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;region&#34;</span>
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tolerance&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How far a thinned line may stray from the contour, mm; a quarter of the cell when left out&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;number&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;interval&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cell&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;extract_contours&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="survey-point-clouds">Survey point clouds<span class="hx:absolute hx:-mt-20" id="survey-point-clouds"></span>
+    <a href="#survey-point-clouds" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A survey scan of many gigabytes comes in whole or thinned without being
+read into memory, keeps every point on disk, and gives editable contours
+and terrain volumes from every point.</p>
+<p><strong>Streamed files.</strong> <code>insert_point_cloud</code> with a <code>path</code> streams the file in
+bounded batches (<code>point_cloud_files::read_cloud_file</code>): a PLY once (its
+header gives the count; the element and vertex counts are held to the
+file&rsquo;s size as before), XYZ, PTS and CSV twice (counted, then read). The
+1 GiB limit stays for <code>data</code> given as base64 only. The progress goes to the
+model job&rsquo;s monitor, whose Cancel (or the memory guard) stops the read; a
+cancelled or refused insert changes nothing. With <code>max_points</code> (2000000 by
+default) the points are thinned while they are read, as before.</p>
+<p><strong>All Points.</strong> <code>&quot;all_points&quot;: true</code> (not with <code>max_points</code>: <code>give the most points to keep or all points, not both</code>) keeps every valid point and
+its colour in a point data file (<code>point_cloud_store</code>): chunks of 65536
+points, each from its own double-precision origin as f32 with its box, and
+a display sample of at most <code>display_points</code> points (2000000 by default, 1
+to 5000000; only with <code>all_points</code>), every 2^k-th point. A refused or
+cancelled import removes the file it was writing. The answer&rsquo;s <code>stored</code>
+is true. Unsaved, the files are in MitCad&rsquo;s point data folder (the user&rsquo;s
+cache, <code>MITCAD_POINT_DATA_DIR</code>, or <code>point_cloud_store::set_data_dir</code>).</p>
+<p><strong>In the design file</strong> the cloud has no <code>points</code> and <code>colors</code> but <code>data</code>:
+<code>{&quot;id&quot;, &quot;count&quot;, &quot;colored&quot;, &quot;bytes&quot;, &quot;low&quot;, &quot;high&quot;}</code>. Saving puts each
+file into <code>&lt;design name&gt;.points</code> beside the design file (a hard link or a
+copy) before the design file is written; opening finds it there (else
+where it was last seen), so the design opens after the scan file has
+gone. A file found nowhere opens the cloud without its points and warns:
+<code>the points of point cloud &lt;name&gt; are missing: the folder &lt;design name&gt;.points is not beside the design file; …</code>; reading it is refused in
+the same words. A build before this field refuses such a design.</p>
+<p><strong>Queries.</strong> <code>point_clouds</code> gives a full import&rsquo;s <code>count</code> (every point),
+<code>&quot;stored&quot;: true</code> and <code>&quot;missing&quot;: true</code> while its file is not found.
+<code>point_cloud_points</code> gives a full import&rsquo;s display sample; <code>max_points</code>
+thins any cloud&rsquo;s points further (<code>step</code>); <code>count</code> is the points given,
+<code>cloud_count</code> the cloud&rsquo;s. Align Point Cloud, Point Cloud Deviation and
+Reconstruct Mesh work on a full import&rsquo;s display sample within their own
+limits. <code>filter_point_cloud</code> with only <code>crop_box</code> and/or <code>lasso</code> reads
+every point a chunk at a time (with a kept-inside box only the chunks
+whose box meets it) and makes a new full cloud; with outliers or
+smoothing it works on an even sample of at most 20000000 points and makes
+a cloud in the design (<code>sampled</code> gives the sample&rsquo;s size, 0 otherwise).</p>
+<p><strong><code>extract_contours</code></strong> <code>{&quot;name&quot;, &quot;interval&quot;, &quot;cell&quot;, &quot;base&quot;?, &quot;tolerance&quot;?, &quot;boundary&quot;?}</code> (mm; <code>boundary</code> a polygon of <code>[x, y]</code> in the design&rsquo;s XY
+plane, the whole cloud without it): every point the cloud keeps, taken
+into the design at the marker (Z up), goes into a grid of <code>cell</code> (at most
+8000000 cells: <code>an analysis cell of … mm makes about … cells over the area, more than the 8000000 worked on: choose a larger cell</code>); a cell&rsquo;s
+height is its points&rsquo; mean, a cell without points with points in at least
+half its eight neighbours takes their mean (three rounds). For each level
+<code>base + k * interval</code> strictly between the lowest and highest heights (at
+most 200), marching squares between the cells&rsquo; middles give the contour,
+thinned within <code>tolerance</code> (a quarter of the cell by default), as a sketch
+on a horizontal plane at that elevation in the root component, named
+<code>Contour &lt;elevation&gt; mm</code>, its lines the sketch&rsquo;s own. One undo step
+<code>Extract Contours</code> for all; a refusal or a cancel takes everything back.
+No level crossing the ground: <code>no contour elevation falls between the ground's lowest and highest heights: choose a smaller interval</code>. The
+answer: <code>sketches</code> (<code>sketch</code>, <code>elevation_mm</code>), <code>lines</code>, <code>segments</code>,
+<code>low_mm</code>, <code>high_mm</code>, <code>points</code> (read in the grid), <code>cells</code>, <code>filled</code>.</p>
+<p><strong><code>terrain_volume</code></strong> <code>{&quot;name&quot;, &quot;cell&quot;, &quot;datum&quot;?, &quot;boundary&quot;?}</code> (a query,
+a model job for MCP): over the cells whose middle is inside the boundary
+(every cell with a height without one), <code>above_mm3</code> (cut: heights above
+the datum times the cell&rsquo;s area), <code>below_mm3</code> (fill), <code>net_mm3</code>,
+<code>area_mm2</code>, <code>cells</code>, <code>empty_cells</code> (inside the boundary without a height,
+left out), <code>filled_cells</code>, <code>low_mm</code>, <code>high_mm</code>, <code>points</code>. The grid keeps
+the whole cloud&rsquo;s cells (from its box&rsquo;s lowest corner) whatever the
+boundary. Exact for a ground flat within each cell; the cell is the
+analysis&rsquo; resolution, independent of the display sample. Refusals: a cell
+that is not more than zero, a boundary of fewer than three points or one
+that misses the cloud (<code>the boundary does not meet the point cloud</code>, <code>no cell inside the boundary has points: …</code>).</p>
+<p>Tests: <code>core/model/src/point_cloud_files.rs</code> (a file streamed from its
+path, thinned, its progress and cancel), <code>point_cloud_store.rs</code> (every
+point and colour round trip far from the origin, the display sample, a
+sample, a region&rsquo;s chunks, an unfinished file removed, a damaged one
+refused, placed beside a design and found there),
+<code>point_cloud_tools/terrain.rs</code> (grid, means and filling, volumes inside a
+boundary, levels, contours of a peak and a slope, thinning),
+<code>document/point_cloud_terrain.rs</code> (a survey fixture with a mound, a pit
+and a stockpile the display sample misses: Terrain Volume exact to 1e-6
+m³ per m³ over the whole cloud and a boundary; Extract Contours at
+0/500/1000/1500 mm, the 1500 mm contour the stockpile&rsquo;s, one undo step)
+and <code>core/model-tests/analysis/src/survey_point_cloud_tests.rs</code> (a full
+import from a path, saved and reopened after the scan file is moved,
+volume, contours and a crop on the reopened design; a sampled import in
+feet; a damaged file and a cancel leaving the design and the data folder
+as they were; the refusals).</p>
+<h2 data-hextra-search-id="survey-point-clouds-large-files-boundaries-and-cleanup">Survey point clouds: large files, boundaries and cleanup<span class="hx:absolute hx:-mt-20" id="survey-point-clouds-large-files-boundaries-and-cleanup"></span>
+    <a href="#survey-point-clouds-large-files-boundaries-and-cleanup" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Boundaries of sketch profiles.</strong> <code>extract_contours</code> and
+<code>terrain_volume</code> take <code>&quot;profiles&quot;: [{&quot;sketch&quot;, &quot;region&quot;}]</code> (as Extrude&rsquo;s)
+instead of a <code>boundary</code> polygon (<code>give the boundary as points or as sketch profiles, not both</code>):</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>:<span style="color:#e6db74">&#34;terrain_volume&#34;</span>,<span style="color:#f92672">&#34;name&#34;</span>:<span style="color:#e6db74">&#34;Survey&#34;</span>,<span style="color:#f92672">&#34;cell&#34;</span>:<span style="color:#ae81ff">500</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F4&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

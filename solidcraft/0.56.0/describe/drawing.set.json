@@ -1,0 +1,99 @@
+[
+  {
+    "id": "drawing.set",
+    "input": {
+      "$defs": {
+        "LineGroup": {
+          "description": "An ISO 128 line group, by its wide line in millimetres.",
+          "enum": [
+            "0.25",
+            "0.35",
+            "0.5",
+            "0.7",
+            "1",
+            "1.4",
+            "2"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Change the open drawing's own settings: one undo step.",
+      "properties": {
+        "font": {
+          "description": "The font family its text is set in, by name, never a file (\"\": the built-in font).",
+          "type": "string"
+        },
+        "fraction_denominator": {
+          "description": "For `fractional_inch`: 2, 4, 8, 16, 32 or 64, the fraction a length is rounded to.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "language": {
+          "description": "Its content language, a BCP 47 tag.",
+          "type": "string"
+        },
+        "length_format": {
+          "description": "How a dimension writes its length: `decimal`, or `fractional_inch` (where the unit is the inch).",
+          "type": "string"
+        },
+        "line_group": {
+          "$ref": "#/$defs/LineGroup",
+          "description": "The ISO 128 line group its lines are drawn in; a sheet or a view may choose another."
+        },
+        "name": {
+          "type": "string"
+        },
+        "projection": {
+          "description": "Which every projected view follows.",
+          "enum": [
+            "first",
+            "third"
+          ],
+          "type": "string"
+        },
+        "revision_numbering": {
+          "additionalProperties": false,
+          "description": "The number new revisions count from: rows already there stay as typed.",
+          "properties": {
+            "start": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "start"
+          ],
+          "type": "object"
+        },
+        "units": {
+          "description": "\"follow_model\" (the model's unit), or one length unit such as \"mm\".",
+          "type": "string"
+        },
+        "updates": {
+          "description": "When its views follow a changed model: automatic, or deferred (only on drawing.update).",
+          "enum": [
+            "automatic",
+            "deferred"
+          ],
+          "type": "string"
+        },
+        "view_letters_reuse": {
+          "description": "Whether a deleted view's letter is given again (true) or never (false).",
+          "type": "boolean"
+        }
+      },
+      "title": "DrawingSetParams",
+      "type": "object"
+    },
+    "label": "Drawing Settings",
+    "output": null,
+    "params": "name?, language?: a BCP 47 tag, units?: \"follow_model\" or one length unit such as \"mm\", projection?: first or third (angle), which every projected view follows, updates?: automatic, or deferred: its views follow a changed model only on drawing.update, font?: the font family its text is set in, by name, never a file (\"\": the built-in font). line_group?: the ISO 128 line group its lines are drawn in, by its wide line: 0.25, 0.35, 0.5, 0.7, 1, 1.4 or 2; a sheet or a view may choose another. revision_numbering?: {start: 0 or 1}, the number new revisions count from: rows already there stay as typed. view_letters_reuse?: whether a deleted view's letter is given again (true, the default) or never (false). length_format?: how a dimension writes a length: decimal (the default), or fractional_inch, as 1 3/8 where the drawing's unit is the inch; fraction_denominator?: 2, 4, 8, 16 (the default), 32 or 64, what fractional_inch rounds to. One undo step."
+  }
+]

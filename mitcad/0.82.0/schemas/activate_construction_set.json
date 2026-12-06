@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Makes a construction set the active one, and its component the active component: new sketches, construction geometry and surface bodies of that component join it. The set active before is not any more. Result: name, component. Its reference: model_reference {\"command\": \"activate_construction_set\"}.",
+  "examples": [
+    {
+      "cmd": "activate_construction_set",
+      "name": "Guides"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "activate_construction_set"
+    },
+    "name": {
+      "description": "The set",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "activate_construction_set",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

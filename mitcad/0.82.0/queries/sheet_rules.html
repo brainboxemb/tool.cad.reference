@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>sheet_rules – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Sheet rules and base Face
+Native reference text Sheet rules and base Face sheet_rules owns fabrication parameters. A sheet_face refers to an earlier rules feature and closed regions of one sketch in its owning component. Rule features may be shared across components. Rules use ordinary numeric or named parameter inputs; allowance.k is dimensionless, all other rule values below are lengths. Editing a shared rule changes all of its consumers." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.82.0/queries/sheet_rules.html" itemprop="url" />
+
+<meta property="og:title" content="sheet_rules">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Sheet rules and base Face
+Native reference text
+    Sheet rules and base Face
+    sheet_rules owns fabrication parameters. A sheet_face refers to an earlier
+rules feature and closed regions of one sketch in its owning component. Rule
+features may be shared across components. Rules use ordinary numeric or named
+parameter inputs; allowance.k is dimensionless, all other rule values below
+are lengths. Editing a shared rule changes all of its consumers.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.82.0/queries/sheet_rules.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sheet_rules">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Sheet rules and base Face
+Native reference text Sheet rules and base Face sheet_rules owns fabrication parameters. A sheet_face refers to an earlier rules feature and closed regions of one sketch in its owning component. Rule features may be shared across components. Rules use ordinary numeric or named parameter inputs; allowance.k is dimensionless, all other rule values below are lengths. Editing a shared rule changes all of its consumers.">
+	<meta itemprop="wordCount" content="3460">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sheet_rules">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Sheet rules and base Face
+Native reference text Sheet rules and base Face sheet_rules owns fabrication parameters. A sheet_face refers to an earlier rules feature and closed regions of one sketch in its owning component. Rule features may be shared across components. Rules use ordinary numeric or named parameter inputs; allowance.k is dimensionless, all other rule values below are lengths. Editing a shared rule changes all of its consumers.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.82.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/" aria-current="true">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-queries" aria-current="true"><span>queries</span><small>237</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.82.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a></nav>
+  <h1>sheet_rules</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.82.0/queries/sheet_rules.json">Native JSON</a>
+</p>
+<p>Sheet rules and base Face</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="sheet-rules-and-base-face">Sheet rules and base Face<span class="hx:absolute hx:-mt-20" id="sheet-rules-and-base-face"></span>
+    <a href="#sheet-rules-and-base-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>sheet_rules</code> owns fabrication parameters. A <code>sheet_face</code> refers to an earlier
+rules feature and closed regions of one sketch in its owning component. Rule
+features may be shared across components. Rules use ordinary numeric or named
+parameter inputs; <code>allowance.k</code> is dimensionless, all other rule values below
+are lengths. Editing a shared rule changes all of its consumers.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_feature&#34;</span>,<span style="color:#f92672">&#34;def&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_rules&#34;</span>,<span style="color:#f92672">&#34;thickness&#34;</span>:<span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;bend_radius&#34;</span>:<span style="color:#ae81ff">2</span>,<span style="color:#f92672">&#34;allowance&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;k_factor&#34;</span>,<span style="color:#f92672">&#34;k&#34;</span>:<span style="color:#ae81ff">0.4</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;reference_side&#34;</span>:<span style="color:#e6db74">&#34;front&#34;</span>,<span style="color:#f92672">&#34;bend_relief&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;round&#34;</span>,<span style="color:#f92672">&#34;width&#34;</span>:<span style="color:#ae81ff">1</span>,<span style="color:#f92672">&#34;depth&#34;</span>:<span style="color:#ae81ff">3</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;corner_relief&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;rectangular&#34;</span>,<span style="color:#f92672">&#34;width&#34;</span>:<span style="color:#ae81ff">1</span>,<span style="color:#f92672">&#34;depth&#34;</span>:<span style="color:#ae81ff">3</span>}}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_feature&#34;</span>,<span style="color:#f92672">&#34;def&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_face&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F2&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>}]}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Lengths must be finite and exceed the modelling tolerance, <code>1e-7 mm</code>; K must be
+finite in <code>[0,1]</code>. <code>bend_relief</code> takes <code>rectangular</code> or <code>round</code> and is used
+where a flange, bend or fold ends inside the sheet. <code>corner_relief</code> also
+takes <code>tear</code>. It supplies the Corner Relief feature when that has no
+override, and a Flange cuts it by itself where its bend meets another bend at
+a corner (<a href="#corner-relief-at-flange-corners-mitcad2342">Corner relief at flange corners</a>
+).
+The walls of a flange on several edges still meet by their miters and corner
+gaps. Corner relief uses width for rectangular and round shapes. Its <code>depth</code>
+field is retained for saved definitions. The optional
+<code>flange_corner_relief</code> (true or false) turns the corner relief at flange
+corners on or off. Rules saved without it, in designs made before
+mitcad#2342, keep their flange corners as they were. <code>add_feature</code> and
+<code>edit_feature</code> of <code>sheet_rules</code> set it to true unless the definition gives
+<code>false</code>, so rules keep their old corners until they are edited. Base Face
+does not create a bend or relief.
+With <code>front</code>, material runs from sketch offset 0 to <code>+thickness</code>;
+with <code>back</code>, it runs from <code>-thickness</code> to 0 along the sketch normal. Face creates
+new bodies; it does not join existing solids.</p>
+<p>Face retains exact line, arc, ellipse and spline boundaries, holes and separate
+islands. Adjacent selected regions form one solid while keeping their semantic
+panel identities, also after later folded features, whatever curve they meet
+along (an arc or a spline as well as a line; mitcad#242). Initial panel slots follow canonical profile-key order.
+Settled <code>panel_slots</code> in saved definitions retain removed references as
+tombstones, so editing selection order does not reassign a panel. An edit
+may rename a reference and keep its panel (mitcad#2285): a <code>panel_slots</code>
+entry given in the edited definition with the number of a settled slot and
+a profile of that definition takes the slot&rsquo;s place (its body index, face
+names and what names them stay); other given entries are ignored, no slot
+is made up and every settled slot stays. A definition given without
+<code>panel_slots</code>, or with them as they were, keeps them as settled. A solid&rsquo;s
+body index is its smallest contributing panel slot. Semantic face names include
+<code>F3:sheet_front(0)</code> and <code>F3:sheet_back(0)</code>; source curve aliases remain on walls.</p>
+<p>A changed profile is followed as Extrude follows its profiles (mitcad#1444,
+see <code>SketchOutput::found</code>): a region key is built from the curves around the
+region, so an edit of the outline (a corner rounded, a curve replaced, moved
+or added) gives the same region a new key. Each profile reference then finds
+the region inside the outline its stored key traces on the changed curves,
+else the region with the most curves in common, and the Face warns
+<code>region r{…} found as r{…} after a change in Sketch1</code> (the notice points at
+the region). The region found keeps the reference&rsquo;s panel slot, so the
+panel&rsquo;s identity, its face names and the later folds, flanges and other
+sheet features that name it keep working; the walls are named by the
+region&rsquo;s current curve segments, so a wall along an unchanged curve keeps
+its name. A reference that finds no region (its curves deleted) fails with
+<code>Sketch1 has no profile r{…}</code>. Curves are known by their ids, which continue
+from the highest one in use: a curve drawn into a sketch emptied of its
+curves and points takes the id <code>c1</code> again, and a reference with a <code>c1</code> then finds that
+curve&rsquo;s region, as an extrusion&rsquo;s profile does. A reference whose region the edit split into
+pieces fails with <code>region r{…} is split into r{…} + r{…} after a change in Sketch1; select the profiles again</code>, unless each piece other than the main
+one (the one with the most curves in common) is selected by a reference of
+its own: then the main piece keeps the reference&rsquo;s slot and each other piece
+the slot settled for its own reference. The pieces get no slots made up at
+evaluation: panel slots are settled in the definition when the Face is
+edited, and a slot given at evaluation could be handed to another region by
+a later edit, renaming panels and bodies without notice. So the Face fails
+until the pieces are selected, and selecting the other pieces (the stored
+reference still selects the main piece) keeps the existing panel&rsquo;s slot and
+names. Two references that find the same region (an old key and the current
+one) make one panel, under the reference that names it by its own key. A
+joined Face (<code>body</code> below) finds its profiles in the same way, but adds every
+piece of a split region (with the warning naming them), since its material
+has no panel identity of its own.</p>
+<p>A Face with <code>&quot;body&quot;: &quot;F3.b0&quot;</code> is joined to that sheet in a panel&rsquo;s plane
+(mitcad#242): its sketch lies on the front or back surface of a planar panel
+of the body, it uses the body&rsquo;s rules, and its regions are added to that
+panel&rsquo;s material through the thickness (one union, so the regions must
+touch or overlap the panel; touching several coplanar panels is refused).
+The added material has no panel identity of its own: its sketch curves are
+the panel&rsquo;s boundaries (lineage), as a coplanar join leaves no seam. A face
+in no panel&rsquo;s plane joins by a bend with <code>bend_edges</code>, and a Face&rsquo;s
+material may lie on either side of its sketch plane or both
+(<code>thickness_side</code>): <a href="commands.md#face-options-thickness-side-and-bend-edges-mitcad3128">Face options: thickness side and Bend
+Edges</a>
+.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>:<span style="color:#e6db74">&#34;add_feature&#34;</span>,<span style="color:#f92672">&#34;def&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_face&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F2&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F4&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>}]}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>:<span style="color:#e6db74">&#34;sheet_state&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The body query returns <code>body</code>, <code>owner</code>, <code>status</code>, hex <code>version</code> and
+<code>shape_generation</code>, <code>rules</code>, <code>rules_version</code>, exact <code>panels</code>, <code>invalidated</code>,
+<code>blockers</code> and textual <code>diagnostics</code>. Each panel has <code>id:{feature,slot}</code>, a
+component-local sketch <code>frame</code>, and <code>region.loops</code>, each with named exact curve
+segments. Omitting <code>body</code> returns an array of current sheet entries. A missing
+or unavailable body returns <code>{body,status:&quot;unavailable&quot;}</code>. <code>status</code> is <code>valid</code>,
+<code>invalid</code> after an operation without a sheet adapter, or <code>blocked</code> when a
+failed operation retained geometry but prevents using it as valid material.
+Invalidity takes precedence when both causes exist; <code>blockers</code> still reports
+every responsible failed feature. <code>invalidated</code> names the first operation that
+took the sheet meaning away; later operations on the invalid body do not
+replace it.</p>
+<p><code>{&quot;query&quot;:&quot;sheet_rules&quot;,&quot;feature&quot;:&quot;F2&quot;}</code> returns
+<code>{feature,status,version,rules}</code> with resolved numeric rules. An unavailable
+rule returns <code>{feature,status:&quot;unavailable&quot;}</code>. Omitting <code>feature</code> returns all
+available rule outputs. Both queries are available through MCP&rsquo;s read-only
+query interface. Feature previews additionally report <code>sheet_states</code> from the
+preview result; querying the committed document does not publish the preview.</p>
+<p>Shape and sheet domains are one evaluated result, including cache restoration.
+Ordinary Booleans, scales and face operations invalidate affected sheet meaning;
+they retain the solid. An ordinary feature (or a base feature) that replaces a
+valid sheet&rsquo;s body goes through the sheet-domain adapter first (mitcad#242):
+where its result is still the sheet&rsquo;s material changed through the thickness of
+planar charts (a cut, a hole, a mirror or pattern of them, a rounded or bevelled
+contour corner), each planar chart&rsquo;s new outline is read from the result&rsquo;s
+faces on its front surface, the material it lost is removed from the domains as
+<code>sheet_cut</code> removes regions (new curves are generated curves of the feature,
+<code>F&lt;feature&gt;/g&lt;k&gt;</code>), and the rebuilt sheet must have the result&rsquo;s volume, area
+and centre of mass; the body then stays a valid sheet. Material it added in
+a panel&rsquo;s plane, through the thickness with walls normal to it and touching
+the panel&rsquo;s material (an Extrude Join of a sketch on the sheet&rsquo;s face by its
+thickness into it) is united with that panel, and its edges on the Extrude&rsquo;s
+profile curves keep those sketch curves&rsquo; identities (mitcad#3117, <a href="commands.md#extend-and-joins-that-stay-sheet-mitcad3117">Extend and
+Joins that stay sheet</a>
+).
+Otherwise (material added outside a panel&rsquo;s plane or thickness or touching no
+panel, a bend changed, walls not normal to the material, faces on the
+surfaces broken by a dressup) the sheet is invalidated with that reason
+(<code>ordinary modelling replaced this body and the sheet-domain adapter could not re-derive its material: …</code>). An ordinary fillet or chamfer the domains cannot hold (a
+countersink at a hole&rsquo;s edge, a rounded surface edge) is instead kept as a
+<code>change</code> overlay of the sheet (<code>sheet_state.overlays</code>: <code>{&quot;feature&quot;, &quot;type&quot;: &quot;change&quot;, &quot;placement&quot;, &quot;removed&quot;}</code>): every later sheet feature rebuilds the
+solid from the domains and makes the material it changed again (its body
+before it against its result, moved with the body), and the developed form
+(Unfold, Refold, Fold, Bend, Flat Pattern) is refused, as for straight cuts.
+<code>sheet_reference</code> names an edge such an ordinary feature named (a thickness
+edge at a panel corner) by where it runs: the corner whose vertex it joins on
+the front and back surfaces. A straight edge such a feature named on a
+panel&rsquo;s front or back surface (the outline of material a Join added to a
+panel in its plane, mitcad#2117) is the boundary it runs along: the answer
+of a picked wall (<code>boundary</code>, <code>pieces</code>, <code>straight</code>, <code>axial</code>) with its
+<code>domain</code> and the <code>surface</code> it lies on (<code>front</code>, <code>back</code>), when exactly one
+straight boundary piece of the panels&rsquo; charts holds both its ends; a planar
+face such a feature named, with <code>at</code>, is the panel whose surface holds that
+point on its material (<code>domain</code>).</p>
+<p>An ordinary Fillet of constant radii, or Chamfer of equal distances, whose
+edges are all thickness edges at panel corners of a valid sheet, one at
+least beside a bend (a wall&rsquo;s side meeting its bend, mitcad#1765), rounds or
+bevels them as <code>sheet_corner_round</code> and <code>sheet_corner_chamfer</code> do in the
+developed outline, so the body stays a sheet whose Flat Pattern has them;
+the feature warns <code>Fillet1 rounds a corner beside a bend: rounded through the thickness in the sheet's flat outline, as Corner Round does</code> (<code>bevels … as Corner Chamfer does</code>), and a corner it cannot trim there fails with
+the reason in words. <code>sheet_reference</code> on the edge between a panel&rsquo;s wall
+and a bend&rsquo;s side (<code>E{F6:sheet_bend_side0(…)|F6:sheet_side0(…)}</code>) answers
+the panel&rsquo;s corner between that wall and its tangent line to the bend.
+Corners away from every bend go the same way without the warning
+(mitcad#3456, <a href="commands.md#fillet-and-chamfer-on-sheet-corners-away-from-bends-mitcad3456">Fillet and Chamfer on sheet corners away from
+bends</a>
+).</p>
+<p>An ordinary feature that only removes material across one or more folded
+bends (an extrusion cut through both flanges at a bend, a hole reaching a
+bend; mitcad#1628) is applied as <code>sheet_cut</code> applies its profiles: every
+chart&rsquo;s footprint is read from the result&rsquo;s faces on its front surface (a
+panel&rsquo;s plane, a bend&rsquo;s cylinder, whose faces&rsquo; own parameter curves map
+exactly into the bend&rsquo;s developed coordinates), the material each chart lost
+there is mapped into the developed plane of a panel with the touched bends
+opened, removed from every chart in that plane in one trim whose seams are
+the registered ports, and the bends are folded again. The sheet stays valid:
+Unfold, Refold and Flat Pattern work, and the flat pattern shows the cut&rsquo;s
+developed outline. In a bend the cut then runs through the thickness normal
+to the material, not along the feature&rsquo;s walls: where the rebuilt sheet
+differs from the feature&rsquo;s result (only inside the bends it crosses, and
+only where the feature cut through the material there), the body becomes the
+rebuilt sheet and the feature has a warning (<code>Extrude2 cuts across a bend: cut normal to the sheet there, as Sheet Cut does</code>). Material added across a
+bend, a cut in a bend that does not go through the material, or walls in a
+panel that are not normal to it invalidate the sheet with that reason as
+before. A sheet feature on an invalid sheet (Unfold, a flange) fails
+naming the feature that took the sheet meaning away and its reason in
+words, without internal ids, and points to Sheet Cut; on a blocked sheet it
+names the failed feature.</p>
+<p>A pattern or mirror of features may repeat sheet features (a joined
+<code>sheet_face</code>, <code>sheet_flange</code>, <code>sheet_cut</code>, corner rounds, chamfers and reliefs)
+together with ordinary ones on one valid sheet body (mitcad#242). The copies are
+made one after another in timeline order and keep the body a sheet: a flange
+is built again on the copy of its boundary (the panel boundary of the current
+sheet that the element&rsquo;s transform carries the original&rsquo;s boundary onto), its
+bend turning to the side the transform carries the original&rsquo;s side to, its
+offsets and width turned with the boundary; every other feature repeats the
+material it changed (what it added joined, what it removed cut, both moved by
+the transform), after which the sheet&rsquo;s domains are re-derived as above. A
+straight <code>sheet_cut</code> is cut again from the copy of its sketch&rsquo;s plane along
+the copy of its direction (re-derived, or an overlay where it crosses a bend),
+and the copy of a feature the sheet keeps as a <code>change</code> overlay (an ordinary
+fillet or chamfer, also on its own in the pattern) is kept as one too, the
+original&rsquo;s change moved by the transform. Each
+copy&rsquo;s domains and curves carry the pattern&rsquo;s identity, numbered per copy
+(slots offset by 100000 for each). Copies of features on several bodies, or on
+a body that is not a valid sheet, are made as for ordinary features (the
+material they changed, without re-deriving the sheet). A rigid Move or Align transforms the domains, and
+Component from Bodies changes their owner atomically. Occurrence placements do
+not change component-local domains. Generic body copies and split pieces without
+a sheet adapter report invalid sheet semantics. A failed operation blocks only
+its intended sheet targets; suppression, rollback and Undo remove that failure
+when it no longer applies. An automatic participant set is a dependency even
+when empty. Assembly-scoped cuts track target BodyUid ownership and exclusions.</p>
+<p>Paste New copies the sheet rules and their parameter-expression dependency
+closure, including rules outside the component subtree. The copied rules are
+independent by default and precede their consumers. Feature, sketch, body and
+panel provenance references are remapped. Save/reopen recomputes definitions or
+restores matching geometry and sheet deltas together; old designs without sheet
+features retain ordinary-solid behaviour. Rules, Face and the folded operations
+below are native model features. Production Unfold/Refold, Flat Pattern, sheet
+Cut and DXF follow <a href="../../../docs/sheet-metal.md">the sheet-metal contract</a>
+.</p>
+<h3 data-hextra-search-id="import-and-export--ipt-import">Import and export &gt; .ipt import<span class="hx:absolute hx:-mt-20" id="import-and-export--ipt-import"></span>
+    <a href="#import-and-export--ipt-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>{&quot;cmd&quot;: &quot;import_ipt&quot;, &quot;path&quot;: &quot;part.ipt&quot;, …}</code> (C++ <code>Document::command</code>,
+or <code>Document::import_ipt(path, json)</code> for the report alone) imports an
+<code>.ipt</code> part file (mitcad#60; <code>core/ffi/src/ipt_import.rs</code>, the reader is
+<a href="../../ipt/README.md">core/ipt</a>
+):</p>
+<ul>
+<li><strong>With its history</strong> (the default when the file&rsquo;s definitions segment
+has features or parameters; stages 2 and 3): the part&rsquo;s parameters with
+their expressions, its sketches, work planes and features, decoded into
+the import&rsquo;s dump IR (<code>mitcad_ipt::design</code>) and replayed by the same
+importer as the <code>.f3d</code> import (<a href="#f3d-import-with-the-timeline">.f3d import with the
+timeline</a>
+): each feature is checked
+against the state of the ASM history stored in the B-rep record that its
+operation made, and comes in as the bodies of that state where it
+cannot be replayed (<code>fallback</code>); the final bodies are compared with the
+stored ones. The report adds <code>history</code> (true), <code>parameters</code> (the
+definitions segment&rsquo;s parameter records: <code>records</code>, <code>model</code>, <code>user</code>,
+<code>outside</code> (not the part&rsquo;s: annotations, reference dimensions, features'
+own tables), <code>internal</code> (<code>RDxVar&lt;n&gt;</code>), <code>unread</code>), <code>expressions</code>
+(<code>translated</code>, <code>agree</code>: evaluated to the stored value, <code>differ</code>,
+<code>not_translated</code>, <code>computed</code> (parameters whose value the model computes,
+not their expression: the stored value comes in), each <code>name: why</code>),
+<code>features</code> (items with a history
+state), <code>features_with_states</code> (of them, those whose state the history
+has), <code>counts</code> (items per outcome), <code>design</code> (the importer&rsquo;s report:
+<code>items</code>, <code>parameters</code>, <code>history</code>, <code>bodies</code>, <code>warnings</code>, as for
+<code>import_f3d</code>), <code>design_text</code> (its text), <code>replayed</code> (false when the
+hang watchdog gave up on the replay outside its items, so that the stored
+bodies came in without the timeline; mitcad#507) and <code>seconds</code> {<code>read</code>,
+<code>import</code>}; <code>imported</code> lists the document&rsquo;s bodies after the replay
+(<code>feature</code> is the feature that made the body, <code>feature_name</code> its name
+for a person, mitcad#1741). Sheet-metal faces,
+flanges on one edge and cuts through the sheet replay as <code>sheet_rules</code>
+(named <code>Sheet rules &lt;style&gt;</code>, before the first face), <code>sheet_face</code>,
+<code>sheet_flange</code> and <code>sheet_cut</code> (mitcad#211; the <code>.f3d</code> import&rsquo;s base and
+edge flanges likewise, its open and flat hems as <code>sheet_flange</code>s of 180
+degrees, mitcad#1364, its rolled hems as flanges past 180 degrees with no
+wall and its teardrop, rope and double hems as flanges with that <code>hem</code>
+form, mitcad#1378; <code>core/import/docs/f3d-sheet-metal.md</code>, <em>Sheet metal</em>).
+Sketches and work planes come in shown or hidden as the file&rsquo;s browser
+shows them (mitcad#2649; the light bulb is a flag of each record,
+<code>mitcad_ipt::design::SHOWN</code>): a light bulb is kept where it differs
+from MitCad&rsquo;s default (a used sketch shown, an unused one hidden, a
+work plane hidden), and the design&rsquo;s report counts them in its
+<code>light_bulbs</code> (<code>light bulbs: …</code> in its text). <code>hidden_by_file</code> counts
+items with a known, off light bulb that came in hidden.
+<code>hidden_by_default</code> counts items hidden with no light bulb read from
+the file. An <code>.iam</code> import&rsquo;s components copy the part&rsquo;s light bulbs.</li>
+</ul>
+<h2 data-hextra-search-id="lofted-flange">Lofted Flange<span class="hx:absolute hx:-mt-20" id="lofted-flange"></span>
+    <a href="#lofted-flange" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A sheet-metal transition made directly as sheet between two sketch
+profiles (ducts, hoods, hoppers), with <code>add_feature</code> and <code>edit_feature</code>,
+ordinary parameters, preview, Undo and persistence. Its rules are a
+<code>sheet_rules</code> uid or the rules&rsquo; definition inline, as a Face&rsquo;s. The
+geometry and its conventions are in
+<a href="../../../docs/sheet-metal.md#lofted-flange-mitcad2512">docs/sheet-metal.md</a>
+.</p>
+<h2 data-hextra-search-id="bend-tables-and-unfold-equations">Bend tables and unfold equations<span class="hx:absolute hx:-mt-20" id="bend-tables-and-unfold-equations"></span>
+    <a href="#bend-tables-and-unfold-equations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Two more allowance methods of <code>sheet_rules</code> (and of a fold&rsquo;s own
+<code>allowance</code> on <code>sheet_flange</code>, <code>sheet_bend</code> and <code>sheet_fold</code>), beside
+those of <a href="#allowance-methods">Sheet process profiles</a>
+. Each gives a fold
+its flat length <code>A</code> at the fold&rsquo;s own angle; the fold engine takes the
+effective K-factor <code>(A / |angle| - r) / t</code> from it, as for every method,
+so the Flat Pattern, its DXF, <code>export_bend_table</code> (its <code>k_factor</code> and
+<code>allowance_mm</code> columns) and a drawing&rsquo;s flat pattern view follow the
+chosen method. The <code>sheet_bodies</code> query names it in <code>allowance</code>
+(<code>bend_table</code>, <code>equation</code>; <code>k_factor</code> is null), and the browser&rsquo;s rules
+row says &ldquo;bend table&rdquo; or &ldquo;unfold equation&rdquo;.</p>
+<h2 data-hextra-search-id="contour-roll">Contour Roll<span class="hx:absolute hx:-mt-20" id="contour-roll"></span>
+    <a href="#contour-roll" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A rolled sheet made by turning an open profile about an axis (Sheet
+Parts › Create › Contour Roll): a cylinder or cone segment, a ring with a
+flared or flanged edge. A new sheet body <code>&lt;feature&gt;.b0</code> of the rules
+<code>rules</code> (a <code>sheet_rules</code> feature, or its definition inline as for
+<code>sheet_face</code>, made in the same undo step).</p>
+<h2 data-hextra-search-id="panelizes-sheet-parts">Panelize&rsquo;s Sheet Parts<span class="hx:absolute hx:-mt-20" id="panelizes-sheet-parts"></span>
+    <a href="#panelizes-sheet-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Its sheet rules.</strong> When the Panelize is added or edited with
+<code>sheet_parts</code>, the document adds a <code>sheet_rules</code> feature right before
+it, in its component and the same undo step (defaults of new rules:
+bend radius 1 mm, K-factor 0.44, round reliefs 1 × 2 mm), and writes its
+uid into the Panelize&rsquo;s <code>rules</code>. The rules&rsquo; <code>thickness</code> is the
+Panelize&rsquo;s own thickness parameter, so a change of either is a change of
+both (an edit of the Panelize puts it back when the rules were given
+another). Their <code>process</code> is left out, so the material decides it
+(wood and plastics a laser-cut sheet, metal metal; &ldquo;Sheet process
+profiles&rdquo;): the panels&rsquo; own material (which they take from the body)
+first, then the rules&rsquo; component&rsquo;s (<code>Document::sheet_process_of_rules</code>). An edit that leaves <code>rules</code> out keeps the rules it had; an
+edit to <code>sheet_parts</code> false removes them, unless another feature uses
+them. Code: <code>core/model/src/document/panelize.rs</code>
+(<code>sync_panel_rules</code>). Deleting the Panelize (<code>delete_feature</code>) deletes
+its rules too, unless a feature that stays uses them, in the same undo
+step; the reply&rsquo;s <code>deleted</code> lists them (mitcad#3471,
+<code>DocState::panel_rules_going</code>). The Sheet Rules panel opened on them
+shows Process <strong>From Material</strong> (rules without a <code>process</code>), and OK
+without a change sends them back without one.</li>
+</ul>
+<h3 data-hextra-search-id="sheet-metal-command-ui-and-flat-pattern-dxf--a-face-with-rules-of-its-own">Sheet-metal command UI and Flat Pattern DXF &gt; A Face with rules of its own<span class="hx:absolute hx:-mt-20" id="sheet-metal-command-ui-and-flat-pattern-dxf--a-face-with-rules-of-its-own"></span>
+    <a href="#sheet-metal-command-ui-and-flat-pattern-dxf--a-face-with-rules-of-its-own" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>In <code>add_feature</code> and its <code>preview</code>, a <code>sheet_face</code> whose <code>rules</code> is a rules
+definition (<code>type</code> <code>sheet_rules</code> may be left out) adds a <code>sheet_rules</code>
+feature just before the Face and the Face using it: one undo step named after
+the Face (<code>Add SheetFace1</code>), one recompute, the Face&rsquo;s <code>uid</code> and <code>name</code> and
+the new <code>rules</code> uid in the answer. The preview evaluates both on a copy and
+reports the Face. A saved Face always refers to its rules by uid; <code>edit_feature</code>
+takes no inline rules (editing the rules is editing their feature, which every
+Face using them follows).</p>
+<h2 data-hextra-search-id="contour-flange-convert-to-sheet-metal-and-perforate">Contour Flange, Convert to Sheet Metal and Perforate<span class="hx:absolute hx:-mt-20" id="contour-flange-convert-to-sheet-metal-and-perforate"></span>
+    <a href="#contour-flange-convert-to-sheet-metal-and-perforate" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Three sheet features of mitcad#461, with <code>add_feature</code> and <code>edit_feature</code>,
+ordinary parameters, preview, Undo and persistence. Contour Flange and
+Convert to Sheet Metal take their rules as a Face does: a <code>sheet_rules</code>
+uid, or the rules&rsquo; definition inline (a <code>sheet_rules</code> feature is added just
+before them in the same undo step). The geometry and its conventions are in
+<a href="../../../docs/sheet-metal.md#implementation-notes-mitcad461">docs/sheet-metal.md</a>
+.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

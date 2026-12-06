@@ -1,0 +1,65 @@
+[
+  {
+    "brief": false,
+    "command": "set_measurement_kind",
+    "path": "Measurement objects",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes what a measurement shows of its picks. Its reference: model_reference {\"command\": \"set_measurement_kind\"}.",
+      "examples": [
+        {
+          "cmd": "set_measurement_kind",
+          "kind": "offset",
+          "name": "Distance1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_measurement_kind"
+        },
+        "kind": {
+          "description": "What it shows; a dimension stays a dimension, a note a note",
+          "enum": [
+            "distance",
+            "angle",
+            "offset",
+            "axis_distance",
+            "center_distance",
+            "radius",
+            "diameter",
+            "note",
+            "datum",
+            "frame",
+            "hole_callout",
+            "material",
+            "process_note"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The annotation (measurement) by its name (Distance1)",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "name",
+        "kind"
+      ],
+      "title": "set_measurement_kind",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Measurement objects",
+    "sections": [],
+    "text": "Measurement objects\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_measurement_kind` | `name`, `kind` | undo step `Kind of Distance1` unless nothing changes |\n\n## Measurement objects\n\nThe kinds (`kind`) and the picks they take:\n\n- **Kept.** `add_measurement` measures the picks first and refuses those\n  that are not there (`the measurement's picks: …`) and a kind they do not\n  have (`the picks have no offset; they have distance, angle`). Without a\n  `kind` it takes the first the picks have of: a circle's `diameter` (an\n  arc's `radius`); of two picks `offset`, then `axis_distance`, then\n  `center_distance`, then `distance` (each when longer than 1e-6 mm), then\n  `angle` (two picks that touch), else `distance`. One pick without a\n  circle has nothing to keep. Names are the measurements' own (an\n  analysis or a body may have the same). `set_measurement_kind` refuses a\n  kind the picks do not have now.\n\n## Annotations\n\nDimensions and leader notes kept in the design (mitcad#702,\n`core/model/src/document/annotations.rs`, `api/annotations.rs`,\n`iso286.rs`), grown from the [measurement objects](#measurement-objects):\nevery measurement object is an annotation and the measurement commands are\nshort forms of these. ISO 129 style and millimetres. An annotation is a\ndimension (`kind` one of the measurement kinds) or a leader note (`kind`\n`note`); it has the measurement's `name`, `color`, `visible` and picks, and:\n\n- **Checked.** A note points at one pick, which gives it a point (a body\n  picked without `at` gives none), and needs a text; it has no format or\n  tolerance, a dimension no `text`; a note stays a note and a dimension a\n  dimension. A fit code is a length's (`a fit code is a length's\n  tolerance`); codes not covered are refused with the reason. Several are\n  edited without a new name or picks. Other picks or another kind draw\n  the dimension afresh (its places back to the defaults; between an angle\n  and a length its tolerance dropped too, here and in\n  `set_measurement_kind`); picks whose kind is gone take their first (as\n  `add_measurement`'s default). Another first pick drops a `plane` direction\n  and a note's `at` (kept in the old pick's coordinates) unless given anew;\n  a note edited so must still give a point, as when added.\n",
+    "truncated": false
+  }
+]
