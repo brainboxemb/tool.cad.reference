@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Find Repeated Parts: a base feature's copies of one body become occurrences of one component. Result: components (component, name, feature, body, occurrences, copies each), kept. Its reference: model_reference {\"command\": \"find_repeated_parts\"}.",
+  "examples": [
+    {
+      "cmd": "find_repeated_parts",
+      "feature": "F1"
+    },
+    {
+      "cmd": "find_repeated_parts",
+      "feature": "F1",
+      "tolerance": 0.05
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "find_repeated_parts"
+    },
+    "feature": {
+      "description": "The base feature",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "tolerance": {
+      "description": "How far copies may differ, mm; default the design's join tolerance, else 0.01 mm",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "feature"
+  ],
+  "title": "find_repeated_parts",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

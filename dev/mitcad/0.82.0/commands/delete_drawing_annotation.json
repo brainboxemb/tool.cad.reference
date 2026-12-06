@@ -1,0 +1,63 @@
+[
+  {
+    "brief": false,
+    "command": "delete_drawing_annotation",
+    "path": "Annotations on drawing views",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes annotations (one, or several at once). Its reference: model_reference {\"command\": \"delete_drawing_annotation\"}.",
+      "examples": [
+        {
+          "annotation": 3,
+          "cmd": "delete_drawing_annotation",
+          "drawing": "D1"
+        },
+        {
+          "annotations": [
+            3,
+            4
+          ],
+          "cmd": "delete_drawing_annotation",
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "annotation": {
+          "description": "One annotation by its id",
+          "type": "integer"
+        },
+        "annotations": {
+          "description": "Instead of annotation: several by their ids",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "cmd": {
+          "const": "delete_drawing_annotation"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "delete_drawing_annotation",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Annotations on drawing views",
+    "sections": [],
+    "text": "Annotations on drawing views\n\n| Command | Fields | Result |\n|---|---|---|\n| `delete_drawing_annotation` | `drawing`, `annotation` or `annotations` | `deleted`; undo step `Delete annotation 3 of Drawing1` |\n\n## Lines and arcs that follow their snaps, and Hatch\n\n**Hatch.** `\"type\": \"hatch\"` with a `view`, `at` (a sheet point inside\nthe area), `angle` (45 (default) or 135 degrees) and `spacing` (paper mm,\n0.5 to 20; default 2.5, section hatching's plain one): the area of the\nview around `at` that its visible edges (lines, arcs and circles as they\nare, polylines as lines, B-splines as themselves) and its own lines and\narcs as drawn close, found with the sketches' region finder\n(`mitcad_model::sketch::regions`): the area the point lies in, its holes\nleft out. The point is kept in the view's coordinates and the area found\nagain on every draw, so it follows the design. Drawn by\n`hatching::draw` on the hatch pen in its group (`sketch`, `A<id>`), so it\nis in the sheet and in every export and print as section hatching is\n(DXF and DWG on the `HATCH` layer). Where no area closes around the\npoint it is `broken: true` with \"no closed area lies around its point: …\"\nand listed beside the view. `edit_drawing_annotation` takes `angle`,\n`spacing`, `at` and `move`; `delete_drawing_annotation` deletes it.\nRefused: on the sheet (\"a hatch is drawn in a view\"), `points`, a pen, a\ntext or a height, a spacing out of range, `angle` or `spacing` on\nanything else.\n\n## Drawing defaults, sketches, patterns and turned views\n\n**Lines, arcs and texts outside the model.** `add_drawing_annotation`\ntakes `\"type\": \"line\"` (`points`: its two ends), `\"arc\"` (`points`: its\ncentre, its start and its end, counter-clockwise from the start; an end\nthe way the start lies makes a whole circle) and `\"text\"` with a `view`\n(`at`, `text`, `height`), each with `pen` (`thin` (default), `thick`,\n`extra_thick` (0.7 mm, ISO 128's extra wide line, mitcad#1402), `hidden`,\n`chain`; not a text's) and, instead of a view, a `sheet` (0):\npoints are sheet millimetres. On the sheet they are kept in sheet\nmillimetres (a text on the sheet is a text note); in a view in its\ncoordinates (model millimetres in the view's plane), so that they move,\nscale and turn with the view; they pick nothing of the model and follow\nnothing else. Their ids are the drawing's annotation ids:\n`edit_drawing_annotation` takes `points` (as when added), `pen`, `text`,\n`height`, `at` (a text's place) and `move` (a drag on the sheet), undo\nsteps `Add line 4 to Drawing1`, `Move arc 5 of Drawing1`, `Edit text 6\nof Drawing1`; `delete_drawing_annotation` deletes them, and a view's\ndeletion takes its own along. The `drawing` query lists them among the\nsheet's `annotations` in their file form (`type`, `id`, `from` and `to`;\n`center`, `radius`, `start`, `end` in radians; `text`, `at`, `height`;\n`pen`) with `view` (null on the sheet), `label` (a text's lines joined by\n` / `, else `line` or `arc`) and `box`; a view lists their ids under\n`sketch`. Group: `sketch` (`A<id>`). Files: a sheet's and a view's\n`sketch`, left out when empty. Refused: other annotations' fields on\nthem, a line of no length, an arc of no size or turning backwards, a\ntext without its text or place, a pen for a text, `points` or `pen` for\nother annotations, a text in a sheet's `sketch` in a file.\n",
+    "truncated": false
+  }
+]

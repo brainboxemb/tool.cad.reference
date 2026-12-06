@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a material to the design (or, with library, to that library). Result: id (with library also library, version, path, warnings). Its reference: model_reference {\"command\": \"create_material\"}.",
+  "examples": [
+    {
+      "class": "wood",
+      "cmd": "create_material",
+      "density": 0.65,
+      "name": "Walnut"
+    },
+    {
+      "cmd": "create_material",
+      "dataset": "aluminum/6061/t6"
+    }
+  ],
+  "properties": {
+    "appearance": {
+      "description": "Its default appearance's id (null: none)",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "appearances": {
+      "description": "Every appearance it offers, in order, in the place of its list",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "based_on": {
+      "description": "create_material only: the material whose fields it starts from: an id of the design's (or a built-in one), or a library's item {\"library\": \"base\" | \"user\" | \"project\", \"id\"} (Duplicate)",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "library": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "library",
+            "id"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "class": {
+      "description": "Its class",
+      "enum": [
+        "metal",
+        "plastic",
+        "fdm_plastic",
+        "resin",
+        "wood",
+        "other"
+      ],
+      "type": "string"
+    },
+    "cmd": {
+      "const": "create_material"
+    },
+    "dataset": {
+      "description": "create_material only: the bundled material dataset's entry it starts from (aluminum/6061/t6)",
+      "type": "string"
+    },
+    "density": {
+      "description": "Density, g/cm³",
+      "type": "number"
+    },
+    "filament": {
+      "description": "Print Filament values by key in the key map's JSON form (model_reference {\"query\": \"print_keys\"}); in edit_material a key's null removes it",
+      "type": "object"
+    },
+    "id": {
+      "description": "create: its id (the next free custom<n> when left out); edit: the material changed (needed: the API refuses an edit without it)",
+      "type": "string"
+    },
+    "library": {
+      "description": "user or project: the command works on that library's item instead of the design's material (base is read-only)",
+      "enum": [
+        "user",
+        "project"
+      ],
+      "type": "string"
+    },
+    "name": {
+      "description": "Its name (Material <n> when left out on create)",
+      "type": "string"
+    },
+    "origin": {
+      "description": "The library item it was copied from, {library, id, version, declined} (null: none)",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "project": {
+      "description": "The project's folder, when the design is in one (the project library's place)",
+      "type": "string"
+    },
+    "properties": {
+      "additionalProperties": false,
+      "description": "Mechanical and thermal properties given (a null takes one away; model_reference {\"section\": \"Material properties\"})",
+      "properties": {
+        "max_service_temperature": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "poissons_ratio": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "stress_strain_curve": {
+          "description": "[strain, true stress in MPa] points from the yield point on; null or [] takes it away",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "tensile_strength": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "thermal_conductivity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "thermal_expansion": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "yield_strength": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "youngs_modulus": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "reference": {
+      "description": "Where its values came from (null takes it away)",
+      "properties": {
+        "grade": {
+          "type": "string"
+        },
+        "material": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "sheet_process": {
+      "description": "The sheet process its sheet parts default to (mitcad#1939); null: its class's",
+      "enum": [
+        "metal",
+        "board",
+        "laser_sheet",
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "slicer": {
+      "description": "A slicer's own keys by slicer id ({\"<slicer>\": {\"<key>\": value}}); a key's null removes it",
+      "type": "object"
+    },
+    "variant": {
+      "additionalProperties": false,
+      "description": "One variant set (made when missing; a filament key's null removed) or removed (remove: true), after variants",
+      "properties": {
+        "filament": {
+          "type": "object"
+        },
+        "nozzle": {
+          "type": "number"
+        },
+        "printer": {
+          "type": "string"
+        },
+        "remove": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "printer"
+      ],
+      "type": "object"
+    },
+    "variants": {
+      "description": "Every variant (values for one printer and nozzle), in the place of those it has",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "filament": {
+            "type": "object"
+          },
+          "nozzle": {
+            "type": "number"
+          },
+          "printer": {
+            "type": "string"
+          },
+          "slicer": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "printer"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "version": {
+      "description": "The library version it was copied at (null: none)",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "create_material",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

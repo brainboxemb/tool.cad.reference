@@ -1,0 +1,242 @@
+[
+  {
+    "id": "sketch.constraint.curvature",
+    "input": {
+      "$defs": {
+        "CurveId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "edge"
+                  ]
+                },
+                {
+                  "required": [
+                    "vertex"
+                  ]
+                },
+                {
+                  "required": [
+                    "sketch",
+                    "curve"
+                  ]
+                },
+                {
+                  "required": [
+                    "sketch",
+                    "point"
+                  ]
+                },
+                {
+                  "required": [
+                    "axis"
+                  ]
+                }
+              ],
+              "properties": {
+                "axis": {
+                  "enum": [
+                    "X",
+                    "Y",
+                    "Z"
+                  ],
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "curve": {
+                  "type": "string"
+                },
+                "edge": {
+                  "$ref": "#/$defs/Point3"
+                },
+                "point": {
+                  "type": "string"
+                },
+                "sketch": {
+                  "$ref": "#/$defs/SketchKey"
+                },
+                "vertex": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "type": "object"
+            }
+          ],
+          "description": "A curve's id in the sketch, such as `c3`, or a model edge or another sketch's curve projected into the sketch first."
+        },
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        },
+        "SketchKey": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "A sketch's feature id (a whole number, 0 or more) or its name."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Make two curves meet with curvature continuity (G2): they must share an end point.",
+      "properties": {
+        "a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CurveId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The first curve's id."
+        },
+        "b": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CurveId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The second curve's id."
+        },
+        "if_redundant": {
+          "default": null,
+          "description": "`refuse` (any case) refuses the constraint when the others already determine it. Anything\nelse keeps it, shown dimmed as redundant. Read only then.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ],
+      "title": "CurvatureParams",
+      "type": "object"
+    },
+    "label": "Curvature",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What the curvature constraint returns.",
+      "properties": {
+        "constraint": {
+          "description": "The new constraint's id.",
+          "type": "string"
+        },
+        "created": {
+          "description": "What the command added to its sketch, `{points, curves, constraints, dimensions}` (lists\nof ids): the session adds it to the reply of a sketch command, so the handler leaves it out."
+        },
+        "determined_by": {
+          "description": "The constraints that already determine it, as \"id (Name)\" (present only when redundant).",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "redundant": {
+          "description": "`true` when the other constraints already determine it (present only then).",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "constraint",
+        "sketch"
+      ],
+      "title": "ConstraintAdded",
+      "type": "object"
+    },
+    "params": "a, b: two curves sharing an end point (curvature continuous, G2)"
+  }
+]

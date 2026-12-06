@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>components – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Components and occurrences &gt; Component commands and queries
+Native reference text Components and occurrences &gt; Component commands and queries
+Query Fields Result components active; components (the root first): uid, name, created_by, link (path), library (a library part’s record, or null), features, bodies, occurrences (count), policy (Design policy ); occurrences: the tree from the root, each uid, name, path, component, transform (rows, in the parent, at the marker), world (4x4 into the design; inside a flexible occurrence where it is for that one), grounded, visible, children; a flexible occurrence also flexible and joint_values (Flexible subassemblies ) Options of inserted components" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.82.0/queries/components.html" itemprop="url" />
+
+<meta property="og:title" content="components">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Components and occurrences &gt; Component commands and queries
+Native reference text
+    Components and occurrences &gt; Component commands and queries
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					components
+					
+					active; components (the root first): uid, name, created_by, link (path), library (a library part&rsquo;s record, or null), features, bodies, occurrences (count), policy (Design policy
+); occurrences: the tree from the root, each uid, name, path, component, transform (rows, in the parent, at the marker), world (4x4 into the design; inside a flexible occurrence where it is for that one), grounded, visible, children; a flexible occurrence also flexible and joint_values (Flexible subassemblies
+)
+			
+	
+
+Options of inserted components
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.82.0/queries/components.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="components">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Components and occurrences &gt; Component commands and queries
+Native reference text Components and occurrences &gt; Component commands and queries
+Query Fields Result components active; components (the root first): uid, name, created_by, link (path), library (a library part’s record, or null), features, bodies, occurrences (count), policy (Design policy ); occurrences: the tree from the root, each uid, name, path, component, transform (rows, in the parent, at the marker), world (4x4 into the design; inside a flexible occurrence where it is for that one), grounded, visible, children; a flexible occurrence also flexible and joint_values (Flexible subassemblies ) Options of inserted components">
+	<meta itemprop="wordCount" content="12950">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="components">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Components and occurrences &gt; Component commands and queries
+Native reference text Components and occurrences &gt; Component commands and queries
+Query Fields Result components active; components (the root first): uid, name, created_by, link (path), library (a library part’s record, or null), features, bodies, occurrences (count), policy (Design policy ); occurrences: the tree from the root, each uid, name, path, component, transform (rows, in the parent, at the marker), world (4x4 into the design; inside a flexible occurrence where it is for that one), grounded, visible, children; a flexible occurrence also flexible and joint_values (Flexible subassemblies ) Options of inserted components">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.82.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.82.0/" aria-current="true">0.82.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-queries" aria-current="true"><span>queries</span><small>237</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.82.0/">0.82.0</a></nav>
+  <h1>components</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.82.0/queries/components.json">Native JSON</a>
+</p>
+<p>Components and occurrences &gt; Component commands and queries</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Components and occurrences &gt; Component commands and queries</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>components</code></td>
+					<td></td>
+					<td><code>active</code>; <code>components</code> (the root first): <code>uid</code>, <code>name</code>, <code>created_by</code>, <code>link</code> (path), <code>library</code> (a library part&rsquo;s record, or null), <code>features</code>, <code>bodies</code>, <code>occurrences</code> (count), <code>policy</code> (<a href="commands-2.md#design-policy">Design policy</a>
+); <code>occurrences</code>: the tree from the root, each <code>uid</code>, <code>name</code>, <code>path</code>, <code>component</code>, <code>transform</code> (rows, in the parent, at the marker), <code>world</code> (4x4 into the design; inside a flexible occurrence where it is for that one), <code>grounded</code>, <code>visible</code>, <code>children</code>; a flexible occurrence also <code>flexible</code> and <code>joint_values</code> (<a href="#flexible-subassemblies-mitcad1793">Flexible subassemblies</a>
+)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Options of inserted components</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>components</code></td>
+					<td>(mitcad#2691)</td>
+					<td>a component with options whose source keeps values per occurrence: <code>per_occurrence</code> ({parameter: text}); one with variants: <code>variants</code> (<code>name</code>, the Browser entry&rsquo;s; <code>components</code>, the family in the design&rsquo;s order)</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="commands--visibility-and-display--transparent-bodies-and-occurrences">Commands &gt; Visibility and display &gt; Transparent bodies and occurrences<span class="hx:absolute hx:-mt-20" id="commands--visibility-and-display--transparent-bodies-and-occurrences"></span>
+    <a href="#commands--visibility-and-display--transparent-bodies-and-occurrences" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><ul>
+<li>The <code>bodies</code> query lists <code>&quot;transparent&quot;: true</code> for a body set so, the
+<code>components</code> query&rsquo;s occurrences <code>&quot;transparent&quot;: true</code> for an
+occurrence set so, and the <code>instances</code> query <code>&quot;transparent&quot;: true</code> for
+a placed body that is transparent itself or lies in a transparent
+occurrence (left out otherwise). The design file keeps
+<code>&quot;transparent&quot;: true</code> on the body and on the occurrence (left out when
+false). A copy of an occurrence (Paste) starts opaque, as it starts
+shown; Paste New copies the transparency of the occurrences inside it.
+The design comparison lists a change as <code>transparent</code> or <code>opaque</code>.</li>
+</ul>
+<h2 data-hextra-search-id="queries">Queries<span class="hx:absolute hx:-mt-20" id="queries"></span>
+    <a href="#queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>document</code></td>
+					<td></td>
+					<td><code>features</code>, <code>marker</code>, <code>bodies</code> (count), <code>undo</code>, <code>redo</code> (labels or null), <code>undo_depth</code>, <code>units</code> {<code>length</code>, <code>angle</code>}, <code>warnings</code> (what loading the file changed, such as renamed parameters), <code>revision</code>, <code>modified</code> (not the state last marked saved), <code>display</code> {<code>origin</code>, <code>isolated</code>}; with components <code>components</code>, <code>occurrences</code> (counts), <code>active_component</code></td>
+			</tr>
+			<tr>
+					<td><code>timeline</code></td>
+					<td></td>
+					<td><code>marker</code>, <code>groups</code> (when any: <code>name</code>, <code>features</code> in timeline order) and <code>features</code>: <code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code> (<code>ok</code>, <code>warning</code>, <code>error</code>, <code>suppressed</code>, <code>rolled_back</code>, <code>pending</code> before the first recompute), <code>error</code> (only the error of a failed feature, mitcad#1040; null otherwise), <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code> for an import note alone, or null), <code>acknowledged</code> (true for a warning the user acknowledged, left out otherwise; see <a href="#acknowledged-warnings-mitcad1935">Acknowledged warnings</a>
+) and <code>notices</code> (when any: the error, the warnings and the import note with their levels; see <a href="#notices">Notices</a>
+), <code>import</code> (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see <a href="#the-imports-outcomes-on-the-timeline">The import&rsquo;s outcomes on the timeline</a>
+), <code>component</code> (when not the root), <code>made_component</code> (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see <a href="#features-that-follow-an-operation-change-mitcad2185">Features that follow an operation change</a>
+), for a sketch before the marker <code>dof</code> (0 when fully constrained) and <code>project_again</code> (how many of its linked projections <a href="#project-again">Project Again</a>
+ repairs; left out when none), for a sketch or construction feature <code>visible</code> and <code>visible_set</code> (its light bulb was set), for a feature that uses sketches <code>sketches</code> (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each, mitcad#177)</td>
+			</tr>
+			<tr>
+					<td><code>feature</code></td>
+					<td><code>uid</code></td>
+					<td><code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code>, <code>error</code> (only a failure), <code>level</code>, <code>notices</code> (when any), <code>visible</code>, <code>visible_set</code>, <code>warnings</code> (when any; also as notices), <code>import</code> (the import note, when any), <code>missing_profiles</code> (when any: the <code>profiles</code> references of its definition that no region of their sketch shares a curve with any more, <code>{&quot;sketch&quot;, &quot;region&quot;}</code>; an edit panel leaves them out, mitcad#1264), <code>def</code> (parameters by name)</td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td></td>
+					<td><code>name</code>, <code>expression</code>, <code>unit</code> (<code>&quot;&quot;</code> for unitless), <code>value</code> (mm or rad), <code>text</code> (the value in its unit, <code>&quot;12.5 mm&quot;</code>), <code>number_text</code> (the same without the unit, <code>&quot;12.5&quot;</code>; a text parameter&rsquo;s text), <code>shown_expression</code> (the expression as the parameters table shows it: the number alone when the expression is one literal in the parameter&rsquo;s own unit, <code>&quot;10&quot;</code> for <code>10 mm</code> in a millimeter parameter, else the expression as written; mitcad#2672), <code>comment</code>, <code>kind</code> (<code>user</code>, <code>model</code>, <code>reference</code>: a driven dimension&rsquo;s, read-only), <code>owner</code> (the feature of a model or reference parameter), <code>dependencies</code> (names its expression and its limits use), <code>favorite</code> and <code>published</code>, <code>type</code>, and when set <code>published_own</code>, <code>type_set</code>, the form fields, <code>overridden</code> (<a href="#typed-parameters-and-parameter-forms-mitcad2691">Parameter forms</a>
+), <code>group</code> (a user parameter&rsquo;s group, only when it is in one; <a href="#parameter-groups-mitcad2180">Parameter groups</a>
+); for a user parameter something uses <code>used_by</code> (what keeps <code>delete_parameter</code> from deleting it, in words: features, bindings, CAM setups and operations, <code>the rule &lt;name&gt;</code>, <code>the configurations</code>, and the parameters whose expressions use it, a feature&rsquo;s as <code>d1 of the feature Extrude1</code>; mitcad#2202); with limits also <code>limits</code>, <code>unclamped</code>, <code>unclamped_text</code>, <code>unclamped_number_text</code> (without the unit), <code>limited</code>, <code>limit_message</code>, <code>limit_references</code>, and <code>intrinsic</code> for a feature&rsquo;s own limits (<a href="commands-2.md#parameter-limits">Parameter limits</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>parameter_groups</code></td>
+					<td></td>
+					<td><code>groups</code>: every group of user parameters, a parent before its subgroups, in the order they were made: <code>path</code>, <code>name</code> (its own), <code>parent</code> (<code>&quot;&quot;</code> at the top), <code>parameters</code> (the names in it, not in its subgroups), its form fields (<a href="#parameter-groups-mitcad2180">Parameter groups</a>
+); <code>order</code>: the top level&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>form</code></td>
+					<td></td>
+					<td>the design&rsquo;s form: <code>fields</code>, <code>sections</code>, <code>rows</code>, <code>row</code>, <code>problems</code> (<a href="#typed-parameters-and-parameter-forms-mitcad2691">Parameter forms</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>evaluate</code></td>
+					<td><code>expression</code>, <code>kind</code>: <code>length</code> (default), <code>angle</code> or <code>unitless</code>; <code>parameter</code> (optional, <a href="commands-2.md#parameter-limits">Parameter limits</a>
+)</td>
+					<td><code>value</code> (mm or rad), <code>text</code> (in the document&rsquo;s unit, <code>&quot;40 mm&quot;</code>), <code>references</code> (parameter names used), <code>expression</code> (with decimal points: <code>&quot;d1 * 1,5&quot;</code> gives <code>&quot;d1 * 1.5&quot;</code>); with <code>parameter</code> also <code>limited</code>, <code>limited_value</code>, <code>limited_text</code></td>
+			</tr>
+			<tr>
+					<td><code>appearances</code></td>
+					<td></td>
+					<td>the library&rsquo;s and the document&rsquo;s appearances with their parameters (<a href="#appearances">Appearances</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>appearance_image</code></td>
+					<td><code>id</code>, <code>map</code> (<code>base_color</code> default, <code>normal</code>, <code>roughness</code>, <code>metalness</code>, <code>occlusion</code>)</td>
+					<td>an embedded image of an appearance&rsquo;s texture set: <code>data</code> (base64), <code>format</code>, <code>sha256</code> (<a href="#textures">Textures</a>
+, <a href="#texture-map-sets">Texture map sets</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>render_settings</code></td>
+					<td></td>
+					<td>the document&rsquo;s render settings, every section and field (<a href="#render-settings">Render settings</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>bodies</code></td>
+					<td><code>properties</code>, <code>volumes</code>, <code>versions</code>, <code>bbox</code>, <code>bbox_known</code></td>
+					<td><code>uid</code>, <code>name</code>, <code>component</code> (when not the root&rsquo;s), <code>visible</code>, <code>material</code>, <code>appearance</code>, <code>face_appearances</code> (<a href="#appearances-of-faces">Appearances of faces</a>
+) (when set), <code>mesh</code>: true for a mesh body (<a href="#mesh-bodies-in-surface-operations">Mesh bodies in surface operations</a>
+); with <code>&quot;properties&quot;: true</code> also <code>kind</code> (<code>solid</code>, <code>sheet</code>: faces or open shells, <code>mesh</code>, <code>empty</code>), <code>volume</code>, <code>area</code>, <code>center</code>, <code>bbox</code> {<code>min</code>, <code>max</code>} (in the component&rsquo;s coordinates), <code>faces</code>, <code>edges</code> (counts); with <code>&quot;volumes&quot;: true</code> only <code>volume</code> (cheaper); with <code>&quot;versions&quot;: true</code> also <code>version</code>, the shape&rsquo;s version as 32 hexadecimal digits, which changes whenever the body&rsquo;s shape does (mitcad#689: MCP&rsquo;s command results list the bodies a command changed); with <code>&quot;bbox&quot;: true</code> also <code>bbox</code> without the other properties (mitcad#714: the boxes in MCP&rsquo;s <code>changes</code>), measured beside each other, except for the bodies <code>bbox_known</code> names ({uid: version}) at their current versions (mitcad#2021: MCP&rsquo;s snapshot after a command measures only the bodies it added or changed)</td>
+			</tr>
+			<tr>
+					<td><code>profiles</code></td>
+					<td><code>hashes</code>, <code>sketch</code> (optional, mitcad#1269: a sketch&rsquo;s uid or name, as <a href="#feature-names-are-not-unique-mitcad1107">Feature names are not unique</a>
+ reads it; only that sketch&rsquo;s regions; a name or uid no sketch has is refused), <code>measures</code> (optional, mitcad#1587: each region&rsquo;s <code>area</code> and <code>center</code>; MCP asks for them), <code>point</code> (optional, <code>[u, v]</code> in sketch coordinates, mitcad#1587: only the region that holds it)</td>
+					<td><code>sketch</code>, <code>sketch_name</code>, <code>region</code>, <code>consumed</code> (an extrude uses it), <code>face_bounded</code>: true when an implicit supporting-face boundary participates; <code>outline</code> (mitcad#2194: whether the region is in its sketch&rsquo;s outline set, false for a hole&rsquo;s disc; left out for a face-bounded region and for a sketch whose closed curves cross) and <code>curves_cross</code> (true on every region of a sketch whose closed curves cross, see <a href="#the-outline-set-mitcad2194">The outline set</a>
+); with <code>&quot;hashes&quot;: true</code> also <code>hash</code> (16 hex digits of the region&rsquo;s geometry and sketch frame: the same while the profile&rsquo;s face would be the same); with <code>&quot;measures&quot;: true</code> also <code>area</code> (mm², the outer loop less the holes, from sampled loops) and <code>center</code> (its centre of area, <code>[u, v]</code>)</td>
+			</tr>
+			<tr>
+					<td><code>faces</code></td>
+					<td><code>body</code>; <code>geometry</code>, filters <code>surface</code>, <code>min_area</code>, <code>max_area</code>, <code>normal</code>, <code>normal_tolerance</code>, and <code>offset</code>, <code>limit</code> (<a href="#faces-and-edges-with-geometry">Faces and edges with geometry</a>
+)</td>
+					<td>per face: <code>names</code>, <code>surface</code> (<code>plane</code>, <code>cylinder</code>, …), <code>area</code>; with <code>&quot;geometry&quot;: true</code> also its surface&rsquo;s geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>faces</code> (each also with <code>index</code>)</td>
+			</tr>
+			<tr>
+					<td><code>edges</code></td>
+					<td><code>body</code>; <code>geometry</code>, filters <code>curve</code>, <code>min_length</code>, <code>max_length</code>, <code>radius</code>, <code>between</code>, and <code>offset</code>, <code>limit</code> (<a href="#faces-and-edges-with-geometry">Faces and edges with geometry</a>
+)</td>
+					<td>per edge: <code>name</code>, <code>curve</code> (<code>line</code>, <code>circle</code>, …), <code>length</code>; with <code>&quot;geometry&quot;: true</code> also its curve&rsquo;s geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>edges</code> (each also with <code>index</code>)</td>
+			</tr>
+			<tr>
+					<td><code>dependents</code></td>
+					<td><code>uid</code></td>
+					<td><code>dependents</code>: <code>uid</code>, <code>name</code> of the features that refer to it, directly or through others, in timeline order (what <code>delete_feature</code> with <code>dependents</code> deletes too); a cut-scope exclusion is no reference, so a cut that only excludes the feature&rsquo;s component or body is not listed (mitcad#1236)</td>
+			</tr>
+			<tr>
+					<td><code>can_reorder</code></td>
+					<td><code>uid</code>, <code>index</code></td>
+					<td><code>ok</code>, and <code>error</code> (the reason <code>reorder_feature</code> would give) when not</td>
+			</tr>
+			<tr>
+					<td><code>sketch</code></td>
+					<td><code>uid</code></td>
+					<td>see <a href="#sketch-commands">Sketch commands</a>
+</td>
+			</tr>
+			<tr>
+					<td><code>threads</code></td>
+					<td><code>cosmetic</code> (optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and measuring its face cost a design with modelled threads 0.3-0.6 s each time the window showed it, mitcad#878)</td>
+					<td>threads on the bodies (thread features and tapped holes): <code>feature</code>, <code>name</code>, <code>body</code>, <code>face</code>, <code>standard</code>, <code>designation</code>, <code>class</code>, <code>right_handed</code>, <code>modeled</code>, <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch</code>, a multi-start thread&rsquo;s <code>starts</code> and <code>lead</code> (mitcad#893), a tapped hole&rsquo;s thread along part of its wall its <code>depth</code> (mm from the hole&rsquo;s start: its offset and length, as the hole&rsquo;s callout gives it; the drawing sheet&rsquo;s hole callouts write it, mitcad#3310), and from the face <code>internal</code>, <code>radius</code>, <code>start</code>, <code>end</code> (points on the axis where the thread begins and ends; a cosmetic thread&rsquo;s end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class&rsquo;s diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move <code>start</code> and <code>end</code> to where their cones meet the crest (mitcad#433, mitcad#628). A tapped hole&rsquo;s modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread&rsquo;s faces made from it are on the body (mitcad#436, mitcad#628); a result stored before mitcad#628 keeps only the walls left without any piece, and a part&rsquo;s wall in it is measured at the marker. A tapped hole&rsquo;s cosmetic thread is listed on every copy of its wall too, a mirror&rsquo;s or a pattern&rsquo;s (<code>F7:inst1(F3:hole0.wall)</code>, copies of copies and mirrored bodies too): under the hole&rsquo;s <code>feature</code> with the copy&rsquo;s <code>body</code> and <code>face</code>, its size, class, hand and part as the hole&rsquo;s, measured on the copy&rsquo;s wall from the copy&rsquo;s start (mitcad#2501); a modelled one&rsquo;s copies are in the geometry and are not listed. A cosmetic thread feature is listed on the copies of its faces the same way (<code>F6:inst1(F4:side(c1))</code>, mitcad#2537): under the thread&rsquo;s <code>feature</code> with the copy&rsquo;s <code>body</code> and <code>face</code>, its size, class, hand, part and end chamfers as the thread&rsquo;s, measured on the copy from the copy&rsquo;s own end, for the copies of a mirror or pattern whose features include the thread (or a mirror or pattern that does), or of a mirror or pattern of bodies or faces after the thread; a copy made without the thread (its feature mirrored alone, the body mirrored before the thread) is listed under no thread. A copy that a thread feature threads itself (a hole&rsquo;s wall&rsquo;s too) is listed under that feature only. Copies are listed in the order of their names</td>
+			</tr>
+			<tr>
+					<td><code>thread_sizes</code></td>
+					<td><code>standard</code> (<code>iso_metric</code>, <code>unified</code>, <code>whitworth</code>, <code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>, <code>iso_taper</code> or <code>custom</code>; all when left out)</td>
+					<td><code>standards</code>, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes <code>G 1/4</code>), NPT, tyre valve, forming screw and trapezoidal threads (<code>Tr8x1.5</code>, the preferred pitch first), ISO 7-1, and last <code>custom</code> (mitcad#893: <code>&quot;custom&quot;: true</code>, no sizes and no classes; its size is given): <code>standard</code>, <code>title</code> (the thread type&rsquo;s name), <code>default</code> (true for ISO metric), <code>sizes</code> (smallest first: <code>size</code> as the table names it, <code>10</code>, <code>1/4</code>, <code>#10</code>; <code>major_diameter</code> mm; <code>designations</code>, the coarse pitch or UNC first, each one <code>thread</code> and <code>hole</code> accept), <code>classes_external</code>, <code>classes_internal</code>, <code>default_class_external</code> (6g, 2A, Medium, Standard, 7e), <code>default_class_internal</code> (6H, 2B, Medium, Standard, 7H); a taper pipe thread&rsquo;s size also <code>tap_drill</code> (mm: the minor diameter of the internal thread its effective length into it, NPT&rsquo;s L2 and ISO 7-1&rsquo;s gauge length, mitcad#733)</td>
+			</tr>
+			<tr>
+					<td><code>thread_chamfer</code></td>
+					<td><code>designation</code>, <code>standard</code> (<code>iso_metric</code> when left out), <code>internal</code> (false when left out); for <code>custom</code> (mitcad#893) <code>major</code> and <code>pitch</code> instead of <code>designation</code></td>
+					<td>the size&rsquo;s default end chamfer (<a href="#thread">thread</a>
+, mitcad#304): <code>diameter</code> (mm, from the size table), <code>angle</code> (45, degrees to the axis)</td>
+			</tr>
+			<tr>
+					<td><code>named_views</code></td>
+					<td></td>
+					<td>in the order added: <code>name</code>, <code>eye</code>, <code>target</code>, <code>up</code>, <code>perspective</code> (when true), <code>orthographic_faces</code> (when true), <code>height</code></td>
+			</tr>
+			<tr>
+					<td><code>recompute_times</code></td>
+					<td></td>
+					<td>the features the last recompute evaluated (cache hits left out), in timeline order: <code>uid</code>, <code>name</code>, <code>type</code>, <code>ms</code> (wall time of its evaluation); and <code>ms</code>, their sum</td>
+			</tr>
+			<tr>
+					<td><code>changes_since_saved</code></td>
+					<td></td>
+					<td><code>known</code> (the state last marked saved is on the undo or redo stack, or is this one), <code>steps</code>: oldest first, the labels of the undo steps made since (<code>Change d3</code>), or <code>Undo &lt;label&gt;</code> for those undone since, leaving out those that changed only the display state; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo)</td>
+			</tr>
+			<tr>
+					<td><code>report</code></td>
+					<td></td>
+					<td><code>timeline</code> and <code>bodies</code> with properties; with components also <code>components</code> and <code>instances</code> (with properties)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="queries--analysis-queries">Queries &gt; Analysis queries<span class="hx:absolute hx:-mt-20" id="queries--analysis-queries"></span>
+    <a href="#queries--analysis-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>datums</code></td>
+					<td><code>origin</code> (also the origin datums)</td>
+					<td>per datum: <code>uid</code>, <code>name</code>, <code>type</code> and its geometry; <code>display_size</code> where set; a construction plane&rsquo;s or axis&rsquo;s <code>drawn</code> (where the application draws it: <code>rect</code> or <code>segment</code>, <code>source</code>, <code>size</code>; <a href="#display-size-of-construction-planes-and-axes-mitcad1748">Display size of construction planes and axes</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>datum</code></td>
+					<td><code>uid</code> (<code>F3</code> or <code>xy</code>)</td>
+					<td><code>type</code> <code>plane</code>: <code>origin</code>, <code>normal</code>, <code>x_axis</code>, <code>y_axis</code>; <code>axis</code>: <code>origin</code>, <code>direction</code>; <code>point</code>: <code>point</code>; <code>display_size</code> and <code>drawn</code> as <code>datums</code> gives them</td>
+			</tr>
+			<tr>
+					<td><code>properties</code></td>
+					<td><code>bodies</code> (default all), <code>components</code> (<a href="#physical-properties-extent-mitcad1095">Physical Properties&rsquo; extent</a>
+), <code>density</code>, <code>densities</code> {uid: g/cm³}</td>
+					<td><code>bodies</code>, one entry per placement of a body (<a href="#physical-properties-extent-mitcad1095">placed bodies</a>
+): <code>uid</code>, <code>name</code>, <code>occurrence</code> (a body of a component), <code>material</code>, <code>density</code>, <code>no_material</code>: true when no material is set for it anywhere (the built-in default gives <code>material</code>, <code>density</code> and <code>mass</code>; mitcad#1816), <code>component</code>, <code>component_name</code> and <code>component_bodies</code> (the body&rsquo;s component, its name and its own body count; not for the root&rsquo;s bodies), <code>path</code> (the occurrence path by uids, <code>O1/O4</code>; not for the root&rsquo;s bodies), <code>part</code> (a placed part&rsquo;s body: its definition with the values and the body&rsquo;s index as text, the same for equal parts), <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code> (design coordinates), <code>inertia</code> (3 × 3, at the centre of mass, along the design&rsquo;s axes), <code>principal_moments</code>, <code>principal_axes</code>, <code>bbox</code> {<code>min</code>, <code>max</code>, <code>size</code>} along the design&rsquo;s axes, <code>faces</code>, <code>edges</code>, <code>vertices</code>; <code>total</code>: <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code>, <code>inertia</code>, <code>bbox</code>, <code>faces</code>, <code>edges</code>, <code>vertices</code>; with <code>components</code> also <code>components</code>: <code>uid</code>, <code>name</code>, <code>occurrence</code></td>
+			</tr>
+			<tr>
+					<td><code>measure</code></td>
+					<td><code>a</code>, <code>b</code> (optional) selections</td>
+					<td><code>a</code>, <code>b</code>: <code>kind</code> and <code>volume</code>, <code>area</code>, <code>length</code>, <code>point</code>, <code>circle</code> {<code>center</code>, <code>axis</code>, <code>radius</code>, <code>sweep</code>}, <code>axis</code> {<code>origin</code>, <code>direction</code>} (<em>Measure with axes</em>), <code>plane</code> {<code>origin</code>, <code>normal</code>} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with <code>b</code> also <code>between</code>: <code>main</code> (<code>&quot;offset&quot;</code> or <code>&quot;distance&quot;</code>), <code>main_points</code> (the main dimension&rsquo;s two endpoints), <code>distance</code> (the finite shapes&rsquo; minimum), <code>on_a</code>, <code>on_b</code>, <code>inside</code>, <code>angle</code> (null unless both have a normal, a direction or an axis), <code>offset</code> (only for two parallel planes, <em>Measure in the design</em>), <code>axis_distance</code>, <code>axis_points</code>, <code>center_distance</code> (<em>Measure with axes</em>)</td>
+			</tr>
+			<tr>
+					<td><code>interference</code></td>
+					<td><code>bodies</code> (default all; each a body uid, every placement of the body, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code>, the body where that occurrence path places it, by ids or names; <a href="#interference-where-the-design-places-the-bodies-mitcad2685">mitcad#2685</a>
+), or <code>name</code> (a kept interference check: its bodies, all when it has none; <a href="#interference-checks-kept-in-the-document-mitcad2664">mitcad#2664</a>
+), <code>min_volume</code> (mm³, default 1e-6)</td>
+					<td><code>bodies</code> (count of the placements checked), <code>pairs</code>: <code>a</code>, <code>b</code> (body uids), <code>names</code>, <code>volume</code>, and where a component places either body <code>occurrences</code> (the two paths by ids, <code>&quot;&quot;</code> for a root body) and <code>occurrence_names</code> (the same by names); <code>warning</code> (text for an agent) when no <code>bodies</code> were given and the design&rsquo;s bodies make more than 1000 pairs (<a href="#long-analyses-bounded-mitcad2577">Long analyses bounded</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>section</code></td>
+					<td><code>plane</code>, <code>bodies</code> (default all), <code>world</code> (default false)</td>
+					<td><code>plane</code>, per body <code>edges</code>, <code>faces</code>, <code>length</code>, <code>area</code>, <code>clip</code>, and the totals with <code>cut</code>, <code>kept</code> and <code>removed</code> (<a href="#section-analysis-past-every-body-mitcad824">Section Analysis past every body</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>compare_step</code></td>
+					<td><code>file</code>, <code>bodies</code>, <code>step_body</code> (name or index), <code>samples</code>, <code>fuzzy</code>, <code>max_deviation</code>, <code>max_relative</code>, <code>booleans_above</code> (mm, default 0: the volume booleans are left out when every point was sampled and none lies farther than this from the other side; of nearly coincident bodies they are slow, mitcad#2373)</td>
+					<td><code>step_bodies</code>, <code>volume</code>, <code>step_volume</code>, <code>volume_only_mitcad</code>, <code>volume_only_step</code>, <code>relative_difference</code>, <code>max_deviation</code>, <code>mitcad_to_step</code> and <code>step_to_mitcad</code> {<code>max</code>, <code>rms</code>, <code>at</code>, <code>samples</code>} (exact distances of points sampled on one side&rsquo;s faces from the other side&rsquo;s faces, edges and vertices; each face&rsquo;s projection is set up once for all the points, so that lofted faces of hundreds of spans take seconds, not minutes, mitcad#2595), <code>bounds_difference</code>; with limits <code>pass</code> and <code>exceeded</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="queries--physical-properties-extent">Queries &gt; Physical Properties&rsquo; extent<span class="hx:absolute hx:-mt-20" id="queries--physical-properties-extent"></span>
+    <a href="#queries--physical-properties-extent" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The <code>properties</code> query places the bodies as the design places them and
+also gives each body&rsquo;s overall size and its topology, and their totals
+(<code>physical_extent.rs</code>):</p>
+<ul>
+<li>
+<p><strong>Placed bodies</strong> (mitcad#1110): a body counts once per occurrence that
+places it, as the <a href="#center-of-mass">Center of Mass</a>
+ query counts it.
+<code>bodies</code> has one entry per placement, in the document&rsquo;s order of the
+bodies and the assembly&rsquo;s order of the occurrences; the entry of a
+body of a component has <code>occurrence</code>, the path&rsquo;s name (<code>Arm:2</code>,
+<code>Frame:1/Arm:2</code>), and the root&rsquo;s bodies have none. Each entry&rsquo;s
+<code>center_of_mass</code>, <code>inertia</code> and <code>principal_axes</code> are in the design&rsquo;s
+coordinates, moved and turned by its occurrence (mass, volume, area and
+the principal moments do not change with a rigid placement), and its
+<code>material</code> and <code>density</code> are what the body has on that occurrence
+path: its own material, else the nearest component default up the
+path, else the root&rsquo;s, else none (<code>no_material</code>, no mass, mitcad#1817).
+Each body&rsquo;s properties are computed
+once per density. A body asked for in <code>bodies</code> and also in a component
+of <code>components</code> counts once per occurrence. The total adds every entry,
+so a component placed twice counts twice; over every body (neither
+<code>bodies</code> nor <code>components</code>, every body of a material) its <code>mass</code>,
+<code>volume</code> and <code>center_of_mass</code>
+are the <code>center_of_mass</code> query&rsquo;s. A body that no occurrence places (a
+component placed nowhere) has one entry, in its own coordinates; the
+<code>center_of_mass</code> query leaves it out.</p>
+</li>
+<li>
+<p><code>components</code>: components whose bodies count, those of their
+sub-components included, besides <code>bodies</code>. An entry is a component&rsquo;s
+uid or name (<code>&quot;C2&quot;</code>, <code>&quot;Arm&quot;</code>: every placement of it counts), or
+<code>{&quot;component&quot;: …, &quot;occurrence&quot;: …}</code> with either or both: <code>occurrence</code>
+(a path from the root by uids, <code>&quot;O1/O4&quot;</code>, or by names, <code>&quot;Arm:1/Pin:2&quot;</code>)
+takes the component only as placed there, the way the app&rsquo;s selection
+of a component in the view or the browser names it. The root component
+is the whole design. The answer then lists <code>components</code> (<code>uid</code>, <code>name</code>,
+and <code>occurrence</code>, the path&rsquo;s name, when one was given), which Physical
+Properties&rsquo; window names in its title. An unknown component or
+occurrence, or an occurrence that places another component, is an
+error. With neither <code>bodies</code> nor <code>components</code>, every body counts, with
+all its placements.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="components-and-occurrences--component-commands-and-queries">Components and occurrences &gt; Component commands and queries<span class="hx:absolute hx:-mt-20" id="components-and-occurrences--component-commands-and-queries"></span>
+    <a href="#components-and-occurrences--component-commands-and-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>create_component</code></td>
+					<td><code>name</code> (optional), <code>transform</code> (optional), <code>activate</code> (default true), <code>policy</code> (optional: a preset name or settings, <a href="commands-2.md#design-policy">Design policy</a>
+)</td>
+					<td><code>component</code>, <code>occurrence</code>, <code>name</code>; <code>placed_in</code>, <code>instead_of</code>, <code>placement_warning</code> when it went beside an active component that takes no components (<a href="commands-2.md#design-policy">Design policy</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>components_from_bodies</code></td>
+					<td><code>bodies</code></td>
+					<td><code>components</code>: <code>feature</code>, <code>component</code>, <code>name</code></td>
+			</tr>
+			<tr>
+					<td><code>activate_component</code></td>
+					<td><code>component</code> (uid or name; <code>C0</code> the root), <code>opening</code> (default false: one undo step; true: as the document opens, mitcad#426, with no undo step and no new revision, so the document stays as modified as it was and nothing is recomputed; the application activates again the component a design read from a file stores as active, mitcad#1678, which checks it can still be active, and the root of an import)</td>
+					<td><code>component</code>; with <code>opening</code> also <code>previous</code>, the component that was active</td>
+			</tr>
+			<tr>
+					<td><code>rename_component</code></td>
+					<td><code>component</code>, <code>name</code> (unique)</td>
+					<td><code>renamed_body</code>: <code>uid</code>, <code>name</code> of the body renamed with it, or null</td>
+			</tr>
+			<tr>
+					<td><code>ground_occurrence</code></td>
+					<td><code>occurrence</code>, <code>grounded</code> (default true)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>set_occurrence_flexible</code></td>
+					<td><code>occurrence</code>, <code>flexible</code> (default true)</td>
+					<td><code>flexible</code>; its component&rsquo;s joints move in its parent for it alone, and its free parts are placed there by the parent&rsquo;s joints alone (<a href="#flexible-subassemblies-mitcad1793">Flexible subassemblies</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>set_occurrence_visible</code></td>
+					<td><code>occurrence</code>, <code>visible</code>, or <code>expression</code> (a condition; <a href="commands-2.md#bindings-values-from-expressions">Bindings</a>
+)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>set_occurrence_transform</code></td>
+					<td><code>occurrence</code>, <code>transform</code>, <code>capture</code> (default false)</td>
+					<td><code>feature</code>: the capture, or null</td>
+			</tr>
+			<tr>
+					<td><code>copy_occurrence</code></td>
+					<td><code>occurrence</code>, <code>transform</code> (optional)</td>
+					<td><code>occurrence</code>, <code>name</code></td>
+			</tr>
+			<tr>
+					<td><code>paste_new</code></td>
+					<td><code>occurrence</code>, <code>transform</code> (optional)</td>
+					<td><code>component</code>, <code>occurrence</code>, <code>name</code></td>
+			</tr>
+			<tr>
+					<td><code>delete_occurrence</code></td>
+					<td><code>occurrence</code></td>
+					<td><code>deleted</code>: features; <code>notices</code> for the cut-scope exclusions it dropped. What a joint that goes with it placed stays where it is (mitcad#1811), a move of it on the timeline taken into account</td>
+			</tr>
+			<tr>
+					<td><code>insert_component</code></td>
+					<td><code>path</code> or <code>library</code> (<a href="commands-2.md#library-parts">Component libraries</a>
+), <code>link</code> (default true), <code>transform</code>, <code>name</code>, <code>base</code> (directory of relative paths), <code>mount</code> (placed by a mount frame instead of <code>transform</code>, <a href="commands-2.md#mount-frames">Mount frames</a>
+), <code>parameters</code> (linked with options, <a href="commands-2.md#options-of-inserted-components">Options of inserted components</a>
+), <code>config</code> (with <code>path</code>, linked: a row of the design&rsquo;s configuration table, alone or with <code>parameters</code>; an unknown row is refused with the rows; not with <code>library</code>, whose row is <code>library.config</code>), <code>copy_into_project</code> (default false: a linked file outside the project copied into it first, <a href="#linked-designs-from-outside-the-project-mitcad1719">Linked designs from outside the project</a>
+)</td>
+					<td><code>component</code>, <code>occurrence</code>, <code>name</code>, <code>bodies</code> (the new component&rsquo;s), <code>frames</code> (its mount frames: <code>name</code>, <code>kind</code>, <code>joint</code>, <code>pitch</code>, <code>cells</code>, <code>footprint</code>, <code>feature</code> (the joint origin), <code>occurrence</code>), <code>joint</code> and <code>joint_name</code> (a mount placement&rsquo;s, else null), <code>mount</code> (what the placement did, as <code>mount_preview</code> answers); with <code>parameters</code> also <code>moves</code> and <code>refused</code>; with <code>copy_into_project</code> also <code>copied</code></td>
+			</tr>
+			<tr>
+					<td><code>update_links</code></td>
+					<td><code>base</code> (optional)</td>
+					<td><code>messages</code></td>
+			</tr>
+			<tr>
+					<td><code>reparent_occurrence</code></td>
+					<td><code>occurrence</code> (path from the root), <code>parent</code> (path; empty: the root), <code>with</code> (more paths of the same parent that go along, mitcad#1847)</td>
+					<td>see <a href="commands-2.md#moving-an-occurrence-to-another-parent">Moving an occurrence to another parent</a>
+</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>Design file (version 2 and later), when there are components:
+<code>root_component</code> (the root&rsquo;s name when renamed), <code>components</code> (<code>uid</code>,
+<code>name</code>, <code>created_by</code>, <code>link</code>), <code>occurrences</code> (<code>uid</code>, <code>component</code>,
+<code>parent</code>, <code>number</code>, <code>transform</code> rows unless the identity, <code>grounded</code>,
+<code>&quot;visible&quot;: false</code>), <code>active_component</code>, and a feature&rsquo;s <code>component</code>
+when it is not the root. Files without them load with every feature in
+the root component.</li>
+</ul>
+<h3 data-hextra-search-id="joints--flexible-subassemblies">Joints &gt; Flexible subassemblies<span class="hx:absolute hx:-mt-20" id="joints--flexible-subassemblies"></span>
+    <a href="#joints--flexible-subassemblies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Where the occurrences inside it are.</strong> Each placement inside a
+flexible occurrence is kept for that occurrence alone, in its
+component&rsquo;s coordinates; the occurrence&rsquo;s own placement (what the other
+occurrences show) stays. The instances (<code>instances</code> query, display,
+exports), path placements (<code>joint_frame</code>, joint origins, contact sets'
+bodies) and the <code>components</code> query&rsquo;s <code>transform</code> and <code>world</code> use them;
+its tree entry of a flexible occurrence has <code>flexible</code> and
+<code>joint_values</code> (per joint uid, the motions&rsquo; values for it).</li>
+</ul>
+<h3 data-hextra-search-id="import-and-export--step-assemblies-as-components">Import and export &gt; STEP assemblies as components<span class="hx:absolute hx:-mt-20" id="import-and-export--step-assemblies-as-components"></span>
+    <a href="#import-and-export--step-assemblies-as-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A STEP file whose product structure places parts (two placed parts or
+more in all) comes in through <code>import_file</code> as components unless
+<code>&quot;structure&quot;: &quot;base&quot;</code> (code: <code>core/model/src/exchange/assembly_import.rs</code>,
+the reader <code>geometry/io</code> <code>read_step_structured</code>, the kernel&rsquo;s
+<code>read_file_structure</code>):</p>
+<ul>
+<li>The result: <code>uid</code> and <code>name</code> of the first part&rsquo;s base feature,
+<code>bodies</code> (every part&rsquo;s, once), <code>&quot;structure&quot;: &quot;components&quot;</code>,
+<code>components</code> (in the order they were made: <code>uid</code>, <code>name</code>,
+<code>occurrences</code> (uids), <code>feature</code> (the base feature, null for an
+assembly), <code>bodies</code> (count)), <code>occurrences</code> (the count placed), and
+<code>warnings</code> when something was left out. A file without such a
+structure, and <code>&quot;structure&quot;: &quot;base&quot;</code>, give the result of one base
+feature, without <code>structure</code>.</li>
+</ul>
+<h3 data-hextra-search-id="import-and-export--f3d-import-with-the-timeline">Import and export &gt; .f3d import with the timeline<span class="hx:absolute hx:-mt-20" id="import-and-export--f3d-import-with-the-timeline"></span>
+    <a href="#import-and-export--f3d-import-with-the-timeline" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The result: <code>file</code>, <code>design</code>, <code>items</code> (timeline items), <code>counts</code> (items
+per outcome: <code>parametric</code>, <code>partial</code>, <code>fallback</code>, <code>skipped</code>) and
+<code>report</code>: per design <code>parameters</code> (imported, as values, renamed,
+skipped, mismatched), <code>items</code> (<code>index</code>, <code>name</code>, <code>type</code>, <code>outcome</code>,
+<code>features</code>, <code>verified</code>, <code>note</code> (the agents&rsquo; text, with the sketch&rsquo;s ids)
+and <code>note_message</code> (the same in plain words, which the import report
+shows; mitcad#1741), <code>component</code> when not the root,
+<code>geometric_deviation</code>: the largest distance in mm beyond 0.001 mm at
+which a lookup of its decoded inputs took the replay&rsquo;s geometry for the
+file&rsquo;s, when one did; <code>exact_retry</code> when it was tried again on the
+file&rsquo;s stored state before it: <code>state</code>, <code>bodies</code> (<code>keep</code> or <code>replace</code>),
+the replayed bodies <code>kept</code> and <code>replaced</code> and whether it <code>matched</code>
+there, mitcad#283), <code>retry_question</code> (<code>item</code>, <code>answer</code>: where the
+import asked about those bodies, and the answer), <code>geometric_tolerance</code>
+(the option used),
+<code>history</code> (<code>states</code>, <code>built</code>, <code>matched</code>, <code>reached_end</code>), <code>bodies</code> (each
+of the file&rsquo;s stored solids with <code>file_volume</code>, the replayed body it
+matched, <code>volume_difference</code>, <code>max_deviation</code>, <code>relative_difference</code>;
+the last is missing when the boolean differences did not finish in
+time, were left out because every sample lay within 0.01 mm, or gave
+more than the deviations allow; <code>file_faces</code> and <code>mitcad_faces</code>, the
+faces of both, mitcad#1175),
+<code>extra_bodies</code>, <code>warnings</code> (among them one that names the final bodies
+that are not those stored in the file: a stored body the replay has none
+for, a volume more than 1e-6 relative or a number of faces other than
+the file&rsquo;s, a replayed body the file does not store, mitcad#1175),
+<code>components</code> (<code>components</code> made,
+<code>occurrences</code> placed, <code>external</code> occurrences of other documents placed
+as occurrences of empty components, <code>linked</code> those of them filled from their
+documents&rsquo; files, <code>placed_inside</code> the captured positions inside them
+that placed copied occurrences, <code>items</code> per component), <code>joints</code>
+(<code>joints</code> that came in as joints, their <code>fixed_sides</code> and
+<code>inserted_sides</code> (on components of other documents), joints
+<code>kept_as_built</code>, <code>as_built</code> joints, joint <code>origins</code>, <code>grounded</code>
+occurrences, captured <code>positions</code>, <code>skipped</code> items, <code>ungrounded</code>: unground
+items, mitcad#2706), <code>references</code> (the
+documents the design refers to, below), <code>appearances</code> (below), <code>stopped</code>
+when the import was stopped, <code>low_memory</code> when it ran low on memory, and
+<code>upright</code> for a design modelled with another up direction (below).</p>
+<h4 data-hextra-search-id="import-and-export--f3d-import-with-the-timeline--components-of-other-documents">Import and export &gt; .f3d import with the timeline &gt; Components of other documents<span class="hx:absolute hx:-mt-20" id="import-and-export--f3d-import-with-the-timeline--components-of-other-documents"></span>
+    <a href="#import-and-export--f3d-import-with-the-timeline--components-of-other-documents" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>report.designs[0].references</code>: per document <code>document</code> (its URN),
+<code>name</code> (the package description&rsquo;s or the reference folder&rsquo;s, else
+the file&rsquo;s name without <code> vN</code>), <code>version</code>, <code>file</code>, <code>found</code> (<code>chosen</code>,
+<code>reference folder</code>, <code>package</code>, <code>by its GUID</code>), <code>status</code> (<code>linked</code>, <code>missing</code>, <code>skipped</code>, <code>failed</code>),
+<code>note</code>, <code>components</code> (MitCad&rsquo;s), <code>occurrences</code>, <code>items</code> (its own
+import&rsquo;s items by outcome) and <code>references</code> (its own); and of its own
+import (mitcad#2449) <code>fallbacks</code> (each item that fell back to the file&rsquo;s
+bodies, <code>name: why</code>), <code>light_bulbs</code> (as the design&rsquo;s), <code>joints</code> (as the
+design&rsquo;s, when it has any) and <code>seconds</code> (how long its import took; left
+out where the import had already imported the document for another
+reference, which the copies share); and <code>stored_bodies</code> and
+<code>matching_bodies</code> (mitcad#2966: the solids its file stores and those its
+import&rsquo;s bodies match by volume within 0.1 %; left out when 0, and in
+its line of the text <code>; x of its y stored solids match by volume</code>). A
+package&rsquo;s top design stores no solids of its own: the Import Report&rsquo;s
+volume line then sums these over its linked documents, each document
+once (<code>x of the y solids stored in its linked documents match by volume</code>), and a design without any stored solid says so instead of
+<code>0 of the file's 0</code>. A warning names
+the documents not imported; their components stay empty, as before.
+<code>references.json</code>:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;…&#34;</span>, <span style="color:#f92672">&#34;format_version&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;design&#34;</span>: {<span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Assembly&#34;</span>, <span style="color:#f92672">&#34;versionId&#34;</span>: <span style="color:#e6db74">&#34;urn:…?version=1&#34;</span>, <span style="color:#f92672">&#34;version&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;children&#34;</span>: [{<span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Part&#34;</span>, <span style="color:#f92672">&#34;versionId&#34;</span>: <span style="color:#e6db74">&#34;urn:…?version=2&#34;</span>, <span style="color:#f92672">&#34;version&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;file&#34;</span>: <span style="color:#e6db74">&#34;Part v2.f3d&#34;</span>, <span style="color:#f92672">&#34;children&#34;</span>: []}]},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;files&#34;</span>: [<span style="color:#e6db74">&#34;Part v2.f3d&#34;</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="import-and-export--freecad-import-fcstd">Import and export &gt; FreeCAD import (.FCStd)<span class="hx:absolute hx:-mt-20" id="import-and-export--freecad-import-fcstd"></span>
+    <a href="#import-and-export--freecad-import-fcstd" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The result: <code>file</code>, <code>design</code> (the document&rsquo;s label), <code>items</code> (objects),
+<code>bodies</code>, <code>counts</code> (objects per outcome: <code>body</code>, <code>component</code>,
+<code>occurrence</code>, <code>parametric</code>, <code>partial</code>, <code>fallback</code>, <code>included</code>,
+<code>skipped</code>) and <code>report</code>:</p>
+<ul>
+<li><code>components</code>, <code>occurrences</code>, <code>files</code> and <code>missing_files</code> (linked
+documents), <code>stale</code>, <code>warnings</code>;</li>
+</ul>
+<h3 data-hextra-search-id="import-and-export--iam-import">Import and export &gt; .iam import<span class="hx:absolute hx:-mt-20" id="import-and-export--iam-import"></span>
+    <a href="#import-and-export--iam-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>{&quot;cmd&quot;: &quot;import_iam&quot;, &quot;path&quot;: &quot;assembly.iam&quot;, …}</code> (also <code>import_ipt</code> with
+an <code>.iam</code> file; C++ <code>Document::command</code>, or <code>Document::import_iam(path, json)</code> for the report alone) imports an <code>.iam</code> assembly (mitcad#60, stage
+4; <code>core/ffi/src/iam_import.rs</code>, the reader is
+<a href="../../ipt/README.md#assemblies">core/ipt</a>
+):</p>
+<ul>
+<li>Referenced files are taken from <code>files</code> when a file is chosen for them
+(mitcad#2658; a chosen file that is not there is warned of and the
+search goes on), else found as saved, else relative to the assembly as
+it was when saved (the saved paths of both), else by the saved path&rsquo;s
+tail under the assembly&rsquo;s folder and the folders above it, else by name
+in the assembly&rsquo;s folder tree, then in the <code>search_paths</code> folders in
+order (with their subfolders; among several files of one name the one
+that is the referenced document, in whichever folder, else the first
+folder&rsquo;s whose path ends most like the saved one). A part found by
+name is checked to be the referenced document: its own file list names
+the version id the occurrence stores (<code>identity</code>). A file not found is
+an empty component with the occurrences placed, marked with the saved
+path (<code>Document::set_component_missing_file</code>; the <code>components</code> query&rsquo;s
+<code>missing_file</code>, kept by the design file) for Locate Missing File below,
+and the report names it. A mirrored or scaled copy of a missing file
+is not marked.</li>
+</ul>
+<h3 data-hextra-search-id="import-and-export--ifc-import">Import and export &gt; IFC import<span class="hx:absolute hx:-mt-20" id="import-and-export--ifc-import"></span>
+    <a href="#import-and-export--ifc-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The command&rsquo;s result: <code>file</code>, <code>products</code>, <code>bodies</code> and <code>report</code>:
+<code>format</code> (<code>ifc</code>), <code>file</code>, <code>schema</code> (<code>IFC2X3</code>, <code>IFC4</code>, <code>IFC4X3</code>),
+<code>schema_name</code>, <code>view_definition</code>, <code>originating_system</code>, <code>project</code>,
+<code>length_unit</code>, <code>angle_unit</code>, <code>units</code> (the document&rsquo;s units when set),
+<code>products</code> (each: <code>id</code>, <code>global_id</code>, <code>kind</code>, <code>class</code>, <code>name</code>,
+<code>outcome</code>, <code>component</code>, <code>bodies</code>, <code>occurrences</code>, <code>features</code>,
+<code>parametric</code> and <code>stored</code> (item kinds), <code>volume</code>, <code>quantity</code>,
+<code>quantity_difference</code>, <code>notes</code>), <code>outcomes</code> (products per outcome),
+<code>maps</code> (each: <code>map</code>, <code>name</code>, <code>component</code>, <code>occurrences</code>, <code>bodies</code>,
+<code>volume</code>, <code>notes</code>), <code>components</code>, <code>storey_planes</code>, <code>grid_axes</code>,
+<code>appearances</code>, <code>features</code>, <code>bodies</code>, <code>quantities</code> (<code>compared</code>, <code>agree</code>,
+<code>worst</code>, <code>differ</code>), <code>total_volume</code> (mm³, each map&rsquo;s bodies counted once
+per occurrence), <code>warnings</code>, <code>low_memory</code>, <code>seconds</code>, <code>read_seconds</code>,
+<code>instances</code>, <code>left_out_instances</code>, <code>text_report</code>.</p>
+<h3 data-hextra-search-id="import-and-export--dwg-import">Import and export &gt; .dwg import<span class="hx:absolute hx:-mt-20" id="import-and-export--dwg-import"></span>
+    <a href="#import-and-export--dwg-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>
+<p><strong>Options:</strong> <code>text</code> (the report as text), <code>report_path</code>, <code>expect</code> (data
+sheet values checked: <code>length_mm</code> the side of the bodies&rsquo; box nearest
+to it, <code>chord_distance_mm</code> with <code>tube_diameter_mm</code> the nearest of the
+other sides, <code>tube_diameter_mm</code> and <code>tube_wall_mm</code> cylindrical faces of
+the outer and inner diameter, <code>mass_kg</code> the solids&rsquo; volume times
+<code>density_kg_m3</code> (2700), <code>volume_mm3</code> the solids&rsquo; volume, <code>solids</code>,
+<code>components</code>). Besides these, the checks are that every body built and
+is valid, every 3D entity was taken, a drawing with 3D entities gave
+bodies, and the bodies lie within the drawing&rsquo;s extents (when it has
+them: extents never computed are stored empty).</p>
+</li>
+<li>
+<p><strong>Report</strong> (<code>report</code>): <code>version</code>, <code>units</code>, <code>drawing_units</code>, <code>unit_mm</code>,
+<code>units_assumed</code>, <code>extents</code> (<code>$EXTMIN</code>/<code>$EXTMAX</code>, mm), <code>bounds</code> (every
+placed body&rsquo;s box), <code>entities</code> and <code>taken</code> (by type), <code>left_out</code> (<code>type</code>,
+<code>count</code>, <code>why</code>: 2D entities, wires, entities without B-rep data, &hellip;),
+<code>paper_space</code>, <code>objects</code>, <code>objects_failed</code>, <code>components</code> (<code>name</code>,
+<code>bodies</code>, <code>occurrences</code>, <code>placed</code> in all), <code>copied_inserts</code>, <code>bodies</code>,
+<code>solids</code>, <code>meshes</code>, <code>valid</code>, <code>solid_volume</code> (mm³, every placement),
+<code>cylinder_diameters</code>, <code>not_built</code>, <code>records</code> (each B-rep record&rsquo;s form:
+text, binary or binary from the data storage, and ASM version),
+<code>checks</code> (every body built and valid, the bounds within the extents,
+the <code>expect</code> values) and <code>pass</code>, <code>warnings</code>. The command&rsquo;s result:
+<code>file</code>, <code>bodies</code>, <code>components</code>, <code>report</code>.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="import-and-export--3dm-import">Import and export &gt; .3dm import<span class="hx:absolute hx:-mt-20" id="import-and-export--3dm-import"></span>
+    <a href="#import-and-export--3dm-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Report</strong> (<code>report</code>): <code>format</code> (<code>3dm</code>), <code>version</code> (the archive&rsquo;s: 50,
+60, 70, 80), <code>application</code>, <code>units</code> (the document&rsquo;s, when set),
+<code>file_units</code>, <code>unit_mm</code>, <code>units_assumed</code>, <code>tolerance</code> (the model&rsquo;s
+absolute tolerance, its units), <code>layers</code>, <code>objects</code> and <code>taken</code> (by
+kind), <code>left_out</code> (<code>type</code>, <code>count</code>, <code>why</code>, <code>design</code>), <code>components</code>
+(<code>name</code>, <code>bodies</code>, <code>occurrences</code>, <code>placed</code>, <code>component</code>),
+<code>copied_instances</code>, <code>bodies</code>, <code>solids</code>, <code>meshes</code>, <code>valid</code>,
+<code>solid_volume</code> (mm³, each body once), <code>render_mesh_fallbacks</code>,
+<code>not_built</code> (<code>source</code>, <code>error</code>, and for agents <code>object</code>: the object&rsquo;s
+index in the file; a SubD whose net makes no cage, or whose Form fails,
+is one), <code>forms</code> (each SubD&rsquo;s Form: <code>name</code>, <code>uid</code>, <code>source</code>, <code>object</code>,
+<code>component</code>, the cage&rsquo;s <code>vertices</code>, <code>faces</code>, <code>creases</code>, <code>corners</code>,
+<code>closed</code>, <code>built</code>), <code>checks</code> (every body built and valid, every solid,
+surface and mesh taken) and <code>pass</code>, <code>warnings</code>, <code>warning_details</code>,
+<code>notices</code>. The command&rsquo;s result: <code>file</code>, <code>bodies</code>, <code>components</code>,
+<code>notices</code>, <code>report</code>.</li>
+</ul>
+<h3 data-hextra-search-id="import-and-export--gltf-import">Import and export &gt; glTF import<span class="hx:absolute hx:-mt-20" id="import-and-export--gltf-import"></span>
+    <a href="#import-and-export--gltf-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Result:</strong> as a STEP assembly&rsquo;s (<code>structure</code> <code>components</code>,
+<code>components</code>, <code>occurrences</code>; the bodies outside components first in
+<code>bodies</code>), or one base feature&rsquo;s when the file has no node with
+children. <code>warnings</code> say in words what is not taken: animations,
+skins, morph targets, points and lines, compressed meshes, sparse
+accessors, images other than PNG and JPEG, images of a material
+without a base colour image, extensions the reader does not read (<code>the file's extension KHR_lights_punctual is not read</code>), scenes other than
+the default one, a textured mesh without texture coordinates or with
+ones that cannot be read (<code>a textured mesh has no texture coordinates: its texture is projected as MitCad projects textures</code>), nodes that
+scale or mirror. One undo step (<code>Import robot.glb</code>); nothing stays of a failed import. A file without
+triangles is refused (<code>robot.glb has no triangles to import: points and lines are left out: MitCad imports triangles</code>); a damaged one with
+words (<code>robot.glb: the glTF binary file is damaged</code>), its detail
+(offsets, indexes) in the log (<code>import: glTF: …</code>).</li>
+</ul>
+<h3 data-hextra-search-id="import-and-export--serp-import">Import and export &gt; .serp import<span class="hx:absolute hx:-mt-20" id="import-and-export--serp-import"></span>
+    <a href="#import-and-export--serp-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Result:</strong> as a STEP assembly&rsquo;s (<code>structure</code> <code>components</code>,
+<code>components</code>, <code>occurrences</code>; the design&rsquo;s bodies first in <code>bodies</code>)
+when the file has a placed block, else one base feature&rsquo;s; <code>warnings</code>
+as above. One undo step (<code>Import vase.serp</code>); nothing stays of a failed
+import.</li>
+</ul>
+<h3 data-hextra-search-id="import-and-export--3mf-import">Import and export &gt; 3MF import<span class="hx:absolute hx:-mt-20" id="import-and-export--3mf-import"></span>
+    <a href="#import-and-export--3mf-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Result:</strong> as a STEP assembly&rsquo;s (<code>structure</code> <code>components</code>,
+<code>components</code>, <code>occurrences</code>; the bodies outside components first in
+<code>bodies</code>) when a part is placed more than once, else one base
+feature&rsquo;s; <code>warnings</code> as above. One undo step (<code>Import plate.3mf</code>);
+nothing stays of a failed import.</li>
+</ul>
+<h2 data-hextra-search-id="joins-that-touch-only-another-components-body">Joins that touch only another component&rsquo;s body<span class="hx:absolute hx:-mt-20" id="joins-that-touch-only-another-components-body"></span>
+    <a href="#joins-that-touch-only-another-components-body" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>sketch</code> query&rsquo;s <code>frame</code> is in the sketch&rsquo;s component&rsquo;s coordinates
+(as the bodies of the component are); a client that draws a direction
+from it in the design moves it by the <code>world</code> placement of the occurrence
+it shows the sketch at (the <code>components</code> query).</p>
+<h2 data-hextra-search-id="find-repeated-parts">Find Repeated Parts<span class="hx:absolute hx:-mt-20" id="find-repeated-parts"></span>
+    <a href="#find-repeated-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>find_repeated_parts</code></td>
+					<td><code>feature</code> (a base feature&rsquo;s uid), <code>tolerance</code> (mm, optional)</td>
+					<td><code>components</code>: <code>component</code>, <code>name</code>, <code>feature</code>, <code>body</code>, <code>occurrences</code>, <code>copies</code>; <code>kept</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>A file whose parts are copies with their placements baked in (a STEP
+file without an assembly, a flat export) comes in as one base feature of
+many bodies, each its own B-rep. Find Repeated Parts
+(<code>document/repeated_parts.rs</code>) finds the bodies of a base feature that
+are copies of one another moved by a rigid motion and makes each kind
+one component placed once per copy:</p>
+<ul>
+<li>
+<p><strong>Result:</strong> <code>components</code> (per component: <code>component</code>, <code>name</code>,
+<code>feature</code> (the <code>component_from_bodies</code>), <code>body</code> (the first body),
+<code>occurrences</code> (the first body&rsquo;s own, then one per copy), <code>copies</code> (the
+bodies the occurrences after the first stand for)), <code>kept</code> (the base
+feature&rsquo;s bodies that copy none or that a later feature names),
+<code>combines</code> (the combines whose tools it moved into occurrences).</p>
+</li>
+<li>
+<p><strong>At import:</strong> <code>import_file</code> with <code>repeated_parts</code> runs it in the
+import&rsquo;s own undo step (<code>Import assembly.step</code>) with either <code>structure</code>
+(mitcad#1274): <code>base</code> (and a file without an assembly): on the one
+base feature; <code>components</code>: on each part&rsquo;s base feature, so copies the
+file holds inside one part become occurrences of a component in that
+part (the parts the assembly places more than once are shared by it
+already). Its reply adds <code>repeated_parts</code>, the result above, of all of
+them together. A failure takes the import back. The application&rsquo;s
+Import STEP dialog offers it as <strong>Find repeated parts</strong> (off by
+default, <code>app/COMMANDS.md</code>).</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="import-reports-row-statuses-and-the-verdict">Import reports: row statuses and the verdict<span class="hx:absolute hx:-mt-20" id="import-reports-row-statuses-and-the-verdict"></span>
+    <a href="#import-reports-row-statuses-and-the-verdict" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Every import command&rsquo;s result (<code>import_f3d</code>, <code>import_fcstd</code>, <code>import_ipt</code>,
+<code>import_iam</code>, <code>import_ifc</code>, <code>import_rvt</code>, <code>import_solidcraft</code>,
+<code>import_dwg</code>, <code>import_3dm</code>) says of each row of its report whether it is
+fine, and of the whole import in one line
+(<code>mitcad_import::report_status::annotate</code>, <code>core/import-base</code>):</p>
+<ul>
+<li>each row (an item of <code>items</code>, the replay&rsquo;s <code>bodies</code> against the file&rsquo;s,
+an <code>.ipt</code> part&rsquo;s <code>imported</code> and <code>skipped</code> bodies, an assembly&rsquo;s <code>files</code>,
+an IFC file&rsquo;s <code>products</code>, a SolidCraft design&rsquo;s <code>features</code> and <code>joints</code>,
+a building project&rsquo;s <code>import.levels</code>, a drawing&rsquo;s or a <code>.3dm</code> model&rsquo;s
+<code>components</code>) gets <code>row_status</code> (<code>ok</code>, <code>warning</code>, <code>error</code>) and
+<code>row_status_message</code>, what it means in plain words (&ldquo;came in fully
+parametric&rdquo;, &ldquo;came in as a fixed body: its history could not be
+replayed&rdquo;, &ldquo;matches the file&rsquo;s body (volume +0.0002 %)&rdquo;);</li>
+</ul>
+<h2 data-hextra-search-id="panelize">Panelize<span class="hx:absolute hx:-mt-20" id="panelize"></span>
+    <a href="#panelize" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><code>result</code>: <code>bodies</code> (default) or <code>components</code>. With <code>components</code> the
+document adds a <code>component_from_bodies</code> feature right after the
+Panelize for each panel, in the same undo step: each panel moves into a
+component of its own, placed where it is. An edit keeps those in step
+(new faces get one, faces gone and a change to <code>bodies</code> remove them; a
+component that has features, occurrences or drawings of its own
+refuses that: <code>Left has features, occurrences or drawings of its own; delete them first, or keep Result Components</code>). They use the panels, so
+the Panelize is deleted with its dependents.</p>
+</li>
+<li>
+<p>Materials: when the Panelize is added or edited, each panel without
+looks of its own takes the body&rsquo;s material and appearance (with
+<code>components</code> also the default material of the body&rsquo;s component, which
+its own component would not give it).</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="folders-of-a-components-occurrences">Folders of a component&rsquo;s occurrences<span class="hx:absolute hx:-mt-20" id="folders-of-a-components-occurrences"></span>
+    <a href="#folders-of-a-components-occurrences" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>The <code>components</code> query lists <code>&quot;folder&quot;</code> on an occurrence in one (left
+out otherwise).</li>
+</ul>
+<h2 data-hextra-search-id="the-order-of-occurrences-among-their-siblings">The order of occurrences among their siblings<span class="hx:absolute hx:-mt-20" id="the-order-of-occurrences-among-their-siblings"></span>
+    <a href="#the-order-of-occurrences-among-their-siblings" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A parent component&rsquo;s occurrences are kept in an order: the order the
+browser and the queries (<code>components</code>, <code>instances</code>) list them in, kept
+in the design file by the order of
+<code>occurrences</code> (a file saved before opens as it is). A new occurrence comes
+last.</p>
+<h2 data-hextra-search-id="assembly-cuts">Assembly cuts<span class="hx:absolute hx:-mt-20" id="assembly-cuts"></span>
+    <a href="#assembly-cuts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Queries:</strong> the <code>components</code> query&rsquo;s occurrence tree has, for a
+machined occurrence, <code>machined</code>: <code>{&quot;cuts&quot;: [feature uids, timeline order], &quot;bodies&quot;: [the definition bodies machined], &quot;note&quot;: &quot;Machined in this assembly; its own design stays as it is.&quot;}</code>.</li>
+</ul>
+<h2 data-hextra-search-id="linked-parts-of-a-design">Linked parts of a design<span class="hx:absolute hx:-mt-20" id="linked-parts-of-a-design"></span>
+    <a href="#linked-parts-of-a-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>parts</code> in a result: <code>{&quot;occurrences&quot;: [&quot;O1&quot;, &quot;O3/O4&quot;], &quot;bodies&quot;: [&quot;F3.b0&quot;], &quot;names&quot;: [&quot;Bracket:1&quot;, &quot;Chip:1&quot;, &quot;Body1&quot;]}</code> (names in the
+order of the parts: occurrences first, then bodies), or null for the whole
+design. The <code>components</code> query lists a linked component&rsquo;s <code>link_parts</code>
+in the same form.</p>
+<h2 data-hextra-search-id="a-whole-design-linked-with-its-components">A whole design linked with its components<span class="hx:absolute hx:-mt-20" id="a-whole-design-linked-with-its-components"></span>
+    <a href="#a-whole-design-linked-with-its-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>insert_component</code> linked (the default) of a whole design that has
+components (no <code>parts</code>, not a library part; with <code>parameters</code> or
+<code>config</code> too, see Options below) keeps the design&rsquo;s structure, read only, so that its occurrence can be made
+Flexible (<a href="#flexible-subassemblies-mitcad1793">Flexible subassemblies</a>
+)
+and moves as a flexible copy does:</p>
+<ul>
+<li>
+<p><strong>Options (mitcad#2695).</strong> With <code>parameters</code> (values of the design&rsquo;s
+user parameters, expressions of <strong>this</strong> design&rsquo;s parameters or
+constants) or <code>config</code> (a row; alone it is <code>parameters: {}</code>) the design
+is kept as a source in <code>library_sources</code> (as a design linked with
+options without components is) and read configured: its row, the
+values, the cascade of its rules (constants move, <code>moves</code>), a closed
+table&rsquo;s row setting its other parameters, its bindings settled; then
+read as above. The link&rsquo;s <code>tree.options</code> records <code>source</code>, <code>config</code>
+(null: the default row), <code>parameters</code> (option → expression text, after
+the cascade&rsquo;s moves; a number given is written in the parameter&rsquo;s unit,
+<code>450 mm</code>), <code>values</code> (the values they had, numbers as mm or rad, texts as
+they are) and <code>error</code> (null, or why the design is not read in the
+values now). The first component of a file is named after it (<code>slide</code>);
+an insert of the same file (the same link path) in the same <code>config</code>
+and <code>parameters</code> texts places another occurrence of that component;
+other options make a new component named after the row (<code>slide (L450)</code>,
+made unique). A copy with options is refused as before; chosen parts
+with options are refused, and <code>set_link_parts</code> of a design linked with
+options too.</p>
+<ul>
+<li><code>set_component_parameters</code> (<code>component</code>, <code>parameters</code> with null
+dropping a value, so that the row&rsquo;s holds, no error when there is
+none; <code>config</code>) configures the kept source again (a design linked
+without options yet reads its file and keeps it) and updates the tree
+in place as Update Link does: uids stay, so a flexible occurrence&rsquo;s
+own values stay within the new limits and joints of this design on
+its parts hold. One undo step, <code>Change Options of slide</code>; the answer
+as for a derived part, <code>part</code> being the linked component&rsquo;s base
+feature.</li>
+<li><strong>Bound values.</strong> An edit of this design&rsquo;s parameters that changes
+the values of a design linked with options reads it again in its
+options in that undo step. A value its rules or closed table do not
+allow (or one that cannot be evaluated) leaves the tree as it was and
+sets <code>error</code> (the rule in words, <code>refused</code>&rsquo;s <code>text</code>); the edit itself
+goes through (decision 11). A later value that is allowed reads it
+again and clears the error.</li>
+<li><strong>Read again</strong> (Update Link, Update All Links, opening): a changed
+file becomes the kept source and is read in the options; when a
+bound value breaks its rules now the tree stays, the options take the
+new source with the <code>error</code>, and <code>messages</code> says so.</li>
+<li><strong>Queries.</strong> The <code>components</code> query gives the linked component of a
+tree <code>link_options</code>: <code>config</code>, <code>parameters</code>, <code>row</code> (the row its values
+match, null when none), <code>closed</code> (mitcad#2691: whether the source&rsquo;s
+rows are its only combinations; an open table&rsquo;s rows are presets) and
+<code>error</code>; null for a tree without options.
+<code>configure</code> with <code>component</code> (and an optional <code>config</code> to try),
+<code>library_parts</code>&rsquo; and <code>parts_list</code>&rsquo;s <code>options</code> give its options as a
+derived part&rsquo;s (<code>part</code> its base feature). <code>link_parts</code> gives a file&rsquo;s
+<code>rows</code> and <code>default_row</code>. <code>links</code> gives it <code>options</code> true.</li>
+</ul>
+</li>
+<li>
+<p><strong>Show as Envelope</strong> (mitcad#2252). <code>set_link_envelope</code> presents one body
+for the selected occurrence, or for each occurrence of the component
+with <code>all: true</code>. Its component and the linked tree stay in the document
+to keep parent relationships and flexible joint values. Showing the
+occurrence in full removes the presentation override. The <code>components</code>
+query gives the detail size as <code>envelope</code> and the body id as
+<code>envelope_body</code> on the occurrence.</p>
+</li>
+</ul>
+<p>The design file records what was made for what in the link&rsquo;s <code>tree</code>
+(<code>components</code>: <code>source</code>, <code>name</code>, <code>component</code>, <code>feature</code>, <code>gone</code>;
+<code>occurrences</code>: <code>source</code>, <code>occurrence</code>, <code>gone</code>; <code>features</code>: <code>source</code>,
+<code>feature</code>), by the design&rsquo;s uids, its <code>envelopes</code> (<code>detail</code>,
+<code>feature</code>, <code>occurrences</code>) and its <code>options</code> (above); Save Component as Design keeps it for
+a linked component inside the saved one. The <code>components</code> query gives the
+linked component <code>&quot;link_tree&quot;: true</code> and each of its components
+<code>&quot;linked_in&quot;</code> (the linked component&rsquo;s uid). A feature of one of its
+components opens the linked design&rsquo;s notice.</p>
+<h2 data-hextra-search-id="print-service-check">Print service check<span class="hx:absolute hx:-mt-20" id="print-service-check"></span>
+    <a href="#print-service-check" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>print_service_check</code></td>
+					<td>Optional <code>bodies</code> (uids) and <code>components</code> (uids or names, or <code>{&quot;component&quot;, &quot;occurrence&quot;}</code>, as the <code>properties</code> query takes them: a component&rsquo;s bodies with its sub-components&rsquo;); every body of the design when both are left out. Answers <code>printable</code> and <code>not_printable</code> (body uids), <code>bodies</code> (one per body: <code>body</code>, <code>name</code>, <code>component</code> and <code>component_name</code> (none for the root&rsquo;s), <code>printable</code>, and <code>places</code>, one per occurrence path that places it: <code>path</code> (<code>O1/O4</code>, none for the root&rsquo;s), <code>path_name</code>, <code>printable</code>, and for a place that is not printable <code>component</code>, <code>component_name</code> and <code>library</code> of the part that forbids it and its <code>message</code>), <code>parts</code> (each non-printable part&rsquo;s placement once: <code>component</code>, <code>component_name</code>, <code>occurrence</code> (its path by names), <code>library</code>, <code>designation</code>, <code>license</code>, <code>message</code>), <code>components</code> (those asked for) and <code>message</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="the-drawing-book">The drawing book<span class="hx:absolute hx:-mt-20" id="the-drawing-book"></span>
+    <a href="#the-drawing-book" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>{&quot;query&quot;: &quot;drawing_book&quot;, &quot;base&quot;: &quot;&lt;the design file's folder&gt;&quot;}</code> (<code>base</code>
+left out: the folder the design was read from):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>title</code>, <code>cover</code></td>
+					<td>as kept</td>
+			</tr>
+			<tr>
+					<td><code>drawings</code></td>
+					<td>the book&rsquo;s drawings in its order: <code>source</code>, <code>design</code> (the file&rsquo;s name; empty for the design itself), <code>drawing</code>, <code>name</code> (its name now, or as kept when it is gone), <code>sheets</code> (now; 0 when it is gone), <code>source_index</code> (its source in <code>sources</code>; null when its design is no longer linked), <code>problem</code> when it cannot be printed</td>
+			</tr>
+			<tr>
+					<td><code>problems</code></td>
+					<td>the drawings&rsquo; problems: <code>Drawing1 is no longer in b.mitcad</code>, <code>Drawing1 of b.mitcad: b.mitcad is no longer linked in this design</code>, <code>Drawing1 of a.mitcad: cannot read a.mitcad: …</code>, <code>Assembly is no longer in this design</code></td>
+			</tr>
+			<tr>
+					<td><code>sources</code></td>
+					<td>what can go into the book: the design itself first (<code>source</code> null), then each linked design once, in the order of the components that link it (several components or placements linked to one file are one source): <code>source</code> (the first link&rsquo;s path), <code>design</code>, <code>file</code> (the file it is followed to), <code>components</code> (the linked components&rsquo; names), <code>drawings</code> (<code>drawing</code>, <code>name</code>, <code>component_name</code>, <code>sheets</code>), <code>problem</code> when the file is not followed (outside the project, mitcad#929) or cannot be read</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="circuit-boards-from-kicad_pcb-files">Circuit boards from .kicad_pcb files<span class="hx:absolute hx:-mt-20" id="circuit-boards-from-kicad_pcb-files"></span>
+    <a href="#circuit-boards-from-kicad_pcb-files" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>insert_board</code></td>
+					<td><code>path</code> (a <code>.kicad_pcb</code> file), <code>holes</code> (<code>all</code> default: every pad&rsquo;s and via&rsquo;s hole; <code>mounting</code>: the holes without copper and those of mounting hole footprints; <code>none</code>), <code>copper</code> (default false: the outer copper as thin bodies), <code>silkscreen</code> (default false: the silkscreen as thin bodies), <code>stand_ins</code> (default true: a stand-in for each footprint without a model that can be read), <code>bom_excluded</code> (default false: the footprints left out of the bill of materials with their models; both: <a href="#circuit-boards-stand-ins-and-parts-left-out-of-the-bom-mitcad3193">Stand-ins and parts left out of the BOM</a>
+), <code>transform</code>, <code>name</code> (the file&rsquo;s name by default), <code>base</code> (the folder of a relative path, the design file&rsquo;s), <code>model_folders</code> (only 3D models inside these folders are read: an agent&rsquo;s connection, left out otherwise)</td>
+					<td><code>component</code>, <code>occurrence</code>, <code>name</code>, <code>bodies</code> (the board&rsquo;s own), <code>components</code> (<code>name</code>, <code>component</code>, <code>occurrence</code> of each footprint&rsquo;s), <code>boxes</code> (how many footprints a box stands for), <code>holes</code> (drilled), <code>options</code> (<code>holes</code>, <code>copper</code>, <code>silkscreen</code>, <code>stand_ins</code>, <code>bom_excluded</code>), <code>messages</code> (a line for each footprint without a model that could be read, and what else did not come in as the file has it)</td>
+			</tr>
+			<tr>
+					<td><code>set_board_options</code></td>
+					<td><code>component</code> (a linked board: uid or name), and what changes: <code>holes</code>, <code>copper</code>, <code>silkscreen</code>, <code>stand_ins</code>, <code>bom_excluded</code>; <code>base</code> (as <code>update_link</code>&rsquo;s)</td>
+					<td><code>component</code>, <code>changed</code> (false: read with these options already, no undo step), <code>options</code>, <code>messages</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="panels-in-the-cut-list-and-wood-grain">Panels in the cut list and wood grain<span class="hx:absolute hx:-mt-20" id="panels-in-the-cut-list-and-wood-grain"></span>
+    <a href="#panels-in-the-cut-list-and-wood-grain" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Field of a <code>sheets</code> row</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code></td>
+					<td>as a cut row&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>width</code>, <code>height</code>, <code>thickness</code></td>
+					<td>mm: the panel&rsquo;s box along its design&rsquo;s x, y and z, so its size as cut, the parts in its joints included (a panel grown into a dado or with a tongue, <a href="#panel-joints">Panel joints</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>grain</code></td>
+					<td><code>width</code> or <code>height</code>: which way the grain runs; the part&rsquo;s own (<code>build_edit</code>&rsquo;s <code>grain</code>), else along its longer side (its width on a tie)</td>
+			</tr>
+			<tr>
+					<td><code>grain_set</code></td>
+					<td>whether the grain is the part&rsquo;s own</td>
+			</tr>
+			<tr>
+					<td><code>material</code></td>
+					<td><code>{species, product}</code> of its source&rsquo;s material</td>
+			</tr>
+			<tr>
+					<td><code>machining</code></td>
+					<td>its joinery as the cut rows&rsquo; machining: <code>{kind, size, with, depth}</code> of the dados, rabbets and grooves cut into it and a tongue&rsquo;s shoulders (<code>tongue</code>)</td>
+			</tr>
+			<tr>
+					<td><code>quantity</code>, <code>components</code></td>
+					<td>as a cut row&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>area</code></td>
+					<td>m², width × height over the quantity</td>
+			</tr>
+			<tr>
+					<td><code>volume</code></td>
+					<td>m³, width × height × thickness over the quantity</td>
+			</tr>
+			<tr>
+					<td><code>board_feet</code></td>
+					<td>the volume in board feet (144 cubic inches each, 423.776 per m³)</td>
+			</tr>
+			<tr>
+					<td><code>mass</code></td>
+					<td>each, kg: the material&rsquo;s density × its volume; null without a density</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="board-texts-and-curves-board-options">Board texts and curves, Board Options<span class="hx:absolute hx:-mt-20" id="board-texts-and-curves-board-options"></span>
+    <a href="#board-texts-and-curves-board-options" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>components</code> query gives a linked board&rsquo;s options as <code>board</code>:
+<code>{&quot;holes&quot;: &quot;all&quot;, &quot;copper&quot;: false, &quot;silkscreen&quot;: true}</code> (absent for other
+components); the application&rsquo;s <strong>Board Options…</strong> on the board reads
+them and changes them by <code>set_board_options</code> (<code>app/COMMANDS.md</code>,
+&ldquo;Circuit boards&rdquo;); <code>set_board_options</code>, like <code>update_link</code>, follows the
+board&rsquo;s file from the design&rsquo;s folder, so in a design not saved yet it is
+refused (<code>the design is not saved yet, so the link is not followed</code>) and
+the application asks to save first.</p>
+<p>Tests: <code>core.pcb</code> (<code>tests.rs</code>: the texts of the sample and conventions
+boards, their layout by justification, size, mirror, turn and lines; the
+Bézier curve&rsquo;s and a wide arc&rsquo;s strokes; each convention),
+<code>core.model</code> (<code>board_design.rs</code>: the texts&rsquo; letters where the file
+places them with the mock kernel&rsquo;s font, the lines about what is not
+drawn, the bottom component on its pads, the model&rsquo;s turns),
+<code>core.model.links</code> (<code>board_link_tests.rs</code>: the <code>components</code> query&rsquo;s
+<code>board</code>, the silkscreen read with its texts), <code>tools/ui-board-import-test.sh</code>,
+<code>app.ui-windows-board-import</code> and <code>app.ui-macos-board-import</code> (Board
+Options… on the board&rsquo;s Browser row).</p>
+<h2 data-hextra-search-id="a-components-chosen-color">A component&rsquo;s chosen color<span class="hx:absolute hx:-mt-20" id="a-components-chosen-color"></span>
+    <a href="#a-components-chosen-color" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>components</code> query lists the chosen color as <code>color</code> (left out while
+the component has its automatic one). The design file keeps it with the
+component (<code>&quot;color&quot;: 3</code>; a design file with one outside 0 to 7 does not
+open); a rename keeps it, and a copy of the component takes it along.
+<code>update_link</code> (Update Link, Update All Links) keeps the chosen colors of
+the linked component and of the components made for the design&rsquo;s
+components it keeps (mitcad#3170); a component it removes goes with its
+color, and Undo of the update gives it back. A
+design exported as a script sets it with <code>set_component_color</code> after the
+components&rsquo; policies. The application gives a variants&rsquo; family (one
+component to the user) its first component&rsquo;s color, and its Color ▸ sets
+it there.</p>
+<h2 data-hextra-search-id="board-markings-solder-mask-artwork-artwork-only-footprints-embedded-fonts">Board markings: solder mask artwork, artwork-only footprints, embedded fonts<span class="hx:absolute hx:-mt-20" id="board-markings-solder-mask-artwork-artwork-only-footprints-embedded-fonts"></span>
+    <a href="#board-markings-solder-mask-artwork-artwork-only-footprints-embedded-fonts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A board linked from its <code>.kicad_pcb</code> file (<a href="#circuit-boards-from-kicad_pcb-files-mitcad2648">Circuit boards from
+.kicad_pcb files</a>
+) brings
+in the markings an enclosure is checked against
+(<code>core/model/src/document/board_design.rs</code>, <code>core/pcb/README.md</code>):</p>
+<ul>
+<li><strong>Footprints that are only artwork.</strong> A footprint that draws on the
+layers read (the outline, the outer copper, silkscreen or solder mask;
+its shown texts count) and has no pads, no 3D model and no courtyard is
+artwork of the board (a logo drawn on the solder mask): it makes no
+component, even when it is a part of the bill of materials, and no line
+says it has no body; its artwork comes in with its layer&rsquo;s body. A part
+with pads or a courtyard whose 3D model cannot be read keeps its box and
+its line, as before. The answer&rsquo;s <code>components</code> and <code>boxes</code> count only
+the components made.</li>
+</ul>
+<h2 data-hextra-search-id="circuit-boards-stand-ins-and-parts-left-out-of-the-bom">Circuit boards: stand-ins and parts left out of the BOM<span class="hx:absolute hx:-mt-20" id="circuit-boards-stand-ins-and-parts-left-out-of-the-bom"></span>
+    <a href="#circuit-boards-stand-ins-and-parts-left-out-of-the-bom" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Two options of a linked board (<a href="#circuit-boards-from-kicad_pcb-files-mitcad2648">Circuit boards from .kicad_pcb
+files</a>
+), so that it shows
+the clearance its parts take in an enclosure. <code>insert_board</code> and
+<code>set_board_options</code> take them, the <code>board_options</code> query and the
+<code>components</code> query&rsquo;s <code>board</code> give them, and the link keeps them
+(<code>BoardLink</code>):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Default</th>
+					<th>What it does</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>stand_ins</code></td>
+					<td>true</td>
+					<td>A footprint of the bill of materials without a 3D model that can be read has a stand-in 1 mm high of its outline. false: it does not come in (no component), a line saying so: <code>H1: it has no 3D model, and stand-ins are off, so it does not come in</code>.</td>
+			</tr>
+			<tr>
+					<td><code>bom_excluded</code></td>
+					<td>false</td>
+					<td>The footprints left out of the bill of materials (<code>exclude_from_bom</code>, not <code>board_only</code>) come in too, with their 3D models; their component&rsquo;s <code>Bill of Materials / BOM Structure</code> is <code>Reference</code> (source <code>pcb</code>), so no quantity counts them. One whose model cannot be read stays out, stand-ins on or not: <code>C2: its 3D model's file is not found, so this part left out of the bill of materials does not come in</code>. Footprints only of the board (logos, fiducials) never come in.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="components-in-the-patterns-and-mirror">Components in the patterns and Mirror<span class="hx:absolute hx:-mt-20" id="components-in-the-patterns-and-mirror"></span>
+    <a href="#components-in-the-patterns-and-mirror" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>GitHub mitcad/Mitcad#1094. <code>objects</code> of a Rectangular, Circular or Path
+Pattern or a Mirror may be <code>components</code>, as Pattern at Points&rsquo; (absolute
+occurrence paths, each once, none containing the feature&rsquo;s component):
+each copy is an occurrence of the source&rsquo;s component (a shared
+definition, no new bodies), placed in the feature&rsquo;s component at
+<code>element ∘ source placement</code>, the source placement carried into the
+feature&rsquo;s component through <code>context</code> (the absolute path of the
+occurrence that places the feature&rsquo;s component; omitted: its first
+placement). Module <code>features/component_pattern.rs</code>.</p>
+<h3 data-hextra-search-id="files-and-version-history--comparison-of-versions">Files and version history &gt; Comparison of versions<span class="hx:absolute hx:-mt-20" id="files-and-version-history--comparison-of-versions"></span>
+    <a href="#files-and-version-history--comparison-of-versions" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Content</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>identical</code>, <code>summary</code></td>
+					<td>nothing differs; one line, <code>d3 20 mm -&gt; 25 mm, +1 feature, 2 features modified</code></td>
+			</tr>
+			<tr>
+					<td><code>document</code></td>
+					<td>field changes: <code>field</code>, <code>from</code>, <code>to</code> (null: not there), <code>text</code></td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td><code>kind</code> (<code>added</code>, <code>deleted</code>, <code>modified</code>), <code>name</code>, <code>renamed_from</code>, <code>owner</code>, <code>owner_name</code>, <code>from</code> and <code>to</code> (<code>expression</code>, <code>unit</code>, <code>value</code>, <code>text</code>, <code>comment</code>, <code>kind</code>, <code>owner</code>, <code>published</code>, <code>type</code>, <code>group</code> when the parameter is in one), <code>fields</code> (what differs; <code>form</code>: its form fields), <code>text</code></td>
+			</tr>
+			<tr>
+					<td><code>features</code></td>
+					<td>in <code>to</code>&rsquo;s order, deleted ones where they were: <code>kind</code> (also <code>moved</code>), <code>uid</code>, <code>name</code>, <code>type</code>, <code>from_index</code>, <code>to_index</code>, <code>moved</code>, <code>fields</code> (field changes), <code>values</code> (<code>slot</code>, <code>label</code>, <code>from_parameter</code>, <code>to_parameter</code>, <code>from</code>, <code>to</code> in mm or rad, <code>from_text</code>, <code>to_text</code>, <code>text</code>), <code>sketch</code> (<code>entities</code>, <code>constraints</code>, <code>dimensions</code>: <code>from</code>, <code>to</code> counts and <code>added</code>, <code>deleted</code>, <code>modified</code> ids; <code>moved</code>), <code>text</code></td>
+			</tr>
+			<tr>
+					<td><code>components</code>, <code>occurrences</code>, <code>bodies</code>, <code>groups</code>, <code>views</code>, <code>analyses</code>, <code>appearances</code>, <code>flat_patterns</code></td>
+					<td><code>kind</code>, <code>uid</code> (not for groups, views and analyses; the body&rsquo;s for Flat Patterns), <code>name</code>, <code>fields</code>, <code>text</code></td>
+			</tr>
+			<tr>
+					<td><code>geometry</code></td>
+					<td>with the geometry: <code>bodies</code> (those that differ: <code>kind</code>, <code>uid</code>, <code>name</code>, <code>volume</code> and <code>area</code> as <code>from</code>, <code>to</code>, <code>change</code>, <code>relative</code>, <code>text</code>), <code>volume</code>, <code>area</code> (sums), <code>errors</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="component-libraries--library-parts">Component libraries &gt; Library parts<span class="hx:absolute hx:-mt-20" id="component-libraries--library-parts"></span>
+    <a href="#component-libraries--library-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>library_parts</code></td>
+					<td><code>parts</code>: <code>component</code>, <code>name</code>, <code>linked</code>, <code>occurrences</code>, <code>library</code> (as recorded), <code>version</code> (<code>v1.0.0 (3f9a2c1)</code>)</td>
+			</tr>
+			<tr>
+					<td><code>installed_libraries</code></td>
+					<td><code>libraries</code> (mitcad#2691): each library on this computer at its newest version, never fetched: <code>id</code>, <code>name</code>, <code>url</code>, <code>rev</code>, <code>label</code>, <code>components</code> (<code>id</code>, <code>name</code>, <code>category</code>, <code>configurable</code>, <code>options</code>, <code>published</code>, <code>rows</code>, <code>default_row</code>)</td>
+			</tr>
+			<tr>
+					<td><code>parts_list</code></td>
+					<td><code>rows</code>, one per component other than the root in the order they were made: <code>component</code>, <code>name</code>, <code>designation</code> (a library part&rsquo;s, else the name), <code>quantity</code> (how many times the design places it, through every occurrence of the components it is in), <code>linked</code>, <code>library</code>, <code>version</code>, <code>config</code>, <code>license</code>, <code>authors</code>, <code>url</code> (with <code>properties</code>, a list of keys <code>Key</code> or <code>Set/Key</code>: each row&rsquo;s <code>properties</code>, the text of each key&rsquo;s value or null; <a href="#properties">Properties</a>
+)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="moving-features-into-components">Moving features into components<span class="hx:absolute hx:-mt-20" id="moving-features-into-components"></span>
+    <a href="#moving-features-into-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A design often starts in the root: sketches, extrudes and fillets made
+there, and components only later. The root then holds modelled bodies
+and components (a hybrid assembly), and Create Components from Bodies
+moves a body into a component without the features that made it.
+<code>move_to_component</code> (mitcad#171, <code>document/move_features.rs</code>) moves the
+features themselves into new components placed where they were, as if
+they had been made there:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>move_to_component</code></td>
+					<td><code>component</code> (default the root), <code>bodies</code>, <code>features</code>, or <code>groups</code>; <code>name</code> or <code>names</code>; <code>together</code> (default false); optional <code>source_occurrence</code> and <code>destination</code> below</td>
+					<td><code>components</code>: <code>component</code>, <code>occurrence</code>, <code>name</code>, <code>bodies</code>, <code>features</code>; explicit destinations also return <code>created</code></td>
+			</tr>
+			<tr>
+					<td><code>move_history_into_component</code></td>
+					<td><code>feature</code></td>
+					<td><code>component</code>, <code>name</code>, <code>features</code></td>
+			</tr>
+			<tr>
+					<td><code>set_hybrid_assembly</code></td>
+					<td><code>allowed</code> (default true)</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>move_to_component</code></td>
+					<td>as the command, without the top-level <code>name</code> and <code>names</code></td>
+					<td><code>component</code>, <code>name</code>, <code>everything</code>, <code>bodies</code> (the component&rsquo;s at the marker: <code>uid</code>, <code>name</code>), <code>hybrid_assembly</code>, <code>groups</code> (<code>bodies</code> with names, <code>features</code> with <code>uid</code>, <code>name</code>, <code>type</code>), <code>conflicts</code> (<code>feature</code>, <code>name</code>, <code>groups</code> (indices), <code>staying</code> bodies, <code>message</code>), <code>together</code> (the expanded groups, or null), <code>problems</code>, <code>destinations</code>, <code>keep_together</code> (the requested boolean)</td>
+			</tr>
+			<tr>
+					<td><code>feature_references</code></td>
+					<td><code>def</code> (a definition as <code>add_feature</code> takes it)</td>
+					<td><code>features</code> it refers to, <code>components</code> they are in</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="moving-an-occurrence-to-another-parent">Moving an occurrence to another parent<span class="hx:absolute hx:-mt-20" id="moving-an-occurrence-to-another-parent"></span>
+    <a href="#moving-an-occurrence-to-another-parent" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>It answers <code>occurrence</code>, <code>name</code>, <code>path</code>, <code>path_name</code> (<code>Root/Assembly:1/ Part:1</code>), <code>component</code>, <code>component_name</code>, <code>parent</code>, <code>parent_path</code>,
+<code>grounded</code> (of the first occurrence), <code>occurrences</code> (every occurrence that
+moves: <code>occurrence</code>, <code>name</code>, <code>path</code>, <code>path_name</code>), <code>rigid_group</code> (the
+other members of the rigid groups that hold them, and of the groups that
+hold those, in the same form: what Move to Component offers to move with
+them, mitcad#1847), <code>contents</code> (<code>occurrences</code>: the paths placed in it
+below it, each from its moved occurrence when several move, <code>components</code>,
+<code>bodies</code>, <code>features</code>), <code>problems</code> (why the occurrence cannot move at all)
+and <code>destinations</code>: every placement of the root and of each component, as
+Move to Component lists them, with <code>current</code> (the current parent),
+<code>eligible</code>, <code>reason</code> and <code>reasons</code> (each blocker on its own; <code>reason</code>
+joins them with <code>; </code>):</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;component&#34;</span>:<span style="color:#e6db74">&#34;C3&#34;</span>,<span style="color:#f92672">&#34;name&#34;</span>:<span style="color:#e6db74">&#34;Bracket&#34;</span>,<span style="color:#f92672">&#34;occurrence&#34;</span>:<span style="color:#e6db74">&#34;O4&#34;</span>,<span style="color:#f92672">&#34;path&#34;</span>:<span style="color:#e6db74">&#34;Root/Bracket:1&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;parent_occurrence&#34;</span>:<span style="color:#e6db74">&#34;&#34;</span>,<span style="color:#f92672">&#34;current&#34;</span>:<span style="color:#66d9ef">false</span>,<span style="color:#f92672">&#34;eligible&#34;</span>:<span style="color:#66d9ef">true</span>,<span style="color:#f92672">&#34;reason&#34;</span>:<span style="color:#e6db74">&#34;&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2 data-hextra-search-id="design-policy">Design policy<span class="hx:absolute hx:-mt-20" id="design-policy"></span>
+    <a href="#design-policy" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Setting</th>
+					<th>Allows</th>
+					<th>General default</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketches</code></td>
+					<td>creating or moving sketches directly into the owner</td>
+					<td>true</td>
+			</tr>
+			<tr>
+					<td><code>features</code></td>
+					<td>creating or moving modelling features directly into it</td>
+					<td>true</td>
+			</tr>
+			<tr>
+					<td><code>components</code></td>
+					<td>creating, inserting, pasting or moving components directly under it</td>
+					<td>true</td>
+			</tr>
+			<tr>
+					<td><code>attach_to_others</code></td>
+					<td>its sketches on another owner&rsquo;s face or plane</td>
+					<td>true</td>
+			</tr>
+			<tr>
+					<td><code>attachments_from_others</code></td>
+					<td>other owners&rsquo; sketches on its faces and planes</td>
+					<td>true</td>
+			</tr>
+			<tr>
+					<td><code>first_sketch_attaches</code></td>
+					<td>its first sketch on another owner&rsquo;s face or plane, also when <code>attach_to_others</code> is false (mitcad#293)</td>
+					<td>true</td>
+			</tr>
+			<tr>
+					<td><code>first_sketch_attachments_from_others</code></td>
+					<td>other owners&rsquo; first sketches on its faces and planes, also when <code>attachments_from_others</code> is false (mitcad#293)</td>
+					<td>true</td>
+			</tr>
+			<tr>
+					<td><code>reference_others</code></td>
+					<td>its sketches and features referencing other owners&rsquo; geometry</td>
+					<td>true</td>
+			</tr>
+			<tr>
+					<td><code>references_from_others</code></td>
+					<td>other owners referencing its geometry</td>
+					<td>true</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><strong>Containment.</strong> A sketch counts under <code>sketches</code> only; a child
+occurrence (also one a feature makes: Component from Bodies, a new
+component operation, a pattern of occurrences) under <code>components</code>.
+Assembly features that arrange occurrences (joints, as-built joints,
+joint origins, rigid groups, assembly constraints, occurrence moves,
+captured positions, patterns at points) are not modelling features.</li>
+</ul>
+<p><strong>A new component beside a part</strong> (mitcad#292). A new component that would
+go under an owner whose policy has <code>components</code> false, from
+<code>create_component</code> (New Component, also the browser&rsquo;s on a part) or from a
+feature&rsquo;s new-component operation (<code>add_feature</code>, and <code>edit_feature</code> when
+the edit makes the component), is placed instead in the nearest owner
+above it that takes components: along the owner&rsquo;s first occurrence path
+from the root, its parent, then that one&rsquo;s parent, up to the root. The
+new occurrence&rsquo;s transform composes the owner&rsquo;s placement in that owner
+(at the marker) with the one asked for, so nothing moves; a feature
+itself stays in its own component, with the same geometry, and only its
+component&rsquo;s parent changes. The reply names where it went: <code>placed_in</code>
+(that owner), <code>instead_of</code> (the refusing owner) and <code>placement_warning</code>,
+the text the application shows as a hint (<code>Bracket does not take components (its policy): New Component made in Assembly instead</code>, or
+<code>…: Extrude3's new component made in …</code>). It is one undo step, and the
+active component follows the usual rule (the new component when
+<code>create_component</code> activates it). When no owner above takes components,
+the command is refused as before, with that reason. Commands run without
+policy checks (importers) place it where asked. Under the general
+defaults every owner takes components, so this happens only below an
+owner set to <code>part</code> or with <code>components</code> turned off (mitcad#421).</p>
+<p>Violations list each object once per setting: for containment the
+objects directly in the owner (not the whole subtree), for attachments and
+references the consumer sketch or feature (not each projected edge), with
+the owners on the other side. The <code>components</code> query includes each
+component&rsquo;s <code>policy</code>, and the design file stores <code>root_policy</code> and a
+component&rsquo;s <code>policy</code> when they are not the general defaults (missing
+settings are their general default, true; a stored policy has every
+setting except, when stored before mitcad#293, the two first-sketch
+settings, which then read as on). The application leaves denied geometry
+out of sketch-plane picking and its hover highlight
+(<a href="../../../app/COMMANDS.md">app/COMMANDS.md</a>
+, &ldquo;Design policy&rdquo;).
+<code>set_policy</code> is an MCP model command and the three queries are MCP
+read-only queries. Tests: <code>core/model-tests/assembly/src/policy_tests.rs</code>.</p>
+<h3 data-hextra-search-id="build-profile-assemblies--commands">BUILD: profile assemblies &gt; Commands<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--commands"></span>
+    <a href="#build-profile-assemblies--commands" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>build_place</code></td>
+					<td><code>part</code> (<code>{&quot;library&quot;, &quot;url&quot;, &quot;rev&quot;, &quot;component&quot;, &quot;config&quot;}</code>, or <code>{&quot;source&quot;: &quot;S1&quot;, &quot;config&quot;}</code> to reuse a source), <code>at</code> (below), <code>rotate</code> (an angle: 0, 90, 180 or 270 deg on a part&rsquo;s side or end, any angle on a plane or a face, mitcad#2046; a number is radians), <code>flip</code> (true: the other end first), <code>length</code> (a value, or <code>{&quot;bind&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;mode&quot;: &quot;face&quot;/&quot;centre&quot;/&quot;through&quot;, &quot;add&quot;}</code>, or to a picked face <code>{&quot;mode&quot;: &quot;to_face&quot;, &quot;face&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;offset&quot;}</code>, <em>Length to a face</em>; left out: the source&rsquo;s default), <code>mitre</code> (<code>{&quot;angle&quot;, &quot;cut&quot;: &quot;new&quot;/&quot;existing&quot;/&quot;shared&quot;/&quot;none&quot;}</code>; left out: none, also on a square corner; <code>shared</code> on a corner at another angle at offset 0, mitcad#427; every cut keeps the lengths as long points and a shared one makes the outer corners meet, mitcad#443), <code>tilt</code> (on a side, mitcad#444: an angle from -80 to 80 deg, positive towards the target&rsquo;s end B; <em>Tilt</em>), <code>parameters</code> (other source parameters), <code>name</code>, <code>limits</code> (a part that slides on another, a carriage on its rail, mitcad#2088: <code>{&quot;min&quot;, &quot;max&quot;}</code>, lengths from the target&rsquo;s end A to the part&rsquo;s frame, each left out or null for its default; refused for another part; <em>BUILD: drags and travel limits</em>)</td>
+					<td><code>component</code>, <code>occurrence</code>, <code>name</code>, <code>features</code> (everything it added), <code>joint</code>, <code>bound</code>, <code>adds</code>, <code>warnings</code>, <code>place</code> (<code>side</code>, <code>end</code>, <code>frame</code>, <code>geometry</code> or <code>grounded</code>); undo step <code>Place &lt;designation&gt;</code></td>
+			</tr>
+			<tr>
+					<td><code>build_edit</code></td>
+					<td><code>component</code>, and any of <code>at.offset</code>, <code>at.from</code> (on a side or a rail, mitcad#417: <code>a</code>, <code>b</code> or <code>middle</code>, on a side <code>gap</code>, mitcad#1401; an offset alone is from the part&rsquo;s reference, a <code>from</code> alone keeps the part where it is and recomputes its offset; on a plane or a face, mitcad#2046: <code>at.offset</code> is off it along its normal as <code>build_place</code> takes it, a bound length&rsquo;s ray moving with it, and a <code>from</code> is refused), <code>rotate</code> (quarter turns on a side or an end, any angle on a plane or a face), <code>flip</code> (true or false: which end meets), <code>length</code> (a value detaches, a <code>bind</code> binds), <code>ends</code> (<code>{&quot;a&quot;: {&quot;angle&quot;, &quot;tilt&quot;}, &quot;b&quot;: ...}</code>; null squares an end; the length stays the long point, mitcad#443), <code>tilt</code> (a part on a side, mitcad#444: its tilt again, its ends recut; 0 squares it), <code>config</code>, <code>parameters</code>, <code>machining</code> (<code>[{&quot;end&quot;: &quot;a&quot;/&quot;b&quot;, &quot;hole&quot;: {&quot;diameter&quot;, &quot;depth&quot;, &quot;thread&quot;}}]</code>: the part&rsquo;s own end machining, not a connector&rsquo;s; it replaces the whole list, an empty list takes it away), <code>shared_mitre</code> (<code>a</code> or <code>b</code>, on its own: the shared miter with the end this end meets, mitcad#1940, <em>Ends that meet</em>), <code>limits</code> (a part that slides on another, mitcad#2088: its travel limits again, as <code>build_place</code> takes them, each left out or null for its default; an offset outside the limits is refused), <code>joint</code> (<code>{&quot;end&quot;, &quot;condition&quot;, &quot;through&quot;}</code>, on its own: the condition of the joint an end of a profile along a sketch line is in, mitcad#2200, <em>Joint conditions</em>), <code>grain</code> (a panel&rsquo;s: <code>width</code>, <code>height</code> or null, mitcad#2604, commands.md <em>Panels in the cut list and wood grain</em>)</td>
+					<td><code>changed</code> (<code>offset</code>, <code>from</code>, <code>rotate</code>, <code>flip</code>, <code>detached</code>, <code>length</code>, <code>bound</code>, <code>tilt</code>, <code>ends</code>, <code>config</code>, <code>parameters</code>, <code>machining</code>, <code>limits</code>, <code>grain</code>; a shared miter: <code>ends</code>, <code>length</code>, <code>moved</code>; a joint&rsquo;s condition: <code>joint</code>, <code>along</code>, <code>ends</code>); undo step <code>Edit &lt;name&gt;</code>, a shared miter&rsquo;s <code>Shared miter of &lt;name&gt; and &lt;name&gt;</code>, a joint&rsquo;s <code>Joint of &lt;name&gt; and &lt;name&gt;: &lt;condition&gt;</code>; a part&rsquo;s automatic name follows its new designation in the same step (mitcad#2030, <em>BUILD: a part&rsquo;s automatic name</em>)</td>
+			</tr>
+			<tr>
+					<td><code>build_connect</code></td>
+					<td><code>junction</code> (an id from <code>build_junctions</code>), <code>part</code> (as <code>build_place</code>&rsquo;s), <code>fasteners</code> (default true), <code>machining</code> (default true), <code>name</code></td>
+					<td><code>component</code>, <code>occurrence</code>, <code>adds</code>, <code>warnings</code> (a fastener that cannot be read is left out with a warning); undo step <code>Connect &lt;designation&gt;</code></td>
+			</tr>
+			<tr>
+					<td><code>build_panel</code></td>
+					<td><code>at</code> (<code>{&quot;occurrence&quot;, &quot;geometry&quot;, &quot;point&quot;}</code>: a face or a slot frame of one of the frame&rsquo;s profiles), <code>part</code>, <code>thickness</code> (for a part whose thickness is a parameter), <code>parameters</code>, <code>name</code></td>
+					<td><code>component</code>, <code>occurrence</code>, <code>bound</code>, <code>fits</code> (false, with <code>reason</code>, when a fixed-width sheet is too narrow or too wide), <code>adds</code> (the clamps of a surface panel); undo step <code>Place &lt;designation&gt;</code></td>
+			</tr>
+			<tr>
+					<td><code>build_remove</code></td>
+					<td><code>component</code></td>
+					<td><code>removed</code>: <code>components</code> (it and what it <code>adds</code>), <code>features</code> (its bound lengths, its holes in other parts, and what depends on them), <code>detached</code> (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and <code>freed</code> (mitcad#1811: the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as <code>detached</code> says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, a move of it on the timeline taken into account; <code>notices</code>: one information per freed part in words (&quot;<!-- raw HTML omitted --> stays where it was, no longer placed on <!-- raw HTML omitted -->.&quot;, its occurrence its place) and the cut-scope exclusions it dropped (mitcad#1236); the ends of profiles along sketch lines whose joints met a removed one&rsquo;s line are left square, one information each (mitcad#2234, <em>Joint conditions</em>); undo step <code>Remove &lt;name&gt;</code>, which brings all back</td>
+			</tr>
+			<tr>
+					<td><code>build_upgrade</code></td>
+					<td></td>
+					<td><code>upgraded</code> (the connectors and fasteners placed again) and <code>count</code>: the slot connectors and their fasteners that the first placing rule placed, placed by the current one (<em>Where a connector goes</em>, mitcad#1115), and the fasteners of the current rule held by a mount frame the wrong way round, set right (mitcad#2001); undo step <code>Place connectors by the current rule</code>, none when nothing changes. The application and <code>mitcad-cli</code> run it when they open a design; a refusal leaves the design as loaded, with a warning (mitcad#1151)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="build-profile-assemblies--queries">BUILD: profile assemblies &gt; Queries<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--queries"></span>
+    <a href="#build-profile-assemblies--queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>build_preview</code></td>
+					<td><code>build_place</code>&rsquo;s, <code>build_panel</code>&rsquo;s or <code>build_connect</code>&rsquo;s fields</td>
+					<td>what the command would do, without changing anything. A placing: <code>frame</code> (the new part&rsquo;s own axes at its end A, z running from A to B), <code>place</code> (<code>side</code>, <code>end</code>, <code>frame</code>, <code>geometry</code> or <code>grounded</code>, as <code>auto</code> decided), <code>length</code> (<code>value</code>: the length given, else what the part&rsquo;s ray gives in <code>mode</code>, else the source&rsquo;s default; <code>default</code>; <code>target</code>: what the ray meets first, <code>{occurrence, geometry}</code> with a frame of another BUILD part facing it, or the <code>bind</code> given, null when nothing; and <code>mode</code>), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null; <code>target</code>: the target&rsquo;s end cut), <code>tilt</code> (radians, mitcad#444), <code>snaps</code> (on a side, mitcad#394: <code>{kind, offset, point}</code> for each place a click snaps to: <code>kind</code> <code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code> (mitcad#1401), <code>grid</code>, <code>inline</code> or <code>flush_face</code> (mitcad#1886, with <code>with</code>: <code>{component, occurrence, name}</code>, the profile it lines up with), <code>offset</code> the new part&rsquo;s near face from end A, <code>point</code> where its middle then stands on the slot, in the design), <code>side</code> (on a side: <code>{kind, from, offset, point, width, gap, with, across}</code>: the snap the click took (<code>end_a</code>, <code>end_b</code>, <code>middle</code>, <code>gap</code>, <code>grid</code>, <code>inline</code>, <code>flush_face</code>; <code>with</code> the profile of a line-up, else null), null between snaps, or <code>clamped</code> when the placement was kept within the target; the reference and the offset from it the click resolved to, or the typed ones, as <code>at.from</code> and <code>at.offset</code> take them (mitcad#417); where the part stands; its width along the slot; <code>across</code>, how it stands across a side with several slots (<code>middle</code>, <code>slot</code>; null on a side with one slot, mitcad#2002); <code>foot</code>, where the part&rsquo;s frame meets the slot, a tilted part&rsquo;s foot long point, in the design; null elsewhere), <code>end</code> (on an end, mitcad#417: <code>{zone, direction, turns, offset, mitre}</code>: <code>zone</code> <code>straight</code> or <code>edge</code> (what the click chose) or <code>given</code> (<code>at.direction</code>); <code>direction</code> the new part&rsquo;s axis in the host&rsquo;s coordinates; <code>turns</code> the four unit vectors square to the target in the host&rsquo;s coordinates, +x, +y, -x, -y of its end frame; <code>offset</code> a corner&rsquo;s offset, null when straight; <code>mitre</code> <code>{cut, angle}</code> the placement will use, the default resolved (<code>cut</code> <code>none</code>, <code>new</code>, <code>existing</code> or <code>shared</code>, <code>angle</code> in radians or null); null elsewhere), <code>host</code> (as <code>build_host</code> answers), <code>designation</code>, <code>warnings</code>. A panel: <code>frame</code>, <code>fits</code>, <code>reason</code>, <code>width</code>, <code>height</code>, <code>bound</code>. A connector: <code>frame</code>, <code>junction</code>, <code>fasteners</code> (<code>{frame, at}</code>), <code>fastener_parts</code>, <code>machining</code> (<code>{component, at, point, diameter, depth, thread}</code>). All: <code>body</code> (<code>&quot;see analysis_shape&quot;</code>) and <code>problems</code> (the refusal the command would give, then nothing else)</td>
+			</tr>
+			<tr>
+					<td><code>build_parts</code></td>
+					<td></td>
+					<td><code>parts</code>: for each BUILD component, <code>component</code>, <code>name</code>, <code>role</code>, <code>source</code>, <code>part</code>, <code>joint</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code>, <code>ends</code>, <code>bound</code> (<code>{feature, parameter, to: {occurrence, geometry}, mode, add}</code>, <code>add</code> the value in mm, a length to a face&rsquo;s offset, mitcad#1630; or null), <code>flip</code>, <code>rotate</code>, <code>tilt</code> (radians, 0 square, mitcad#444), <code>machining</code> (its own, as <code>build_edit</code> takes it), <code>added_by</code>, <code>adds</code>, <code>junction</code>, <code>from</code> (a part on a side or a rail: <code>a</code>, <code>b</code>, <code>middle</code> or <code>gap</code>, else null), <code>gap</code> (from <code>gap</code>, mitcad#1401: the two profiles it is centred between, <code>[a, b]</code>, null for an end; else null), <code>offset</code> (a part on a side or a rail: its offset from <code>from</code> in mm, as <code>build_edit</code>&rsquo;s <code>at.offset</code> takes it, mitcad#1885; a part that slides with no <code>from</code> recorded, a bearing on a shaft: from end A, mitcad#2274; a part on a plane or a face: its offset along the normal, mitcad#2046; else null), <code>ground</code> (true for a part on a plane or a face, mitcad#2046), <code>slides</code> (true for a part that slides on another by its joint, a carriage on its rail, mitcad#2088), <code>limits</code> (such a part on a part cut to length: <code>{min, max, default_min, default_max}</code> in mm from the target&rsquo;s end A to the part&rsquo;s frame, <code>min</code> and <code>max</code> the joint&rsquo;s, null in a design saved without them; else null)</td>
+			</tr>
+			<tr>
+					<td><code>build_junctions</code></td>
+					<td><code>components</code> (optional: only the junctions of these)</td>
+					<td><code>junctions</code>: <code>id</code> (<code>&lt;a's component&gt;:&lt;a's at&gt;|&lt;b's component&gt;:&lt;b's at&gt;</code>, stable while the two parts and their meeting stay), <code>kind</code> (<code>L</code>, <code>T</code>, <code>cross</code>, <code>inline</code>), <code>a</code> and <code>b</code> (<code>component</code>, <code>occurrence</code>, <code>at</code> (<code>end_a</code>, <code>end_b</code>, the slot frame, or <code>side</code> on a closed side), <code>frame</code> (the part&rsquo;s own axes at its end A), <code>at_frame</code> (the <code>at</code> frame)), <code>angle</code> (between the axes), <code>systems</code> (<code>B8/30</code>), <code>space</code> (the free room in the inner corner: <code>{&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}</code>: along a, along b to its farther end, across), <code>connectors</code> (components already there)</td>
+			</tr>
+			<tr>
+					<td><code>build_end_meets</code></td>
+					<td><code>component</code> (optional: the ends it meets of this part only), <code>meets</code> (false: where the ends are only, none met; default true)</td>
+					<td><code>ends</code>: each end of a profile cut to length: <code>component</code>, <code>occurrence</code>, <code>end</code> (<code>a</code>, <code>b</code>), <code>point</code> (where its axis ends), <code>out</code> (its axis out of the part), <code>leans</code> (<code>x</code>, <code>-x</code>, <code>y</code>, <code>-y</code>: where each tilt leans the cut&rsquo;s outward normal), <code>meets</code> (null, or the end it meets in a corner: <code>component</code>, <code>occurrence</code>, <code>end</code>, <code>angle</code> (each end&rsquo;s cut, half the corner), <code>lengthen</code> and <code>other_lengthen</code> (how far each end moves out for the outer corners to meet, negative in), <code>tilt</code> and <code>other_tilt</code> (the shared miter&rsquo;s, each leaning towards the other part), <code>away</code>, <code>across</code> (this end&rsquo;s other tilts: away from the other part, across the corner one way and the other), <code>problem</code> (why <code>shared_mitre</code> would be refused, in words, else null)), <code>why</code> (why it meets none, in words), <code>joint</code> (null, or the joint it is in, mitcad#2200: <code>kind</code> (<code>L</code> or <code>T</code>), <code>component</code> (the other profile), <code>end</code> (an L&rsquo;s other end, a T&rsquo;s null), <code>condition</code> (<code>mitre</code>, <code>butt</code>, <code>square</code>, <code>near_side</code>, <code>far_side</code>), <code>through</code> (a butt&rsquo;s profile that runs through, else null), <code>problem</code> (why the condition cannot be kept and changed, in words, else null), <code>warning</code> (mitcad#2259: stored member sections that are out of date, in words, else null); <em>Joint conditions</em>); <code>near</code> (the gap still taken, mm). <em>Ends that meet</em> (mitcad#1940)</td>
+			</tr>
+			<tr>
+					<td><code>build_cut_list</code></td>
+					<td><code>kerf</code> (optional, default 3 mm)</td>
+					<td><code>rows</code>, one per group of identical results (source, row, length, ends, machining and own features the same): <code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code> (the part&rsquo;s length, its long point: the body&rsquo;s length on the long side of its angled ends, mitcad#443), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null), <code>machining</code> (<code>{at, diameter, depth, thread, connector}</code>: holes from connectors, and the part&rsquo;s own, <code>connector</code> null), <code>features</code> (how many own features the part has: holes, cuts), <code>quantity</code>, <code>mass</code> (each, kg; a section of a typed size, mitcad#1328: the value of its build block&rsquo;s <code>area_parameter</code>, the source&rsquo;s parameter of its area in the part&rsquo;s combination, times the density and the length), <code>components</code>, and for a section of a typed size <code>size</code> (its options&rsquo; values but the length, <code>B 76.2, T 4.8</code>: its rows and stock apart from its source&rsquo;s other sizes). <code>stock</code>: per source and row (and typed size, whose <code>designation</code> is the source&rsquo;s name with its <code>size</code> in parentheses), cut from its longest stock length, <code>{&quot;source&quot;, &quot;designation&quot;, &quot;stock_length&quot;, &quot;pieces&quot;: [lengths in cutting order], &quot;bars&quot; (where each stock piece's cuts end in </code>pieces<code>), &quot;needed&quot;, &quot;offcut&quot;, &quot;too_long&quot;}</code>, longest pieces first into the first stock piece they fit (a kerf after each). <code>kerf</code>. <code>other</code>: the parts list&rsquo;s rows for everything else</td>
+			</tr>
+			<tr>
+					<td><code>build_host</code></td>
+					<td></td>
+					<td>the BUILD host (mitcad#394, <em>Where parts go</em>): <code>component</code> (its uid), <code>name</code>, <code>path</code> (its first occurrence path from the root, uids joined by <code>/</code>, <code>&quot;&quot;</code> for the root) and <code>active</code> (the active component); the app gives paths from it and points in its coordinates</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="build-profile-assemblies--end-caps">BUILD: profile assemblies &gt; End caps<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--end-caps"></span>
+    <a href="#build-profile-assemblies--end-caps" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>build_cut_list</code> lists the plates apart, in <code>plates</code>: <code>designation</code>
+(<code>Plate 40 x 40 x 5</code>, a disc&rsquo;s <code>Plate D46.3 x 5</code>), <code>width</code>, <code>height</code>,
+<code>thickness</code>, <code>area</code> (mm²), <code>disc</code>, <code>material</code> (the members&rsquo; species, if
+any), <code>quantity</code>, <code>mass</code> (each, kg, by the members&rsquo; density),
+<code>components</code> and <code>members</code>; the caps are not among its <code>other</code> parts.
+The parts list (<code>parts_list</code>) gives each cap that designation, and the
+cap&rsquo;s body takes its member&rsquo;s material and look.</li>
+</ul>
+<h2 data-hextra-search-id="build-timber-frames">BUILD: timber frames<span class="hx:absolute hx:-mt-20" id="build-timber-frames"></span>
+    <a href="#build-timber-frames" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A frame is a component of its own</strong> (mitcad#522). <code>build_frame</code> makes
+a component named after the frame (<code>Wall 1</code>, <code>Floor 1</code>, <code>Roof 1</code>; <code>Wall 1 (1)</code> when a component has that name) in the BUILD host, placed at the
+host&rsquo;s origin, and makes the frame&rsquo;s members, their fasteners and the
+fasteners&rsquo; joints inside it: the host gets one component per frame, not
+its members, and a frame&rsquo;s Joints are only its own. Joints between frames
+(a fastener connected by hand at a junction of two frames&rsquo; members) stay
+in the host, the common parent. Everything that works on a frame takes
+its component as well as any member: <code>build_edit</code> with <code>frame</code> (laid out
+again inside the same component, renamed with the frame), <code>build_preview</code>
+with <code>frame</code> and <code>component</code>, <code>build_remove</code> with <code>set</code> (the members,
+their fasteners and the component when nothing else is left in it; the
+answer&rsquo;s <code>components</code> lists the parts as before, not the component),
+<code>joins</code> and a roof&rsquo;s <code>walls</code>. The definition&rsquo;s points (<code>start</code>, <code>end</code>,
+<code>outline</code>, <code>direction</code>) are in the component&rsquo;s coordinates, the host&rsquo;s
+until the component is moved: a frame moved as one (its occurrence
+moved) is laid out again where it is, and the frames around it read it
+there; a frame edit&rsquo;s points are in the component&rsquo;s coordinates too.
+<code>build_parts</code> gives each member <code>frame_component</code>; the lead&rsquo;s record keeps
+it with the definition (<code>framing.component</code>). <strong>Frames saved before</strong>
+keep their members flat in their host and load and edit unchanged: laid
+out again (MODIFY Timber Frame, or as a frame another one depends on)
+they stay in the host, their fasteners there too; nothing is re-parented,
+so paths other parts&rsquo; joints and bound lengths name stay valid. Only a
+new frame is made as a component. <strong>The cut list</strong> goes by frame: a
+frame&rsquo;s members are grouped only with members of the same frame, each row
+names its frame (<code>frame</code>, null for parts in no frame), the rows of parts
+in no frame first, then each frame&rsquo;s by name; the stock is worked out
+over all of them as before. Tests: <code>core/model-tests/build-frames/src/frame_component_tests.rs</code>.</p>
+<h2 data-hextra-search-id="materials">Materials<span class="hx:absolute hx:-mt-20" id="materials"></span>
+    <a href="#materials" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>create_material</code></td>
+					<td><code>id</code> (the next free <code>custom&lt;n&gt;</code> when left out), <code>name</code> (<code>Material 1</code>, <code>Material 2</code>, &hellip; when left out, never <code>New …</code>, mitcad#828; a copy <code>&lt;its source's name&gt; (copy)</code>, <code>(copy 2)</code>, &hellip;, a copy of a copy counted on from its source&rsquo;s name, mitcad#655, mitcad#828; free among the design&rsquo;s and the libraries&rsquo; names), <code>density</code>, <code>appearance</code>, <code>filament</code>, <code>class</code> (<code>metal</code>, <code>plastic</code>, <code>fdm_plastic</code>, <code>resin</code>, <code>wood</code> or <code>other</code>, mitcad#655, mitcad#1102, mitcad#1552: stored on the material, but <code>plastic</code> for <code>fdm_plastic</code> when the material has print settings, which make it an FDM plastic anyway; left out, a copy keeps its source&rsquo;s class and a new one is stored as worked out, see <code>library_items</code>; a new <code>wood</code> one without <code>appearance</code> or <code>appearances</code> gets the class&rsquo;s look, <code>wood_oak</code>, mitcad#1552), <code>based_on</code> (a material whose fields it starts from, by id, or a library&rsquo;s item <code>{library, id}</code>: Duplicate, with the appearance it carries; 1 g/cm³ and nothing else without it), <code>version</code>, <code>origin</code>, <code>project</code>, <code>properties</code>, <code>reference</code> and <code>dataset</code> (<a href="commands.md#material-properties">Material properties</a>
+); with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>
+)</td>
+					<td><code>id</code>; undo step <code>Create Material Acme PETG</code> (with a library item&rsquo;s appearance, one step)</td>
+			</tr>
+			<tr>
+					<td><code>edit_material</code></td>
+					<td><code>id</code>, and the fields that change: <code>name</code>, <code>density</code>, <code>appearance</code> (null: none), <code>filament</code> (its keys are set, a key with null removed), <code>class</code>, <code>version</code>, <code>origin</code>, <code>properties</code>, <code>reference</code> (<a href="commands.md#material-properties">Material properties</a>
+); with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>
+)</td>
+					<td>undo step <code>Edit Material Acme PETG</code> unless nothing changes; a built-in one is refused (<code>create_material</code> with <code>based_on</code>, or with its id, makes one the design can change)</td>
+			</tr>
+			<tr>
+					<td><code>delete_material</code></td>
+					<td><code>id</code>; with <code>library</code> see <em>Items where they live</em> (<a href="#print-profiles">Print profiles</a>
+)</td>
+					<td><code>bodies</code> and <code>components</code> that named it: they use the built-in of the same id when the deleted one took its place, else none of their own; undo step <code>Delete Material Acme PETG</code></td>
+			</tr>
+			<tr>
+					<td><code>set_component_material</code></td>
+					<td><code>component</code> (uid, <code>C0</code> the root, or name), <code>material</code> (an id, or null: none of its own), <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>: <code>material</code> is that library&rsquo;s item), <code>project</code></td>
+					<td>undo step <code>Set Default Material of Arm</code> unless nothing changes; a library&rsquo;s item is copied in first (or the design&rsquo;s copy of it reused) in the same step</td>
+			</tr>
+			<tr>
+					<td><code>set_body_material</code></td>
+					<td><code>uid</code>, <code>material</code>, <code>appearance</code>, <code>library</code>, <code>project</code></td>
+					<td>as <code>set_component_material</code> with a library; see <a href="commands.md#visibility-and-display">Visibility and display</a>
+</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>materials</code></td>
+					<td></td>
+					<td>the built-in materials the design does not replace, in their order, then the design&rsquo;s: the fields above, <code>built_in</code>, <code>replaces_built_in</code> (a design&rsquo;s material with a built-in&rsquo;s id), <code>class</code> (its own or worked out, as in <code>library_items</code>), <code>class_fixed</code> (true when print settings make it an FDM plastic, mitcad#1102), <code>display_color</code> (its appearance&rsquo;s), <code>bodies</code> (uids of bodies that name it) and <code>components</code> (whose default it is)</td>
+			</tr>
+			<tr>
+					<td><code>body_material</code></td>
+					<td><code>body</code>, <code>occurrence</code> (the path that places it, <code>O1/O4</code> or names)</td>
+					<td>the material&rsquo;s fields and <code>source</code>: <code>body</code>, <code>component</code> (with <code>component</code>, whose default it is) or <code>default</code> (with <code>print_material</code>, <code>id</code> and <code>name</code> of what a slicer gets meanwhile: the print default <code>pla</code>, mitcad#1727); <code>appearance_set_by_hand</code></td>
+			</tr>
+			<tr>
+					<td><code>material_conflicts</code></td>
+					<td><code>bodies</code>, <code>material</code> (null: their components&rsquo; default)</td>
+					<td><code>bodies</code>: <code>{uid, name, appearance}</code> of those whose appearance was set by hand and would change</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="print-profiles">Print profiles<span class="hx:absolute hx:-mt-20" id="print-profiles"></span>
+    <a href="#print-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>library_items</code></td>
+					<td><code>kind</code> (<code>material</code>, <code>printer</code> or <code>process</code>), <code>project</code>, <code>by_place</code> (mitcad#1135: see <em>By place</em> below)</td>
+					<td><code>items</code>, each row: <code>kind</code>, <code>id</code> (where it lives: the library&rsquo;s id, else the design&rsquo;s), <code>name</code>, <code>place</code> (<code>mitcad</code>, <code>user</code>, <code>project</code>, <code>design</code>), <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>; null for a built-in material and the design&rsquo;s own: give its id alone), <code>read_only</code> (the <code>mitcad</code> place), <code>in_design</code> (the design&rsquo;s copy&rsquo;s id, null when it has none; a built-in material&rsquo;s own id), <code>changed</code> (the library item was changed elsewhere: see above), <code>chosen</code> (a profile the design, the root, chose), <code>item</code> (its fields: the design copy&rsquo;s when it has one, else the library&rsquo;s; a profile&rsquo;s without <code>raw</code>); a material also <code>class</code> (<code>metal</code>, <code>plastic</code>, <code>fdm_plastic</code>, <code>resin</code>, <code>other</code>, mitcad#1102: <code>fdm_plastic</code> for a material with print settings, <code>filament</code> values, <code>slicer</code> keys or <code>variants</code>, whatever it stores; else the material&rsquo;s own; without one, in a design or library file from before classes, a built-in metal or resin or a material based on one is <code>metal</code> or <code>resin</code>, one based on a built-in plastic <code>plastic</code>, else <code>other</code>), <code>class_fixed</code> (true when print settings make it an FDM plastic: the Class cannot change) and <code>group</code>, its class&rsquo;s (<code>metals</code>, <code>plastics</code> (General Plastic), <code>fdm_plastics</code> with the filaments, <code>resins</code>, <code>wood</code>, mitcad#1552, <code>other</code>), <code>display_color</code>, <code>bodies</code> and <code>components</code> (that use the design&rsquo;s copy); a profile also <code>chosen_by</code> (the owners that chose the design&rsquo;s copy), the design&rsquo;s chosen one <code>overrides</code> (mitcad#655: the owners below the root that set values of its set, <code>{owner, name, keys, values}</code>); for <code>printer</code> and <code>process</code> also <code>print_overrides</code>, the same owners whatever the design chose (mitcad#747: also with Slicer default, when no row is chosen; the export writes their values all the same); <code>problems</code> (library files that could not be read)</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>By place</strong> (mitcad#1135: the Materials, Printers and Processes managers,
+<code>app/COMMANDS.md</code>). <code>library_items</code> with <code>by_place: true</code> lists each item
+where it lives and nowhere else, the managers&rsquo; one list model:</p>
+<ul>
+<li>first every item of the kind the design has (<code>place</code> <code>design</code>, <code>library</code>
+null), a copy of a library item too: its <code>source</code> names that item
+(<code>library</code>, <code>place</code>, <code>id</code>, <code>name</code>) while the library has it, and its
+<code>changed</code> says that the library item was changed elsewhere; <code>chosen</code>,
+<code>chosen_by</code>, <code>bodies</code> and <code>components</code> are the design&rsquo;s as above;</li>
+</ul>
+<h2 data-hextra-search-id="selections-by-names-and-as-entities">Selections by names and as entities<span class="hx:absolute hx:-mt-20" id="selections-by-names-and-as-entities"></span>
+    <a href="#selections-by-names-and-as-entities" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>measure</code> query&rsquo;s selections (<em>Analysis queries</em>, <em>Measure in the
+design</em>) also take what an agent has at hand without looking up ids
+first, and every refusal names the values that would be taken
+(mitcad#985; <code>api::analysis</code> <code>resolve_selection</code>, <code>occurrence_path</code>,
+<code>selection_transform</code>):</p>
+<ul>
+<li><strong>Occurrence paths by names.</strong> <code>occurrence</code> is a path from the root by
+occurrence ids (<code>&quot;O1/O4&quot;</code>), by the occurrences&rsquo; names as the
+<code>components</code> query gives them (<code>&quot;Arm:1/Pin:2&quot;</code>), or
+both mixed (<code>&quot;O1/Pin:2&quot;</code>); spaces around the <code>/</code> do not
+matter. A name matches in any case, and a component&rsquo;s name alone
+(<code>&quot;Arm/Pin:2&quot;</code>) matches its occurrence where that
+component is placed only once. The answer gives the path resolved, by
+ids: <code>a.occurrence</code> and <code>b.occurrence</code> (<code>&quot;O1/O4&quot;</code>) for each selection
+that gave one. A name that matches nothing where the path has got to is
+refused with the occurrences there (<code>invalid occurrence path “…”: there is no occurrence Block:9 in Assembly; its occurrences are O1/O2 (Assembly:1/Block:1), O1/O3 (Assembly:1/Block:2)</code>), and one that
+matches several likewise (<code>'Block' in Assembly is any of …</code>).</li>
+</ul>
+<h2 data-hextra-search-id="bindings-values-from-expressions">Bindings: values from expressions<span class="hx:absolute hx:-mt-20" id="bindings-values-from-expressions"></span>
+    <a href="#bindings-values-from-expressions" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Queries.</strong>
+<ul>
+<li><code>bodies</code>: <code>appearance_expr</code>, <code>material_expr</code>, <code>visible_when</code> and
+<code>face_appearance_exprs</code> (<code>{face name: expression}</code>) when bound, with
+<code>dependencies</code> (the parameters the body&rsquo;s bindings use) and
+<code>warnings</code> (one line each, <code>appearance: there is no appearance Gloss Purple; the body has the default look</code>).</li>
+<li><code>timeline</code> and <code>feature</code>: <code>suppressed_when</code>, <code>dependencies</code> and,
+when the condition cannot be evaluated, <code>binding_warning</code>.</li>
+<li><code>components</code>: each occurrence of the tree has <code>visible_when</code>,
+<code>dependencies</code> and <code>warnings</code>.</li>
+</ul>
+</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

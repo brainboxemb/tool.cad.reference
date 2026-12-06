@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {\"command\": \"edit_drawing_view\"}.",
+  "examples": [
+    {
+      "cmd": "edit_drawing_view",
+      "drawing": "D1",
+      "scale": "1:1",
+      "style": {
+        "hidden_lines": true
+      },
+      "view": 2
+    },
+    {
+      "cmd": "edit_drawing_view",
+      "drawing": "D1",
+      "move": [
+        10,
+        0
+      ],
+      "view": 1
+    }
+  ],
+  "properties": {
+    "add_break": {
+      "additionalProperties": false,
+      "description": "A break: two sheet points whose coordinates along direction bound the band taken out",
+      "properties": {
+        "direction": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "type": "string"
+        },
+        "from": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "gap": {
+          "description": "Paper left between the sides, mm (6)",
+          "type": "number"
+        },
+        "to": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "direction",
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "aligned": {
+      "description": "Kept in line with its parent",
+      "type": "boolean"
+    },
+    "bend_notes": {
+      "description": "A Flat Pattern view's bend notes (direction, angle and inside radius beside each bend line) on or off",
+      "type": "boolean"
+    },
+    "bounded": {
+      "description": "A section limited to its line, or of the whole plane (one with its line on a parent)",
+      "type": "boolean"
+    },
+    "breaks": {
+      "description": "The breaks, all of them (an empty list removes them)",
+      "items": {
+        "additionalProperties": false,
+        "description": "A break: two sheet points whose coordinates along direction bound the band taken out",
+        "properties": {
+          "direction": {
+            "enum": [
+              "horizontal",
+              "vertical"
+            ],
+            "type": "string"
+          },
+          "from": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "gap": {
+            "description": "Paper left between the sides, mm (6)",
+            "type": "number"
+          },
+          "to": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "direction",
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "center": {
+      "description": "A detail's circle: its centre: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "center_marks": {
+      "description": "Centre marks and centre lines worked out from the model",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "edit_drawing_view"
+    },
+    "direction": {
+      "description": "A base view's direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\"toward_eye\": [x, y, z], \"x_axis\": [x, y, z]} or {\"toward_eye\", \"up\"} (a camera's); the front when left out",
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "explode": {
+      "description": "A base view's explode view by name; \"\" shows the design assembled",
+      "type": "string"
+    },
+    "flip": {
+      "default": false,
+      "description": "A section seen the other way",
+      "type": "boolean"
+    },
+    "hatch": {
+      "description": "A section's cut faces hatched",
+      "type": "boolean"
+    },
+    "hidden": {
+      "description": "Hidden on the sheet (kept with its annotations and links, not drawn, exported or printed), or shown again",
+      "type": "boolean"
+    },
+    "label": {
+      "description": "Its label; \"\" for the default",
+      "type": "string"
+    },
+    "label_move": {
+      "description": "Its label moved by this on the sheet (a drag): [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "label_offset": {
+      "description": "Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "letter": {
+      "description": "A section's or a detail's letter",
+      "type": "string"
+    },
+    "letter_move": {
+      "description": "A section's letter on its parent's cutting line moved on the sheet by `by` (mm): end 0 the one at the line's start, 1 at its end; the other letter stays",
+      "properties": {
+        "by": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "end": {
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer"
+        }
+      },
+      "required": [
+        "end",
+        "by"
+      ],
+      "type": "object"
+    },
+    "letter_reset": {
+      "description": "A section's letter put back behind its arrow: 0 the one at the line's start, 1 at its end",
+      "enum": [
+        0,
+        1
+      ],
+      "type": "integer"
+    },
+    "model_annotations": {
+      "description": "The model's annotations it sees square on",
+      "type": "boolean"
+    },
+    "move": {
+      "description": "Moved by this (a drag): [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "place": {
+      "description": "Its anchor's new place: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "radius": {
+      "description": "A detail's circle: its radius on the sheet, mm",
+      "type": "number"
+    },
+    "retrieved_dimensions": {
+      "description": "The sketch dimensions it sees square on",
+      "type": "boolean"
+    },
+    "rotation": {
+      "description": "How far it is turned on the sheet, degrees counter-clockwise",
+      "type": "number"
+    },
+    "scale": {
+      "description": "\"1:2\", \"2:1\" or a positive number; \"parent\" for its parent's; \"fit\" for one that fits the sheet (a base view's)",
+      "type": [
+        "string",
+        "number"
+      ]
+    },
+    "side": {
+      "description": "A projected view's side of its parent",
+      "enum": [
+        "right",
+        "left",
+        "above",
+        "below",
+        "above_right",
+        "above_left",
+        "below_right",
+        "below_left"
+      ],
+      "type": "string"
+    },
+    "style": {
+      "additionalProperties": false,
+      "description": "How the view is drawn",
+      "properties": {
+        "hidden_lines": {
+          "default": false,
+          "type": "boolean"
+        },
+        "polygonal": {
+          "default": false,
+          "description": "Projected from a triangulation (quicker on large bodies)",
+          "type": "boolean"
+        },
+        "shaded": {
+          "default": false,
+          "type": "boolean"
+        },
+        "tangent_edges": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "subject": {
+      "description": "What a base view shows: {\"type\": \"design\"} (the bodies shown now), {\"type\": \"occurrence\", \"occurrence\": \"O1/O4\"} or {\"type\": \"bodies\", \"bodies\": [{\"body\": \"F2.b0\", \"occurrence\": \"O1\"}]} or a sheet-metal body's Flat Pattern {\"type\": \"flat_pattern\", \"body\": \"F3.b0\", \"occurrence\": \"O1\", \"bend_notes\": false} (its developed blank seen square on with its bend lines; occurrence and bend_notes optional)",
+      "properties": {
+        "type": {
+          "enum": [
+            "design",
+            "occurrence",
+            "bodies",
+            "flat_pattern"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "view": {
+      "description": "The view by its id in the drawing (the drawing query lists them)",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "view"
+  ],
+  "title": "edit_drawing_view",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

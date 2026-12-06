@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>materials – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Materials
+Native reference text Materials
+Query Fields Result materials the built-in materials the design does not replace, in their order, then the design’s: the fields above, built_in, replaces_built_in (a design’s material with a built-in’s id), class (its own or worked out, as in library_items), class_fixed (true when print settings make it an FDM plastic, mitcad#1102), display_color (its appearance’s), bodies (uids of bodies that name it) and components (whose default it is) Import and export &gt; USDZ The result adds materials (their names, in order: appearance ids, color rrggbb, default look), skipped (body, name, reason) and warnings. Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file The report’s appearances: bodies, bodies_set (the stored design’s solids, and those whose replayed body got the file’s appearance), faces, faces_set, materials, materials_set, overrides, overrides_set, not_in_design (body records of bodies the stored design does not hold: a snapshot blob’s copies of bodies the history holds, bodies taken by later operations), hidden and hidden_set (the file’s bodies whose light bulb is off, and those hidden, mitcad#1175; left out when none), appearances (each made: id, name, asset, schema, preset, base_color, notes on what MitCad’s parameters do not hold — translucency, emission, bump maps — and texture: the image the colour comes from with its size and offset in mm and rotation, which the file does not hold, and maps: the images of its other maps by MitCad’s map name, roughness, normal, bump, cutout, mitcad#313, which it does not hold either, so no texture set is made from them), physical_materials (asset, preset, name, category, classification, density kg/m³, mitcad, bodies) and gaps (what did not come in, and why). The readable report gives a line appearances: bodies x/y, faces x/y, …. Left out when the file has none." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.82.0/queries/materials.html" itemprop="url" />
+
+<meta property="og:title" content="materials">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Materials
+Native reference text
+    Materials
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					materials
+					
+					the built-in materials the design does not replace, in their order, then the design&rsquo;s: the fields above, built_in, replaces_built_in (a design&rsquo;s material with a built-in&rsquo;s id), class (its own or worked out, as in library_items), class_fixed (true when print settings make it an FDM plastic, mitcad#1102), display_color (its appearance&rsquo;s), bodies (uids of bodies that name it) and components (whose default it is)
+			
+	
+
+Import and export &gt; USDZ
+    
+The result adds materials (their names, in order: appearance ids,
+color rrggbb, default look), skipped (body, name, reason)
+and warnings.
+
+Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file
+    The report&rsquo;s appearances: bodies, bodies_set (the stored design&rsquo;s
+solids, and those whose replayed body got the file&rsquo;s appearance),
+faces, faces_set, materials, materials_set, overrides,
+overrides_set, not_in_design (body records of bodies the stored
+design does not hold: a snapshot blob&rsquo;s copies of bodies the history
+holds, bodies taken by later operations), hidden and hidden_set (the
+file&rsquo;s bodies whose light bulb is off, and those hidden, mitcad#1175;
+left out when none),
+appearances (each made: id, name, asset, schema, preset,
+base_color, notes on what MitCad&rsquo;s parameters do not hold —
+translucency, emission, bump maps — and texture: the image the colour
+comes from with its size and offset in mm and rotation, which the
+file does not hold, and maps: the images of its other maps by
+MitCad&rsquo;s map name, roughness, normal, bump, cutout, mitcad#313,
+which it does not hold either, so no texture set is made from them), physical_materials (asset, preset, name,
+category, classification, density kg/m³, mitcad, bodies) and
+gaps (what did not come in, and why). The readable report gives a line
+appearances: bodies x/y, faces x/y, …. Left out when the file has none.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.82.0/queries/materials.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="materials">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Materials
+Native reference text Materials
+Query Fields Result materials the built-in materials the design does not replace, in their order, then the design’s: the fields above, built_in, replaces_built_in (a design’s material with a built-in’s id), class (its own or worked out, as in library_items), class_fixed (true when print settings make it an FDM plastic, mitcad#1102), display_color (its appearance’s), bodies (uids of bodies that name it) and components (whose default it is) Import and export &gt; USDZ The result adds materials (their names, in order: appearance ids, color rrggbb, default look), skipped (body, name, reason) and warnings. Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file The report’s appearances: bodies, bodies_set (the stored design’s solids, and those whose replayed body got the file’s appearance), faces, faces_set, materials, materials_set, overrides, overrides_set, not_in_design (body records of bodies the stored design does not hold: a snapshot blob’s copies of bodies the history holds, bodies taken by later operations), hidden and hidden_set (the file’s bodies whose light bulb is off, and those hidden, mitcad#1175; left out when none), appearances (each made: id, name, asset, schema, preset, base_color, notes on what MitCad’s parameters do not hold — translucency, emission, bump maps — and texture: the image the colour comes from with its size and offset in mm and rotation, which the file does not hold, and maps: the images of its other maps by MitCad’s map name, roughness, normal, bump, cutout, mitcad#313, which it does not hold either, so no texture set is made from them), physical_materials (asset, preset, name, category, classification, density kg/m³, mitcad, bodies) and gaps (what did not come in, and why). The readable report gives a line appearances: bodies x/y, faces x/y, …. Left out when the file has none.">
+	<meta itemprop="wordCount" content="1533">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="materials">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Materials
+Native reference text Materials
+Query Fields Result materials the built-in materials the design does not replace, in their order, then the design’s: the fields above, built_in, replaces_built_in (a design’s material with a built-in’s id), class (its own or worked out, as in library_items), class_fixed (true when print settings make it an FDM plastic, mitcad#1102), display_color (its appearance’s), bodies (uids of bodies that name it) and components (whose default it is) Import and export &gt; USDZ The result adds materials (their names, in order: appearance ids, color rrggbb, default look), skipped (body, name, reason) and warnings. Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file The report’s appearances: bodies, bodies_set (the stored design’s solids, and those whose replayed body got the file’s appearance), faces, faces_set, materials, materials_set, overrides, overrides_set, not_in_design (body records of bodies the stored design does not hold: a snapshot blob’s copies of bodies the history holds, bodies taken by later operations), hidden and hidden_set (the file’s bodies whose light bulb is off, and those hidden, mitcad#1175; left out when none), appearances (each made: id, name, asset, schema, preset, base_color, notes on what MitCad’s parameters do not hold — translucency, emission, bump maps — and texture: the image the colour comes from with its size and offset in mm and rotation, which the file does not hold, and maps: the images of its other maps by MitCad’s map name, roughness, normal, bump, cutout, mitcad#313, which it does not hold either, so no texture set is made from them), physical_materials (asset, preset, name, category, classification, density kg/m³, mitcad, bodies) and gaps (what did not come in, and why). The readable report gives a line appearances: bodies x/y, faces x/y, …. Left out when the file has none.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.82.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.82.0/" aria-current="true">0.82.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-queries" aria-current="true"><span>queries</span><small>237</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.82.0/">0.82.0</a></nav>
+  <h1>materials</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.82.0/queries/materials.json">Native JSON</a>
+</p>
+<p>Materials</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Materials</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>materials</code></td>
+					<td></td>
+					<td>the built-in materials the design does not replace, in their order, then the design&rsquo;s: the fields above, <code>built_in</code>, <code>replaces_built_in</code> (a design&rsquo;s material with a built-in&rsquo;s id), <code>class</code> (its own or worked out, as in <code>library_items</code>), <code>class_fixed</code> (true when print settings make it an FDM plastic, mitcad#1102), <code>display_color</code> (its appearance&rsquo;s), <code>bodies</code> (uids of bodies that name it) and <code>components</code> (whose default it is)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="import-and-export--usdz">Import and export &gt; USDZ<span class="hx:absolute hx:-mt-20" id="import-and-export--usdz"></span>
+    <a href="#import-and-export--usdz" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>The result adds <code>materials</code> (their names, in order: appearance ids,
+<code>color rrggbb</code>, <code>default look</code>), <code>skipped</code> (<code>body</code>, <code>name</code>, <code>reason</code>)
+and <code>warnings</code>.</li>
+</ul>
+<h4 data-hextra-search-id="import-and-export--f3d-import-with-the-timeline--appearances-and-materials-of-the-file">Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file<span class="hx:absolute hx:-mt-20" id="import-and-export--f3d-import-with-the-timeline--appearances-and-materials-of-the-file"></span>
+    <a href="#import-and-export--f3d-import-with-the-timeline--appearances-and-materials-of-the-file" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The report&rsquo;s <code>appearances</code>: <code>bodies</code>, <code>bodies_set</code> (the stored design&rsquo;s
+solids, and those whose replayed body got the file&rsquo;s appearance),
+<code>faces</code>, <code>faces_set</code>, <code>materials</code>, <code>materials_set</code>, <code>overrides</code>,
+<code>overrides_set</code>, <code>not_in_design</code> (body records of bodies the stored
+design does not hold: a snapshot blob&rsquo;s copies of bodies the history
+holds, bodies taken by later operations), <code>hidden</code> and <code>hidden_set</code> (the
+file&rsquo;s bodies whose light bulb is off, and those hidden, mitcad#1175;
+left out when none),
+<code>appearances</code> (each made: <code>id</code>, <code>name</code>, <code>asset</code>, <code>schema</code>, <code>preset</code>,
+<code>base_color</code>, <code>notes</code> on what MitCad&rsquo;s parameters do not hold —
+translucency, emission, bump maps — and <code>texture</code>: the image the colour
+comes from with its <code>size</code> and <code>offset</code> in mm and <code>rotation</code>, which the
+file does not hold, and <code>maps</code>: the images of its other maps by
+MitCad&rsquo;s map name, <code>roughness</code>, <code>normal</code>, <code>bump</code>, <code>cutout</code>, mitcad#313,
+which it does not hold either, so no texture set is made from them), <code>physical_materials</code> (<code>asset</code>, <code>preset</code>, <code>name</code>,
+<code>category</code>, <code>classification</code>, <code>density</code> kg/m³, <code>mitcad</code>, <code>bodies</code>) and
+<code>gaps</code> (what did not come in, and why). The readable report gives a line
+<code>appearances: bodies x/y, faces x/y, …</code>. Left out when the file has none.</p>
+<h3 data-hextra-search-id="import-and-export--rvt-import">Import and export &gt; .rvt import<span class="hx:absolute hx:-mt-20" id="import-and-export--rvt-import"></span>
+    <a href="#import-and-export--rvt-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The command&rsquo;s result: <code>file</code>, <code>design</code> (the family&rsquo;s name, else the
+file&rsquo;s), <code>bodies</code> and <code>report</code>: <code>format</code> (<code>rvt</code> or <code>rfa</code>), <code>kind</code>
+(<code>project</code>, <code>family</code>), <code>release</code> and <code>build</code> (from <code>BasicFileInfo</code>),
+<code>family</code> and <code>family_categories</code> (a family&rsquo;s <code>PartAtom</code>),
+<code>external_files</code> (linked models and other files by name: <code>name</code>, <code>kind</code>,
+<code>element</code>), <code>preview</code> (<code>bytes</code>, <code>size</code>), <code>schema</code> (<code>classes</code>,
+<code>id_width</code>, <code>unknown_encodings</code>), <code>elements</code> (<code>declared</code>,
+<code>with_records</code>, <code>walked</code>, <code>read_in_part</code>, <code>not_read</code>), <code>levels</code> (<code>id</code>,
+<code>name</code>, <code>elevation</code> mm), <code>materials</code> (count), <code>import</code> (projects:
+<code>levels</code> with <code>id</code>, <code>name</code>, <code>elevation</code>, <code>component</code>, <code>feature</code>, <code>link</code>,
+<code>features</code>, <code>bodies</code>, <code>meshes</code>, <code>boxes</code>; <code>features</code> and <code>built</code> (elements
+built as features, by kind), <code>fallbacks</code> (elements of those kinds that
+came in as meshes or boxes), <code>reference</code>, <code>reference_agree</code> (the
+reference&rsquo;s solids agreed with, by IFC class) and <code>reference_unmatched</code>
+(its walls, slabs, roofs, columns, beams and members no feature agrees
+with, and why), <code>bodies</code>, <code>meshes</code>, <code>oriented_boxes</code>, <code>boxes</code>,
+<code>level_planes</code>, <code>grid_axes</code>, <code>grid_arcs</code>, <code>appearances</code>, <code>links</code> (<code>id</code>,
+<code>file</code>, <code>found</code>, <code>component</code>, <code>elements</code>, <code>note</code>), <code>categories</code>,
+<code>left_out</code>, <code>by_elevation</code>, <code>not_built</code>, <code>memory_low</code>, <code>warnings</code>, and
+<code>geometry_meshes</code> and <code>geometry_triangles</code> (meshes of the geometry the
+file keeps), <code>reference_bodies</code>, <code>hidden_boxes</code>, <code>curtain_walls</code>,
+<code>railings</code>, <code>group_copies</code>, <code>openings_cut</code>, <code>openings_missing</code>,
+<code>openings_missing_lines</code>, and <code>elements</code>: a line
+per element (<code>id</code>, <code>link</code>, <code>global_id</code>, <code>kind</code>, <code>category</code>, <code>name</code>,
+<code>level</code>, <code>outcome</code> (<code>features</code>, <code>mesh</code>, <code>reference body</code>, <code>box</code>,
+<code>parts</code>, <code>not built</code>), <code>features</code>, <code>bodies</code>, <code>volume</code>, <code>checked_against</code>,
+<code>reference_volume</code>, <code>volume_difference</code>, <code>box_difference</code>, <code>hidden</code>,
+<code>notes</code>)), <code>warnings</code> and
+<code>seconds</code>.</p>
+<h3 data-hextra-search-id="import-and-export--gltf-import">Import and export &gt; glTF import<span class="hx:absolute hx:-mt-20" id="import-and-export--gltf-import"></span>
+    <a href="#import-and-export--gltf-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The query <code>{&quot;query&quot;: &quot;gltf_file&quot;, &quot;path&quot;: &quot;robot.glb&quot;}</code> answers the file
+as the import reads it, without changing anything: <code>generator</code>, <code>nodes</code>
+(each node the scene places, in the order of a walk from the roots:
+<code>name</code>, <code>path</code> (names joined by <code>/</code>), <code>mesh</code>, <code>children</code> (count),
+<code>triangles</code>, <code>texture_coordinates</code> (its mesh has some for its image,
+mitcad#1862) and <code>uv_bounds</code> (their box as MitCad keeps them, <code>[[u, v] low, [u, v] high]</code>, else null), <code>materials</code> (per primitive: <code>name</code>, <code>base_color</code> sRGB,
+<code>alpha</code>, <code>metallic</code>, <code>roughness</code>, <code>texture</code>,
+<code>metallic_roughness_texture</code>), <code>transform</code> (rows of 4 in
+the parent, millimetres, a root&rsquo;s turned to Z up) and <code>world</code> (in the
+design)), <code>meshes</code>, <code>triangles</code>, <code>materials</code>, <code>images</code> (read),
+<code>notes</code> (the words) and <code>note_details</code> (each note with its detail for
+agents).</p>
+<h2 data-hextra-search-id="a-filaments-colour-is-its-appearance">A filament&rsquo;s colour is its appearance<span class="hx:absolute hx:-mt-20" id="a-filaments-colour-is-its-appearance"></span>
+    <a href="#a-filaments-colour-is-its-appearance" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong>A material&rsquo;s appearances.</strong> A <a href="commands-2.md#materials">material</a>
+ keeps its
+default <code>appearance</code> and <code>appearances</code>: the others it offers, in their
+order (PLA Basic: Bright Green, then Black, White, Translucent Blue).
+The <code>materials</code> query gives each material&rsquo;s <code>appearances</code>: every one it
+offers, its default first (the default alone without a list, none
+without an appearance). <code>create_material</code> and <code>edit_material</code> take
+<code>appearances</code>, every appearance it offers in order, in the place of its
+list: the default stays when it is among them, else the first is the
+default (none for an empty list); each must exist. <code>appearance</code> alone
+makes one of the list the default (the old default staying in the
+list), or replaces the default with another one as before; with
+<code>appearances</code> too, it is the default and the list keeps the others.
+<code>library_items</code> gives a material row&rsquo;s <code>appearances</code> too.</p>
+</li>
+<li>
+<p><strong>A component&rsquo;s appearance.</strong> <code>set_component_material</code> takes
+<code>appearance_id</code> too: the appearance of the component&rsquo;s default material
+that its bodies without one of their own print with (left out: the
+material&rsquo;s default; refused without a material). The design file keeps
+it in the component&rsquo;s <code>component_materials</code> entry (<code>appearance</code>). A
+file whose entry names an appearance neither the design nor the library
+has (edited by hand) still opens: that appearance is dropped, the
+component keeps its material and shows the material&rsquo;s appearance, and
+<code>load_warnings</code> says so (<code>component_materials[0]: there is no appearance no_such_look; the component shows its material's</code>;
+mitcad#1150). The
+<code>materials</code> query gives a material&rsquo;s <code>component_appearances</code>
+(<code>{&quot;C2&quot;: &quot;plastic_black&quot;}</code>, only the components that chose one).</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="material-properties">Material properties<span class="hx:absolute hx:-mt-20" id="material-properties"></span>
+    <a href="#material-properties" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>material_units</code></td>
+					<td><code>units</code> (<code>metric</code> or <code>imperial</code>: the design&rsquo;s when left out), <code>temperature</code> (<code>C</code> or <code>F</code>, the preferred unit when left out)</td>
+					<td><code>units</code>, <code>temperature</code>, <code>quantities</code> (<code>density</code>, <code>stress</code>, <code>temperature</code>, <code>expansion</code>, <code>ratio</code>: each <code>{symbol, scale, offset}</code>, a value in the model&rsquo;s unit shown as <code>value * scale + offset</code>: psi&rsquo;s scale is 145.0377), <code>properties</code> (<code>{key, name, group, group_title, quantity, unit}</code> in their order), <code>curves</code> (mitcad#3353: the stress–strain curve, <code>{key, name, group, group_title, strain_name, stress_name, strain_quantity, stress_quantity, unit, max_points}</code>, <code>unit</code> its stresses&rsquo;), <code>printing</code> (the print settings&rsquo; <code>temperature</code> and <code>bed_temperature</code>: <code>{key, name, quantity, unit}</code>)</td>
+			</tr>
+			<tr>
+					<td><code>material_dataset</code></td>
+					<td><code>search</code> (words each found material&rsquo;s name, material, grade or id holds, any case; all when left out)</td>
+					<td><code>name</code>, <code>license</code> (the third-party dataset&rsquo;s), <code>caution</code> (that the values are typical), <code>sources</code> (<code>{name, license}</code> of each part: <code>material-properties dataset</code>, <code>Apache-2.0</code>; <code>MitCad wood and panel materials</code>, <code>MIT</code>; mitcad#1552), <code>count</code> (all its materials), <code>materials</code>: <code>{id, name, class, density, properties, filament, reference}</code> in the model&rsquo;s units</td>
+			</tr>
+			<tr>
+					<td><code>export_materials</code></td>
+					<td><code>format</code> (<code>json</code> or <code>csv</code>), <code>ids</code> (the design&rsquo;s and built-in materials; the design&rsquo;s own when left out and no <code>materials</code> are given), <code>materials</code> (materials given whole, as <code>materials</code> or <code>library_items</code> list them: a library&rsquo;s items), <code>units</code> (the design&rsquo;s when left out), <code>temperature</code> (the preferred unit when left out)</td>
+					<td><code>text</code> (the file), <code>count</code>, <code>format</code>, <code>units</code>, <code>temperature</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="print-jobs-geometry-only-or-a-print-project">Print jobs: geometry only or a print project<span class="hx:absolute hx:-mt-20" id="print-jobs-geometry-only-or-a-print-project"></span>
+    <a href="#print-jobs-geometry-only-or-a-print-project" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <strong><code>print_job</code></strong> query answers what a job sends, before Send:</p>
+<table>
+	<thead>
+			<tr>
+					<th>query</th>
+					<th>fields</th>
+					<th>answer</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>print_job</code></td>
+					<td><code>bodies</code> (uid or name, in the list&rsquo;s order), <code>dialect</code> (the slicer), optional <code>materials</code> (the job&rsquo;s choices so far per body: a material id or <code>null</code>; bodies not listed take the design&rsquo;s material, their own or their component&rsquo;s, else <code>null</code>; unless every body is listed, a mixed list is made sendable: the bodies without a material take the first body&rsquo;s, so that the list shows what is sent), optional <code>choose</code> (<code>{&quot;body&quot;, &quot;material&quot;}</code>: a choice in the list; without <code>body</code> it is Set to all)</td>
+					<td><code>delivery</code>, <code>status</code>, <code>bodies</code>, <code>common</code>, <code>printer</code>, <code>process</code>, <code>notes</code>, <code>left_out</code>, <code>capabilities</code>, and <code>refused</code> for a refused choice (below)</td>
+			</tr>
+	</tbody>
+</table>
+<p>The answer: <code>delivery</code> (<code>geometry</code> or <code>project</code>), <code>status</code> (<code>receiver</code>:
+geometry only, the receiver&rsquo;s own settings; <code>complete</code>: a printer, a
+process and every material chosen; <code>partial</code>: some parts come from the
+receiver&rsquo;s defaults, or the destination leaves chosen settings out),
+<code>bodies</code> (<code>body</code>, <code>name</code>, <code>material</code>, <code>material_name</code>), <code>common</code>
+(<code>{&quot;material&quot;, &quot;mixed&quot;}</code>: the job-level value, the material every body
+has or <code>mixed</code>), <code>printer</code> and <code>process</code> (<code>{&quot;chosen&quot;, &quot;name&quot;}</code>), <code>notes</code>
+(in words, what comes from the receiver&rsquo;s defaults: no printer, a printer
+with only MitCad&rsquo;s own settings, no process), <code>left_out</code> (in words, the
+chosen settings the destination does not take) and <code>capabilities</code>
+(<code>project</code>, <code>printer</code>, <code>materials</code>, <code>sends</code>, <code>note</code>).</p>
+<p><strong>UltiMaker Cura</strong> gets no project stacks: <code>capabilities</code> are <code>sends</code>
+<code>[&quot;geometry&quot;, &quot;extruder_slots&quot;, &quot;process_values&quot;]</code> with <code>printer</code> and
+<code>materials</code> false and a <code>note</code> that Cura uses the printer and materials
+chosen in Cura. Each body&rsquo;s slot is its object&rsquo;s <code>cura:extruder_nr</code>
+(0-based) and its process values its per-model settings. A chosen
+printer, materials, or process values Cura has no per-model setting for
+are listed in <code>left_out</code> and in the export&rsquo;s <code>warnings</code>.</p>
+<h2 data-hextra-search-id="print-profiles">Print profiles<span class="hx:absolute hx:-mt-20" id="print-profiles"></span>
+    <a href="#print-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>import_print_profile</code></td>
+					<td><code>path</code>, <code>dialect</code>, <code>into</code> (<code>design</code> the default, <code>user</code>, <code>project</code>), <code>project</code>, <code>choose</code> (into the design: the root chooses the printer and process read; true by default)</td>
+					<td>into the design (one undo step <code>Import Print Settings plate.3mf</code>): <code>printers</code>, <code>processes</code> (<code>id</code>, <code>name</code>), <code>materials</code> (<code>id</code>, <code>name</code>: a name the design already holds is numbered, <code>PLA (2)</code>, <code>PLA (3)</code>, &hellip;; <code>colour</code>: its appearance&rsquo;s <code>#RRGGBB</code>; <code>source</code>: the file it came from, mitcad#1728), <code>chosen</code>; into a library: <code>items</code> (<code>kind</code>, <code>id</code>, <code>name</code>, <code>version</code>, <code>path</code>); both <code>dialect</code> and <code>report</code>: <code>mapped</code>, <code>mapped_keys</code>, <code>kept</code>, <code>kept_keys</code>, <code>left_out</code>, <code>problems</code>, <code>log</code></td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>import_slicer_presets</code></td>
+					<td><code>dialect</code> (<code>bambu_studio</code>, <code>orcaslicer</code>, <code>qidi_studio</code>), <code>folder</code> (the slicer&rsquo;s data folder, <code>slicer_presets</code>&rsquo; <code>folder</code>), <code>presets</code> (<code>[{path, same_name}]</code>, <code>same_name</code> <code>copy</code> or <code>override</code>), <code>into</code> (<code>design</code> the default, <code>user</code>, <code>project</code>), <code>project</code></td>
+					<td>as <code>import_print_profile</code>&rsquo;s (into the design <code>printers</code>, <code>processes</code>, <code>materials</code>, each <code>id</code> and <code>name</code>; into a library <code>items</code>), the overridden items among them, with <code>overridden</code> (<code>kind</code>, <code>id</code>, <code>name</code>; in a library <code>version</code>, <code>path</code>), <code>copied</code> (<code>kind</code>, <code>name</code>, <code>from</code>: the preset&rsquo;s name), <code>dialect</code>, <code>into</code>, <code>report</code></td>
+			</tr>
+	</tbody>
+</table>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

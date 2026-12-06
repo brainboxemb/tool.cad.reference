@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>flex – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Flex
+Native reference text Flex A Flex item is a flexible item laid through the model: a wire, a cable, a hose, a flat cable, a strip, a belt. It is a feature type of its own, flex, with its own commands (flex.*) and queries (flex, flex_items, end_ports, flex_types). What is stored is the item (its type’s data), the nodes and the options; the route between the nodes is derived on every evaluation: the shortest one that passes through no body and stays within the item’s bend radius, along the surfaces the nodes lie on. A route with problems still makes the solid, with warnings whose places show where. Code: core/model-base/src/flex.rs (the stored type and the kernel’s inputs and results), core/model/src/features/flex.rs (the feature), core/model/src/document/flex.rs (its results and edits), core/model-api/src/flex.rs (commands and queries), core/model/src/flex_library.rs (the library of types), geometry/include/mitcad/geometry/flex.hpp (routing, the solid, end ports)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.82.0/features/flex.html" itemprop="url" />
+
+<meta property="og:title" content="flex">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Flex
+Native reference text
+    Flex
+    A Flex item is a flexible item laid through the model: a wire, a cable, a
+hose, a flat cable, a strip, a belt. It is a feature type of its own,
+flex, with its own commands (flex.*) and queries (flex,
+flex_items, end_ports, flex_types). What is stored is the item (its
+type&rsquo;s data), the nodes and the options; the route between the nodes
+is derived on every evaluation: the shortest one that passes through no
+body and stays within the item&rsquo;s bend radius, along the surfaces the
+nodes lie on. A route with problems still makes the solid, with warnings
+whose places show where. Code: core/model-base/src/flex.rs (the stored
+type and the kernel&rsquo;s inputs and results), core/model/src/features/flex.rs
+(the feature), core/model/src/document/flex.rs (its results and edits),
+core/model-api/src/flex.rs (commands and queries),
+core/model/src/flex_library.rs (the library of types),
+geometry/include/mitcad/geometry/flex.hpp (routing, the solid, end
+ports).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.82.0/features/flex.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="flex">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Flex
+Native reference text Flex A Flex item is a flexible item laid through the model: a wire, a cable, a hose, a flat cable, a strip, a belt. It is a feature type of its own, flex, with its own commands (flex.*) and queries (flex, flex_items, end_ports, flex_types). What is stored is the item (its type’s data), the nodes and the options; the route between the nodes is derived on every evaluation: the shortest one that passes through no body and stays within the item’s bend radius, along the surfaces the nodes lie on. A route with problems still makes the solid, with warnings whose places show where. Code: core/model-base/src/flex.rs (the stored type and the kernel’s inputs and results), core/model/src/features/flex.rs (the feature), core/model/src/document/flex.rs (its results and edits), core/model-api/src/flex.rs (commands and queries), core/model/src/flex_library.rs (the library of types), geometry/include/mitcad/geometry/flex.hpp (routing, the solid, end ports).">
+	<meta itemprop="wordCount" content="3746">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="flex">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Flex
+Native reference text Flex A Flex item is a flexible item laid through the model: a wire, a cable, a hose, a flat cable, a strip, a belt. It is a feature type of its own, flex, with its own commands (flex.*) and queries (flex, flex_items, end_ports, flex_types). What is stored is the item (its type’s data), the nodes and the options; the route between the nodes is derived on every evaluation: the shortest one that passes through no body and stays within the item’s bend radius, along the surfaces the nodes lie on. A route with problems still makes the solid, with warnings whose places show where. Code: core/model-base/src/flex.rs (the stored type and the kernel’s inputs and results), core/model/src/features/flex.rs (the feature), core/model/src/document/flex.rs (its results and edits), core/model-api/src/flex.rs (commands and queries), core/model/src/flex_library.rs (the library of types), geometry/include/mitcad/geometry/flex.hpp (routing, the solid, end ports).">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.82.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.82.0/" aria-current="true">0.82.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-features" aria-current="true"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-queries"><span>queries</span><small>237</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.82.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.82.0/">0.82.0</a></nav>
+  <h1>flex</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.82.0/features/flex.json">Native JSON</a>
+</p>
+<p>Flex</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="flex">Flex<span class="hx:absolute hx:-mt-20" id="flex"></span>
+    <a href="#flex" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A Flex item is a flexible item laid through the model: a wire, a cable, a
+hose, a flat cable, a strip, a belt. It is a feature type of its own,
+<code>flex</code>, with its own commands (<code>flex.*</code>) and queries (<code>flex</code>,
+<code>flex_items</code>, <code>end_ports</code>, <code>flex_types</code>). What is stored is the item (its
+type&rsquo;s data), the nodes and the options; the <strong>route</strong> between the nodes
+is derived on every evaluation: the shortest one that passes through no
+body and stays within the item&rsquo;s bend radius, along the surfaces the
+nodes lie on. A route with problems still makes the solid, with warnings
+whose places show where. Code: <code>core/model-base/src/flex.rs</code> (the stored
+type and the kernel&rsquo;s inputs and results), <code>core/model/src/features/flex.rs</code>
+(the feature), <code>core/model/src/document/flex.rs</code> (its results and edits),
+<code>core/model-api/src/flex.rs</code> (commands and queries),
+<code>core/model/src/flex_library.rs</code> (the library of types),
+<code>geometry/include/mitcad/geometry/flex.hpp</code> (routing, the solid, end
+ports).</p>
+<h3 data-hextra-search-id="the-flex-feature">The <code>flex</code> feature<span class="hx:absolute hx:-mt-20" id="the-flex-feature"></span>
+    <a href="#the-flex-feature" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;flex&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;item&#34;</span>: {<span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Hose 10&#34;</span>, <span style="color:#f92672">&#34;section&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;round&#34;</span>, <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">10</span>},
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;wall&#34;</span>: <span style="color:#ae81ff">1.5</span>, <span style="color:#f92672">&#34;bend_radius&#34;</span>: <span style="color:#ae81ff">30</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;nodes&#34;</span>: [
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;n1&#34;</span>, <span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">40</span>], <span style="color:#f92672">&#34;port&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end&#34;</span>}},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;n2&#34;</span>, <span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>], <span style="color:#f92672">&#34;on&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F3:top&#34;</span>}},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;n3&#34;</span>, <span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#ae81ff">60</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">5</span>], <span style="color:#f92672">&#34;on&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F3:side1&#34;</span>}, <span style="color:#f92672">&#34;twist&#34;</span>: <span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;n4&#34;</span>, <span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#ae81ff">90</span>, <span style="color:#ae81ff">40</span>, <span style="color:#ae81ff">0</span>]}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>item</code>: the item itself, a copy of a <a href="#flex-types">Flex type</a>
+ or one
+written here; the design keeps it whole, so it opens the same without
+the library:
+<ul>
+<li><code>name</code>;</li>
+<li><code>section</code>: <code>{&quot;type&quot;: &quot;round&quot;, &quot;diameter&quot;: d}</code>, <code>{&quot;type&quot;: &quot;rectangular&quot;, &quot;width&quot;: w, &quot;height&quot;: h, &quot;corner_radius&quot;: r}</code>
+(<code>corner_radius</code> 0 when left out) or <code>{&quot;type&quot;: &quot;outline&quot;, &quot;loops&quot;: [[&lt;segment&gt;, …], …]}</code>: closed loops of curves in section coordinates
+(millimetres; the first loop the outside, the others holes; segments
+as a sketch profile&rsquo;s: <code>line</code>, <code>arc</code>, <code>circle</code>, <code>ellipse</code>,
+<code>ellipse_arc</code>, <code>bspline</code>). <strong>Section coordinates:</strong> the origin is on
+the route, <code>x</code> is the section&rsquo;s width (it lies along the surface the
+item rests on), <code>y</code> its height, away from that surface; the route&rsquo;s
+direction is <code>x × y</code>. A rectangle is centred on the route; an outline
+lies where it is drawn, and rests on the surface with its lowest
+point (its least <code>y</code>);</li>
+<li><code>wall</code>: makes a round or a rectangular section hollow, the wall
+inside the section; less than half the diameter or half the smaller
+side. An outline is hollow by its own inner loops, and takes no
+<code>wall</code>;</li>
+<li><code>bend_radius</code>: the smallest radius of the route&rsquo;s centre line. One
+value for a round section. For another section it is the radius of
+bending over its flat side (about the section&rsquo;s <code>x</code>), and
+<code>bend_radius_edge</code> the radius of bending over its edge (about its
+<code>y</code>); either left out (or <code>null</code>) says the item does not bend that
+way. A round section must have a <code>bend_radius</code>;</li>
+<li><code>max_twist</code>: the most the section may turn about the route, radians
+per millimetre of length (a non-round section only; left out: no
+limit);</li>
+<li><code>appearance</code>, <code>material</code>: ids of an appearance and of a material:
+the design&rsquo;s own or built-in ones. The item&rsquo;s body gets them when
+the item is made, and again when an edit changes what the item
+names (a look set on the body by hand stays through the item&rsquo;s
+other edits); a material brings its own appearance unless the item
+names one. Left out, or an id the design does not have: the
+component&rsquo;s defaults;</li>
+<li><code>mass_per_length</code>: grams per metre (reported with the length; the
+hanging slack&rsquo;s shape does not depend on it);</li>
+<li><code>origin</code>: <code>{&quot;library&quot;: &quot;built_in&quot; | &quot;user&quot; | &quot;project&quot;, &quot;id&quot;: …, &quot;version&quot;: n}</code> where the copy came from; left out for an item written
+in the design.</li>
+</ul>
+</li>
+<li><code>profile</code>: <code>{&quot;sketch&quot;: &quot;F4&quot;, &quot;region&quot;: &quot;r{…}&quot;}</code>, a closed region of a
+sketch before the feature as the section instead of the item&rsquo;s
+<code>section</code>, followed when the sketch changes. The sketch&rsquo;s own
+coordinates are the section coordinates above (its origin on the route,
+its y axis away from the surface); where the sketch lies in the model
+does not matter. Saved as a type, its loops become an <code>outline</code>.</li>
+<li><code>bend_radius</code>, <code>bend_radius_edge</code>: this item&rsquo;s own bend radii in place
+of its type&rsquo;s (<a href="#values">values</a>
+: a number, a parameter&rsquo;s name or an
+expression; slots <code>bend_radius</code>, <code>bend_radius_edge</code>).</li>
+<li><code>fixed_length</code>: a value (slot <code>fixed_length</code>): the item is that long.
+Longer than the route, with a <a href="#gravity-mitcad1713">direction of gravity</a>
+
+in the design, its slack hangs that way (<em>Hanging slack</em> below);
+without one the route is not changed and the <code>flex</code> query reports
+<code>slack</code>, the fixed length less the routed one. Shorter than the route,
+the item warns <code>too_short</code>.</li>
+<li><code>length</code>: the item&rsquo;s own reference parameter (slot <code>length</code>), which
+every evaluation sets to the route&rsquo;s length: a driven parameter
+(<code>kind</code> <code>reference</code>, comment <code>Flex1 length (driven)</code>) that expressions
+and later features use, and that nothing sets. Left out of a
+definition, the item keeps the one it has or gets a new one with the
+next free name; the <code>flex</code> query names it (<code>length_parameter</code>). A
+parameter that is not the item&rsquo;s own is refused.</li>
+<li><code>nodes</code>: two or more, in order from the item&rsquo;s start to its end. Each:
+<ul>
+<li><code>id</code>: <code>n&lt;k&gt;</code>, unique in the item; the commands make them;</li>
+<li><code>at</code>: <code>[x, y, z]</code> in the feature&rsquo;s component. For a free node (no
+<code>on</code>, no <code>port</code>) it is the node&rsquo;s place. For an attached one it is
+where the node was last put: the node is the point of what it is
+attached to nearest to <code>at</code>, so it slides on its face or along its
+edge; and it is where the node stays when what it was attached to is
+gone. The model keeps it up to date: after every evaluation that
+finds the node on what it is attached to, <code>at</code> is where the node
+is then (also when its face or its pipe moved it), so a node whose
+attachment is lost later stays where it last was;</li>
+<li><code>on</code>: what the node is attached to, a <a href="#references-to-geometry">reference</a>
+:
+a face of a body (<code>{&quot;body&quot;, &quot;face&quot;}</code>: the node lies on the face and
+the item rests on it there), an edge (<code>{&quot;body&quot;, &quot;edge&quot;}</code>: the nearest
+point of the edge), a vertex, a sketch point, a construction point or
+the origin (that point);</li>
+<li><code>port</code>: the cap face of a Pipe or of another Flex item
+(<code>{&quot;body&quot;, &quot;face&quot;}</code> with a face <code>F5:start</code> or <code>F5:end</code>, an
+<a href="#end-ports">end port</a>
+), only at the first or the last node: the item
+begins at the middle of the cap, leaves along the cap&rsquo;s outward
+normal, takes the port&rsquo;s section orientation there, and follows when
+the pipe changes. A node has <code>on</code> or <code>port</code>, not both;</li>
+<li><code>twist</code>: radians the section is turned about the route at the node,
+right hand about the route&rsquo;s direction, beyond what the route gives
+it (0 when left out; a half turn of a flat cable is <code>pi</code>).</li>
+</ul>
+</li>
+<li><code>links</code>, <code>datum_links</code>: the occurrence links of bodies and of
+construction features or sketches of other components that nodes are
+attached to, as a construction plane&rsquo;s (a body&rsquo;s or a feature&rsquo;s uid
+to <code>{&quot;source&quot;, &quot;target&quot;}</code> paths). A caller need not write them: a
+node&rsquo;s <code>on</code> or <code>port</code> may say where the geometry was picked, with
+<code>occurrence</code> (the occurrence path to its component) and <code>context</code>
+(optional: the path the item&rsquo;s component is seen at), as
+<code>sketch.project</code> takes them (<a href="commands-2.md#geometry-of-other-components">Geometry of other
+components</a>
+); <code>add_feature</code>,
+<code>edit_feature</code>, their previews and the node commands turn those into
+the links, and the stored reference is the plain one. A link no node
+uses any more is dropped by the <code>flex.*</code> commands.</li>
+</ul>
+<p>The feature makes one new body in its component, and nothing else: it
+joins and cuts no body.</p>
+<p><strong>Routing.</strong> Between two neighbouring nodes that lie on faces of bodies
+that touch (or of one body) the route runs along the surfaces, held off
+them by the distance from the route to the section&rsquo;s resting side (a
+round section&rsquo;s radius, half a rectangle&rsquo;s height, an outline&rsquo;s lowest
+point), crossing from face to face; over a sharp edge it rounds with the
+bend radius and leaves the surface for that stretch. Any other stretch
+is a smooth curve through the air around the bodies in its way. Every
+solid of the design at the feature&rsquo;s point of the timeline is an
+obstacle: the bodies of the feature&rsquo;s component, and the bodies of
+every other component at each place its occurrences put it (moved
+into the feature&rsquo;s component as its first occurrence places that),
+other Flex items among them; the item&rsquo;s own earlier run is one too.
+Shown or hidden makes no difference: the route is the same whatever is
+on display. Items may touch.</p>
+<p><strong>Hanging slack</strong> (mitcad#1713, Part B). With a <code>fixed_length</code> longer
+than the route and a direction of gravity in the design, the slack hangs:
+it is shared among the stretches between two neighbouring nodes that run
+mostly through the air, by their lengths, and each such stretch passes
+through points of a curve that hangs from its two nodes toward gravity
+(in the plane of the stretch&rsquo;s chord and gravity, its sag along the part
+of gravity square to the chord): a parabola while its bottom bends no
+tighter than the bend radius, else straight sides into an arc of the
+bend radius. A point of the curve whose way down meets a body rests on
+it, the section&rsquo;s reach above it. The route is then made through those
+points (by the same router: around bodies, within the bend radius), and
+again, up to three times, asking for what it lacked of the fixed length,
+until it is within 0.1 % of it or no longer grows (the slack lies on
+what is below; <code>slack</code> then says how much is left). Stretches on faces
+do not hang. The direction is the design&rsquo;s in the feature&rsquo;s component&rsquo;s
+coordinates; the item is evaluated again when it changes.</p>
+<p><strong>Orientation.</strong> On a surface the section&rsquo;s resting side (<code>-y</code>) stays
+against the surface. Through the air the section goes from the
+orientation at one end of the stretch to that at the other with the
+least twist. A node&rsquo;s <code>twist</code> turns it there. At a port the orientation
+is the port&rsquo;s.</p>
+<p><strong>Faces</strong> of the body: <code>start</code> and <code>end</code> (the caps, each an
+<a href="#end-ports">end port</a>
+), <code>side0</code> for a round section and <code>inner0</code> for
+its bore; for a rectangle <code>side0</code> (the resting side) to <code>side3</code>
+counter-clockwise about the route&rsquo;s direction, <code>corner0</code> to <code>corner3</code>
+after each when the corners are rounded, and <code>inner&lt;i&gt;</code> likewise for the
+bore; for an outline <code>side&lt;i&gt;</code> in the order of its outer loop&rsquo;s segments
+and <code>inner&lt;i&gt;</code> in the order of the inner loops&rsquo; segments.</p>
+<p><strong>Refused</strong> (the feature fails, or the command is refused): fewer than
+two nodes; a node id used twice; a node with both <code>on</code> and <code>port</code>; a
+<code>port</code> at a node that is not the first or the last, or on a face that is
+not a cap of a Pipe or a Flex item before the feature; a section size,
+wall or bend radius that is not greater than zero; a wall that fills the
+section; a round section without a bend radius; an item whose nodes are
+all at one point.</p>
+<h3 data-hextra-search-id="warnings-not-failures">Warnings, not failures<span class="hx:absolute hx:-mt-20" id="warnings-not-failures"></span>
+    <a href="#warnings-not-failures" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A route that is not clean does not fail the feature: the item is made on
+the best route found, and the feature carries warnings (level <code>warning</code>,
+<a href="#notices">Notices</a>
+) whose <code>places</code> are points and boxes along the route
+where the trouble is; the application paints them while the pointer is
+over the message. The messages are plain words, without names, ids or
+coordinates:</p>
+<table>
+	<thead>
+			<tr>
+					<th><code>kind</code></th>
+					<th>Message</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>passes_through</code></td>
+					<td><code>the item passes through a body</code></td>
+			</tr>
+			<tr>
+					<td><code>bend_too_tight</code></td>
+					<td><code>the item bends more tightly than its bend radius allows</code></td>
+			</tr>
+			<tr>
+					<td><code>edge_bend_too_tight</code></td>
+					<td><code>the item bends over its edge more tightly than its type allows</code> (a section that is not round; <code>bend_too_tight</code> is then its bends over the flat side)</td>
+			</tr>
+			<tr>
+					<td><code>twist_over_limit</code></td>
+					<td><code>the item twists more than its type allows</code></td>
+			</tr>
+			<tr>
+					<td><code>no_clean_route</code></td>
+					<td><code>no route was found that passes through nothing within the bend radius; the item is drawn on the nearest one</code></td>
+			</tr>
+			<tr>
+					<td><code>face_lost</code></td>
+					<td><code>a face a node was on no longer exists; the node stays where it was</code></td>
+			</tr>
+			<tr>
+					<td><code>reference_lost</code></td>
+					<td><code>what a node was attached to no longer exists; the node stays where it was</code></td>
+			</tr>
+			<tr>
+					<td><code>port_lost</code></td>
+					<td><code>the end the item was attached to no longer exists; the node stays where it was</code></td>
+			</tr>
+			<tr>
+					<td><code>too_short</code></td>
+					<td><code>the item's fixed length is too short to reach between its ends</code> (places: the route&rsquo;s two ends; the route is the shortest one)</td>
+			</tr>
+	</tbody>
+</table>
+<p>A lost node keeps its last place (<code>at</code>) as a free node until it is
+attached again (<code>flex.attach_node</code>). The <code>flex</code> query&rsquo;s <code>problems</code> give
+agents the detail the messages leave out: each problem&rsquo;s <code>kind</code>, the
+stretch of the route (<code>from</code> and <code>to</code>, millimetres along it), the node
+(<code>node</code>) and what it was attached to (<code>was</code>) for a lost one, the body it
+passes through (<code>body</code>), and its <code>places</code>.</p>
+<p>Only what leaves no item at all is an error: a definition refused as
+above, or a solid the kernel cannot build along the route; the route and
+its nodes are then still given by the <code>flex</code> query, so the nodes can be
+moved.</p>
+<h3 data-hextra-search-id="commands">Commands<span class="hx:absolute hx:-mt-20" id="commands"></span>
+    <a href="#commands" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The item is made with <code>add_feature</code> and a <code>flex</code> definition, and may be
+changed whole with <code>edit_feature</code>; both have their preview
+(<a href="#preview">Preview</a>
+), which the <code>flex</code> query reads with <code>&quot;preview&quot;: true</code> for the route under the pointer. For pointer moves and node
+drags the previewed definition carries <code>&quot;route_only&quot;: true</code>: the nodes
+are placed and the route is worked out (by the same router, with what
+it keeps between calls), and no solid is built, so the preview has no
+body and costs the route alone. That route is a quicker, rougher one:
+its points at the coarser steps only, with fewer of the passes that bend
+it within its limits (the item, and its preview without <code>route_only</code>,
+take the full route). The <code>flex</code> query&rsquo;s <code>preview</code> then gives
+the nodes, the polyline, the frames, the length and the problems with
+their places. <code>route_only</code> is refused in a command that is not a
+preview. The <code>flex.*</code> commands change one
+thing each, as one undo step (<code>Edit Flex1</code>), and answer with the item as
+it is now: <code>flex</code> (its uid), <code>node</code> (the node made or changed), <code>nodes</code>
+(the ids in order), <code>length</code> and <code>warnings</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>flex.add_node</code></td>
+					<td><code>flex</code> (the feature&rsquo;s uid), <code>at</code> [x, y, z], <code>on</code> or <code>port</code> (optional, as a node&rsquo;s); with <code>occurrence</code> and <code>context</code> for geometry of another component, <code>twist</code> (optional), <code>place</code>: <code>&quot;end&quot;</code> (default: after the last node, the item grows), <code>&quot;start&quot;</code> (before the first) or <code>{&quot;after&quot;: &quot;n2&quot;}</code> (between that node and the next)</td>
+					<td><code>node</code> the new id</td>
+			</tr>
+			<tr>
+					<td><code>flex.move_node</code></td>
+					<td><code>flex</code>, <code>node</code>, <code>at</code> [x, y, z]</td>
+					<td>the node put there: a free node at the point, an attached one at the point of its face, edge or point nearest to it (its attachment stays)</td>
+			</tr>
+			<tr>
+					<td><code>flex.attach_node</code></td>
+					<td><code>flex</code>, <code>node</code>, one of <code>on</code> (a reference), <code>port</code> (a cap face) or <code>&quot;free&quot;: true</code>; <code>at</code> (optional: where on the new face or edge; left out, where the node is now)</td>
+					<td>the node attached to that instead, or free in space where it is</td>
+			</tr>
+			<tr>
+					<td><code>flex.delete_node</code></td>
+					<td><code>flex</code>, <code>node</code></td>
+					<td>the route goes straight from the node before to the node after; refused when two nodes would not be left</td>
+			</tr>
+			<tr>
+					<td><code>flex.set_twist</code></td>
+					<td><code>flex</code>, <code>node</code>, <code>twist</code> (radians)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>flex.set_item</code></td>
+					<td><code>flex</code>, and what changes: <code>item</code> (the whole item, as in the definition) or <code>type</code> (the id of a <a href="#flex-types">Flex type</a>
+, copied into the item: a built-in one, or with <code>library</code> (<code>user</code>, <code>project</code>; <code>project</code> then the project&rsquo;s folder) one of that library), <code>profile</code> (<code>null</code>: the item&rsquo;s own section again), <code>bend_radius</code>, <code>bend_radius_edge</code>, <code>fixed_length</code> (values; <code>null</code> takes one away)</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<p>A node id or a feature that does not exist, or a feature that is not a
+Flex item, is refused in plain words; nothing changes then.</p>
+<p><strong>Through the design&rsquo;s changes.</strong> A node on another component&rsquo;s
+geometry follows when its occurrence moves, and its links follow when
+features or components are moved, copied (Paste New), reparented or
+saved as a design of their own (nodes on geometry left outside become
+free nodes where they are). Reorient Design turns the nodes&rsquo; places.
+An item before the timeline marker&rsquo;s position that is rolled back
+keeps its definition; the <code>flex</code> query then gives <code>status</code>
+<code>rolled_back</code> without a route.</p>
+<h3 data-hextra-search-id="queries">Queries<span class="hx:absolute hx:-mt-20" id="queries"></span>
+    <a href="#queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>flex</code></td>
+					<td><code>uid</code>; <code>preview</code> (default false: true reads the previewed definition&rsquo;s evaluation instead, the uid left out for a previewed <code>add_feature</code>); <code>frames</code> (default false)</td>
+					<td>below</td>
+			</tr>
+			<tr>
+					<td><code>flex_items</code></td>
+					<td></td>
+					<td>every Flex item before the timeline marker, in timeline order: <code>{&quot;uid&quot;, &quot;name&quot;, &quot;item&quot; (its name), &quot;type&quot; (its origin's id, when it has one), &quot;body&quot;, &quot;length&quot;, &quot;length_parameter&quot; (the name of the parameter that holds it), &quot;mass&quot; (grams, when the item has a mass per length), &quot;warnings&quot; (how many)}</code>; the rows of a cut list. The <code>parts_list</code> query&rsquo;s row of an item&rsquo;s body has the item&rsquo;s name as its <code>designation</code>, and <code>flex</code> (the item&rsquo;s uid), <code>length</code> and <code>flex_type</code> (its origin&rsquo;s id) beside it; the body&rsquo;s computed properties have its <code>Length</code></td>
+			</tr>
+			<tr>
+					<td><code>end_ports</code></td>
+					<td><code>feature</code> (optional: only that Pipe&rsquo;s or Flex item&rsquo;s), <code>body</code> (optional: only the ports of that body, the one under the pointer; only its faces are looked at), <code>occurrence</code> and <code>context</code> (optional: where the ports&rsquo; component was picked, as a node&rsquo;s <code>on</code>), <code>component</code> (optional, with <code>occurrence</code>: the component of the item that will use the ports; the active one when left out)</td>
+					<td><a href="#end-ports">End ports</a>
+</td>
+			</tr>
+			<tr>
+					<td><code>flex_types</code></td>
+					<td><code>text</code> (optional: only the types whose name or id holds every word), <code>project</code> (optional: the project&rsquo;s folder, for the project&rsquo;s types)</td>
+					<td><a href="#flex-types">Flex types</a>
+</td>
+			</tr>
+	</tbody>
+</table>
+<p>The <code>flex</code> query&rsquo;s answer, lengths in millimetres, points in the
+feature&rsquo;s component:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;uid&#34;</span>: <span style="color:#e6db74">&#34;F7&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Flex1&#34;</span>, <span style="color:#f92672">&#34;status&#34;</span>: <span style="color:#e6db74">&#34;ok&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;item&#34;</span>: {<span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Hose 10&#34;</span>, <span style="color:#f92672">&#34;section&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;round&#34;</span>, <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">10</span>}, <span style="color:#f92672">&#34;wall&#34;</span>: <span style="color:#ae81ff">1.5</span>, <span style="color:#f92672">&#34;bend_radius&#34;</span>: <span style="color:#ae81ff">30</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;bend_radius&#34;</span>: <span style="color:#ae81ff">30</span>, <span style="color:#f92672">&#34;bend_radius_edge&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#ae81ff">143.2</span>, <span style="color:#f92672">&#34;length_parameter&#34;</span>: <span style="color:#e6db74">&#34;d7&#34;</span>, <span style="color:#f92672">&#34;fixed_length&#34;</span>: <span style="color:#66d9ef">null</span>, <span style="color:#f92672">&#34;slack&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;nodes&#34;</span>: [{<span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;n1&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">40</span>], <span style="color:#f92672">&#34;normal&#34;</span>: <span style="color:#66d9ef">null</span>, <span style="color:#f92672">&#34;along&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;support&#34;</span>: <span style="color:#e6db74">&#34;port&#34;</span>, <span style="color:#f92672">&#34;ref&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end&#34;</span>},
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;lost&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;twist&#34;</span>: <span style="color:#ae81ff">0</span>}, <span style="color:#960050;background-color:#1e0010">…</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;smallest_bend&#34;</span>: {<span style="color:#f92672">&#34;radius&#34;</span>: <span style="color:#ae81ff">31.4</span>, <span style="color:#f92672">&#34;along&#34;</span>: <span style="color:#ae81ff">62.0</span>, <span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#ae81ff">58</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">9</span>]}, <span style="color:#f92672">&#34;smallest_bend_edge&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;polyline&#34;</span>: [[<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">40</span>], <span style="color:#960050;background-color:#1e0010">…</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;frames&#34;</span>: [{<span style="color:#f92672">&#34;along&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;point&#34;</span>: [<span style="color:#960050;background-color:#1e0010">…</span>], <span style="color:#f92672">&#34;tangent&#34;</span>: [<span style="color:#960050;background-color:#1e0010">…</span>], <span style="color:#f92672">&#34;normal&#34;</span>: [<span style="color:#960050;background-color:#1e0010">…</span>]}, <span style="color:#960050;background-color:#1e0010">…</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;runs&#34;</span>: [{<span style="color:#f92672">&#34;from&#34;</span>: <span style="color:#ae81ff">21.5</span>, <span style="color:#f92672">&#34;to&#34;</span>: <span style="color:#ae81ff">58.0</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F3:top&#34;</span>}, <span style="color:#960050;background-color:#1e0010">…</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;problems&#34;</span>: [{<span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;bend_too_tight&#34;</span>, <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;the item bends more tightly than its bend radius allows&#34;</span>,
+</span></span><span style="display:flex;"><span>               <span style="color:#f92672">&#34;from&#34;</span>: <span style="color:#ae81ff">60.1</span>, <span style="color:#f92672">&#34;to&#34;</span>: <span style="color:#ae81ff">66.4</span>, <span style="color:#f92672">&#34;places&#34;</span>: [{<span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;point&#34;</span>, <span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#960050;background-color:#1e0010">…</span>]}]}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>status</code>: as a feature has it (<code>ok</code>, <code>error</code> with the <code>error</code> when no
+item was made, <code>suppressed</code>, <code>rolled_back</code>), or <code>preview</code> for the
+previewed definition; the fields below are given whenever the nodes
+were placed, the route&rsquo;s when a route was found. The previewed one has
+no <code>uid</code>, <code>name</code> or <code>item</code>, and its nodes no <code>ref</code> or <code>twist</code>: the
+caller holds that definition.</li>
+<li><code>nodes</code>: each node where it is now (<code>point</code>), the surface&rsquo;s outward
+normal there for a node on a face (<code>normal</code>), its length along the
+route (<code>along</code>), its <code>support</code> (<code>free</code>, <code>face</code>, <code>edge</code>, <code>point</code> or
+<code>port</code>), its reference as stored (<code>ref</code>), whether what it was attached
+to is gone (<code>lost</code>) and its <code>twist</code>. The in-view handles are drawn at
+<code>point</code>.</li>
+<li><code>polyline</code>: the route&rsquo;s centre line as points, close enough to draw;
+<code>frames</code> (only when asked for) the samples behind it: the unit
+<code>tangent</code> and the section&rsquo;s <code>y</code> direction (<code>normal</code>) at each.</li>
+<li><code>runs</code>: the stretches that lie on a face, for agents.</li>
+<li><code>bend_radius</code>, <code>bend_radius_edge</code>: the radii the route was held to
+(the item&rsquo;s own or its type&rsquo;s); <code>slack</code>: with a <code>fixed_length</code>, that
+length less the routed one (negative: too short).</li>
+<li><code>smallest_bend</code>: the route&rsquo;s tightest bend, to show beside the radius
+it may not go below (<code>bend_radius</code>): the <code>radius</code> of the circle through
+three neighbouring samples that is the smallest, where it is (<code>along</code>,
+<code>point</code>); <code>null</code> for a straight route. Of a section that is not round
+its bends over the flat side alone (about the section&rsquo;s <code>x</code>: the
+circle&rsquo;s radius over its share along the sample&rsquo;s <code>normal</code>), and
+<code>smallest_bend_edge</code> its bends over the edge (about <code>y</code>), beside
+<code>bend_radius_edge</code> (<code>null</code> for a round section or a route that does not
+bend that way). Estimates as close as the samples are; whether the
+route is too tight is the <code>bend_too_tight</code> and <code>edge_bend_too_tight</code>
+problems&rsquo; to say.</li>
+</ul>
+<h3 data-hextra-search-id="end-ports">End ports<span class="hx:absolute hx:-mt-20" id="end-ports"></span>
+    <a href="#end-ports" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The ends of a Pipe and of a Flex item are <strong>end ports</strong>: where another
+item begins or ends. A port is the feature&rsquo;s cap face (<code>F5:start</code>,
+<code>F5:end</code>) in the body that holds it now (the pipe&rsquo;s own, or the body it
+was joined to). The <code>end_ports</code> query lists them:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[{<span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F5&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Pipe1&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;pipe&#34;</span>, <span style="color:#f92672">&#34;end&#34;</span>: <span style="color:#e6db74">&#34;end&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;ref&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F5.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F5:end&#34;</span>},
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;position&#34;</span>: [<span style="color:#ae81ff">40</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>], <span style="color:#f92672">&#34;direction&#34;</span>: [<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>], <span style="color:#f92672">&#34;x_axis&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">0</span>],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;size&#34;</span>: [<span style="color:#ae81ff">8</span>, <span style="color:#ae81ff">8</span>]}, <span style="color:#960050;background-color:#1e0010">…</span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>ref</code> is what a node&rsquo;s <code>port</code> stores. <code>position</code> is the middle of the
+cap (of its outer boundary, so also of a hollow one), <code>direction</code> the
+cap&rsquo;s outward normal: an item that begins there leaves along it. <code>x_axis</code>
+is the section&rsquo;s orientation: the direction of the cap&rsquo;s width, square
+to <code>direction</code> (for a round cap any such direction, the same on every
+evaluation), and <code>size</code> the cap&rsquo;s extent along <code>x_axis</code> and across it.
+<code>kind</code> is <code>pipe</code> or <code>flex</code>. A cap that a later feature removed (a pipe
+joined end to end with another body) is not listed.</p>
+<p>The points and directions are in the coordinates of the component the
+port&rsquo;s body is in. With <code>occurrence</code> (the path its component was picked
+at) they are the ports of that component, in the coordinates of
+<code>component</code> (the item&rsquo;s): where the item&rsquo;s node will be. The <code>ref</code> is
+the same either way; the node&rsquo;s <code>port</code> takes it with the same
+<code>occurrence</code> and <code>context</code>.</p>
+<h3 data-hextra-search-id="the-kernel">The kernel<span class="hx:absolute hx:-mt-20" id="the-kernel"></span>
+    <a href="#the-kernel" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>core/model</code> reaches the geometry through three methods of the <code>Kernel</code>
+trait, each <code>Unsupported</code> by default (<code>core/model-base/src/kernel.rs</code>,
+&ldquo;Flex&rdquo;; the mock kernel has stand-ins for the model&rsquo;s tests):</p>
+<ul>
+<li><code>flex_route</code> (<code>FlexRouteSpec</code> to <code>FlexRoute</code>): the obstacles, the
+nodes in order (each with its point, the face it lies on and the
+normal there, a port&rsquo;s direction and orientation, its twist), the
+section&rsquo;s reaches and the bend radii in; the route&rsquo;s curve, its
+samples (point, tangent, the section&rsquo;s <code>y</code> direction, the face under
+it) and its problems out. It never fails for a route that is not
+clean: it gives the best one with its problems.</li>
+<li><code>flex_solid</code> (<code>FlexSolidSpec</code>): the solid of a section that is not
+round along the route, turned as the samples say. A round section is
+built by <code>pipe</code> (a circular section, rounded corners), hollow by its
+<code>thickness</code>.</li>
+<li><code>end_port</code>: the position, direction, orientation and size of a cap
+face of a Pipe&rsquo;s or a Flex item&rsquo;s body.</li>
+</ul>
+<p>Tests: <code>core/model/src/features/flex.rs</code> (the definition and its node
+edits), <code>core/model-tests/features-flex/src/flex_tests.rs</code> (create,
+add, move, attach and delete a node, twist, the item, a port, warnings
+that are not failures, a lost face; mock kernel).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

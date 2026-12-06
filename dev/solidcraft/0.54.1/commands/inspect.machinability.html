@@ -135,7 +135,7 @@ Referenced types
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema `inspect.machinability`: check whether bodies can be milled, and which cutters their inside corners ask for.
 Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 Field Type Required here Description Constraints bodies StringList | null No Bodies to check, by name (default: every visible solid body). body string | null No One body to check (default: every visible solid body). default: null machine Machine | null No The machine: `3axis` (default), `3plus2` or `5axis`. It only chooses the default `setups`. default: null max_ld_ratio number | null No The largest cutter reach over diameter, depth / (2 × radius), above 0 and at most 1e6 (default 5): a deeper round is reported. default: null; format: &#34;double&#34; min_internal_radius_mm number | null No The smallest inside radius a cutter leaves, in mm from 0 to 1e6 (default 1.5): a concave round under it, and a sharp inside corner (radius 0), are reported. Only corners whose axis runs along a setup count. default: null; format: &#34;double&#34; min_wall_mm number | null No The thinnest wall, in mm from 0 to 1e6 (default 1.5). Thin-wall detection is limited to two opposite parallel planar faces with material between them. default: null; format: &#34;double&#34; setups array | null No The directions the cutter comes from, `[[dx, dy, dz], …]`, one to 64, each not zero. Default: `[[0, 0, 1]]` for `3axis`; the six cardinal directions (&#43;X, -X, &#43;Y, -Y, &#43;Z, -Z) for `3plus2` and `5axis`. Stage 1 approximates a five-axis machine’s reach with those six directions. tool_diameters_mm array | null No The shop’s cutter diameters in mm, at most 256, each above 0 (default none): each inside radius R is matched to the largest cutter of at most 2 R, and the radii that alone force a smaller cutter than the rest are reported. default: null Structure: bodies anyOf 1 — StringList anyOf 2 — null Structure: machine anyOf 1 — Machine anyOf 2 — null Structure: setups Array item — Direction3 Structure: tool_diameters_mm Array item — number: format: &#34;double&#34; Referenced types Input JSON Schema type Direction3 array of (number) | object">
-	<meta itemprop="wordCount" content="4367">
+	<meta itemprop="wordCount" content="4372">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="inspect.machinability">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema `inspect.machinability`: check whether bodies can be milled, and which cutters their inside corners ask for.
@@ -267,6 +267,8 @@ Field Type Required here Description Constraints bodies StringList | null No Bod
       <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.56.0/">0.56.0</a>
       
         <a href="/tool.cad.reference/dev/solidcraft/0.54.1/" aria-current="true">0.54.1</a>
       
@@ -1908,6 +1910,12 @@ Field Type Required here Description Constraints bodies StringList | null No Bod
 			</tr>
 	</thead>
 	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.56.0/commands/inspect.machinability.html">0.56.0</a>
+</td>
+					<td>metadata changed</td>
+					<td>output: modified</td>
+			</tr>
 			<tr>
 					<td>0.54.1 (current)</td>
 					<td>added</td>

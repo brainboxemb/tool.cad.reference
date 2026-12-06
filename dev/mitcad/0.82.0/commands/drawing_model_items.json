@@ -1,0 +1,70 @@
+[
+  {
+    "brief": false,
+    "command": "drawing_model_items",
+    "path": "The model's items in drawing views",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The given views of a sheet (all its views when none are) retrieve the sketch dimensions and the model's annotations they see square on; true switches each on, false leaves it. One undo step. Its reference: model_reference {\"command\": \"drawing_model_items\"}.",
+      "examples": [
+        {
+          "cmd": "drawing_model_items",
+          "drawing": "D1",
+          "model_annotations": false,
+          "views": [
+            1,
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drawing_model_items"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "model_annotations": {
+          "default": true,
+          "description": "The model's annotations",
+          "type": "boolean"
+        },
+        "sheet": {
+          "description": "The sheet, from 0 (default 0)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sketch_dimensions": {
+          "default": true,
+          "description": "Sketch dimensions",
+          "type": "boolean"
+        },
+        "views": {
+          "description": "The views by their ids; all the sheet's when left out",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "drawing_model_items",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "The model's items in drawing views",
+    "sections": [],
+    "text": "The model's items in drawing views\n\n| Command | Fields | Result |\n|---|---|---|\n| `drawing_model_items` | `drawing`, `sheet` (0), `views` (ids; all the sheet's when left out or empty), `sketch_dimensions`, `model_annotations` (each `true` when left out: switched on; `false` leaves it as it is) | `views` (those acted on), `switched` (those that changed); one undo step `Model Items on Sheet1 of Drawing1`, none when nothing changes; refused for a cut sheet, a view the sheet has not, and both `false` |\n\n## The eyes of a component's folders\n\n- `annotations` (mitcad#2041): the root's Annotations folder in the\n  Browser, which holds all the design's annotations (the `annotations`\n  query's). Hidden, the application draws none of them in the view and\n  none can be picked there; each one's own light bulb\n  (`set_measurement_visible`, `edit_annotation`'s `visible`) stays as it\n  is and can still be changed, and the `annotations` query lists them\n  with their own `visible` as before. A drawing brings in the annotations\n  by their own light bulbs (`drawing_model_items`), as a hidden Bodies\n  folder leaves a drawing's bodies as they are. Kept in the file as\n  `\"display\": {\"folders\": {\"C0\": {\"annotations\": true}}}`.\n",
+    "truncated": false
+  }
+]

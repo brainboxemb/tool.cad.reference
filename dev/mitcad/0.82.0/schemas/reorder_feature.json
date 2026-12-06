@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves a feature to another timeline position; refused when it would come before what it depends on. Its reference: model_reference {\"command\": \"reorder_feature\"}.",
+  "examples": [
+    {
+      "cmd": "reorder_feature",
+      "index": 1,
+      "uid": "F4"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "reorder_feature"
+    },
+    "index": {
+      "description": "Its new position (the number of features before it)",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "uid": {
+      "description": "The feature",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "uid",
+    "index"
+  ],
+  "title": "reorder_feature",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

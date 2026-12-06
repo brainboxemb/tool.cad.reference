@@ -161,7 +161,7 @@ Referenced types
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export a sheet’s flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs, the letters, the bend lines and their notes, each on the layer for its role.
 Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 Field Type Required here Description Constraints bend_lines boolean | null No The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null bend_notes boolean | null No A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null body string | null No The sheet metal body. Default: the last sheet. Not with `per_body`. default: null curves DxfCurves | null No exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. layers DxfLayers | null No roles: the layer for each role. single: every entity on layer 0. Default: roles. note_height DxfNoteHeight | null No How high those notes’ letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way. path string | null No The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null per_body boolean | null No A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null profile DxfProfile | null No A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file’s path, or the profile itself as an object (`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`. text DxfText | null No cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. Structure: curves anyOf 1 — DxfCurves anyOf 2 — null Structure: layers anyOf 1 — DxfLayers anyOf 2 — null Structure: note_height anyOf 1 — DxfNoteHeight anyOf 2 — null Structure: profile anyOf 1 — DxfProfile anyOf 2 — null Structure: text anyOf 1 — DxfText anyOf 2 — null Referenced types Input JSON Schema type DxfCurves string">
-	<meta itemprop="wordCount" content="2346">
+	<meta itemprop="wordCount" content="2349">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.export_dxf">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export a sheet’s flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs, the letters, the bend lines and their notes, each on the layer for its role.
@@ -293,6 +293,8 @@ Field Type Required here Description Constraints bend_lines boolean | null No Th
       <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.56.0/">0.56.0</a>
       
         <a href="/tool.cad.reference/dev/solidcraft/0.54.1/">0.54.1</a>
       
@@ -1208,6 +1210,12 @@ Field Type Required here Description Constraints bend_lines boolean | null No Th
 			</tr>
 	</thead>
 	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.56.0/commands/sheet.export_dxf.html">0.56.0</a>
+</td>
+					<td>unchanged</td>
+					<td>unchanged</td>
+			</tr>
 			<tr>
 					<td><a href="/tool.cad.reference/dev/solidcraft/0.54.1/commands/sheet.export_dxf.html">0.54.1</a>
 </td>

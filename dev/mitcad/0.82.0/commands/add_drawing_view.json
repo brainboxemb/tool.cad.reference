@@ -1,0 +1,236 @@
+[
+  {
+    "brief": false,
+    "command": "add_drawing_view",
+    "path": "Drawings in the design",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a view to a sheet: a base view of the model, or a projected, section or detail view of another view; points in sheet mm. Not on a cut sheet. Result: the view's id and place. Its reference: model_reference {\"command\": \"add_drawing_view\"}.",
+      "examples": [
+        {
+          "at": [
+            120,
+            150
+          ],
+          "cmd": "add_drawing_view",
+          "direction": "front",
+          "drawing": "D1",
+          "scale": "1:2",
+          "type": "base"
+        },
+        {
+          "cmd": "add_drawing_view",
+          "drawing": "D1",
+          "parent": 1,
+          "side": "right",
+          "type": "projected"
+        },
+        {
+          "cmd": "add_drawing_view",
+          "drawing": "D1",
+          "line": [
+            [
+              100,
+              150
+            ],
+            [
+              140,
+              150
+            ]
+          ],
+          "parent": 1,
+          "type": "section"
+        }
+      ],
+      "properties": {
+        "at": {
+          "description": "Where the view's middle goes (a detail's centre); beside its parent or in the sheet's middle when left out: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "bounded": {
+          "description": "A section limited to its line: only that stretch is cut and hatched, and its mark runs along it (a half section: from an outside edge to the symmetry axis); the whole plane, marked across the whole parent, when false; the drawing's sections_along_line when left out",
+          "type": "boolean"
+        },
+        "center": {
+          "description": "A detail's circle on its parent: its centre: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "center_marks": {
+          "description": "Centre marks and centre lines worked out from the model (on when left out)",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "add_drawing_view"
+        },
+        "direction": {
+          "description": "A base view's direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\"toward_eye\": [x, y, z], \"x_axis\": [x, y, z]} or {\"toward_eye\", \"up\"} (a camera's); the front when left out",
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "explode": {
+          "description": "A base view's explode view by name: its subject at the explode's places with thin phantom trail lines; assembled when left out",
+          "type": "string"
+        },
+        "flip": {
+          "default": false,
+          "description": "A section seen the other way",
+          "type": "boolean"
+        },
+        "hatch": {
+          "description": "A section's cut faces hatched (on when left out)",
+          "type": "boolean"
+        },
+        "label": {
+          "description": "Its label; the default when left out",
+          "type": "string"
+        },
+        "letter": {
+          "description": "A section's or a detail's letter; the next free one when left out",
+          "type": "string"
+        },
+        "line": {
+          "description": "A section's line on its parent: two sheet points [[x, y], [x, y]]",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "model_annotations": {
+          "description": "The model's annotations it sees square on (off when left out)",
+          "type": "boolean"
+        },
+        "parent": {
+          "description": "The view it comes from (projected, section and detail views)",
+          "type": "integer"
+        },
+        "radius": {
+          "description": "A detail's circle on its parent: its radius on the sheet, mm",
+          "type": "number"
+        },
+        "retrieved_dimensions": {
+          "description": "The sketch dimensions it sees square on (off when left out)",
+          "type": "boolean"
+        },
+        "scale": {
+          "description": "\"1:2\", \"2:1\" or a positive number; \"parent\" for its parent's; \"fit\" for one that fits the sheet (a base view's)",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "sheet": {
+          "description": "The sheet, from 0 (default 0)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "side": {
+          "description": "A projected view's side of its parent; from at when left out",
+          "enum": [
+            "right",
+            "left",
+            "above",
+            "below",
+            "above_right",
+            "above_left",
+            "below_right",
+            "below_left"
+          ],
+          "type": "string"
+        },
+        "style": {
+          "additionalProperties": false,
+          "description": "How the view is drawn",
+          "properties": {
+            "hidden_lines": {
+              "default": false,
+              "type": "boolean"
+            },
+            "polygonal": {
+              "default": false,
+              "description": "Projected from a triangulation (quicker on large bodies)",
+              "type": "boolean"
+            },
+            "shaded": {
+              "default": false,
+              "type": "boolean"
+            },
+            "tangent_edges": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "subject": {
+          "description": "What a base view shows: {\"type\": \"design\"} (the bodies shown now), {\"type\": \"occurrence\", \"occurrence\": \"O1/O4\"} or {\"type\": \"bodies\", \"bodies\": [{\"body\": \"F2.b0\", \"occurrence\": \"O1\"}]} or a sheet-metal body's Flat Pattern {\"type\": \"flat_pattern\", \"body\": \"F3.b0\", \"occurrence\": \"O1\", \"bend_notes\": false} (its developed blank seen square on with its bend lines; occurrence and bend_notes optional)",
+          "properties": {
+            "type": {
+              "enum": [
+                "design",
+                "occurrence",
+                "bodies",
+                "flat_pattern"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "description": "The view's type",
+          "enum": [
+            "base",
+            "projected",
+            "section",
+            "detail"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "type"
+      ],
+      "title": "add_drawing_view",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Drawings in the design",
+    "sections": [],
+    "text": "Drawings in the design\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_drawing_view` | `drawing`, `sheet` (0), `type`, and the fields of its type (below) | `view`; undo step `Add view 3 to Drawing1` |\n\n## The model's items in drawing views\n\n**A view's `model_annotations`** (`add_drawing_view`, `edit_drawing_view`;\noff when left out; the `drawing` query's views and the file list it,\nleft out when off): the model's shown annotations whose plane the view\nsees square on, each laid out by the drawing's engine (the same as the\ndrawing's own annotations: its paper text height, its defaults, the\ndrawing's decimals where the annotation has none) with the model's value,\nformat, tolerance, letter, frame and words, worked out whenever the sheet\nis drawn, so they follow the model:\n\n- a length (`distance`, `offset`, `axis_distance`, `center_distance`) a\n  linear dimension between its measured ends, horizontal or vertical\n  where they lie level or plumb in the view, else aligned; a radius and a\n  diameter of their circle (end on, or from the side for a diameter on a\n  leader); an angle between its rays;\n\n- a note, a material or process note and a hole callout a note on a\n  leader to the arrow's point with the model's lines; a datum label a\n  datum label of its letter; a feature control frame a frame (one that\n  stands under a dimension on a leader to that dimension's first point);\n\n- a hole callout (and a frame under it) where the view sees its hole end\n  on, whatever its own plane.\n\n## Exploded views\n\n**Drawings.** A base view of a drawing (`add_drawing_view`,\n`edit_drawing_view`: `explode`, a view's name; `\"\"` assembled again)\nshows its subject at the explode's places, every step done: each body\nmoved by its occurrence's offset, and the trail lines as thin phantom\nlines (ISO 128 type 05, narrow) cut by a detail's circle and breaks as\nthe edges are. Its projected, section and detail views show their base\nview's explode (giving one of them `explode` is refused). The explode\nview must be of the drawing's component. Balloons and the parts list work\non it as on an assembled view. The `drawing` query gives each view's\n`explode` (its base view's). An explode view that is gone draws the view\nassembled, with a warning.\n\n## Flat Pattern views\n\nA base view of a drawing can show a sheet-metal body's Flat Pattern, so\nthat the flat blank is dimensioned on a drawing sheet: `add_drawing_view`\n(and `edit_drawing_view`) with `\"subject\": {\"type\": \"flat_pattern\",\n\"body\": \"F3.b0\"}`, with the body's `occurrence` (a path from the drawing's\ncomponent, as a chosen body's; left out: wherever the design places it)\nand `\"bend_notes\": false` to leave its bend notes out (on when left out,\nnot written then). The blank is the body's Flat Pattern with its own\nsettings (fixed panel, x axis, Seen From side; a new item's when the body\nhas none), as the cut sheet's Flat Pattern parts and the DXF take it\n(`Document::developed_flat_pattern`).\n\n- **Its direction is the pattern's.** The view looks square onto the\n  developed solid along the pattern's frame where the body is placed:\n  the view's x is the frame's x and its y the frame's y (the direction to\n  the eye their cross product), so that it is the flat picture the cut\n  sheet and the DXF draw, mirrored when the pattern is seen from the back.\n  Whatever `direction` `add_drawing_view` is given is replaced by it (it\n  is written as a given `{\"toward_eye\", \"x_axis\"}`); whenever the sheet is\n  drawn it follows the pattern (a moved body, another fixed panel or\n  side), and the `drawing` query's `direction` is the one it is drawn\n  with. `edit_drawing_view` with a `direction` for it is refused (`a Flat\n  Pattern view looks square onto its blank: its orientation follows the\n  Flat Pattern`); its `scale`, `rotation`, `label`, breaks, style and line\n  styles work as on any base view.\n\n- **No projected or section views** come from it (a flat blank's side\n  views add little): `add_drawing_view` of one is refused (`view 2: a\n  Flat Pattern view has no projected or section views`); details of it\n  are drawn as of any view, with its bend lines and the notes inside\n  their circle.\n\nTested by `core/model-tests/drawing-views/src/flat_pattern_view_tests.rs`\n(a flat sheet on the mock kernel: the blank square on whatever direction\nis given, the direction edit and a projected view refused, a turned view,\nthe notes off and on, refused on a view of the folded body, a wider\nsketch and the back side followed, the view kept with the reason in words\nunder a scale and drawn again after it, the design file round trip, a\nbody that is no sheet refused in words), the CLI script\n`tools/cli/tests/drawing_flat_pattern_view.json` (an L through OCCT: its\nblank's size, its down bend in the phantom pattern with its note, a\ndimension of the bend line and one of the blank's developed length picked\non the sheet, the back side's up bend in the chain pattern, a longer\nflange followed, the notes off, the view broken under a scale and drawn\nagain once it is suppressed), `compose.rs`'s unit test (the pens, the\nnotes' words and their reading direction) and the UI test\n`tools/ui-scripts/drawing-flat-pattern-view.mitcad-ui` on Linux, Windows\nand macOS (app/COMMANDS.md, \"Base View\"). The application also places\none with Flat Pattern View on the drawing and Create Drawing of Flat\nPattern from the model (mitcad#2446, app/COMMANDS.md; the UI test\n`tools/ui-scripts/drawing-flat-pattern-commands.mitcad-ui`), each the\nsame `add_drawing_view`.\n\n## A section limited to its line\n\n`add_drawing_view` of a `section` takes `bounded` (false): limited to its\nline. Then only what lies on the normal's side **and** within the line's\nstretch goes (the prism of that stretch of the plane along the normal, as\ndeep as the part), and only that stretch of the plane is cut and hatched;\nthe rest of the part stays whole and is drawn as seen. A flange cut along\na radius from beyond its rim to near its middle shows the upper profile\nhatched and the lower half seen from outside, its holes hidden. The mark\non the parent runs along the line as drawn. `edit_drawing_view` takes\n`bounded` (true or false) for a section that has its line on a parent\n(`view 3 has no line on a parent view to limit its section to`\notherwise); any other view refuses it (`view 1 has no section line`).\nThe `drawing` query gives a section's `bounded`.\n\n## Drawing center line ends, section letters and Drawing settings\n\n**Drawing settings.** `edit_drawing` takes, besides `decimals`,\n`text_height` and `standard`: `center_pattern` (the pattern of the center\nmarks and centerlines added by hand whose own is Auto; `null` for long\ndash dotted), `center_reach` (paper mm, -100 to 100, added to every end\nof those center marks and centerlines; `null`: 0), `letter_gap` (how far\na section's letters stand behind their arrows, paper mm, 0 to 100; `null`:\n1.5), `sections_along_line` (new section views are made with `bounded`\ntrue when `add_drawing_view` leaves `bounded` out) and `drag_box` (Show\nDimension Drag Box, read by the app). They are stored in the drawing's\n`defaults` and listed by the `drawing` query under the same names. A\ndimension's own `format.decimals` still wins over the drawing's\n`decimals`, and clearing it takes the drawing's again (mitcad#729).\n\n## Drawings in the design\n\n**Projected once, inside the command** (mitcad#1997). A view added or\nedited is projected at the scale it keeps inside its command:\n`add_drawing_view`, `edit_drawing_view` (all but a move or a label's\nmove) and `edit_drawing_sheet` (when its projection method turns views)\nwork their sheet out before they keep it, so the `drawing` query after\nthem takes every view from the cache, and the work is the command's job\nin the application (its progress after 400 ms, its Cancel). A base view's\nscale that fits the sheet (`\"fit\"`, left out, or `\"parent\"` on a base\nview) comes from the boxes of its bodies seen along it, not from a\nprojection: the view is projected once, at that scale (only a kernel\nwithout bodies' boxes projects it first to measure it). In a job the\nkernel's projection is given up on a Cancel (OCCT's hidden-line removal\nlooks at no progress, `core/ffi/src/kernel/abandon.rs`) and the command\nis refused (`the computation was canceled`), the drawing as it was; the\nkernel's time limit (300 s, `MITCAD_KERNEL_TIME_LIMIT`) gives a\nprojection up too, and the view is then not drawn (its `error`). For\ntests the job's delay (`RecomputeMonitor::set_test_delay`; the\napplication's `MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000`)\nholds each projection that long, ending early on a cancel.\n\n## Annotations on drawing views\n\n**Views.** `add_drawing_view` and `edit_drawing_view` take\n`center_marks` (on when a view is added: a centre mark on each circle\nthe view sees end on that turns half way round at least, a half hole's\ntoo, concentric ones once, and a centreline on each round face it sees\nfrom the side whose ends do; inside a detail's circle, outside breaks\nand behind a section's plane only; a view without hidden lines marks only\nthe circles and round faces it draws, not the holes the part hides, such\nas a cross hole seen from the side through a bar, mitcad#1286) and\n`retrieved_dimensions` (off: the\ndimensions of the sketches that shape the bodies the view shows (those\nof the features that made or name them, and of their components'\nfeatures that neither make nor name a body), seen square on, where the\nview shows them (behind a section's plane, in a detail's circle, beside\nbreaks), written by #702's engine; the root's drawings; not on pictorial\nviews). A component's sketch dimensions are drawn where its occurrences\nput them: once for each placement of its bodies the view shows, through\nthat occurrence's transform (mitcad#744; a sketch of the drawing's own\ncomponent that made a body of another component where it is), and the\nsquare-on test and the section, detail and break filters take them\nthere; the sheet's `sketch_dimensions` place them the same way. A sketch\ndimension a view retrieves is not drawn again by the sheet's\n`sketch_dimensions`. A view's deletion takes its annotations along.\n\n## Cut sheets\n\nThe generic drawing commands work on a cut sheet's parts as on views:\n`edit_drawing_view` with `place`, `move` or `rotation` (any other field\nis refused), `delete_drawing_view`, `edit_drawing` (its name),\n`delete_drawing`; `add_drawing_view` is refused. `export_drawing` with\nthe cut sheet as `drawing` writes it as `export_cut_sheet` does, without\nlabels.\n",
+    "truncated": false
+  }
+]

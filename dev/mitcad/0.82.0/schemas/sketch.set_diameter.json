@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Makes a radius dimension a diameter or a diameter a radius, in place; what uses its parameter keeps its value. Its reference: model_reference {\"command\": \"sketch.set_diameter\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.set_diameter",
+      "diameter": false,
+      "dimension": "k3",
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch.set_diameter"
+    },
+    "diameter": {
+      "default": true,
+      "description": "Diameter (true) or radius",
+      "type": "boolean"
+    },
+    "dimension": {
+      "description": "The dimension (k<n>)",
+      "type": "string"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "dimension"
+  ],
+  "title": "sketch.set_diameter",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

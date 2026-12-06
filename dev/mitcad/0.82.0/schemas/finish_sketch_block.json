@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Finish Block: the open block's geometry becomes the block and every instance follows (constraints on removed geometry are reported in warnings), or with cancel the block stays as it was. A sketch made for the edit goes. Its reference: model_reference {\"command\": \"finish_sketch_block\"}.",
+  "examples": [
+    {
+      "cmd": "finish_sketch_block"
+    }
+  ],
+  "properties": {
+    "cancel": {
+      "default": false,
+      "description": "Leave the block as it was",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "finish_sketch_block"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "finish_sketch_block",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

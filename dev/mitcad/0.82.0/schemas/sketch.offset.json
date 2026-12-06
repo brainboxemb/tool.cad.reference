@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Offsets a chain of joined curves, or a closed curve, to its right (a closed curve: positive is out). Its reference: model_reference {\"command\": \"sketch.offset\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.offset",
+      "curves": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "distance": 2,
+      "sketch": "F1"
+    },
+    {
+      "cmd": "sketch.offset",
+      "curves": [
+        "c1"
+      ],
+      "direction": "two_sides",
+      "distance": 3,
+      "distance2": 5,
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch.offset"
+    },
+    "corners": {
+      "default": "sharp",
+      "description": "The outer corners",
+      "enum": [
+        "sharp",
+        "round"
+      ],
+      "type": "string"
+    },
+    "curves": {
+      "description": "The chain (c<n>)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "direction": {
+      "default": "one_side",
+      "description": "two_sides: a second offset on the other side by distance2; symmetric: by the same distance (mitcad#3215)",
+      "enum": [
+        "one_side",
+        "two_sides",
+        "symmetric"
+      ],
+      "type": "string"
+    },
+    "distance": {
+      "description": "The distance: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "distance2": {
+      "description": "two_sides: the other side's distance, above zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "curves",
+    "distance"
+  ],
+  "title": "sketch.offset",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

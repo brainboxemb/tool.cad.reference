@@ -1,0 +1,48 @@
+[
+  {
+    "id": "form.repair",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "feature"
+      ],
+      "title": "Edit",
+      "type": "object"
+    },
+    "label": "Repair Form Support",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "feature": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "form": true
+      },
+      "required": [
+        "feature",
+        "error",
+        "form"
+      ],
+      "title": "RepairReply",
+      "type": "object"
+    },
+    "params": "feature: saved associated Form id. Explicitly open structurally valid retained source after support resolution fails; ordinary edit stays strict. Reattach through a qualified tool preview and Apply, or Cancel; unresolved source cannot Finish."
+  }
+]
