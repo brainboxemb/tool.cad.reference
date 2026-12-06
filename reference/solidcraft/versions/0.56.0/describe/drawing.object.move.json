@@ -1,0 +1,103 @@
+[
+  {
+    "id": "drawing.object.move",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What `drawing.object.move` takes.",
+      "properties": {
+        "by_mm": {
+          "description": "How far, `[x, y]` in millimetres of paper.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "labels": {
+          "default": [],
+          "description": "Views whose label moves, not the view itself.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "objects": {
+          "description": "The things on the open drawing's sheets to move, by id: views, dimensions, notes (hole and\nhardware callouts too), balloons, feature control frames, datum features, tables, revision\ntags, placed symbols, images, and a view's label by its view's id with `labels`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "objects",
+        "by_mm"
+      ],
+      "title": "MoveParams",
+      "type": "object"
+    },
+    "label": "Move on Sheet",
+    "output": {
+      "$defs": {
+        "NotMoved": {
+          "description": "One thing `drawing.object.move` left where it is, and why.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "why": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "object",
+            "why"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `drawing.object.move` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "moved": {
+          "description": "What moved, by id: each one asked for, the views lined up with a moved view, and the labels\nasked for by their views' ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "not_moved": {
+          "description": "What stayed: a centre mark or line sits on what it marks, a sheet sketch or fill moves by its\nsketch, a chain dimension's texts sit on its members, a thing that goes with a view moved too.",
+          "items": {
+            "$ref": "#/$defs/NotMoved"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "moved"
+      ],
+      "title": "MoveResult",
+      "type": "object"
+    },
+    "params": "objects: ids of things on the open drawing's sheets: views, dimensions, notes (hole and hardware callouts are notes), balloons, feature control frames, datum features, tables, revision tags, placed symbols, images; labels?: ids of views whose label moves (the view stays); by_mm: [x, y] on paper \u2192 {moved: [ids], not_moved?: [{object, why}]}. Each moves its own place by by_mm: a view its centre (a view lined up with its parent moves along the line only, and the views lined up with it follow); what sits on a view asked for goes with it, once, and a thing asked for on a view that only followed still ends by_mm from where it was; a dimension its text, as drawing.dimension.edit's text_to_mm drags it; an anchored table keeps its anchor. What can't move stays and says why in not_moved: a centre mark or line sits on what it marks, a sheet sketch or fill moves by editing its sketch, a chain's or a set's texts sit on its members. One undo step for them all, none when nothing moves; no model is evaluated."
+  }
+]

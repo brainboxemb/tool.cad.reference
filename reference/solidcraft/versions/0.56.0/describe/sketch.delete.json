@@ -1,0 +1,180 @@
+[
+  {
+    "id": "sketch.delete",
+    "input": {
+      "$defs": {
+        "SketchEntityIds": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Ids, as a list of text (at least one, at most 10000) or a single id."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Delete curves, points and constraints (dimensions too) from a sketch, by id; a sketch's\nwires and linked geometry too. The sketch origin cannot be deleted. One undo step.",
+      "properties": {
+        "entities": {
+          "$ref": "#/$defs/SketchEntityIds",
+          "description": "What to delete: curve, point, constraint, wire, link or group ids. A group's id, or its\naxis line, ungroups the group (its curves stay); deleting a group's last member deletes\nthe group and its axis."
+        },
+        "preserve_projection_link": {
+          "default": false,
+          "description": "Keep identifiable surviving projection edges linked. Default: false, break the remaining link.",
+          "type": "boolean"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch. Default: the one being edited."
+        }
+      },
+      "required": [
+        "entities"
+      ],
+      "title": "DeleteParams",
+      "type": "object"
+    },
+    "label": "Delete Sketch Entities",
+    "output": {
+      "$defs": {
+        "BrokenLink": {
+          "description": "A projection `sketch.delete` broke off.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "link": {
+              "description": "The projection's id.",
+              "type": "string"
+            },
+            "why": {
+              "description": "Why its deleted members could not be recorded.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "link",
+            "why"
+          ],
+          "type": "object"
+        },
+        "SketchSolve": {
+          "description": "The sketch's solve after an edit.",
+          "properties": {
+            "dof": {
+              "description": "The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "planar_dof": {
+              "description": "For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "solved": {
+              "description": "Whether the constraints solved, keeping the sketch's orientation.",
+              "type": "boolean"
+            },
+            "wires_solved": {
+              "description": "For a sketch with drawn 3D curves: whether its 3D constraints hold.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "solved",
+            "dof"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.delete` returns.",
+      "properties": {
+        "broken_links": {
+          "description": "Projections part of which was deleted and whose deleted members could not be recorded:\nwhat remained of each is normal geometry now.",
+          "items": {
+            "$ref": "#/$defs/BrokenLink"
+          },
+          "type": "array"
+        },
+        "deleted": {
+          "description": "How many ids were given (all of them were found).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchSolve"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch's solve; null when it was not solved again."
+        }
+      },
+      "required": [
+        "deleted",
+        "sketch"
+      ],
+      "title": "DeleteResult",
+      "type": "object"
+    },
+    "params": "entities: [curve, point, constraint or group ids] (a group's id or its axis line ungroups the group; its last member takes the group and its axis with it; every member of the group open for Edit Group Contents closes it first, so the curves drawn in it go too); preserve_projection_link?: bool (default false: break what remains of a partially deleted projection into normal geometry). With true, leave deleted source edges out and keep the rest linked where identifiable; otherwise break it off (listed in `broken_links` with why)"
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.set_dimension",
+    "path": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes a dimension's value; a driven one becomes driving. Its reference: model_reference {\"command\": \"sketch3d.set_dimension\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.set_dimension",
+          "dimension": "k3",
+          "sketch": "F1",
+          "value": "w"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch3d.set_dimension"
+        },
+        "dimension": {
+          "description": "The dimension (k<n>)",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The 3D sketch (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "value": {
+          "description": "Its value: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "dimension",
+        "value"
+      ],
+      "title": "sketch3d.set_dimension",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "sections": [],
+    "text": "3D sketches: `spatial_sketch` and `sketch3d`\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.set_dimension` | `dimension` (`k3`), `value` | a number or expression changes its own parameter, a parameter's name binds it to that parameter, `name = expression` renames its parameter and sets it; a value that uses the dimension's own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result `user_parameters` and `notes`, as `sketch.set_dimension`'s; see [Values](#values)); a driven one becomes driving; undo step `Edit Dimension in 3DSketch1` |\n\n## Values\n\n- **A sketch dimension's value that uses the dimension's own parameter**\n  (mitcad#1535), by its name or through other parameters\n  (`BuckleDiameter * 2` in the dimension of `BuckleDiameter`), keeps\n  that parameter, with its name, expression and value, as a user\n  parameter, and the dimension takes the value as a new parameter of its\n  own (the next free `d<n>`; `Slot = BuckleDiameter * 2` names it `Slot`),\n  in the same `sketch.set_dimension` and undo step. Every expression,\n  configuration and comment that names the parameter keeps it. The bare\n  name (`BuckleDiameter`) only moves the parameter to the user parameters\n  and makes the dimension use it, at the same value. The result's\n  `user_parameters` lists what moved (`name`, `dimension`, and the\n  `parameter` the dimension uses now) and its `notes` say it\n  (`BuckleDiameter is now a user parameter (5 mm); dimension k3 is d7 =\n  BuckleDiameter * 2`), and its `note_messages` in plain words for a\n  person (`…; the dimension is d7 = BuckleDiameter * 2`, mitcad#1612: a\n  sketch command's `warnings` and `notes` are the agents', with ids, and\n  `warning_messages` and `note_messages` beside them what the application\n  shows). A parameter that another dimension of the sketch\n  uses as well stays the sketch's: the dimension only gets a parameter of\n  its own. `BuckleDiameter = BuckleDiameter * 2` (the own name on the\n  left) names and sets the own parameter as before, so it is refused as a\n  circular reference, as any parameter's own name in its own expression\n  is (`set_parameter`). A 3D sketch's dimensions follow the same rule in\n  `sketch3d.set_dimension`, with the same result fields (mitcad#1550).\n\n## 3D sketches: `spatial_sketch` and `sketch3d`\n\n**Editing** in the application (mitcad#1526, app/COMMANDS.md \"3D sketch\nediting\") sends these commands as an API client would: a relation or a\ndimension added from the selection (`sketch3d.add_constraint`,\n`sketch3d.add_dimension` without `value`: at what it measures; several\nalignments merged into one step), `sketch3d.set_dimension` and\n`sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a\ndimension or the selection (`dependents` once the user takes them),\n`sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and\n`sketch3d.replace_reference` with a source picked in the view, and\n`sketch3d.drag` with `preview` while a point, a curve (its points by one\noffset) or a tangent handle is dragged, without it on release. Tests:\n`core/model-tests/api/src/sketch3d_tests.rs`\n(`tangent_handles_curves_and_dimensions_are_edited`),\n`core/model/src/spatial_sketch_tests.rs` (`a_dragged_tangent_handle_stays`)\nand CLI `sketch3d_edit` (W2, W3 and W17 through the commands).\n\n### 3D sketches: `spatial_sketch` and `sketch3d` > Fillet of 3D sketches\n\n**Editing it later.** The radius is a dimension like any other:\n`sketch3d.set_dimension` (or a parameter bound to it) moves the tangent\npoints and the centre, the corner stays. Undo restores the corner whole:\nthe lines end at it again with their own lengths.\n",
+    "truncated": false
+  }
+]
