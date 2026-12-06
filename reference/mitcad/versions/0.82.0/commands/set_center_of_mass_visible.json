@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "set_center_of_mass_visible",
+    "path": "Center of Mass",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Shows or hides the Center of Mass marker. Its reference: model_reference {\"command\": \"set_center_of_mass_visible\"}.",
+      "examples": [
+        {
+          "cmd": "set_center_of_mass_visible",
+          "visible": false
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_center_of_mass_visible"
+        },
+        "visible": {
+          "description": "Shown or hidden",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "visible"
+      ],
+      "title": "set_center_of_mass_visible",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Center of Mass",
+    "sections": [],
+    "text": "Center of Mass\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_center_of_mass_visible` | `visible` | undo step `Show Center of Mass` / `Hide Center of Mass` unless nothing changes; refused without a marker (`the design has no Center of Mass marker`) |",
+    "truncated": false
+  }
+]

@@ -1,0 +1,288 @@
+[
+  {
+    "id": "sketch.pattern.circular",
+    "input": {
+      "$defs": {
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        },
+        "SketchPointOrId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point2"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "A point of the sketch: [x, y] or {\"x\", \"y\"} in mm, or the id of an existing point."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        },
+        "StringList": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            }
+          ],
+          "description": "A name, or a list of names."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "pattern"
+          ]
+        },
+        {
+          "required": [
+            "entities",
+            "center",
+            "count"
+          ]
+        }
+      ],
+      "description": "Make copies of sketch curves and points evenly round a centre, as an associative pattern: the\ncopies follow the originals, and the pattern keeps its own constraints. The quantity includes\nthe original. With `pattern`, edit the pattern that id names instead of making a new one:\nkeys left out keep their values, surviving instance ids are kept, and the pattern's type\ncannot change. A changed `entities` list rebuilds every copy with fresh ids. One undo step.",
+      "properties": {
+        "alignment": {
+          "description": "Where the original stands among the copies: `left`, `center` or `right`. Center\nbalances the copies round it. Default: right.",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "type": "string"
+        },
+        "angle": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The total angle, in degrees: a number or an expression, nonzero and at most 360 in size.\nA full turn spaces the copies angle/count apart; a partial one angle/(count-1). Default:\n360."
+        },
+        "center": {
+          "$ref": "#/$defs/SketchPointOrId",
+          "description": "The centre: a point [x, y] in mm (it makes a point you can constrain) or an existing\npoint's id. Left out only with `pattern`."
+        },
+        "count": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "How many, the original included: a whole number from 2 to 500 or a unitless expression\n(kept as an expression). Left out only with `pattern`."
+        },
+        "entities": {
+          "$ref": "#/$defs/StringList",
+          "description": "The curves and points to copy, by id (one id is taken as a list of one). Left out only\nwith `pattern`."
+        },
+        "pattern": {
+          "default": null,
+          "description": "The id of an existing circular pattern to edit instead of making a new one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reversed": {
+          "description": "Flip the direction, and the extra side for an even total with `center`. Default: false.",
+          "type": "boolean"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "title": "CircularPatternParams",
+      "type": "object"
+    },
+    "label": "Circular Pattern",
+    "output": {
+      "$defs": {
+        "Created": {
+          "description": "What a command added to its sketch: the ids that the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What the `sketch.pattern.*` commands return.",
+      "properties": {
+        "center": {
+          "description": "A circular pattern's centre point id; `null` for a rectangular one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "constraints": {
+          "description": "The constraints of every instance.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Created"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Everything the call added to the sketch: `{points, curves, constraints, dimensions}`."
+        },
+        "curves": {
+          "description": "The curves of every instance.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pattern": {
+          "description": "The pattern's id: give it as `pattern` to edit it.",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "pattern",
+        "center",
+        "curves",
+        "constraints",
+        "sketch"
+      ],
+      "title": "PatternResult",
+      "type": "object"
+    },
+    "params": "entities: [ids], center: [x,y] or point ref, count: 2\u2026500 (number or unitless expression, retained through edits), angle?: total deg, number or expression (default 360); alignment?: left|center|right (default right); reversed?: bool (default false). Quantity includes the original. Center balances copies around it; reversed flips the direction and extra side for even totals. Partial arcs span angle with angle/(count-1) spacing; full turns use angle/count. Adds associative pattern constraints; a coordinate center creates a constrainable point. Returns pattern and center ids. pattern?: existing pattern id to edit (omitted values retained; surviving instance ids retained). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete\u2026)"
+  }
+]

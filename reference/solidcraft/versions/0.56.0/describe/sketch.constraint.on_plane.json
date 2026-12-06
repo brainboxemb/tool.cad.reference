@@ -1,0 +1,117 @@
+[
+  {
+    "id": "sketch.constraint.on_plane",
+    "input": {
+      "$defs": {
+        "PlaneTarget": {
+          "description": "An origin plane (xy, yz or xz), a construction plane's name, or {face: [x,y,z], body?}: the planar model face through that point.",
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "face": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "face"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "SketchRef": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Hold 3D points on a plane.",
+      "properties": {
+        "plane": {
+          "$ref": "#/$defs/PlaneTarget",
+          "description": "The plane: an origin plane of the sketch's 3D space, a construction plane, or a planar\nmodel face."
+        },
+        "point": {
+          "default": null,
+          "description": "A 3D point ref: `<curve>.start`, `.end`, `.through`, `.<n>`, or a 3D point's id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "points": {
+          "default": null,
+          "description": "Several 3D point refs, each held on the plane.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "sketch": {
+          "$ref": "#/$defs/SketchRef",
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "plane"
+      ],
+      "title": "OnPlaneParams",
+      "type": "object"
+    },
+    "label": "On Plane",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.constraint.on_plane` returns.",
+      "properties": {
+        "constraints": {
+          "description": "The constraint ids, one per point (an existing one when the point already had it).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "constraints",
+        "sketch"
+      ],
+      "title": "OnPlaneResult",
+      "type": "object"
+    },
+    "params": "point: a 3D point ref (`w1.start`, `.end`, `.through`, `.<n>`, or a 3D point's id) | points: [refs]; plane: xy|yz|xz (the origin planes of the sketch's 3D space), a construction plane's name, or {face: [x,y,z], body?} (the planar model face through that point, kept by its face name); sketch?: id|name. Holds each point on the plane; refused when that conflicts with the sketch's other 3D constraints. Returns one constraint id per point"
+  }
+]

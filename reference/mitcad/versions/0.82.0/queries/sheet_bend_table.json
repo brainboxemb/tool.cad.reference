@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Bend tables and unfold equations > `sheet_bend_table` query",
+    "permitted": true,
+    "purpose": "Lists the bend tables MitCad ships, and gives the rows and CSV text of the bend table of sheet rules, of an allowance as the rules take it, or of a shipped table.",
+    "query": "sheet_bend_table",
+    "section": "`sheet_bend_table` query",
+    "sections": [],
+    "text": "### `sheet_bend_table` query\n\n`{\"query\":\"sheet_bend_table\"}` (MCP read-only) lists the shipped tables;\nwith one of `rules` (sheet rules whose allowance is a bend table),\n`allowance` (an allowance as the rules take it, with `rows`, `preset` or\n`csv`: what a panel has) or `preset` (a shipped table's id) it also gives\nthat table (the export), settled as a command would settle it:\n\n```json\n{\"query\":\"sheet_bend_table\",\"rules\":\"F1\"}\n{\"presets\":[{\"id\":\"steel\",\"label\":\"Steel\",\"rows\":264},…],\n \"values\":\"allowance\",\"preset\":\"steel\",\"rows\":[{\"thickness\":0.5,\"radius\":0.5,\"angle_deg\":5,\"value\":0.058},…],\n \"csv\":\"thickness_mm,radius_mm,angle_deg,allowance_mm\\r\\n0.5,0.5,5,0.058\\r\\n…\"}\n```\n\nRules of another method are refused (\"the allowance is a k factor, not a\nbend table\").\n\n",
+    "truncated": false
+  }
+]

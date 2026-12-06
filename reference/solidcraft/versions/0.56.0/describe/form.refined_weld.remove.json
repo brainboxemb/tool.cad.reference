@@ -1,0 +1,42 @@
+[
+  {
+    "id": "form.refined_weld.remove",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "feature"
+      ],
+      "title": "RemoveRefinedWeld",
+      "type": "object"
+    },
+    "label": "Remove Refined Form Weld",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "feature": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature"
+      ],
+      "title": "RemovedRefinedWeld",
+      "type": "object"
+    },
+    "params": "feature: refined Weld feature ID. Removes the seam as one undoable edit and restores both source bodies when the result has no dependent features."
+  }
+]

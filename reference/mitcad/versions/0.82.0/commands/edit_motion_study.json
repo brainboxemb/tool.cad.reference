@@ -1,0 +1,105 @@
+[
+  {
+    "brief": false,
+    "command": "edit_motion_study",
+    "path": "Motion studies and contact sets",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Renames a motion study, changes its steps or replaces its keys. Result: name. Its reference: model_reference {\"command\": \"edit_motion_study\"}.",
+      "examples": [
+        {
+          "cmd": "edit_motion_study",
+          "name": "Swing",
+          "new_name": "Open",
+          "steps": 50
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "edit_motion_study"
+        },
+        "keys": {
+          "description": "Its keys, replacing all",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "joint": {
+                "description": "A joint by its uid or name",
+                "type": "string"
+              },
+              "motion": {
+                "description": "The joint's motion",
+                "enum": [
+                  "tx",
+                  "ty",
+                  "tz",
+                  "rx",
+                  "ry",
+                  "rz"
+                ],
+                "type": "string"
+              },
+              "points": {
+                "description": "[step, value] points: the value (mm or radians, or an expression) at that step",
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": [
+                        "number",
+                        "string"
+                      ]
+                    }
+                  ],
+                  "type": "array"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "joint",
+              "motion",
+              "points"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The motion study by its name",
+          "type": "string"
+        },
+        "new_name": {
+          "description": "Its new name",
+          "type": "string"
+        },
+        "steps": {
+          "description": "Its number of steps",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "name"
+      ],
+      "title": "edit_motion_study",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Motion studies and contact sets",
+    "sections": [],
+    "text": "Motion studies and contact sets\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_motion_study` | `name`, `new_name`, `steps`, `keys` (all of them) | `name` |\n\n#### Commands > Timeline and parameters > Feature names are not unique\n\nA field that takes a feature by uid or name (a script's `feature` and\n`sketch` expectations, `export_sketch`'s `sketch`, the `joint` of\n`drive_joint` (also previewed), `add_motion_link`, `add_motion_study`,\n`edit_motion_study`, `set_study_key` and `remove_study_key`, the\n`profiles` query's `sketch`) reads it so:\n\n- the uid of an existing feature is that feature;\n\n- a name one feature has is that feature (a field of one kind then says\n  when it is not of that kind: `Holder is not a joint`);\n\n- a name several features have is refused with their uids and kinds,\n  `Holder names several features: F1 (sketch), F2 (extrude); give the\n  uid`, unless the field takes only one kind and exactly one of them is\n  of that kind: a `sketch` field and one sketch named Holder find that\n  sketch.\n",
+    "truncated": false
+  }
+]
