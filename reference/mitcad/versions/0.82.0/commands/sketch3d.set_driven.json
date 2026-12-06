@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.set_driven",
+    "path": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes a dimension driven or driving. Its reference: model_reference {\"command\": \"sketch3d.set_driven\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.set_driven",
+          "dimension": "k3",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch3d.set_driven"
+        },
+        "dimension": {
+          "description": "The dimension (k<n>)",
+          "type": "string"
+        },
+        "driven": {
+          "default": true,
+          "description": "Driven (true) or driving",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The 3D sketch (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "dimension"
+      ],
+      "title": "sketch3d.set_driven",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "sections": [],
+    "text": "3D sketches: `spatial_sketch` and `sketch3d`\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.set_driven` | `dimension`, `driven` (default true) | driven: it only measures, its parameter goes when nothing else uses it; driving: at its measured value |\n\n## 3D sketches: `spatial_sketch` and `sketch3d`\n\n**Editing** in the application (mitcad#1526, app/COMMANDS.md \"3D sketch\nediting\") sends these commands as an API client would: a relation or a\ndimension added from the selection (`sketch3d.add_constraint`,\n`sketch3d.add_dimension` without `value`: at what it measures; several\nalignments merged into one step), `sketch3d.set_dimension` and\n`sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a\ndimension or the selection (`dependents` once the user takes them),\n`sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and\n`sketch3d.replace_reference` with a source picked in the view, and\n`sketch3d.drag` with `preview` while a point, a curve (its points by one\noffset) or a tangent handle is dragged, without it on release. Tests:\n`core/model-tests/api/src/sketch3d_tests.rs`\n(`tangent_handles_curves_and_dimensions_are_edited`),\n`core/model/src/spatial_sketch_tests.rs` (`a_dragged_tangent_handle_stays`)\nand CLI `sketch3d_edit` (W2, W3 and W17 through the commands).\n\n## Make Driven and Make Driving on a sketch dimension\n\n`sketch.set_driven` (`dimension`, `driven`, default true) is one undo step\nnamed by the switch: **Make Driven in Sketch1** when it makes a driving\ndimension driven, **Make Driving in Sketch1** when it makes a driven one\ndriving (before, both were \"Change Dimension in Sketch1\"), as\n`sketch3d.set_driven` names its steps. Driving again keeps the measured\nvalue; a driving dimension that would over-constrain the sketch is refused\nin words and the dimension stays driven. The sketch's context menu on one\nselected dimension sends it (app/COMMANDS.md, Sketch Dimension).\n",
+    "truncated": false
+  }
+]

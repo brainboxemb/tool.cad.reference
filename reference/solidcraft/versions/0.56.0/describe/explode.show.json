@@ -1,0 +1,74 @@
+[
+  {
+    "id": "explode.show",
+    "input": {
+      "$defs": {
+        "ViewRef": {
+          "description": "An exploded view's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Show an exploded view in the model: the occurrences are drawn moved apart, and the design\nkeeps its placements. Without a view (or `none`), show the assembled placement again.",
+      "properties": {
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ViewRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The view to show, by id (a number) or name. Default: none, which shows the assembled\nplacement; `null` and the text `none` (in any case) mean the same."
+        }
+      },
+      "title": "ExplodeShowParams",
+      "type": "object"
+    },
+    "label": "Show Exploded View",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `explode.show` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The view's name; not there when the assembled placement is shown.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "view": {
+          "description": "The view shown, by id; `null` when the assembled placement is shown.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "view"
+      ],
+      "title": "ExplodeShown",
+      "type": "object"
+    },
+    "params": "view: id|name (or none: back to the assembled placement) \u2014 shown only; the design keeps its placements"
+  }
+]
