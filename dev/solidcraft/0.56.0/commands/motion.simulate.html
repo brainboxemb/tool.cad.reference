@@ -194,7 +194,7 @@ Referenced types
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Simulate the assembly’s moving rigid groups as rigid bodies under gravity, through its joints and motion links, from where they are now and at rest. Read-only: the design does not move.
 Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 Field Type Required here Description Constraints duration number Yes Simulated time, s (&gt; 0, at most 3600). format: &#34;double&#34; dampers array | null No End-of-stroke dampers at joint limits, each {joint, index?, bound, stroke, model?, c?, table?, return_spring?, max_energy_per_impact_j?, max_energy_per_hour_j?}; the run reports every impact and warns when one exceeds a damper’s energy capacity. drives array | null No Imposed motions: joint values made to follow a profile (the run reports what they take), each {joint, index?, profile} or {study, duration?}. Units: degrees for angular values and mm for linear ones (rates per second); the profile should start at the joint’s own value. end_stops EndStopsParam | null No How the joints’ motion limits stop the motion (a rigid stop by default, or a compliant end-stop with a stiffness and damping): {stiffness?, damping?, limits?: [{joint, index?, bound?, stiffness?, damping?}]}. forces array | null No Force elements: motors, joint springs, springs between two parts and loads. Units: N, N·m, mm, degrees, N/mm, N·m/rad (see each). gravity array | null No Gravity, mm/s² (default [0, 0, −9806.65]: standard gravity along −Z). minItems: 3; maxItems: 3 include_reactions boolean | null No Return the force and torque each joint puts on its B side at every sample (default false). integrator IntegratorParam | null No How the equations are stepped: “rk4” (default: fixed steps of `step`) or an adaptive Dormand–Prince 5(4) with error control, {“type”: “adaptive”, “rel_tol”?, “abs_tol”?, “min_step”?, “max_step”?} (tolerances default 1e-6, steps 1e-9 s to the output interval; `step` is then unused). output_interval number | null No Time between the samples returned, s (default: duration / 100; at least the step with “rk4”). format: &#34;double&#34; output_path string | null No Also write the whole result, samples included, to this JSON file. step number | null No Integration step, s (default 0.001). format: &#34;double&#34; study IdOrName | null No A motion study followed as drives over the simulated duration (as `drives: [{study}]`). summary_only boolean | null No Return the `summary` only, no samples (default false). use_joint_dynamics boolean | null No Apply the damping of `joint.dynamics` as a damper on each joint value (default false: joint dynamics are ignored; friction is not simulated). Structure: dampers Array item — DamperParam Structure: drives Array item — DriveParam Structure: end_stops anyOf 1 — EndStopsParam anyOf 2 — null Structure: forces Array item — ForceParam Structure: gravity Array item — number: format: &#34;double&#34; Structure: integrator anyOf 1 — IntegratorParam anyOf 2 — null Structure: study anyOf 1 — IdOrName anyOf 2 — null Referenced types Input JSON Schema type AdaptiveIntegrator object">
-	<meta itemprop="wordCount" content="9711">
+	<meta itemprop="wordCount" content="9715">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="motion.simulate">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Simulate the assembly’s moving rigid groups as rigid bodies under gravity, through its joints and motion links, from where they are now and at rest. Read-only: the design does not move.
@@ -326,6 +326,8 @@ Field Type Required here Description Constraints duration number Yes Simulated t
       <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/solidcraft/0.57.0/">0.57.0</a>
       
         <a href="/tool.cad.reference/dev/solidcraft/0.56.0/" aria-current="true">0.56.0</a>
       
@@ -3682,6 +3684,12 @@ Field Type Required here Description Constraints duration number Yes Simulated t
 			</tr>
 	</thead>
 	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/dev/solidcraft/0.57.0/commands/motion.simulate.html">0.57.0</a>
+</td>
+					<td>metadata changed</td>
+					<td>unchanged</td>
+			</tr>
 			<tr>
 					<td>0.56.0 (current)</td>
 					<td>unchanged</td>

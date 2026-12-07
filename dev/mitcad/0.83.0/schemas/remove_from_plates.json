@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Takes plate items (bodies and occurrences) off their print plates, back to the first plate; a target that is no item is refused (hide a body to keep it off the plates). Its reference: model_reference {\"command\": \"remove_from_plates\"}.",
+  "examples": [
+    {
+      "cmd": "remove_from_plates",
+      "items": [
+        {
+          "occurrence": "O1"
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "remove_from_plates"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "body"
+            ]
+          },
+          {
+            "required": [
+              "occurrence"
+            ]
+          }
+        ],
+        "properties": {
+          "body": {
+            "description": "A printed body by its uid (F2.b0) or name",
+            "minLength": 1,
+            "type": "string"
+          },
+          "count": {
+            "description": "Not read",
+            "type": "integer"
+          },
+          "occurrence": {
+            "description": "An occurrence by its path of uids or names (\"O1/O4\", \"Arm:1/Pin:2\"): its printed bodies as assembled",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "items"
+  ],
+  "title": "remove_from_plates",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>datum – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Queries &gt; Analysis queries
+Native reference text Queries &gt; Analysis queries
+Query Fields Result datum uid (F3 or xy) type plane: origin, normal, x_axis, y_axis; axis: origin, direction; point: point; display_size and drawn as datums gives them Feature definitions &gt; construction_plane, construction_axis, construction_point Fractions and lengths beyond a path’s ends continue straight along the end tangent. A plane’s frame (x_axis, y_axis) is what a sketch on it uses: offsets and angles move the reference frame; other planes take the model X axis projected onto them (Y when X is along the normal). Inputs that do not fit (parallel lines, collinear points, lines that pass each other) fail the feature with a message. The preview of a construction feature adds its datum." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.83.0/queries/datum.html" itemprop="url" />
+
+<meta property="og:title" content="datum">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Queries &gt; Analysis queries
+Native reference text
+    Queries &gt; Analysis queries
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					datum
+					uid (F3 or xy)
+					type plane: origin, normal, x_axis, y_axis; axis: origin, direction; point: point; display_size and drawn as datums gives them
+			
+	
+
+Feature definitions &gt; construction_plane, construction_axis, construction_point
+    Fractions and lengths beyond a path&rsquo;s ends continue straight along the
+end tangent. A plane&rsquo;s frame (x_axis, y_axis) is what a sketch on it
+uses: offsets and angles move the reference frame; other planes take the
+model X axis projected onto them (Y when X is along the normal). Inputs
+that do not fit (parallel lines, collinear points, lines that pass each
+other) fail the feature with a message. The preview of a construction
+feature adds its datum.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.83.0/queries/datum.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="datum">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Queries &gt; Analysis queries
+Native reference text Queries &gt; Analysis queries
+Query Fields Result datum uid (F3 or xy) type plane: origin, normal, x_axis, y_axis; axis: origin, direction; point: point; display_size and drawn as datums gives them Feature definitions &gt; construction_plane, construction_axis, construction_point Fractions and lengths beyond a path’s ends continue straight along the end tangent. A plane’s frame (x_axis, y_axis) is what a sketch on it uses: offsets and angles move the reference frame; other planes take the model X axis projected onto them (Y when X is along the normal). Inputs that do not fit (parallel lines, collinear points, lines that pass each other) fail the feature with a message. The preview of a construction feature adds its datum.">
+	<meta itemprop="wordCount" content="2131">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="datum">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Queries &gt; Analysis queries
+Native reference text Queries &gt; Analysis queries
+Query Fields Result datum uid (F3 or xy) type plane: origin, normal, x_axis, y_axis; axis: origin, direction; point: point; display_size and drawn as datums gives them Feature definitions &gt; construction_plane, construction_axis, construction_point Fractions and lengths beyond a path’s ends continue straight along the end tangent. A plane’s frame (x_axis, y_axis) is what a sketch on it uses: offsets and angles move the reference frame; other planes take the model X axis projected onto them (Y when X is along the normal). Inputs that do not fit (parallel lines, collinear points, lines that pass each other) fail the feature with a message. The preview of a construction feature adds its datum.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.83.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.83.0/" aria-current="true">0.83.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/#category-queries" aria-current="true"><span>queries</span><small>239</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.83.0/">0.83.0</a></nav>
+  <h1>datum</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.83.0/queries/datum.json">Native JSON</a>
+</p>
+<p>Queries &gt; Analysis queries</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Queries &gt; Analysis queries</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>datum</code></td>
+					<td><code>uid</code> (<code>F3</code> or <code>xy</code>)</td>
+					<td><code>type</code> <code>plane</code>: <code>origin</code>, <code>normal</code>, <code>x_axis</code>, <code>y_axis</code>; <code>axis</code>: <code>origin</code>, <code>direction</code>; <code>point</code>: <code>point</code>; <code>display_size</code> and <code>drawn</code> as <code>datums</code> gives them</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="feature-definitions--construction_plane-construction_axis-construction_point">Feature definitions &gt; construction_plane, construction_axis, construction_point<span class="hx:absolute hx:-mt-20" id="feature-definitions--construction_plane-construction_axis-construction_point"></span>
+    <a href="#feature-definitions--construction_plane-construction_axis-construction_point" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Fractions and lengths beyond a path&rsquo;s ends continue straight along the
+end tangent. A plane&rsquo;s frame (<code>x_axis</code>, <code>y_axis</code>) is what a sketch on it
+uses: offsets and angles move the reference frame; other planes take the
+model X axis projected onto them (Y when X is along the normal). Inputs
+that do not fit (parallel lines, collinear points, lines that pass each
+other) fail the feature with a message. The <code>preview</code> of a construction
+feature adds its <code>datum</code>.</p>
+<h4 data-hextra-search-id="commands--visibility-and-display--display-size-of-construction-planes-and-axes">Commands &gt; Visibility and display &gt; Display size of construction planes and axes<span class="hx:absolute hx:-mt-20" id="commands--visibility-and-display--display-size-of-construction-planes-and-axes"></span>
+    <a href="#commands--visibility-and-display--display-size-of-construction-planes-and-axes" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><ul>
+<li>
+<p>The <code>datums</code> and <code>datum</code> queries list <code>&quot;display_size&quot;</code> for a datum that
+has one (left out otherwise); the design file keeps it on the feature
+(<code>&quot;display_size&quot;: 40</code>, left out when not set), a design comparison lists
+it as a <code>display_size</code> change. Deleting the feature forgets it; a file
+with a size on another feature reads without it, a size that is not a
+positive number is refused. Code: <code>document/browser.rs</code>. Tests:
+<code>core/model-tests/api/src/datum_display_size_tests.rs</code>.</p>
+</li>
+<li>
+<p><strong>Where it is drawn (mitcad#1827, GitHub mitcad/Mitcad#321):</strong> without a
+<code>display_size</code> a construction plane or axis is drawn at the size and
+shape of what it is made from, worked out with the feature
+(<code>features/construction/drawn.rs</code>), so it follows the model. The
+<code>datums</code> and <code>datum</code> queries (and a construction feature&rsquo;s preview,
+under <code>datum</code>) give it as <code>drawn</code>:</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="queries--analysis-queries">Queries &gt; Analysis queries<span class="hx:absolute hx:-mt-20" id="queries--analysis-queries"></span>
+    <a href="#queries--analysis-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>analysis_shape(request)</code> returns a shape handle for display, null when
+there is none:</p>
+<table>
+	<thead>
+			<tr>
+					<th><code>shape</code></th>
+					<th>Fields</th>
+					<th>Shape</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>datum</code></td>
+					<td><code>uid</code> (<code>F3</code>, <code>xy</code>), <code>size</code> (default 100)</td>
+					<td>a square face, an edge or a vertex</td>
+			</tr>
+			<tr>
+					<td><code>section</code></td>
+					<td><code>plane</code>, <code>body</code>, <code>occurrence</code> (optional), <code>curves</code> (default false)</td>
+					<td>the section faces, or curves</td>
+			</tr>
+			<tr>
+					<td><code>clip</code></td>
+					<td><code>plane</code>, <code>body</code>, <code>occurrence</code> (optional)</td>
+					<td>the body without the half-space on the plane&rsquo;s normal side; what is left of its faces, edges and vertices keeps the body&rsquo;s names (picks on the clipped view refer to the body), faces on the plane stay whole, and the caps have no names. A body the plane does not reach is not cut (mitcad#438): one behind the plane (touching it at most) is the body&rsquo;s own shape, one wholly on the normal side an empty compound</td>
+			</tr>
+			<tr>
+					<td><code>interference</code></td>
+					<td><code>a</code>, <code>b</code> (each a body uid, its component&rsquo;s only placement, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code>)</td>
+					<td>their overlap where the design places them, in the design&rsquo;s coordinates (mitcad#2685)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="preview">Preview<span class="hx:absolute hx:-mt-20" id="preview"></span>
+    <a href="#preview" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>preview</code> takes an <code>add_feature</code> or <code>edit_feature</code> command and evaluates
+it on a copy of the document without committing it. An <code>add_feature</code>&rsquo;s
+<code>component</code> (mitcad#1856) evaluates it in that component, as
+<code>add_feature</code> would add it there; the active one when left out. The
+result:</p>
+<ul>
+<li>A pattern adds <code>elements</code>: every element&rsquo;s transform as 3 rows of 4 by
+element number, suppressed ones too, and <code>element_points</code>: where each
+element is, by the same numbers (<a href="#where-a-patterns-elements-are-mitcad3050">Where a pattern&rsquo;s elements
+are</a>
+). A construction feature adds its
+<code>datum</code>. A sweep adds <code>sweep_path</code>, where its profile lies on its path
+(<a href="#sweep">sweep</a>
+, mitcad#795); a pipe too, with the number of its
+path&rsquo;s sharp corners (<a href="#pipe">pipe</a>
+, mitcad#1448).</li>
+</ul>
+<h2 data-hextra-search-id="the-choices-of-a-press-held-still-on-a-view">The choices of a press held still on a view<span class="hx:absolute hx:-mt-20" id="the-choices-of-a-press-held-still-on-a-view"></span>
+    <a href="#the-choices-of-a-press-held-still-on-a-view" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Within reach, as a click takes it</strong>: a point (an edge&rsquo;s end, a
+circle&rsquo;s centre, a curve&rsquo;s extreme point) within 2 mm of paper, an
+edge, a circle, a round face or a cut line&rsquo;s piece within 3 mm, where
+the view shows it (inside a detail&rsquo;s circle, beside a break&rsquo;s bands).
+What is taken follows the want as the click&rsquo;s does: <code>dimension</code> and
+<code>any</code> (and <code>datum</code>) points and wholes, the Dimension tool&rsquo;s centre
+pattern circles too; <code>round</code>/<code>circle</code> circles and round faces;
+<code>straight</code>/<code>line</code> straight edges (and for <code>straight</code> the centre lines
+the view draws); <code>point</code> and <code>snap</code> points (for <code>point</code> a circle&rsquo;s or a
+round face&rsquo;s centre within reach too); <code>edge</code> model edges whole. With
+<code>from</code> (a dimension&rsquo;s first pick) the extreme points along the line
+from it are among them, as for the click.</li>
+</ul>
+<h2 data-hextra-search-id="drawing-picks-a-round-face-only-where-the-view-draws-it">Drawing picks: a round face only where the view draws it<span class="hx:absolute hx:-mt-20" id="drawing-picks-a-round-face-only-where-the-view-draws-it"></span>
+    <a href="#drawing-picks-a-round-face-only-where-the-view-draws-it" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A follow-up of &ldquo;a plain click takes hidden and tangent lines only where
+the view draws them&rdquo; (mitcad#3499). <code>drawing_pick</code> (and
+<code>add_drawing_annotation</code>&rsquo;s picks given as sheet points), for every <code>type</code>
+and <code>want</code> but <code>snap</code>:</p>
+<ul>
+<li><strong>A straight edge the view draws along a round face&rsquo;s axis</strong> (both its
+ends on the axis&rsquo;s line, within 0.05 mm of paper): a click on the axis
+(within half the radius) for <code>any</code>, <code>dimension</code> or <code>datum</code> takes that
+edge rather than the face, whichever is nearer the eye. <code>round</code> and
+<code>circle</code> still take the face.</li>
+</ul>
+<h2 data-hextra-search-id="selections-by-names-and-as-entities">Selections by names and as entities<span class="hx:absolute hx:-mt-20" id="selections-by-names-and-as-entities"></span>
+    <a href="#selections-by-names-and-as-entities" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>measure</code> query&rsquo;s selections (<em>Analysis queries</em>, <em>Measure in the
+design</em>) also take what an agent has at hand without looking up ids
+first, and every refusal names the values that would be taken
+(mitcad#985; <code>api::analysis</code> <code>resolve_selection</code>, <code>occurrence_path</code>,
+<code>selection_transform</code>):</p>
+<ul>
+<li>
+<p><strong>Origin datums by name.</strong> <code>datum</code> (and a text selection) takes the
+origin datums by id or name in any case: <code>&quot;xy&quot;</code>, <code>&quot;XY&quot;</code>, <code>&quot;xz&quot;</code>,
+<code>&quot;yz&quot;</code>, <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code>, <code>&quot;z&quot;</code>, <code>&quot;origin&quot;</code>; with <code>occurrence</code> it is that
+occurrence&rsquo;s own origin datum. Anything else that is no construction
+feature is refused as <code>invalid datum top: a construction feature (&quot;F5&quot;) or an origin datum (&quot;xy&quot;, &quot;xz&quot;, &quot;yz&quot;, &quot;x&quot;, &quot;y&quot;, &quot;z&quot;, &quot;origin&quot;)</code>.
+The <code>datum</code> query takes them the same way.</p>
+</li>
+<li>
+<p><strong>The entity form.</strong> A selection can be an entity as <code>ui_state</code> lists
+the selection and <code>ui_select</code> takes it: <code>kind</code>, <code>owner</code>, <code>name</code>,
+<code>occurrence</code> (its <code>geometry</code>, <code>reference</code> and <code>text</code> are taken and not
+used, so an entity can be passed on unchanged). <code>face</code>, <code>edge</code> and
+<code>vertex</code> are <code>{&quot;body&quot;: owner, kind: name}</code>, <code>body</code> is <code>{&quot;body&quot;: owner}</code>, <code>plane</code>, <code>axis</code> and <code>point</code> are <code>{&quot;datum&quot;: owner}</code> (<code>name</code>
+empty), each with the entity&rsquo;s <code>occurrence</code>; so <code>{&quot;kind&quot;: &quot;point&quot;, &quot;owner&quot;: &quot;origin&quot;, &quot;name&quot;: &quot;&quot;, &quot;occurrence&quot;: &quot;O1/O3&quot;}</code> is that
+occurrence&rsquo;s origin point. Other kinds (sketch curves, profiles,
+components, sketches, features) are refused (<code>a sketch entity cannot be measured: …</code>), as is an entity that also gives <code>body</code>, <code>face</code>, <code>edge</code>,
+<code>vertex</code> or <code>datum</code>.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="annotations--datums-and-feature-control-frames">Annotations &gt; Datums and feature control frames<span class="hx:absolute hx:-mt-20" id="annotations--datums-and-feature-control-frames"></span>
+    <a href="#annotations--datums-and-feature-control-frames" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong><code>datum</code></strong>, a datum label (ISO 5459) on a planar face, an edge, a
+round face (its axis) or a datum plane or axis: its <code>letter</code>, one or two
+capitals but I, O and Q, each letter once in the design; left out, the
+first free one (A, B, C, … Z, then AA, AB, …). Its default name is <code>Datum&lt;letter&gt;</code>
+(<code>DatumA</code>). Its leader ends on the feature in a filled triangle: the
+drawing&rsquo;s <code>terminator</code> is <code>datum</code>. The label is <code>{&quot;text&quot;: &quot;A&quot;, &quot;datum&quot;: &quot;A&quot;}</code>.</li>
+</ul>
+<h2 data-hextra-search-id="annotations-on-drawing-views">Annotations on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th><code>type</code></th>
+					<th>Picks</th>
+					<th>Shows</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>linear</code></td>
+					<td>two</td>
+					<td>the distance of the picks along the view&rsquo;s x (<code>&quot;along&quot;: &quot;horizontal&quot;</code>), its y (<code>&quot;vertical&quot;</code>; from the picks when left out: the axis they lie further apart along) or <code>&quot;aligned&quot;</code> (square to a straight edge picked, else along the line between them); a straight edge stands for its middle, its extension line starts at its end nearer the dimension line</td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td>two straight edges or centre lines (mitcad#1693, below)</td>
+					<td>the angle between them as seen, an arc about their corner (refused for parallel ones) with an arrow at each end, each along the chord from its tip to the arc&rsquo;s point an arrow length back so that its base&rsquo;s middle lies on the arc; the value outside the arc&rsquo;s middle, across its bisector, its near edge 1 mm clear of the arc whatever the text&rsquo;s height (mitcad#1433)</td>
+			</tr>
+			<tr>
+					<td><code>radius</code>, <code>diameter</code></td>
+					<td>a circle or a round face, or a centre pattern&rsquo;s circle (mitcad#1693, below)</td>
+					<td>its true radius or diameter: end on, a line from the centre (across for a diameter) to the rim, run on to the text on a shoulder; from the side, a linear dimension across it</td>
+			</tr>
+			<tr>
+					<td><code>ordinate</code></td>
+					<td>an origin and a point</td>
+					<td>the point&rsquo;s coordinate from the origin along the view&rsquo;s x or y (<code>along</code>), on a leader to the origin&rsquo;s level</td>
+			</tr>
+			<tr>
+					<td><code>center_mark</code></td>
+					<td>a circle seen end on, or a round face from the side</td>
+					<td>crossed centre lines beyond the rim, or the face&rsquo;s centreline</td>
+			</tr>
+			<tr>
+					<td><code>centerline</code></td>
+					<td>a round face, two circles or points, or two parallel edges</td>
+					<td>the axis; the line through the centres; the line halfway between the edges, over both</td>
+			</tr>
+			<tr>
+					<td><code>note</code></td>
+					<td>one</td>
+					<td><code>text</code> (lines split at <code>\n</code>) on a shoulder, a leader to the pick&rsquo;s point nearest where it was clicked</td>
+			</tr>
+			<tr>
+					<td><code>datum</code></td>
+					<td>one</td>
+					<td>the letter (<code>letter</code>; the first one neither the drawing&rsquo;s datum labels nor the model&rsquo;s have) in a square on a leader ending in a filled triangle (ISO 5459, mitcad#1294; a filled dot on a face picked face on, <code>terminator</code>, mitcad#1296): the triangle&rsquo;s base along the pick at the tip (an edge&rsquo;s direction, a circle&rsquo;s tangent, a round face&rsquo;s outline; square to the leader on a point), on the square&rsquo;s side of it; the leader from the triangle&rsquo;s apex to the middle of the square&rsquo;s side that faces it (bottom, top, left or right), never through the square or its letter</td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td>one</td>
+					<td><code>frame</code>&rsquo;s cells (the characteristic&rsquo;s symbol drawn as lines, the zone, the datums) on a leader from the end of the frame its arrow lies beyond, else from the middle of its lower or upper side, never through the frame (mitcad#1294)</td>
+			</tr>
+			<tr>
+					<td><code>finish</code></td>
+					<td>one</td>
+					<td>ISO 1302&rsquo;s symbol on the surface: <code>finish</code> <code>{&quot;process&quot;: &quot;any&quot; | &quot;removal&quot; | &quot;no_removal&quot;, &quot;text&quot;: &quot;Ra 1.6&quot;}</code></td>
+			</tr>
+			<tr>
+					<td><code>hole_callout</code></td>
+					<td>a hole&rsquo;s circle seen end on, or its round face from the side (mitcad#2054, below)</td>
+					<td>the lines the model&rsquo;s hole callout writes for that hole (count, <code>Ø</code> or thread, <code>THRU</code> or <code>↧</code> depth, counterbore or countersink), on a shoulder with a leader to the pick, worked out whenever the sheet is drawn; <code>format</code>&rsquo;s <code>before</code>, <code>after</code> and <code>replace</code></td>
+			</tr>
+			<tr>
+					<td><code>weld</code></td>
+					<td>one: an edge, a corner or a joint&rsquo;s edge (mitcad#2350)</td>
+					<td>a weld symbol by ISO 2553 or AWS A2.4 as the drawing&rsquo;s standard says: its arrow side&rsquo;s and other side&rsquo;s welds with their sizes, all around, field weld and tail (<code>weld</code>; <em>Weld symbols on drawing views</em>)</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Datum labels on an extension line and on a face</strong> (mitcad#1296, ISO
+5459):</p>
+<ul>
+<li>A Datum Label click inside a planar face&rsquo;s outline, where the view
+sees the face face on and no edge, point or round face is within reach
+(the <code>drawing_pick</code> query&rsquo;s <code>type</code> <code>datum</code>, or its <code>want</code> <code>datum</code>;
+<code>seen</code> <code>face</code>), picks the face with the point: <code>{&quot;body&quot;, &quot;face&quot;, &quot;on_face&quot;: [u, v]}</code>, the point in the face&rsquo;s own coordinates
+(millimetres from its plane&rsquo;s origin along axes chosen from the
+plane&rsquo;s normal, in its body&rsquo;s coordinates), so it keeps its place on
+the face when the model or the view changes. The face nearest the eye
+wins. The tip is that point; <code>slide</code> moves it over the face&rsquo;s plane.
+<code>on_face</code> is refused with an edge or a point.</li>
+</ul>
+<p>The <code>drawing</code> query&rsquo;s sheet asked for has <code>annotations</code>: each view
+annotation in its file form with <code>view</code>, <code>broken</code>, <code>label</code> (its words on
+one line: <code>40 ±0.1</code>, <code>Ø10 H7</code>, a note&rsquo;s lines joined by <code>/</code>, a datum&rsquo;s
+letter, a frame&rsquo;s cells joined by <code>|</code>), <code>value</code> (a dimension&rsquo;s, mm or
+radians), <code>measured</code> (a dimension&rsquo;s value as the sheet writes it without
+its own texts: its prefix, value and tolerance, <code>40 ±0.1</code>, what a
+<code>format.replace</code> stands in place of; mitcad#1292), <code>warning</code> (a fit code out of range, a datum referred to that no
+label has), <code>box</code> (on the sheet), or <code>error</code>; then the text notes
+(<code>&quot;type&quot;: &quot;text&quot;</code>, <code>text</code>, <code>at</code>, <code>box</code>). Views list <code>center_marks</code>,
+<code>retrieved_dimensions</code> and their annotations&rsquo; ids. Groups: <code>dimension</code>
+(<code>id</code> <code>A3</code>), <code>center-mark</code>, <code>note</code>, <code>datum</code>, <code>feature-control-frame</code>,
+<code>surface-finish</code>, <code>retrieved-dimension</code>. The export draws them and counts
+the dimensions in its <code>dimensions</code>.</p>
+<h2 data-hextra-search-id="a-drawn-lines-own-edge-the-hovered-body-and-the-previews-value">A drawn line&rsquo;s own edge, the hovered body and the preview&rsquo;s value<span class="hx:absolute hx:-mt-20" id="a-drawn-lines-own-edge-the-hovered-body-and-the-previews-value"></span>
+    <a href="#a-drawn-lines-own-edge-the-hovered-body-and-the-previews-value" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A line the view draws is its straight edge&rsquo;s.</strong> A click for anything
+(<code>drawing_pick</code>&rsquo;s <code>want</code> <code>any</code>, <code>dimension</code> or <code>datum</code>, the Dimension
+tool&rsquo;s Auto, a linear dimension, a note) that finds a round face seen from the side
+(<code>&quot;seen&quot;: &quot;axis&quot;</code>) on its outline, nearer the outline than half its
+radius from its axis, picks instead the straight edge drawn along that
+outline within 3 mm of paper, parallel to the axis: the edge where a
+rounded tube&rsquo;s corner meets its flat side lies on the tube&rsquo;s long line,
+which is also the round face&rsquo;s outline. Alone that edge is the tube&rsquo;s
+length. A click on the face&rsquo;s axis keeps the face, and the <code>radius</code>,
+<code>diameter</code> and centre mark types (<code>want</code> <code>circle</code>) pick the face on its
+outline too.</p>
+<h2 data-hextra-search-id="coordinate-system">Coordinate System<span class="hx:absolute hx:-mt-20" id="coordinate-system"></span>
+    <a href="#coordinate-system" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Its datum</strong> is a plane with the frame (as a joint origin&rsquo;s): the
+<code>datum</code> and <code>datums</code> queries give <code>type</code> <code>plane</code>, <code>origin</code>, <code>x_axis</code>,
+<code>y_axis</code> and <code>normal</code> (Z). So everything that takes a plane with its
+frame takes it: a sketch on it (<code>sketch.create</code> with <code>&quot;plane&quot;: &quot;F5&quot;</code>:
+the sketch&rsquo;s x and y along the frame&rsquo;s X and Y), a joint&rsquo;s or joint
+origin&rsquo;s geometry (the frame itself), Align&rsquo;s plane, and another
+coordinate system&rsquo;s <code>z_axis</code> (its Z).</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

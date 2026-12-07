@@ -1,0 +1,29 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Read a document using one existing JSON model query. model_reference lists the query names and gives each one's arguments and result (identities and units too). print_thickness answers its summary only (thinnest wall, where, regions, thin_triangles) unless the query sets triangles (true, with max_triangles to cap them). What numbers miss (a slab past a gable, a cut under a step) shows in a picture: model_render.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "document": {
+        "description": "Explicit document handle returned by document_create or document_open",
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "query": {
+        "description": "One JSON query object {\"query\": \"<name>\", ...its fields}, for example {\"query\": \"bodies\", \"properties\": true}; model_reference lists the queries and gives each one's fields",
+        "type": "object"
+      }
+    },
+    "required": [
+      "document",
+      "query"
+    ],
+    "type": "object"
+  },
+  "name": "model_query"
+}

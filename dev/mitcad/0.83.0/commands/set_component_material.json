@@ -1,0 +1,69 @@
+[
+  {
+    "brief": false,
+    "command": "set_component_material",
+    "path": "Materials",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets a component's default material for its bodies without one of their own. Its reference: model_reference {\"command\": \"set_component_material\"}.",
+      "examples": [
+        {
+          "cmd": "set_component_material",
+          "component": "C0",
+          "material": "pla"
+        }
+      ],
+      "properties": {
+        "appearance_id": {
+          "description": "One of the material's appearances for its bodies without one of their own; left out: the material's default",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "set_component_material"
+        },
+        "component": {
+          "description": "The component by uid (C0 the root) or name",
+          "type": "string"
+        },
+        "library": {
+          "description": "The material is that library's item, copied into the design (or its copy reused) in the same undo step",
+          "enum": [
+            "base",
+            "user",
+            "project"
+          ],
+          "type": "string"
+        },
+        "material": {
+          "description": "A material's id (with library: that library's item); null or left out: none of its own",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "The project's folder, when the design is in one (the project library's place)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "component"
+      ],
+      "title": "set_component_material",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Materials",
+    "sections": [],
+    "text": "Materials\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_component_material` | `component` (uid, `C0` the root, or name), `material` (an id, or null: none of its own), `library` (`base`, `user`, `project`: `material` is that library's item), `project` | undo step `Set Default Material of Arm` unless nothing changes; a library's item is copied in first (or the design's copy of it reused) in the same step |\n\nA filament's colour is its appearance\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_component_material` | as in [Materials](commands-2.md#materials), and `appearance_id` | `{}`; one undo step `Set Default Material of Arm` |\n\n## Material targets\n\n- `default`: the component's own default material (`set_component_material`),\n  null without one or for `bodies`.\n\n### Component libraries > Materials of inserted components\n\nA component inserted with `insert_component`, from a library (`library`)\nor a file (`path`), linked or as a copy, has the materials and\nappearances its source design gives its bodies, so that its masses,\nparts list and looks are those of the source:\n\n- **No material in the source:** a body whose source design names no\n  material for it gets none of its own. It is made of the design's\n  default material, named as the body's component's or the root's\n  (`set_component_material`), and of no material where the design names\n  none: no density and no mass, never a silent steel (mitcad#1817).\n\n## Print profiles\n\n- **Chosen in one step.** `set_body_material`, `set_component_material`\n  and `set_property` (the `profile` of `Print Printer` or `Print\n  Process`) take `library` (`base`, `user`, `project`) beside the id, and\n  `project`: the design's copy of that item is used, else the item is\n  copied in, in the same undo step as the choice (named as the choice).\n\n## A filament's colour is its appearance\n\n- **A component's appearance.** `set_component_material` takes\n  `appearance_id` too: the appearance of the component's default material\n  that its bodies without one of their own print with (left out: the\n  material's default; refused without a material). The design file keeps\n  it in the component's `component_materials` entry (`appearance`). A\n  file whose entry names an appearance neither the design nor the library\n  has (edited by hand) still opens: that appearance is dropped, the\n  component keeps its material and shows the material's appearance, and\n  `load_warnings` says so (`component_materials[0]: there is no\n  appearance no_such_look; the component shows its material's`;\n  mitcad#1150). The\n  `materials` query gives a material's `component_appearances`\n  (`{\"C2\": \"plastic_black\"}`, only the components that chose one).\n\n- **Outside the list.** An appearance a body gets outside the list of the\n  design's material it is made of joins that list for the design, in the\n  same undo step: `set_body_appearance` (the Appearance command; not an\n  `expression`), `set_body_material` and `set_component_material` with an\n  `appearance_id`. A built-in material cannot change in a design: its list\n  stays, and the body's appearance counts as set by hand. The model's own\n  `set_body_appearance` (imports) adds nothing.\n\n- **A library's material** (mitcad#1067; `print_library.rs`,\n  `document/print_library.rs`, `document/library_items.rs`) keeps its\n  whole list: its file carries every appearance of the list that is not\n  the library's, the default's in `appearance` as before and the others\n  in `appearances` (in the list's order; left out when there are none, so\n  a material of one appearance is written as before). `save_to_print_library`,\n  `create_material` and `edit_material` with a `library` carry them from\n  the design (or from the item duplicated). Inserting the item into a\n  design (`copy_from_print_library`, a `library` named by\n  `set_body_material` or `set_component_material`,\n  `update_from_print_library`, `create_material` based on it) brings the\n  whole list: a carried appearance the design does not have is added; one\n  the design has of the same id and look is used; one of the same id and\n  another look comes under a free id (`translucent_blue_1`) in its place of\n  the list, and counts as the same when a newer version is compared.\n  Another of the list that is neither the library's nor carried nor the\n  design's is left out. A *default* that is none of these (mitcad#1242:\n  a slicer import or an older version wrote the item without it) refuses\n  only a change that names it (`appearance`): `edit_material` and\n  `create_material` with a `library` (a rename, a density, print\n  settings, a Duplicate of the item) and `merge_materials` go on. When\n  it is the material's own color, `<id>_colour` of its id or of the one\n  it was copied from (`based_on`), its `-` and `/` as `_`\n  (`generic-tpu-bbl-a1m` → `generic_tpu_bbl_a1m_colour`), it is made\n  again as an import makes it (the library's white plastic in the\n  material's filament color: its own `filament_colour`, else a slicer's\n  `default_filament_colour` it keeps, else the neutral gray `#BFBFBF`;\n  named `<name> color`, an FDM plastic's look) and the file carries it\n  from then on (a design copy showing it gets it too); another id stays\n  the default, carried by none, and the answer's `warnings` names it\n  (`material generic-tpu: there is no appearance lost_look; kept as its\n  default`). `library_items` gives a library material row's\n  `carried_appearances` (`id`, `name`, `base_color`, `display_color`), so\n  that its appearances are named and coloured before the design has them.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,469 @@
+[
+  {
+    "id": "solid.press_pull",
+    "input": {
+      "$defs": {
+        "EdgeRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3"
+            },
+            {
+              "properties": {
+                "point": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "required": [
+                "point"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "index": {
+                  "maximum": 18446744073709551615,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "body",
+                "index"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "An edge: a point in mm on it ([x, y, z], {\"x\", \"y\", \"z\"} or {\"point\": [x, y, z]}), or {\"body\", \"index\"} in the body's edge order (an index written without a fraction)."
+        },
+        "EdgeRefs": {
+          "description": "The edges, 1 to 1000.",
+          "items": {
+            "$ref": "#/$defs/EdgeRef"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "type": "array"
+        },
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        },
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "face"
+          ]
+        },
+        {
+          "required": [
+            "edges"
+          ]
+        }
+      ],
+      "description": "Press Pull a face or round edges. A flat face moves along its normal: a positive distance joins\nmaterial outward, a negative one cuts inward. A curved face offsets. A fillet's or chamfer's\nface changes that feature's size by the distance. Edges are rounded with the distance as the\nradius. `edges` is read before `face`. One undo step.",
+      "properties": {
+        "body": {
+          "default": null,
+          "description": "The body the face or edges are on. Default: found from the points.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "distance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How far the face moves, positive outward; the radius for `edges`."
+        },
+        "edges": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EdgeRefs"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The edges to round: a point on each, or `{body, index}`."
+        },
+        "face": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A point on the face to move."
+        },
+        "face_body": {
+          "default": null,
+          "description": "The body the flat face is on, when `body` is omitted. Disambiguates touching faces.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "distance"
+      ],
+      "title": "PressPullParams",
+      "type": "object"
+    },
+    "label": "Press Pull",
+    "output": {
+      "$defs": {
+        "AppliedRadius": {
+          "description": "The radius `fit: reduce` gave one edge.",
+          "properties": {
+            "edge": {
+              "description": "A point on the edge.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "radius": {
+              "description": "The radius it was rounded at.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "edge",
+            "radius"
+          ],
+          "type": "object"
+        },
+        "FeatureNotice": {
+          "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+          "properties": {
+            "action": {
+              "$ref": "#/$defs/NoticeAction",
+              "description": "The command that changes the feature as the notice offers."
+            },
+            "contact": {
+              "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "message": {
+              "description": "The text to show.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "contact",
+            "action"
+          ],
+          "type": "object"
+        },
+        "FilletResult": {
+          "description": "What `solid.fillet` returns: a feature command's reply, with the radii `fit: reduce` used.",
+          "properties": {
+            "bodies": {
+              "description": "Every body after the feature.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "changed_bodies": {
+              "description": "Bodies that were there before and now have other geometry.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "component": {
+              "description": "The component an extrude made with `operation: new_component`. Left out otherwise.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "created_bodies": {
+              "description": "The bodies the feature made.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "feature": {
+              "description": "The new feature's id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "ms": {
+              "description": "How long the feature took to evaluate, in milliseconds.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "name": {
+              "description": "The new feature's name.",
+              "type": "string"
+            },
+            "note": {
+              "description": "An informational message when a hole's start moved to the first face.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "notice": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/FeatureNotice"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+            },
+            "param_warnings": {
+              "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "radii_applied": {
+              "description": "With `fit: reduce` where it reduced the radius: each edge's radius.",
+              "items": {
+                "$ref": "#/$defs/AppliedRadius"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "radius_applied": {
+              "description": "With `fit: reduce` where it reduced the radius: the smallest radius used.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "removed_bodies": {
+              "description": "Bodies that are gone.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "warning": {
+              "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "feature",
+            "name",
+            "bodies",
+            "created_bodies",
+            "changed_bodies",
+            "removed_bodies",
+            "warning",
+            "ms"
+          ],
+          "type": "object"
+        },
+        "NoticeAction": {
+          "description": "A command a notice offers to run.",
+          "properties": {
+            "command": {
+              "description": "The command's id.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "label": {
+              "description": "The action's label.",
+              "type": "string"
+            },
+            "params": {
+              "description": "Its parameters."
+            }
+          },
+          "required": [
+            "label",
+            "command",
+            "params"
+          ],
+          "type": "object"
+        },
+        "PressPullEdit": {
+          "description": "A fillet's or chamfer's face was pressed or pulled: the feature it belongs to changed size.",
+          "properties": {
+            "distance": {
+              "description": "A chamfer's new distance, as an expression.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "edited": {
+              "description": "The edited feature's name.",
+              "type": "string"
+            },
+            "feature": {
+              "description": "The edited feature's id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "radius": {
+              "description": "A fillet's new radius, as an expression.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "recomputed": {
+              "description": "How many features were evaluated again.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "restored": {
+              "description": "How many features were restored from earlier results.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "feature",
+            "edited",
+            "recomputed",
+            "restored"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FilletResult",
+          "description": "A new feature: the extrude, offset or fillet the press or pull made."
+        },
+        {
+          "$ref": "#/$defs/PressPullEdit",
+          "description": "An existing fillet or chamfer changed size."
+        }
+      ],
+      "description": "What `solid.press_pull` returns.",
+      "title": "PressPullResult"
+    },
+    "params": "face: [x,y,z] and distance: expr (positive adds material, negative cuts), or edges: [[x,y,z]\u2026] and distance (a fillet); body?: the body the face or edges are on (for edges, as for solid.fillet); face_body?: the body a flat face is on, used when body is omitted",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

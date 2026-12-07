@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Section hatching per body",
+    "permitted": true,
+    "purpose": "Tells which body a point on a section view falls on and how the sheet hatches it: its own and its component's choices and whether it is cut.",
+    "query": "drawing_hatch",
+    "section": "Section hatching per body",
+    "sections": [],
+    "text": "Section hatching per body\n\n| Query | Fields | Result |\n| --- | --- | --- |\n| `drawing_hatch` | `drawing`, `view`, `at` (a sheet point on the view) | `body` and `occurrence` found at the point as the command finds them, `body_choice` and `component_choice` (the sheet's choices for the body and for its occurrence, or null), `library_not_sectioned`, `sectioned` (whether the sheet's sections cut it) |\n\n## Section hatching per body\n\n```json\n{\"cmd\": \"edit_drawing_hatch\", \"drawing\": \"D1\", \"view\": 2, \"body\": \"F6.b0\", \"sectioned\": false}\n{\"cmd\": \"edit_drawing_hatch\", \"drawing\": \"D1\", \"view\": 2, \"at\": [251.5, 118.0], \"angle\": 135, \"spacing\": 4}\n{\"cmd\": \"edit_drawing_hatch\", \"drawing\": \"D1\", \"view\": 2, \"body\": \"F4.b0\", \"angle\": null}\n{\"query\": \"drawing_hatch\", \"drawing\": \"D1\", \"view\": 2, \"at\": [251.5, 118.0]}\n```\n\nRefused in words: a spacing out of range (`the hatch spacing is 0.5 to 20\nmm on the sheet`), another angle (`a hatch's angle is 45 or 135 degrees,\nnot 60`), `of: component` on a body in no component, what the view does\nnot show, a point on no body, a cut sheet.\n\n## Local sections of drawing views\n\nThe view's details show its local sections (cut by their circles as the\nrest); the views projected from it, its section views and the views of\nan export's own sections do not. A depth deeper than the bodies cuts\nthrough them: nothing is left inside the boundary and no face is hatched.\nA body of mesh faces alone is not cut. Shaded views leave out what the\ncut takes away. Picks, the `drawing_hatch` query, print and every export\n(PDF, SVG, DXF, DWG) use the same projection, so they agree with the view.\n",
+    "truncated": false
+  }
+]

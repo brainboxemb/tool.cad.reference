@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>cam_setups – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON CAM: setups, operations and machines
+Native reference text CAM: setups, operations and machines
+Query Fields Result cam_setups setups: each setup’s fields (visible always) with operations (each with its state), work ({origin, x, y, z} in model coordinates, stock_min, stock_max, bodies_top, safe_z in work coordinates; or {error}), effective_dialect and, when the setup cannot be computed, its own error (its work’s, or no machine while it has an operation to compute; mitcad#2891); machines: [{id, name, controller, tools}] CAM: the sub-spindle’s body, its moving zones and a Z-only control An operation on the main spindle after the sub-spindle’s (its first not suppressed one): cam_generate refuses it (state failed, error “It is on the main spindle after the sub-spindle’s operations: move it before them.”) and computes the others; cam_setups and cam_operations give it a problem with the same words; cam_post and cam_simulate refuse the setup with it (“Turn Facing 3: It is on the main spindle after …”). Tests: core/cam/src/turning/sub_body_tests.rs (the data kept and refused; where the sub-spindle is as each operation cuts; the lathe check of its chuck, its housing and a moving zone where it holds the part and of its chuck where it waits; the exact Fanuc program of a Z-only control, read back; the mirrored operation), core/model-tests/cam/src/sub_body_tests.rs (the api: the misplaced operation at Generate, in cam_setups and when posted; a moving zone in Generate’s findings and the simulation; the back’s hole’s C turned round for a Z-only control), app/tests/cam_sub_order.cpp and the UI test tools/ui-cam-mill-turn-sub-test.sh with app.ui-windows-cam-mill-turn-sub and app.ui-macos-cam-mill-turn-sub." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.83.0/queries/cam_setups.html" itemprop="url" />
+
+<meta property="og:title" content="cam_setups">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+CAM: setups, operations and machines
+Native reference text
+    CAM: setups, operations and machines
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					cam_setups
+					
+					setups: each setup&rsquo;s fields (visible always) with operations (each with its state), work ({origin, x, y, z} in model coordinates, stock_min, stock_max, bodies_top, safe_z in work coordinates; or {error}), effective_dialect and, when the setup cannot be computed, its own error (its work&rsquo;s, or no machine while it has an operation to compute; mitcad#2891); machines: [{id, name, controller, tools}]
+			
+	
+
+CAM: the sub-spindle&rsquo;s body, its moving zones and a Z-only control
+    
+An operation on the main spindle after the sub-spindle&rsquo;s (its
+first not suppressed one): cam_generate refuses it (state
+failed, error &ldquo;It is on the main spindle after the sub-spindle&rsquo;s
+operations: move it before them.&rdquo;) and computes the others;
+cam_setups and cam_operations give it a problem with the same
+words; cam_post and cam_simulate refuse the setup with it
+(&ldquo;Turn Facing 3: It is on the main spindle after …&rdquo;).
+
+Tests: core/cam/src/turning/sub_body_tests.rs (the data kept and
+refused; where the sub-spindle is as each operation cuts; the lathe check
+of its chuck, its housing and a moving zone where it holds the part and
+of its chuck where it waits; the exact Fanuc program of a Z-only control,
+read back; the mirrored operation), core/model-tests/cam/src/sub_body_tests.rs
+(the api: the misplaced operation at Generate, in cam_setups and when
+posted; a moving zone in Generate&rsquo;s findings and the simulation; the
+back&rsquo;s hole&rsquo;s C turned round for a Z-only control),
+app/tests/cam_sub_order.cpp and the UI test
+tools/ui-cam-mill-turn-sub-test.sh with
+app.ui-windows-cam-mill-turn-sub and app.ui-macos-cam-mill-turn-sub.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.83.0/queries/cam_setups.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="cam_setups">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON CAM: setups, operations and machines
+Native reference text CAM: setups, operations and machines
+Query Fields Result cam_setups setups: each setup’s fields (visible always) with operations (each with its state), work ({origin, x, y, z} in model coordinates, stock_min, stock_max, bodies_top, safe_z in work coordinates; or {error}), effective_dialect and, when the setup cannot be computed, its own error (its work’s, or no machine while it has an operation to compute; mitcad#2891); machines: [{id, name, controller, tools}] CAM: the sub-spindle’s body, its moving zones and a Z-only control An operation on the main spindle after the sub-spindle’s (its first not suppressed one): cam_generate refuses it (state failed, error “It is on the main spindle after the sub-spindle’s operations: move it before them.”) and computes the others; cam_setups and cam_operations give it a problem with the same words; cam_post and cam_simulate refuse the setup with it (“Turn Facing 3: It is on the main spindle after …”). Tests: core/cam/src/turning/sub_body_tests.rs (the data kept and refused; where the sub-spindle is as each operation cuts; the lathe check of its chuck, its housing and a moving zone where it holds the part and of its chuck where it waits; the exact Fanuc program of a Z-only control, read back; the mirrored operation), core/model-tests/cam/src/sub_body_tests.rs (the api: the misplaced operation at Generate, in cam_setups and when posted; a moving zone in Generate’s findings and the simulation; the back’s hole’s C turned round for a Z-only control), app/tests/cam_sub_order.cpp and the UI test tools/ui-cam-mill-turn-sub-test.sh with app.ui-windows-cam-mill-turn-sub and app.ui-macos-cam-mill-turn-sub.">
+	<meta itemprop="wordCount" content="2360">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="cam_setups">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON CAM: setups, operations and machines
+Native reference text CAM: setups, operations and machines
+Query Fields Result cam_setups setups: each setup’s fields (visible always) with operations (each with its state), work ({origin, x, y, z} in model coordinates, stock_min, stock_max, bodies_top, safe_z in work coordinates; or {error}), effective_dialect and, when the setup cannot be computed, its own error (its work’s, or no machine while it has an operation to compute; mitcad#2891); machines: [{id, name, controller, tools}] CAM: the sub-spindle’s body, its moving zones and a Z-only control An operation on the main spindle after the sub-spindle’s (its first not suppressed one): cam_generate refuses it (state failed, error “It is on the main spindle after the sub-spindle’s operations: move it before them.”) and computes the others; cam_setups and cam_operations give it a problem with the same words; cam_post and cam_simulate refuse the setup with it (“Turn Facing 3: It is on the main spindle after …”). Tests: core/cam/src/turning/sub_body_tests.rs (the data kept and refused; where the sub-spindle is as each operation cuts; the lathe check of its chuck, its housing and a moving zone where it holds the part and of its chuck where it waits; the exact Fanuc program of a Z-only control, read back; the mirrored operation), core/model-tests/cam/src/sub_body_tests.rs (the api: the misplaced operation at Generate, in cam_setups and when posted; a moving zone in Generate’s findings and the simulation; the back’s hole’s C turned round for a Z-only control), app/tests/cam_sub_order.cpp and the UI test tools/ui-cam-mill-turn-sub-test.sh with app.ui-windows-cam-mill-turn-sub and app.ui-macos-cam-mill-turn-sub.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.83.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.83.0/" aria-current="true">0.83.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/#category-queries" aria-current="true"><span>queries</span><small>239</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.83.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.83.0/">0.83.0</a></nav>
+  <h1>cam_setups</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.83.0/queries/cam_setups.json">Native JSON</a>
+</p>
+<p>CAM: setups, operations and machines</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CAM: setups, operations and machines</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_setups</code></td>
+					<td></td>
+					<td><code>setups</code>: each setup&rsquo;s fields (<code>visible</code> always) with <code>operations</code> (each with its <code>state</code>), <code>work</code> (<code>{origin, x, y, z}</code> in model coordinates, <code>stock_min</code>, <code>stock_max</code>, <code>bodies_top</code>, <code>safe_z</code> in work coordinates; or <code>{error}</code>), <code>effective_dialect</code> and, when the setup cannot be computed, its own <code>error</code> (its work&rsquo;s, or no machine while it has an operation to compute; mitcad#2891); <code>machines</code>: <code>[{id, name, controller, tools}]</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control">CAM: the sub-spindle&rsquo;s body, its moving zones and a Z-only control<span class="hx:absolute hx:-mt-20" id="cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control"></span>
+    <a href="#cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>An operation on the main spindle after the sub-spindle&rsquo;s</strong> (its
+first not suppressed one): <code>cam_generate</code> refuses it (<code>state</code>
+<code>failed</code>, <code>error</code> &ldquo;It is on the main spindle after the sub-spindle&rsquo;s
+operations: move it before them.&rdquo;) and computes the others;
+<code>cam_setups</code> and <code>cam_operations</code> give it a <code>problem</code> with the same
+words; <code>cam_post</code> and <code>cam_simulate</code> refuse the setup with it
+(&ldquo;Turn Facing 3: It is on the main spindle after …&rdquo;).</li>
+</ul>
+<p>Tests: <code>core/cam/src/turning/sub_body_tests.rs</code> (the data kept and
+refused; where the sub-spindle is as each operation cuts; the lathe check
+of its chuck, its housing and a moving zone where it holds the part and
+of its chuck where it waits; the exact Fanuc program of a Z-only control,
+read back; the mirrored operation), <code>core/model-tests/cam/src/sub_body_tests.rs</code>
+(the api: the misplaced operation at Generate, in <code>cam_setups</code> and when
+posted; a moving zone in Generate&rsquo;s findings and the simulation; the
+back&rsquo;s hole&rsquo;s C turned round for a Z-only control),
+<code>app/tests/cam_sub_order.cpp</code> and the UI test
+<code>tools/ui-cam-mill-turn-sub-test.sh</code> with
+<code>app.ui-windows-cam-mill-turn-sub</code> and <code>app.ui-macos-cam-mill-turn-sub</code>.</p>
+<h2 data-hextra-search-id="cam-turning-limits-and-the-spun-target">CAM: Turning limits and the spun target<span class="hx:absolute hx:-mt-20" id="cam-turning-limits-and-the-spun-target"></span>
+    <a href="#cam-turning-limits-and-the-spun-target" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The spun target.</strong> A lathe setup&rsquo;s <code>lathe</code> takes <code>spun_target</code> (true;
+left out when off). The turned profile is then the bodies spun about the
+spindle axis: the outside at every Z as far from the axis as any body
+reaches there at any spindle angle, the bore as near as any reaches
+into it (within the bore&rsquo;s Z), so turning leaves every feature off the
+section&rsquo;s plane (a boss, a flat, a lug) for the live tools. The stock
+<code>around_bodies</code> is sized round the spun outside. The live tools'
+operations read the bodies as they are; only the turning profile
+(<code>work.turning.part</code> in <code>cam_setups</code>, the turning operations, the
+simulation&rsquo;s target) changes.</p>
+<h2 data-hextra-search-id="reverse-z-on-a-lathe-setup">Reverse Z on a lathe setup<span class="hx:absolute hx:-mt-20" id="reverse-z-on-a-lathe-setup"></span>
+    <a href="#reverse-z-on-a-lathe-setup" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The direction is decided where the setup&rsquo;s frame is built
+(<code>Document::turn_frame</code>), before anything is derived from it, so:</p>
+<ul>
+<li>the turned profile, the paths, the program, the lathe check and the
+simulation all read that frame (<code>cam_setups</code>, <code>cam_toolpaths</code> and
+<code>cam_simulate</code> give the same <code>work</code>).</li>
+</ul>
+<h2 data-hextra-search-id="cam-points-profiles-for-turning">CAM: Points profiles for turning<span class="hx:absolute hx:-mt-20" id="cam-points-profiles-for-turning"></span>
+    <a href="#cam-points-profiles-for-turning" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>A setup without bodies</strong> (none picked and none in the design) turns
+its bar alone, everything given explicitly: the spindle axis (<code>wcs.z</code>,
+an axis; the design&rsquo;s Z when left out), the work zero on it
+(<code>wcs.origin</code> a point; else where the axis passes the design&rsquo;s origin,
+or the axis&rsquo;s own point), and the bar: <code>stock</code> <code>around_bodies</code> with
+<code>lathe.stock_diameter</code> and <code>stock_length</code> (its face <code>top</code> in front of
+the work zero), or a stock <code>body</code>; <code>stock_bore</code> makes it a tube. The
+turned part is the bar from the work zero towards the chuck: Turn Facing
+cuts what is in front of the zero; roughings and finishes need a points
+profile (&ldquo;The setup has no bodies to turn: choose a points profile as
+the operation&rsquo;s geometry.&rdquo;). Without the bar&rsquo;s size <code>cam_setups</code> gives
+the setup&rsquo;s <code>work</code> the error &ldquo;The setup has no bodies to turn: give the
+bar&rsquo;s diameter and length to turn points profiles without a model.&rdquo;. A
+bar that does not reach past the work zero is refused saying what to
+change (<a href="#cam-a-lathe-job-without-a-model-end-to-end-mitcad2816">A lathe job without a model end to
+end</a>
+), and so is
+the sub-spindle&rsquo;s hand-over (&ldquo;The sub-spindle takes a part over only in
+a setup with bodies to turn.&rdquo;). <code>cam_simulate</code> compares the turned stock
+with the profile of the last finish of each side on the main spindle
+(else of the last roughing).</p>
+<p><strong>The query <code>cam_points_path</code></strong> <code>{setup, points}</code> (the rows as
+<code>lathe.profiles</code> keeps them) gives the contour the rows make, as Points
+Profile draws it while its panel is open: <code>{work, toolpath: {moves}}</code>, a
+rapid to the first point, then lines and arcs with the corners, in work
+coordinates; <code>{error}</code> with the row&rsquo;s refusal; the design unchanged.
+<code>work</code> is the setup&rsquo;s frame as <code>cam_setups</code> gives it (its <code>error</code> while
+the frame cannot be made: the rows are still checked).</p>
+<h2 data-hextra-search-id="cam-a-lathe-job-without-a-model-end-to-end">CAM: A lathe job without a model end to end<span class="hx:absolute hx:-mt-20" id="cam-a-lathe-job-without-a-model-end-to-end"></span>
+    <a href="#cam-a-lathe-job-without-a-model-end-to-end" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Refusals</strong> in <code>cam_setups</code>&rsquo; <code>work.error</code> (and each operation&rsquo;s error
+at Generate) say what to change:
+<ul>
+<li>no bar size (or only one of the two): &ldquo;The setup has no bodies to
+turn: give the bar&rsquo;s diameter and length to turn points profiles
+without a model.&rdquo; (unchanged);</li>
+<li>a bar no longer than its top margin: &ldquo;The bar must be longer than
+the stock in front of its face: make Bar Length longer than Top
+Margin.&rdquo;;</li>
+<li>the work zero at the part&rsquo;s back (<code>wcs.origin</code> <code>part_back</code>), which
+leaves no part: &ldquo;With the work zero at the back of the part, a setup
+without bodies has no part to turn: put the work zero at the front of
+the part or of the stock.&rdquo;;</li>
+<li>a stock body that does not reach past the work zero: &ldquo;The stock body
+does not reach from the work zero towards the chuck: put the work
+zero at the front of the stock or on the stock body.&rdquo;</li>
+</ul>
+</li>
+</ul>
+<h2 data-hextra-search-id="cam-each-failed-operation-of-a-generate-marked">CAM: each failed operation of a Generate marked<span class="hx:absolute hx:-mt-20" id="cam-each-failed-operation-of-a-generate-marked"></span>
+    <a href="#cam-each-failed-operation-of-a-generate-marked" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>cam_generate</code> keeps what it could not compute: an operation that fails
+for its own reason (its tool not in the machine&rsquo;s tool library, nothing
+to cut, a value it cannot use) is given by <code>cam_setups</code> and
+<code>cam_operations</code> with <code>state</code> <code>failed</code> and its <code>error</code> in words, as long
+as its inputs are what they were at that Generate (its fingerprint, see
+<strong>Out of date</strong> in the CAM section). An edit or an undo that changes its
+inputs leaves the failure behind (<code>out_of_date</code> or <code>not_generated</code>
+again); one that brings them back brings it back, as Generate would fail
+the same way. A later successful Generate clears it; Generate of one
+setup changes only that setup&rsquo;s operations. Up to date and suppressed
+operations keep their states. The failures are runtime state of the
+open document (a side cache): not saved, not undone, not in the file.</p>
+<p>A setup that cannot be computed at all, its work frame not found or no
+machine while it has operations to compute, is the setup&rsquo;s <code>error</code> in
+Generate&rsquo;s answer; its operations are listed failed with that reason
+there but are not marked failed in <code>cam_setups</code> (the setup&rsquo;s <code>work</code>
+gives a work frame&rsquo;s error, and the setup&rsquo;s own <code>error</code> either reason,
+see &ldquo;CAM: a setup without a machine gives its error (mitcad#2891)&rdquo;).</p>
+<h2 data-hextra-search-id="cam-a-setup-without-a-machine-gives-its-error">CAM: a setup without a machine gives its error<span class="hx:absolute hx:-mt-20" id="cam-a-setup-without-a-machine-gives-its-error"></span>
+    <a href="#cam-a-setup-without-a-machine-gives-its-error" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>cam_setups</code> gives a setup that cannot
+be computed at all its own <code>error</code>, the one <code>cam_generate</code> gives it: its
+<code>work</code>&rsquo;s error (the work frame or the stock not found, a lathe&rsquo;s bar too
+short), or, on a setup with no machine while it has an operation that is
+not suppressed, &ldquo;Choose a machine for the setup: the tools are in its
+tool library.&rdquo;. Its operations keep their own states (they are not
+marked failed: the failure is the setup&rsquo;s). The error goes when a
+machine is chosen, when every operation is suppressed or deleted, and
+with the undo of the change that took the machine away; a setup with no
+operations has none. The app&rsquo;s Browser marks the setup&rsquo;s row with it in
+the error&rsquo;s color.</p>
+<h2 data-hextra-search-id="cam-setups-operations-and-machines">CAM: setups, operations and machines<span class="hx:absolute hx:-mt-20" id="cam-setups-operations-and-machines"></span>
+    <a href="#cam-setups-operations-and-machines" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Eye</strong> (<code>visible</code>, default true; the file writes it only when false):
+the setup&rsquo;s toolpaths drawn in the view, the Browser&rsquo;s eye, kept in the
+design. <code>cam_setup_edit</code> with <code>{&quot;visible&quot;}</code> alone is one undo step
+named as a body&rsquo;s eye (<code>Hide Setup 1</code>, <code>Show Setup 1</code>), checks nothing
+else and marks no toolpath out of date; <code>cam_setups</code> reports it on
+every setup.</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_setup_add</code></td>
+					<td><code>setup</code>: <code>{name, bodies, stock, wcs, work_offset (1-6: G54-G59), safe_height, machine, dialect, post, probe_work_zero, placement, visible}</code>, each optional (<code>Setup &lt;n&gt;</code>, the design&rsquo;s only machine, 15 mm above the stock, shown)</td>
+					<td><code>{&quot;setup&quot;: id}</code>; undo <code>Add CAM Setup</code>. Refused: an unknown machine, a body not at the marker, a reference or value that does not resolve, an occurrence that is gone or missing (a component placed twice)</td>
+			</tr>
+			<tr>
+					<td><code>cam_setup_edit</code></td>
+					<td><code>setup</code> (id or name), <code>changes</code> (the fields of <code>cam_setup_add</code>; <code>machine</code>, <code>dialect</code> and <code>placement</code> null to clear)</td>
+					<td><code>{}</code>; undo <code>Edit CAM Setup</code>; <code>{&quot;visible&quot;}</code> alone: undo <code>Hide &lt;setup&gt;</code> / <code>Show &lt;setup&gt;</code>, none when unchanged. Refused: a <code>dialect</code> set to one MitCad does not write for (&ldquo;MitCad does not write G-code for that controller.&rdquo;); one the design file had (another build&rsquo;s) stays through other changes and <code>cam_post</code> refuses it (mitcad#2531)</td>
+			</tr>
+			<tr>
+					<td><code>cam_setup_delete</code></td>
+					<td><code>setup</code></td>
+					<td><code>{}</code>; with its operations; undo <code>Delete CAM Setup</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_setup_move</code></td>
+					<td><code>setup</code>, <code>index</code></td>
+					<td><code>{}</code>; undo <code>Move CAM Setup</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_add</code></td>
+					<td><code>setup</code>, <code>operation</code> (<code>kind</code> and <code>tool</code> needed; the fields above), <code>index</code> (last when left out)</td>
+					<td><code>{&quot;operation&quot;: id}</code>; named <code>Pocket 2</code> and the like unless <code>name</code>; undo <code>Add CAM Operation</code>. Refused: a tool the setup&rsquo;s machine lacks, an input whose body or sketch is not at the marker, tabs on another than a contour, a ramp or helix on facing or drilling</td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_edit</code></td>
+					<td><code>operation</code>, <code>changes</code> (its fields; the optional values null to clear)</td>
+					<td><code>{}</code>; undo <code>Edit CAM Operation</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_delete</code></td>
+					<td><code>operation</code></td>
+					<td><code>{}</code>; undo <code>Delete CAM Operation</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_move</code></td>
+					<td><code>operation</code>, <code>index</code>, <code>setup</code> (another setup to move it into)</td>
+					<td><code>{}</code>; undo <code>Move CAM Operation</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_duplicate</code></td>
+					<td><code>operation</code></td>
+					<td><code>{&quot;operation&quot;: id}</code>: a copy right after it, named with the next free number, not generated yet; undo <code>Duplicate CAM Operation</code> (<a href="commands.md#cam-duplicate-an-operation-mitcad3019">its section</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>cam_machine_put</code></td>
+					<td><code>machine</code>: <code>{id, machine: {name, controller, travel, spindle, max_feed, rapid_feed, zones, tool_changer, park}, tools: {tools}}</code></td>
+					<td><code>{&quot;machine&quot;: id}</code>; replaces the machine of its id; undo <code>Set CAM Machine</code>. Refused: a controller MitCad does not write for (&ldquo;The machine Router has a controller MitCad does not write for.&rdquo;), a dialect of the other kind of machine (&ldquo;The machine Router is a milling machine; Fanuc (turning) writes for lathes.&rdquo;, &ldquo;The lathe Lathe needs a lathe controller; grbl writes for milling machines.&rdquo;, mitcad#2119), two tools of one number. A design file&rsquo;s machine whose controller MitCad does not write for (a design made in another build) is read and kept as it is: the design opens with its setups and toolpaths, and <code>cam_post</code> refuses in words (mitcad#2531)</td>
+			</tr>
+			<tr>
+					<td><code>cam_machine_delete</code></td>
+					<td><code>machine</code></td>
+					<td><code>{}</code>; refused while a setup uses it; undo <code>Delete CAM Machine</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_tool_put</code></td>
+					<td><code>machine</code>, <code>tool</code>: <code>{number (1-999), name, shape: {&quot;kind&quot;: &quot;flat&quot; | &quot;ball&quot; | &quot;bull&quot; (corner_radius) | &quot;drill&quot; (point_angle) | &quot;chamfer&quot; (angle, tip_diameter) | &quot;engraver&quot; (angle, tip_diameter) | &quot;router&quot; (profile, radius, angle, quirk, bearing, points: see &quot;Router Edge and router bits&quot;)}, diameter, shank_diameter, flute_length (three diameters), length (stick-out: the flutes and 5 mm), flutes, holder, cutting: {spindle_rpm, feed, plunge_feed}}</code>, lengths as values with units</td>
+					<td><code>{&quot;tool&quot;}</code> as kept, in mm and degrees; replaces the tool of its number; undo <code>Set CAM Tool</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_tool_delete</code></td>
+					<td><code>machine</code>, <code>number</code></td>
+					<td><code>{}</code>; undo <code>Delete CAM Tool</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_generate</code></td>
+					<td><code>setup</code> (every setup when left out)</td>
+					<td><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, error}], findings, spatial_checks_skipped, error}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed</td>
+			</tr>
+			<tr>
+					<td><code>cam_generate</code></td>
+					<td><code>setup</code> (every setup when left out)</td>
+					<td><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, error}], findings, error (the setup's own: its work frame, or no machine)}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed; an operation&rsquo;s failure stays in <code>cam_setups</code> until its inputs change (mitcad#2841)</td>
+			</tr>
+			<tr>
+					<td><code>cam_machine_from_library</code></td>
+					<td><code>library</code> (<code>user</code>, <code>project</code>), <code>id</code>, <code>project</code> (the project&rsquo;s folder), <code>as_id</code></td>
+					<td><code>{&quot;machine&quot;: id}</code>: the library&rsquo;s machine with its tools copied into the design, with its <code>origin</code>; undo <code>Set CAM Machine</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_machine_to_library</code></td>
+					<td><code>machine</code>, <code>library</code>, <code>project</code>, <code>as_id</code></td>
+					<td><code>{path, version}</code>: the design&rsquo;s machine written as the next version of its file; the copy names it as its <code>origin</code> (undo <code>Save CAM Machine</code>; the file stays)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-turning-on-a-lathe">CAM: turning on a lathe<span class="hx:absolute hx:-mt-20" id="cam-turning-on-a-lathe"></span>
+    <a href="#cam-turning-on-a-lathe" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>A lathe setup:</strong> the work Z is the spindle axis, <code>wcs.z</code> an axis or
+a cylindrical face (the design&rsquo;s Z through the middle of the bodies
+when left out), pointing away from the chuck; the work zero on the axis
+at the part&rsquo;s front (a stock point, <code>part_front</code>), the stock&rsquo;s front
+(<code>stock_front</code>: the part&rsquo;s front and the stock in front of it), the
+part&rsquo;s back (<code>part_back</code>), or the Z of <code>wcs.origin</code>&rsquo;s point (a point,
+or a flat face or plane across the axis: &ldquo;The face picked as the work
+zero must be flat across the spindle axis.&rdquo; otherwise); that place
+has the Z of <code>lathe.origin_z</code> (0 when left out: the work zero there;
+Z grows away from the chuck, so 5 puts the work zero 5 mm behind it
+and -50 puts it 50 mm in front of it); the profile, the stock (a bar
+or a stock body), the spun target, the toolpaths, the program and the
+checks are all in these work coordinates (mitcad#2761); <code>stock</code>
+<code>around_bodies</code> is a bar: <code>side</code> on the radius, <code>top</code> in front of the
+face, <code>bottom</code> behind the back; or a stock <code>body</code>. <code>lathe</code>
+<code>{&quot;stock_bore&quot; (a diameter: a tube or a drilled hole), &quot;stock_diameter&quot; and &quot;stock_length&quot; (with </code>around_bodies<code>only: a bar of that size, the diameter in place of</code>side<code>, the length from the stock's face, </code>top<code>in front of the part's face, towards the chuck in place of</code>bottom<code>; each margin when left out; a bar thinner than the part or shorter than the part and </code>top<code>is refused in words, a stock</code>body<code> keeps its own size), &quot;change_diameter&quot;, &quot;change_z&quot; (the tool change position; 50 mm clear of the stock when left out), &quot;origin_z&quot; (the Z of the work zero's place), &quot;program_number&quot; (O1000), &quot;chuck_gap&quot; (how far the jaws are behind the stock's back, for the lathe check), &quot;spun_target&quot; (true: the turned profile is the bodies spun about the axis, [Turning limits and the spun target](commands.md#cam-turning-limits-and-the-spun-target-mitcad2629)), &quot;reverse_z&quot; (true: Z points the other way along the axis, the part turned from its other end; written only when set, [Reverse Z on a lathe setup](commands.md#reverse-z-on-a-lathe-setup-mitcad2763))}</code>,
+cleared by null.
+<code>lathe.profiles</code>: points profiles, and a setup without bodies turning
+its bar alone (<a href="commands.md#cam-points-profiles-for-turning-mitcad2766">Points profiles for turning</a>
+).
+<code>cam_setups</code> gives such a setup <code>&quot;turning&quot;: true</code> and its <code>work</code> with
+<code>turning</code> <code>{part, stock_back, change}</code>: the turned profile (outside and
+bore as chains <code>{x, z, bulge}</code>, x a radius) and the stock.</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>
