@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "delete_comment",
+    "path": "Comments",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes a comment; its id is not given again. Its reference: model_reference {\"command\": \"delete_comment\"}.",
+      "examples": [
+        {
+          "cmd": "delete_comment",
+          "id": "C1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "delete_comment"
+        },
+        "id": {
+          "description": "The comment (C3)",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "id"
+      ],
+      "title": "delete_comment",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Comments",
+    "sections": [],
+    "text": "Comments\n\n| Command | Fields | Result |\n|---|---|---|\n| `delete_comment` | `id` | undo step `Delete Comment C1`; its id is not given again |",
+    "truncated": false
+  }
+]

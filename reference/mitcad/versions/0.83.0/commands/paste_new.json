@@ -1,0 +1,96 @@
+[
+  {
+    "brief": false,
+    "command": "paste_new",
+    "path": "Components and occurrences > Component commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "An independent copy of an occurrence's component (Paste New) as a new component with one occurrence. Result: component, occurrence, name. Its reference: model_reference {\"command\": \"paste_new\"}.",
+      "examples": [
+        {
+          "cmd": "paste_new",
+          "occurrence": "Bracket:1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "paste_new"
+        },
+        "occurrence": {
+          "description": "The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)",
+          "type": "string"
+        },
+        "transform": {
+          "description": "Where the copy is placed; default where the original is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\"translation\": [x, y, z] (mm, default 0), \"rotation\": {\"axis\": [x, y, z], \"angle\": radians, right-handed}} (the rotation about an axis through the origin, applied first)",
+          "oneOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "maxItems": 4,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "rotation": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "angle": {
+                      "type": "number"
+                    },
+                    "axis": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "axis",
+                    "angle"
+                  ],
+                  "type": "object"
+                },
+                "translation": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence"
+      ],
+      "title": "paste_new",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Component commands and queries",
+    "sections": [],
+    "text": "Components and occurrences > Component commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `paste_new` | `occurrence`, `transform` (optional) | `component`, `occurrence`, `name` |\n\n### Commands > Visibility and display\n\n- The command that gives a sketch its first consumer or takes its last\n  one away forgets the sketch's light bulb in its own undo step: the new\n  extrusion's sketch hides, and shows again when that extrusion is\n  deleted, even if it was hidden by hand meanwhile. A second consumer\n  keeps a light bulb set by hand. Deleting a feature forgets its\n  visibility; `paste_new` and copied designs start with the defaults.\n  Code: `document/browser.rs`.\n\n## Components and occurrences\n\n- **Copies.** `copy_occurrence` places the same component again (one\n  definition). `paste_new` makes a new component, a copy of the\n  definition with its history: its features (new ids and default names;\n  references among them follow), their own parameters (copied with their\n  expressions; other parameters are shared), the components placed in it\n  and, for a component a new-component operation made, that feature. A\n  component made from bodies, or linked, is copied as its bodies (a base\n  feature), retaining body material, visibility and appearance assignments;\n  face overrides follow the snapshot's new face names. Both go into the\n  active component, which must not be in the copied one.\n\n### Joints > Commands and queries\n\n- `delete_occurrence` deletes the joints, as-built joints and rigid groups\n  that name an occurrence that is gone, with what depends on them; they\n  are in its `deleted`. Copies of components (`paste_new`, an inserted\n  copy) take their joints along, naming the copies' occurrences.\n\n## New content under hidden parents is shown\n\nA component that only hidden occurrences place cannot be seen, whatever\nits own light bulb and its occurrence's say. A command that adds content\nto such a component, `add_feature` (a new body), `create_component`,\n`insert_component` (Insert Component, Insert from Library),\n`import_file` and `paste_new`, shows those occurrences again as part of\nits own undo step, so that what it added can be seen (GitHub\nmitcad/Mitcad#430: a part inserted from the web into a component under\na hidden parent stayed invisible with no word why).\n",
+    "truncated": false
+  }
+]

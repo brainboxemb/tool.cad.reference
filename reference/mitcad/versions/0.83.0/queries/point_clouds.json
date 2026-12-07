@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Point clouds",
+    "permitted": true,
+    "purpose": "Lists the point clouds with their placements, point counts and bounds.",
+    "query": "point_clouds",
+    "section": "Point clouds",
+    "sections": [],
+    "text": "Point clouds\n\n| Query | Fields | Result |\n|---|---|---|\n| `point_clouds` | — | per cloud, in the order inserted: `name`, `visible`, `occurrence`, `placement` ({`linear` row by row, `translation`}), `origin`, `file_name`, `file_points`, `count`, `colored`, `bounds` ([min, max] in design coordinates at the marker) |\n\n## Point clouds\n\nIn the design file: `point_clouds` (`file/mod.rs`). The `.serp` import\nbrings a file's point clouds in as such items, and so does the\n`.solidcraft` import (`core/import-solidcraft/docs/solidcraft.md`). A\ndesign turned by Reorient turns each cloud's placement with its\ncomponent. When the cloud's occurrence, or one above it, is moved to\nanother parent ([Moving an occurrence to another\nparent](commands-2.md#moving-an-occurrence-to-another-parent), mitcad#2265), the\ncloud's `occurrence` follows it in the same undo step (`updated` names\nthe cloud), so it stays where it is in the design and a deviation kept of\nit measures the same points.\n\n## Point cloud tools\n\nThe point cloud tools (mitcad#2516; `core/model/src/point_cloud_tools`,\n`core/model/src/document/point_cloud_tools.rs`, `api/point_clouds.rs`)\nplace a scan on the design, clean it and build a mesh of it. Each leaves\nthe cloud it works on as it is, except Align, which moves it. The places\nthey take (point pairs, a region, a crop box or lasso) are in the\ndesign's coordinates at the marker, as the `point_clouds` query's\n`bounds` are. Run inside a model job they report their progress and stop\nwhen the job is cancelled. Refusals are in words.\n\n## Survey point clouds\n\n**Queries.** `point_clouds` gives a full import's `count` (every point),\n`\"stored\": true` and `\"missing\": true` while its file is not found.\n`point_cloud_points` gives a full import's display sample; `max_points`\nthins any cloud's points further (`step`); `count` is the points given,\n`cloud_count` the cloud's. Align Point Cloud, Point Cloud Deviation and\nReconstruct Mesh work on a full import's display sample within their own\nlimits. `filter_point_cloud` with only `crop_box` and/or `lasso` reads\nevery point a chunk at a time (with a kept-inside box only the chunks\nwhose box meets it) and makes a new full cloud; with outliers or\nsmoothing it works on an even sample of at most 20000000 points and makes\na cloud in the design (`sampled` gives the sample's size, 0 otherwise).\n",
+    "truncated": false
+  }
+]

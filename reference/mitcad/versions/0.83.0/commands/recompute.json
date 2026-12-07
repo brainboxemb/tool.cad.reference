@@ -1,0 +1,45 @@
+[
+  {
+    "brief": false,
+    "command": "recompute",
+    "path": "Commands > Timeline and parameters",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Recomputes the design. Result: notices (when an older design's drawings were pinned to what they show); with all, changed (whether it made the undo step Recompute All). Its reference: model_reference {\"command\": \"recompute\"}.",
+      "examples": [
+        {
+          "cmd": "recompute"
+        },
+        {
+          "all": true,
+          "cmd": "recompute"
+        }
+      ],
+      "properties": {
+        "all": {
+          "description": "Every feature evaluated again from the start, without cached or stored results",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "recompute"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "recompute",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Timeline and parameters",
+    "sections": [],
+    "text": "Commands > Timeline and parameters\n\n| Command | Fields | Result |\n|---|---|---|\n| `recompute` | `all` (default false): every feature evaluated again from the start, without cached or stored results ([Recompute All](#recompute-all-mitcad1982)) | `notices`: one information for each drawing of a design file written before mitcad#1293 whose views were pinned to the bodies shown (*Drawings in the design*), when there are any; with `all`, `changed` |\n\n## A Combine that leaves the solid geometry unchanged\n\nA `combine` that succeeds but leaves the solid geometry as it was says\nso with a remark (information; see [Notices](commands-2.md#notices), mitcad#1914):\nin a preview's `remarks` and its `info` notices, and in the result of\nthe `add_feature` or `edit_feature` that adds or edits it (`remarks`,\nand an `info` notice with the combine's uid as its `target`). It is no\nwarning: the feature's `status` stays `ok`, its `level` null, and\nneither `recompute` nor the timeline repeats it. The result and\n`keep_tools` work as before.\n\n## Drawings in the design\n\n**A drawing keeps what was put into it** (mitcad#1293, GitHub #144).\nVisibility in the 3D view decides nothing a view draws: a view placed\nwith the whole component (`design`, the default) records the bodies\nshown at that moment, each with its occurrence (none for the\ncomponent's own bodies), so that hiding or showing in the 3D view later\ndoes not change it and a component added later does not appear in it;\nmore comes in only by editing the view (`edit_drawing_view` with\n`subject`: the application's Shows list). `edit_drawing_view` with\n`\"subject\": {\"type\": \"design\"}` records what the 3D view shows then\n(the application's Update from Model; undo step `Update view 1 of\nDrawing1` when nothing else changes); with nothing of the component\nshown it is refused (`nothing of the design is shown in the 3D view: …`)\nand the view keeps its subject. Its projected, section and detail views\nfollow, as they show their parent's subject. A recorded body or\noccurrence that is deleted from the design leaves the view drawing the\nrest with a warning naming it (`warnings` of the view, `the occurrence\nO3 is gone`, `the body F9.b0 is gone`, and the sheet's `view 1: …`);\nonly a view with nothing of its subject left is not drawn (`error`).\nA design file written before mitcad#1293 has no `subject` on such views\n(the whole component, as the 3D view showed it): the first recompute\nafter it is read pins each of them to the bodies shown then, no undo\nstep and no change to save (a save writes the list), and the `recompute`\ncommand's answer has one `info` notice per drawing pinned (`Drawing1 now\nkeeps what its views showed when the design was opened (2 bodies):\nhiding, showing or adding components no longer changes them`;\n`Document::take_drawing_notes`). The title block's material and mass are\nthose of the bodies the drawing's views show (its component's shown\nbodies while it has no view). File › Export Drawing's layout records\nits bodies where the 3D view shows them (wherever the design places\nthem when nowhere).\n",
+    "truncated": false
+  }
+]

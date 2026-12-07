@@ -1,0 +1,225 @@
+[
+  {
+    "id": "inspect.silhouette",
+    "input": {
+      "$defs": {
+        "BodyNames": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            }
+          ],
+          "description": "One body name, or a list of up to 10000."
+        },
+        "SilhouetteCamera": {
+          "description": "An orbit camera, in mm and radians. Other keys are ignored.",
+          "properties": {
+            "distance": {
+              "description": "From the target to the eye, in mm.",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "fov": {
+              "default": 0.0,
+              "description": "Vertical field of view; 0 is parallel. Default: 0.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "pitch": {
+              "description": "Elevation above the ground plane.",
+              "type": "number"
+            },
+            "target": {
+              "description": "The point the camera looks at, in mm: [x, y, z].",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "yaw": {
+              "description": "Turn about the vertical axis; 0 looks along +Y, from the front.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "target",
+            "yaw",
+            "pitch",
+            "distance"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "A tightly framed, view-aligned union of the projected body meshes, as a run-length mask. Changes nothing in the design.",
+      "not": {
+        "required": [
+          "view",
+          "camera"
+        ]
+      },
+      "properties": {
+        "bodies": {
+          "$ref": "#/$defs/BodyNames",
+          "description": "The world bodies to outline, by name; a named hidden body is included. Default: the\nvisible bodies."
+        },
+        "camera": {
+          "$ref": "#/$defs/SilhouetteCamera",
+          "description": "A camera to look from, in mm and radians; `fov` 0 means parallel. Not with `view`."
+        },
+        "rows": {
+          "default": 240,
+          "description": "The mask's height in pixels, clamped to 16..1024. Default: 240.",
+          "type": "integer"
+        },
+        "view": {
+          "description": "A standard view to look from. Not with `camera`. Default: front.",
+          "type": "string"
+        }
+      },
+      "title": "SilhouetteParams",
+      "type": "object"
+    },
+    "label": "Silhouette",
+    "output": {
+      "$defs": {
+        "SilhouetteProjection": {
+          "description": "How the silhouette is projected.",
+          "enum": [
+            "perspective",
+            "parallel"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `inspect.silhouette` returns.",
+      "properties": {
+        "bodies": {
+          "description": "How many bodies are in the outline.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "box_mm": {
+          "description": "The view-plane box the mask frames, in mm: `[[u_min, v_min], [u_max, v_max]]`, u along\n`right` and v along `up`.",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "height": {
+          "description": "The mask's height in pixels.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mask": {
+          "description": "One entry per pixel row, top first: the filled runs of that row as `[start, end)` pixel\ncolumns.",
+          "items": {
+            "items": {
+              "items": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "mm_per_px": {
+          "description": "The size of a pixel in the view plane, in mm.",
+          "format": "double",
+          "type": "number"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "projection": {
+          "$ref": "#/$defs/SilhouetteProjection"
+        },
+        "right": {
+          "description": "The world direction of the mask's x axis.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "triangles": {
+          "description": "How many triangles they have.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "up": {
+          "description": "The world direction of the mask's rows going up.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "width": {
+          "description": "The mask's width in pixels.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "mm_per_px",
+        "box_mm",
+        "right",
+        "up",
+        "projection",
+        "bodies",
+        "triangles",
+        "mask"
+      ],
+      "title": "SilhouetteResult",
+      "type": "object"
+    },
+    "params": "view?: front|back|left|right|top|bottom|iso (default front); or camera?: {target: [x,y,z], yaw, pitch, distance, fov?} (mm, radians; fov 0 means parallel); bodies?: [world body names] (default visible bodies, named hidden bodies included); rows?: mask height in pixels (default 240, clamped to 16..1024) \u2192 tightly framed run-length mask, box_mm, mm_per_px, right/up, projection, body and triangle counts",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
