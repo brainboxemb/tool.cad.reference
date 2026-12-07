@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Construction sets",
+    "permitted": true,
+    "purpose": "Lists the construction sets with their members and which one is active.",
+    "query": "construction_sets",
+    "section": "Construction sets",
+    "sections": [],
+    "text": "Construction sets\n\n| Query | Fields | Result |\n|---|---|---|\n| `construction_sets` | | every set in the order added: `name`, `component`, `component_name`, `active`, `members` in the order they joined: each with `kind` (`feature`, `body`), its uid (`feature` or `body`), `name` (its current name), `type` (a feature's: `sketch`, `spatial_sketch`, `construction_plane`, …), `exists` (its item, or the feature that made the body, is in the design) and `active` (false for a feature suppressed or after the timeline marker, and a body not at the marker) |\n\n## Construction sets\n\n- **The design file** keeps the sets in `construction_sets` (`name`,\n  `component` unless the root, `\"active\": true` on the active one,\n  `members`), left out when there are none, so a design saved before has\n  none and keeps its Browser as it was. A name listed twice and two\n  active sets are refused; a set of a component the file does not have\n  and a member whose item it does not have are left out when the design\n  is read.\n\nIn the application: the sets' rows before each component's Bodies folder\nin the Browser, New Construction Set on a component's row and in the\nSurface tab's Construct group with Deactivate Construction Set\n(app/COMMANDS.md \"Construction Sets\"). Code:\n`core/model/src/document/construction_sets.rs` (`ConstructionSet`,\n`ConstructionMember`, `construction_kind`, `Document::add_construction_set`,\n`activate_construction_set`, `deactivate_construction_set`,\n`set_construction_set_members`, `rename_construction_set`,\n`delete_construction_set`; `DocState::prune_construction_sets` and\n`DocState::gather_into_active_set`, called after every edit),\n`core/model-api/src/construction_sets.rs`, `core/model/src/file/v2.rs`\n(`construction_sets`). Tests: `core.model.assembly`\n(`core/model-tests/assembly/src/construction_set_tests.rs`): a 3D guide\nsketch, a construction plane, a sketch and its surface body join the\nactive set (not the surface feature, not a solid body), each still\neditable and recomputed; another set or none takes the new items while\nthe earlier keep theirs, and another component made active leaves the\nset inactive; undo and redo of an item with its membership; the design\nfile read back, a design without sets writing none; members added and\ntaken out, the set renamed and deleted, the items staying, without a\nrecompute. `app.unit` (`browser_construction_sets.cpp`): the Browser's\nrows.\n",
+    "truncated": false
+  }
+]

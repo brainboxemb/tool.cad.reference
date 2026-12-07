@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>sheet_extend – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Extend and Joins that stay sheet
+Native reference text Extend and Joins that stay sheet Extend (sheet_extend, GitHub #1057) moves a straight free edge of a flat panel of a sheet outward in the panel’s plane by distance, square to the edge. The strip between the edge and its new place is the panel’s own material through the sheet’s thickness: the body stays one sheet, and a panel of the same plane the strip now meets becomes one material with it (as material a Join adds between walls side by side, mitcad#2117)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/features/sheet_extend.html" itemprop="url" />
+
+<meta property="og:title" content="sheet_extend">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Extend and Joins that stay sheet
+Native reference text
+    Extend and Joins that stay sheet
+    Extend (sheet_extend, GitHub #1057) moves a straight free edge of a
+flat panel of a sheet outward in the panel&rsquo;s plane by distance, square to
+the edge. The strip between the edge and its new place is the panel&rsquo;s own
+material through the sheet&rsquo;s thickness: the body stays one sheet, and a
+panel of the same plane the strip now meets becomes one material with it
+(as material a Join adds between walls side by side, mitcad#2117).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/features/sheet_extend.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sheet_extend">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Extend and Joins that stay sheet
+Native reference text Extend and Joins that stay sheet Extend (sheet_extend, GitHub #1057) moves a straight free edge of a flat panel of a sheet outward in the panel’s plane by distance, square to the edge. The strip between the edge and its new place is the panel’s own material through the sheet’s thickness: the body stays one sheet, and a panel of the same plane the strip now meets becomes one material with it (as material a Join adds between walls side by side, mitcad#2117).">
+	<meta itemprop="wordCount" content="883">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sheet_extend">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Extend and Joins that stay sheet
+Native reference text Extend and Joins that stay sheet Extend (sheet_extend, GitHub #1057) moves a straight free edge of a flat panel of a sheet outward in the panel’s plane by distance, square to the edge. The strip between the edge and its new place is the panel’s own material through the sheet’s thickness: the body stays one sheet, and a panel of the same plane the strip now meets becomes one material with it (as material a Join adds between walls side by side, mitcad#2117).">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.83.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/" aria-current="true">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-features" aria-current="true"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-queries"><span>queries</span><small>239</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a></nav>
+  <h1>sheet_extend</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.83.0/features/sheet_extend.json">Native JSON</a>
+</p>
+<p>Extend and Joins that stay sheet</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="extend-and-joins-that-stay-sheet">Extend and Joins that stay sheet<span class="hx:absolute hx:-mt-20" id="extend-and-joins-that-stay-sheet"></span>
+    <a href="#extend-and-joins-that-stay-sheet" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Extend</strong> (<code>sheet_extend</code>, GitHub #1057) moves a straight free edge of a
+flat panel of a sheet outward in the panel&rsquo;s plane by <code>distance</code>, square to
+the edge. The strip between the edge and its new place is the panel&rsquo;s own
+material through the sheet&rsquo;s thickness: the body stays one sheet, and a
+panel of the same plane the strip now meets becomes one material with it
+(as material a Join adds between walls side by side, mitcad#2117).</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;sheet_extend&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;boundary&#34;</span>: {<span style="color:#f92672">&#34;panel&#34;</span>: {<span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>, <span style="color:#f92672">&#34;slot&#34;</span>: <span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;curve&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;sketch&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F2&#34;</span>, <span style="color:#f92672">&#34;segment&#34;</span>: <span style="color:#e6db74">&#34;c3[c2,c4]&#34;</span>}},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;distance&#34;</span>: <span style="color:#ae81ff">5</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>boundary</code> names the edge as a flange&rsquo;s does (the <code>sheet_reference</code>
+answer of a picked wall or edge: <code>panel</code>, <code>curve</code>, and <code>piece</code> where the
+curve has several); <code>distance</code> is a value above zero (an expression or a
+parameter, editable).</li>
+<li>The strip&rsquo;s curves are generated curves of the Extend: <code>/0</code> along the
+old edge (inside the united panel), <code>/1</code> the side at the edge&rsquo;s start,
+<code>/2</code> the new edge, <code>/3</code> the side at its end. A Flange, Hem or another
+Extend on the new edge names <code>{&quot;type&quot;: &quot;generated&quot;, &quot;feature&quot;: &quot;&lt;Extend&gt;&quot;, &quot;slot&quot;: 2}</code>; the Flat Pattern develops the strip with the panel.</li>
+<li>Refused in words: an edge of a panel that is not flat (<code>only an edge of a flat face of the sheet can be extended</code>), a curved edge (<code>… this edge is curved</code>), the edge where a bend starts (<code>this edge is where a bend starts; only a free edge of a flat face can be extended</code>), and a strip
+that would overlap material of the body, its own panel&rsquo;s across a notch or
+a wall or bend in its way (<code>the extended edge would run into other material of the sheet; extend it by less, or pick another edge</code>; the strip
+alone, built as the sheet builds its panels, against the body with
+<code>Kernel::interferences</code>). A pattern or mirror of an Extend repeats its
+material change as for other sheet features.</li>
+</ul>
+<p><strong>Extrude Joins on a sheet.</strong> The sheet-domain adapter
+(<a href="commands-2.md#sheet-rules-and-base-face">Sheet rules and base Face</a>
+)
+keeps a body a sheet when an Extrude&rsquo;s added material is sheet material: in
+the plane of a flat panel, through the sheet&rsquo;s thickness with sides square
+to it, and touching that panel&rsquo;s material. The reported case is one: a
+sketch on the sheet&rsquo;s top face, a profile sharing part of an edge, extruded
+by the thickness into the sheet (Flip), or drawn on the sheet&rsquo;s other
+surface and extruded the default way into it. The added material&rsquo;s edges
+that lie on the Extrude&rsquo;s profile curves keep those sketch curves'
+identities, as a joined Face&rsquo;s do: a Flange on the far edge of the added
+material names <code>{&quot;type&quot;: &quot;sketch&quot;, &quot;sketch&quot;: &quot;&lt;the Extrude's sketch&gt;&quot;, &quot;segment&quot;: &quot;c3[c2,c4]&quot;}</code>, which a recompute or an edit of the sketch keeps.</p>
+<p>An Extrude Join the adapter cannot take makes the body an ordinary solid, as
+before; the Extrude then has a remark (an <code>info</code> notice, listed in its
+<code>remarks</code>; <a href="commands-2.md#notices">Notices</a>
+) that the command panel shows while its
+preview is open, so the user can change it before accepting it:</p>
+<table>
+	<thead>
+			<tr>
+					<th>The added material</th>
+					<th>Remark (after <code>This body stops being sheet metal: </code>)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>outside the sheet&rsquo;s thickness (extruded away from the sheet)</td>
+					<td><code>the added material lies outside the sheet's thickness. Extrude it the other way, into the sheet, or add it with Face or Extend.</code></td>
+			</tr>
+			<tr>
+					<td>between its surfaces but thinner</td>
+					<td><code>the added material does not go through the sheet's whole thickness. Extrude it by the sheet's thickness, or add it with Face or Extend.</code></td>
+			</tr>
+			<tr>
+					<td>thicker than the sheet</td>
+					<td><code>the added material is thicker than the sheet. Extrude it by the sheet's thickness, or add it with Face or Extend.</code></td>
+			</tr>
+			<tr>
+					<td>tapered</td>
+					<td><code>the added material's sides are not square to the sheet. …</code></td>
+			</tr>
+			<tr>
+					<td>in no flat face&rsquo;s plane</td>
+					<td><code>the added material does not lie in the plane of a flat face of the sheet. …</code></td>
+			</tr>
+			<tr>
+					<td>in a panel&rsquo;s plane, touching no panel</td>
+					<td><code>the added material touches no flat face of the sheet in its plane. …</code></td>
+			</tr>
+			<tr>
+					<td>anything else</td>
+					<td><code>the extrusion's result cannot be read as the sheet's material. …</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>The added material is measured as the Extrude&rsquo;s result less the body before
+it (<code>Kernel::boolean</code> Cut), its faces parallel to each flat panel against
+that panel&rsquo;s front and back surfaces (<code>sheet/rederive_words.rs</code>). The
+sheet&rsquo;s invalid state keeps the added material&rsquo;s reason (the Flat Pattern&rsquo;s
+<code>this body is no longer sheet metal: Extrude3 changed it … (the added material lies outside the sheet's thickness)</code>), except where the adapter&rsquo;s
+own reason is more precise (material added across a bend, mitcad#1628).</p>
+<p>Code: <code>core/model/src/features/sheet_extend.rs</code>,
+<code>core/model/src/sheet/folded/extend.rs</code>, <code>core/model/src/sheet/rederive.rs</code>
+(<code>said_why</code>, <code>sketch_identities</code>, <code>merge_coplanar_panels</code>),
+<code>core/model/src/sheet/rederive_words.rs</code>; the app&rsquo;s
+<code>app/commands/SheetCommands.cpp</code> (<code>sheetExtendCommand</code>). Tests (OCCT,
+<code>tools/cli/tests/</code>): <code>cli.sheet_extend</code> (an edge of a flat sheet extended,
+the Flat Pattern, a flange on the new edge, the distance edited, a curved
+edge refused), <code>cli.sheet_extend_folded</code> (a flange&rsquo;s wall extended and
+flanged again, the Flat Pattern of both bends, the distance edited, the
+edge where a bend starts refused), <code>cli.sheet_extend_overlap</code> (an edge of a
+U that would run into its other arm refused), <code>cli.sheet_extrude_join</code> (the
+reported case flanged on its sketch curve, a Join drawn on the sheet&rsquo;s
+surface, one extruded out of the sheet with its remark); the UI&rsquo;s
+<code>tools/ui-sheet-extend-test.sh</code>.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -178,7 +178,7 @@ Referenced types
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make text in the sketch being edited: outlines that stay linked to their words and style, so a later sketch.edit_text can change them. Give `text` or `text_expression`, and `at`.
 Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 Field Type Required here Description Constraints at array of (LengthExpr ) | Point2 Yes The baseline start, [x, y] in mm, or {x, y}; in `[x, y]` each is a number or an expression over the design’s parameters as a string (`“plate_width / 2”`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a `path`. align string No The lines against `at`, or along the path: left, center (or centre) or right, either case. Default: left. When editing, kept when left out. pattern: &#34;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ll][Ee][Ff][Tt]|[Cc][Ee][Nn][Tt][Ee][Rr]|[Cc][Ee][Nn][Tt][Rr][Ee]|[Rr][Ii][Gg][Hh][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&#34; angle number | string No The direction of the baseline, counter-clockwise from sketch X: a number of degrees or an expression. Default: 0. When editing, kept when left out. Does not turn a text on a `path`. bold boolean No An installed family’s bold face. Default: false. When editing, kept when left out. font string No An installed font’s family or full name, or a .ttf or .otf file path (`~` and `%VAR%` expand); empty: the built-in Liberation Sans. Default: the built-in font. When editing, kept when left out. height number | string No The capital height in mm (above 0, below 100 000), a number or an expression over the design’s parameters. Default: 5. When editing, kept when left out. italic boolean No An installed family’s italic face (without one, the text is slanted). Default: false. When editing, kept when left out. letter_spacing number No Extra space between letters, in mm. Default: 0. When editing, kept when left out. exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 line_spacing number No The line distance as a multiple of the font’s (above 0). Default: 1. When editing, kept when left out. exclusiveMinimum: 0; exclusiveMaximum: 1000000000.0 path string No A curve id of the sketch the baseline follows; empty: none. `at` and `angle` then do not place the text, and the curve becomes construction, a guide the letters stand on. When editing, kept when left out. reverse boolean No Run the text the other way along its `path`. Default: false. When editing, kept when left out. sketch integer | string No Only for the reply’s `created`, which compares this sketch (default: the one being edited); the text always goes into the sketch being edited. text string No The words, at most 4096 characters, `\n` breaking lines; not blank. Not with `text_expression`. When editing, kept when left out. maxLength: 1000; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; text_expression string No The words built from text parameters (`parameters.add` with unit text), number parameters and quoted texts joined by `&#43;` (`“Label &#43; ‘-L’”`, `&#34;‘W’ &#43; Width&#34;`; `number(Width, 2)` is a number with 2 decimals). The text keeps it and follows the parameters; the reply’s `exprs` returns it as `text`. Not with `text`. When editing, typed words replace it. Structure: angle anyOf 1 — number: exclusiveMinimum: -1000000000.0; exclusiveMaximum: 1000000000.0 anyOf 2 — string: minLength: 1; maxLength: 4096; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; Structure: at anyOf 1 — array of (LengthExpr ): minItems: 2; maxItems: 2 Array item — LengthExpr anyOf 2 — Point2 Structure: height anyOf 1 — number: exclusiveMinimum: 1e-06; exclusiveMaximum: 100000.0 anyOf 2 — string: minLength: 1; maxLength: 4096; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; Referenced types Input JSON Schema type LengthExpr number | string">
-	<meta itemprop="wordCount" content="2627">
+	<meta itemprop="wordCount" content="2631">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.text">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make text in the sketch being edited: outlines that stay linked to their words and style, so a later sketch.edit_text can change them. Give `text` or `text_expression`, and `at`.
@@ -310,6 +310,8 @@ Field Type Required here Description Constraints at array of (LengthExpr ) | Poi
       <a class="reference-category" href="/tool.cad.reference/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.57.0/">0.57.0</a>
       
         <a href="/tool.cad.reference/solidcraft/0.56.0/">0.56.0</a>
       
@@ -1218,6 +1220,12 @@ Field Type Required here Description Constraints at array of (LengthExpr ) | Poi
 			</tr>
 	</thead>
 	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.57.0/commands/sketch.text.html">0.57.0</a>
+</td>
+					<td>metadata changed</td>
+					<td>unchanged</td>
+			</tr>
 			<tr>
 					<td><a href="/tool.cad.reference/solidcraft/0.56.0/commands/sketch.text.html">0.56.0</a>
 </td>

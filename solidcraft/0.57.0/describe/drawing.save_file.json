@@ -1,0 +1,82 @@
+[
+  {
+    "id": "drawing.save_file",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Keep a drawing of this design in a drawing file of its own: write it there, and from then on\nsaving the design writes it to that file instead of into the design's own file.",
+      "properties": {
+        "drawing": {
+          "default": null,
+          "description": "The drawing, by id or name (`drawing.list`). Default: the drawing open.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "description": "The drawing file to write: a `.scdwg` path, at most 4096 bytes long.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "SaveFileParams",
+      "type": "object"
+    },
+    "label": "Save Drawing to File",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `drawing.save_file` returns.",
+      "properties": {
+        "bytes": {
+          "description": "How many bytes it holds.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "design": {
+          "description": "The design file it draws.",
+          "type": "string"
+        },
+        "drawing": {
+          "description": "The drawing's id.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "moved_out": {
+          "description": "The drawing was in the design's own file until now: that file keeps it until the design is\nsaved again, which leaves it out.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The drawing file written.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "drawing",
+        "design"
+      ],
+      "title": "SaveFileResult",
+      "type": "object"
+    },
+    "params": "path: a .scdwg file; drawing?: id or name (default: the drawing open) \u2192 {path, bytes, drawing, design: the design file it draws, moved_out?: true when it was in the design's own file, which keeps it until the design is saved again}. Writes the drawing as a drawing file of its own beside the design it draws, and keeps it there: later saves of the design write it to that file and leave it out of the design's. The design must be saved first, as the drawing file names it.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

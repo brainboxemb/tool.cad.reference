@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>sketch3d – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON 3D sketches: `spatial_sketch` and `sketch3d`
+Native reference text 3D sketches: spatial_sketch and sketch3d
+Query Fields Result sketch3d uid; path (optional: {curves, chain, reversed}, mitcad#1527) uid, name, type (spatial_sketch), support, frame {origin, x_axis, y_axis, normal} (null when the support was not found), points [{id, at (local, solved), position (component), determined, on_sketch_plane}], curves (as in the definition, with plane_bound, determined and geometry: a line’s start, end, length; an arc’s or circle’s normal, radius and an arc’s sweep and length; a spline’s degree, knots, weights, control_points, and an open fit-point spline’s end_tangents [start, end] (C’(t), where its tangent handles are, mitcad#1526); a reference curve’s, as found from its source before the solve, also when it failed: kind line (start, end), conic (center, normal, x_axis, major, minor, start, end, closed), bspline (degree, poles, weights, knots) or helix (center, axis, x_axis, radius, pitch, start, end), local coordinates, mitcad#1524), constraints (as in the definition, with in_plane, a tangency’s solved sense, an attachment’s target as found before the solve, redundant), dimensions (as in the definition with value the parameter’s name, driven, expression, measured, in_plane, redundant), references (the linked reference records, see “Linked references” below), chains (the chains chain selection finds, see “Pipe and Sweep along 3D sketch curves” below), evaluated, status {dof, fully_constrained, determined {points, lines, curves}, redundant, measured {k3: value}} (null when it did not solve), failure (when it failed), warnings, texts (a converted sketch’s), plane_curves (its curves in its sketch plane, when it solved: see “Curves of 3D sketches that grow walls and surfaces” below), route (with path: see “Routes in the query” below) Import and export &gt; .solidcraft import 3D curves and frame members (mitcad#2157): a sketch’s 3D curves are a spatial_sketch on the component’s XY plane (the sketch itself when it has nothing else, else &lt;name&gt; 3D after it), ends that meet one point, format 58’s 3D relations and dimensions its sketch3d relations and dimensions, a design before them fixed where the file has it; a frame member is one pipe per line (a round bar or tube along its centre, the diameter and wall the file’s inputs) or per line a construction plane along_path at the line’s start, the section sketched on it in the member’s frame and a sweep along the line, its body named as the file names it (details ). Curvature comb: 3D sketch curves, tightest bends, a radius limit and a reading 3D sketch curves. An item {&#34;sketch&#34;: &#34;F3&#34;, &#34;curve&#34;: &#34;c2&#34;, &#34;occurrence&#34;: &#34;O1&#34;} of a spatial_sketch is its curve as the sketch’s last evaluation solved it (a path piece: a line, an arc or a circle as a conic, a spline by its solved control net, an ellipse), or a reference curve’s geometry as the evaluation found it (an included edge, another sketch’s curve; a helix by its own radius and pitch). It is placed by the sketch’s frame and its component’s occurrence; with in_sketch it stays in the sketch’s local frame. A 3D sketch that does not solve, or that has no such curve, is the item’s error. An item {&#34;geometry3&#34;: {...}} is a 3D curve’s geometry in the form the sketch3d query gives a reference curve’s (kind line, conic, bspline with poles, or helix), combed where it is (the 3D sketch editor’s drag steps). 3D sketches: spatial_sketch and sketch3d A 3D sketch holds points with three coordinates and lines, arcs, circles and splines through them, in a frame that follows its support (an origin plane, a construction plane or a planar face of the active component). It is a feature type of its own, spatial_sketch, with its own commands (sketch3d.*) and query (sketch3d): the planar sketch.* commands and the sketch query keep their meaning and refuse a 3D sketch (3DSketch1 (F2) is a 3D sketch: the sketch3d.* commands edit it), and the sketch3d commands and query refuse a planar one. A 3D sketch’s closed loops in its sketch plane bound profile regions as a planar sketch’s do (below ). The model side is core/sketch/src/spatial.rs (definition, solver adapter, output), spatial_edit.rs (its edits) and core/model/src/document/spatial_sketches.rs; docs/architecture.md, “3D sketches”, says how they fit together." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/queries/sketch3d.html" itemprop="url" />
+
+<meta property="og:title" content="sketch3d">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+3D sketches: `spatial_sketch` and `sketch3d`
+Native reference text
+    3D sketches: spatial_sketch and sketch3d
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					sketch3d
+					uid; path (optional: {curves, chain, reversed}, mitcad#1527)
+					uid, name, type (spatial_sketch), support, frame {origin, x_axis, y_axis, normal} (null when the support was not found), points [{id, at (local, solved), position (component), determined, on_sketch_plane}], curves (as in the definition, with plane_bound, determined and geometry: a line&rsquo;s start, end, length; an arc&rsquo;s or circle&rsquo;s normal, radius and an arc&rsquo;s sweep and length; a spline&rsquo;s degree, knots, weights, control_points, and an open fit-point spline&rsquo;s end_tangents [start, end] (C&rsquo;(t), where its tangent handles are, mitcad#1526); a reference curve&rsquo;s, as found from its source before the solve, also when it failed: kind line (start, end), conic (center, normal, x_axis, major, minor, start, end, closed), bspline (degree, poles, weights, knots) or helix (center, axis, x_axis, radius, pitch, start, end), local coordinates, mitcad#1524), constraints (as in the definition, with in_plane, a tangency&rsquo;s solved sense, an attachment&rsquo;s target as found before the solve, redundant), dimensions (as in the definition with value the parameter&rsquo;s name, driven, expression, measured, in_plane, redundant), references (the linked reference records, see &ldquo;Linked references&rdquo; below), chains (the chains chain selection finds, see &ldquo;Pipe and Sweep along 3D sketch curves&rdquo; below), evaluated, status {dof, fully_constrained, determined {points, lines, curves}, redundant, measured {k3: value}} (null when it did not solve), failure (when it failed), warnings, texts (a converted sketch&rsquo;s), plane_curves (its curves in its sketch plane, when it solved: see &ldquo;Curves of 3D sketches that grow walls and surfaces&rdquo; below), route (with path: see &ldquo;Routes in the query&rdquo; below)
+			
+	
+
+Import and export &gt; .solidcraft import
+    
+3D curves and frame members (mitcad#2157): a sketch&rsquo;s 3D curves are a
+spatial_sketch on the component&rsquo;s XY plane (the sketch itself when it
+has nothing else, else &lt;name&gt; 3D after it), ends that meet one point,
+format 58&rsquo;s 3D relations and dimensions its sketch3d relations and
+dimensions, a design before them fixed where the file has it; a frame
+member is one pipe per line (a round bar or tube along its centre,
+the diameter and wall the file&rsquo;s inputs) or per line a construction
+plane along_path at the line&rsquo;s start, the section sketched on it in
+the member&rsquo;s frame and a sweep along the line, its body named as the
+file names it (details
+).
+
+Curvature comb: 3D sketch curves, tightest bends, a radius limit and a reading
+    
+3D sketch curves. An item {&quot;sketch&quot;: &quot;F3&quot;, &quot;curve&quot;: &quot;c2&quot;, &quot;occurrence&quot;: &quot;O1&quot;} of a spatial_sketch is its curve as the sketch&rsquo;s
+last evaluation solved it (a path piece: a line, an arc or a circle as a
+conic, a spline by its solved control net, an ellipse), or a reference
+curve&rsquo;s geometry as the evaluation found it (an included edge, another
+sketch&rsquo;s curve; a helix by its own radius and pitch). It is placed by
+the sketch&rsquo;s frame and its component&rsquo;s occurrence; with in_sketch it
+stays in the sketch&rsquo;s local frame. A 3D sketch that does not solve, or
+that has no such curve, is the item&rsquo;s error. An item {&quot;geometry3&quot;: {...}} is a 3D curve&rsquo;s geometry in the form the sketch3d query gives
+a reference curve&rsquo;s (kind line, conic, bspline with poles, or
+helix), combed where it is (the 3D sketch editor&rsquo;s drag steps).
+
+3D sketches: spatial_sketch and sketch3d
+    A 3D sketch holds points with three coordinates and lines, arcs, circles
+and splines through them, in a frame that follows its support (an origin
+plane, a construction plane or a planar face of the active component). It
+is a feature type of its own, spatial_sketch, with its own commands
+(sketch3d.*) and query (sketch3d): the planar sketch.* commands and
+the sketch query keep their meaning and refuse a 3D sketch (3DSketch1 (F2) is a 3D sketch: the sketch3d.* commands edit it), and the sketch3d
+commands and query refuse a planar one. A 3D sketch&rsquo;s closed loops in its
+sketch plane bound profile regions as a planar sketch&rsquo;s do
+(below
+). The model side
+is core/sketch/src/spatial.rs (definition, solver adapter, output),
+spatial_edit.rs (its edits) and core/model/src/document/spatial_sketches.rs;
+docs/architecture.md, &ldquo;3D sketches&rdquo;, says how they fit together.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/queries/sketch3d.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sketch3d">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON 3D sketches: `spatial_sketch` and `sketch3d`
+Native reference text 3D sketches: spatial_sketch and sketch3d
+Query Fields Result sketch3d uid; path (optional: {curves, chain, reversed}, mitcad#1527) uid, name, type (spatial_sketch), support, frame {origin, x_axis, y_axis, normal} (null when the support was not found), points [{id, at (local, solved), position (component), determined, on_sketch_plane}], curves (as in the definition, with plane_bound, determined and geometry: a line’s start, end, length; an arc’s or circle’s normal, radius and an arc’s sweep and length; a spline’s degree, knots, weights, control_points, and an open fit-point spline’s end_tangents [start, end] (C’(t), where its tangent handles are, mitcad#1526); a reference curve’s, as found from its source before the solve, also when it failed: kind line (start, end), conic (center, normal, x_axis, major, minor, start, end, closed), bspline (degree, poles, weights, knots) or helix (center, axis, x_axis, radius, pitch, start, end), local coordinates, mitcad#1524), constraints (as in the definition, with in_plane, a tangency’s solved sense, an attachment’s target as found before the solve, redundant), dimensions (as in the definition with value the parameter’s name, driven, expression, measured, in_plane, redundant), references (the linked reference records, see “Linked references” below), chains (the chains chain selection finds, see “Pipe and Sweep along 3D sketch curves” below), evaluated, status {dof, fully_constrained, determined {points, lines, curves}, redundant, measured {k3: value}} (null when it did not solve), failure (when it failed), warnings, texts (a converted sketch’s), plane_curves (its curves in its sketch plane, when it solved: see “Curves of 3D sketches that grow walls and surfaces” below), route (with path: see “Routes in the query” below) Import and export &gt; .solidcraft import 3D curves and frame members (mitcad#2157): a sketch’s 3D curves are a spatial_sketch on the component’s XY plane (the sketch itself when it has nothing else, else &lt;name&gt; 3D after it), ends that meet one point, format 58’s 3D relations and dimensions its sketch3d relations and dimensions, a design before them fixed where the file has it; a frame member is one pipe per line (a round bar or tube along its centre, the diameter and wall the file’s inputs) or per line a construction plane along_path at the line’s start, the section sketched on it in the member’s frame and a sweep along the line, its body named as the file names it (details ). Curvature comb: 3D sketch curves, tightest bends, a radius limit and a reading 3D sketch curves. An item {&#34;sketch&#34;: &#34;F3&#34;, &#34;curve&#34;: &#34;c2&#34;, &#34;occurrence&#34;: &#34;O1&#34;} of a spatial_sketch is its curve as the sketch’s last evaluation solved it (a path piece: a line, an arc or a circle as a conic, a spline by its solved control net, an ellipse), or a reference curve’s geometry as the evaluation found it (an included edge, another sketch’s curve; a helix by its own radius and pitch). It is placed by the sketch’s frame and its component’s occurrence; with in_sketch it stays in the sketch’s local frame. A 3D sketch that does not solve, or that has no such curve, is the item’s error. An item {&#34;geometry3&#34;: {...}} is a 3D curve’s geometry in the form the sketch3d query gives a reference curve’s (kind line, conic, bspline with poles, or helix), combed where it is (the 3D sketch editor’s drag steps). 3D sketches: spatial_sketch and sketch3d A 3D sketch holds points with three coordinates and lines, arcs, circles and splines through them, in a frame that follows its support (an origin plane, a construction plane or a planar face of the active component). It is a feature type of its own, spatial_sketch, with its own commands (sketch3d.*) and query (sketch3d): the planar sketch.* commands and the sketch query keep their meaning and refuse a 3D sketch (3DSketch1 (F2) is a 3D sketch: the sketch3d.* commands edit it), and the sketch3d commands and query refuse a planar one. A 3D sketch’s closed loops in its sketch plane bound profile regions as a planar sketch’s do (below ). The model side is core/sketch/src/spatial.rs (definition, solver adapter, output), spatial_edit.rs (its edits) and core/model/src/document/spatial_sketches.rs; docs/architecture.md, “3D sketches”, says how they fit together.">
+	<meta itemprop="wordCount" content="2117">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sketch3d">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON 3D sketches: `spatial_sketch` and `sketch3d`
+Native reference text 3D sketches: spatial_sketch and sketch3d
+Query Fields Result sketch3d uid; path (optional: {curves, chain, reversed}, mitcad#1527) uid, name, type (spatial_sketch), support, frame {origin, x_axis, y_axis, normal} (null when the support was not found), points [{id, at (local, solved), position (component), determined, on_sketch_plane}], curves (as in the definition, with plane_bound, determined and geometry: a line’s start, end, length; an arc’s or circle’s normal, radius and an arc’s sweep and length; a spline’s degree, knots, weights, control_points, and an open fit-point spline’s end_tangents [start, end] (C’(t), where its tangent handles are, mitcad#1526); a reference curve’s, as found from its source before the solve, also when it failed: kind line (start, end), conic (center, normal, x_axis, major, minor, start, end, closed), bspline (degree, poles, weights, knots) or helix (center, axis, x_axis, radius, pitch, start, end), local coordinates, mitcad#1524), constraints (as in the definition, with in_plane, a tangency’s solved sense, an attachment’s target as found before the solve, redundant), dimensions (as in the definition with value the parameter’s name, driven, expression, measured, in_plane, redundant), references (the linked reference records, see “Linked references” below), chains (the chains chain selection finds, see “Pipe and Sweep along 3D sketch curves” below), evaluated, status {dof, fully_constrained, determined {points, lines, curves}, redundant, measured {k3: value}} (null when it did not solve), failure (when it failed), warnings, texts (a converted sketch’s), plane_curves (its curves in its sketch plane, when it solved: see “Curves of 3D sketches that grow walls and surfaces” below), route (with path: see “Routes in the query” below) Import and export &gt; .solidcraft import 3D curves and frame members (mitcad#2157): a sketch’s 3D curves are a spatial_sketch on the component’s XY plane (the sketch itself when it has nothing else, else &lt;name&gt; 3D after it), ends that meet one point, format 58’s 3D relations and dimensions its sketch3d relations and dimensions, a design before them fixed where the file has it; a frame member is one pipe per line (a round bar or tube along its centre, the diameter and wall the file’s inputs) or per line a construction plane along_path at the line’s start, the section sketched on it in the member’s frame and a sweep along the line, its body named as the file names it (details ). Curvature comb: 3D sketch curves, tightest bends, a radius limit and a reading 3D sketch curves. An item {&#34;sketch&#34;: &#34;F3&#34;, &#34;curve&#34;: &#34;c2&#34;, &#34;occurrence&#34;: &#34;O1&#34;} of a spatial_sketch is its curve as the sketch’s last evaluation solved it (a path piece: a line, an arc or a circle as a conic, a spline by its solved control net, an ellipse), or a reference curve’s geometry as the evaluation found it (an included edge, another sketch’s curve; a helix by its own radius and pitch). It is placed by the sketch’s frame and its component’s occurrence; with in_sketch it stays in the sketch’s local frame. A 3D sketch that does not solve, or that has no such curve, is the item’s error. An item {&#34;geometry3&#34;: {...}} is a 3D curve’s geometry in the form the sketch3d query gives a reference curve’s (kind line, conic, bspline with poles, or helix), combed where it is (the 3D sketch editor’s drag steps). 3D sketches: spatial_sketch and sketch3d A 3D sketch holds points with three coordinates and lines, arcs, circles and splines through them, in a frame that follows its support (an origin plane, a construction plane or a planar face of the active component). It is a feature type of its own, spatial_sketch, with its own commands (sketch3d.*) and query (sketch3d): the planar sketch.* commands and the sketch query keep their meaning and refuse a 3D sketch (3DSketch1 (F2) is a 3D sketch: the sketch3d.* commands edit it), and the sketch3d commands and query refuse a planar one. A 3D sketch’s closed loops in its sketch plane bound profile regions as a planar sketch’s do (below ). The model side is core/sketch/src/spatial.rs (definition, solver adapter, output), spatial_edit.rs (its edits) and core/model/src/document/spatial_sketches.rs; docs/architecture.md, “3D sketches”, says how they fit together.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.83.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/" aria-current="true">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-queries" aria-current="true"><span>queries</span><small>239</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a></nav>
+  <h1>sketch3d</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.83.0/queries/sketch3d.json">Native JSON</a>
+</p>
+<p>3D sketches: `spatial_sketch` and `sketch3d`</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sketch3d</code></td>
+					<td><code>uid</code>; <code>path</code> (optional: {<code>curves</code>, <code>chain</code>, <code>reversed</code>}, mitcad#1527)</td>
+					<td><code>uid</code>, <code>name</code>, <code>type</code> (<code>spatial_sketch</code>), <code>support</code>, <code>frame</code> {<code>origin</code>, <code>x_axis</code>, <code>y_axis</code>, <code>normal</code>} (null when the support was not found), <code>points</code> [{<code>id</code>, <code>at</code> (local, solved), <code>position</code> (component), <code>determined</code>, <code>on_sketch_plane</code>}], <code>curves</code> (as in the definition, with <code>plane_bound</code>, <code>determined</code> and <code>geometry</code>: a line&rsquo;s <code>start</code>, <code>end</code>, <code>length</code>; an arc&rsquo;s or circle&rsquo;s <code>normal</code>, <code>radius</code> and an arc&rsquo;s <code>sweep</code> and <code>length</code>; a spline&rsquo;s <code>degree</code>, <code>knots</code>, <code>weights</code>, <code>control_points</code>, and an open fit-point spline&rsquo;s <code>end_tangents</code> [start, end] (C&rsquo;(t), where its tangent handles are, mitcad#1526); a reference curve&rsquo;s, as found from its source before the solve, also when it failed: <code>kind</code> <code>line</code> (<code>start</code>, <code>end</code>), <code>conic</code> (<code>center</code>, <code>normal</code>, <code>x_axis</code>, <code>major</code>, <code>minor</code>, <code>start</code>, <code>end</code>, <code>closed</code>), <code>bspline</code> (<code>degree</code>, <code>poles</code>, <code>weights</code>, <code>knots</code>) or <code>helix</code> (<code>center</code>, <code>axis</code>, <code>x_axis</code>, <code>radius</code>, <code>pitch</code>, <code>start</code>, <code>end</code>), local coordinates, mitcad#1524), <code>constraints</code> (as in the definition, with <code>in_plane</code>, a tangency&rsquo;s solved <code>sense</code>, an attachment&rsquo;s <code>target</code> as found before the solve, <code>redundant</code>), <code>dimensions</code> (as in the definition with <code>value</code> the parameter&rsquo;s name, <code>driven</code>, <code>expression</code>, <code>measured</code>, <code>in_plane</code>, <code>redundant</code>), <code>references</code> (the linked reference records, see &ldquo;Linked references&rdquo; below), <code>chains</code> (the chains chain selection finds, see &ldquo;Pipe and Sweep along 3D sketch curves&rdquo; below), <code>evaluated</code>, <code>status</code> {<code>dof</code>, <code>fully_constrained</code>, <code>determined</code> {<code>points</code>, <code>lines</code>, <code>curves</code>}, <code>redundant</code>, <code>measured</code> {<code>k3</code>: value}} (null when it did not solve), <code>failure</code> (when it failed), <code>warnings</code>, <code>texts</code> (a converted sketch&rsquo;s), <code>plane_curves</code> (its curves in its sketch plane, when it solved: see &ldquo;Curves of 3D sketches that grow walls and surfaces&rdquo; below), <code>route</code> (with <code>path</code>: see &ldquo;Routes in the query&rdquo; below)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="import-and-export--solidcraft-import">Import and export &gt; .solidcraft import<span class="hx:absolute hx:-mt-20" id="import-and-export--solidcraft-import"></span>
+    <a href="#import-and-export--solidcraft-import" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>3D curves and frame members (mitcad#2157): a sketch&rsquo;s 3D curves are a
+<code>spatial_sketch</code> on the component&rsquo;s XY plane (the sketch itself when it
+has nothing else, else <code>&lt;name&gt; 3D</code> after it), ends that meet one point,
+format 58&rsquo;s 3D relations and dimensions its <code>sketch3d</code> relations and
+dimensions, a design before them fixed where the file has it; a frame
+member is one <code>pipe</code> per line (a round bar or tube along its centre,
+the diameter and wall the file&rsquo;s inputs) or per line a construction
+plane <code>along_path</code> at the line&rsquo;s start, the section sketched on it in
+the member&rsquo;s frame and a <code>sweep</code> along the line, its body named as the
+file names it (<a href="../../import-solidcraft/docs/solidcraft.md#3d-curves-and-frame-members-mitcad2157">details</a>
+).</li>
+</ul>
+<h2 data-hextra-search-id="curvature-comb-3d-sketch-curves-tightest-bends-a-radius-limit-and-a-reading">Curvature comb: 3D sketch curves, tightest bends, a radius limit and a reading<span class="hx:absolute hx:-mt-20" id="curvature-comb-3d-sketch-curves-tightest-bends-a-radius-limit-and-a-reading"></span>
+    <a href="#curvature-comb-3d-sketch-curves-tightest-bends-a-radius-limit-and-a-reading" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>3D sketch curves.</strong> An item <code>{&quot;sketch&quot;: &quot;F3&quot;, &quot;curve&quot;: &quot;c2&quot;, &quot;occurrence&quot;: &quot;O1&quot;}</code> of a <code>spatial_sketch</code> is its curve as the sketch&rsquo;s
+last evaluation solved it (a path piece: a line, an arc or a circle as a
+conic, a spline by its solved control net, an ellipse), or a reference
+curve&rsquo;s geometry as the evaluation found it (an included edge, another
+sketch&rsquo;s curve; a helix by its own radius and pitch). It is placed by
+the sketch&rsquo;s frame and its component&rsquo;s occurrence; with <code>in_sketch</code> it
+stays in the sketch&rsquo;s local frame. A 3D sketch that does not solve, or
+that has no such curve, is the item&rsquo;s <code>error</code>. An item <code>{&quot;geometry3&quot;: {...}}</code> is a 3D curve&rsquo;s geometry in the form the <code>sketch3d</code> query gives
+a reference curve&rsquo;s (<code>kind</code> <code>line</code>, <code>conic</code>, <code>bspline</code> with <code>poles</code>, or
+<code>helix</code>), combed where it is (the 3D sketch editor&rsquo;s drag steps).</li>
+</ul>
+<h2 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code><span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A 3D sketch holds points with three coordinates and lines, arcs, circles
+and splines through them, in a frame that follows its support (an origin
+plane, a construction plane or a planar face of the active component). It
+is a feature type of its own, <code>spatial_sketch</code>, with its own commands
+(<code>sketch3d.*</code>) and query (<code>sketch3d</code>): the planar <code>sketch.*</code> commands and
+the <code>sketch</code> query keep their meaning and refuse a 3D sketch (<code>3DSketch1 (F2) is a 3D sketch: the sketch3d.* commands edit it</code>), and the <code>sketch3d</code>
+commands and query refuse a planar one. A 3D sketch&rsquo;s closed loops in its
+sketch plane bound profile regions as a planar sketch&rsquo;s do
+(<a href="#profile-regions-of-3d-sketches-mitcad1550">below</a>
+). The model side
+is <code>core/sketch/src/spatial.rs</code> (definition, solver adapter, output),
+<code>spatial_edit.rs</code> (its edits) and <code>core/model/src/document/spatial_sketches.rs</code>;
+<code>docs/architecture.md</code>, &ldquo;3D sketches&rdquo;, says how they fit together.</p>
+<p><strong>One edit, one undo step.</strong> Every <code>sketch3d.*</code> command but
+<code>sketch3d.create</code> names its sketch (<code>&quot;sketch&quot;: &quot;F2&quot;</code>) and is one edit of
+the model: a segment or arc with its new points, attachments, axis or
+normal alignment, tangency and dimensions is solved with the support and
+the sources where they are now and taken whole, as one undo step (<code>Add Line in 3DSketch1</code>); one that does not solve, or whose input is invalid, is
+refused with nothing changed (definition, parameters, ids, history). The
+refusal says why in plain words for a person and, in its detail for
+agents, names the relations involved (mitcad#1644, <code>docs/ui-conventions.md</code>
+&ldquo;What a message says&rdquo;: shown <code>3DSketch1: relations of the sketch contradict each other</code>, detail <code>3DSketch1: the relations k2, k7 contradict each other</code>, carried as the refusal&rsquo;s <code>[placed: ...]</code> tail); the
+<code>sketch3d</code> query&rsquo;s <code>failure</code> gives a failed evaluation&rsquo;s <code>kind</code>
+(<code>definition</code>, <code>support</code>, <code>reference</code>, <code>value</code>, <code>conflict</code>,
+<code>not_converged</code>, <code>invalid_geometry</code>), <code>message</code> (plain words), <code>detail</code>
+(the same with the ids, names and points, when it says more), <code>places</code> (a
+source&rsquo;s vertex, edge or face, when it has one), <code>constraints</code> and
+<code>entities</code> (the sketch&rsquo;s own places, by id). Refused input: a coordinate that is not
+finite, a segment, radius or spacing of an arc&rsquo;s ends or of a spline&rsquo;s
+successive points at most 1e-6 mm, three Three-Point points on one line, a
+sense without an axis, a field of another mode, a driving spline length.
+Consistent redundant relations are kept with one warning (<code>a relation is redundant: ...</code>, its detail <code>k7 is redundant: ...</code>) and take no freedom;
+the query marks them <code>redundant</code>.</p>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--3d-relations-and-dimensions">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; 3D relations and dimensions<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--3d-relations-and-dimensions"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--3d-relations-and-dimensions" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A relation&rsquo;s <code>plane</code> is <code>{&quot;frame&quot;: &quot;z&quot;}</code> (the plane of the sketch&rsquo;s frame
+square to that axis, through its origin: <code>z</code> is the sketch plane, <code>x</code> its
+YZ plane and <code>y</code> its ZX plane), <code>{&quot;construction&quot;: &quot;F3&quot;}</code> (a construction
+plane of the sketch&rsquo;s component before it), <code>{&quot;face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:top&quot;}}</code> (a planar face of a body before the sketch, of
+another component through <code>occurrence</code> and <code>context</code> as the linked
+references&rsquo; sources) or <code>{&quot;sketch&quot;: &quot;F4&quot;}</code> (another sketch&rsquo;s plane: a
+planar sketch&rsquo;s, or a 3D sketch&rsquo;s XY plane). A plane outside the sketch
+is found before each solve where it is now (<code>SpatialInputs::surfaces</code>), so
+the points follow a moved plane; one that is not found fails the sketch
+with a reference failure, its face painted; a later feature as the plane
+is refused as a link cycle. <code>sketch3d</code> lists the relation with its
+<code>plane</code>.</p>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--linked-references-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Linked references of 3D sketches<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--linked-references-of-3d-sketches"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--linked-references-of-3d-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sketch3d.add_point</code>&rsquo;s <code>source</code>, <code>sketch3d.add_line</code>&rsquo;s and
+<code>sketch3d.add_arc</code>&rsquo;s <code>start_source</code> and <code>end_source</code>, and an <code>attach</code>
+relation of <code>sketch3d.add_constraint</code> take every source: a curve source
+puts the point on the curve. <code>sketch3d.detach</code> removes a point&rsquo;s
+attachment or its relations with reference curves, and a record nothing
+uses any more goes with its last user (also when its last relation is
+removed or its last point deleted). The <code>sketch3d</code> query lists the records
+in <code>references</code>: [{<code>id</code> (<code>k3</code> or <code>c7</code>), <code>kind</code> (<code>point</code>, <code>curve</code>, or
+<code>face</code> for an On Face relation, mitcad#1549),
+<code>source</code>, <code>body</code>, <code>occurrence</code> (the link&rsquo;s source path), <code>mode</code> (<code>include</code>
+or <code>project</code>), <code>users</code> (the attached point, or the relations with the
+reference curve), <code>status</code> (<code>ok</code>, <code>failed</code> with its <code>message</code>, or <code>unknown</code>
+when the last evaluation stopped before it)}].</p>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--points-on-faces-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Points on faces of 3D sketches<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--points-on-faces-of-3d-sketches"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--points-on-faces-of-3d-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sketch3d.add_point</code>&rsquo;s <code>source</code>, <code>sketch3d.add_line</code>&rsquo;s and
+<code>sketch3d.add_arc</code>&rsquo;s <code>start_source</code> and <code>end_source</code>, and an <code>on_face</code>
+relation of <code>sketch3d.add_constraint</code> (<code>{&quot;type&quot;: &quot;on_face&quot;, &quot;point&quot;: &quot;p3&quot;, &quot;source&quot;: {...}}</code>) put a point on a face. <code>sketch3d.detach</code> removes
+a point&rsquo;s On Face relations with its other links. The <code>sketch3d</code> query
+lists each On Face relation in <code>constraints</code> and in <code>references</code> with
+<code>kind</code> <code>face</code>, its <code>body</code>, <code>occurrence</code>, <code>users</code> (the point) and <code>status</code>.</p>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--pipe-and-sweep-along-3d-sketch-curves">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Pipe and Sweep along 3D sketch curves<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--pipe-and-sweep-along-3d-sketch-curves"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--pipe-and-sweep-along-3d-sketch-curves" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Chains in the query.</strong> The <code>sketch3d</code> query&rsquo;s <code>chains</code> lists what chain
+selection finds: [{<code>curves</code> (an open chain&rsquo;s in order from the free end of
+the end curve with the smaller id, a closed one&rsquo;s from its smallest curve,
+a branched one&rsquo;s in id order), <code>closed</code>, <code>branches</code> (the points where three
+or more meet, when any), <code>path</code> (the typed path that takes the chain whole,
+for an open or closed one without branches)}]; a curve without ends (a
+circle, an ellipse, a closed spline) is a closed chain of its own;
+construction curves and reference curves are in none.</p>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--plane-bound-shapes-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Plane-bound shapes of 3D sketches<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--plane-bound-shapes-of-3d-sketches"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--plane-bound-shapes-of-3d-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>What they store, as the planar tools make them, in the shape&rsquo;s plane:</p>
+<ul>
+<li>A circle on a plane is bound to it (<code>plane</code> {<code>axis</code>, <code>sense</code>}). An
+ellipse (or an elliptical arc) is plane-bound with <code>normal</code> (<code>z</code> when
+left out): its major point and an arc&rsquo;s ends stay in the plane through
+its centre, and its <strong>minor radius is solved</strong>: <code>minor_radius</code> is where
+the last solve left it, a <code>point_on</code> relation holds a point on the
+ellipse, and the dimensions <code>major_radius</code> and <code>minor_radius</code>
+(<code>{&quot;type&quot;: &quot;minor_radius&quot;, &quot;curve&quot;: &quot;c5&quot;}</code>) drive it. The <code>sketch3d</code>
+query&rsquo;s <code>geometry</code> of an ellipse is <code>major</code>, <code>minor</code> and <code>normal</code>.</li>
+</ul>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--turning-a-planar-sketch-into-a-3d-sketch">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Turning a planar sketch into a 3D sketch<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--turning-a-planar-sketch-into-a-3d-sketch"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--turning-a-planar-sketch-into-a-3d-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Kept in the plane</strong> (mitcad#1550): what 3D sketches have no own form for
+is kept in the 3D sketch&rsquo;s planar records (<code>planar</code> in the definition and
+the <code>sketch3d</code> query; <code>planar</code> in the result names them) and acts in the
+sketch plane as it acted in the planar sketch: patterns and offsets (their
+copies and results bound in the plane; the curves of derived offsets, of
+ellipses and splines, computed there after every solve), the placement on
+the plane (an offset, a move, a rotation), a plane of another component
+(found through its link), texts that follow text parameters, inactive
+constraints and dimensions (kept in plane, holding nothing), and every
+linked projection a reference record cannot stand for (a face&rsquo;s edges,
+section curves, a chain of edges, a source as an earlier feature left it,
+several curves of one source, a projected curve other than a line whose
+centre is used or that a relation other than a point on it names): its
+entities stay geometry held in the plane by in-plane fixes, moved to their
+sources at every evaluation. The planar flags (projected entities, centre
+lines, the sketch&rsquo;s axes, where the dimensions&rsquo; values are shown) are kept
+too, so the sketch turns back into the same planar sketch.</p>
+<p><strong>Result.</strong> <code>uid</code>, <code>name</code>, <code>type</code> (<code>spatial_sketch</code>), <code>kept</code> {<code>points</code>,
+<code>curves</code>, <code>texts</code>, <code>constraints</code>, <code>dimensions</code>} (the planar ids kept),
+<code>in_plane</code> (the constraints and dimensions kept in plane), <code>coincident</code>
+(kept as 3D coincidences), <code>fixes</code> (the new in-plane fixes),
+<code>on_sketch_plane</code> {<code>relation</code>, <code>points</code>}, <code>attachments</code> (made for linked
+projections), <code>references</code> (projected curves made reference curves),
+<code>dropped</code> (points of those curves that nothing else used), <code>rewritten</code>
+[{<code>uid</code>, <code>name</code>}] and <code>status</code> (as an edit&rsquo;s). The <code>sketch3d</code> query then
+flags in-plane relations and dimensions (<code>in_plane</code>), plane-bound curves
+(<code>plane_bound</code>) and the points kept on the sketch plane
+(<code>on_sketch_plane</code>).</p>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--profile-regions-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Profile regions of 3D sketches<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--profile-regions-of-3d-sketches"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--profile-regions-of-3d-sketches" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A solved 3D sketch&rsquo;s closed loops in its sketch plane (<code>|z|</code> at most 1e-6
+mm: its On Sketch Plane geometry and any loop drawn there) bound profile
+regions as a planar sketch&rsquo;s curves do, with the supporting face&rsquo;s edges,
+its texts and derived offsets, and under the keys a planar sketch&rsquo;s same
+curves have (<code>r{c1[c4,c2],...}</code>). Loops out of the plane bound none. Extrude,
+Revolve, Sweep and Loft profiles and every other profile user take them as
+<code>{&quot;sketch&quot;: &quot;F3&quot;, &quot;region&quot;: &quot;r{...}&quot;}</code>; the <code>profiles</code> query lists them, and
+the <code>sketch3d</code> query&rsquo;s <code>regions</code> names them.</p>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--turning-a-3d-sketch-back-into-2d">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Turning a 3D sketch back into 2D<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--turning-a-3d-sketch-back-into-2d"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--turning-a-3d-sketch-back-into-2d" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>{&quot;cmd&quot;: &quot;sketch3d.convert_to_2d&quot;, &quot;sketch&quot;: &quot;F3&quot;}</code> turns the 3D sketch F3,
+whose geometry all lies in its sketch plane, into a planar sketch in place,
+as one undo step (<code>Convert 3DSketch1 to 2D Sketch</code>). The <code>sketch3d</code> query&rsquo;s
+<code>flat</code> says whether it can (<code>off_plane</code> names what lies out of the plane,
+with the ids; <code>off_plane_messages</code> says the same in plain words,
+mitcad#1644).</p>
+<h3 data-hextra-search-id="3d-sketches-spatial_sketch-and-sketch3d--curves-of-3d-sketches-that-grow-walls-and-surfaces">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> &gt; Curves of 3D sketches that grow walls and surfaces<span class="hx:absolute hx:-mt-20" id="3d-sketches-spatial_sketch-and-sketch3d--curves-of-3d-sketches-that-grow-walls-and-surfaces"></span>
+    <a href="#3d-sketches-spatial_sketch-and-sketch3d--curves-of-3d-sketches-that-grow-walls-and-surfaces" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The curves are those of the sketch plane&rsquo;s planar form (<code>|z|</code> at most 1e-6
+mm), with the ids the 3D sketch has; the feature grows in and along the
+sketch plane as from a 2D sketch on the same plane (the rib&rsquo;s thickness
+across it, a web&rsquo;s and a surface extrusion&rsquo;s along its normal), and follows
+the 3D sketch&rsquo;s edits. Chain selection (<code>&quot;chain&quot;: true</code>) adds the curves
+joined end to end to the picked ones in the sketch plane (construction
+curves left out), as in a 2D sketch. The <code>sketch3d</code> query&rsquo;s <code>plane_curves</code>
+lists the curves that lie in the sketch plane now.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets the design's length unit and, optionally, the decimal places sketch lengths are shown with in each length unit (4 for a unit without a choice of its own; only the displayed texts change, never values). One undo step. Result: changed (the parameters whose values changed). Its reference: model_reference {\"command\": \"set_units\"}.",
+  "examples": [
+    {
+      "cmd": "set_units",
+      "length": "mm"
+    },
+    {
+      "cmd": "set_units",
+      "length": "in",
+      "sketch_length_decimals": {
+        "in": 5
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_units"
+    },
+    "length": {
+      "description": "A length unit: mm, cm, m, in, ft",
+      "minLength": 1,
+      "type": "string"
+    },
+    "sketch_length_decimals": {
+      "additionalProperties": {
+        "maximum": 12,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "description": "Decimal places by length unit, e.g. {\"mm\": 4, \"in\": 5}",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "length"
+  ],
+  "title": "set_units",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

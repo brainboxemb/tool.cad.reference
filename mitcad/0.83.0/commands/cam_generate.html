@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>cam_generate – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON CAM: setups, operations and machines
+Schema-only JSON Native command JSON Schema Computes the toolpaths of a setup (every setup when left out) and records each operation’s fingerprint. Result: setups (each with its operations’ state, cut_length, duration, moves and error, resolved_bottom and bottom_source for milling contours and drilling, optional warnings, and the machine check’s findings). Its reference: model_reference {“command”: “cam_generate”}." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/commands/cam_generate.html" itemprop="url" />
+
+<meta property="og:title" content="cam_generate">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+CAM: setups, operations and machines
+Schema-only JSON
+
+Native command JSON Schema
+    Computes the toolpaths of a setup (every setup when left out) and records each operation&rsquo;s fingerprint. Result: setups (each with its operations&rsquo; state, cut_length, duration, moves and error, resolved_bottom and bottom_source for milling contours and drilling, optional warnings, and the machine check&rsquo;s findings). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;cam_generate&rdquo;}.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/commands/cam_generate.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="cam_generate">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON CAM: setups, operations and machines
+Schema-only JSON Native command JSON Schema Computes the toolpaths of a setup (every setup when left out) and records each operation’s fingerprint. Result: setups (each with its operations’ state, cut_length, duration, moves and error, resolved_bottom and bottom_source for milling contours and drilling, optional warnings, and the machine check’s findings). Its reference: model_reference {“command”: “cam_generate”}.">
+	<meta itemprop="wordCount" content="2414">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="cam_generate">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON CAM: setups, operations and machines
+Schema-only JSON Native command JSON Schema Computes the toolpaths of a setup (every setup when left out) and records each operation’s fingerprint. Result: setups (each with its operations’ state, cut_length, duration, moves and error, resolved_bottom and bottom_source for milling contours and drilling, optional warnings, and the machine check’s findings). Its reference: model_reference {“command”: “cam_generate”}.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.83.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/" aria-current="true">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-commands" aria-current="true"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-queries"><span>queries</span><small>239</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a></nav>
+  <h1>cam_generate</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.83.0/commands/cam_generate.json">Native JSON</a>
+</p>
+<p>CAM: setups, operations and machines</p>
+<p><a href="/tool.cad.reference/mitcad/0.83.0/schemas/cam_generate.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Computes the toolpaths of a setup (every setup when left out) and records each operation&rsquo;s fingerprint. Result: setups (each with its operations&rsquo; state, cut_length, duration, moves and error, resolved_bottom and bottom_source for milling contours and drilling, optional warnings, and the machine check&rsquo;s findings). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;cam_generate&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;cam_generate&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>setup</code></td>
+					<td><code>integer | string</code></td>
+					<td>No</td>
+					<td>The setup; every setup when left out: its id (a number) or its name</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_generate&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_generate&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;setup&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Computes the toolpaths of a setup (every setup when left out) and records each operation&#39;s fingerprint. Result: setups (each with its operations&#39; state, cut_length, duration, moves and error, resolved_bottom and bottom_source for milling contours and drilling, optional warnings, and the machine check&#39;s findings). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_generate\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_generate&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_generate&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;setup&#34;</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;cam_generate&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;setup&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The setup; every setup when left out: its id (a number) or its name&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;cam_generate&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Toolpaths are not saved; the cam_toolpaths and cam_post queries compute them again.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CAM: setups, operations and machines</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_generate</code></td>
+					<td><code>setup</code> (every setup when left out)</td>
+					<td><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, error}], findings, spatial_checks_skipped, error}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed</td>
+			</tr>
+			<tr>
+					<td><code>cam_generate</code></td>
+					<td><code>setup</code> (every setup when left out)</td>
+					<td><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, error}], findings, error (the setup's own: its work frame, or no machine)}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed; an operation&rsquo;s failure stays in <code>cam_setups</code> until its inputs change (mitcad#2841)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-live-tools-on-the-sub-spindle">CAM: live tools on the sub-spindle<span class="hx:absolute hx:-mt-20" id="cam-live-tools-on-the-sub-spindle"></span>
+    <a href="#cam-live-tools-on-the-sub-spindle" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>The lathe check</strong> (<code>cam_generate</code>&rsquo;s and <code>cam_toolpaths</code>&rsquo; <code>findings</code>
+with the setup&rsquo;s <code>placement</code>): the hand-over&rsquo;s jaws&rsquo; face where it
+grips and where it pulls the part back to within the sub-spindle&rsquo;s
+<code>travel</code> (&ldquo;The hand-over before Parting Off 1: the sub-spindle goes
+beyond its travel.&rdquo;) and the synchronized speed within both spindles'
+(&quot;… the synchronized speed is outside what the spindles can do.&quot;); the
+sub-spindle&rsquo;s turning at its speeds (&ldquo;Turn Facing 2: the spindle limit
+is above what the sub-spindle can do.&rdquo;), and the main spindle&rsquo;s
+part-off the hand-over grips before at both spindles&rsquo; speeds
+(mitcad#2527); its operations&rsquo; tools, turning
+and live, at their machine places where the sub-spindle holds the part
+(pulled back by the hand-over&rsquo;s <code>withdraw</code>) within the turret&rsquo;s travel,
+clear of the zones, of the main chuck and of the sub-spindle&rsquo;s
+(&ldquo;Drill 1: the tool runs into the sub-spindle&rsquo;s chuck.&rdquo;: behind its
+jaws&rsquo; face within its diameter); their places in <code>at</code> where the view
+draws them. A lathe without a sub-spindle: &ldquo;Drill 1: the lathe has no
+sub-spindle to hold the part&rsquo;s back.&rdquo;</li>
+</ul>
+<h2 data-hextra-search-id="cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control">CAM: the sub-spindle&rsquo;s body, its moving zones and a Z-only control<span class="hx:absolute hx:-mt-20" id="cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control"></span>
+    <a href="#cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong>The lathe check</strong> (<code>cam_generate</code>&rsquo;s and <code>cam_toolpaths</code>&rsquo; <code>findings</code>
+with the setup&rsquo;s <code>placement</code>): every operation&rsquo;s tool clear of the
+sub-spindle&rsquo;s chuck and housing and of its zones where the sub-spindle
+is as it cuts: where the hand-over left it for its own operations,
+gripping for the parting off it holds the part through, waiting for
+the main spindle&rsquo;s. &ldquo;Drill 1: the tool runs into the sub-spindle&rsquo;s
+chuck.&rdquo;, &ldquo;Drill 1: the tool runs into the sub-spindle&rsquo;s housing.&rdquo;,
+&ldquo;Turn Facing 2: the tool runs into Sub guard, which moves with the
+sub-spindle.&rdquo;; their places in <code>at</code> where the view draws the moves.
+The findings come by operation, the hand-over&rsquo;s before its
+operation&rsquo;s own.</p>
+</li>
+<li>
+<p><strong>An operation on the main spindle after the sub-spindle&rsquo;s</strong> (its
+first not suppressed one): <code>cam_generate</code> refuses it (<code>state</code>
+<code>failed</code>, <code>error</code> &ldquo;It is on the main spindle after the sub-spindle&rsquo;s
+operations: move it before them.&rdquo;) and computes the others;
+<code>cam_setups</code> and <code>cam_operations</code> give it a <code>problem</code> with the same
+words; <code>cam_post</code> and <code>cam_simulate</code> refuse the setup with it
+(&ldquo;Turn Facing 3: It is on the main spindle after …&rdquo;).</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="cam-rest-machining-from-earlier-operations">CAM: Rest Machining from earlier operations<span class="hx:absolute hx:-mt-20" id="cam-rest-machining-from-earlier-operations"></span>
+    <a href="#cam-rest-machining-from-earlier-operations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Rest machining (<code>{&quot;type&quot;: &quot;rest&quot;}</code>) can work from what earlier operations
+actually cut instead of what a bigger tool could reach (mitcad#2821,
+GitHub mitcad/Mitcad#883; docs/cam.md, &ldquo;Rest clean-up&rdquo;). The kind&rsquo;s
+<code>source</code>:</p>
+<ul>
+<li><strong>The cut:</strong> those operations&rsquo; toolpaths, computed as <code>cam_generate</code>
+computes them, are cut into the setup&rsquo;s stock on the stock simulation&rsquo;s
+height map (<code>cam_simulate</code>&rsquo;s, an eighth of the smallest tool&rsquo;s
+diameter, this one&rsquo;s too); the rest cuts its pocket loops at each level
+only where its tool meets material left above the level within its
+areas (more than 0.01 mm). Its areas, depths and stock to leave stay its
+own. Nothing left: no moves.</li>
+</ul>
+<h2 data-hextra-search-id="cam-a-lathe-job-without-a-model-end-to-end">CAM: A lathe job without a model end to end<span class="hx:absolute hx:-mt-20" id="cam-a-lathe-job-without-a-model-end-to-end"></span>
+    <a href="#cam-a-lathe-job-without-a-model-end-to-end" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The setup without bodies of <a href="#cam-points-profiles-for-turning-mitcad2766">Points profiles for
+turning</a>
+ carries a whole job
+on an empty design (GitHub mitcad/Mitcad#853): <code>cam_setup_add</code> with
+<code>stock</code> <code>{&quot;kind&quot;: &quot;around_bodies&quot;, &quot;top&quot;: 1}</code> and <code>lathe</code>
+<code>{&quot;stock_diameter&quot;: 30, &quot;stock_length&quot;: 60, &quot;profiles&quot;: [...]}</code>, then
+Turn Facing, and Turn Roughing and Turn Finishing with <code>turning.profile</code>;
+<code>cam_generate</code>, <code>cam_post</code> and <code>cam_simulate</code> as for a modeled part.</p>
+<h2 data-hextra-search-id="cam-adaptive-clearings-maximum-engagement-no-stepover">CAM: Adaptive Clearing&rsquo;s maximum engagement, no stepover<span class="hx:absolute hx:-mt-20" id="cam-adaptive-clearings-maximum-engagement-no-stepover"></span>
+    <a href="#cam-adaptive-clearings-maximum-engagement-no-stepover" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong><code>{&quot;type&quot;: &quot;adaptive&quot;, &quot;max_engagement&quot;}</code>:</strong> the largest arc of the
+tool&rsquo;s circumference in the material, in degrees (a value or an
+expression, as the other CAM angles), more than 0 and less than 180.
+Left out (and not written then, so older designs read and write as
+before) it is the engine&rsquo;s 45. <code>cam_generate</code> passes it to the
+engine&rsquo;s adaptive pocket (<code>adaptive.max_engagement</code>); it is one of the
+operation&rsquo;s values, so a parameter&rsquo;s rename rewrites it and its value
+counts in the toolpath&rsquo;s fingerprint. <code>cam_operation_add</code> and
+<code>cam_operation_edit</code> refuse a value outside the range with &ldquo;The
+maximum engagement must be more than 0 and less than 180 degrees.&rdquo;
+(an expression whose parameter later takes it out of the range fails
+its generation with the same words). A design file is read without
+this check, so a value out of range never keeps its CAM from opening.</p>
+</li>
+<li>
+<p><strong><code>{&quot;type&quot;: &quot;adaptive&quot;, &quot;optimal_load&quot;}</code>:</strong> Optimal Load, the
+engagement set as a width of cut (mm, a value or an expression, as
+the other CAM lengths): the width of a straight cut with that arc, so
+<code>cam_generate</code> passes the engine <code>acos(1 - 2 optimal_load / D)</code>
+degrees for the operation&rsquo;s tool of diameter <code>D</code> (1.2 mm, 10 % of a
+12 mm tool, is about 37 degrees). Left out it is not written.
+<code>cam_operation_add</code> and <code>cam_operation_edit</code> refuse one not more than
+0 or not less than the tool&rsquo;s diameter with &ldquo;The Optimal Load must be
+more than 0 and less than the tool&rsquo;s diameter.&rdquo; (generation too, when
+the tool or a parameter later takes it out of range), and one given
+with <code>max_engagement</code> with &ldquo;Set the Optimal Load or the Maximum
+Engagement, not both.&rdquo;</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="cam-each-failed-operation-of-a-generate-marked">CAM: each failed operation of a Generate marked<span class="hx:absolute hx:-mt-20" id="cam-each-failed-operation-of-a-generate-marked"></span>
+    <a href="#cam-each-failed-operation-of-a-generate-marked" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>cam_generate</code> keeps what it could not compute: an operation that fails
+for its own reason (its tool not in the machine&rsquo;s tool library, nothing
+to cut, a value it cannot use) is given by <code>cam_setups</code> and
+<code>cam_operations</code> with <code>state</code> <code>failed</code> and its <code>error</code> in words, as long
+as its inputs are what they were at that Generate (its fingerprint, see
+<strong>Out of date</strong> in the CAM section). An edit or an undo that changes its
+inputs leaves the failure behind (<code>out_of_date</code> or <code>not_generated</code>
+again); one that brings them back brings it back, as Generate would fail
+the same way. A later successful Generate clears it; Generate of one
+setup changes only that setup&rsquo;s operations. Up to date and suppressed
+operations keep their states. The failures are runtime state of the
+open document (a side cache): not saved, not undone, not in the file.</p>
+<h2 data-hextra-search-id="cam-a-setup-without-a-machine-gives-its-error">CAM: a setup without a machine gives its error<span class="hx:absolute hx:-mt-20" id="cam-a-setup-without-a-machine-gives-its-error"></span>
+    <a href="#cam-a-setup-without-a-machine-gives-its-error" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>cam_setups</code> gives a setup that cannot
+be computed at all its own <code>error</code>, the one <code>cam_generate</code> gives it: its
+<code>work</code>&rsquo;s error (the work frame or the stock not found, a lathe&rsquo;s bar too
+short), or, on a setup with no machine while it has an operation that is
+not suppressed, &ldquo;Choose a machine for the setup: the tools are in its
+tool library.&rdquo;. Its operations keep their own states (they are not
+marked failed: the failure is the setup&rsquo;s). The error goes when a
+machine is chosen, when every operation is suppressed or deleted, and
+with the undo of the change that took the machine away; a setup with no
+operations has none. The app&rsquo;s Browser marks the setup&rsquo;s row with it in
+the error&rsquo;s color.</p>
+<h2 data-hextra-search-id="cam-duplicate-an-operation">CAM: Duplicate an operation<span class="hx:absolute hx:-mt-20" id="cam-duplicate-an-operation"></span>
+    <a href="#cam-duplicate-an-operation" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>cam_operation_duplicate</code> <code>{operation}</code> → <code>{&quot;operation&quot;: id}</code> puts a copy
+of an operation right after it in its setup, to change and use again:</p>
+<ul>
+<li>It is not generated yet (<code>not_generated</code>) until the next
+<code>cam_generate</code>, which computes it from its own values.</li>
+</ul>
+<h2 data-hextra-search-id="auto-bottom-of-a-contour-on-picked-edges">Auto Bottom of a contour on picked edges<span class="hx:absolute hx:-mt-20" id="auto-bottom-of-a-contour-on-picked-edges"></span>
+    <a href="#auto-bottom-of-a-contour-on-picked-edges" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A milling Contour with side <code>inside</code> or <code>outside</code>, every input of kind
+<code>edges</code> (closed outlines, and since mitcad#3351 open ones too), an empty
+<code>depths.bottom</code> and
+<code>auto_bottom_from_selection: true</code> resolves its Bottom from the opening
+beside the edges, the same in <code>cam_generate</code>, the toolpath queries,
+<code>cam_auto_bottom</code> and <code>cam_operation_auto</code> (one function):</p>
+<ul>
+<li>
+<p>The outlines are looked at in several places along each piece (one
+per 5 mm, 3 to 12 a piece; the middle of each piece only when the
+outlines have more than 64 pieces). At each place a vertical line
+0.05 mm to either side of the outline, from 0.05 mm above the edge
+down to below the stock, is crossed with every picked body, each placed
+by its occurrence in the setup&rsquo;s work coordinates (a placement that
+is not a rigid motion or a mirror is refused). A side is the part
+when it starts in material or meets it within 0.05 mm of the edge&rsquo;s
+height; else it is open, with the first material it meets as its floor,
+or none (through).</p>
+</li>
+<li>
+<p>One side open: its floor, which must be met at the same height
+0.15 mm from the edge too (level; a fillet or slope at the wall&rsquo;s foot
+is refused), gives <code>picked_floor</code>; an opening through gives the stock&rsquo;s
+bottom, <code>stock_cutout</code>. The open side must be the one the contour cuts
+(inside the outline for <code>inside</code>, outside for <code>outside</code>), else &ldquo;The
+opening beside the picked edges is on the other side of the contour.
+Choose the other side, or set Bottom explicitly for this selection.&rdquo;</p>
+</li>
+<li>
+<p>The part on both sides (the lower edge of a wall, on a floor): the
+edge&rsquo;s own height, <code>picked_floor</code>.</p>
+</li>
+<li>
+<p>Every place must give the same depth (within 1e-6 mm), below the cut&rsquo;s
+top and not below the stock&rsquo;s bottom; the source is <code>stock_cutout</code>
+when all places cut through, else <code>picked_floor</code>. Otherwise, and when
+both sides are open: &ldquo;Auto Bottom finds no single depth under the
+picked edges. Set Bottom explicitly for this selection.&rdquo;</p>
+</li>
+<li>
+<p>An open outline (one edge or an open chain, mitcad#3351, GitHub
+mitcad/Mitcad#1132) has no inside: cut <code>outside</code>, the tool runs on its
+side away from the part (GitHub mitcad/Mitcad#1027), the opening&rsquo;s, and
+takes the depth there; cut <code>inside</code>, it runs on the part&rsquo;s side and is
+refused with the other-side message. Each outline is checked on the side
+it is cut on, a flipped one (<code>flipped_outlines</code>, mitcad#3018) on its
+flipped side.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="cam-setups-operations-and-machines">CAM: setups, operations and machines<span class="hx:absolute hx:-mt-20" id="cam-setups-operations-and-machines"></span>
+    <a href="#cam-setups-operations-and-machines" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong>Out of date:</strong> <code>cam_generate</code> records in each operation that computes
+the fingerprint of its inputs (<code>generated</code>: its definition and its
+setup&rsquo;s but the setup&rsquo;s eye and the values as typed, its tool, the
+work frame and stock, its values as evaluated now, the versions of the bodies and sketches it
+reads and where their occurrences place them). The queries
+give each operation&rsquo;s <code>state</code>: <code>up_to_date</code>, <code>out_of_date</code> (the
+fingerprint differs: the model or the operation changed),
+<code>not_generated</code>, <code>suppressed</code>, or <code>failed</code> with its <code>error</code> while the
+last Generate&rsquo;s failure holds for its inputs (mitcad#2841, its own
+section). Toolpaths are not saved.</p>
+</li>
+<li>
+<p><strong>Milling machine check:</strong> An assigned machine&rsquo;s spindle and feed
+limits are checked for computed programs. With the optional
+<code>placement</code> (<code>[x, y, z]</code>, the machine position of work zero in mm),
+the check also covers travel and keep-out zones. Both <code>cam_generate</code>
+and <code>cam_toolpaths</code> report <code>spatial_checks_skipped</code> for milling setups;
+it is true when an assigned milling machine has no setup placement.
+<code>wcs</code> places the work frame in the design.</p>
+</li>
+</ul>
+<p>Successful milling Contour and Drill entries in <code>cam_generate</code> and
+<code>cam_toolpaths</code> include <code>resolved_bottom</code> (work Z in mm) and
+<code>bottom_source</code> (<code>explicit</code>, <code>picked_floor</code>, <code>blind_hole</code>,
+<code>stock_cutout</code> or <code>legacy_stock_bottom</code>). A legacy fallback also returns
+<code>warnings</code> on that operation. Preview and posting use the same depth
+calculation.</p>
+<h2 data-hextra-search-id="cam-turning-on-a-lathe">CAM: turning on a lathe<span class="hx:absolute hx:-mt-20" id="cam-turning-on-a-lathe"></span>
+    <a href="#cam-turning-on-a-lathe" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_generate</code>, <code>cam_toolpaths</code>:</strong> as for milling, <code>&quot;turning&quot;: true</code>;
+a toolpath&rsquo;s <code>toolpath.moves</code> lie in the section&rsquo;s plane in work
+coordinates (<code>[x, 0, z]</code>, x a radius, arcs as short lines, feeds per
+revolution) for the view, <code>turn_path</code> the moves as computed (<code>[x, z]</code>,
+arcs about <code>center</code> with <code>cw</code>, threading moves with their <code>lead</code>, and
+the <code>cycle</code> a post may write). The lathe check (<code>findings</code>, when the
+setup has its <code>placement</code>: its Z is the work zero&rsquo;s machine Z) finds
+the station not on the turret, a spindle speed or limit beyond the
+spindle, a feed (per revolution times the speed) beyond <code>max_feed</code>, the
+travel, the zones and the chuck.</li>
+</ul>
+<h2 data-hextra-search-id="cam-live-tools-on-a-lathes-c-axis">CAM: live tools on a lathe&rsquo;s C axis<span class="hx:absolute hx:-mt-20" id="cam-live-tools-on-a-lathes-c-axis"></span>
+    <a href="#cam-live-tools-on-a-lathes-c-axis" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_generate</code>, <code>cam_toolpaths</code>:</strong> a live operation&rsquo;s <code>toolpath</code>
+is in the setup&rsquo;s work coordinates (the diameter&rsquo;s moves wrapped round
+the axis, as short lines), <code>live</code> <code>{side, path}</code> the path as computed:
+<code>side</code> <code>{&quot;kind&quot;: &quot;face&quot;}</code> or <code>{&quot;kind&quot;: &quot;diameter&quot;, &quot;radius&quot;}</code> (the
+cylinder it is unrolled on), <code>path</code> a milling toolpath (feeds per
+minute) in its frame: on the face the work coordinates, on the
+diameter <code>[length round the cylinder, work Z, distance from the axis]</code>.
+The lathe check (<code>findings</code>) also finds a lathe without the C axis and
+live tools, a live speed beyond the live spindle&rsquo;s and a feed beyond
+<code>max_feed</code>, with the travel, the zones and the chuck at each point&rsquo;s
+distance from the axis.</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>sheet_lofted_flange – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Lofted Flange
+Native reference text Lofted Flange A sheet-metal transition made directly as sheet between two sketch profiles (ducts, hoods, hoppers), with add_feature and edit_feature, ordinary parameters, preview, Undo and persistence. Its rules are a sheet_rules uid or the rules’ definition inline, as a Face’s. The geometry and its conventions are in docs/sheet-metal.md .
+{&#34;type&#34;:&#34;sheet_lofted_flange&#34;,&#34;rules&#34;:&#34;F1&#34;, &#34;profiles&#34;:[{&#34;sketch&#34;:&#34;F2&#34;,&#34;region&#34;:&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}, {&#34;sketch&#34;:&#34;F4&#34;,&#34;curves&#34;:[&#34;c1&#34;]}], &#34;method&#34;:&#34;press_brake&#34;,&#34;facets&#34;:4,&#34;seam&#34;:0.25,&#34;gap&#34;:1,&#34;flip&#34;:false} profiles: two, each a sketch’s region (its outer boundary) or curves of one sketch joined end to end; both closed or both open, on sketch planes (parallel or not). They lie on the sheet’s front; the rules’ thickness lies behind it, outwards of a closed transition, along the surface’s normals for an open one; flip puts it on the other side. method: press_brake (the default) or die_formed. Profiles in parallel planes that turn one way (convex; lines and arcs) are joined where they run in the same direction: a line against a line is a trapezoid, a line against a corner or an arc a triangle, a corner against an arc a cone, an arc against an arc a cone between the circles. Die formed, that smooth surface is the part (it develops exactly); press brake, each cone is cut into flat facets: facets per region about a corner or an arc (default 4), or chord_tolerance (mm: as few as keep the chords within it), not both. Other profiles (angled planes, not convex, ellipses and splines) are joined by triangles between their polylines on the press brake, and refused die formed (“a die formed transition is a smooth surface that lies flat without stretching, and these profiles have none: …; choose Press Brake to make it of flat facets”). seam (closed profiles): where along the first profile the transition opens, a fraction of its length from its start (0 to 1); by default along the shortest line between the profiles. gap (default the rules&#39; thickness): both profiles lose half of it each side of the seam. The body is &lt;feature&gt;.b0, one panel (slot 0) whose chart is the development of the neutral surface, K t behind the front (the rules&#39; K-factor; kerf-bend rules develop at the middle, measured fold tables are refused). Faces &lt;feature&gt;:lofted_front(i), lofted_back(i), lofted_first(i) and lofted_second(i) (the walls along the profiles), lofted_start(0) and lofted_end(0) (the walls at the seam or the open ends). sheet_state reports the panel with a lofted embedding: its rulings in the body and in the chart, and its lines. The Flat Pattern (flat_pattern) is the chart laid in the plane touching the first ruling: its outline, the folds between facets as bends (each one line, its signed angle, radius 0, allowance 0, up or down) and, die formed, the lines where flat regions meet formed ones as facet_lines. The DXF writes the bends on BEND_UP and BEND_DOWN and the facet lines on FACET_LINE; a drawing’s flat view draws them as bend lines and thin lines. Refused in words, with places that paint the profile or the region: a closed profile and an open one; curves that do not join; profiles that meet; the material folding over itself behind a sharp corner (the material inwards of a rectangle’s corners: “put the material on the other side (Flip)…”); a blank that would overlap itself; a gap longer than a profile. Holes and cuts by ordinary features follow mitcad#2560 below; Sheet Cut, notches, Flange and Hem mitcad#2575; other sheet metal features on its sheet are refused in words. Code: core/model/src/features/sheet_lofted.rs, core/model/src/sheet/folded/lofted.rs and lofted_geometry.rs. Tests: lofted_tests.rs, cli.sheet_lofted_flange, the UI test tools/ui-sheet-lofted-flange-test.sh (Windows and macOS twins)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/features/sheet_lofted_flange.html" itemprop="url" />
+
+<meta property="og:title" content="sheet_lofted_flange">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Lofted Flange
+Native reference text
+    Lofted Flange
+    A sheet-metal transition made directly as sheet between two sketch
+profiles (ducts, hoods, hoppers), with add_feature and edit_feature,
+ordinary parameters, preview, Undo and persistence. Its rules are a
+sheet_rules uid or the rules&rsquo; definition inline, as a Face&rsquo;s. The
+geometry and its conventions are in
+docs/sheet-metal.md
+.
+
+
+{&#34;type&#34;:&#34;sheet_lofted_flange&#34;,&#34;rules&#34;:&#34;F1&#34;,
+ &#34;profiles&#34;:[{&#34;sketch&#34;:&#34;F2&#34;,&#34;region&#34;:&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;},
+             {&#34;sketch&#34;:&#34;F4&#34;,&#34;curves&#34;:[&#34;c1&#34;]}],
+ &#34;method&#34;:&#34;press_brake&#34;,&#34;facets&#34;:4,&#34;seam&#34;:0.25,&#34;gap&#34;:1,&#34;flip&#34;:false}
+  
+    
+
+  
+
+
+
+profiles: two, each a sketch&rsquo;s region (its outer boundary) or
+curves of one sketch joined end to end; both closed or both open, on
+sketch planes (parallel or not). They lie on the sheet&rsquo;s front; the
+rules&rsquo; thickness lies behind it, outwards of a closed transition, along
+the surface&rsquo;s normals for an open one; flip puts it on the other side.
+method: press_brake (the default) or die_formed. Profiles in
+parallel planes that turn one way (convex; lines and arcs) are joined
+where they run in the same direction: a line against a line is a
+trapezoid, a line against a corner or an arc a triangle, a corner against
+an arc a cone, an arc against an arc a cone between the circles. Die
+formed, that smooth surface is the part (it develops exactly); press
+brake, each cone is cut into flat facets: facets per region about a
+corner or an arc (default 4), or chord_tolerance (mm: as few as keep the
+chords within it), not both. Other profiles (angled planes, not convex,
+ellipses and splines) are joined by triangles between their polylines on
+the press brake, and refused die formed (&ldquo;a die formed transition is a
+smooth surface that lies flat without stretching, and these profiles have
+none: …; choose Press Brake to make it of flat facets&rdquo;).
+seam (closed profiles): where along the first profile the transition
+opens, a fraction of its length from its start (0 to 1); by default along
+the shortest line between the profiles. gap (default the rules&#39;
+thickness): both profiles lose half of it each side of the seam.
+The body is &lt;feature&gt;.b0, one panel (slot 0) whose chart is the
+development of the neutral surface, K t behind the front (the rules&#39;
+K-factor; kerf-bend rules develop at the middle, measured fold tables are
+refused). Faces &lt;feature&gt;:lofted_front(i), lofted_back(i),
+lofted_first(i) and lofted_second(i) (the walls along the profiles),
+lofted_start(0) and lofted_end(0) (the walls at the seam or the open
+ends). sheet_state reports the panel with a lofted embedding: its
+rulings in the body and in the chart, and its lines.
+The Flat Pattern (flat_pattern) is the chart laid in the plane touching
+the first ruling: its outline, the folds between facets as bends (each
+one line, its signed angle, radius 0, allowance 0, up or down)
+and, die formed, the lines where flat regions meet formed ones as
+facet_lines. The DXF writes the bends on BEND_UP and BEND_DOWN and
+the facet lines on FACET_LINE; a drawing&rsquo;s flat view draws them as bend
+lines and thin lines.
+Refused in words, with places that paint the profile or the region: a
+closed profile and an open one; curves that do not join; profiles that
+meet; the material folding over itself behind a sharp corner (the
+material inwards of a rectangle&rsquo;s corners: &ldquo;put the material on the other
+side (Flip)…&rdquo;); a blank that would overlap itself; a gap longer than a
+profile. Holes and cuts by ordinary features follow mitcad#2560 below;
+Sheet Cut, notches, Flange and Hem mitcad#2575; other sheet metal
+features on its sheet are refused in words.
+
+Code: core/model/src/features/sheet_lofted.rs,
+core/model/src/sheet/folded/lofted.rs and lofted_geometry.rs. Tests:
+lofted_tests.rs, cli.sheet_lofted_flange, the UI test
+tools/ui-sheet-lofted-flange-test.sh (Windows and macOS twins).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/features/sheet_lofted_flange.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sheet_lofted_flange">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Lofted Flange
+Native reference text Lofted Flange A sheet-metal transition made directly as sheet between two sketch profiles (ducts, hoods, hoppers), with add_feature and edit_feature, ordinary parameters, preview, Undo and persistence. Its rules are a sheet_rules uid or the rules’ definition inline, as a Face’s. The geometry and its conventions are in docs/sheet-metal.md .
+{&#34;type&#34;:&#34;sheet_lofted_flange&#34;,&#34;rules&#34;:&#34;F1&#34;, &#34;profiles&#34;:[{&#34;sketch&#34;:&#34;F2&#34;,&#34;region&#34;:&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}, {&#34;sketch&#34;:&#34;F4&#34;,&#34;curves&#34;:[&#34;c1&#34;]}], &#34;method&#34;:&#34;press_brake&#34;,&#34;facets&#34;:4,&#34;seam&#34;:0.25,&#34;gap&#34;:1,&#34;flip&#34;:false} profiles: two, each a sketch’s region (its outer boundary) or curves of one sketch joined end to end; both closed or both open, on sketch planes (parallel or not). They lie on the sheet’s front; the rules’ thickness lies behind it, outwards of a closed transition, along the surface’s normals for an open one; flip puts it on the other side. method: press_brake (the default) or die_formed. Profiles in parallel planes that turn one way (convex; lines and arcs) are joined where they run in the same direction: a line against a line is a trapezoid, a line against a corner or an arc a triangle, a corner against an arc a cone, an arc against an arc a cone between the circles. Die formed, that smooth surface is the part (it develops exactly); press brake, each cone is cut into flat facets: facets per region about a corner or an arc (default 4), or chord_tolerance (mm: as few as keep the chords within it), not both. Other profiles (angled planes, not convex, ellipses and splines) are joined by triangles between their polylines on the press brake, and refused die formed (“a die formed transition is a smooth surface that lies flat without stretching, and these profiles have none: …; choose Press Brake to make it of flat facets”). seam (closed profiles): where along the first profile the transition opens, a fraction of its length from its start (0 to 1); by default along the shortest line between the profiles. gap (default the rules&#39; thickness): both profiles lose half of it each side of the seam. The body is &lt;feature&gt;.b0, one panel (slot 0) whose chart is the development of the neutral surface, K t behind the front (the rules&#39; K-factor; kerf-bend rules develop at the middle, measured fold tables are refused). Faces &lt;feature&gt;:lofted_front(i), lofted_back(i), lofted_first(i) and lofted_second(i) (the walls along the profiles), lofted_start(0) and lofted_end(0) (the walls at the seam or the open ends). sheet_state reports the panel with a lofted embedding: its rulings in the body and in the chart, and its lines. The Flat Pattern (flat_pattern) is the chart laid in the plane touching the first ruling: its outline, the folds between facets as bends (each one line, its signed angle, radius 0, allowance 0, up or down) and, die formed, the lines where flat regions meet formed ones as facet_lines. The DXF writes the bends on BEND_UP and BEND_DOWN and the facet lines on FACET_LINE; a drawing’s flat view draws them as bend lines and thin lines. Refused in words, with places that paint the profile or the region: a closed profile and an open one; curves that do not join; profiles that meet; the material folding over itself behind a sharp corner (the material inwards of a rectangle’s corners: “put the material on the other side (Flip)…”); a blank that would overlap itself; a gap longer than a profile. Holes and cuts by ordinary features follow mitcad#2560 below; Sheet Cut, notches, Flange and Hem mitcad#2575; other sheet metal features on its sheet are refused in words. Code: core/model/src/features/sheet_lofted.rs, core/model/src/sheet/folded/lofted.rs and lofted_geometry.rs. Tests: lofted_tests.rs, cli.sheet_lofted_flange, the UI test tools/ui-sheet-lofted-flange-test.sh (Windows and macOS twins).">
+	<meta itemprop="wordCount" content="2094">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sheet_lofted_flange">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Lofted Flange
+Native reference text Lofted Flange A sheet-metal transition made directly as sheet between two sketch profiles (ducts, hoods, hoppers), with add_feature and edit_feature, ordinary parameters, preview, Undo and persistence. Its rules are a sheet_rules uid or the rules’ definition inline, as a Face’s. The geometry and its conventions are in docs/sheet-metal.md .
+{&#34;type&#34;:&#34;sheet_lofted_flange&#34;,&#34;rules&#34;:&#34;F1&#34;, &#34;profiles&#34;:[{&#34;sketch&#34;:&#34;F2&#34;,&#34;region&#34;:&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}, {&#34;sketch&#34;:&#34;F4&#34;,&#34;curves&#34;:[&#34;c1&#34;]}], &#34;method&#34;:&#34;press_brake&#34;,&#34;facets&#34;:4,&#34;seam&#34;:0.25,&#34;gap&#34;:1,&#34;flip&#34;:false} profiles: two, each a sketch’s region (its outer boundary) or curves of one sketch joined end to end; both closed or both open, on sketch planes (parallel or not). They lie on the sheet’s front; the rules’ thickness lies behind it, outwards of a closed transition, along the surface’s normals for an open one; flip puts it on the other side. method: press_brake (the default) or die_formed. Profiles in parallel planes that turn one way (convex; lines and arcs) are joined where they run in the same direction: a line against a line is a trapezoid, a line against a corner or an arc a triangle, a corner against an arc a cone, an arc against an arc a cone between the circles. Die formed, that smooth surface is the part (it develops exactly); press brake, each cone is cut into flat facets: facets per region about a corner or an arc (default 4), or chord_tolerance (mm: as few as keep the chords within it), not both. Other profiles (angled planes, not convex, ellipses and splines) are joined by triangles between their polylines on the press brake, and refused die formed (“a die formed transition is a smooth surface that lies flat without stretching, and these profiles have none: …; choose Press Brake to make it of flat facets”). seam (closed profiles): where along the first profile the transition opens, a fraction of its length from its start (0 to 1); by default along the shortest line between the profiles. gap (default the rules&#39; thickness): both profiles lose half of it each side of the seam. The body is &lt;feature&gt;.b0, one panel (slot 0) whose chart is the development of the neutral surface, K t behind the front (the rules&#39; K-factor; kerf-bend rules develop at the middle, measured fold tables are refused). Faces &lt;feature&gt;:lofted_front(i), lofted_back(i), lofted_first(i) and lofted_second(i) (the walls along the profiles), lofted_start(0) and lofted_end(0) (the walls at the seam or the open ends). sheet_state reports the panel with a lofted embedding: its rulings in the body and in the chart, and its lines. The Flat Pattern (flat_pattern) is the chart laid in the plane touching the first ruling: its outline, the folds between facets as bends (each one line, its signed angle, radius 0, allowance 0, up or down) and, die formed, the lines where flat regions meet formed ones as facet_lines. The DXF writes the bends on BEND_UP and BEND_DOWN and the facet lines on FACET_LINE; a drawing’s flat view draws them as bend lines and thin lines. Refused in words, with places that paint the profile or the region: a closed profile and an open one; curves that do not join; profiles that meet; the material folding over itself behind a sharp corner (the material inwards of a rectangle’s corners: “put the material on the other side (Flip)…”); a blank that would overlap itself; a gap longer than a profile. Holes and cuts by ordinary features follow mitcad#2560 below; Sheet Cut, notches, Flange and Hem mitcad#2575; other sheet metal features on its sheet are refused in words. Code: core/model/src/features/sheet_lofted.rs, core/model/src/sheet/folded/lofted.rs and lofted_geometry.rs. Tests: lofted_tests.rs, cli.sheet_lofted_flange, the UI test tools/ui-sheet-lofted-flange-test.sh (Windows and macOS twins).">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.83.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/" aria-current="true">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-features" aria-current="true"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-queries"><span>queries</span><small>239</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a></nav>
+  <h1>sheet_lofted_flange</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.83.0/features/sheet_lofted_flange.json">Native JSON</a>
+</p>
+<p>Lofted Flange</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="lofted-flange">Lofted Flange<span class="hx:absolute hx:-mt-20" id="lofted-flange"></span>
+    <a href="#lofted-flange" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A sheet-metal transition made directly as sheet between two sketch
+profiles (ducts, hoods, hoppers), with <code>add_feature</code> and <code>edit_feature</code>,
+ordinary parameters, preview, Undo and persistence. Its rules are a
+<code>sheet_rules</code> uid or the rules&rsquo; definition inline, as a Face&rsquo;s. The
+geometry and its conventions are in
+<a href="../../../docs/sheet-metal.md#lofted-flange-mitcad2512">docs/sheet-metal.md</a>
+.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_lofted_flange&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F2&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>},
+</span></span><span style="display:flex;"><span>             {<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F4&#34;</span>,<span style="color:#f92672">&#34;curves&#34;</span>:[<span style="color:#e6db74">&#34;c1&#34;</span>]}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;method&#34;</span>:<span style="color:#e6db74">&#34;press_brake&#34;</span>,<span style="color:#f92672">&#34;facets&#34;</span>:<span style="color:#ae81ff">4</span>,<span style="color:#f92672">&#34;seam&#34;</span>:<span style="color:#ae81ff">0.25</span>,<span style="color:#f92672">&#34;gap&#34;</span>:<span style="color:#ae81ff">1</span>,<span style="color:#f92672">&#34;flip&#34;</span>:<span style="color:#66d9ef">false</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>profiles</code>: two, each a sketch&rsquo;s <code>region</code> (its outer boundary) or
+<code>curves</code> of one sketch joined end to end; both closed or both open, on
+sketch planes (parallel or not). They lie on the sheet&rsquo;s front; the
+rules&rsquo; thickness lies behind it, outwards of a closed transition, along
+the surface&rsquo;s normals for an open one; <code>flip</code> puts it on the other side.</li>
+<li><code>method</code>: <code>press_brake</code> (the default) or <code>die_formed</code>. Profiles in
+parallel planes that turn one way (convex; lines and arcs) are joined
+where they run in the same direction: a line against a line is a
+trapezoid, a line against a corner or an arc a triangle, a corner against
+an arc a cone, an arc against an arc a cone between the circles. Die
+formed, that smooth surface is the part (it develops exactly); press
+brake, each cone is cut into flat facets: <code>facets</code> per region about a
+corner or an arc (default 4), or <code>chord_tolerance</code> (mm: as few as keep the
+chords within it), not both. Other profiles (angled planes, not convex,
+ellipses and splines) are joined by triangles between their polylines on
+the press brake, and refused die formed (&ldquo;a die formed transition is a
+smooth surface that lies flat without stretching, and these profiles have
+none: …; choose Press Brake to make it of flat facets&rdquo;).</li>
+<li><code>seam</code> (closed profiles): where along the first profile the transition
+opens, a fraction of its length from its start (0 to 1); by default along
+the shortest line between the profiles. <code>gap</code> (default the rules'
+thickness): both profiles lose half of it each side of the seam.</li>
+<li>The body is <code>&lt;feature&gt;.b0</code>, one panel (slot 0) whose chart is the
+development of the neutral surface, K t behind the front (the rules'
+K-factor; kerf-bend rules develop at the middle, measured fold tables are
+refused). Faces <code>&lt;feature&gt;:lofted_front(i)</code>, <code>lofted_back(i)</code>,
+<code>lofted_first(i)</code> and <code>lofted_second(i)</code> (the walls along the profiles),
+<code>lofted_start(0)</code> and <code>lofted_end(0)</code> (the walls at the seam or the open
+ends). <code>sheet_state</code> reports the panel with a <code>lofted</code> embedding: its
+rulings in the body and in the chart, and its <code>lines</code>.</li>
+<li>The Flat Pattern (<code>flat_pattern</code>) is the chart laid in the plane touching
+the first ruling: its outline, the folds between facets as <code>bends</code> (each
+one line, its signed <code>angle</code>, <code>radius</code> 0, <code>allowance</code> 0, <code>up</code> or <code>down</code>)
+and, die formed, the lines where flat regions meet formed ones as
+<code>facet_lines</code>. The DXF writes the bends on <code>BEND_UP</code> and <code>BEND_DOWN</code> and
+the facet lines on <code>FACET_LINE</code>; a drawing&rsquo;s flat view draws them as bend
+lines and thin lines.</li>
+<li>Refused in words, with places that paint the profile or the region: a
+closed profile and an open one; curves that do not join; profiles that
+meet; the material folding over itself behind a sharp corner (the
+material inwards of a rectangle&rsquo;s corners: &ldquo;put the material on the other
+side (Flip)…&rdquo;); a blank that would overlap itself; a gap longer than a
+profile. Holes and cuts by ordinary features follow mitcad#2560 below;
+Sheet Cut, notches, Flange and Hem mitcad#2575; other sheet metal
+features on its sheet are refused in words.</li>
+</ul>
+<p>Code: <code>core/model/src/features/sheet_lofted.rs</code>,
+<code>core/model/src/sheet/folded/lofted.rs</code> and <code>lofted_geometry.rs</code>. Tests:
+<code>lofted_tests.rs</code>, <code>cli.sheet_lofted_flange</code>, the UI test
+<code>tools/ui-sheet-lofted-flange-test.sh</code> (Windows and macOS twins).</p>
+<h3 data-hextra-search-id="lofted-flange-holes-bends-and-the-approximate-development">Lofted Flange: holes, bends and the approximate development<span class="hx:absolute hx:-mt-20" id="lofted-flange-holes-bends-and-the-approximate-development"></span>
+    <a href="#lofted-flange-holes-bends-and-the-approximate-development" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_lofted_flange&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F9&#34;</span>,<span style="color:#f92672">&#34;bends&#34;</span>:<span style="color:#66d9ef">true</span>,<span style="color:#f92672">&#34;profiles&#34;</span>:[<span style="color:#960050;background-color:#1e0010">…</span>]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_lofted_flange&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;method&#34;</span>:<span style="color:#e6db74">&#34;die_formed&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;development&#34;</span>:<span style="color:#e6db74">&#34;triangulated&#34;</span>,<span style="color:#f92672">&#34;triangles&#34;</span>:<span style="color:#ae81ff">64</span>,<span style="color:#f92672">&#34;profiles&#34;</span>:[<span style="color:#960050;background-color:#1e0010">…</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><strong>Holes and cuts.</strong> An ordinary feature that cuts the lofted flange&rsquo;s
+body through its thickness (Hole, a cutting Extrude) keeps its sheet:
+the cut&rsquo;s walls met on the front are laid into the chart (on a flat
+facet exactly, by the facet&rsquo;s own map; elsewhere through the rulings'
+triangles as a spline) and taken out of it, so the Flat Pattern shows the
+hole where it lies laid flat (<code>regions</code>: the outline, then a loop per
+hole). Refused in words, leaving the body without its sheet meaning:
+material added (&ldquo;it adds material to the sheet…&rdquo;), walls that are not at
+right angles to the sheet or do not go through (&quot;…this one is slanted,
+or does not go through&quot;); a cut reaching the sheet&rsquo;s edge is a notch
+(mitcad#2575 below). <code>flat_point</code> maps a point of the lofted body into
+the drawing.</li>
+<li><strong><code>bends</code></strong> (press brake; default false): each fold between facets is a
+bend of the rules&rsquo; <code>bend_radius</code>, a cylinder tangent to the facets beside
+it; the facets are cut back by the setback <code>R tan(θ/2)</code> (R the front&rsquo;s
+radius: the rules&rsquo; radius where the fold&rsquo;s inside is on the front, plus
+the thickness where it is on the back), the bend&rsquo;s ends lie where its
+cylinder meets the profiles&rsquo; planes. Each bend lies flat at the
+K-factor from its inside (<code>radius + K t</code>): the Flat Pattern&rsquo;s <code>bends</code>
+carry <code>radius</code>, <code>allowance</code> (<code>θ (radius + K t)</code>), the centre line and the
+two <code>tangents</code>. Rules of radius 0 keep the folds sharp. Where folds meet
+in a point of a profile (a sharp corner&rsquo;s fan, a triangle against an
+arc) a corner relief opens there (mitcad#2576, below). Refused in words:
+a facet narrower than its two setbacks (&ldquo;use fewer facets or a smaller
+bend radius&rdquo;), <code>bends</code> with <code>die_formed</code>.
+Two arcs&rsquo; region beside a closed transition&rsquo;s seam is then cut at one
+angle on both arcs (no cone fills it).</li>
+<li><strong><code>development</code></strong> (die formed; <code>exact</code> by default): <code>triangulated</code> joins
+profiles that have no developable surface between them (angled planes,
+not convex) by the smooth ruled surface between the points at the same
+share of both profiles&rsquo; lengths (from the seam, less the gap), a band
+between every two corners or curve ends, made solid the thickness behind
+it, and lays it flat by mitcad#2442&rsquo;s triangulation (<code>triangles</code>, default
+64, 2 to 4000) at the neutral surface. The feature says how approximate
+it is (&ldquo;laid flat approximately by N triangles: lengths along its edges
+differ from the surface&rsquo;s by up to … mm, across it by up to … mm&rdquo;); the
+sheet is a triangulated pattern as Convert to Sheet Metal&rsquo;s (the Flat
+Pattern&rsquo;s <code>approximation</code>, its fold lines; sheet features refuse it).
+Profiles that do have the exact surface are made exactly, with a remark.
+<code>triangulated</code> with the press brake and <code>triangles</code> without it are
+refused in words.</li>
+</ul>
+<p>Tests: <code>lofted_tests.rs</code> (bends against the facets less their setbacks and
+the arcs, the bends&rsquo; depth, the seam cut at one angle, a point of the body
+located in the chart, the ruled transition laid flat with its stated
+difference measured) and <code>cli.sheet_lofted_flange_cuts_bends</code>.</p>
+<h3 data-hextra-search-id="lofted-flange-corner-reliefs-where-bends-meet-in-a-point">Lofted Flange: corner reliefs where bends meet in a point<span class="hx:absolute hx:-mt-20" id="lofted-flange-corner-reliefs-where-bends-meet-in-a-point"></span>
+    <a href="#lofted-flange-corner-reliefs-where-bends-meet-in-a-point" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_lofted_flange&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F9&#34;</span>,<span style="color:#f92672">&#34;bends&#34;</span>:<span style="color:#66d9ef">true</span>,<span style="color:#f92672">&#34;relief&#34;</span>:<span style="color:#ae81ff">8</span>,<span style="color:#f92672">&#34;profiles&#34;</span>:[<span style="color:#960050;background-color:#1e0010">…</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><strong>Where.</strong> With <code>bends</code>, a point of a profile that is a whole side of a
+facet with a bend beside it (a tip: a rectangle&rsquo;s corner whose facets fan
+to an arc, a side&rsquo;s triangle whose tip lies on a circle, the triangles of
+a triangulated transition, the triangles that fill a seam&rsquo;s gap) gets a
+corner relief; bends of one radius would run into each other there.</li>
+<li><strong>The cut.</strong> Every facet meeting the tip is cut straight across, between
+the points <code>relief</code> from the tip along its two edges there (laid flat, a
+polygon inscribed in the circle of that radius about the tip); every
+bend through the tip ends on the plane through the points where its two
+neighbours&rsquo; cuts meet its tangent lines, as square to the bend as such a
+plane can be. The cut&rsquo;s walls are square to the sheet, as the profiles'
+are; the blank&rsquo;s outline runs round the relief (one loop, no hole).</li>
+<li><strong><code>relief</code></strong> (mm, with <code>bends</code> only): the size; none: the rules'
+<code>corner_relief.width</code>. Refused in words: a relief too small for the bends
+at a tip (&ldquo;the corner relief where these bends meet in a point is too
+small… Make it at least N mm&rdquo;, N the least size rounded up to 0.1 mm), a
+relief reaching past the facets and bends that meet in the point (&ldquo;the
+corner relief is too large here…&rdquo;), <code>relief</code> without <code>bends</code>, a relief
+that is not positive.</li>
+<li><strong>Blank and body.</strong> The facets are cut back by their setbacks and the
+reliefs, each moved whole to the neutral surface; each bend lies flat
+at <code>radius + K t</code> from its axis between its ends. The folded body&rsquo;s
+volume is the thickness times the middle surface&rsquo;s area, as before.</li>
+</ul>
+<p>Tests: <code>lofted_tests.rs</code> (a rectangle 120 x 80 to a circle of radius 30
+with bends of radius 2: the rules&rsquo; 2 mm refused with its least size, a
+size past the circle&rsquo;s chords refused, 8 mm laid flat against the facets'
+and bends&rsquo; areas and a value worked out apart from the model, no material
+about the tips) and <code>cli.sheet_lofted_flange_cuts_bends</code> (the same as a
+feature: the refusal, then one valid sheet whose blank and body match the
+exact areas less the reliefs).</p>
+<h3 data-hextra-search-id="lofted-flange-sheet-cut-notches-flange-and-hem">Lofted Flange: Sheet Cut, notches, Flange and Hem<span class="hx:absolute hx:-mt-20" id="lofted-flange-sheet-cut-notches-flange-and-hem"></span>
+    <a href="#lofted-flange-sheet-cut-notches-flange-and-hem" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F5.b0&#34;</span>,<span style="color:#f92672">&#34;stationary&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F5&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F7&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{…}&#34;</span>}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_cut&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F5.b0&#34;</span>,<span style="color:#f92672">&#34;mode&#34;</span>:<span style="color:#e6db74">&#34;straight&#34;</span>,<span style="color:#f92672">&#34;extent&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;through_all&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;profiles&#34;</span>:[{<span style="color:#f92672">&#34;sketch&#34;</span>:<span style="color:#e6db74">&#34;F12&#34;</span>,<span style="color:#f92672">&#34;region&#34;</span>:<span style="color:#e6db74">&#34;r{c1}&#34;</span>}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_flange&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F5.b0&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;boundary&#34;</span>:{<span style="color:#f92672">&#34;panel&#34;</span>:{<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F5&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">0</span>},<span style="color:#f92672">&#34;curve&#34;</span>:{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;generated&#34;</span>,<span style="color:#f92672">&#34;feature&#34;</span>:<span style="color:#e6db74">&#34;F5&#34;</span>,<span style="color:#f92672">&#34;slot&#34;</span>:<span style="color:#ae81ff">1400001</span>}},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;angle&#34;</span>:<span style="color:#ae81ff">1.5707963267948966</span>,<span style="color:#f92672">&#34;length&#34;</span>:{<span style="color:#f92672">&#34;mode&#34;</span>:<span style="color:#e6db74">&#34;tangent&#34;</span>,<span style="color:#f92672">&#34;value&#34;</span>:<span style="color:#ae81ff">15</span>},<span style="color:#f92672">&#34;position&#34;</span>:<span style="color:#e6db74">&#34;edge&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><strong>Notches.</strong> A cut by an ordinary feature or by Sheet Cut whose walls
+reach the sheet&rsquo;s edge changes the chart&rsquo;s outline: each chain of the
+walls&rsquo; front edges from edge to edge takes the material on the side the
+result has none, closed along the chart&rsquo;s boundary on that side (from
+chain to chain where several cuts close one notch). Edges already on the
+chart&rsquo;s boundary are earlier cuts&rsquo; and are left as they are. Refused in
+words: a cut whose edge neither closes nor reaches the sheet&rsquo;s edge,
+cuts that reach the edge and cross each other (&quot;…make them one cut&quot;), a
+cut that parts the sheet in pieces (&quot;…its sheet stays one piece&quot;).</li>
+<li><strong>Sheet Cut</strong> on a lofted flange&rsquo;s sheet: the lofted flange is the fixed
+panel (<code>stationary</code> it, or left out with <code>straight</code>); <code>open_bends</code> must
+be empty. Developed: each sketch lies on the front or the back of a flat
+facet (&ldquo;the cut&rsquo;s sketch does not lie on the front or the back of a flat
+facet of the lofted flange&rdquo; otherwise), its profiles are cut through the
+thickness at right angles to that facet. Straight: the profiles swept
+along the sketch&rsquo;s normal, as on any sheet. Either way the sheet follows
+the result as for an ordinary feature&rsquo;s cut (holes, cut-outs, notches,
+walls at right angles through the sheet); a cut it does not take is
+refused in words, never kept as an overlay. A cut across a fold onto the
+next facet has slanted walls there and is refused.</li>
+<li><strong>Flange and Hem</strong> (<code>sheet_flange</code>, with or without <code>hem</code>) on a straight
+edge of the lofted chart (<code>boundary</code> a curve <code>g&lt;1400000+&gt;</code> of the lofted
+flange, a piece of the edge after cuts) that lies on one flat facet: the
+chart is laid in the facet&rsquo;s plane and the flange made as on a planar
+panel; its setback and reliefs must stay on that facet (cut through the
+thickness at right angles to it), so on a facet that narrows away from
+the edge use <code>position: edge</code> or offsets. The bends and walls are built on
+a strip of the facet along the edge, and what the body does not hold of
+them (with the wedge where the transition&rsquo;s wall along the profile
+slants off the square of the edge) is joined to it; the Flat Pattern (the lofted flange the
+fixed panel) lays each flange flat beside its facet, its <code>bends</code> entries
+with their allowance. Refused in words: an edge that is curved or not on
+one flat facet, a flange on several edges or a run of edges, a half open
+corner, a flange on the lofted flange&rsquo;s flanges, a setback or relief
+that reaches past the folds beside the edge, a bend or wall that runs
+into the transition, a fixed panel other than the lofted flange in the
+Flat Pattern. Other sheet metal features (Bend, Fold, Unfold, corners)
+on the sheet are still refused (&ldquo;a lofted flange&rsquo;s sheet takes Sheet
+Cut, and Flange and Hem on a straight edge of a flat facet; …&rdquo;).</li>
+</ul>
+<p>Code: <code>sheet/folded/lofted_cut.rs</code> (notches, Sheet Cut) and
+<code>lofted_flange.rs</code>; <code>lofted::developed</code> lays the flanges flat. Tests:
+<code>lofted_cut_tests.rs</code>, <code>lofted_flange_tests.rs</code> and
+<code>cli.sheet_lofted_flange_sheet_features</code> (a press brake rectangle to a
+circle: a developed Sheet Cut, a notch at the rectangle&rsquo;s edge and a
+straight Sheet Cut against the facets less the cut-outs; a Flange on a
+facet&rsquo;s edge against that plus its wall and bend&rsquo;s arc; an open Hem; a
+cut on no facet refused).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

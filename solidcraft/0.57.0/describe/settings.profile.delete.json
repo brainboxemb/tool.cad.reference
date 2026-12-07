@@ -1,0 +1,59 @@
+[
+  {
+    "id": "settings.profile.delete",
+    "input": {
+      "$defs": {
+        "ProfileName": {
+          "description": "A settings profile's name: 1 to 64 characters, without control characters. Surrounding whitespace is trimmed away, so the name that is kept can be shorter.",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`settings.profile.delete`: remove a profile.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/ProfileName",
+          "description": "The profile to remove."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ProfileDeleteParams",
+      "type": "object"
+    },
+    "label": "Delete Settings Profile",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `settings.profile.delete` returns: the echo. The app answers with `deleted` instead, as its\n`params` text says.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The profile's name, with surrounding whitespace trimmed away.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ProfileDeleteResult",
+      "type": "object"
+    },
+    "params": "name \u2192 deleted",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

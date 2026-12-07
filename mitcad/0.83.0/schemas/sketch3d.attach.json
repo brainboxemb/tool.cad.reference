@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Attaches a point to a source point, or puts it on a source curve or face. Its reference: model_reference {\"command\": \"sketch3d.attach\"}.",
+  "examples": [
+    {
+      "cmd": "sketch3d.attach",
+      "point": "p1",
+      "sketch": "F1",
+      "source": "origin"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch3d.attach"
+    },
+    "point": {
+      "description": "The point (p<n>)",
+      "type": "string"
+    },
+    "projected": {
+      "default": false,
+      "description": "The source projected onto the sketch's plane instead of in true 3D",
+      "type": "boolean"
+    },
+    "sketch": {
+      "description": "The 3D sketch (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "source": {
+      "description": "The source: \"origin\", or an object that names its kind by its keys ({\"body\", \"vertex\"}, {\"body\", \"edge\", \"at\"}, {\"body\", \"face\"}, {\"sketch\", \"point\"}, {\"sketch\", \"curve\", \"at\"}, {\"feature\"}), with \"occurrence\" (and \"context\") for another component's geometry",
+      "type": [
+        "string",
+        "object"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "point",
+    "source"
+  ],
+  "title": "sketch3d.attach",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

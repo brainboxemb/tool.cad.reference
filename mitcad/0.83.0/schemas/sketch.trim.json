@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Removes the piece of a curve around a place between the curves that cross it. Its reference: model_reference {\"command\": \"sketch.trim\"}.",
+  "examples": [
+    {
+      "at": [
+        5,
+        0
+      ],
+      "cmd": "sketch.trim",
+      "curve": "c3",
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "The piece's place: [x, y] in mm, sketch coordinates (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "sketch.trim"
+    },
+    "curve": {
+      "description": "The curve (c<n>)",
+      "type": "string"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "curve",
+    "at"
+  ],
+  "title": "sketch.trim",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

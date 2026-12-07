@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>measure – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Queries &gt; Analysis queries
+Native reference text Queries &gt; Analysis queries
+Query Fields Result measure a, b (optional) selections a, b: kind and volume, area, length, point, circle {center, axis, radius, sweep}, axis {origin, direction} (Measure with axes), plane {origin, normal} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with b also between: main (&#34;offset&#34; or &#34;distance&#34;), main_points (the main dimension’s two endpoints), distance (the finite shapes’ minimum), on_a, on_b, inside, angle (null unless both have a normal, a direction or an axis), offset (only for two parallel planes, Measure in the design), axis_distance, axis_points, center_distance (Measure with axes) Queries &gt; Analysis queries {&#34;query&#34;: &#34;measure&#34;, &#34;a&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:end(r{c1})&#34;}, &#34;b&#34;: {&#34;datum&#34;: &#34;xy&#34;}} Document::analysis(query, json) (C&#43;&#43; analysis) answers properties, measure, interference, section, compare_step and datums as text (mitcad-cli) or pretty JSON. Exploded views Measure (mitcad#2328). The measure query takes &#34;explode&#34;: {&#34;name&#34;: &lt;view&gt;, &#34;time&#34;: &lt;seconds&gt;} (no time: every step done): each pick is measured where the view shows it, a body by its occurrence’s explode motion (or its own, a body of the view’s component), a datum with its occurrence; distances, angles, axes, planes and points are in the design’s coordinates as shown. What the view does not move is measured where the design has it. A view that is not there is refused (there is no explode view Gone). The application’s Measure and selection card send the view shown (app/COMMANDS.md “Exploded views”)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/queries/measure.html" itemprop="url" />
+
+<meta property="og:title" content="measure">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Queries &gt; Analysis queries
+Native reference text
+    Queries &gt; Analysis queries
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					measure
+					a, b (optional) selections
+					a, b: kind and volume, area, length, point, circle {center, axis, radius, sweep}, axis {origin, direction} (Measure with axes), plane {origin, normal} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with b also between: main (&quot;offset&quot; or &quot;distance&quot;), main_points (the main dimension&rsquo;s two endpoints), distance (the finite shapes&rsquo; minimum), on_a, on_b, inside, angle (null unless both have a normal, a direction or an axis), offset (only for two parallel planes, Measure in the design), axis_distance, axis_points, center_distance (Measure with axes)
+			
+	
+
+Queries &gt; Analysis queries
+    
+
+{&#34;query&#34;: &#34;measure&#34;, &#34;a&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:end(r{c1})&#34;}, &#34;b&#34;: {&#34;datum&#34;: &#34;xy&#34;}}
+  
+    
+
+  
+
+
+
+Document::analysis(query, json) (C&#43;&#43; analysis) answers
+properties, measure, interference, section, compare_step and
+datums as text (mitcad-cli) or pretty JSON.
+
+Exploded views
+    Measure (mitcad#2328). The measure query takes &quot;explode&quot;: {&quot;name&quot;: &lt;view&gt;, &quot;time&quot;: &lt;seconds&gt;} (no time: every step done): each pick is
+measured where the view shows it, a body by its occurrence&rsquo;s explode
+motion (or its own, a body of the view&rsquo;s component), a datum with its
+occurrence; distances, angles, axes, planes and points are in the design&rsquo;s
+coordinates as shown. What the view does not move is measured where the
+design has it. A view that is not there is refused (there is no explode view Gone). The application&rsquo;s Measure and selection card send the view
+shown (app/COMMANDS.md &ldquo;Exploded views&rdquo;).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/queries/measure.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="measure">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Queries &gt; Analysis queries
+Native reference text Queries &gt; Analysis queries
+Query Fields Result measure a, b (optional) selections a, b: kind and volume, area, length, point, circle {center, axis, radius, sweep}, axis {origin, direction} (Measure with axes), plane {origin, normal} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with b also between: main (&#34;offset&#34; or &#34;distance&#34;), main_points (the main dimension’s two endpoints), distance (the finite shapes’ minimum), on_a, on_b, inside, angle (null unless both have a normal, a direction or an axis), offset (only for two parallel planes, Measure in the design), axis_distance, axis_points, center_distance (Measure with axes) Queries &gt; Analysis queries {&#34;query&#34;: &#34;measure&#34;, &#34;a&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:end(r{c1})&#34;}, &#34;b&#34;: {&#34;datum&#34;: &#34;xy&#34;}} Document::analysis(query, json) (C&#43;&#43; analysis) answers properties, measure, interference, section, compare_step and datums as text (mitcad-cli) or pretty JSON. Exploded views Measure (mitcad#2328). The measure query takes &#34;explode&#34;: {&#34;name&#34;: &lt;view&gt;, &#34;time&#34;: &lt;seconds&gt;} (no time: every step done): each pick is measured where the view shows it, a body by its occurrence’s explode motion (or its own, a body of the view’s component), a datum with its occurrence; distances, angles, axes, planes and points are in the design’s coordinates as shown. What the view does not move is measured where the design has it. A view that is not there is refused (there is no explode view Gone). The application’s Measure and selection card send the view shown (app/COMMANDS.md “Exploded views”).">
+	<meta itemprop="wordCount" content="3957">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="measure">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Queries &gt; Analysis queries
+Native reference text Queries &gt; Analysis queries
+Query Fields Result measure a, b (optional) selections a, b: kind and volume, area, length, point, circle {center, axis, radius, sweep}, axis {origin, direction} (Measure with axes), plane {origin, normal} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with b also between: main (&#34;offset&#34; or &#34;distance&#34;), main_points (the main dimension’s two endpoints), distance (the finite shapes’ minimum), on_a, on_b, inside, angle (null unless both have a normal, a direction or an axis), offset (only for two parallel planes, Measure in the design), axis_distance, axis_points, center_distance (Measure with axes) Queries &gt; Analysis queries {&#34;query&#34;: &#34;measure&#34;, &#34;a&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:end(r{c1})&#34;}, &#34;b&#34;: {&#34;datum&#34;: &#34;xy&#34;}} Document::analysis(query, json) (C&#43;&#43; analysis) answers properties, measure, interference, section, compare_step and datums as text (mitcad-cli) or pretty JSON. Exploded views Measure (mitcad#2328). The measure query takes &#34;explode&#34;: {&#34;name&#34;: &lt;view&gt;, &#34;time&#34;: &lt;seconds&gt;} (no time: every step done): each pick is measured where the view shows it, a body by its occurrence’s explode motion (or its own, a body of the view’s component), a datum with its occurrence; distances, angles, axes, planes and points are in the design’s coordinates as shown. What the view does not move is measured where the design has it. A view that is not there is refused (there is no explode view Gone). The application’s Measure and selection card send the view shown (app/COMMANDS.md “Exploded views”).">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.83.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/" aria-current="true">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-queries" aria-current="true"><span>queries</span><small>239</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a></nav>
+  <h1>measure</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.83.0/queries/measure.json">Native JSON</a>
+</p>
+<p>Queries &gt; Analysis queries</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Queries &gt; Analysis queries</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>measure</code></td>
+					<td><code>a</code>, <code>b</code> (optional) selections</td>
+					<td><code>a</code>, <code>b</code>: <code>kind</code> and <code>volume</code>, <code>area</code>, <code>length</code>, <code>point</code>, <code>circle</code> {<code>center</code>, <code>axis</code>, <code>radius</code>, <code>sweep</code>}, <code>axis</code> {<code>origin</code>, <code>direction</code>} (<em>Measure with axes</em>), <code>plane</code> {<code>origin</code>, <code>normal</code>} of a planar face or a datum plane (the middle of the face on its plane, the normal out of the material; mitcad#714) as they apply; with <code>b</code> also <code>between</code>: <code>main</code> (<code>&quot;offset&quot;</code> or <code>&quot;distance&quot;</code>), <code>main_points</code> (the main dimension&rsquo;s two endpoints), <code>distance</code> (the finite shapes&rsquo; minimum), <code>on_a</code>, <code>on_b</code>, <code>inside</code>, <code>angle</code> (null unless both have a normal, a direction or an axis), <code>offset</code> (only for two parallel planes, <em>Measure in the design</em>), <code>axis_distance</code>, <code>axis_points</code>, <code>center_distance</code> (<em>Measure with axes</em>)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="queries--analysis-queries">Queries &gt; Analysis queries<span class="hx:absolute hx:-mt-20" id="queries--analysis-queries"></span>
+    <a href="#queries--analysis-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;measure&#34;</span>, <span style="color:#f92672">&#34;a&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end(r{c1})&#34;</span>}, <span style="color:#f92672">&#34;b&#34;</span>: {<span style="color:#f92672">&#34;datum&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>Document::analysis(query, json)</code> (C++ <code>analysis</code>) answers
+<code>properties</code>, <code>measure</code>, <code>interference</code>, <code>section</code>, <code>compare_step</code> and
+<code>datums</code> as text (<code>mitcad-cli</code>) or pretty JSON.</li>
+</ul>
+<h2 data-hextra-search-id="exploded-views">Exploded views<span class="hx:absolute hx:-mt-20" id="exploded-views"></span>
+    <a href="#exploded-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Measure</strong> (mitcad#2328). The <code>measure</code> query takes <code>&quot;explode&quot;: {&quot;name&quot;: &lt;view&gt;, &quot;time&quot;: &lt;seconds&gt;}</code> (no <code>time</code>: every step done): each pick is
+measured where the view shows it, a body by its occurrence&rsquo;s explode
+motion (or its own, a body of the view&rsquo;s component), a datum with its
+occurrence; distances, angles, axes, planes and points are in the design&rsquo;s
+coordinates as shown. What the view does not move is measured where the
+design has it. A view that is not there is refused (<code>there is no explode view Gone</code>). The application&rsquo;s Measure and selection card send the view
+shown (app/COMMANDS.md &ldquo;Exploded views&rdquo;).</p>
+<h2 data-hextra-search-id="weld-symbols-on-drawing-views">Weld symbols on drawing views<span class="hx:absolute hx:-mt-20" id="weld-symbols-on-drawing-views"></span>
+    <a href="#weld-symbols-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>The symbol</strong> (<code>weld</code>, <code>WeldSymbol</code> in <code>core/model/src/drawing/annotate_def.rs</code>):</p>
+<ul>
+<li>
+<p><code>arrow_side</code>, <code>other_side</code>: each side&rsquo;s weld, at least one: <code>symbol</code>
+(<code>fillet</code>, <code>square</code> (I), <code>v</code>, <code>bevel</code> (half V), <code>y</code>, <code>u</code>, <code>j</code>,
+<code>flare_v</code>, <code>flare_bevel</code>, <code>plug</code> (plug or slot), <code>spot</code>, <code>seam</code>,
+<code>back_weld</code>, <code>backing</code>, <code>surfacing</code>), <code>size</code> (a fillet&rsquo;s throat or leg,
+a groove&rsquo;s depth of preparation, a spot&rsquo;s or plug&rsquo;s diameter, a seam&rsquo;s
+width, a surfacing&rsquo;s thickness), <code>measure</code> (a fillet&rsquo;s only: <code>throat</code>,
+the default, or <code>leg</code>), <code>penetration</code>, <code>count</code> (welds of an
+intermittent weld, spots, plugs: 1 to 10000), <code>length</code>, <code>pitch</code> (from
+one weld&rsquo;s middle to the next, more than <code>length</code>, given with it),
+<code>contour</code> (<code>flush</code>, <code>convex</code>, <code>concave</code>), <code>finish</code> (<code>chip</code>, <code>grind</code>,
+<code>hammer</code>, <code>machine</code>, <code>roll</code>, <code>unspecified</code>: its letter C, G, H, M, R,
+U), <code>toes_blended</code>. Sizes are more than 0 and at most 100000, in the
+drawing&rsquo;s length unit as given.</p>
+</li>
+<li>
+<p>Refused: no weld on either side, a size not more than 0, a <code>measure</code> of
+a symbol that is no fillet, a pitch not more than the length or without
+it, staggered with one side, an empty tail, <code>weld</code> on another type
+(<code>only a weld symbol has welds</code>), on a text note.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="minimum-distance">Minimum distance<span class="hx:absolute hx:-mt-20" id="minimum-distance"></span>
+    <a href="#minimum-distance" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A minimum distance is kept with <code>&quot;type&quot;: &quot;minimum_distance&quot;</code> (default
+names <code>MinDistance1</code>, <code>MinDistance2</code>, …):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>first</code>, <code>second</code></td>
+					<td>each at least one pick, as the <code>measure</code> query&rsquo;s selections given as fields: <code>{&quot;body&quot;}</code> a body, <code>{&quot;body&quot;, &quot;face&quot; | &quot;edge&quot; | &quot;vertex&quot;}</code> a face, edge or vertex of it, each with an optional <code>&quot;occurrence&quot;</code> (a path from the root, <code>&quot;O1/O3&quot;</code>, for a body of a component placed more than once); or <code>{&quot;occurrence&quot;}</code> alone, a component as placed there: every body in that occurrence and in the components inside it (<code>&quot;&quot;</code> the root: every body of the design). Datums are refused. Faces, edges and vertices follow the model by their topological names</td>
+			</tr>
+			<tr>
+					<td><code>clearance</code></td>
+					<td>mm, greater than zero; left out (the default): no clearance checked</td>
+			</tr>
+	</tbody>
+</table>
+<p>Every pair of a pick of the first selection and one of the second is
+measured as the <code>measure</code> query measures two selections (each placed in
+the design by its occurrence, then <code>Kernel::measure_between</code>, the exact
+distance), the pairs nearest by their placed boxes (<code>Kernel::enclosing_box</code>)
+first: a pair whose boxes are farther apart than the smallest distance
+found so far cannot be nearer and is not measured, so two components of
+many bodies cost a few measurements. A pick paired with itself (a body in
+both selections) is left out; when nothing else is left the answer is
+<code>{&quot;error&quot;: &quot;the two selections are the same&quot;}</code>. A body or component that
+is gone, a face, edge or vertex not found, or an occurrence that does not
+place its body answers <code>{&quot;error&quot;: ...}</code>; a query with both a name and
+picks, with neither, a name that is no minimum distance, or a clearance of
+zero or less is refused. What a pair gave is kept, in memory only, by the
+picks as named, their bodies&rsquo; shape versions and their placements (the
+key of the measurement objects, mitcad#716), at most 1024 pairs, so a
+shown analysis asked again after a change elsewhere measures nothing. Run
+inside a model job, the query stops when the job is cancelled.</p>
+<h2 data-hextra-search-id="curvature-comb">Curvature comb<span class="hx:absolute hx:-mt-20" id="curvature-comb"></span>
+    <a href="#curvature-comb" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>An item is one of:</p>
+<ul>
+<li>an edge, as <code>measure</code> takes a selection (<code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…}&quot;, &quot;occurrence&quot;: &quot;O1&quot;}</code>): each curve the edge&rsquo;s name gives
+(<code>Kernel::curves_of</code>: lines, circles and ellipses, B-splines, helices),
+combed in its body&rsquo;s coordinates and moved by its occurrence&rsquo;s
+placement;</li>
+</ul>
+<h2 data-hextra-search-id="interference-where-the-design-places-the-bodies">Interference where the design places the bodies<span class="hx:absolute hx:-mt-20" id="interference-where-the-design-places-the-bodies"></span>
+    <a href="#interference-where-the-design-places-the-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>interference</code> query, a kept interference check and the
+<code>analysis_shape</code> request <code>interference</code> check each body where the design
+places it, as <code>measure</code> and <code>assembly_path</code> do: a body of a component is
+moved by its occurrence&rsquo;s transform (nested occurrences&rsquo; translations and
+rotations, a flexed joint&rsquo;s position) before the pairs are checked, so
+moving an occurrence moves its bodies in the check. A component placed
+twice is two bodies to check, also against each other: two placements of
+one body can overlap, also in a design with a single body definition.</p>
+<p>What the check takes:</p>
+<ul>
+<li><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}</code>: that one placement (the path
+by ids or names, as <code>measure</code> takes it); an occurrence that does not
+place the body&rsquo;s component is refused, naming where it is placed.</li>
+</ul>
+<h2 data-hextra-search-id="measure-a-toroidal-faces-ring">Measure: a toroidal face&rsquo;s ring<span class="hx:absolute hx:-mt-20" id="measure-a-toroidal-faces-ring"></span>
+    <a href="#measure-a-toroidal-faces-ring" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>measure</code> query (<em>Analysis queries</em>, <em>Measure with axes</em>) answers a
+toroidal face with <code>torus</code> besides its area and its <code>axis</code>:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#e6db74">&#34;torus&#34;</span><span style="color:#960050;background-color:#1e0010">:</span> {<span style="color:#f92672">&#34;major_radius&#34;</span>: <span style="color:#ae81ff">25</span>, <span style="color:#f92672">&#34;tube_radius&#34;</span>: <span style="color:#ae81ff">5</span>, <span style="color:#f92672">&#34;outer_diameter&#34;</span>: <span style="color:#ae81ff">60</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;inner_diameter&#34;</span>: <span style="color:#ae81ff">40</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li>
+<p>The values describe the face&rsquo;s supporting torus (<code>Kernel::face_geometry</code>,
+its <code>Torus { major_radius, minor_radius }</code>), in mm in the design&rsquo;s
+sizes: <code>outer_diameter</code> is twice the sum of the major and the tube
+radius, <code>inner_diameter</code> twice their difference, as a drawing&rsquo;s
+silhouette circles of a torus seen along its axis are. A trimmed face (a
+fillet&rsquo;s or a rounding&rsquo;s part of a ring) or an imported one gives its
+whole ring; <code>tube_radius</code> is then the rounding&rsquo;s radius.</p>
+</li>
+<li>
+<p>A ring without an opening (its major radius not larger than its tube
+radius by more than 1e-7 mm) has no <code>inner_diameter</code>.</p>
+</li>
+<li>
+<p>A face placed by an occurrence keeps its sizes (a rigid motion or a
+mirror); a scaled placement is measured on the placed shape.</p>
+</li>
+<li>
+<p>Other picks (cylindrical faces, circular edges, spheres) have no
+<code>torus</code>; their <code>circle</code> and <code>axis</code> are as before. The text form adds
+<code>inner diameter</code>, <code>outer diameter</code> and <code>tube radius</code> to the face&rsquo;s line.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="measure-in-the-design">Measure in the design<span class="hx:absolute hx:-mt-20" id="measure-in-the-design"></span>
+    <a href="#measure-in-the-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>measure</code> query (<em>Analysis queries</em>) measures every selection where
+the design shows it (mitcad#646), as Section Analysis cuts each
+occurrence (<code>world</code>):</p>
+<ul>
+<li>
+<p><strong>Occurrence.</strong> A selection given as fields takes an optional
+<code>occurrence</code>: the path of occurrences from the root that places its body
+or datum (<code>&quot;O1/O4&quot;</code>; <code>&quot;&quot;</code> or none for the root). The body is placed by
+that path&rsquo;s transform (the body is not changed): a selection alone,
+and two of one placement, are measured on the body as it is and their
+points, circles and closest points moved by the transform when it is a
+rigid motion (mitcad#981: a moved copy of a body with modelled threads
+took seconds, each time the selection card measured a face of it);
+otherwise, and for two placed apart, on a moved copy. A datum is placed
+likewise (a construction feature&rsquo;s datum is in its component&rsquo;s
+coordinates; an origin datum with an occurrence is that occurrence&rsquo;s
+origin). The path can also name the occurrences (<code>&quot;Arm:1/Pin:2&quot;</code>,
+<em>Selections by names and as entities</em>). Without <code>occurrence</code>, a body
+or construction feature of a component placed exactly once is placed
+there; one placed more than once is refused with the paths that place
+it (<code>body F4.b0 is in a component placed 2 times: O1/O2 (Assembly:1/Block:1), O3/O2 (Assembly:2/Block:1); give one as occurrence</code>), and an occurrence that does not place it as well
+(<code>occurrence O1 does not place body F4.b0; body F4.b0 is placed at O1/O2 (Assembly:1/Block:1), …</code>). Text selections
+(<code>&quot;Body1/…&quot;</code>, <code>&quot;F5&quot;</code>) take the only placement the same way. The root&rsquo;s bodies
+and datums are measured as before, without a copy.</p>
+</li>
+<li>
+<p><strong>Design coordinates.</strong> <code>point</code>, <code>circle.center</code> and <code>circle.axis</code> of
+each selection and <code>between</code>&rsquo;s <code>on_a</code>, <code>on_b</code>, <code>main_points</code>, <code>distance</code> and <code>angle</code>
+are in the design&rsquo;s coordinates; lengths, areas and volumes do not
+change with the placement.</p>
+</li>
+<li>
+<p><strong>Offset.</strong> When both selections are planes — planar faces (the face&rsquo;s
+plane as the kernel gives it, <code>Kernel::face_plane</code>) or datum planes —
+and their normals are parallel or opposite within 1e-6 rad (the
+assembly constraints&rsquo; tolerance), <code>between</code> also has <code>offset</code>: the
+distance between the two planes along the normal, in mm and never
+negative. The closest <code>distance</code> stays: it is longer than the offset
+when the faces do not overlap across the normal. Planes that are not
+parallel, and bodies, edges and vertices, have no <code>offset</code>.</p>
+</li>
+<li>
+<p><strong>Main result (mitcad#1161).</strong> <code>between.main</code> is <code>&quot;offset&quot;</code> for these
+parallel planar pairs, otherwise <code>&quot;distance&quot;</code>. The original <code>distance</code>
+and <code>on_a</code>/<code>on_b</code> remain the finite shapes&rsquo; closest-point measurement;
+existing callers do not lose the minimum. <code>main_points: [[x,y,z], [x,y,z]]</code> gives the main dimension&rsquo;s endpoints in design coordinates.
+For a plane gap they are perpendicular to the planes: the closest
+common projection when minimum and gap agree within 1e-6 mm, otherwise
+the first face&rsquo;s middle (or datum origin) and its foot on the second
+plane. <code>mitcad-cli measure</code> and text analysis label the selected value
+<code>Distance: … mm (main: offset|distance)</code> and add <code>Minimum distance</code>
+only when it differs by more than 1e-6 mm; the raw Offset remains in
+the text output for callers that read that field.</p>
+</li>
+<li>
+<p><strong>The app.</strong> Measure sends each pick&rsquo;s occurrence, labels the main
+value <strong>Distance</strong>, adds <strong>Minimum distance</strong> immediately below only
+when distinct, and draws the line between <code>main_points</code>. The selection
+card sends the occurrence too.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="selections-by-names-and-as-entities">Selections by names and as entities<span class="hx:absolute hx:-mt-20" id="selections-by-names-and-as-entities"></span>
+    <a href="#selections-by-names-and-as-entities" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>measure</code> query&rsquo;s selections (<em>Analysis queries</em>, <em>Measure in the
+design</em>) also take what an agent has at hand without looking up ids
+first, and every refusal names the values that would be taken
+(mitcad#985; <code>api::analysis</code> <code>resolve_selection</code>, <code>occurrence_path</code>,
+<code>selection_transform</code>):</p>
+<ul>
+<li>
+<p><strong>Occurrence paths by names.</strong> <code>occurrence</code> is a path from the root by
+occurrence ids (<code>&quot;O1/O4&quot;</code>), by the occurrences&rsquo; names as the
+<code>components</code> query gives them (<code>&quot;Arm:1/Pin:2&quot;</code>), or
+both mixed (<code>&quot;O1/Pin:2&quot;</code>); spaces around the <code>/</code> do not
+matter. A name matches in any case, and a component&rsquo;s name alone
+(<code>&quot;Arm/Pin:2&quot;</code>) matches its occurrence where that
+component is placed only once. The answer gives the path resolved, by
+ids: <code>a.occurrence</code> and <code>b.occurrence</code> (<code>&quot;O1/O4&quot;</code>) for each selection
+that gave one. A name that matches nothing where the path has got to is
+refused with the occurrences there (<code>invalid occurrence path “…”: there is no occurrence Block:9 in Assembly; its occurrences are O1/O2 (Assembly:1/Block:1), O1/O3 (Assembly:1/Block:2)</code>), and one that
+matches several likewise (<code>'Block' in Assembly is any of …</code>).</p>
+</li>
+<li>
+<p><strong>Errors name the placements.</strong> A body or construction feature of a
+component placed more than once, without an occurrence, is refused
+with each path that places it and its names (<code>Plane1 is in a component placed 3 times: O1/O2 (Arm:1/Pin:1), O1/O3 (Arm:1/Pin:2), O1/O4 (Arm:1/Pin:3); give one as occurrence</code>). An occurrence that
+does not place it, a path through the wrong parent (<code>Pin:2 is placed in Arm, not in …</code>) and an occurrence that does not
+exist (<code>occurrence O9 does not exist</code>) are refused with the same list
+(<code>…; Plane1 is placed at O1/O2 (Arm:1/Pin:1), …</code>); a root body or
+datum given another occurrence: <code>… is in the root: give no occurrence, or &quot;&quot;</code>. At most ten paths are listed, then <code>… and n more; the instances query lists them</code>. Measurement objects&rsquo; picks (<em>Measurement objects</em>)
+are placed by the same code and refused with the same texts, and a
+body of Section Analysis&rsquo;s shapes (<code>section</code>, <code>clip</code>) given an occurrence
+that does not own it lists the paths that do.</p>
+</li>
+<li>
+<p><strong>Origin datums by name.</strong> <code>datum</code> (and a text selection) takes the
+origin datums by id or name in any case: <code>&quot;xy&quot;</code>, <code>&quot;XY&quot;</code>, <code>&quot;xz&quot;</code>,
+<code>&quot;yz&quot;</code>, <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code>, <code>&quot;z&quot;</code>, <code>&quot;origin&quot;</code>; with <code>occurrence</code> it is that
+occurrence&rsquo;s own origin datum. Anything else that is no construction
+feature is refused as <code>invalid datum top: a construction feature (&quot;F5&quot;) or an origin datum (&quot;xy&quot;, &quot;xz&quot;, &quot;yz&quot;, &quot;x&quot;, &quot;y&quot;, &quot;z&quot;, &quot;origin&quot;)</code>.
+The <code>datum</code> query takes them the same way.</p>
+</li>
+<li>
+<p><strong>The entity form.</strong> A selection can be an entity as <code>ui_state</code> lists
+the selection and <code>ui_select</code> takes it: <code>kind</code>, <code>owner</code>, <code>name</code>,
+<code>occurrence</code> (its <code>geometry</code>, <code>reference</code> and <code>text</code> are taken and not
+used, so an entity can be passed on unchanged). <code>face</code>, <code>edge</code> and
+<code>vertex</code> are <code>{&quot;body&quot;: owner, kind: name}</code>, <code>body</code> is <code>{&quot;body&quot;: owner}</code>, <code>plane</code>, <code>axis</code> and <code>point</code> are <code>{&quot;datum&quot;: owner}</code> (<code>name</code>
+empty), each with the entity&rsquo;s <code>occurrence</code>; so <code>{&quot;kind&quot;: &quot;point&quot;, &quot;owner&quot;: &quot;origin&quot;, &quot;name&quot;: &quot;&quot;, &quot;occurrence&quot;: &quot;O1/O3&quot;}</code> is that
+occurrence&rsquo;s origin point. Other kinds (sketch curves, profiles,
+components, sketches, features) are refused (<code>a sketch entity cannot be measured: …</code>), as is an entity that also gives <code>body</code>, <code>face</code>, <code>edge</code>,
+<code>vertex</code> or <code>datum</code>.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="bounded-face-separation">Bounded face separation<span class="hx:absolute hx:-mt-20" id="bounded-face-separation"></span>
+    <a href="#bounded-face-separation" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>measure</code> query accepts optional <code>&quot;face_range&quot;: true</code> with two face
+selections <code>a</code> and <code>b</code> (mitcad#661). Without it the existing result is
+unchanged. With it, <code>between.maximum_distance</code> is either the exact
+<strong>symmetric Hausdorff distance</strong>, in mm, or <code>null</code> when that maximum is
+unavailable. This is the largest nearest-face gap in either direction:
+<code>max(max(p in A) min(q in B) |p-q|, max(q in B) min(p in A) |p-q|)</code>.
+It is not the largest distance between an arbitrary pair of points.
+Matching parallel plates therefore have the same minimum and maximum,
+without including a plate&rsquo;s diagonal.</p>
+<h2 data-hextra-search-id="measure-with-axes">Measure with axes<span class="hx:absolute hx:-mt-20" id="measure-with-axes"></span>
+    <a href="#measure-with-axes" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>measure</code> query (<em>Analysis queries</em>) also works with axes
+(mitcad#647). The model takes each pick&rsquo;s geometry from the kernel&rsquo;s
+descriptions (<code>Kernel::face_geometry</code>, <code>Kernel::edge_geometry</code>,
+<code>Kernel::vertex_point</code>, <code>Kernel::face_plane</code>), places it by its
+occurrence (<em>Measure in the design</em>) and works out the rest itself
+(<code>api::measure_axes</code>):</p>
+<ul>
+<li>
+<p><strong>Axis.</strong> A selection with an axis gets <code>axis</code>: <code>{&quot;origin&quot;: [x, y, z], &quot;direction&quot;: [dx, dy, dz]}</code> in the design&rsquo;s coordinates, the direction
+a unit vector. A cylindrical or conical face: its axis through the
+<code>origin</code> the kernel gives (the axis point nearest to the face&rsquo;s centre
+on the OCCT kernel, the direction along its largest component); a
+toroidal face: through its centre; a circle or an arc: through its
+centre along its normal; a construction or origin axis: through its
+origin. Planar faces, straight edges, vertices, spheres and
+bodies have none.</p>
+</li>
+<li>
+<p><strong>Angle.</strong> <code>between.angle</code> is the kernel&rsquo;s where it has one (two planar
+faces&rsquo; normals 0 to π, straight edges, a straight edge and a planar
+face, as before); otherwise for every pair with a normal (a planar face,
+a datum plane), a direction (a straight edge) or an axis: two axes or
+an axis and an edge 0 to π/2, an axis against a plane 0 to π/2 from the
+plane. Null when either has none (a vertex, a body, a sphere).</p>
+</li>
+<li>
+<p><strong>Axis distance.</strong> With an axis on one side at least, <code>axis_distance</code>
+(mm) and <code>axis_points</code> (<code>[on a, on b]</code>): another axis or a straight
+edge&rsquo;s line — parallel within 1e-6 rad: their distance, from <code>a</code>&rsquo;s
+axis point (or its foot on <code>a</code>&rsquo;s axis) across; skew: the common
+perpendicular&rsquo;s length and ends; meeting: 0 and the point twice; a
+vertex, a construction point or a sphere&rsquo;s centre: the perpendicular
+distance from the axis and the foot; a plane parallel to the axis: the
+offset, from the axis point to its foot on the plane; a plane across
+the axis: no distance (its <code>angle</code> tells). The closest <code>distance</code> stays
+(between the surfaces of two cylinders, not their axes).</p>
+</li>
+<li>
+<p><strong>Centre distance.</strong> Two circles or arcs: <code>center_distance</code>, the
+distance of their centres.</p>
+</li>
+<li>
+<p><strong>Text.</strong> The text form (<code>mitcad-cli analysis</code>, <code>mitcad-cli measure</code>)
+adds <code>axis through [..] along [..]</code> to a selection&rsquo;s line and
+<code>Axis distance: &lt;d&gt; mm, from [..] to [..]</code> and <code>Centre distance: &lt;d&gt; mm</code>.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="measurement-objects">Measurement objects<span class="hx:absolute hx:-mt-20" id="measurement-objects"></span>
+    <a href="#measurement-objects" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Measurements kept in the design (mitcad#649; since mitcad#702 they are
+<a href="#annotations">Annotations</a>
+, and these commands are their short forms;
+<code>core/model/src/document/annotations.rs</code>, <code>api/measurements.rs</code>): the
+application&rsquo;s Annotations window. Each has a <code>name</code> (<code>Distance1</code>, <code>Angle1</code>,
+…), a <code>color</code> (<code>#rrggbb</code>, or <code>auto</code>: <a href="#annotations-look-text-height-auto-colour-and-placement">Annotations&rsquo; look</a>
+), a light bulb (<code>visible</code>), the <code>kind</code> of value
+it shows and one or two picks <code>a</code> and <code>b</code>, given as the <code>measure</code> query&rsquo;s
+selections as fields (<em>Analysis queries</em>: <code>{&quot;body&quot;, &quot;face&quot; | &quot;edge&quot; | &quot;vertex&quot;, &quot;occurrence&quot;}</code> or <code>{&quot;datum&quot;, &quot;occurrence&quot;}</code>). The picks refer to
+geometry by topological names, so a measurement follows the model: it is
+measured at the timeline marker whenever it is asked for, as the <code>measure</code>
+query measures its picks (in the design&rsquo;s coordinates, <em>Measure in the
+design</em>, <em>Measure with axes</em>).</p>
+<p>When the values are worked out (mitcad#716):</p>
+<ul>
+<li>Two planar faces in parallel planes are measured from a few points of
+each (a point inside it, its vertices) whose foot on the other&rsquo;s plane
+lies in the other face: the gap of the planes, with that point and its
+foot as the closest points, instead of the general distance of every
+edge and vertex of the two faces (seconds for two walls with rows of
+holes); when no such point is found, the general distance. The
+<code>measure</code> query&rsquo;s two faces take the same way.</li>
+</ul>
+<h2 data-hextra-search-id="comments">Comments<span class="hx:absolute hx:-mt-20" id="comments"></span>
+    <a href="#comments" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Targets</strong> take the field names of the <code>measure</code> query&rsquo;s picks:</p>
+<table>
+	<thead>
+			<tr>
+					<th><code>target</code></th>
+					<th>Pinned to</th>
+					<th><code>label</code></th>
+					<th><code>place</code></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>{&quot;feature&quot;: &quot;F7&quot;}</code></td>
+					<td>a timeline feature, while it is in the timeline (also rolled back or suppressed)</td>
+					<td>its name, <code>Hole1</code></td>
+					<td>its first body&rsquo;s (<code>F7.b0</code>) box centre; null without one</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}</code></td>
+					<td>a body</td>
+					<td>its name, <code>Body1</code></td>
+					<td>its box centre</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;body&quot;: …, &quot;face&quot;: &quot;F2:side(…)&quot;, &quot;occurrence&quot;: …}</code></td>
+					<td>a face by topological name, or its pieces after splits</td>
+					<td><code>Body1 › Extrude1 side face</code> (the feature that made the face and its role)</td>
+					<td>a planar face&rsquo;s middle on its plane (as <code>measure</code> gives it), else its box&rsquo;s middle</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;body&quot;: …, &quot;edge&quot;: &quot;E{…}&quot;, &quot;occurrence&quot;: …}</code></td>
+					<td>an edge</td>
+					<td><code>Body1 › edge</code></td>
+					<td>its middle, else a straight edge&rsquo;s ends&rsquo; middle or a circle&rsquo;s centre</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;body&quot;: …, &quot;vertex&quot;: &quot;V{…}&quot;, &quot;occurrence&quot;: …}</code></td>
+					<td>a vertex</td>
+					<td><code>Body1 › vertex</code></td>
+					<td>its point</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}</code>, <code>&quot;point&quot;: &quot;p3&quot;</code>, <code>&quot;constraint&quot;: &quot;k2&quot;</code>, <code>&quot;dimension&quot;: &quot;k5&quot;</code></td>
+					<td>a sketch&rsquo;s curve, point, constraint or dimension (constraints and dimensions share the <code>k</code> numbers)</td>
+					<td><code>Sketch1 › line c4</code>, <code>Sketch1 › point p3</code>, <code>Sketch1 › horizontal k2</code>, <code>Sketch1 › dimension k5</code></td>
+					<td>the middle of the points it uses as the sketch last solved</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;parameter&quot;: &quot;width&quot;}</code></td>
+					<td>a parameter, by its name: a rename (<code>rename_parameter</code>, or a value slot&rsquo;s <code>name = expression</code>) rewrites the target in its own undo step, so the comment follows it and is not orphaned (mitcad#1305)</td>
+					<td>its name</td>
+					<td>null</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;at&quot;: [x, y, z], &quot;component&quot;: &quot;C3&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}</code></td>
+					<td>a free point in its component&rsquo;s coordinates (<code>component</code> empty or left out: the root), following the occurrence as an annotation&rsquo;s <code>at</code> does</td>
+					<td><code>Point</code></td>
+					<td>the point placed</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;design&quot;: true}</code></td>
+					<td>the whole design (mitcad#2010): a request about the design as a whole, also in an empty design before any geometry; alone (no other field, no <code>occurrence</code>); always found, so never orphaned; <code>false</code> is no target</td>
+					<td><code>Design</code></td>
+					<td>null</td>
+			</tr>
+	</tbody>
+</table>
+<p><code>occurrence</code> is optional as in <code>measure</code>: left out, the root&rsquo;s, or the
+owner&rsquo;s only placement (a component placed more than once needs one).
+<code>place</code> is mm in the design&rsquo;s (root&rsquo;s) coordinates at the marker, where a
+pin goes. A target is refused when it is added or retargeted unless it is
+found at the marker (<code>the comment's target: the face F2:end(…) is gone from Body1</code>, <code>the feature F9 is gone</code>, <code>c99 is gone from Sketch1</code>,
+<code>Extrude1 is no sketch</code>, <code>the parameter depth is gone</code>, <code>the component C5 is gone</code>), or when its fields are no target (<code>a target is {&quot;feature&quot;}, …, or {&quot;design&quot;: true}</code>).</p>
+<h2 data-hextra-search-id="how-volumes-and-areas-are-computed">How volumes and areas are computed<span class="hx:absolute hx:-mt-20" id="how-volumes-and-areas-are-computed"></span>
+    <a href="#how-volumes-and-areas-are-computed" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Every volume, area, centre of mass, mass and inertia a query gives comes
+from one integration of the body&rsquo;s faces in the geometry facade (the
+analysis library&rsquo;s <code>volume_properties</code> and <code>surface_properties</code>,
+mitcad#140): the <code>bodies</code> and <code>instances</code> queries&rsquo; <code>volume</code>, <code>area</code> and
+<code>center</code>, <code>properties</code> (Physical Properties: <code>volume</code>, <code>area</code>, <code>mass</code>,
+<code>center_of_mass</code>, <code>inertia</code>), <code>measure</code>&rsquo;s <code>volume</code> and <code>area</code>,
+<code>section</code>&rsquo;s <code>area</code>, <code>interference</code>&rsquo;s <code>volume</code>, the BOM&rsquo;s and the
+reports&rsquo; masses and volumes, the print estimates (<a href="commands-2.md#print-analysis">Print analysis</a>
+ and
+the Make tab&rsquo;s), the design checks (<code>&quot;volume&quot;</code>, <code>&quot;area&quot;</code>) and the
+imports&rsquo; reports. So the same body gives the same value everywhere.</p>
+<h2 data-hextra-search-id="narrow-gaps-between-bodies-printed-in-place">Narrow gaps between bodies printed in place<span class="hx:absolute hx:-mt-20" id="narrow-gaps-between-bodies-printed-in-place"></span>
+    <a href="#narrow-gaps-between-bodies-printed-in-place" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>mitcad#1519: parts printed in place (a hinge and its pin, a captive part)
+fuse when the gap between them is under about 0.3 mm. <code>interference</code> finds
+bodies that overlap; <code>print_min_gap</code> finds those that lie too close where
+they do not touch. It is an analysis only: no body, feature or export
+changes. The logic is Rust (<code>print_analysis::gap_candidates</code>, <code>gap_kind</code>,
+<code>face_gap</code>, the query in <code>api/print.rs</code>); the distances are the kernel&rsquo;s
+exact ones (<code>Kernel::measure_between</code> of the two whole bodies, the same
+minimum distance <code>measure</code> gives, and for bodies that touch
+<code>Kernel::face_separations</code>, the same distance between pairs of their
+faces, mitcad#1672).</p>
+<h2 data-hextra-search-id="assembly-paths">Assembly paths<span class="hx:absolute hx:-mt-20" id="assembly-paths"></span>
+    <a href="#assembly-paths" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>assembly_path</code></td>
+					<td><code>body</code> (the body that moves, as <code>measure</code> takes a body: a uid or name, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> for an occurrence&rsquo;s body as that occurrence places it, by ids or names), <code>against</code> (the bodies it moves past, the same way; at least one), and either <code>slide</code> {<code>direction</code> (a vector in the design&rsquo;s coordinates, or an axis reference whose direction is taken: <code>&quot;z&quot;</code>, a construction axis, a straight edge, a cylindrical face), <code>distance</code> (mm; negative: against the direction)} or <code>turn</code> {<code>axis</code> (an axis reference, or <code>{&quot;origin&quot;, &quot;direction&quot;}</code> in the design&rsquo;s coordinates), <code>angle</code> (radians, right-hand rule about the axis; negative: the other way)}; optional <code>steps</code> (1 to 1000 equal steps the path is measured at, default 20), <code>tolerance</code> (mm of motion of the body&rsquo;s farthest point, 0.000 001 to 1, default 0.001), <code>min_volume</code> (mm³, the smallest overlap that counts, as <code>interference</code>&rsquo;s; default 1e-6), <code>max_probes</code> (1 to 1 000 000 positions measured at most; default no limit) and <code>time_limit</code> (s the search may measure, more than 0 to 86 400; default 300)</td>
+					<td><code>body</code> and <code>against</code> ({<code>body</code>, <code>name</code>, <code>occurrence</code>}), <code>motion</code> (<code>slide</code> or <code>turn</code>), <code>unit</code> (<code>mm</code> or <code>rad</code>: the unit of every position), <code>length</code>, <code>steps</code>, <code>tolerance</code>, <code>resolution</code> (the tolerance in the path&rsquo;s unit), <code>hit</code> (null: the body goes all the way; else {<code>step</code> (the first step at or past the contact deeper than the tolerance; 0 when the body overlaps another before it moves), <code>at</code> (the furthest position found clear: how far the body goes, within <code>resolution</code> of the contact; <code>at_deg</code> too for a turn), <code>contact</code> (the first position found overlapping), <code>at_start</code>, <code>bodies</code> ({<code>body</code>, <code>name</code>, <code>occurrence</code>, <code>volume_at_step</code>: mm³ of overlap at that step} the bodies it runs into), <code>faces</code> ({<code>moving_face</code>, <code>face</code> (topological names), <code>body</code>, <code>occurrence</code>, <code>distance</code>, <code>on_moving</code>, <code>on_other</code>} the pairs of faces that meet, measured at <code>at</code>), <code>point</code> (where they meet, design coordinates), <code>faces_error</code> when the kernel could not measure the faces}), <code>min_clearance</code> ({<code>clearance</code> (mm), <code>at</code>, <code>closest</code> (the body nearest there)}: the smallest clearance before the hit, 0 with a hit; null when the body overlaps at the start), <code>path</code> ({<code>at</code>, <code>clearance</code>} at each step from the start up to the hit), <code>touches_at_end</code> (the body meets another within the tolerance of the path&rsquo;s end: its seat, no hit), <code>certified</code>, <code>probes</code> (positions measured), <code>stopped</code> (null: the search ran to its end; else {<code>limit</code> (<code>probes</code> or <code>time</code>), <code>checked_to</code> (the path is checked from the start up to this position), <code>message</code> (for an agent)}: a partial answer)</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><strong>Bodies where they are placed.</strong> Each body is taken where the design
+places it (an occurrence&rsquo;s body moved by that occurrence, like
+<code>measure</code>), and the path is in the design&rsquo;s coordinates. An axis or a
+direction given by a reference resolves as references do at the marker
+(in the coordinates of the component it belongs to); for an
+occurrence&rsquo;s own axis give <code>{&quot;origin&quot;, &quot;direction&quot;}</code>.</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

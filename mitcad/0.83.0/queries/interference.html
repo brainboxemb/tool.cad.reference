@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>interference – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Queries &gt; Analysis queries
+Native reference text Queries &gt; Analysis queries
+Query Fields Result interference bodies (default all; each a body uid, every placement of the body, or {&#34;body&#34;, &#34;occurrence&#34;}, the body where that occurrence path places it, by ids or names; mitcad#2685 ), or name (a kept interference check: its bodies, all when it has none; mitcad#2664 ), min_volume (mm³, default 1e-6) bodies (count of the placements checked), pairs: a, b (body uids), names, volume, and where a component places either body occurrences (the two paths by ids, &#34;&#34; for a root body) and occurrence_names (the same by names); warning (text for an agent) when no bodies were given and the design’s bodies make more than 1000 pairs (Long analyses bounded ) Feature definitions &gt; extrude &gt; Assembly scope for Extrude Cut Exclusions are no references (mitcad#1236). An occurrence in excluded or a body in excluded_bodies names what the cut leaves alone, so it makes the cut a dependent of no feature that builds that occurrence’s bodies or that body: the dependents query does not list the cut for them, delete_feature deletes them without refusing, delete_feature with &#34;dependents&#34;: true does not take the cut along, and they may be suppressed or moved after the cut. An exclusion of an occurrence that is not placed yet at the cut, or of a body that is not there at the cut, leaves nothing alone there and does not fail it. When a delete (delete_feature, delete_occurrence, build_remove) takes the excluded occurrence or body out of the design, or the feature that made the body, the exclusion is dropped from the scope: the cut keeps working, and the command’s result has an info notice about the cut (target: its uid) for each exclusion dropped. Undo restores it. The real references keep their dependencies: an explicit scope’s included components, participants, object_links, the profile’s sketch and its projections, and planes on another component’s geometry. The cut scope is the only stored list of what something leaves out: combine (its tools and tool_links), split_body (its tools and tool_links), the moves (the bodies and occurrences they move), the patterns (their objects) and Section Analysis (its plane’s and axis’ occurrences) name only what they use, so what they name stays a reference; the interference query’s bodies are a query’s input, not stored in the design." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/queries/interference.html" itemprop="url" />
+
+<meta property="og:title" content="interference">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Queries &gt; Analysis queries
+Native reference text
+    Queries &gt; Analysis queries
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					interference
+					bodies (default all; each a body uid, every placement of the body, or {&quot;body&quot;, &quot;occurrence&quot;}, the body where that occurrence path places it, by ids or names; mitcad#2685
+), or name (a kept interference check: its bodies, all when it has none; mitcad#2664
+), min_volume (mm³, default 1e-6)
+					bodies (count of the placements checked), pairs: a, b (body uids), names, volume, and where a component places either body occurrences (the two paths by ids, &quot;&quot; for a root body) and occurrence_names (the same by names); warning (text for an agent) when no bodies were given and the design&rsquo;s bodies make more than 1000 pairs (Long analyses bounded
+)
+			
+	
+
+Feature definitions &gt; extrude &gt; Assembly scope for Extrude Cut
+    Exclusions are no references (mitcad#1236). An occurrence in excluded or a
+body in excluded_bodies names what the cut leaves alone, so it makes the cut
+a dependent of no feature that builds that occurrence&rsquo;s bodies or that body:
+the dependents query does not list the cut for them, delete_feature
+deletes them without refusing, delete_feature with &quot;dependents&quot;: true
+does not take the cut along, and they may be suppressed or moved after the
+cut. An exclusion of an occurrence that is not placed yet at the cut, or of a
+body that is not there at the cut, leaves nothing alone there and does not
+fail it. When a delete (delete_feature, delete_occurrence, build_remove) takes the
+excluded occurrence or body out of the design, or the feature that made the
+body, the exclusion is dropped from the scope: the cut keeps working, and the
+command&rsquo;s result has an info notice about the cut (target: its uid) for
+each exclusion dropped. Undo restores it. The real references keep their
+dependencies: an explicit scope&rsquo;s included components, participants,
+object_links, the profile&rsquo;s sketch and its projections, and planes on
+another component&rsquo;s geometry. The cut scope is the only stored list of what
+something leaves out: combine (its tools and tool_links), split_body
+(its tools and tool_links), the moves (the bodies and occurrences they
+move), the patterns (their objects) and Section Analysis (its plane&rsquo;s and
+axis&rsquo; occurrences) name only what they use, so what they name stays a
+reference; the interference query&rsquo;s bodies are a query&rsquo;s input, not
+stored in the design.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/queries/interference.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="interference">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Queries &gt; Analysis queries
+Native reference text Queries &gt; Analysis queries
+Query Fields Result interference bodies (default all; each a body uid, every placement of the body, or {&#34;body&#34;, &#34;occurrence&#34;}, the body where that occurrence path places it, by ids or names; mitcad#2685 ), or name (a kept interference check: its bodies, all when it has none; mitcad#2664 ), min_volume (mm³, default 1e-6) bodies (count of the placements checked), pairs: a, b (body uids), names, volume, and where a component places either body occurrences (the two paths by ids, &#34;&#34; for a root body) and occurrence_names (the same by names); warning (text for an agent) when no bodies were given and the design’s bodies make more than 1000 pairs (Long analyses bounded ) Feature definitions &gt; extrude &gt; Assembly scope for Extrude Cut Exclusions are no references (mitcad#1236). An occurrence in excluded or a body in excluded_bodies names what the cut leaves alone, so it makes the cut a dependent of no feature that builds that occurrence’s bodies or that body: the dependents query does not list the cut for them, delete_feature deletes them without refusing, delete_feature with &#34;dependents&#34;: true does not take the cut along, and they may be suppressed or moved after the cut. An exclusion of an occurrence that is not placed yet at the cut, or of a body that is not there at the cut, leaves nothing alone there and does not fail it. When a delete (delete_feature, delete_occurrence, build_remove) takes the excluded occurrence or body out of the design, or the feature that made the body, the exclusion is dropped from the scope: the cut keeps working, and the command’s result has an info notice about the cut (target: its uid) for each exclusion dropped. Undo restores it. The real references keep their dependencies: an explicit scope’s included components, participants, object_links, the profile’s sketch and its projections, and planes on another component’s geometry. The cut scope is the only stored list of what something leaves out: combine (its tools and tool_links), split_body (its tools and tool_links), the moves (the bodies and occurrences they move), the patterns (their objects) and Section Analysis (its plane’s and axis’ occurrences) name only what they use, so what they name stays a reference; the interference query’s bodies are a query’s input, not stored in the design.">
+	<meta itemprop="wordCount" content="2302">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="interference">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Queries &gt; Analysis queries
+Native reference text Queries &gt; Analysis queries
+Query Fields Result interference bodies (default all; each a body uid, every placement of the body, or {&#34;body&#34;, &#34;occurrence&#34;}, the body where that occurrence path places it, by ids or names; mitcad#2685 ), or name (a kept interference check: its bodies, all when it has none; mitcad#2664 ), min_volume (mm³, default 1e-6) bodies (count of the placements checked), pairs: a, b (body uids), names, volume, and where a component places either body occurrences (the two paths by ids, &#34;&#34; for a root body) and occurrence_names (the same by names); warning (text for an agent) when no bodies were given and the design’s bodies make more than 1000 pairs (Long analyses bounded ) Feature definitions &gt; extrude &gt; Assembly scope for Extrude Cut Exclusions are no references (mitcad#1236). An occurrence in excluded or a body in excluded_bodies names what the cut leaves alone, so it makes the cut a dependent of no feature that builds that occurrence’s bodies or that body: the dependents query does not list the cut for them, delete_feature deletes them without refusing, delete_feature with &#34;dependents&#34;: true does not take the cut along, and they may be suppressed or moved after the cut. An exclusion of an occurrence that is not placed yet at the cut, or of a body that is not there at the cut, leaves nothing alone there and does not fail it. When a delete (delete_feature, delete_occurrence, build_remove) takes the excluded occurrence or body out of the design, or the feature that made the body, the exclusion is dropped from the scope: the cut keeps working, and the command’s result has an info notice about the cut (target: its uid) for each exclusion dropped. Undo restores it. The real references keep their dependencies: an explicit scope’s included components, participants, object_links, the profile’s sketch and its projections, and planes on another component’s geometry. The cut scope is the only stored list of what something leaves out: combine (its tools and tool_links), split_body (its tools and tool_links), the moves (the bodies and occurrences they move), the patterns (their objects) and Section Analysis (its plane’s and axis’ occurrences) name only what they use, so what they name stays a reference; the interference query’s bodies are a query’s input, not stored in the design.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.83.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/" aria-current="true">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-features"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-queries" aria-current="true"><span>queries</span><small>239</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a></nav>
+  <h1>interference</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.83.0/queries/interference.json">Native JSON</a>
+</p>
+<p>Queries &gt; Analysis queries</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Queries &gt; Analysis queries</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>interference</code></td>
+					<td><code>bodies</code> (default all; each a body uid, every placement of the body, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code>, the body where that occurrence path places it, by ids or names; <a href="#interference-where-the-design-places-the-bodies-mitcad2685">mitcad#2685</a>
+), or <code>name</code> (a kept interference check: its bodies, all when it has none; <a href="#interference-checks-kept-in-the-document-mitcad2664">mitcad#2664</a>
+), <code>min_volume</code> (mm³, default 1e-6)</td>
+					<td><code>bodies</code> (count of the placements checked), <code>pairs</code>: <code>a</code>, <code>b</code> (body uids), <code>names</code>, <code>volume</code>, and where a component places either body <code>occurrences</code> (the two paths by ids, <code>&quot;&quot;</code> for a root body) and <code>occurrence_names</code> (the same by names); <code>warning</code> (text for an agent) when no <code>bodies</code> were given and the design&rsquo;s bodies make more than 1000 pairs (<a href="#long-analyses-bounded-mitcad2577">Long analyses bounded</a>
+)</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="feature-definitions--extrude--assembly-scope-for-extrude-cut">Feature definitions &gt; extrude &gt; Assembly scope for Extrude Cut<span class="hx:absolute hx:-mt-20" id="feature-definitions--extrude--assembly-scope-for-extrude-cut"></span>
+    <a href="#feature-definitions--extrude--assembly-scope-for-extrude-cut" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Exclusions are no references (mitcad#1236). An occurrence in <code>excluded</code> or a
+body in <code>excluded_bodies</code> names what the cut leaves alone, so it makes the cut
+a dependent of no feature that builds that occurrence&rsquo;s bodies or that body:
+the <code>dependents</code> query does not list the cut for them, <code>delete_feature</code>
+deletes them without refusing, <code>delete_feature</code> with <code>&quot;dependents&quot;: true</code>
+does not take the cut along, and they may be suppressed or moved after the
+cut. An exclusion of an occurrence that is not placed yet at the cut, or of a
+body that is not there at the cut, leaves nothing alone there and does not
+fail it. When a delete (<code>delete_feature</code>, <code>delete_occurrence</code>, <code>build_remove</code>) takes the
+excluded occurrence or body out of the design, or the feature that made the
+body, the exclusion is dropped from the scope: the cut keeps working, and the
+command&rsquo;s result has an <code>info</code> notice about the cut (<code>target</code>: its uid) for
+each exclusion dropped. Undo restores it. The real references keep their
+dependencies: an explicit scope&rsquo;s <code>included</code> components, <code>participants</code>,
+<code>object_links</code>, the profile&rsquo;s sketch and its projections, and planes on
+another component&rsquo;s geometry. The cut scope is the only stored list of what
+something leaves out: <code>combine</code> (its tools and <code>tool_links</code>), <code>split_body</code>
+(its tools and <code>tool_links</code>), the moves (the bodies and occurrences they
+move), the patterns (their objects) and Section Analysis (its plane&rsquo;s and
+axis&rsquo; occurrences) name only what they use, so what they name stays a
+reference; the <code>interference</code> query&rsquo;s <code>bodies</code> are a query&rsquo;s input, not
+stored in the design.</p>
+<h3 data-hextra-search-id="feature-definitions--hole">Feature definitions &gt; hole<span class="hx:absolute hx:-mt-20" id="feature-definitions--hole"></span>
+    <a href="#feature-definitions--hole" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>press_fit</code> (optional, mitcad#1517): a press-fit hole for printed
+parts, <code>{&quot;shape&quot;: &quot;hex&quot;, &quot;interference&quot;: &quot;press_fit_interference&quot;}</code>.
+<code>diameter</code> is then the nominal diameter of the pin or bearing that goes
+in, and the hole&rsquo;s section runs along the whole hole, which has a flat
+bottom (<code>tip_angle</code> and <code>flat</code> are not used):
+<ul>
+<li><code>shape</code>: <code>hex</code> or <code>square</code> (a regular hexagon or square whose flats
+touch a circle of <code>diameter − interference</code>: flats that grip a pin),
+or <code>crush_ribs</code> (a round bore with small triangular ribs evenly
+spaced round it, their tips on a circle of <code>diameter − interference</code>,
+each rib&rsquo;s base on the bore twice its height wide; the pin or bearing
+crushes them as it goes in, for parts assembled once);</li>
+<li><code>interference</code>: on the diameter, usually the <a href="commands-2.md#printed-fit-parameters">printed fit
+parameter</a>
+ <code>press_fit_interference</code> (0.1 mm,
+created when a field names it); a negative one leaves a clearance;</li>
+<li><code>ribs</code> (crush ribs only, 3 to 64, 3 when left out) and <code>rib_height</code>
+(crush ribs only, 0.3 mm when left out): how far each rib stands out
+of the bore, more than half the interference so that the pin touches
+only the ribs; the bore is <code>diameter − interference + 2 rib_height</code>;</li>
+<li><code>angle</code> (optional): the section turned about the hole&rsquo;s axis, from
+where the first flat&rsquo;s normal or the first rib lies along the x axis
+projected onto the start plane (the y axis for a hole along x),
+counterclockwise about the hole&rsquo;s direction.</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="queries--analysis-queries">Queries &gt; Analysis queries<span class="hx:absolute hx:-mt-20" id="queries--analysis-queries"></span>
+    <a href="#queries--analysis-queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>Document::analysis(query, json)</code> (C++ <code>analysis</code>) answers
+<code>properties</code>, <code>measure</code>, <code>interference</code>, <code>section</code>, <code>compare_step</code> and
+<code>datums</code> as text (<code>mitcad-cli</code>) or pretty JSON.</li>
+</ul>
+<p><code>analysis_shape(request)</code> returns a shape handle for display, null when
+there is none:</p>
+<table>
+	<thead>
+			<tr>
+					<th><code>shape</code></th>
+					<th>Fields</th>
+					<th>Shape</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>datum</code></td>
+					<td><code>uid</code> (<code>F3</code>, <code>xy</code>), <code>size</code> (default 100)</td>
+					<td>a square face, an edge or a vertex</td>
+			</tr>
+			<tr>
+					<td><code>section</code></td>
+					<td><code>plane</code>, <code>body</code>, <code>occurrence</code> (optional), <code>curves</code> (default false)</td>
+					<td>the section faces, or curves</td>
+			</tr>
+			<tr>
+					<td><code>clip</code></td>
+					<td><code>plane</code>, <code>body</code>, <code>occurrence</code> (optional)</td>
+					<td>the body without the half-space on the plane&rsquo;s normal side; what is left of its faces, edges and vertices keeps the body&rsquo;s names (picks on the clipped view refer to the body), faces on the plane stay whole, and the caps have no names. A body the plane does not reach is not cut (mitcad#438): one behind the plane (touching it at most) is the body&rsquo;s own shape, one wholly on the normal side an empty compound</td>
+			</tr>
+			<tr>
+					<td><code>interference</code></td>
+					<td><code>a</code>, <code>b</code> (each a body uid, its component&rsquo;s only placement, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code>)</td>
+					<td>their overlap where the design places them, in the design&rsquo;s coordinates (mitcad#2685)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="long-live-queries-as-model-jobs">Long live queries as model jobs<span class="hx:absolute hx:-mt-20" id="long-live-queries-as-model-jobs"></span>
+    <a href="#long-live-queries-as-model-jobs" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A live <code>model_query</code> (docs/mcp.md) reads the window&rsquo;s document on its UI
+thread. The analyses that check exact geometry across many bodies or many
+positions run on the model&rsquo;s worker as a model job instead, as the
+application&rsquo;s own analyses do: <code>interference</code>, <code>assembly_path</code>,
+<code>contact_check</code>, <code>print_overhangs</code>, <code>print_thickness</code>, <code>print_min_gap</code>,
+<code>draft_analysis</code>, <code>point_cloud_deviation</code>, <code>min_radius_analysis</code>,
+<code>accessibility_analysis</code> (mitcad#2638) and <code>thickness_analysis</code>
+(<code>mitcad_mcp::query_jobs::JOB_QUERIES</code>; the bridge&rsquo;s <code>mcp_query_job</code>
+names the job of a checked query, empty for one read inline). Their
+result is the same as read inline; quick reads stay inline, since a job
+stops the background evaluation while it runs.</p>
+<p>In a job the query stops on the job&rsquo;s cancel and is rejected as
+cancelled:</p>
+<ul>
+<li><code>interference</code>: before each pair and inside each pair&rsquo;s boolean (the
+geometry&rsquo;s <code>analysis::interferences</code> takes a progress range whose user
+break is the job&rsquo;s cancel, <code>geometry::CancelRange</code> in the bridge); for
+tests the job&rsquo;s delay (<code>RecomputeMonitor::set_test_delay</code>) makes the
+check that much longer, ending early on a cancel.</li>
+</ul>
+<h2 data-hextra-search-id="long-analyses-bounded">Long analyses bounded<span class="hx:absolute hx:-mt-20" id="long-analyses-bounded"></span>
+    <a href="#long-analyses-bounded" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What made the long analyses of <a href="#long-live-queries-as-model-jobs-mitcad2540">Long live queries as model
+jobs</a>
+ long, and what bounds
+them now:</p>
+<ul>
+<li><strong>Whole-design interference.</strong> An <code>interference</code> query without
+<code>bodies</code> over more than 1000 pairs (about 45 bodies; about 100 bodies,
+4950 pairs, took 159 s) answers with <code>warning</code>, which names the bodies
+and pairs checked and asks for <code>bodies</code> next time; the check itself is
+the same.</li>
+</ul>
+<h2 data-hextra-search-id="interference-checks-kept-in-the-document">Interference checks kept in the document<span class="hx:absolute hx:-mt-20" id="interference-checks-kept-in-the-document"></span>
+    <a href="#interference-checks-kept-in-the-document" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>An interference check is the <code>interference</code> query&rsquo;s check kept as an
+<a href="#analyses">analysis</a>
+, so that the same check runs again while the design
+changes: <code>&quot;type&quot;: &quot;interference&quot;</code> (default names <code>Interference1</code>,
+<code>Interference2</code>, …) with <code>bodies</code>, the bodies checked against each other
+(uids, each once; a body picked at an occurrence as <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> by ids, <a href="#interference-where-the-design-places-the-bodies-mitcad2685">mitcad#2685</a>
+).
+Without <code>bodies</code> (left out or empty) it checks every
+body at the timeline marker when it runs, so bodies added after it was
+kept are checked too. It changes no body and no feature.</p>
+<p>The <code>interference</code> query with <code>name</code> runs a kept check on its bodies and
+answers as for <code>bodies</code> given; with both <code>name</code> and <code>bodies</code> it is refused,
+as is a name that is no interference check. Other fields of the
+definition, and a body listed twice, are refused in commands and in
+design files. <code>add_analysis</code> and <code>edit_analysis</code> refuse a body that is not
+there at the marker. While a kept check&rsquo;s body is gone (deleted, or past
+the marker) the <code>analyses</code> query gives its <code>error</code> in words without the
+body&rsquo;s id (&ldquo;one of its bodies is not in the design at the timeline
+marker: edit the check to choose its bodies again&rdquo;, &ldquo;2 of its bodies …&rdquo;),
+the query by its name is refused with the same words, and the check stays
+until it is edited or the body comes back (an undo). A body&rsquo;s occurrence
+that is gone (deleted, or placing another component since) is said the
+same way, after the gone bodies: &ldquo;the occurrence of one of its bodies is
+not in the design at the timeline marker: edit the check to choose its
+bodies again&rdquo;, &ldquo;the occurrences of 2 of its bodies …&rdquo;. Moving an
+occurrence into another component (<code>reparent_occurrence</code>) takes the paths
+through it along.</p>
+<h2 data-hextra-search-id="interference-where-the-design-places-the-bodies">Interference where the design places the bodies<span class="hx:absolute hx:-mt-20" id="interference-where-the-design-places-the-bodies"></span>
+    <a href="#interference-where-the-design-places-the-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>interference</code> query, a kept interference check and the
+<code>analysis_shape</code> request <code>interference</code> check each body where the design
+places it, as <code>measure</code> and <code>assembly_path</code> do: a body of a component is
+moved by its occurrence&rsquo;s transform (nested occurrences&rsquo; translations and
+rotations, a flexed joint&rsquo;s position) before the pairs are checked, so
+moving an occurrence moves its bodies in the check. A component placed
+twice is two bodies to check, also against each other: two placements of
+one body can overlap, also in a design with a single body definition.</p>
+<p><code>analysis_shape</code> <code>interference</code> takes <code>a</code> and <code>b</code> as uids or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> (a uid: its component&rsquo;s only placement) and gives their
+overlap in the design&rsquo;s coordinates, which the application draws as it is.</p>
+<h2 data-hextra-search-id="how-volumes-and-areas-are-computed">How volumes and areas are computed<span class="hx:absolute hx:-mt-20" id="how-volumes-and-areas-are-computed"></span>
+    <a href="#how-volumes-and-areas-are-computed" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Every volume, area, centre of mass, mass and inertia a query gives comes
+from one integration of the body&rsquo;s faces in the geometry facade (the
+analysis library&rsquo;s <code>volume_properties</code> and <code>surface_properties</code>,
+mitcad#140): the <code>bodies</code> and <code>instances</code> queries&rsquo; <code>volume</code>, <code>area</code> and
+<code>center</code>, <code>properties</code> (Physical Properties: <code>volume</code>, <code>area</code>, <code>mass</code>,
+<code>center_of_mass</code>, <code>inertia</code>), <code>measure</code>&rsquo;s <code>volume</code> and <code>area</code>,
+<code>section</code>&rsquo;s <code>area</code>, <code>interference</code>&rsquo;s <code>volume</code>, the BOM&rsquo;s and the
+reports&rsquo; masses and volumes, the print estimates (<a href="commands-2.md#print-analysis">Print analysis</a>
+ and
+the Make tab&rsquo;s), the design checks (<code>&quot;volume&quot;</code>, <code>&quot;area&quot;</code>) and the
+imports&rsquo; reports. So the same body gives the same value everywhere.</p>
+<h2 data-hextra-search-id="narrow-gaps-between-bodies-printed-in-place">Narrow gaps between bodies printed in place<span class="hx:absolute hx:-mt-20" id="narrow-gaps-between-bodies-printed-in-place"></span>
+    <a href="#narrow-gaps-between-bodies-printed-in-place" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>mitcad#1519: parts printed in place (a hinge and its pin, a captive part)
+fuse when the gap between them is under about 0.3 mm. <code>interference</code> finds
+bodies that overlap; <code>print_min_gap</code> finds those that lie too close where
+they do not touch. It is an analysis only: no body, feature or export
+changes. The logic is Rust (<code>print_analysis::gap_candidates</code>, <code>gap_kind</code>,
+<code>face_gap</code>, the query in <code>api/print.rs</code>); the distances are the kernel&rsquo;s
+exact ones (<code>Kernel::measure_between</code> of the two whole bodies, the same
+minimum distance <code>measure</code> gives, and for bodies that touch
+<code>Kernel::face_separations</code>, the same distance between pairs of their
+faces, mitcad#1672).</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>print_min_gap</code></td>
+					<td><code>bodies</code> (body uids; empty or left out: the printed bodies at the marker, solids and mesh bodies), or <code>plate</code> (a <a href="#print-plates">print plate</a>
+ by id or name: the printed bodies that print on it; not both), <code>gap</code> (mm, greater than zero; left out: the design&rsquo;s user parameter <code>print_in_place_gap</code> when it is a length greater than zero, else 0.3 mm)</td>
+					<td><code>gap</code>, <code>gap_from</code> (<code>query</code>, <code>parameter</code> or <code>default</code>), <code>bodies</code> (how many were checked), <code>pairs</code>: [{<code>a</code>, <code>b</code> (body uids), <code>names</code>, <code>distance</code> (mm), <code>on_a</code>, <code>on_b</code> (the closest points, design coordinates), <code>touches</code> (the bodies touch elsewhere: the gap is beside their contact)}], the closest first, <code>closest</code> (the smallest distance, <code>null</code> without pairs), <code>touching</code> (pairs that touch or overlap; their contact is <code>interference</code>&rsquo;s), <code>unmeasured</code> (pairs that touch whose faces the kernel could not measure: a narrow gap beside their contact is not ruled out)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="assembly-paths">Assembly paths<span class="hx:absolute hx:-mt-20" id="assembly-paths"></span>
+    <a href="#assembly-paths" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The <code>assembly_path</code> query (mitcad#1737) checks the way a body goes into
+place, where <code>interference</code> checks bodies only where they are: the body
+is slid along a direction or turned about an axis, and the answer gives
+the first position where it runs into one of the other bodies (a contact
+deeper than the tolerance), the bodies and faces that meet there, and the
+clearance along the path. A push-fit peg slid into its hole, a part with
+a lug tried past a rim, a keyed part turned from its key angle. It runs
+on the exact shapes and changes nothing.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>assembly_path</code></td>
+					<td><code>body</code> (the body that moves, as <code>measure</code> takes a body: a uid or name, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> for an occurrence&rsquo;s body as that occurrence places it, by ids or names), <code>against</code> (the bodies it moves past, the same way; at least one), and either <code>slide</code> {<code>direction</code> (a vector in the design&rsquo;s coordinates, or an axis reference whose direction is taken: <code>&quot;z&quot;</code>, a construction axis, a straight edge, a cylindrical face), <code>distance</code> (mm; negative: against the direction)} or <code>turn</code> {<code>axis</code> (an axis reference, or <code>{&quot;origin&quot;, &quot;direction&quot;}</code> in the design&rsquo;s coordinates), <code>angle</code> (radians, right-hand rule about the axis; negative: the other way)}; optional <code>steps</code> (1 to 1000 equal steps the path is measured at, default 20), <code>tolerance</code> (mm of motion of the body&rsquo;s farthest point, 0.000 001 to 1, default 0.001), <code>min_volume</code> (mm³, the smallest overlap that counts, as <code>interference</code>&rsquo;s; default 1e-6), <code>max_probes</code> (1 to 1 000 000 positions measured at most; default no limit) and <code>time_limit</code> (s the search may measure, more than 0 to 86 400; default 300)</td>
+					<td><code>body</code> and <code>against</code> ({<code>body</code>, <code>name</code>, <code>occurrence</code>}), <code>motion</code> (<code>slide</code> or <code>turn</code>), <code>unit</code> (<code>mm</code> or <code>rad</code>: the unit of every position), <code>length</code>, <code>steps</code>, <code>tolerance</code>, <code>resolution</code> (the tolerance in the path&rsquo;s unit), <code>hit</code> (null: the body goes all the way; else {<code>step</code> (the first step at or past the contact deeper than the tolerance; 0 when the body overlaps another before it moves), <code>at</code> (the furthest position found clear: how far the body goes, within <code>resolution</code> of the contact; <code>at_deg</code> too for a turn), <code>contact</code> (the first position found overlapping), <code>at_start</code>, <code>bodies</code> ({<code>body</code>, <code>name</code>, <code>occurrence</code>, <code>volume_at_step</code>: mm³ of overlap at that step} the bodies it runs into), <code>faces</code> ({<code>moving_face</code>, <code>face</code> (topological names), <code>body</code>, <code>occurrence</code>, <code>distance</code>, <code>on_moving</code>, <code>on_other</code>} the pairs of faces that meet, measured at <code>at</code>), <code>point</code> (where they meet, design coordinates), <code>faces_error</code> when the kernel could not measure the faces}), <code>min_clearance</code> ({<code>clearance</code> (mm), <code>at</code>, <code>closest</code> (the body nearest there)}: the smallest clearance before the hit, 0 with a hit; null when the body overlaps at the start), <code>path</code> ({<code>at</code>, <code>clearance</code>} at each step from the start up to the hit), <code>touches_at_end</code> (the body meets another within the tolerance of the path&rsquo;s end: its seat, no hit), <code>certified</code>, <code>probes</code> (positions measured), <code>stopped</code> (null: the search ran to its end; else {<code>limit</code> (<code>probes</code> or <code>time</code>), <code>checked_to</code> (the path is checked from the start up to this position), <code>message</code> (for an agent)}: a partial answer)</td>
+			</tr>
+	</tbody>
+</table>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

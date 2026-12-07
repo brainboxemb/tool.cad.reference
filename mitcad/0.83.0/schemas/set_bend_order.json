@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets the order a sheet-metal body's bends are made in, kept with its Flat Pattern (made with a new one's settings when the body has none): the bends given take the numbers from first on in the order given, the other bends keep their order around them; automatic gives the bends their automatic order again (from the outside of the blank in, then the shorter bend line first). Only bends with a line on the Flat Pattern are numbered; bends removed later are passed over and bends added later follow with the next numbers. The bend table, the flat_pattern query and the Flat Pattern views of drawings list and label the bends with these numbers. Result: bend_order (number and bend, first first). Its reference: model_reference {\"command\": \"set_bend_order\"}.",
+  "examples": [
+    {
+      "bends": [
+        {
+          "feature": "F6",
+          "slot": 0
+        },
+        {
+          "feature": "F4",
+          "slot": 0
+        }
+      ],
+      "body": "F3.b0",
+      "cmd": "set_bend_order"
+    },
+    {
+      "bends": [
+        {
+          "feature": "F7",
+          "slot": 0
+        }
+      ],
+      "body": "F3.b0",
+      "cmd": "set_bend_order",
+      "first": 2
+    },
+    {
+      "automatic": true,
+      "body": "F3.b0",
+      "cmd": "set_bend_order"
+    }
+  ],
+  "properties": {
+    "automatic": {
+      "description": "The automatic order again; no bends or first with it",
+      "type": "boolean"
+    },
+    "bends": {
+      "description": "The bends to number, in their new order (as the flat_pattern query names bends)",
+      "items": {
+        "properties": {
+          "feature": {
+            "description": "The sheet feature that made the bend (F5)",
+            "type": "string"
+          },
+          "slot": {
+            "description": "The bend's number in it",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "feature",
+          "slot"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "body": {
+      "description": "The sheet-metal body (its uid, F2.b0)",
+      "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "set_bend_order"
+    },
+    "first": {
+      "default": 1,
+      "description": "The number the first bend given takes",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "body"
+  ],
+  "title": "set_bend_order",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>isoparametric_curve – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Isoparametric Curve
+Native reference text Isoparametric Curve isoparametric_curve makes the curves of a face along which one of its surface’s two parameters keeps one value, as 3D curves that follow the face when it changes:
+{&#34;type&#34;: &#34;isoparametric_curve&#34;, &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;position&#34;: 0.25} face: a face of a body ({&#34;body&#34;, &#34;face&#34;}); another reference is refused (… a face). direction (optional): u (the default, left out when saved) holds the surface’s u parameter, so the curve runs along v (on a cylinder a line along its axis); v holds v (on a cylinder a circle about its axis). Exactly one of (an isoparametric curve needs one of a position, a point or a count otherwise): position (a value, 0 to 1): the one curve at that fraction of the face’s range of the held parameter, 0 at its least; outside 0 to 1 is refused (the isoparametric curve&#39;s position must lie from 0 to 1 across the face); point ([x, y, z] in the coordinates of the face’s body: the feature’s component’s, or with a link the linked component’s, where the view’s click on the face gives it): the one curve through the face’s point nearest to it, found again on each recompute, so it stays on the face when the face moves; count (a value, a whole number from 1 to 100): that many curves evenly spaced across the face, at 1 / (n &#43; 1), 2 / (n &#43; 1), …, n / (n &#43; 1) of the range (none on the face’s edges). links (optional, mitcad#2554): the face’s body when it is another component’s, {&#34;&lt;body&gt;&#34;: {&#34;source&#34;: &lt;occurrence path the face was picked at&gt;, &#34;target&#34;: &lt;path the feature&#39;s component is seen at&gt;}} (an empty path, the root, left out), as a construction point’s links (Geometry of other components ). The body is read in its component and moved into the feature’s coordinates by the placements at the feature’s point of the timeline, and so is point: the curve runs through the clicked place wherever either occurrence puts the face, and follows it when an occurrence moves. A position and a count are fractions of the face’s own range and need no move. Without the link a face of another component’s body fails the curve (… belongs to …; a feature works on the bodies of its own component); a link for another body than the face’s is refused (the isoparametric curve links a body that is not the one of its face). Moving and copying features and occurrences carries the links as a sweep’s body_links; Save Component as Design freezes a linked body outside into a hidden copy in the curve’s coordinates and moves point there with it. Reorient Design (mitcad#2571) turns point with the coordinates it is in (the face’s body’s component; not a component linked from another file, which does not turn), so the curve still runs through the same place on the turned face. The geometry kernel (Kernel::iso_curves, geometry::iso_curves in geometry/src/iso_curve.cpp) takes the face’s surface’s own iso curve at that parameter (an exact line or circle on a cylinder, the face’s own B-spline on a B-spline face, other curves as B-splines within 1e-6 mm) and cuts it to the face: where its parameter line meets the face’s boundary, keeping the pieces whose middles lie on the face, so a hole or a notch cuts a curve into pieces. A face split into pieces under one name spans the range of all of them. A curve that runs nowhere on the face is refused (the isoparametric curve there runs nowhere on the face, the face painted)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/features/isoparametric_curve.html" itemprop="url" />
+
+<meta property="og:title" content="isoparametric_curve">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Isoparametric Curve
+Native reference text
+    Isoparametric Curve
+    isoparametric_curve makes the curves of a face along which one of its
+surface&rsquo;s two parameters keeps one value, as 3D curves that follow the
+face when it changes:
+
+
+{&#34;type&#34;: &#34;isoparametric_curve&#34;, &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;},
+ &#34;position&#34;: 0.25}
+  
+    
+
+  
+
+
+
+face: a face of a body ({&quot;body&quot;, &quot;face&quot;}); another reference is
+refused (… a face).
+direction (optional): u (the default, left out when saved) holds
+the surface&rsquo;s u parameter, so the curve runs along v (on a cylinder a
+line along its axis); v holds v (on a cylinder a circle about its
+axis).
+Exactly one of (an isoparametric curve needs one of a position, a point or a count otherwise):
+
+position (a value, 0 to 1): the one curve at that fraction of the
+face&rsquo;s range of the held parameter, 0 at its least; outside 0 to 1 is
+refused (the isoparametric curve&#39;s position must lie from 0 to 1 across the face);
+point ([x, y, z] in the coordinates of the face&rsquo;s body: the
+feature&rsquo;s component&rsquo;s, or with a link the linked component&rsquo;s, where
+the view&rsquo;s click on the face gives it): the one curve through the
+face&rsquo;s point nearest to it, found again on each recompute, so it
+stays on the face when the face moves;
+count (a value, a whole number from 1 to 100): that many curves
+evenly spaced across the face, at 1 / (n &#43; 1), 2 / (n &#43; 1), &hellip;,
+n / (n &#43; 1) of the range (none on the face&rsquo;s edges).
+
+
+links (optional, mitcad#2554): the face&rsquo;s body when it is another
+component&rsquo;s, {&quot;&lt;body&gt;&quot;: {&quot;source&quot;: &lt;occurrence path the face was picked at&gt;, &quot;target&quot;: &lt;path the feature&#39;s component is seen at&gt;}} (an
+empty path, the root, left out), as a construction point&rsquo;s links
+(Geometry of other components
+). The
+body is read in its component and moved into the feature&rsquo;s coordinates
+by the placements at the feature&rsquo;s point of the timeline, and so is
+point: the curve runs through the clicked place wherever either
+occurrence puts the face, and follows it when an occurrence moves. A
+position and a count are fractions of the face&rsquo;s own range and need no
+move. Without the link a face of another component&rsquo;s body fails the
+curve (… belongs to …; a feature works on the bodies of its own component); a link for another body than the face&rsquo;s is refused (the isoparametric curve links a body that is not the one of its face).
+Moving and copying features and occurrences carries the links as a
+sweep&rsquo;s body_links; Save Component as Design freezes a linked body
+outside into a hidden copy in the curve&rsquo;s coordinates and moves
+point there with it.
+Reorient Design (mitcad#2571) turns point with the coordinates it is
+in (the face&rsquo;s body&rsquo;s component; not a component linked from another
+file, which does not turn), so the curve still runs through the same
+place on the turned face.
+
+The geometry kernel (Kernel::iso_curves, geometry::iso_curves in
+geometry/src/iso_curve.cpp) takes the face&rsquo;s surface&rsquo;s own iso curve at
+that parameter (an exact line or circle on a cylinder, the face&rsquo;s own
+B-spline on a B-spline face, other curves as B-splines within 1e-6 mm)
+and cuts it to the face: where its parameter line meets the face&rsquo;s
+boundary, keeping the pieces whose middles lie on the face, so a hole or
+a notch cuts a curve into pieces. A face split into pieces under one name
+spans the range of all of them. A curve that runs nowhere on the face is
+refused (the isoparametric curve there runs nowhere on the face, the
+face painted).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.83.0/features/isoparametric_curve.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="isoparametric_curve">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Isoparametric Curve
+Native reference text Isoparametric Curve isoparametric_curve makes the curves of a face along which one of its surface’s two parameters keeps one value, as 3D curves that follow the face when it changes:
+{&#34;type&#34;: &#34;isoparametric_curve&#34;, &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;position&#34;: 0.25} face: a face of a body ({&#34;body&#34;, &#34;face&#34;}); another reference is refused (… a face). direction (optional): u (the default, left out when saved) holds the surface’s u parameter, so the curve runs along v (on a cylinder a line along its axis); v holds v (on a cylinder a circle about its axis). Exactly one of (an isoparametric curve needs one of a position, a point or a count otherwise): position (a value, 0 to 1): the one curve at that fraction of the face’s range of the held parameter, 0 at its least; outside 0 to 1 is refused (the isoparametric curve&#39;s position must lie from 0 to 1 across the face); point ([x, y, z] in the coordinates of the face’s body: the feature’s component’s, or with a link the linked component’s, where the view’s click on the face gives it): the one curve through the face’s point nearest to it, found again on each recompute, so it stays on the face when the face moves; count (a value, a whole number from 1 to 100): that many curves evenly spaced across the face, at 1 / (n &#43; 1), 2 / (n &#43; 1), …, n / (n &#43; 1) of the range (none on the face’s edges). links (optional, mitcad#2554): the face’s body when it is another component’s, {&#34;&lt;body&gt;&#34;: {&#34;source&#34;: &lt;occurrence path the face was picked at&gt;, &#34;target&#34;: &lt;path the feature&#39;s component is seen at&gt;}} (an empty path, the root, left out), as a construction point’s links (Geometry of other components ). The body is read in its component and moved into the feature’s coordinates by the placements at the feature’s point of the timeline, and so is point: the curve runs through the clicked place wherever either occurrence puts the face, and follows it when an occurrence moves. A position and a count are fractions of the face’s own range and need no move. Without the link a face of another component’s body fails the curve (… belongs to …; a feature works on the bodies of its own component); a link for another body than the face’s is refused (the isoparametric curve links a body that is not the one of its face). Moving and copying features and occurrences carries the links as a sweep’s body_links; Save Component as Design freezes a linked body outside into a hidden copy in the curve’s coordinates and moves point there with it. Reorient Design (mitcad#2571) turns point with the coordinates it is in (the face’s body’s component; not a component linked from another file, which does not turn), so the curve still runs through the same place on the turned face. The geometry kernel (Kernel::iso_curves, geometry::iso_curves in geometry/src/iso_curve.cpp) takes the face’s surface’s own iso curve at that parameter (an exact line or circle on a cylinder, the face’s own B-spline on a B-spline face, other curves as B-splines within 1e-6 mm) and cuts it to the face: where its parameter line meets the face’s boundary, keeping the pieces whose middles lie on the face, so a hole or a notch cuts a curve into pieces. A face split into pieces under one name spans the range of all of them. A curve that runs nowhere on the face is refused (the isoparametric curve there runs nowhere on the face, the face painted).">
+	<meta itemprop="wordCount" content="899">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="isoparametric_curve">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Isoparametric Curve
+Native reference text Isoparametric Curve isoparametric_curve makes the curves of a face along which one of its surface’s two parameters keeps one value, as 3D curves that follow the face when it changes:
+{&#34;type&#34;: &#34;isoparametric_curve&#34;, &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;position&#34;: 0.25} face: a face of a body ({&#34;body&#34;, &#34;face&#34;}); another reference is refused (… a face). direction (optional): u (the default, left out when saved) holds the surface’s u parameter, so the curve runs along v (on a cylinder a line along its axis); v holds v (on a cylinder a circle about its axis). Exactly one of (an isoparametric curve needs one of a position, a point or a count otherwise): position (a value, 0 to 1): the one curve at that fraction of the face’s range of the held parameter, 0 at its least; outside 0 to 1 is refused (the isoparametric curve&#39;s position must lie from 0 to 1 across the face); point ([x, y, z] in the coordinates of the face’s body: the feature’s component’s, or with a link the linked component’s, where the view’s click on the face gives it): the one curve through the face’s point nearest to it, found again on each recompute, so it stays on the face when the face moves; count (a value, a whole number from 1 to 100): that many curves evenly spaced across the face, at 1 / (n &#43; 1), 2 / (n &#43; 1), …, n / (n &#43; 1) of the range (none on the face’s edges). links (optional, mitcad#2554): the face’s body when it is another component’s, {&#34;&lt;body&gt;&#34;: {&#34;source&#34;: &lt;occurrence path the face was picked at&gt;, &#34;target&#34;: &lt;path the feature&#39;s component is seen at&gt;}} (an empty path, the root, left out), as a construction point’s links (Geometry of other components ). The body is read in its component and moved into the feature’s coordinates by the placements at the feature’s point of the timeline, and so is point: the curve runs through the clicked place wherever either occurrence puts the face, and follows it when an occurrence moves. A position and a count are fractions of the face’s own range and need no move. Without the link a face of another component’s body fails the curve (… belongs to …; a feature works on the bodies of its own component); a link for another body than the face’s is refused (the isoparametric curve links a body that is not the one of its face). Moving and copying features and occurrences carries the links as a sweep’s body_links; Save Component as Design freezes a linked body outside into a hidden copy in the curve’s coordinates and moves point there with it. Reorient Design (mitcad#2571) turns point with the coordinates it is in (the face’s body’s component; not a component linked from another file, which does not turn), so the curve still runs through the same place on the turned face. The geometry kernel (Kernel::iso_curves, geometry::iso_curves in geometry/src/iso_curve.cpp) takes the face’s surface’s own iso curve at that parameter (an exact line or circle on a cylinder, the face’s own B-spline on a B-spline face, other curves as B-splines within 1e-6 mm) and cuts it to the face: where its parameter line meets the face’s boundary, keeping the pieces whose middles lie on the face, so a hole or a notch cuts a curve into pieces. A face split into pieces under one name spans the range of all of them. A curve that runs nowhere on the face is refused (the isoparametric curve there runs nowhere on the face, the face painted).">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.83.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/" aria-current="true">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-commands"><span>commands</span><small>412</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-features" aria-current="true"><span>features</span><small>147</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-queries"><span>queries</span><small>239</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.83.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a></nav>
+  <h1>isoparametric_curve</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.83.0/features/isoparametric_curve.json">Native JSON</a>
+</p>
+<p>Isoparametric Curve</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="isoparametric-curve">Isoparametric Curve<span class="hx:absolute hx:-mt-20" id="isoparametric-curve"></span>
+    <a href="#isoparametric-curve" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>isoparametric_curve</code> makes the curves of a face along which one of its
+surface&rsquo;s two parameters keeps one value, as 3D curves that follow the
+face when it changes:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;isoparametric_curve&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F1:side0&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;position&#34;</span>: <span style="color:#ae81ff">0.25</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>face</code>: a face of a body (<code>{&quot;body&quot;, &quot;face&quot;}</code>); another reference is
+refused (<code>… a face</code>).</li>
+<li><code>direction</code> (optional): <code>u</code> (the default, left out when saved) holds
+the surface&rsquo;s u parameter, so the curve runs along v (on a cylinder a
+line along its axis); <code>v</code> holds v (on a cylinder a circle about its
+axis).</li>
+<li>Exactly one of (<code>an isoparametric curve needs one of a position, a point or a count</code> otherwise):
+<ul>
+<li><code>position</code> (a value, 0 to 1): the one curve at that fraction of the
+face&rsquo;s range of the held parameter, 0 at its least; outside 0 to 1 is
+refused (<code>the isoparametric curve's position must lie from 0 to 1 across the face</code>);</li>
+<li><code>point</code> (<code>[x, y, z]</code> in the coordinates of the face&rsquo;s body: the
+feature&rsquo;s component&rsquo;s, or with a link the linked component&rsquo;s, where
+the view&rsquo;s click on the face gives it): the one curve through the
+face&rsquo;s point nearest to it, found again on each recompute, so it
+stays on the face when the face moves;</li>
+<li><code>count</code> (a value, a whole number from 1 to 100): that many curves
+evenly spaced across the face, at 1 / (n + 1), 2 / (n + 1), &hellip;,
+n / (n + 1) of the range (none on the face&rsquo;s edges).</li>
+</ul>
+</li>
+<li><code>links</code> (optional, mitcad#2554): the face&rsquo;s body when it is another
+component&rsquo;s, <code>{&quot;&lt;body&gt;&quot;: {&quot;source&quot;: &lt;occurrence path the face was picked at&gt;, &quot;target&quot;: &lt;path the feature's component is seen at&gt;}}</code> (an
+empty path, the root, left out), as a construction point&rsquo;s <code>links</code>
+(<a href="commands-2.md#geometry-of-other-components">Geometry of other components</a>
+). The
+body is read in its component and moved into the feature&rsquo;s coordinates
+by the placements at the feature&rsquo;s point of the timeline, and so is
+<code>point</code>: the curve runs through the clicked place wherever either
+occurrence puts the face, and follows it when an occurrence moves. A
+position and a count are fractions of the face&rsquo;s own range and need no
+move. Without the link a face of another component&rsquo;s body fails the
+curve (<code>… belongs to …; a feature works on the bodies of its own component</code>); a link for another body than the face&rsquo;s is refused (<code>the isoparametric curve links a body that is not the one of its face</code>).
+Moving and copying features and occurrences carries the links as a
+sweep&rsquo;s <code>body_links</code>; Save Component as Design freezes a linked body
+outside into a hidden copy in the curve&rsquo;s coordinates and moves
+<code>point</code> there with it.</li>
+<li>Reorient Design (mitcad#2571) turns <code>point</code> with the coordinates it is
+in (the face&rsquo;s body&rsquo;s component; not a component linked from another
+file, which does not turn), so the curve still runs through the same
+place on the turned face.</li>
+</ul>
+<p>The geometry kernel (<code>Kernel::iso_curves</code>, <code>geometry::iso_curves</code> in
+<code>geometry/src/iso_curve.cpp</code>) takes the face&rsquo;s surface&rsquo;s own iso curve at
+that parameter (an exact line or circle on a cylinder, the face&rsquo;s own
+B-spline on a B-spline face, other curves as B-splines within 1e-6 mm)
+and cuts it to the face: where its parameter line meets the face&rsquo;s
+boundary, keeping the pieces whose middles lie on the face, so a hole or
+a notch cuts a curve into pieces. A face split into pieces under one name
+spans the range of all of them. A curve that runs nowhere on the face is
+refused (<code>the isoparametric curve there runs nowhere on the face</code>, the
+face painted).</p>
+<p>The pieces of all the curves, in order, are the feature&rsquo;s curve
+(<code>F5:curve1</code>, <code>F5:curve2</code>, &hellip;), as an <a href="commands-2.md#intersection-curve-mitcad1405">Intersection
+Curve</a>
+&rsquo;s and a Helix Curve&rsquo;s are: the
+<code>feature_curves</code> query lists it and the view draws it in the Construction
+folder with a light bulb, Project and Intersect take its pieces, and one
+curve in one piece is a <a href="#paths">path</a>
+ as <code>{&quot;feature&quot;: &quot;F5&quot;}</code>. Curves
+that do not join are drawn apart: the <code>feature_curves</code> query, and the
+preview report&rsquo;s <code>curve</code>, give besides <code>points</code> (all pieces as one
+polyline) <code>polylines</code>, one polyline for each run of pieces that join,
+when there is more than one (<code>intersection_curve::curve_polylines</code>).</p>
+<p>Code: <code>core/model/src/features/isoparametric_curve.rs</code>
+(<code>IsoparametricCurveDef</code>), <code>core/model-base/src/kernel.rs</code>
+(<code>IsoParameter</code>, <code>IsoPlace</code>, <code>IsoCurve</code>), <code>core/ffi/src/kernel/intersection_curve.rs</code>
+(<code>iso_curves</code>), <code>geometry/src/iso_curve.cpp</code>. Tests:
+<code>geometry.iso_curve</code> (<code>geometry/tests/test_iso_curve.cpp</code>: a cylinder&rsquo;s
+u curve a line along its axis and its v curve a circle of its radius,
+also through a point and on the seam; a B-spline face&rsquo;s curves on the
+face within 1e-6 mm, ending on its boundary; a hole cutting a curve in
+two; the refusals), <code>cli.isoparametric_curve</code>
+(<code>tools/cli/tests/isoparametric_curve.json</code>: pipes along a u and a v
+curve of a cylinder, three evenly spaced, the curves following the
+cylinder made taller; mitcad#2554: a cylinder in a component placed 50 mm
+off and turned 30 degrees about Z, the root&rsquo;s u curve through the clicked
+place within 1e-6 mm, and following the face when the occurrence moves
+and turns), the model&rsquo;s checks with the mock kernel
+(<code>core/model-tests/features-curves/src/isoparametric_curve_tests.rs</code>;
+mitcad#2554: the linked face, the point moved with it before and after
+the occurrence moves, Evenly Spaced and At Position unaffected, the link
+kept in the file, the refusals; mitcad#2571: an At Point curve on the
+cylinder turned 90 degrees about X by Reorient Design, its point turned
+and the line the old one turned within 1e-6 mm, Undo restoring both).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

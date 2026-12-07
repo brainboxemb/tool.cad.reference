@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"mesh_combine\", \"target\": \"F2.b0\", \"tools\": [\"F4.b0\"], \"operation\": \"join\"}",
+    "feature": "mesh_combine",
+    "path": "Mesh tools: Smooth, Combine, Offset and Shell, Align, Plane Cut > Combine",
+    "permitted": true,
+    "section": "Combine",
+    "text": "### Combine\n\n```json\n{\"type\": \"mesh_combine\", \"target\": \"F2.b0\", \"tools\": [\"F4.b0\"], \"operation\": \"join\"}\n```\n\n`operation`: `join` (the volume of any of them), `cut` (the target's less\nthe tools'), `intersect` (the volume all share) or `merge` (the meshes put\ninto one body as they are, no boolean: where they overlap they still do).\n`tools`: one or more mesh bodies, not the target, each once.\n\nThe booleans are the kernel's: each mesh (closed and not crossing itself,\nsee above) becomes a faceted solid as [Convert Mesh](commands-2.md#convert-mesh)'s\nFaceted solid makes one (welded within 0.00001 mm, coplanar neighbours\nwithin 0.5 degrees one face), `Kernel::boolean` joins, cuts or intersects\nthe tools one after the other with what the target has become, and the\nresult's faces are triangulated again (`Kernel::triangle_mesh`, their\nplanes exactly). Refused: a solid that does not build, nothing left\n(`nothing is left: the target mesh and the tool mesh share no volume`).\nInformation: `Joined 2 meshes: a closed mesh enclosing 14000 mm³\n(triangles: 44)` (`Cut …`, `Intersected …`; a result that is not closed\nwarns, its holes painted), `Merged 2 meshes into one body (triangles:\n24)`. Default name `MeshCombine<n>`.\n",
+    "truncated": false
+  }
+]
