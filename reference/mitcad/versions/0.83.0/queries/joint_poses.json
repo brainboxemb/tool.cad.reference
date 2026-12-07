@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Joints > Animate Joint's frames",
+    "permitted": true,
+    "purpose": "Tells where the occurrences a joint moves are at given values of one of its motions: the frames of an animation.",
+    "query": "joint_poses",
+    "section": "Animate Joint's frames",
+    "sections": [],
+    "text": "Joints > Animate Joint's frames\n\n| Query | Fields | Result |\n|---|---|---|\n| `joint_poses` | `joint` (uid or name), `motion` (one of its free motions), `values` (numbers: mm for a slide, radians for a turn), `occurrence` (optional: a flexible occurrence the joint moves inside, [Flexible subassemblies](#flexible-subassemblies-mitcad1793)) | `frames`, one per value: `placements` (the occurrences placed elsewhere in the design than the document places them: `path` of uids from the root, `transform` 4 x 4 in the design, as a preview's `placements`), `values` (per joint uid of the joint's component, its motions' values; with `occurrence`, the occurrence's joints' values there); changes nothing |\n\nJoints > Flexible subassemblies\n\n| Query | Fields | Result |\n|---|---|---|\n| `joint_poses` | also `occurrence` (mitcad#1805): a flexible occurrence the joint moves inside | Animate Joint's frames of the joint inside that occurrence, for it alone ([Animate Joint's frames](#animate-joints-frames-mitcad1701)) |\n\n### Joints > Animate Joint's frames\n\n```json\n{\"query\": \"joint_poses\", \"joint\": \"Joint1\", \"motion\": \"rz\", \"values\": [0.1745, 0.3491, 0.5236]}\n```\n\n### Joints > Flexible subassemblies\n\n- **Animate Joint inside it** (mitcad#1805). `joint_poses` with\n  `occurrence` animates a joint of the occurrence's component (or one\n  moving inside it through nested flexible occurrences) as the\n  occurrence moves it: the joint solver's frames in the occurrence's\n  parent, the occurrence held, its own values the start; each frame's\n  `values` are the occurrence's joints'. Refused for an occurrence that is\n  not flexible (`Frame:2 is not flexible: make it Flexible to animate\n  Joint1 in it alone`) and a joint that does not move inside it, and\n  like the joint's own frames while contact sets apply.\n\n## Motion studies and contact sets\n\nPreviews (`preview`, changing nothing but the preview; the report has the\npreview's `placements` and `values`, `fraction`, `contact`):\n\n- `{\"cmd\": \"drive_joint\", \"joint\", \"values\": {\"tx\": 12}, \"from\": {\"tx\":\n  8}}`: the joint driven to the values from `from` (Animate Joint's\n  frames while a contact set applies; without one they come from the\n  `joint_poses` query, [Animate Joint's frames](commands.md#animate-joints-frames-mitcad1701)),\n  else from where it is.\n",
+    "truncated": false
+  }
+]

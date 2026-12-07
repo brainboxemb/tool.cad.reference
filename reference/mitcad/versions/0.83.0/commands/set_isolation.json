@@ -1,0 +1,69 @@
+[
+  {
+    "brief": false,
+    "command": "set_isolation",
+    "path": "Commands > Visibility and display",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Isolates the view to bodies and occurrences; none (an empty list) shows everything again. Its reference: model_reference {\"command\": \"set_isolation\"}.",
+      "examples": [
+        {
+          "cmd": "set_isolation",
+          "items": [
+            {
+              "body": "F2.b0"
+            },
+            {
+              "occurrence": "O1"
+            }
+          ]
+        },
+        {
+          "cmd": "set_isolation",
+          "items": []
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_isolation"
+        },
+        "items": {
+          "default": [],
+          "description": "What stays shown",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "description": "A body (its uid, F2.b0)",
+                "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+                "type": "string"
+              },
+              "occurrence": {
+                "description": "The occurrence that places the body (\"\" for the root's), or without body an occurrence by its path from the root (O1/O4)",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "set_isolation",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Visibility and display",
+    "sections": [],
+    "text": "Commands > Visibility and display\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_isolation` | `items`: `{\"body\": \"F3.b0\", \"occurrence\": \"O1\"}` (a body, in the occurrence that places it, none for the root's) or `{\"occurrence\": \"O1/O4\"}` (an occurrence by its path); none: unisolate | undo step `Isolate 2 item(s)` / `Unisolate`; an occurrence that is not there is refused |\n\n### Body geometry in a sketch's plane > Out of the plane\n\nThe visible bodies are those the view shows: a body hidden by its light\nbulb or by one of an occurrence above it is left out, and so is one that\nIsolate (`set_isolation`) leaves out of the view (mitcad#1702, GitHub\n#254: the Dimension tool hovered and picked edges of components Isolate\nhid), the sketch's own component's included when the isolation leaves\nit out. Isolate and Unisolate change the bodies looked at, so the\n[key](#the-key-of-a-sketchs-body-geometry-mitcad1646) too.\n",
+    "truncated": false
+  }
+]

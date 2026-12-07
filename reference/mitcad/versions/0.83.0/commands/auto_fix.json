@@ -1,0 +1,61 @@
+[
+  {
+    "brief": false,
+    "command": "auto_fix",
+    "path": "Auto Fix",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Picks again the references the features' warnings found again, and fits threads' faces. Result: warnings, fixed, changed, followed, left, fitted, choices, label, message. Its reference: model_reference {\"command\": \"auto_fix\"}.",
+      "examples": [
+        {
+          "cmd": "auto_fix"
+        },
+        {
+          "cmd": "auto_fix",
+          "features": [
+            "F3"
+          ],
+          "shared": "own"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "auto_fix"
+        },
+        "features": {
+          "description": "The features; every feature when left out or empty",
+          "items": {
+            "description": "A feature",
+            "pattern": "^F(0|[1-9][0-9]*)$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "shared": {
+          "description": "What a thread's fit does with a named parameter other places use too: change it (parameter) or give the dimension its own value (own); left out, such a fit is left and choices names it",
+          "enum": [
+            "parameter",
+            "own"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "auto_fix",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Auto Fix",
+    "sections": [],
+    "text": "Auto Fix\n\n| Command | Fields | Result |\n|---|---|---|\n| `auto_fix` | `features`: uids (a selection, a timeline group's members); all features when left out or empty; `shared` (`parameter` or `own`): what a thread's fit does with a named parameter other places use (mitcad#1632) | `warnings` (the reference problems and the thread fit warnings of those features before), `fixed` (those gone after), `changed` and `followed` (the features whose definitions changed; `followed` those not asked for), `left` (each problem left: `feature`, `name`, `message`, `advice`), `fitted` (each face fitted to its thread: `thread`, `name`, `face`, `diameter`, `needed`, `internal`, `source`, `source_name`, `parameter`, `named`, `old` and `new` expression, `others`, `message`), `choices` (the named parameters a fit left for a choice: `feature`, `parameter`, `others`), `filament_faces` (with every feature: the [filament changes at faces](#filament-changes-at-planes-and-faces) an edit renamed, written with the names found, mitcad#1643), `label` (the undo step's name, null when nothing changed) and `message`: `Auto Fix: 2 of 3 warnings fixed; Hole1: the body has no edge E{…}, pick it again` |\n\n#### Feature definitions > thread > Fitting the face to the thread\n\nA face whose diameter is too far from the thread's (the first warning\nabove) is fitted by changing what sets its diameter to the thread's crest\ndiameter: the minor diameter on a hole, the major diameter on a shaft.\nThe thread's evaluation finds what sets it\n(`core/model/src/features/thread/fit.rs`) and keeps it with the result\n(`thread_fits`, also in the result store); `auto_fix` and `add_feature`\nwith `fit_faces` change it (`core/model/src/document/thread_fit.rs`).\n\n- **A named parameter:** a dimension whose value is a parameter's name\n  (`bore`) or whose expression uses one (`bore/2`, the parameter that\n  carries most of it): when nothing else uses the parameter it is\n  changed, its own expression keeping its form. When other places use it\n  (other slots of the definitions, other parameters' expressions), the\n  fit is not silent: `shared` `parameter` changes the parameter (the\n  result says in how many other places it is used), `shared` `own` gives\n  the dimension a value of its own in its place (a new dimension\n  parameter where the slot named the parameter); without `shared` the\n  fit is left, and `auto_fix`'s `choices` names the parameter.\n\n- `add_feature` of a thread with `\"fit_faces\": true` (and `shared`) adds\n  the thread and fits its faces in one undo step (`Add Thread1`); its\n  result has `fitted` (as `auto_fix`'s) and `fit_left` (`face` and its\n  `reason` or `choice`). The same in a preview (`fit_faces`, `shared`): it\n  shows what moves with the face. A preview of a thread whose faces do\n  not fit has `thread_fits`: each `face` (its name, for agents), `body`,\n  `diameter`, `needed` (mm), `internal`, `fixable`, and `reason` (why\n  not), `source` (the feature that sets it) or `choice` (`parameter`,\n  `others`).\n\n## Mirror holds each point once\n\n**Auto Fix** ([Auto Fix](#auto-fix), `auto_fix` of the sketch, `Auto Fix\nSketch1`) offers and fixes it: the timeline's `auto_fix` counts it. It\nrewrites each such mirror's Symmetries as `sketch.mirror` now chooses them\n(`mirror_holds::hold_once`): a Symmetry kept as it is keeps its id, the\nothers go, the new constraints come after the sketch's others. It is\ntaken only when the sketch solves with the document's values to the same\nplaces and radii with the same degrees of freedom, no conflict and fewer\nredundant constraints (`held_once` in\n`core/model/src/document/auto_fix.rs`); else the warning stays and Auto\nFix says `holding each point once would change the sketch's shape or\nfreedom, or leave the repeats`. It never removes a dimension, a fixed\npoint, projected geometry or a constraint other than such a mirror's\nSymmetries, and has no command or button of its own.\n\n## Auto Fix\n\nA feature whose stored reference is no longer found exactly is computed\nwith what the model found instead and keeps a warning naming both: a\nregion `found as` another region or the sum of several ([Profile\nreferences after a sketch change](commands.md#profile-references-after-a-sketch-change)),\na face, edge or vertex a sketch change renamed ([Faces, edges and\nvertices a sketch change renamed](commands.md#faces-edges-and-vertices-a-sketch-change-renamed)).\nThe definition keeps the old reference, so the warning stays. Auto Fix\n(mitcad#1223; `core/model/src/document/auto_fix.rs`, `api/auto_fix.rs`)\nwrites into the definitions what the model found and used, so that the\nbodies stay as they are and the warnings go:\n\n- The `timeline` query gives a feature whose warnings Auto Fix can write\n  `auto_fix`: how many (left out when none); the application offers Auto\n  Fix then. A thread whose fit would change a named parameter other\n  places use also has `auto_fix_choices` (`parameter`, `others`): the\n  application asks which way first.\n\n## Design review\n\n| Rule id | Level | What it checks |\n|---|---|---|\n| `failed-feature` | error | A feature's current failure. |\n| `auto-fixable` | warning | References which the model found under another name and Auto Fix can write back. |\n| `sketch-underconstrained` | warning | A solved sketch with degrees of freedom greater than zero. |\n| `sketch-fixed-heavy` | warning | Ordinary sketch entities held by fixed flags; projected geometry and the sketch axes are excluded. |\n| `fixed-placement` | warning | A primitive on a fixed plane, including its picked-geometry placement, or a sketch on a fixed construction plane. |\n| `volatile-parent` | warning | A selected face, edge or vertex whose topological name refers to a fillet, chamfer, pattern or mirror. Merely modifying a body after a fillet is not enough. |\n| `repeated-literal` | info | The same literal length in at least three independent feature-owned parameter slots within the scope. Angles, counts, raw coordinates, shared named parameters and computed expressions are excluded. |\n| `unused-parameter` | info | A user parameter not referenced by feature slots, parameter expressions or limits, bindings or configurations. |\n| `default-names` | info | A feature name still formed from its type's default base followed by digits. |\n| `ungrouped-timeline` | info | A feature outside every timeline group. |\n| `overhang` | warning | Unsupported area from the existing print-overhang query, using the assigned bed face or design -Z, at 45 degrees. |\n| `thin-wall` | warning | Thin regions from the existing print-thickness query, with a minimum of two nozzle diameters. |\n| `outside-build-volume` | warning | The existing build-volume query lists the body's current shown placement outside the printer bed, height or permitted area. |\n| `min-gap` | warning | Two checked bodies on the same plate (or, without plates, in the design) are apart but closer than the design's `print_in_place_gap`, else 0.3 mm, as `print_min_gap` finds them (mitcad#1519); the target is the pair's first body. |\n| `stray-bodies` | warning | A piece that a feature in the scope split off a body (a cut that leaves a body in several pieces gives the extra pieces new bodies) still has a default name while another piece of the same split was named (mitcad#1731). The target is the unnamed piece. Splits where no piece is named are left to the user's naming. |\n| `no-bed-face` | warning | A checked body on a print plate whose piece has no usable print bed face, so the 3D print export orients it automatically. A body on its own plate item, or on none, is a piece of its own; bodies on a plate through an occurrence item print as assembled, are one piece that turns onto a bed face of any of its bodies, and are reported once, at their first checked body (mitcad#1731). |\n| `no-print-profile` | warning | A plate whose checked bodies include one without an effective printer profile: its 3MF names a placeholder printer the slicer cannot slice with (mitcad#1727, mitcad#1731). The target is the plate's id. |\n| `split-profile` | warning | A feature whose profile region references a sketch change found as several regions (the region was split) or as fewer regions than the feature selected (selected regions merged). The feature builds with the regions found and otherwise keeps only its region warning; `auto_fix` writes them into the definition (mitcad#1731). |\n\n### Filament changes at print heights > Filament changes at planes and faces\n\n- **Auto Fix**: a face an edit renamed is found again under its new name\n  (as a feature's reference is), and the query's row says so\n  (`found_as`); [`auto_fix`](#auto-fix) of every feature (no `features`)\n  writes the names found into the schedules, in its one undo step\n  (`Auto Fix Filament Changes` when no feature changes), counted in its\n  result's `filament_faces` and message (`the face of a filament change\n  found again`).\n",
+    "truncated": false
+  }
+]

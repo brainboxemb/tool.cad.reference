@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Blend Curve between sketch curve ends",
+    "permitted": true,
+    "purpose": "Gives where a curve of a sketch or a 3D sketch starts and ends in space, as a Blend Curve takes its ends.",
+    "query": "sketch_curve_ends",
+    "section": "Blend Curve between sketch curve ends",
+    "sections": [],
+    "text": "Blend Curve between sketch curve ends\n\n| Query | Fields | Answer |\n|---|---|---|\n| `sketch_curve_ends` | `curve` (`{\"sketch\", \"curve\"}`, a planar or a 3D sketch's) | `start`, `end`: where the curve starts and ends at the timeline marker, `[x, y, z]` in its sketch's component's coordinates, as a Blend Curve takes its ends; refused as the blend is for a closed curve, another reference or a curve the sketch no longer has |\n\n## Blend Curve between sketch curve ends\n\n```json\n{\"query\": \"sketch_curve_ends\", \"curve\": {\"sketch\": \"F1\", \"curve\": \"c3\"}}\n```\n\nThe Solid tab's Blend Curve picks the end nearer the click with it and\nmarks it.\n\n## Blend Curve from the ends of model edges\n\n- `curve` `{\"body\", \"edge\"}`: one edge; `end` its start or end in the\n  direction of its curve (the `sketch_curve_ends` query tells which is\n  which); one end may be an edge and the other a sketch curve. The edge's\n  feature must come before the blend.\n\n- The `sketch_curve_ends` query takes an edge as `curve` (`{\"body\",\n  \"edge\"}`) and answers where its curve starts and ends in its body's\n  component's coordinates.\n",
+    "truncated": false
+  }
+]
