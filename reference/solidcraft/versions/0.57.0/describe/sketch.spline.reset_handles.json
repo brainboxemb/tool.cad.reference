@@ -1,0 +1,78 @@
+[
+  {
+    "id": "sketch.spline.reset_handles",
+    "input": {
+      "$defs": {
+        "SketchRef": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Remove a fit point spline's tangent handles: the curve runs through its fit points as if the\nhandles had never been moved.",
+      "properties": {
+        "curve": {
+          "description": "The spline's curve id.",
+          "type": "string"
+        },
+        "sketch": {
+          "$ref": "#/$defs/SketchRef",
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "curve"
+      ],
+      "title": "SplineResetHandlesParams",
+      "type": "object"
+    },
+    "label": "Reset Tangent Handles",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.spline.reset_handles` returns.",
+      "properties": {
+        "curve": {
+          "description": "The spline's curve id (unchanged).",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removed": {
+          "description": "The removed handle point ids, in fit point order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "curve",
+        "removed",
+        "sketch"
+      ],
+      "title": "SplineResetHandlesResult",
+      "type": "object"
+    },
+    "params": "curve: fit point spline id: removes its tangent handles (the handle points, their construction lines and the constraints on them), so the curve runs through its fit points as if the handles had never been moved; selected, it shows them again where they start. Refused for a spline without tangent handles. Returns curve, removed: the removed handle point ids in fit point order",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

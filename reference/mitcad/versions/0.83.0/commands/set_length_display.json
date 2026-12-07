@@ -1,0 +1,52 @@
+[
+  {
+    "brief": false,
+    "command": "set_length_display",
+    "path": "Fractional inch display and input",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets how the design shows lengths in sketch dimension values and Measure: decimals of its length unit (the default), fractional inches (122 1/2\") or feet and fractional inches (10' 2 1/2\"), rounded to 1/64 inch. Saved with the design; the length unit, stored lengths, expressions and values do not change. One undo step that recomputes nothing. Result: display. Its reference: model_reference {\"command\": \"set_length_display\"}.",
+      "examples": [
+        {
+          "cmd": "set_length_display",
+          "display": "fractional_inches"
+        },
+        {
+          "cmd": "set_length_display",
+          "display": "decimal"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_length_display"
+        },
+        "display": {
+          "description": "How lengths are shown",
+          "enum": [
+            "decimal",
+            "fractional_inches",
+            "feet_inches"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "display"
+      ],
+      "title": "set_length_display",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Fractional inch display and input",
+    "sections": [],
+    "text": "Fractional inch display and input\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_length_display` | `display`: `decimal`, `fractional_inches` or `feet_inches` | `{\"display\"}`; undo step `Length Display` (nothing to recompute), none when nothing changes; another name refused (`“eighths” is not a display of lengths: one of decimal, fractional_inches, feet_inches`) |\n\n## Fractional inch display and input\n\n- An exported script sets it with `set_length_display` after\n  `set_units`.\n",
+    "truncated": false
+  }
+]

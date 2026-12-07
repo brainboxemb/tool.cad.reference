@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "convert_derived_part",
+    "path": "Convert to Features",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Convert to Features: a derived part becomes features of its own. Result: check, component, features (uid, name), history, bodies, rewritten. Its reference: model_reference {\"command\": \"convert_derived_part\"}.",
+      "examples": [
+        {
+          "cmd": "convert_derived_part",
+          "feature": "F1"
+        },
+        {
+          "check": true,
+          "cmd": "convert_derived_part",
+          "component": "C1"
+        }
+      ],
+      "properties": {
+        "check": {
+          "default": false,
+          "description": "Only check: nothing changes, the answer says what it would make (or the refusal why not)",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "convert_derived_part"
+        },
+        "component": {
+          "description": "Instead of feature: the part's component (C2), its derived part",
+          "pattern": "^C[0-9]+$",
+          "type": "string"
+        },
+        "feature": {
+          "description": "The derived_part feature",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "convert_derived_part",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Convert to Features",
+    "sections": [],
+    "text": "Convert to Features\n\n| Command | Fields | Result |\n|---|---|---|\n| `convert_derived_part` | `feature` (the `derived_part`) or `component` (the part's component: its derived part); `check` (default false: with true nothing changes, the answer says what it would make, or the refusal why not) | `check`, `component`, `features` (`uid`, `name` of each new feature, in timeline order), `history` (false: the source's bodies have no history, the part became a plain body), `bodies` (each body of the part and the body that took its place), `rewritten` (the features whose references were rewritten, by name) |\n\n### BUILD: profile assemblies > derived_part\n\nThe first body of a placed part's component (named `Part<n>`). To make\nit, the model:\n\n- **Editing.**\n  - The component can be activated and given features like any other\n    component: a sketch on `F7:part(...)` and a hole, a cut.\n  - Paste New copies the derived part with its own `parameters`. Move to\n    Component, of its bodies and of its occurrence (another parent), keeps\n    it.\n  - Convert to Features (`convert_derived_part`, mitcad#1815) replaces it\n    with its source's own features, every reference to it rewritten\n    ([Convert to Features](#convert-to-features-mitcad1815)).\n  - Results are cached by the source's digest, the row, the parameters'\n    values and the ends; they are not kept in the result store (the\n    source is evaluated again when the design opens).\n  - `parameters` take lengths (a number is millimetres). A length outside\n    the `build` block's limits is a warning of the feature (the commands\n    refuse it).\n\n## Convert to Features\n\nA placed library part (a [`derived_part`](commands-2.md#derived_part), e.g. a BUILD\ntimber member or profile) is made of its source evaluated with its\nconfiguration row and parameters; its section cannot be edited.\n`convert_derived_part` replaces it in its component with the source's own\nfeatures, evaluated with the part's row and values, so that it can be\nedited like any other part, **with the assembly kept as it is**. One undo\nstep, `Convert to Features`.\n\n```json\n{\"cmd\": \"convert_derived_part\", \"component\": \"C3\"}\n{\"cmd\": \"convert_derived_part\", \"feature\": \"F7\", \"check\": true}\n→ {\"check\": false, \"component\": \"C3\", \"history\": true,\n   \"features\": [{\"uid\": \"F21\", \"name\": \"Sketch4\"}, {\"uid\": \"F22\", \"name\": \"Extrude3\"},\n                {\"uid\": \"F23\", \"name\": \"mount:end_a\"}, ...],\n   \"bodies\": {\"F7.b0\": \"F22.b0\"}, \"rewritten\": [\"Joint2\", \"Constraint1\", \"Sketch5\"]}\n```\n",
+    "truncated": false
+  }
+]
