@@ -277,6 +277,7 @@ clear?: true turns the analysis off
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/inspect.environment_map.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/inspect.environment_map.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/inspect.environment_map.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

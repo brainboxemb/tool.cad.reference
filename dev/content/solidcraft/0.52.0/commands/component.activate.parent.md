@@ -107,6 +107,7 @@ no parameters → active: activates the parent of the active component, at the p
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/component.activate.parent.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/component.activate.parent.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/component.activate.parent.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/component.activate.parent.md) | unchanged | unchanged |

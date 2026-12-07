@@ -368,6 +368,7 @@ target: {body: name} | {body: name, face: zero-based model.faces index} | {compo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/appearance.chain.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/appearance.chain.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/appearance.chain.md) | unchanged | unchanged |

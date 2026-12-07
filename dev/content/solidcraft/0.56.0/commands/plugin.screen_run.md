@@ -169,6 +169,7 @@ plugin: id of a live-screen plugin (screen@0.1); action: play | pause | stop →
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/plugin.screen_run.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/plugin.screen_run.md) | added | not compared |
 

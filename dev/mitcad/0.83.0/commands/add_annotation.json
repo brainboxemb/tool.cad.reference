@@ -1,0 +1,402 @@
+[
+  {
+    "brief": false,
+    "command": "add_annotation",
+    "path": "Annotations",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm. Result: name, kind; with preview the annotation it would add, nothing stored. Its reference: model_reference {\"command\": \"add_annotation\"}.",
+      "examples": [
+        {
+          "a": {
+            "datum": "xy"
+          },
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "cmd": "add_annotation",
+          "kind": "note",
+          "text": "Bead blast"
+        },
+        {
+          "a": {
+            "body": "F2.b0",
+            "face": "F2:top"
+          },
+          "b": {
+            "body": "F2.b0",
+            "face": "F2:bottom"
+          },
+          "cmd": "add_annotation",
+          "format": {
+            "decimals": 1
+          },
+          "kind": "offset",
+          "tolerance": {
+            "type": "symmetric",
+            "value": 0.1
+          }
+        }
+      ],
+      "properties": {
+        "a": {
+          "additionalProperties": false,
+          "description": "The first pick: a body (\"F2.b0\") with an optional face, edge or vertex by its name, or a datum (\"F5\", \"xy\"), with the occurrence that places it (\"O1/O4\"; left out in the root)",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "datum": {
+              "type": "string"
+            },
+            "edge": {
+              "type": "string"
+            },
+            "face": {
+              "type": "string"
+            },
+            "occurrence": {
+              "type": "string"
+            },
+            "vertex": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "at": {
+          "description": "A note's, datum's or frame's point as picked, in the pick's own coordinates",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "b": {
+          "additionalProperties": false,
+          "description": "The second pick: a body (\"F2.b0\") with an optional face, edge or vertex by its name, or a datum (\"F5\", \"xy\"), with the occurrence that places it (\"O1/O4\"; left out in the root)",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "datum": {
+              "type": "string"
+            },
+            "edge": {
+              "type": "string"
+            },
+            "face": {
+              "type": "string"
+            },
+            "occurrence": {
+              "type": "string"
+            },
+            "vertex": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "cmd": {
+          "const": "add_annotation"
+        },
+        "color": {
+          "description": "#rrggbb, or auto (the automatic colour)",
+          "type": "string"
+        },
+        "format": {
+          "additionalProperties": false,
+          "description": "A dimension's format",
+          "properties": {
+            "after": {
+              "description": "Own text after the value (THRU)",
+              "type": "string"
+            },
+            "before": {
+              "description": "Own text before the value (4 x)",
+              "type": "string"
+            },
+            "decimals": {
+              "description": "Decimals shown; left out: up to three without trailing zeros",
+              "maximum": 6,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "prefix": {
+              "description": "In place of the kind's (Ø, R); \"\" for none",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "replace": {
+              "description": "A text in place of the value and its tolerance",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "frame": {
+          "additionalProperties": false,
+          "description": "A feature control frame's geometric tolerance (ISO 1101)",
+          "properties": {
+            "characteristic": {
+              "enum": [
+                "straightness",
+                "flatness",
+                "circularity",
+                "cylindricity",
+                "line_profile",
+                "surface_profile",
+                "parallelism",
+                "perpendicularity",
+                "angularity",
+                "position",
+                "concentricity",
+                "symmetry",
+                "circular_runout",
+                "total_runout"
+              ],
+              "type": "string"
+            },
+            "datums": {
+              "description": "The datums' letters, in order of precedence",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 3,
+              "type": "array"
+            },
+            "diameter": {
+              "default": false,
+              "description": "A cylindrical zone (Ø)",
+              "type": "boolean"
+            },
+            "modifier": {
+              "description": "A material condition (ISO 2692)",
+              "enum": [
+                "M",
+                "L"
+              ],
+              "type": "string"
+            },
+            "value": {
+              "description": "The zone's width, mm",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "characteristic",
+            "value"
+          ],
+          "type": "object"
+        },
+        "group": {
+          "description": "A group's name (Manufacturing)",
+          "type": "string"
+        },
+        "kind": {
+          "description": "What it is; left out: what the picks give first, note when a text is given",
+          "enum": [
+            "distance",
+            "angle",
+            "offset",
+            "axis_distance",
+            "center_distance",
+            "radius",
+            "diameter",
+            "note",
+            "datum",
+            "frame",
+            "hole_callout",
+            "material",
+            "process_note"
+          ],
+          "type": "string"
+        },
+        "letter": {
+          "description": "A datum label's letter; default the next free one",
+          "type": "string"
+        },
+        "line_offset": {
+          "description": "A length's dimension line from its ends, mm, signed; an angle's arc radius; left out: placed automatically",
+          "type": "number"
+        },
+        "name": {
+          "description": "Its name; default the next free <Kind><n>",
+          "type": "string"
+        },
+        "on": {
+          "description": "A frame: the dimension (its name) it stands under instead of a leader",
+          "type": "string"
+        },
+        "plane": {
+          "additionalProperties": false,
+          "description": "The plane it lies in: {\"normal\": [x, y, z]} (with \"x\", the direction a note's or a diameter's text runs along), directions in the first pick's own coordinates; or {\"pick\": <pick>}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks",
+          "properties": {
+            "normal": {
+              "description": "A direction its plane is square to",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "pick": {
+              "additionalProperties": false,
+              "description": "A planar face or a datum plane: a body (\"F2.b0\") with an optional face, edge or vertex by its name, or a datum (\"F5\", \"xy\"), with the occurrence that places it (\"O1/O4\"; left out in the root)",
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "datum": {
+                  "type": "string"
+                },
+                "edge": {
+                  "type": "string"
+                },
+                "face": {
+                  "type": "string"
+                },
+                "occurrence": {
+                  "type": "string"
+                },
+                "vertex": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "x": {
+              "description": "The direction its text runs along",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "preview": {
+          "default": false,
+          "description": "Only what it would add, nothing stored",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "A note's text, lines split at \\n",
+          "type": "string"
+        },
+        "text_offset": {
+          "description": "[along, across], mm in its plane: the text from its default place (a note's from its arrow's point)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "tolerance": {
+          "additionalProperties": false,
+          "description": "A dimension's tolerance, mm for lengths and degrees for angles: {\"type\": \"symmetric\", \"value\"}, {\"type\": \"deviations\" or \"limits\", \"upper\", \"lower\"}, or {\"type\": \"fit\", \"code\" (ISO 286, H7, g6), \"deviations\"}",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "deviations": {
+              "default": false,
+              "type": "boolean"
+            },
+            "lower": {
+              "type": "number"
+            },
+            "type": {
+              "enum": [
+                "symmetric",
+                "deviations",
+                "limits",
+                "fit"
+              ],
+              "type": "string"
+            },
+            "upper": {
+              "type": "number"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "view": {
+          "additionalProperties": false,
+          "description": "The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)",
+          "properties": {
+            "direction": {
+              "description": "The way the view looks, from the eye",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "pixel": {
+              "type": "number"
+            },
+            "up": {
+              "description": "The view's up",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "direction"
+          ],
+          "type": "object"
+        },
+        "visible": {
+          "default": true,
+          "description": "Shown",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "a"
+      ],
+      "title": "add_annotation",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Annotations",
+    "sections": [],
+    "text": "Annotations\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_annotation` | `a`, `b`, `kind` (as `add_measurement` chooses it when left out; `note` when a `text` is given), `name`, `color`, `group`, `visible`, the fields above, `view`, and `preview` | `name`, `kind`; undo step `Add Distance1`; with `preview`, the annotation it would add (below), nothing stored |\n\n## Annotations\n\nDimensions and leader notes kept in the design (mitcad#702,\n`core/model/src/document/annotations.rs`, `api/annotations.rs`,\n`iso286.rs`), grown from the [measurement objects](#measurement-objects):\nevery measurement object is an annotation and the measurement commands are\nshort forms of these. ISO 129 style and millimetres. An annotation is a\ndimension (`kind` one of the measurement kinds) or a leader note (`kind`\n`note`); it has the measurement's `name`, `color`, `visible` and picks, and:\n\n- **A view's suggestion.** `add_annotation`'s `view` is `{\"direction\"`\n  (the way the view looks, from the eye), `\"up\"`, `\"pixel\"` (mm a pixel\n  near the picks; still taken, no longer used since mitcad#902)`}`: what\n  it leaves out is placed as it was seen — a\n  note's plane square to the view (its text along the view's right); a\n  length's plane a plane of its part (mitcad#894): of the planar faces at\n  its picks that hold it (a face picked and the faces it meets, the faces\n  of an edge or a vertex) and the coordinate planes turned to hold it, the\n  one most facing the view (seen along the length, closer than 1e-6, the\n  one most square to the view's up), its normal towards the eye; both kept\n  in the first pick's own coordinates; a length's dimension line outside\n  its bodies' extent as when left out (the view's upper side when both\n  sides are as clear; without a body 2.5 text heights off on the view's\n  upper side), stacked outside the parallel lines there — and kept as\n  `plane` and `line_offset`. The other places are left to the defaults,\n  in text heights, which follow the design's text height (mitcad#902: none\n  in the view's pixels frozen when an annotation is added).\n\n- **A preview** (mitcad#1097). `add_annotation` with `\"preview\": true`\n  checks and places the annotation as it would be added (the same\n  checks, the same refusals, the same view's suggestion) and returns it\n  as the `annotations` query will list it once added — its `name` (the\n  next free one), `kind`, `label`, `drawing` laid out after the\n  annotations there, its texts' height with it among them — with\n  `\"preview\": true`, without storing anything: the document and the\n  undo stack stay as they were (one that would be broken at once is\n  refused with why). The Make tab's Annotate panels draw it,\n  dimmed, before Add, so the preview and the annotation added come from\n  the same code (`core/model-tests/analysis/src/annotation_tests.rs`,\n  `a_preview_is_what_add_annotation_adds_and_changes_nothing`).\n\n### Annotations > Datums and feature control frames\n\n`add_annotation` makes a datum of a `letter` (or `kind: \"datum\"`), a\nframe of a `frame`; `edit_annotation` changes `letter`, `frame` (whole)\nand `on` (`null` for a leader again). A datum still named by its letter\n(`DatumA`) is renamed with a new letter (`DatumD`); frames referring to a\ndatum whose letter changes refer to the new letter (the same step; refused\nwhen a frame would then refer to a letter twice: `Frame1: datum C is\nreferred to twice`); the letters a frame refers to and its `on` are\nstored trimmed. A datum or a frame on a leader stands on a face, an\nedge, an axis or a plane: a vertex or a datum point is refused (`a\ndatum label stands on a face, an edge, an axis or a plane, not on a\npoint`). Common datums (`A-B`, one datum from two features) are not\nsupported yet: a frame's datum is one label's letter. A datum, a frame\nand a note keep their kind (`a frame stays a frame, a dimension a\ndimension`); a letter in use is refused (`datum A exists`). Files keep\nthem as `annotations`; a file with one letter on two labels is refused\non load as an edit would refuse it (`annotations[1]: datum A is\nlettered on DatumA and on DatumB`, mitcad#713). A frame under a\ndimension whose pick is a vertex, a datum point or a whole body goes\nonto a leader with another pick in the same edit (`\"on\": null, \"a\": …,\n\"at\": …`): the check takes the new pick.\n\n`{\"query\": \"next_datum_letter\"}` gives the letter a new datum label\ntakes when none is given (`{\"letter\": \"C\"}`), for an application to\noffer: neither a label's nor one a frame refers to; `every datum letter\nis in use` when none is left (and so for `add_annotation` without a\nletter).\n\n## Annotations' look: text height, Auto colour and placement\n\n**Auto colour.** A new annotation's `color` is `auto` when none is given\n(`add_annotation`, `add_measurement`): no colour of its own, the neutral\nannotation colour the application draws it in, which follows the view's\nbackground tone (near-black on a light background, light grey on a dark\none). `color` takes `auto` in any case as it takes `#rrggbb`. The six\ncolours new annotations took in turn before (`#d9480f`, `#1971c2`,\n`#2f9e44`, `#c2255c`, `#7048e8`, `#e67700`) were the program's, not the\nuser's: an annotation stored in a design file with one of them is read as\n`auto` (and saved so). A colour given in a command, or any other stored\none, stays the annotation's own.\n\n## Hole callouts and the reference look\n\n**Hole callouts.** An annotation of the `kind` `hole_callout` points at a\nhole: its `a` is a body's round face or edge (a hole's wall, its\ncounterbore's or countersink's face, or a rim between them), with `at`,\nwhere the hole was clicked. It is a leader as a note is (no value, format,\ntolerance or text of its own; `name` `HoleCallout1`, …), stored and\nlisted as the other annotations, edited and deleted by the same commands.\n`add_annotation` needs `kind: \"hole_callout\"`; it is refused for a pick\nthat is no face or edge (`a hole callout points at a hole: its round face\nor edge`) and for a face that gives no hole or circle. Its `label` is\n`{\"text\": \"4x Ø6.6 THRU / ⌴ Ø11 ↧ 6.8\", \"lines\": [\"4x Ø6.6 THRU\", \"⌴ Ø11 ↧\n6.8\"]}`, worked out whenever the annotations are asked for, so it follows\nthe hole's size, depth and thread:\n\n- A hole of a hole feature (its face named `F5:hole2.wall`,\n  `F5:hole2.cbore_wall`, … or named after one): the exported drawing's\n  callout engine (`mitcad_model_drawing::compose::hole_callout`, there in\n  words, here in ISO 129-1's symbols) — the count of the feature's holes\n  (`4x`, none for one), the thread of a tapped hole (`M6x1 - 6H`, `LH` for\n  a left-handed one, a custom thread's size and starts, `10x1.5 2\n  STARTS`) or `Ø` and the drill's diameter (a tapped hole's bore, its\n  thread's minor diameter), then `THRU` or `↧` and the depth (a hole to an\n  object: its wall's length); a thread along part of the wall has its\n  depth on the first line and the drill's size and depth on the second;\n  then the counterbore (`⌴ Ø11 ↧ 6.8`; a counterdrill's too) or the\n  countersink (`⌵ Ø12 × 90°`). Lengths in the document's unit as the\n  drawings write them (two decimals in millimetres at most).\n\n- A round face of a thread feature: its thread (`M10x1.5 - 6g`) and `↧`\n  its length when it has one.\n\n- A face of a shaft spline (or an edge between it and another face):\n  its designation, `EXT 24z x 2.5m x 30P x f ISO 4156` ([Shaft\n  splines](commands.md#shaft-splines), mitcad#2646).\n\n- Any other round face or edge: its diameter (`Ø20`).\n\n## Material and process notes\n\nAn annotation of the `kind` `material` (a **material note**, `name`\n`Material1`, …) or `process_note` (a **process note**, `ProcessNote1`,\n…) points at a body: its `a` is a body with an optional face, edge or\nvertex (with `at` where it was clicked, as a note's). It is a leader as a\nnote is (no value, format, tolerance or text of its own), stored and\nlisted as the other annotations, edited and deleted by the same commands;\nno feature control frame stands under it. `add_annotation` needs its\n`kind`; a pick that is no body's (a datum) is refused (`a material note\npoints at a body`, `a process note points at a body`), and so is a `text`\n(`a material has no text of its own`).\n",
+    "truncated": false
+  }
+]

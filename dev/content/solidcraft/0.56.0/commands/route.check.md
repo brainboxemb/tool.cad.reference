@@ -1201,6 +1201,7 @@ anchors: [{occurrence: id|name or occurrence path, point: [x,y,z] world point on
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/route.check.md) | metadata changed | input: modified, output: modified |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

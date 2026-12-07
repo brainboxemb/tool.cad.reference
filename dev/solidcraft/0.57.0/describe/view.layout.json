@@ -1,0 +1,72 @@
+[
+  {
+    "id": "view.layout",
+    "input": {
+      "$defs": {
+        "LayoutMode": {
+          "description": "How the workspace is drawn.",
+          "enum": [
+            "floating",
+            "compact"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`view.layout`: the workspace layout, floating or compact. A display preference the app keeps;\nthe design, the camera and the active tool are not changed, and it never opens a dialog.",
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/LayoutMode",
+          "description": "`floating` or `compact`."
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "LayoutParams",
+      "type": "object"
+    },
+    "label": "Workspace layout",
+    "output": {
+      "$defs": {
+        "LayoutMode": {
+          "description": "How the workspace is drawn.",
+          "enum": [
+            "floating",
+            "compact"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `view.layout` returns: the layout asked for.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/LayoutMode"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "LayoutResult",
+      "type": "object"
+    },
+    "params": "mode: floating|compact \u2192 validated workspace layout; display only, never opens a dialog",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

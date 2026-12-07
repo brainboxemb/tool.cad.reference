@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds bodies as parts of a cut sheet, each count times. Result: parts (their ids), warnings. Its reference: model_reference {\"command\": \"add_cut_sheet_parts\"}.",
+  "examples": [
+    {
+      "bodies": [
+        "Side"
+      ],
+      "cmd": "add_cut_sheet_parts",
+      "count": 2,
+      "drawing": "D1"
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "Where the first one's middle goes; a free place when left out: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "bodies": {
+      "description": "The bodies: each a body's uid or name, or {\"body\", \"occurrence\", \"count\"} with the occurrence path that places it and how many of it (the command's count when left out)",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      },
+      "type": "array"
+    },
+    "cmd": {
+      "const": "add_cut_sheet_parts"
+    },
+    "count": {
+      "description": "How many of each",
+      "maximum": 1000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "drawing": {
+      "description": "The cut sheet: its id (D1) or name",
+      "type": "string"
+    },
+    "face": {
+      "description": "The planar face they are seen along, by its topological name (one body only); the largest when left out",
+      "type": "string"
+    },
+    "flat": {
+      "default": false,
+      "description": "Each body's Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face's outline; a sheet-metal body only, and no face",
+      "type": "boolean"
+    },
+    "marks": {
+      "description": "Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Engraved or scored",
+            "enum": [
+              "engrave",
+              "score"
+            ],
+            "type": "string"
+          },
+          "sketch": {
+            "description": "A sketch by its uid (F9)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sketch",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "bodies"
+  ],
+  "title": "add_cut_sheet_parts",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

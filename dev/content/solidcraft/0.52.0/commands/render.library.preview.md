@@ -160,6 +160,7 @@ id: SURF-*. Returns bounded hash-verified original base-color PNG bytes and sour
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/render.library.preview.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.library.preview.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.library.preview.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.library.preview.md) | unchanged | unchanged |

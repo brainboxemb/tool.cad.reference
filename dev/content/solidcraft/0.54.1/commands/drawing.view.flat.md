@@ -383,6 +383,7 @@ sheet: id or name; body?: a sheet-metal body's name (default the last one made);
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.view.flat.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.view.flat.md) | metadata changed | input: modified |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.view.flat.md) | unchanged | unchanged |

@@ -83,6 +83,7 @@ position: [x,y,z] (numbers, or length expressions the hole follows) on a face of
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/solid.hole.md) | metadata changed | unchanged |
 | 0.56.0 (current) | metadata changed | unchanged |
 | [0.54.1](../../0.54.1/commands/solid.hole.md) | metadata changed | unchanged |
 | [0.53.0](../../0.53.0/commands/solid.hole.md) | unchanged | unchanged |

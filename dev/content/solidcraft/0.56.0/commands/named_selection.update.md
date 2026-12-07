@@ -142,6 +142,7 @@ selection: name; items?: [as select.set takes them] (default: the current select
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/named_selection.update.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -780,6 +780,7 @@ face: [x,y,z] on a planar support face (world mm); body?, index?, path?: exact f
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/frame.plate.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/frame.plate.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/frame.plate.md) | unchanged | unchanged |

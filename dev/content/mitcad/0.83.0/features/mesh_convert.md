@@ -1,0 +1,230 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "features",
+  "referenceKind": "command",
+  "referenceVersion": "0.83.0",
+  "title": "mesh_convert",
+  "type": "reference",
+  "url": "/mitcad/0.83.0/features/mesh_convert.html"
+}
+
+Features · headless MCP
+
+[Native JSON](../../../../mitcad/0.83.0/features/mesh_convert.json)
+
+Convert Mesh
+
+## Native reference text
+
+## Convert Mesh
+
+A `mesh_convert` feature (mitcad#462; `features/mesh_convert.rs`, the
+conversion adapted from SolidCraft in
+`third_party/solidcraft/mesh_convert.rs`; the application's Convert Mesh
+panel, and Insert Mesh's Convert to solid, mitcad#1082; its [Faceted
+solid](#faceted-solid-mitcad1082) mode below takes any closed mesh)
+rebuilds a mesh body of one profile extruded straight (a constant-section part from an STL or OBJ
+file) as a solid of planar and cylindrical faces, with `add_feature` and
+`edit_feature`, ordinary parameters, preview, Undo and persistence.
+
+```json
+{"type": "mesh_convert", "body": "F3.b0", "tolerance": 0.05}
+```
+
+`body` is a mesh body ([Mesh bodies in surface
+operations](commands.md#mesh-bodies-in-surface-operations)); `tolerance` (mm,
+0.000001 to 1; slot `tolerance`) is how far the rebuilt faces may lie
+from the triangles. The body keeps its uid, name and appearance; the mesh
+it was stays as the features before this one left it (suppressed or
+deleted, the mesh body is back). Default name `ConvertMesh<n>`.
+
+- The mesh: its vertices within a ten-millionth of its size (at most a
+  hundredth of the tolerance) are one; it must be closed and consistently
+  oriented (two triangles at every edge), enclose a volume, and have at
+  most 50000 triangles.
+- The direction: the triangles' normals, those covering most area first
+  (at most 16 are tried). Along a direction the triangles at the lowest and
+  the highest level are the caps; every other triangle must stand upright,
+  the two caps' boundaries projected across the direction must be the same
+  loops (at most 50, 8192 corners), and every vertex between the caps must
+  lie on them. So a twisted, tapered or stepped mesh is no prism.
+- The section: a loop of 12 or more corners on one circle, each chord at
+  most 30 degrees and within the tolerance of its arc, is that circle (a
+  cylindrical face); other loops are polygons without their corners in a
+  line (planar faces). A fitted circle may not reach across another loop,
+  and the section's volume must agree with the mesh's within the tolerance
+  times the boundary's length and the height.
+- The solid is the kernel's extrusion of the section, so its faces are
+  named as an extrusion's after the feature: `<feature>:side(<segment>)`,
+  `start(<region>)` at the low cap and `end(<region>)` at the high one. The
+  section's edges are curves `c1`, `c2`, … loop by loop: an outer loop
+  counter-clockwise from its lowest corner (smallest x, then y, in a frame
+  whose x axis is the model axis least along the direction), its holes
+  clockwise, a circle one curve (`F4:side(c1[c4,c2])`, `F4:side(c5)`).
+- Refused, with nothing converted: a body that is no mesh body (`body
+  F2.b0 (from Extrude1) is not a mesh body; …`), a tolerance out of range
+  (also when adding or editing the feature), an open or inside-out mesh, a
+  mesh over the budgets, and a mesh that is no prism (`the mesh is not a
+  supported constant-section prism (one profile extruded straight); no
+  geometry was converted`).
+
+The `.solidcraft` import maps the file's mesh conversions onto it
+([.solidcraft import](commands.md#solidcraft-import)). Tests:
+`core/model/src/features/mesh_convert/tests.rs` (`core.model`: the
+conversion on meshes built there, the feature on the mock kernel),
+`cli.mesh_convert` and `cli.mesh_convert_reopen`
+(`tools/cli/tests/mesh_convert.json`: an STL file's plate through the OCCT
+kernel), the `.solidcraft` test design `mesh-convert`
+(`cli.import_solidcraft`) and `solidcraft::tests` (`core.import`).
+
+### Faceted solid
+
+With `"mode": "faceted"` the feature takes any closed mesh (a printed
+part's STL file, not only a straight-extruded profile) and makes a **new
+solid body** of planar faces (`features/mesh_convert/faceted.rs`):
+
+```json
+{"type": "mesh_convert", "body": "F3.b0", "mode": "faceted", "tolerance": 0.01, "angle": "0.5 deg"}
+```
+
+- `mode`: `analytic` (the default, written only when `faceted`: designs
+  saved before keep their meaning) or `faceted`. `tolerance` (mm, 0.000001
+  to 1; slot `tolerance`) is then the weld tolerance; `angle` (radians,
+  more than 0 and at most 30 degrees; slot `angle`, 0.5 degrees when left
+  out) is Faceted solid's only: an analytic definition with one is
+  refused. The application's panel starts with 0.01 mm and 0.5 degrees.
+- **Weld:** vertices within `tolerance` of a vertex kept before them are
+  that vertex (the nearest; the first stays where it is); vertices at the
+  same point always weld alike. Triangles that welding made degenerate
+  are left out. Where that would leave an edge on other than two
+  triangles in a mesh whose every edge is on two as it is (close corners
+  that no edge joins, as a fine tessellation has them), the mesh keeps its
+  topology instead (mitcad#3339): only edges no longer than `tolerance`
+  collapse, shortest first, each while its two corners have no neighbour
+  in common but the third corners of the two triangles on it (so every
+  edge stays on two triangles), no triangle turns over, and every vertex
+  stays within `tolerance` of the one it welded into. `tolerance` is then
+  the most a vertex moves. A mesh that is open or not manifold before
+  welding keeps the nearest-vertex weld and its counts below.
+- **Duplicates** (mitcad#3085): of triangles on the same three welded
+  vertices one stays, either way round (a triangle written twice). Where
+  such a triangle that the file has both ways round makes an edge of
+  more than two triangles, it is a wall of no thickness (two bodies that
+  touch written to one file, or a thin fin that the weld pressed flat)
+  and is left out, with every such triangle joined to it across an edge
+  it left open: two touching boxes become one solid.
+- **Closed and manifold:** every edge must then be on exactly two
+  triangles. Otherwise the feature fails saying which, with the counts:
+  `the mesh is open (it has holes) after welding within 0.01 mm: edges of
+  one triangle only: 3; Faceted solid needs a closed mesh in which every
+  edge is on two triangles`, `the mesh is not manifold after welding
+  within 0.1 mm: edges of more than two triangles: 1 (parts of the
+  surface meet at an edge, or lie closer than the weld distance; a
+  smaller weld distance keeps such parts apart); …`, or both in one.
+- **Orientation:** the triangles are turned to agree with their neighbours
+  across every edge, each connected shell outwards; a mesh that cannot be
+  oriented (a one-sided surface) and a shell that encloses no volume are
+  refused. Shells apart become one solid each in the one body.
+- **Cavities** (mitcad#3085): a shell inside another (a hollow part) is a
+  cavity of the innermost shell around it, turned to face into the
+  cavity whichever way the file had it; a shell inside a cavity is a
+  solid again. The boundary lists them in `cavities`, and the kernel
+  builds the outer shell and its cavities as one solid. Shells that cross
+  each other (a corner of one inside the other, the rest outside) are
+  refused: `shells of the mesh cross each other …`.
+- **Slivers** (mitcad#3085): a triangle whose corner lies within
+  `tolerance` of its longest edge (no area within the tolerance, as a
+  coarse weld or a file's filled T-junction leaves them) is left out and
+  its neighbour across that edge split at the corner, unless that would
+  make an edge of more than two triangles, turn a triangle over or make
+  another sliver (mitcad#3476: four corners near one line make a sliver
+  either way round, and splitting them back and forth used up the step on
+  one pair). The surface moves by at most the sliver's width.
+- **Faces:** neighbouring triangles merge into one planar face while their
+  normals lie within `angle` of the first one's (the largest triangle
+  first) and their corners within `tolerance` of its plane. The face's
+  plane lies midway between its corners along that normal or the
+  triangles' mean normal, whichever they spread less along, so that every
+  corner lies within `tolerance` of it (mitcad#3476; the mean normal
+  through the first triangle's corner left corners of large faces several
+  times the tolerance off their plane). A face's
+  loops follow its triangles' edges, the outer loop first; a run of edges
+  between the same two faces whose inner corners lie within `tolerance`
+  of a straight line is one edge, unless that edge would cross or touch
+  another edge of either face in its plane, join the same two corners as
+  another edge of the face, or leave a loop of fewer than three edges; it
+  is then the run's mesh edges again (mitcad#3476: such edges made faces'
+  boundaries cross themselves, and a sliver alone as a face became two
+  edges on one line, which the geometry kernel found crossing itself). An
+  invalid solid's refusal gives the agents the kernel's findings by face
+  (`<feature>:import(<n>)` is face `n`) and those faces' measures.
+- **Limit:** at most 500000 triangles (`MAX_TRIANGLES`): `the mesh has
+  812345 triangles; Faceted solid takes at most 500000`.
+- **The body:** the faces go to `Kernel::boundary_body` (the IFC import's
+  builder: one solid per closed shell), adopted under the feature's face
+  names `<feature>:import(<n>)` in the face order; the new body is
+  `<feature>.b0` (`Body<n>`). The feature fails, converting nothing, when
+  a face is left out or a shell is not closed, the kernel finds the solid
+  invalid, or its volume (less its cavities') differs from the mesh's by
+  more than `tolerance` times the mesh's area. An invalid solid is refused
+  with what the kernel's checker found in words
+  (`Kernel::validity_problems`, mitcad#3085), e.g. `the faceted solid is
+  not valid (a face's boundary crosses itself); no geometry was
+  converted`; the analytic mode's `the rebuilt solid is not valid (…)`
+  likewise.
+- **The mesh body** stays as it was. `add_feature` (also at a timeline
+  position) hides it in the same undo step (`document/mesh_convert.rs`),
+  and refuses a faceted conversion that fails with `ConvertMesh1: <the
+  reason>`, so that nothing changes and the mesh body stays shown.
+  Editing, suppressing or deleting the feature later leaves the mesh
+  body's visibility as it is. A Show When condition on the mesh body
+  (`visible_when`, mitcad#809) stays (mitcad#1157), but while a faceted
+  conversion of the body is in the timeline (suppressed or not) it does
+  not show the body, and the body's `warnings` (query `bodies`) say
+  `show when: not followed while ConvertMesh1 replaces this mesh body`;
+  once the feature is deleted, or edited to the analytic mode, the body
+  follows the condition again.
+
+Tests: `core/model/src/features/mesh_convert/faceted_tests.rs`
+(`core.model`: a cube of 12 triangles is 6 faces, a block with a through
+hole one solid of the expected volume, a mesh with one triangle removed
+refused with its 3 open edges, vertices 0.005 mm apart welded at 0.01 mm,
+the feature on the mock kernel with the mesh body hidden and Undo, a mesh
+body's Show When condition kept, not followed while converted and
+followed again after the delete; mitcad#3085: duplicate triangles, a wall
+of no thickness between two cubes, a cube inside another as a cavity and
+an island in it, crossing shells refused, a sliver at a T-junction, the
+open and the non-manifold refusal, the checker's problems in words;
+mitcad#3476: four corners near one line not split back and forth, a
+straight edge that would cross a slot of its face found, a loop left with
+two edges found, a stepped top's
+plane midway between its corners) and
+`cli.mesh_convert_faceted` (`tools/cli/tests/mesh_convert_faceted.json`:
+an STL file's plate and a torus's mesh through the OCCT kernel; a box
+with a box inside it and two boxes in the same place written to one STL
+file each, converted at a weld of 0.1 mm into a hollow solid and a box
+that export to STEP and read back with their volumes).
+`cli.mesh_convert_corpus` (`tools/cli/mesh-convert-corpus-test.py`,
+mitcad#3229) runs six STL files of OCCT's published test data from
+`MITCAD_OCCT_TEST_DATA` (skipped without it) as a reporter did: each
+imported, converted at a weld of 0.1 mm and exported to STEP; each must
+convert and export a closed shell, or be refused by the conversion with a
+message in words (no ids, numbered faces or points; the kernel's first
+note is the agents' detail only), and the test prints one result line
+per file.
+`cli.mesh_weld_closed_reported` (`tools/cli/mesh-weld-closed-reported-test.py`,
+mitcad#3339) runs the five STL files of a report (GitHub #1119, found by
+content id under `MITCAD_MITCAD_REPORTED`, skipped without them), each
+closed and manifold as read, as Insert Mesh with Convert to solid does:
+imported in mm, converted at 0.01 and 0.1 mm and 0.5 degrees (0.001 mm
+too where one is refused) and merged into one undo step. All five must
+convert at the defaults (the two whose nearest-vertex weld opened them,
+and since mitcad#3476 the three the geometry kernel found invalid); a
+conversion must keep the file's volume within twice the weld tolerance
+times its area and its box within twice the tolerance, keep the mesh body
+hidden and come out with one undo; no file may be refused by the weld,
+and any other refusal must be in words. One line per run gives the
+outcome and the stage that refused (weld, orientation, faces, boundary
+build, validity, volume). One of the two, once with one triangle removed
+and once with a closed tent of four triangles on an edge, is refused by
+the weld as open and as not manifold.

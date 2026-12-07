@@ -1,0 +1,152 @@
+[
+  {
+    "id": "sketch.drag_end",
+    "input": {
+      "$defs": {
+        "DragConstraint": {
+          "description": "The constraint the drag let go on: a `sketch.constraint.*` command and its parameters. It is added when it does not over-constrain the sketch.",
+          "properties": {
+            "command": {
+              "description": "A sketch.constraint.* command id.",
+              "pattern": "^sketch\\.constraint\\.",
+              "type": "string"
+            },
+            "params": {
+              "description": "The command's parameters."
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "type": "object"
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "End a drag made of `sketch.drag` frames with `live: true`: add the constraint it let go on\n(not kept if it over-constrains the sketch), then evaluate the whole model once. Returns the\nconstraint's result and the sketch's solved state and degrees of freedom. It reads only the\ndesign, not the evaluated model.",
+      "properties": {
+        "constraint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DragConstraint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The constraint to add, `{command, params}`. Default: none."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch. Default: the one being edited."
+        }
+      },
+      "title": "DragEndParams",
+      "type": "object"
+    },
+    "label": "End Sketch Drag",
+    "output": {
+      "$defs": {
+        "SketchSolve": {
+          "description": "The sketch's solve after an edit.",
+          "properties": {
+            "dof": {
+              "description": "The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "planar_dof": {
+              "description": "For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "solved": {
+              "description": "Whether the constraints solved, keeping the sketch's orientation.",
+              "type": "boolean"
+            },
+            "wires_solved": {
+              "description": "For a sketch with drawn 3D curves: whether its 3D constraints hold.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "solved",
+            "dof"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.drag_end` returns.",
+      "properties": {
+        "constraint": {
+          "description": "What the constraint command returned; `{\"error\": message}` when it could not be added (it\nis not kept); null when no constraint was given."
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchSolve"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch's solve; null when it was not solved again."
+        }
+      },
+      "required": [
+        "constraint",
+        "sketch"
+      ],
+      "title": "DragEndResult",
+      "type": "object"
+    },
+    "params": "constraint?: {command: a sketch.constraint.* id, params}: ends a drag made of `sketch.drag` `live: true` frames: adds the constraint it let go on (not kept if it over-constrains the sketch), then evaluates the whole model once; returns the constraint's result and the sketch's solved state and degrees of freedom",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

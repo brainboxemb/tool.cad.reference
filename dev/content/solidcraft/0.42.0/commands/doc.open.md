@@ -1066,6 +1066,7 @@ path: .sc design (or a .solidcraft design from an earlier release), .dxf/.svg dr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/doc.open.md) | metadata changed | input: modified, output: modified |
 | [0.56.0](../../0.56.0/commands/doc.open.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/doc.open.md) | metadata changed | input: modified, output: modified |
 | [0.53.0](../../0.53.0/commands/doc.open.md) | metadata changed | input: modified, output: modified |

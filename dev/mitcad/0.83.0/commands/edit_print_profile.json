@@ -1,0 +1,122 @@
+[
+  {
+    "brief": false,
+    "command": "edit_print_profile",
+    "path": "Print profiles",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes the given fields of the design's profile (or, with library, that library's item). Result: {} (with library: version, path). Its reference: model_reference {\"command\": \"edit_print_profile\"}.",
+      "examples": [
+        {
+          "cmd": "edit_print_profile",
+          "id": "process1",
+          "values": {
+            "layer_height": 0.16
+          }
+        }
+      ],
+      "properties": {
+        "based_on": {
+          "description": "create_print_profile only: the profile whose fields it starts from: a design profile's id, or a library's item {\"library\": \"base\" | \"user\" | \"project\", \"id\"} (Duplicate)",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "library": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "library",
+                "id"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "choose": {
+          "description": "create_print_profile in the design: the design (the root) chooses it in the same undo step",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "edit_print_profile"
+        },
+        "id": {
+          "description": "create: its id (from its name, else printer<n> or process<n>, when left out); edit: the profile changed (needed: the API refuses an edit without it)",
+          "type": "string"
+        },
+        "kind": {
+          "description": "create_print_profile: what it sets (when not based on one); with library: which of the library's two items of the id",
+          "enum": [
+            "printer",
+            "process"
+          ],
+          "type": "string"
+        },
+        "library": {
+          "description": "user or project: the command works on that library's item instead of the design's profile",
+          "enum": [
+            "user",
+            "project"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name (Printer <n> or Process <n> when left out on create)",
+          "type": "string"
+        },
+        "origin": {
+          "description": "The library item it was copied from, {library, id, version, declined} (null: none)",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "The project's folder, when the design is in one (the project library's place)",
+          "type": "string"
+        },
+        "slicer": {
+          "description": "A slicer's own keys by slicer id ({\"<slicer>\": {\"<key>\": value}}); a key's null removes it",
+          "type": "object"
+        },
+        "values": {
+          "description": "Print Printer or Print Process values by key in the key map's JSON form (layer_height; model_reference {\"query\": \"print_keys\"}); in edit_print_profile a key's null removes it",
+          "type": "object"
+        },
+        "version": {
+          "description": "The library version it was copied at (null: none)",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "edit_print_profile",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "id is needed; based_on and choose are create_print_profile's.",
+        "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Print profiles",
+    "sections": [],
+    "text": "Print profiles\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_print_profile` | `id`, and what changes: `name`, `values` (a key's `null` removes it), `slicer` (a key's `null` removes it), `version`, `origin`; with `library` see *Items where they live* ([Print profiles](#print-profiles)) | undo step `Edit Printer Bench printer` (`Edit Process ...`) unless nothing changes; the kind and id cannot change |\n\nPrint profiles\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_material`, `edit_print_profile` with `library` | `library`, `project`, `id` (the library's), the fields that change (a profile's `kind` when the library has a printer and a process of the id) | `version` (the library's new one; the old one when nothing changed), `path`; one undo step for the file and the design's copies |\n\n## Print profiles\n\n- **Edited in its library.** `edit_material` and `edit_print_profile`\n  with `library` read that library's item, apply the change key by key\n  on top of its newest version (so an older copy never overwrites newer\n  keys) and write it as the next version. The design's copies of it take\n  the same change; a copy that had the library's version is then at the\n  new one, an older copy stays older. The file and the copies are one\n  undo step (`Edit Material Acme PETG`, `Edit Process Draft`): undo and\n  redo write the file back too, unless another design saved it since\n  (then it stays as it is). An edit to the values the library's newest\n  version has already (another design made them, this one kept its own)\n  writes no file and keeps the version; the design's copies that differ\n  still take it, as an undo step of its own (mitcad#758). `version` and\n  `origin` are the library's own and refused.\n\n**An installed slicer's presets** (mitcad#830,\n`print_files/installed.rs`, `document/slicer_presets.rs`). The user\npresets of the Bambu-family slicers installed (Bambu Studio, OrcaSlicer,\nQIDI Studio), read straight from their data folders, never changed:\n`%APPDATA%\\<key>` on Windows, `~/Library/Application Support/<key>` on\nmacOS, `$XDG_CONFIG_HOME/<key>` (else `~/.config/<key>`) on Linux and a\nFlatpak's `~/.var/app/<id>/config/<key>`, `<key>` `BambuStudio`,\n`OrcaSlicer` or `QIDIStudio`; a slicer is installed when its folder has\n`user/`, or `system/` and an app config (below) whose `models` enables a\nprinter (mitcad#871). Its presets are\n`user/<account>/{machine,process,filament}/*.json`\n(`default` without an account). After them come the slicer's own\npresets the user enabled there (mitcad#871, `system`), read from\n`system/<vendor>/{machine,process,filament}/` as the slicer's app config\n`<key>.conf` says: the printers whose model and nozzle are in its\n`models` (`{vendor, model, nozzle_diameter}`), the processes for one of\nthem (`compatible_printers`), and the filaments named in its `filaments`\n(with a printer model's `default_materials` when none listed suits one\nof its printers) that suit one of them, each kind by name in any case;\nonly presets meant to be chosen\n(`instantiation` not `false`), never the bases, and none without an app\nconfig. A preset's `inherits` is filled in from\nthe user's own presets of its account and the slicer's `system/` presets\n(those of its vendor folder first), up the chain, the nearer value\nwinning; a base that is missing stays\nnamed and the report says so (as for a preset file). The templates a\npreset includes (`include`, mitcad#2008: a two-extruder printer's\nmachine G-code, a filament's values per nozzle variant) are filled in\ntoo, found by name as the bases are, each preset of the chain with its\ntemplates under its own values and over its base's, a later template's\nover an earlier one's, a template's own templates and base under its\nvalues; templates not found are reported as left out (\"the values …\ntakes from its templates …\"), never as a complete import, and templates\nthat include each other in a loop or nest deeper than 8 are the import's\nerror. Every key comes\nthrough the chain, the filament's colour and temperatures as much as\nthe rest (mitcad#1053). A ticked preset\nwhose kind and name the target has (`same`) either overrides that item\n(`same_name: override`: into a library its next version, as\n`edit_print_profile` / `edit_material` with `library`; into the design\nthe design's item of that name; a filament's appearance with it) or comes in as a copy under the next\nfree name (`copy`, the default: `Fine 2`, `Fine 3`, ...); two of one name\nin one import make the second a copy. New items get ids no library has\nfor their kind, version 1. Into the design the whole import is one undo\nstep `Import Presets of Bambu Studio`, the overrides with it; it chooses\nnothing.\n",
+    "truncated": false
+  }
+]

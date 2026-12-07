@@ -613,6 +613,7 @@ no parameters → {items}; persistent viewport effects, oldest slot first, with 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/view.status_items.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/view.status_items.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/view.status_items.md) | unchanged | unchanged |

@@ -703,6 +703,7 @@ view: a view of the part, or its flat pattern view; feature: the feature whose h
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.hardware_callout.add.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

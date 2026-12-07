@@ -97,6 +97,7 @@ no parameters → in the app window: go back from the linked design edited in pl
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/component.finish_edit.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/component.finish_edit.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/component.finish_edit.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/component.finish_edit.md) | unchanged | unchanged |

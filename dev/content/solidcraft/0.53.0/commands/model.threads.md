@@ -295,6 +295,7 @@ Native parameter summary:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/model.threads.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/model.threads.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/model.threads.md) | unchanged | output: modified |
 | 0.53.0 (current) | unchanged | unchanged |

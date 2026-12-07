@@ -349,6 +349,7 @@ Native parameter summary:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/plastic.rules.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/plastic.rules.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/plastic.rules.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/plastic.rules.md) | unchanged | unchanged |

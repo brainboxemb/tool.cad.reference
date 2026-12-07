@@ -85,6 +85,7 @@ no parameters → home orientation framing the active canvas (with a drawing ope
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/view.home.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.home.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/view.home.md) | unchanged | unchanged |

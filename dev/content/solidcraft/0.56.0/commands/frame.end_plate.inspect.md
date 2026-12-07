@@ -312,6 +312,7 @@ feature: id|name of an Endplate Connector → mark, variant (the profile and cut
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/frame.end_plate.inspect.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -119,6 +119,7 @@ visible: bool → {visible}; per-document Inspector visibility; never edits the 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/view.render_inspector.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.render_inspector.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/view.render_inspector.md) | unchanged | unchanged |

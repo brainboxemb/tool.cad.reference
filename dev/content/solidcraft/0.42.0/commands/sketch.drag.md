@@ -343,6 +343,7 @@ entity: point or curve, from: [x,y] where it was grabbed, to: [x,y], live?: bool
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.drag.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.drag.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.drag.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.drag.md) | unchanged | unchanged |

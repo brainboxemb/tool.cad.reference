@@ -467,6 +467,7 @@ refs: [{edge: [x,y,z], body?} | {face: [x,y,z], body?} (its edge loops) | {body:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.project.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.project.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.project.md) | metadata changed | unchanged |

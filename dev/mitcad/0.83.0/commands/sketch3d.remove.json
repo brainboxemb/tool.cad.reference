@@ -1,0 +1,60 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.remove",
+    "path": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Removes relations, dimensions, curves and points. Its reference: model_reference {\"command\": \"sketch3d.remove\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.remove",
+          "items": [
+            "c3"
+          ],
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch3d.remove"
+        },
+        "dependents": {
+          "default": false,
+          "description": "Also what uses a listed point",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "p<n>, c<n>, k<n>",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The 3D sketch (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "items"
+      ],
+      "title": "sketch3d.remove",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "sections": [],
+    "text": "3D sketches: `spatial_sketch` and `sketch3d`\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.remove` | `items` (`p3`, `c4`, `k5`), `dependents` (default false) | relations and dimensions, then curves (with their own relations; their points stay where another curve or relation uses them), then points; a point that a curve or relation not listed uses is refused naming them, unless `dependents`; a relation that only lists a point in a plane (`on_sketch_plane`, `on_plane`, a plane-bound shape's) is no use of it: the point leaves its list and the others stay (mitcad#1834) |\n\n## 3D sketches: `spatial_sketch` and `sketch3d`\n\n**Editing** in the application (mitcad#1526, app/COMMANDS.md \"3D sketch\nediting\") sends these commands as an API client would: a relation or a\ndimension added from the selection (`sketch3d.add_constraint`,\n`sketch3d.add_dimension` without `value`: at what it measures; several\nalignments merged into one step), `sketch3d.set_dimension` and\n`sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a\ndimension or the selection (`dependents` once the user takes them),\n`sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and\n`sketch3d.replace_reference` with a source picked in the view, and\n`sketch3d.drag` with `preview` while a point, a curve (its points by one\noffset) or a tangent handle is dragged, without it on release. Tests:\n`core/model-tests/api/src/sketch3d_tests.rs`\n(`tangent_handles_curves_and_dimensions_are_edited`),\n`core/model/src/spatial_sketch_tests.rs` (`a_dragged_tangent_handle_stays`)\nand CLI `sketch3d_edit` (W2, W3 and W17 through the commands).\n\n### 3D sketches: `spatial_sketch` and `sketch3d` > Plane-bound shapes of 3D sketches\n\nWhat they store, as the planar tools make them, in the shape's plane:\n\n- A text is the planar text in its plane at `z` along its `normal`, its\n  `at` and frame in that plane's coordinates; a framed text's frame is a\n  construction rectangle of the plane whose corner, x corner and y corner\n  it follows. The query lists each text with `id`, `plane` (`XY`, `YZ`,\n  `ZX`) and its `outline` (polylines of local points, laid out with the\n  kernel's fonts), or `outline_error`. `sketch3d.remove` deletes a text by\n  its id (`t5`); its frame stays.\n\n## Copy and paste of 3D sketch geometry\n\nThe `sketch_fragment` query (\"Copy and paste of sketch geometry\") copies a\n3D sketch's points and curves too, and `sketch3d.paste` adds a copy to a\n3D sketch: another 3D sketch's (its z, relations, dimensions and linked\nreferences kept) or a planar sketch's (onto a frame plane at a place). Cut\nis the copy and then `sketch3d.remove` of the same items.\n",
+    "truncated": false
+  }
+]

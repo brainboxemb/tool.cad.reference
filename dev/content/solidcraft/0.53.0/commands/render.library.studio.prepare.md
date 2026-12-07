@@ -818,6 +818,7 @@ id: RIG-*; variant: complete for emitter-only rigs, emitters_only for rigs with 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/render.library.studio.prepare.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.library.studio.prepare.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.library.studio.prepare.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | input: modified |

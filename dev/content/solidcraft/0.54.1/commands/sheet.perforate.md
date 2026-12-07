@@ -921,6 +921,7 @@ diameter, pitch: expr; margin?: expr (clear of edges, cut-outs, bends and the ou
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sheet.perforate.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/sheet.perforate.md) | unchanged | output: modified |
 | 0.54.1 (current) | metadata changed | input: modified |
 | [0.53.0](../../0.53.0/commands/sheet.perforate.md) | unchanged | input: modified |

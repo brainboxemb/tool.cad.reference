@@ -188,6 +188,7 @@ mode: body|face|component → validated UI pick granularity; headless echo only,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/select.filter.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/select.filter.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/select.filter.md) | unchanged | unchanged |

@@ -827,6 +827,7 @@ path; format?: stl|stla|obj|step|3mf|3mf-tagged|glb|usd|3dm|urdf|sdf|json, or pl
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/file.export.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/file.export.md) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/file.export.md) | metadata changed | input: modified, output: modified |
 | [0.53.0](../../0.53.0/commands/file.export.md) | unchanged | unchanged |

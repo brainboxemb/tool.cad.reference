@@ -109,6 +109,7 @@ name: a saved view layout → name; removes it from the app's saved layouts
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/tab.layout.remove.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/tab.layout.remove.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/tab.layout.remove.md) | unchanged | unchanged |

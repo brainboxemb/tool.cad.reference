@@ -317,6 +317,7 @@ view: a saved view's id; sheet: id or name; position_mm?: [x, y] for its centre 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.view.move_to_sheet.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.view.move_to_sheet.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.view.move_to_sheet.md) | unchanged | unchanged |

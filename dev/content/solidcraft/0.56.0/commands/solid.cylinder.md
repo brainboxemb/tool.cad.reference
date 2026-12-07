@@ -694,6 +694,7 @@ radius | diameter, height: expr; base?: [x,y,z] (centre of the bottom: numbers i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/solid.cylinder.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/solid.cylinder.md) | metadata changed | input: modified |
 | [0.53.0](../../0.53.0/commands/solid.cylinder.md) | unchanged | input: modified |

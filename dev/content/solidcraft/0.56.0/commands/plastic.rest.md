@@ -660,6 +660,7 @@ position: [x,y,z] on a face (the rest's centre); direction? (default: out of the
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/plastic.rest.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/plastic.rest.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/plastic.rest.md) | unchanged | input: modified |

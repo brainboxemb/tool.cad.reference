@@ -198,6 +198,7 @@ dir? (default: the recovery folder) → designs autosaved by apps that crashed o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/doc.recovery_list.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/doc.recovery_list.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/doc.recovery_list.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

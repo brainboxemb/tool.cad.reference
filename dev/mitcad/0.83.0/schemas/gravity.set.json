@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets the design's direction of gravity, which Flex items hang toward: a vector, or a planar face or a plane (gravity pulls against its normal) or an axis (along it). An item that hangs goes on hanging toward the new direction. Result: as the gravity query (direction, source, source_direction, hanging). model_reference {\"section\": \"Gravity (mitcad#1713)\"}. Its reference: model_reference {\"command\": \"gravity.set\"}.",
+  "examples": [
+    {
+      "cmd": "gravity.set",
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "cmd": "gravity.set",
+      "geometry": "xy",
+      "reverse": true
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "gravity.set"
+    },
+    "direction": {
+      "description": "The direction as [x, y, z], any length (not zero); not with geometry",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "geometry": {
+      "description": "Instead of direction: a reference to a planar face, a plane (xy, xz, yz, a construction plane) or an axis (x, y, z, a construction axis, a straight edge, a sketch line)",
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "occurrence": {
+      "description": "With geometry: the occurrence path the geometry was picked at, from the root",
+      "type": "string"
+    },
+    "reverse": {
+      "default": false,
+      "description": "With geometry: the other way",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "gravity.set",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

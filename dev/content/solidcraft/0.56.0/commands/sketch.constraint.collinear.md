@@ -347,6 +347,7 @@ a, b: lines or sketch axes (x / y: the sketch's own axes, unless a curve has tha
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.constraint.collinear.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | input: modified |
 | [0.54.1](../../0.54.1/commands/sketch.constraint.collinear.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.constraint.collinear.md) | unchanged | unchanged |

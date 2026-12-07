@@ -167,6 +167,7 @@ features: [ids or names] (in timeline order on paste)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/timeline.copy.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/timeline.copy.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/timeline.copy.md) | unchanged | unchanged |

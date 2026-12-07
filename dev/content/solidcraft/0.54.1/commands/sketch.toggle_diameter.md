@@ -163,6 +163,7 @@ constraint: a circle's or an arc's radius or diameter dimension id, or the dista
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.toggle_diameter.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.toggle_diameter.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.toggle_diameter.md) | unchanged | unchanged |

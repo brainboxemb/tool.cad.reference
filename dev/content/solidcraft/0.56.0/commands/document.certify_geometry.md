@@ -120,6 +120,7 @@ on: bool (the design's blends, corner patches and offset sheets built with their
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/document.certify_geometry.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | input: modified |
 | [0.54.1](../../0.54.1/commands/document.certify_geometry.md) | added | not compared |
 

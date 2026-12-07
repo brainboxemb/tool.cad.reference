@@ -1531,6 +1531,7 @@ Adds one Shaft Spline feature. Each number is a number or an expression (lengths
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/shaft_spline.insert.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/shaft_spline.insert.md) | unchanged | output: modified |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/shaft_spline.insert.md) | unchanged | unchanged |

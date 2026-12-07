@@ -235,6 +235,7 @@ sheet: id or name; point_mm: [x, y] on paper; band_mm?: how near a box's edge co
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.scene.hit.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.scene.hit.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.scene.hit.md) | unchanged | unchanged |

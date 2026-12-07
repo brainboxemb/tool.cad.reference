@@ -843,6 +843,7 @@ axis: origin axis, construction axis, straight edge or sketch line ref; point: o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/construct.plane.axis_point.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/construct.plane.axis_point.md) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.plane.axis_point.md) | unchanged | input: modified |
 | 0.53.0 (current) | unchanged | unchanged |

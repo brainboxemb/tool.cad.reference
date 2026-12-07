@@ -407,6 +407,7 @@ body?: mesh body name (default: selected body); exactly one of triangle_count: p
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/mesh.reduce.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/mesh.reduce.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/mesh.reduce.md) | unchanged | unchanged |

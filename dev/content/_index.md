@@ -13,6 +13,7 @@ Versioned engineering reference for SolidCraft and Mitcad.
 
 | Version | Commands / schemas | Queries | Features | MCP tools | Native changes |
 | --- | --- | --- | --- | --- | --- |
+| [0.83.0](mitcad/0.83.0/_index.md) | 412 / 410 | 239 | 147 | 11 | [0.82.0: +2 / −0 / 224 changed](mitcad/0.83.0/_index.md) |
 | [0.82.0](mitcad/0.82.0/_index.md) | 412 / 410 | 237 | 147 | 11 | [0.79.0: +61 / −0 / 230 changed](mitcad/0.82.0/_index.md) |
 | [0.79.0](mitcad/0.79.0/_index.md) | 389 / 387 | 214 | 132 | 11 | [0.77.0: +25 / −0 / 161 changed](mitcad/0.79.0/_index.md) |
 | [0.77.0](mitcad/0.77.0/_index.md) | 378 / 376 | 201 | 132 | 10 | [0.70.0: +71 / −0 / 387 changed](mitcad/0.77.0/_index.md) |
@@ -24,6 +25,7 @@ Native headless MCP coverage; changes count commands, queries, features and MCP 
 
 | Version | Commands | Schemas (in / out) | Registry changes from | Typed changes from |
 | --- | --- | --- | --- | --- |
+| [0.57.0](solidcraft/0.57.0/_index.md) | 1090 | 1025 / 1023 | [0.56.0: +12 / −0 / 1078 changed](solidcraft/0.57.0/changes.md) | [0.56.0: +12 / −0 / 151 changed](solidcraft/0.57.0/changes.md) |
 | [0.56.0](solidcraft/0.56.0/_index.md) | 1078 | 1013 / 1011 | [0.54.1: +50 / −0 / 69 changed](solidcraft/0.56.0/changes.md) | [0.54.1: +50 / −0 / 212 changed](solidcraft/0.56.0/changes.md) |
 | [0.54.1](solidcraft/0.54.1/_index.md) | 1028 | 963 / 961 | [0.53.0: +16 / −0 / 63 changed](solidcraft/0.54.1/changes.md) | [0.53.0: +16 / −0 / 109 changed](solidcraft/0.54.1/changes.md) |
 | [0.53.0](solidcraft/0.53.0/_index.md) | 1012 | 947 / 945 | [0.52.0: +18 / −0 / 62 changed](solidcraft/0.53.0/changes.md) | [0.52.0: +18 / −0 / 134 changed](solidcraft/0.53.0/changes.md) |

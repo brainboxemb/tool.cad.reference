@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Saves a property form: a new one, or the form of that name replaced in its place. Its fields are shown in order; each writes one typed property. One undo step that recomputes nothing, none when nothing changes. Result: name, fields (how many). Its reference: model_reference {\"command\": \"save_property_form\"}.",
+  "examples": [
+    {
+      "cmd": "save_property_form",
+      "fields": [
+        {
+          "editor": "text",
+          "key": "Material number",
+          "required": true,
+          "set": "Purchasing"
+        },
+        {
+          "choices": [
+            "Acme Steel",
+            "Nordic Metals"
+          ],
+          "default": "Acme Steel",
+          "editor": "choice",
+          "key": "Supplier",
+          "set": "Purchasing"
+        },
+        {
+          "editor": "number",
+          "key": "Weight",
+          "set": "Purchasing"
+        },
+        {
+          "default": false,
+          "editor": "yes_no",
+          "key": "Stocked",
+          "set": "Purchasing"
+        }
+      ],
+      "name": "Purchasing"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "save_property_form"
+    },
+    "fields": {
+      "description": "The fields, in the order the form shows them",
+      "items": {
+        "additionalProperties": false,
+        "description": "A field: the property it writes and how it is edited",
+        "properties": {
+          "choices": {
+            "description": "A choice field's values, in order",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "default": {
+            "description": "The value shown when the owner has none: text, a number, true or false, or one of the choices",
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          "editor": {
+            "description": "text (kept as typed, leading zeros too), number (in the property's unit when it is a quantity), yes_no, or choice (one of choices)",
+            "enum": [
+              "text",
+              "number",
+              "yes_no",
+              "choice"
+            ],
+            "type": "string"
+          },
+          "key": {
+            "description": "The property key (Supplier)",
+            "type": "string"
+          },
+          "label": {
+            "description": "What the form shows beside the field; the key when left out",
+            "type": "string"
+          },
+          "required": {
+            "default": false,
+            "description": "The form cannot be applied while the field is blank",
+            "type": "boolean"
+          },
+          "set": {
+            "description": "The property set (Purchasing)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set",
+          "key",
+          "editor"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "name": {
+      "description": "The form's name; case does not matter",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name",
+    "fields"
+  ],
+  "title": "save_property_form",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

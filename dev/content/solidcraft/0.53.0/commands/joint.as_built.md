@@ -1714,6 +1714,7 @@ type, a: occurrence, b: occurrence (stay where they are); at?: joint origin (def
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/joint.as_built.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/joint.as_built.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/joint.as_built.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | output: modified |

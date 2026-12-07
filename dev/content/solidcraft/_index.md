@@ -7,6 +7,7 @@
 
 | Version | Commands | Schemas (in / out) | Registry changes from | Typed changes from |
 | --- | --- | --- | --- | --- |
+| [0.57.0](0.57.0/_index.md) | 1090 | 1025 / 1023 | [0.56.0: +12 / −0 / 1078 changed](0.57.0/changes.md) | [0.56.0: +12 / −0 / 151 changed](0.57.0/changes.md) |
 | [0.56.0](0.56.0/_index.md) | 1078 | 1013 / 1011 | [0.54.1: +50 / −0 / 69 changed](0.56.0/changes.md) | [0.54.1: +50 / −0 / 212 changed](0.56.0/changes.md) |
 | [0.54.1](0.54.1/_index.md) | 1028 | 963 / 961 | [0.53.0: +16 / −0 / 63 changed](0.54.1/changes.md) | [0.53.0: +16 / −0 / 109 changed](0.54.1/changes.md) |
 | [0.53.0](0.53.0/_index.md) | 1012 | 947 / 945 | [0.52.0: +18 / −0 / 62 changed](0.53.0/changes.md) | [0.52.0: +18 / −0 / 134 changed](0.53.0/changes.md) |

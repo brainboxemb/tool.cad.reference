@@ -482,6 +482,7 @@ contacts: [{occurrence: id|name, point: [x,y,z]} (a point of that occurrence's o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/assembly.stability.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/assembly.stability.md) | unchanged | unchanged |
 | 0.54.1 (current) | added | not compared |
 

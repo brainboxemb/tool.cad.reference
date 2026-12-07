@@ -500,6 +500,7 @@ covering, covered: central edge names <face>|<face>, e.g. F3:bend.inner:F2:side:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sheet.corner_join.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/sheet.corner_join.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/sheet.corner_join.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

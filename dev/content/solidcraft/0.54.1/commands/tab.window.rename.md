@@ -121,6 +121,7 @@ window: a pop-out id; name: new window name → window, name
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/tab.window.rename.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/tab.window.rename.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/tab.window.rename.md) | unchanged | unchanged |

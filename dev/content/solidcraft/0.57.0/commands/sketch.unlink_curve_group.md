@@ -1,0 +1,304 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.57.0",
+  "title": "sketch.unlink_curve_group",
+  "type": "reference",
+  "url": "/solidcraft/0.57.0/commands/sketch.unlink_curve_group.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.57.0/commands/sketch.unlink_curve_group.json) · [Exact engine.describe JSON](../../../../solidcraft/0.57.0/describe/sketch.unlink_curve_group.json)
+
+## Input JSON Schema
+
+Remove a curve from its connected \`Equal\` or \`Parallel\` constraint group while preserving constraints among any remaining curves in that group.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The curve to unlink from the group. |  |
+| ` kind ` | [` CurveGroupKind `](#input-json-schema-type-curvegroupkind) \| ` null ` | Yes | Which constraint group kind to unlink (\`equal\` or \`parallel\`). |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |  |
+
+
+### Structure: ` kind `
+
+- ` anyOf 1 ` — [` CurveGroupKind `](#input-json-schema-type-curvegroupkind)
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type CurveGroupKind
+
+` string `
+
+Which connected curve-relation group \`sketch.unlink\_curve\_group\` removes a curve from. enum: ` ["equal", "parallel"] `
+
+
+#### Input JSON Schema type SketchTarget
+
+` integer ` \| ` string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "CurveGroupKind": {
+      "description": "Which connected curve-relation group `sketch.unlink_curve_group` removes a curve from.",
+      "enum": [
+        "equal",
+        "parallel"
+      ],
+      "type": "string"
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Remove a curve from its connected `Equal` or `Parallel` constraint group while preserving\nconstraints among any remaining curves in that group.",
+  "properties": {
+    "curve": {
+      "description": "The curve to unlink from the group.",
+      "type": "string"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CurveGroupKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Which constraint group kind to unlink (`equal` or `parallel`)."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch. Default: the one being edited."
+    }
+  },
+  "required": [
+    "curve",
+    "kind"
+  ],
+  "title": "UnlinkCurveGroupParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.unlink\_curve\_group\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` removed ` | ` array ` of (` string `) | Yes | Constraint ids removed from \`curve\`. |  |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |  |
+| ` added ` | ` array ` of (` string `) | No | Any bridging constraint ids added to keep the remaining curves connected. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` added `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` removed `
+
+- ` Array item ` — ` string `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchSolve `](#output-json-schema-type-sketchsolve)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Output JSON Schema type SketchSolve
+
+` object `
+
+The sketch's solve after an edit.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). | minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. | minimum: ` 0 `; format: ` "uint" ` |
+| ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchSolve": {
+      "description": "The sketch's solve after an edit.",
+      "properties": {
+        "dof": {
+          "description": "The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "planar_dof": {
+          "description": "For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.",
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "solved": {
+          "description": "Whether the constraints solved, keeping the sketch's orientation.",
+          "type": "boolean"
+        },
+        "wires_solved": {
+          "description": "For a sketch with drawn 3D curves: whether its 3D constraints hold.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "solved",
+        "dof"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.unlink_curve_group` returns.",
+  "properties": {
+    "added": {
+      "description": "Any bridging constraint ids added to keep the remaining curves connected.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed": {
+      "description": "Constraint ids removed from `curve`.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchSolve"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch's solve; null when it was not solved again."
+    }
+  },
+  "required": [
+    "removed",
+    "sketch"
+  ],
+  "title": "UnlinkCurveGroupResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+curve: curve id, kind: equal | parallel
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "c_equal",
+  "id": "sketch.unlink_curve_group",
+  "label": "Unlink Curve From Constraint Group",
+  "panel": "",
+  "params": "curve: curve id, kind: equal | parallel",
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.57.0 (current) | metadata changed | unchanged |
+| [0.56.0](../../0.56.0/commands/sketch.unlink_curve_group.md) | unchanged | unchanged |
+| [0.54.1](../../0.54.1/commands/sketch.unlink_curve_group.md) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/sketch.unlink_curve_group.md) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/sketch.unlink_curve_group.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

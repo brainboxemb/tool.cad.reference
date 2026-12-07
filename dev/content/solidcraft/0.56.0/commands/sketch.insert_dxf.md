@@ -726,6 +726,7 @@ path | text: DXF, ASCII or (by `path`) binary (blocks expanded); at?: [x,y] offs
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.insert_dxf.md) | metadata changed | unchanged |
 | 0.56.0 (current) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/sketch.insert_dxf.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.insert_dxf.md) | unchanged | unchanged |

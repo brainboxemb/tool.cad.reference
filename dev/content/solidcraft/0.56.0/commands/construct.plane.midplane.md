@@ -905,6 +905,7 @@ a, b: plane or planar face refs (halfway between; bisecting when they meet at an
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/construct.plane.midplane.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.plane.midplane.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/construct.plane.midplane.md) | unchanged | unchanged |

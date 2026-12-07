@@ -649,6 +649,7 @@ joint: a cylindrical joint (its turn drives its travel) | a, b: a joint that tur
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/joint.screw.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/joint.screw.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/joint.screw.md) | unchanged | output: modified |

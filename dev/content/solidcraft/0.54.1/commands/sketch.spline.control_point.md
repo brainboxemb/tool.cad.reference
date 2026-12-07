@@ -473,6 +473,7 @@ points: control points (2…500); degree?: whole number 1…9 (default 3, a cubi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.spline.control_point.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.spline.control_point.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.spline.control_point.md) | metadata changed | input: modified |

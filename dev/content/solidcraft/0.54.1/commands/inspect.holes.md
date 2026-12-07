@@ -589,6 +589,7 @@ body?: name (default every solid body); angle_tolerance_deg?: degrees (default 0
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/inspect.holes.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/inspect.holes.md) | unchanged | unchanged |
 | 0.54.1 (current) | added | not compared |
 

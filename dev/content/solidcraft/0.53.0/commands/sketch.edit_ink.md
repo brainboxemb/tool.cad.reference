@@ -197,6 +197,7 @@ strokes: [{sketch: id or name, wire: stroke id}], diameter?: width in mm, color?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.edit_ink.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.edit_ink.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.edit_ink.md) | unchanged | unchanged |
 | 0.53.0 (current) | added | not compared |

@@ -305,6 +305,7 @@ kind: pat with source, units?: mm|inches, scale?: positive multiplier; or kind: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.pattern.import.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.pattern.import.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.pattern.import.md) | unchanged | unchanged |

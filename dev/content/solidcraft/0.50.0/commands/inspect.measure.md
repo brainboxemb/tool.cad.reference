@@ -1111,6 +1111,7 @@ bodies?: [names] (default all); within?: {min:[x,y,z], max:[x,y,z]} (world mm); 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/inspect.measure.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/inspect.measure.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/inspect.measure.md) | metadata changed | output: modified |
 | [0.53.0](../../0.53.0/commands/inspect.measure.md) | unchanged | unchanged |

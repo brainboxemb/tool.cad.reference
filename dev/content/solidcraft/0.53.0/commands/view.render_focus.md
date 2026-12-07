@@ -105,6 +105,7 @@ on: bool → {on}; per-window UI state, never saved in the design; headless vali
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/view.render_focus.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/view.render_focus.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.render_focus.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

@@ -1069,6 +1069,7 @@ weld_type: fillet|butt|edge|plug|spot|seam|stud|surfacing|tack; size?: type-spec
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/weld.create.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/weld.create.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/weld.create.md) | unchanged | input: modified |

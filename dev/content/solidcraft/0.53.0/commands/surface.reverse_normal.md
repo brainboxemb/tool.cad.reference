@@ -451,6 +451,7 @@ body (a surface); faces?: [[x,y,z]] (points on the faces to turn over; default: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/surface.reverse_normal.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/surface.reverse_normal.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/surface.reverse_normal.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

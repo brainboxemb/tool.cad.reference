@@ -286,6 +286,7 @@ bodies?: [names] (default all): the centre of mass of each body and of all toget
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/inspect.center_of_mass.md) | metadata changed | unchanged |
 | 0.56.0 (current) | metadata changed | unchanged |
 | [0.54.1](../../0.54.1/commands/inspect.center_of_mass.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/inspect.center_of_mass.md) | unchanged | unchanged |

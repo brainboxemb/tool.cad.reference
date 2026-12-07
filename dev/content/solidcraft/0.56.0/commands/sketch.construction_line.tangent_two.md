@@ -466,6 +466,7 @@ Construction line, tangent_two. at: point; through?: second point; curve?, curve
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.construction_line.tangent_two.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.construction_line.tangent_two.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.construction_line.tangent_two.md) | unchanged | unchanged |

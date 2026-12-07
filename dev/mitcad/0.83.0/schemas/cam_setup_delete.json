@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes a CAM setup with its operations. Its reference: model_reference {\"command\": \"cam_setup_delete\"}.",
+  "examples": [
+    {
+      "cmd": "cam_setup_delete",
+      "setup": 1
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "cam_setup_delete"
+    },
+    "setup": {
+      "description": "The setup: its id (a number) or its name",
+      "type": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "setup"
+  ],
+  "title": "cam_setup_delete",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

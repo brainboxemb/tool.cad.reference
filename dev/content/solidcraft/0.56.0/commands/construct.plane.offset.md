@@ -1025,6 +1025,7 @@ base: XY|XZ|YZ|construction plane name or id, or a planar face {face: [x,y,z], b
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/construct.plane.offset.md) | metadata changed | output: modified |
 | 0.56.0 (current) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.plane.offset.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/construct.plane.offset.md) | unchanged | unchanged |

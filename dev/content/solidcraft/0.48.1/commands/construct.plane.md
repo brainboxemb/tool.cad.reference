@@ -793,6 +793,7 @@ refs: 1-3 refs in any order; with?: {the method's other parameters: offset, angl
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/construct.plane.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/construct.plane.md) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.plane.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/construct.plane.md) | unchanged | unchanged |

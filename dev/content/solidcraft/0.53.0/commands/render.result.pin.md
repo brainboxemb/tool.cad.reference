@@ -323,6 +323,7 @@ job?: completed JobId (default selected result), or null to clear selection. Sel
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/render.result.pin.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.result.pin.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.result.pin.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

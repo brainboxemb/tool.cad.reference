@@ -512,6 +512,7 @@ edge: [x,y,z] on a top or bottom edge of the sheet; sketch + curves: an open cha
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sheet.path_flange.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/sheet.path_flange.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/sheet.path_flange.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

@@ -372,6 +372,7 @@ setup?: saved setup name OR settings?: complete RenderSetup snapshot; neither us
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/render.lights.list.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.lights.list.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.lights.list.md) | unchanged | unchanged |

@@ -137,6 +137,7 @@ group: id (its items and child groups go up to the group that holds it, or the f
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/browser.ungroup.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/browser.ungroup.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/browser.ungroup.md) | unchanged | unchanged |

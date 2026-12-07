@@ -602,6 +602,7 @@ body?: name (or a placed copy's, `KB (K:2)`: the body it shows); active_only?: b
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/appearance.list.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/appearance.list.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/appearance.list.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/appearance.list.md) | unchanged | unchanged |

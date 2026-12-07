@@ -361,6 +361,7 @@ p0, p1: overall ends, width; returns centre_line (construction, between the arc 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.slot.overall.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.slot.overall.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.slot.overall.md) | metadata changed | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.slot.overall.md) | unchanged | unchanged |

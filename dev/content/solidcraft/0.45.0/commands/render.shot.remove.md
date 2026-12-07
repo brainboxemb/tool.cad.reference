@@ -190,6 +190,7 @@ name, expected_revision:u64. Removes only that saved setup in one undo; retains 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/render.shot.remove.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.shot.remove.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.shot.remove.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.shot.remove.md) | unchanged | unchanged |

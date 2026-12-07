@@ -61,6 +61,7 @@ planned: a, b: {body, point} (two faces of separate bodies that meet or cross; t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/surface.fillet.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/surface.fillet.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/surface.fillet.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/surface.fillet.md) | metadata changed | input: modified |
