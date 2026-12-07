@@ -1184,6 +1184,7 @@ name?, occurrence?: id|name (default: from the pick, or the named face's compone
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/joint.origin.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/joint.origin.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/joint.origin.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/joint.origin.md) | unchanged | unchanged |

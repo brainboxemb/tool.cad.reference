@@ -220,6 +220,7 @@ path?: [occurrence ids] (that placement's branch); component?: id; folder?: bodi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/browser.collapse_all.md) | metadata changed | unchanged |
 | 0.56.0 (current) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/browser.collapse_all.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/browser.collapse_all.md) | unchanged | unchanged |

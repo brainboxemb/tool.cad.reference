@@ -322,6 +322,7 @@ path (a new design file, .sc as a rule; not the design's own file or one it link
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/file.package.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/file.package.md) | unchanged | unchanged |
 | 0.54.1 (current) | added | not compared |
 

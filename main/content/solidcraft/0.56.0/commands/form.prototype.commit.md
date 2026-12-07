@@ -109,6 +109,7 @@ tolerance?: mm; operation?: new|join|cut|intersect; targets?: body names; name?.
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/form.prototype.commit.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/form.prototype.commit.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/form.prototype.commit.md) | unchanged | unchanged |

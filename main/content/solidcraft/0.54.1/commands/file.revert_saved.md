@@ -1061,6 +1061,7 @@ Native parameter summary:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/file.revert_saved.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/file.revert_saved.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | output: modified |
 | [0.53.0](../../0.53.0/commands/file.revert_saved.md) | unchanged | output: modified |

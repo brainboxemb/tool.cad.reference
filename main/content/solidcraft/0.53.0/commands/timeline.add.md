@@ -222,6 +222,7 @@ feature: a feature as the design file and timeline.inspect hold it ({type, name?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/timeline.add.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/timeline.add.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/timeline.add.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

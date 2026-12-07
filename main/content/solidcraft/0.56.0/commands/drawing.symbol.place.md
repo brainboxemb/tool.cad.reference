@@ -346,6 +346,7 @@ symbol: its id; anchor: as drawing.note.add takes it ({sheet}, {view}, {edge: {v
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.symbol.place.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

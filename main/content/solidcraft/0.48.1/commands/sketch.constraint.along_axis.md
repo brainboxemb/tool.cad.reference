@@ -192,6 +192,7 @@ line: a drawn 3D line's id | lines: [ids]; axis: x|y|z (the axes of the sketch's
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.constraint.along_axis.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.constraint.along_axis.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.constraint.along_axis.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.constraint.along_axis.md) | unchanged | unchanged |

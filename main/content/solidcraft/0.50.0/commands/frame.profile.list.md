@@ -589,6 +589,7 @@ family?: RSC|PFC|RSA|SHS|RHS|CHS (list only that family's sizes). Returns kinds:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/frame.profile.list.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/frame.profile.list.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/frame.profile.list.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/frame.profile.list.md) | unchanged | unchanged |

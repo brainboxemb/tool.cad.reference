@@ -541,6 +541,7 @@ name → users (parameters, feature inputs, dimensions) and the features it driv
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/parameters.users.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/parameters.users.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/parameters.users.md) | unchanged | unchanged |

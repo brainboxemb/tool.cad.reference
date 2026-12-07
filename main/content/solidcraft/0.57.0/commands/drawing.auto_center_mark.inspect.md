@@ -1,0 +1,463 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.57.0",
+  "title": "drawing.auto_center_mark.inspect",
+  "type": "reference",
+  "url": "/solidcraft/0.57.0/commands/drawing.auto_center_mark.inspect.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.57.0/commands/drawing.auto_center_mark.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.57.0/describe/drawing.auto_center_mark.inspect.json)
+
+Inspect Automatic Center Marks
+
+## Input JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |  |
+
+
+### Referenced types
+
+#### Input JSON Schema type DrawingViewId
+
+` string `
+
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawingViewId": {
+      "description": "A view's id: 13 characters of lowercase Crockford base32.",
+      "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "view": {
+      "$ref": "#/$defs/DrawingViewId"
+    }
+  },
+  "required": [
+    "view"
+  ],
+  "title": "ViewParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` boolean ` | Yes |  |  |
+| ` enabled ` | ` boolean ` | Yes |  |  |
+| ` exclusions ` | ` array ` of ([` ExclusionResult `](#output-json-schema-type-exclusionresult)) | Yes |  |  |
+| ` view ` | ` string ` | Yes |  |  |
+| ` bolt_circles ` | ` array ` of ([` BoltCircleResult `](#output-json-schema-type-boltcircleresult)) | No | The bolt circles the view's holes make, read before exclusions: each is drawn while any of its holes keeps its mark. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` no_bolt_circle ` | ` array ` of ([` NoBoltCircleResult `](#output-json-schema-type-noboltcircleresult)) | No | Each placed body whose holes make no bolt circle, and why. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |  |
+| ` reason ` | ` string \| null ` | No | Why automatic marks cannot be scanned from the model as it is now, while the rule is on. A deferred drawing's sheet may still show its last marks until \`drawing.update\`. |  |
+
+
+### Structure: ` bolt_circles `
+
+- ` Array item ` — [` BoltCircleResult `](#output-json-schema-type-boltcircleresult)
+
+### Structure: ` exclusions `
+
+- ` Array item ` — [` ExclusionResult `](#output-json-schema-type-exclusionresult)
+
+### Structure: ` no_bolt_circle `
+
+- ` Array item ` — [` NoBoltCircleResult `](#output-json-schema-type-noboltcircleresult)
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### Output JSON Schema type BoltCircleResult
+
+` object `
+
+A bolt circle: a circle through the centres of holes laid evenly round it.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` centre ` | ` array ` of (` number `) | Yes | Its centre, in model millimetres. | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` diameter ` | ` number ` | Yes | Its diameter, in model millimetres. | format: ` "double" ` |
+| ` marks ` | ` integer ` | Yes | How many automatic marks it passes through. | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+#### Output JSON Schema type CandidateResult
+
+` object ` \| ` object ` \| ` object `
+
+One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
+
+- ` oneOf 1 ` — ` object `: An edge, as \`\{body, index\}\` names it.
+    - ` edge ` — ` object ` (required in this object)
+        - ` body ` — ` string ` (required in this object)
+        - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+- ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
+    - ` corner ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+- ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
+    - ` face ` — ` object ` (required in this object)
+        - ` body ` — ` string ` (required in this object)
+        - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+
+#### Output JSON Schema type ExclusionResult
+
+` object `
+
+
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` exact ` | ` boolean ` | Yes |  |  |
+| ` reference ` | ` any ` | Yes |  |  |
+| ` status ` | ` string ` | Yes |  |  |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` why ` | ` string \| null ` | No |  |  |
+
+
+#### Output JSON Schema type NoBoltCircleResult
+
+` object `
+
+A placed body's holes that make no bolt circle.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` holes ` | ` integer ` | Yes | How many hole centres it has in the view, holes on one centre counted once. | minimum: ` 0 `; format: ` "uint" ` |
+| ` why ` | ` string ` | Yes |  |  |
+| ` body ` | ` string \| null ` | No | The body's name; absent for marks that name no body. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` path ` | ` array ` of (` string `) | No | The occurrences the body is placed through, from the top; empty for the design's own body. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BoltCircleResult": {
+      "description": "A bolt circle: a circle through the centres of holes laid evenly round it.",
+      "properties": {
+        "centre": {
+          "description": "Its centre, in model millimetres.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "diameter": {
+          "description": "Its diameter, in model millimetres.",
+          "format": "double",
+          "type": "number"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "marks": {
+          "description": "How many automatic marks it passes through.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "centre",
+        "diameter",
+        "marks"
+      ],
+      "type": "object"
+    },
+    "CandidateResult": {
+      "description": "One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands,\na repair's pick.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An edge, as `{body, index}` names it.",
+          "properties": {
+            "edge": {
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "index": {
+                  "format": "uint",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "body",
+                "index"
+              ],
+              "type": "object"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A point where the named edges meet, in the design's frame.",
+          "properties": {
+            "corner": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "corner"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A face, as `{body, index}` names it.",
+          "properties": {
+            "face": {
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "index": {
+                  "format": "uint",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "body",
+                "index"
+              ],
+              "type": "object"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "face"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ExclusionResult": {
+      "properties": {
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/CandidateResult"
+          },
+          "type": "array"
+        },
+        "exact": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "reference": true,
+        "status": {
+          "type": "string"
+        },
+        "why": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "reference",
+        "status",
+        "exact"
+      ],
+      "type": "object"
+    },
+    "NoBoltCircleResult": {
+      "description": "A placed body's holes that make no bolt circle.",
+      "properties": {
+        "body": {
+          "description": "The body's name; absent for marks that name no body.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "holes": {
+          "description": "How many hole centres it has in the view, holes on one centre counted once.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "The occurrences the body is placed through, from the top; empty for the design's own body.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "why": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "holes",
+        "why"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "bolt_circles": {
+      "description": "The bolt circles the view's holes make, read before exclusions: each is drawn while any of\nits holes keeps its mark.",
+      "items": {
+        "$ref": "#/$defs/BoltCircleResult"
+      },
+      "type": "array"
+    },
+    "changed": {
+      "type": "boolean"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "exclusions": {
+      "items": {
+        "$ref": "#/$defs/ExclusionResult"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "no_bolt_circle": {
+      "description": "Each placed body whose holes make no bolt circle, and why.",
+      "items": {
+        "$ref": "#/$defs/NoBoltCircleResult"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reason": {
+      "description": "Why automatic marks cannot be scanned from the model as it is now, while the rule is on. A\ndeferred drawing's sheet may still show its last marks until `drawing.update`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "view": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "view",
+    "enabled",
+    "exclusions",
+    "changed"
+  ],
+  "title": "RuleResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+view: id → {view, enabled, exclusions: [{reference, status, why?, exact, candidates?}], changed, reason?, bolt_circles?: [{centre, diameter, marks}], no_bolt_circle?: [{body?, path?, holes, why}]}: the saved exclusions and their reference statuses, and, when automatic marks are on, why the current model cannot be scanned for them, the bolt circles the view's holes make (model millimetres; read before exclusions, each drawn while any of its marks is) and, for each placed body with none, why (fewer than three hole centres, not on one circle, not evenly round it, or more than 64). All are read from the model and the view's settings as they are now. A deferred drawing's sheet keeps showing the marks and failures it last drew until drawing.update, and drawing.scene lists that view in out_of_date meanwhile.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "inspect",
+  "id": "drawing.auto_center_mark.inspect",
+  "label": "Inspect Automatic Center Marks",
+  "panel": "",
+  "params": "view: id → {view, enabled, exclusions: [{reference, status, why?, exact, candidates?}], changed, reason?, bolt_circles?: [{centre, diameter, marks}], no_bolt_circle?: [{body?, path?, holes, why}]}: the saved exclusions and their reference statuses, and, when automatic marks are on, why the current model cannot be scanned for them, the bolt circles the view's holes make (model millimetres; read before exclusions, each drawn while any of its marks is) and, for each placed body with none, why (fewer than three hole centres, not on one circle, not evenly round it, or more than 64). All are read from the model and the view's settings as they are now. A deferred drawing's sheet keeps showing the marks and failures it last drew until drawing.update, and drawing.scene lists that view in out_of_date meanwhile.",
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.57.0 (current) | metadata changed | output: modified |
+| [0.56.0](../../0.56.0/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
+| [0.54.1](../../0.54.1/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/drawing.auto_center_mark.inspect.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

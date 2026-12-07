@@ -1201,6 +1201,7 @@ name, expected_revision?: delete a saved user layout from the injected catalogue
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/layout.delete.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/layout.delete.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/layout.delete.md) | unchanged | unchanged |

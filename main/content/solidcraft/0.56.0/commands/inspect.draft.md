@@ -447,6 +447,7 @@ pull?: [x,y,z] direction (default Z); angle?: degrees (default 1); clear?: true 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/inspect.draft.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/inspect.draft.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/inspect.draft.md) | unchanged | input: modified |

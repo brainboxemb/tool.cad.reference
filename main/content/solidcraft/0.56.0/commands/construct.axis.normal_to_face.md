@@ -887,6 +887,7 @@ face: ref (a face, or a construction or origin plane, #23006); point: ref (the a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/construct.axis.normal_to_face.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.axis.normal_to_face.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/construct.axis.normal_to_face.md) | unchanged | unchanged |

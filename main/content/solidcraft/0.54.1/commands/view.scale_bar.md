@@ -120,6 +120,7 @@ enabled: bool → enabled; show a bar in the view's bottom left corner and the r
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/view.scale_bar.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/view.scale_bar.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/view.scale_bar.md) | unchanged | unchanged |

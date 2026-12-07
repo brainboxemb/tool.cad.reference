@@ -251,6 +251,7 @@ line: id | points: [a, b] (point ids or {midpoint: line_id}, as for sketch.const
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.constraint.vertical.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.constraint.vertical.md) | unchanged | input: modified |
 | [0.54.1](../../0.54.1/commands/sketch.constraint.vertical.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

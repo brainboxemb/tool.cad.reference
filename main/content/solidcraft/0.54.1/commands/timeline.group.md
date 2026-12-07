@@ -291,6 +291,7 @@ name?; features?: [id|name]; joints?: [id|name]; groups?: [folder ids]; parent?:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/timeline.group.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/timeline.group.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/timeline.group.md) | unchanged | unchanged |

@@ -138,6 +138,7 @@ width, height: 1..16384; custom?: bool. Validated Render output draft request; h
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/render.output.size.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.output.size.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.output.size.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.output.size.md) | unchanged | unchanged |

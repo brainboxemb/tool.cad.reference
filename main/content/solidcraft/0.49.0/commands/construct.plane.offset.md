@@ -963,6 +963,7 @@ base: XY|XZ|YZ|plane name, or a planar face {face: [x,y,z], body?, index?, path?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/construct.plane.offset.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/construct.plane.offset.md) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.plane.offset.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/construct.plane.offset.md) | unchanged | unchanged |

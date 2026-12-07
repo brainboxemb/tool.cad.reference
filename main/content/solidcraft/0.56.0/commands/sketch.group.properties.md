@@ -321,6 +321,7 @@ group: id; scale?: fixed|free; name? (empty removes it); add?: [curve ids]; remo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.group.properties.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -515,6 +515,7 @@ occurrence: id|name (the occurrence that moves); direction?: [x,y,z] (a pure tra
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/inspect.sweep_clearance.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/inspect.sweep_clearance.md) | unchanged | unchanged |
 | 0.54.1 (current) | added | not compared |
 

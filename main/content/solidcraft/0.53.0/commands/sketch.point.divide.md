@@ -347,6 +347,7 @@ curve: id | curves: [ids] (each divided on its own); segments: whole number from
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.point.divide.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.point.divide.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.point.divide.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

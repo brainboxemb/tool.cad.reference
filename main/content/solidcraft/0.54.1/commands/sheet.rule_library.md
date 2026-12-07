@@ -293,6 +293,7 @@ material? → the standard library: common materials in standard gauges, each wi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sheet.rule_library.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sheet.rule_library.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sheet.rule_library.md) | unchanged | unchanged |

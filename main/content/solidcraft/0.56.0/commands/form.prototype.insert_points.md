@@ -408,6 +408,7 @@ points: [{edge:[a,b],fraction:0..1}], ordered chain on opposite logical face sid
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/form.prototype.insert_points.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/form.prototype.insert_points.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/form.prototype.insert_points.md) | unchanged | unchanged |

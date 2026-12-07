@@ -280,6 +280,7 @@ rays: [{origin: [x,y,z], dir: [x,y,z]}] (at most 1024); all?: bool (every body a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/view.pick.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/view.pick.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.pick.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/view.pick.md) | metadata changed | input: modified |

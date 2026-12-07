@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A QR code of a text. Its reference: model_reference {\"command\": \"sketch.add_code\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.add_code",
+      "module": 0.8,
+      "sketch": "F1",
+      "text": "https://example.org"
+    }
+  ],
+  "properties": {
+    "angle": {
+      "description": "Its angle, radians",
+      "type": "number"
+    },
+    "at": {
+      "description": "Its lower left corner; default [0, 0]: [x, y] in mm, sketch coordinates (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "sketch.add_code"
+    },
+    "ecc": {
+      "default": "M",
+      "description": "The error correction level",
+      "enum": [
+        "L",
+        "M",
+        "Q",
+        "H"
+      ],
+      "type": "string"
+    },
+    "kind": {
+      "description": "The code",
+      "enum": [
+        "qr"
+      ],
+      "type": "string"
+    },
+    "module": {
+      "default": 1,
+      "description": "A module's size, mm",
+      "type": "number"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "text": {
+      "description": "The content",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "text"
+  ],
+  "title": "sketch.add_code",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

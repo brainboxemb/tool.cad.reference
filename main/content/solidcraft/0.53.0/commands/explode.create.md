@@ -266,6 +266,7 @@ name?; scale? (automatic: occupied sibling groups pushed away from their mean ce
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/explode.create.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/explode.create.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/explode.create.md) | unchanged | unchanged |
 | 0.53.0 (current) | metadata changed | input: modified |

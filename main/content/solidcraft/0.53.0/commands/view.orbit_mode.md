@@ -116,6 +116,7 @@ on?: bool (omitted: toggle) → on?; moving the pointer over the view orbits it,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/view.orbit_mode.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/view.orbit_mode.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.orbit_mode.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

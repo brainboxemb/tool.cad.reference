@@ -1740,6 +1740,7 @@ target or legacy id, destination: new_section with window location, expected_rev
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/panel.popout.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/panel.popout.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/panel.popout.md) | unchanged | unchanged |

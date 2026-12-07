@@ -232,6 +232,7 @@ name?, parent?: component id or name (default: the active one); parent_path?: ex
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/component.create.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/component.create.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/component.create.md) | unchanged | unchanged |

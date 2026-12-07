@@ -165,6 +165,7 @@ cloud: id or name (its file is read again from where it was inserted; name, plac
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/pointcloud.reload.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/pointcloud.reload.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/pointcloud.reload.md) | unchanged | unchanged |

@@ -107,6 +107,7 @@ no parameters → in place of the selected faces, edges or bodies, the other fac
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/select.invert.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/select.invert.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/select.invert.md) | unchanged | unchanged |

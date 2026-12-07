@@ -1,0 +1,109 @@
+[
+  {
+    "brief": false,
+    "command": "edit_cut_sheet_part",
+    "path": "Cut sheets",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Moves, turns or reorients a part; what is given changes. Its reference: model_reference {\"command\": \"edit_cut_sheet_part\"}.",
+      "examples": [
+        {
+          "cmd": "edit_cut_sheet_part",
+          "drawing": "D1",
+          "part": 2,
+          "turn": 90
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "edit_cut_sheet_part"
+        },
+        "drawing": {
+          "description": "The cut sheet: its id (D1) or name",
+          "type": "string"
+        },
+        "face": {
+          "description": "A planar face of its body it is seen along, by its topological name; null for the largest",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "marks": {
+          "description": "Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "description": "Engraved or scored",
+                "enum": [
+                  "engrave",
+                  "score"
+                ],
+                "type": "string"
+              },
+              "sketch": {
+                "description": "A sketch by its uid (F9)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sketch",
+              "kind"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "move": {
+          "description": "Moved by this: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "part": {
+          "description": "The part by its id",
+          "type": "integer"
+        },
+        "place": {
+          "description": "Its new place: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "rotation": {
+          "description": "Its angle, degrees counter-clockwise",
+          "type": "number"
+        },
+        "turn": {
+          "description": "Turned by this many degrees more (90: a quarter turn left)",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "part"
+      ],
+      "title": "edit_cut_sheet_part",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Cut sheets",
+    "sections": [],
+    "text": "Cut sheets\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_cut_sheet_part` | `drawing`, `part`, `place` or `move` (`[dx, dy]`), `rotation` (degrees) or `turn` (degrees more: 90 a quarter turn left, -90 right), `face` (null: the largest) | undo step `Move part 3 of CutSheet1`, `Turn part 3 of CutSheet1` or `Edit part 3 of CutSheet1` |\n\n## Cut sheets\n\nExample:\n\n```json\n[{\"cmd\": \"add_cut_sheet\", \"width\": 600, \"height\": 300,\n  \"bodies\": [\"Rib 3\", \"Spar\"], \"count\": 2},\n {\"cmd\": \"edit_cut_sheet_part\", \"drawing\": \"CutSheet1\", \"part\": 2, \"turn\": 90},\n {\"cmd\": \"export_cut_sheet\", \"drawing\": \"CutSheet1\", \"path\": \"ribs.dxf\", \"labels\": true}]\n```\n\nClasses: the commands and the query are the model's, `export_cut_sheet`\nwrites a file (`classes.rs`); MCP's `model_export` takes `cut_sheet` (and\n`labels`) to write one as DXF or SVG. Tests:\n`core/model-drawing/src/cut_sheet_tests.rs` (a plate with two holes and\na slot seen with its edges twice and a seam: one outer loop and three\ninner within 1e-6 mm; a blind hole; placing and turning; overlaps,\ntouching and nesting; the DXF and SVG read back with their layers and\nsizes; a polyline as a spline; B-splines cut, turned and as Béziers; a\nplate whose top is a cubic B-spline split by a seam: one spline again\nwith its degree, knots and control points within 1e-6 mm, read back from\nthe DXF as a `SPLINE` and written in the SVG as a cubic Bézier; the\nspline turned with its part), `core/model-tests/drawing/src/cut_sheet_tests.rs`\n(the commands and queries on the mock kernel: a part added with a count,\na parameter change, a deleted body marked missing, overlaps and parts\noff the sheet, the generic drawing commands, undo, the design file, the\nfiles written and read back), `tools/cli/tests/cut_sheet.json`\n(`cli.cut_sheet`: a plate with two holes and a slot through OCCT, and a\nplate whose top is a B-spline of degree 2, its control points on the\nsheet),\n`tools/ui-drawings-test.sh` (New Drawing › Cut Sheet, two bodies added,\nDXF written).\n\n## Bill of Materials kinds and the Sheet Metal list\n\n**Flat Pattern parts on cut sheets.** `add_cut_sheet` and\n`add_cut_sheet_parts` take `\"flat\": true`: each body's part is then its\nFlat Pattern instead of a face's silhouette, a new kind of part (`flat` in\nthe file's part and in the queries): its developed blank from the body's\nown Flat Pattern settings and side, its outline (each region's exterior\nand holes, pieces of one line or circle joined again) as cut edges on\n`CUT_OUTER` and `CUT_INNER`, and its bends' centre lines on `BEND_UP` and\n`BEND_DOWN` as the Flat Pattern's DXF has them (in the SVG, layers of open\npaths). A body in `bodies` may give its own `count`\n(`{\"body\": \"F6.b0\", \"count\": 2}`). A flat part takes no `face` (refused in\n`add_cut_sheet_parts` and `edit_cut_sheet_part`). Adding a body whose\npattern cannot be developed is refused with the reason; a flat part whose\nbody is gone or whose pattern can no longer be developed stays on the\nsheet with a warning (`part 2 (Body1): ...`), as a missing part does. The\n`cut_sheet` query's parts add `flat` and `bends` (their count), with\n`geometry` `bend_lines` (`[{\"line\": [a, b], \"up\"}]` on the sheet);\n`export_cut_sheet` answers `bends` too.\n\n### Sheet process profiles > Marks, profile layers and Flat Pack editing\n\nA cut sheet's part takes `marks` (`add_cut_sheet_parts` with the parts,\n`edit_cut_sheet_part` in place of the part's): `[{\"sketch\":\"F9\",\"kind\":\"engrave\"}]`,\n`kind` `engrave` or `score`. Each sketch's curves and text outlines\n(construction curves left out) are laid on the part along the face it is\nseen along (on a Flat Pattern part, in its fixed panel's plane, mirrored\nfor a back view) and placed with it; `export_cut_sheet` writes them on the\npart's profile's engrave and score layers (`ENGRAVE`, `SCORE` for laser\nsheet and metal; `PRINT`, `SCORE` for board) and as SVG layers. A Flat\nPattern part's bend lines take its profile's bend layers (`BEND_UP` and\n`BEND_DOWN` for metal, `CREASE` and `CREASE_REVERSE` for board, `SCORE` for\nlaser sheet), and a kerf bend's slits are cut on `CUT_INNER` in place of its\nline. A part's profile is its body's sheet rules', else its component's\nmaterial's, else metal. The Materials window's **Sheet Process** (By Class,\nnaming the class's, or Metal, Board, Laser Sheet) sets a material's\n`sheet_process` (`edit_material`). `export_die_line` takes `marks` too, laid on the\nFlat Pattern's fixed panel.\n",
+    "truncated": false
+  }
+]

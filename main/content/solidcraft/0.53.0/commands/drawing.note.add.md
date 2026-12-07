@@ -770,6 +770,7 @@ anchor: {sheet: id or name}, {view: id}, {edge: {view, edge}} or {corner: {view,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.note.add.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.note.add.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/drawing.note.add.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

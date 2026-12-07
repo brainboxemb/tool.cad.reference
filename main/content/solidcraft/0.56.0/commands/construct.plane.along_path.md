@@ -929,6 +929,7 @@ path: edge or sketch curve ref; t: expr, 0…1 along it (default 0.5); name? The
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/construct.plane.along_path.md) | metadata changed | input: modified, output: modified |
 | 0.56.0 (current) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.plane.along_path.md) | unchanged | input: modified |
 | [0.53.0](../../0.53.0/commands/construct.plane.along_path.md) | unchanged | unchanged |

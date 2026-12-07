@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets a typed property of a component, occurrence or body. Result: owner, set, key, type, value (as stored), edited. Its reference: model_reference {\"command\": \"set_property\"}.",
+  "examples": [
+    {
+      "cmd": "set_property",
+      "key": "Mark",
+      "owner": "C0",
+      "set": "Identity",
+      "value": "W-12"
+    },
+    {
+      "cmd": "set_property",
+      "key": "Width",
+      "owner": "C0",
+      "set": "Identity",
+      "type": "length",
+      "value": "1.2 m"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_property"
+    },
+    "key": {
+      "description": "The key (Mark), without /",
+      "type": "string"
+    },
+    "library": {
+      "description": "The profile of Print Printer or Print Process as a library's item: copied in, or the design's copy reused",
+      "enum": [
+        "base",
+        "user",
+        "project"
+      ],
+      "type": "string"
+    },
+    "owner": {
+      "description": "The owner by id or name: a component (C2, C0 the root), an occurrence (O3, Wall:2, O1/O4) or a body (F7.b0)",
+      "minLength": 1,
+      "type": "string"
+    },
+    "project": {
+      "description": "The project's folder, when the design is in one",
+      "type": "string"
+    },
+    "set": {
+      "description": "The property set (Identity); case does not matter",
+      "type": "string"
+    },
+    "source": {
+      "description": "Where the value came from; default user (never computed)",
+      "enum": [
+        "user",
+        "rvt",
+        "ifc",
+        "ipt",
+        "f3d",
+        "library",
+        "3mf"
+      ],
+      "type": "string"
+    },
+    "type": {
+      "description": "Its type: text, integer, number, length, area, volume, mass, angle, boolean (yes/no) or date, or an own type's name; left out: the property's, else what the value is",
+      "type": "string"
+    },
+    "unit": {
+      "description": "A quantity's unit a number or bare text is in; a number's label",
+      "type": "string"
+    },
+    "value": {
+      "description": "The value; optional with a type that has a default, or for an existing property: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type's unit, else the design's, unless it names its own (\"1.2 m\", \"500 g\")",
+      "type": [
+        "number",
+        "string",
+        "boolean"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "owner",
+    "set",
+    "key"
+  ],
+  "title": "set_property",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

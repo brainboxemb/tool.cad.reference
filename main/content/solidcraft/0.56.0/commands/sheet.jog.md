@@ -740,6 +740,7 @@ line: sketch + curve (a sketch line across a flat panel; followed when the sketc
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sheet.jog.md) | metadata changed | output: modified |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

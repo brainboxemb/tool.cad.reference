@@ -136,6 +136,7 @@ plugin: name or id of an installed plugin; synchronously compile into the plugin
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/plugin.precompile.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/plugin.precompile.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/plugin.precompile.md) | added | not compared |

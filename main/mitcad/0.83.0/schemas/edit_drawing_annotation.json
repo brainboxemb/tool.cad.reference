@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {\"command\": \"edit_drawing_annotation\"}.",
+  "examples": [
+    {
+      "annotation": 3,
+      "cmd": "edit_drawing_annotation",
+      "drawing": "D1",
+      "move": [
+        5,
+        0
+      ]
+    },
+    {
+      "annotation": 4,
+      "cmd": "edit_drawing_annotation",
+      "drawing": "D1",
+      "height": null,
+      "text": "2x"
+    }
+  ],
+  "properties": {
+    "along": {
+      "description": "A linear dimension's direction",
+      "enum": [
+        "horizontal",
+        "vertical",
+        "aligned"
+      ],
+      "type": "string"
+    },
+    "angle": {
+      "description": "A hatch's angle, degrees",
+      "enum": [
+        45,
+        135
+      ],
+      "type": "integer"
+    },
+    "annotation": {
+      "description": "The annotation by its id",
+      "type": "integer"
+    },
+    "at": {
+      "description": "Its dimension line or text through this point; a text note's new place: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "edit_drawing_annotation"
+    },
+    "color": {
+      "description": "A dimension's, a hole callout's, a center mark's or a centerline's own color on the sheet and in the exported files; null: Auto, the sheet's ink",
+      "enum": [
+        "red",
+        "yellow",
+        "green",
+        "cyan",
+        "blue",
+        "magenta",
+        "gray",
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "finish": {
+      "description": "A surface finish symbol; null removes it",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "format": {
+      "description": "What of its value's format changes (model_reference {\"section\": \"Annotations on drawing views\"})",
+      "type": "object"
+    },
+    "frame": {
+      "description": "A feature control frame (model_reference {\"section\": \"Annotations on drawing views\"})",
+      "type": "object"
+    },
+    "height": {
+      "description": "Its letters' height, mm (null: the drawing's); null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "hidden": {
+      "description": "An annotation on a view hidden on the sheet (kept, not drawn, exported or printed), or shown again",
+      "type": "boolean"
+    },
+    "letter": {
+      "description": "A datum label's letter",
+      "type": "string"
+    },
+    "line_offset": {
+      "description": "Its dimension line's offset, mm; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "move": {
+      "description": "Its line or text moved by this (a drag): [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "pattern": {
+      "description": "A line's or an arc's pattern; a center mark's or a centerline's own (null: Auto, the drawing's)",
+      "enum": [
+        "continuous",
+        "dashed",
+        "chain",
+        "phantom",
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pen": {
+      "description": "A line's or an arc's pen by its older name",
+      "enum": [
+        "thin",
+        "thick",
+        "extra_thick",
+        "hidden",
+        "chain"
+      ],
+      "type": "string"
+    },
+    "picks": {
+      "description": "What it is attached to: picks of model topology seen in the view ({\"body\", \"occurrence\", \"edge\" or \"face\", \"point\": start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found",
+      "items": {
+        "type": [
+          "object",
+          "array"
+        ]
+      },
+      "type": "array"
+    },
+    "points": {
+      "description": "A line's or an arc's points, as when it was added",
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "reach": {
+      "description": "A center mark's or a centerline's ends, paper mm, signed (positive runs on, negative stops short, 0 where it always ended): a line's or an arc's start and end, a cross's left, right, top and bottom arms; each given changes; with linked (Link Ends) an end given moves its opposite by as much; null: all 0, not linked",
+      "properties": {
+        "bottom": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "left": {
+          "type": "number"
+        },
+        "linked": {
+          "type": "boolean"
+        },
+        "right": {
+          "type": "number"
+        },
+        "start": {
+          "type": "number"
+        },
+        "top": {
+          "type": "number"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "refs": {
+      "description": "With points: what a line's or an arc's points refer to, one per point (a pick or null); without it a point left where it was keeps its reference and one moved drops it",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "type": "array"
+    },
+    "slide": {
+      "description": "A datum label's triangle or a frame's arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "spacing": {
+      "description": "A hatch's spacing, paper mm, 0.5 to 20",
+      "type": "number"
+    },
+    "table": {
+      "description": "A hole table's, a parts list's or a bend table's settings (model_reference {\"section\": \"Tables on drawing views\"})",
+      "type": "object"
+    },
+    "terminator": {
+      "description": "A datum label's terminator; null: by its pick",
+      "enum": [
+        "triangle",
+        "dot",
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text": {
+      "description": "Its words",
+      "type": "string"
+    },
+    "text_offset": {
+      "description": "Its text's offset [x, y], mm; null sets it back",
+      "items": {
+        "type": "number"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "tolerance": {
+      "description": "Its tolerance; null removes it (model_reference {\"section\": \"Annotations on drawing views\"})",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "weld": {
+      "description": "A weld symbol's welds, sizes and tail as a whole (model_reference {\"section\": \"Weld symbols on drawing views\"})",
+      "type": "object"
+    },
+    "width": {
+      "description": "A line's or an arc's width",
+      "enum": [
+        "thin",
+        "thick",
+        "extra_thick"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "annotation"
+  ],
+  "title": "edit_drawing_annotation",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

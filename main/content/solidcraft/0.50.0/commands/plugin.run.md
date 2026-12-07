@@ -767,6 +767,7 @@ path, approval: exact hash from plugin.inspect after reviewing permissions, entr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/plugin.run.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/plugin.run.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/plugin.run.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/plugin.run.md) | unchanged | unchanged |

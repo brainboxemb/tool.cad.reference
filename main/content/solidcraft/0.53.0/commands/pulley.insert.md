@@ -250,6 +250,7 @@ profile (gt2: 2 mm pitch | htd3m | htd5m), teeth (10..200: the grooves), belt_wi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/pulley.insert.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/pulley.insert.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/pulley.insert.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

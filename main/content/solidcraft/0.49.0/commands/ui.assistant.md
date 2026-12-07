@@ -85,6 +85,7 @@ Show or hide Assistant in the app. Headless calls are refused without changing t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/ui.assistant.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/ui.assistant.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/ui.assistant.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/ui.assistant.md) | unchanged | unchanged |

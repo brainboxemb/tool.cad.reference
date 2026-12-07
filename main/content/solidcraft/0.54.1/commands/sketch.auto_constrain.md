@@ -216,6 +216,7 @@ tolerance?: mm (default 0.01), angle_tolerance?: deg (default 1), dimensions?: b
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.auto_constrain.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.auto_constrain.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.auto_constrain.md) | unchanged | unchanged |

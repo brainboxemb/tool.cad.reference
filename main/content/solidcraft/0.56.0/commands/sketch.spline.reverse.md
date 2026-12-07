@@ -148,6 +148,7 @@ curve: spline id (fit point, control point or closed): its last point becomes it
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.spline.reverse.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.spline.reverse.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.spline.reverse.md) | unchanged | unchanged |

@@ -910,6 +910,7 @@ type: rigid|revolute|slider|cylindrical|pin_slot|planar|ball, or a relation: par
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/joint.create.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/joint.create.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/joint.create.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/joint.create.md) | unchanged | output: modified |

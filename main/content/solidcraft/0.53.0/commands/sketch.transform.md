@@ -346,6 +346,7 @@ entities: [curve/point ids], factor?: number (scale), angle?: degrees (turn), ce
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.transform.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.transform.md) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/sketch.transform.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | input: modified |

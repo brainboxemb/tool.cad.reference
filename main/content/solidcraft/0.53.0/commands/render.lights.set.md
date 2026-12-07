@@ -693,6 +693,7 @@ name; id except add; settings?: full unsaved RenderSetup; expected_revision?:u64
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/render.lights.set.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.lights.set.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.lights.set.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

@@ -125,6 +125,7 @@ value?: bool (default toggles): project a face's edges when a sketch is created 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.auto_project.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.auto_project.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.auto_project.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/sketch.auto_project.md) | unchanged | unchanged |

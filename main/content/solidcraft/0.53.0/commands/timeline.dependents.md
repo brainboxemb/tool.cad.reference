@@ -159,6 +159,7 @@ feature: id|name → features deleted with it, and features that would fail with
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/timeline.dependents.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/timeline.dependents.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/timeline.dependents.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

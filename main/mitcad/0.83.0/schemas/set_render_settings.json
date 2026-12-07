@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes the given fields of the render settings, per section. Result: changed. Its reference: model_reference {\"command\": \"set_render_settings\"}.",
+  "examples": [
+    {
+      "background": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "mode": "color"
+      },
+      "cmd": "set_render_settings",
+      "film": {
+        "exposure": 0.5,
+        "view_transform": "filmic"
+      }
+    }
+  ],
+  "properties": {
+    "background": {
+      "additionalProperties": false,
+      "description": "What the render shows behind the bodies; the fields given change, null gives a field its default",
+      "properties": {
+        "color": {
+          "description": "color: the colour: sRGB [r, g, b], each in [0, 1]",
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "mode": {
+          "description": "The view's background, a colour, or the environment",
+          "enum": [
+            "view",
+            "color",
+            "environment"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cmd": {
+      "const": "set_render_settings"
+    },
+    "environment": {
+      "additionalProperties": false,
+      "description": "The light around the design; the fields given change, null gives a field its default",
+      "properties": {
+        "image": {
+          "description": "image: the HDR image file",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preset": {
+          "description": "The lighting",
+          "enum": [
+            "studio",
+            "studio_white",
+            "studio_dark",
+            "outdoor",
+            "image"
+          ],
+          "type": "string"
+        },
+        "rotation": {
+          "description": "Its rotation about Z, radians",
+          "type": "number"
+        },
+        "strength": {
+          "description": "Its strength (at most 100)",
+          "type": "number"
+        },
+        "sun_azimuth": {
+          "description": "outdoor: the sun's azimuth, radians",
+          "type": "number"
+        },
+        "sun_elevation": {
+          "description": "outdoor: the sun's elevation, radians",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "film": {
+      "additionalProperties": false,
+      "description": "The exposure; the fields given change, null gives a field its default",
+      "properties": {
+        "exposure": {
+          "description": "Exposure in stops (-10 to 10)",
+          "type": "number"
+        },
+        "view_transform": {
+          "description": "How light becomes colours",
+          "enum": [
+            "standard",
+            "filmic",
+            "neutral"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ground": {
+      "additionalProperties": false,
+      "description": "The ground under the design; the fields given change, null gives a field its default",
+      "properties": {
+        "height": {
+          "description": "The ground's height, mm (null: under the design)",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "reflections": {
+          "description": "Reflections on the ground",
+          "type": "boolean"
+        },
+        "shadows": {
+          "description": "Shadows on the ground",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "output": {
+      "additionalProperties": false,
+      "description": "The image; the fields given change, null gives a field its default",
+      "properties": {
+        "aspect": {
+          "description": "The view's aspect or width x height",
+          "enum": [
+            "view",
+            "fixed"
+          ],
+          "type": "string"
+        },
+        "denoise": {
+          "description": "Denoise",
+          "type": "boolean"
+        },
+        "format": {
+          "description": "The file's format",
+          "enum": [
+            "png",
+            "png16",
+            "jpeg",
+            "exr"
+          ],
+          "type": "string"
+        },
+        "height": {
+          "description": "fixed: height in pixels",
+          "type": "integer"
+        },
+        "quality": {
+          "description": "jpeg: its quality",
+          "type": "integer"
+        },
+        "samples": {
+          "description": "Samples per pixel",
+          "type": "integer"
+        },
+        "time_limit": {
+          "description": "A time limit in seconds",
+          "type": "number"
+        },
+        "transparent": {
+          "description": "A transparent background",
+          "type": "boolean"
+        },
+        "width": {
+          "description": "Width in pixels",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "set_render_settings",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "MCP refuses environment.image (an image file read).",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

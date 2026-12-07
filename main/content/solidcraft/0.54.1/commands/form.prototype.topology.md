@@ -463,6 +463,7 @@ tool: extrude_faces|extrude_edges|delete_faces|dissolve|erase_and_fill|fill_hole
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/form.prototype.topology.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/form.prototype.topology.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/form.prototype.topology.md) | unchanged | unchanged |

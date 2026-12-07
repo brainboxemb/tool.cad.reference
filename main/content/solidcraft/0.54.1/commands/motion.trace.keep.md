@@ -1057,6 +1057,7 @@ occurrence: id|name, or an occurrence path [ids] (an instance inside sub-assembl
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/motion.trace.keep.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/motion.trace.keep.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/motion.trace.keep.md) | unchanged | unchanged |

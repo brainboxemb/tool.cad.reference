@@ -266,6 +266,7 @@ name, expression, unit?: as parameters.change (text: a text parameter, its expre
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/parameters.add.md) | metadata changed | input: modified |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/parameters.add.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/parameters.add.md) | unchanged | unchanged |

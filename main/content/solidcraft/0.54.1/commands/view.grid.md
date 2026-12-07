@@ -116,6 +116,7 @@ on?: bool (omitted: toggle) → on?; show the viewport grid
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/view.grid.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/view.grid.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/view.grid.md) | unchanged | unchanged |

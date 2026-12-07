@@ -816,6 +816,7 @@ component?: id or name (default active); descendants?: bool (default true); abou
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/component.properties.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/component.properties.md) | unchanged | unchanged |
 | 0.54.1 (current) | metadata changed | output: modified |
 | [0.53.0](../../0.53.0/commands/component.properties.md) | unchanged | unchanged |

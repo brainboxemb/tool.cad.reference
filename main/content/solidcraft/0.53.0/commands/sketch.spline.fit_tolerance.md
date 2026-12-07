@@ -284,6 +284,7 @@ points: [[x,y]…] (2…10000, plain coordinates, in order along the contour): o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.spline.fit_tolerance.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.spline.fit_tolerance.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.spline.fit_tolerance.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | input: modified |

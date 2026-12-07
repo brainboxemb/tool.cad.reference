@@ -446,6 +446,7 @@ body, face: existing CAD source; segments?: [U,V] (2,2); continuity?:0|1. Edit i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/form.surface.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/form.surface.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/form.surface.md) | unchanged | unchanged |

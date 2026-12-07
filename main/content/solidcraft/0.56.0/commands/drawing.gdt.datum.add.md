@@ -338,6 +338,7 @@ view: id; controls; at: [x, y] the middle of the box's lower side, paper mm from
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.gdt.datum.add.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

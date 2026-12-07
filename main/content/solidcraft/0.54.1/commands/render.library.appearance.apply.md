@@ -482,6 +482,7 @@ id: SURF-* or SELENE-AP-*; variant: uniform_opaque (required); bodies: 1..256 ex
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/render.library.appearance.apply.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.library.appearance.apply.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.library.appearance.apply.md) | unchanged | unchanged |

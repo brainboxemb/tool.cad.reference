@@ -1,0 +1,48 @@
+[
+  {
+    "brief": false,
+    "command": "activate_component",
+    "path": "Components and occurrences > Component commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes a component the active one, which new features go into. Result: component; with opening also previous. Its reference: model_reference {\"command\": \"activate_component\"}.",
+      "examples": [
+        {
+          "cmd": "activate_component",
+          "component": "C2"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "activate_component"
+        },
+        "component": {
+          "description": "The component: its uid (C2; C0 the root) or name",
+          "type": "string"
+        },
+        "opening": {
+          "default": false,
+          "description": "As the document opens: no undo step, no new revision, nothing recomputed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "component"
+      ],
+      "title": "activate_component",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Component commands and queries",
+    "sections": [],
+    "text": "Components and occurrences > Component commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `activate_component` | `component` (uid or name; `C0` the root), `opening` (default false: one undo step; true: as the document opens, mitcad#426, with no undo step and no new revision, so the document stays as modified as it was and nothing is recomputed; the application activates again the component a design read from a file stores as active, mitcad#1678, which checks it can still be active, and the root of an import) | `component`; with `opening` also `previous`, the component that was active |\n\n## Joints inside a library design\n\nA library design whose parts are components joined by joints (a box\nwhose lid turns on a revolute hinge with limits, a folding stand, a\nclamp) keeps its components and joints when it is inserted, so that its\nhinge opens and closes in the design with Drive Joint and Animate Joint\nand its limits hold. It is the mechanism of [A whole design linked with\nits components](#a-whole-design-linked-with-its-components-mitcad2209),\nextended to library parts:\n\n- **Script-built designs.** A library's generator makes such a design\n  with commands alone, in a script (`run_script`, `mitcad-cli run`):\n  `create_component` for each part (with its `transform`), the part's\n  features while it is active, `activate_component` of `C0`,\n  `ground_occurrence`, and `add_joint` with its `kind`, origins on the\n  parts (`{\"occurrence\": \"Lid:1\", \"geometry\": {\"point\": [0, 0, 0]}}`) and\n  `limits`; an `expect` of the `joints` query checks that it holds.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Picks again the references the features' warnings found again, and fits threads' faces. Result: warnings, fixed, changed, followed, left, fitted, choices, label, message. Its reference: model_reference {\"command\": \"auto_fix\"}.",
+  "examples": [
+    {
+      "cmd": "auto_fix"
+    },
+    {
+      "cmd": "auto_fix",
+      "features": [
+        "F3"
+      ],
+      "shared": "own"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "auto_fix"
+    },
+    "features": {
+      "description": "The features; every feature when left out or empty",
+      "items": {
+        "description": "A feature",
+        "pattern": "^F(0|[1-9][0-9]*)$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "shared": {
+      "description": "What a thread's fit does with a named parameter other places use too: change it (parameter) or give the dimension its own value (own); left out, such a fit is left and choices names it",
+      "enum": [
+        "parameter",
+        "own"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "auto_fix",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

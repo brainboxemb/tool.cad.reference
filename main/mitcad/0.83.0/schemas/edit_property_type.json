@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes an own property type. Result: name. Its reference: model_reference {\"command\": \"edit_property_type\"}.",
+  "examples": [
+    {
+      "cmd": "edit_property_type",
+      "default": null,
+      "name": "Finish",
+      "values": [
+        "matt",
+        "gloss",
+        "satin"
+      ]
+    }
+  ],
+  "properties": {
+    "base": {
+      "description": "Its base type, only while no property uses it",
+      "enum": [
+        "text",
+        "integer",
+        "number",
+        "length",
+        "area",
+        "volume",
+        "mass",
+        "angle",
+        "boolean",
+        "date"
+      ],
+      "type": "string"
+    },
+    "cmd": {
+      "const": "edit_property_type"
+    },
+    "default": {
+      "description": "Its default; null removes it",
+      "type": [
+        "number",
+        "string",
+        "boolean",
+        "null"
+      ]
+    },
+    "description": {
+      "description": "Its description",
+      "type": "string"
+    },
+    "name": {
+      "description": "The type",
+      "type": "string"
+    },
+    "new_name": {
+      "description": "Its new name; its properties follow",
+      "type": "string"
+    },
+    "unit": {
+      "description": "Its unit; null removes it",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "values": {
+      "description": "The allowed values; each property's value must stay allowed",
+      "items": {
+        "type": [
+          "number",
+          "string",
+          "boolean"
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "edit_property_type",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

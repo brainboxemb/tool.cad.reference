@@ -240,6 +240,7 @@ view: model|image|fit|actual|denoise_mask. Guide-mask view requires a selected c
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/render.result.view.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.result.view.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.result.view.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/render.result.view.md) | unchanged | unchanged |

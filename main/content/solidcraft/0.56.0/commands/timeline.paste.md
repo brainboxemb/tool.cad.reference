@@ -337,6 +337,7 @@ translate?: [x,y,z] (moves the copies' geometry); component?: where the copies g
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/timeline.paste.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/timeline.paste.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/timeline.paste.md) | unchanged | unchanged |

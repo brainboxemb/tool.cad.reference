@@ -1,0 +1,211 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.57.0",
+  "title": "sketch.group.open",
+  "type": "reference",
+  "url": "/solidcraft/0.57.0/commands/sketch.group.open.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.57.0/commands/sketch.group.open.json) · [Exact engine.describe JSON](../../../../solidcraft/0.57.0/describe/sketch.group.open.json)
+
+## Input JSON Schema
+
+Open a group to edit its contents in place, without ungrouping it: it stays where it is (its axis, and everything outside it, is held where it is while it is open), the constraints it holds drive again, and its curves can be changed with every sketch tool. Curves drawn while it is open join it when it closes. Another open group is closed first.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` group ` | ` string ` | Yes | The group's id. |  |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or name. Default: the one being edited. |  |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### Input JSON Schema type SketchTarget
+
+` integer ` \| ` string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Open a group to edit its contents in place, without ungrouping it: it stays where it is (its\naxis, and everything outside it, is held where it is while it is open), the constraints it\nholds drive again, and its curves can be changed with every sketch tool. Curves drawn while\nit is open join it when it closes. Another open group is closed first.",
+  "properties": {
+    "group": {
+      "description": "The group's id.",
+      "type": "string"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch: its feature id or name. Default: the one being edited."
+    }
+  },
+  "required": [
+    "group"
+  ],
+  "title": "GroupOpenParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.group.open\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` dropped ` | ` array ` of (` string `) | Yes | The ids of the constraints it held that did not hold where the geometry is (a turned group's horizontals, a resized group's dimensions driven by parameters), and were removed. |  |
+| ` group ` | ` string ` | Yes | The id of the group now open. |  |
+| ` restored ` | ` array ` of (` string `) | Yes | The ids of the constraints it held that drive again. |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |  |
+| ` closed ` | ` string \| null ` | No | The id of the group that was open before and was closed first. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` dropped `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` restored `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.group.open` returns.",
+  "properties": {
+    "closed": {
+      "description": "The id of the group that was open before and was closed first.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dropped": {
+      "description": "The ids of the constraints it held that did not hold where the geometry is (a turned\ngroup's horizontals, a resized group's dimensions driven by parameters), and were removed.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "group": {
+      "description": "The id of the group now open.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "restored": {
+      "description": "The ids of the constraints it held that drive again.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "group",
+    "restored",
+    "dropped",
+    "sketch"
+  ],
+  "title": "GroupOpenResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+group: id. Opens the group to edit its curves in place, without ungrouping it: the group stays where it is (its axis, and everything outside the group, is held where it is while it is open), the constraints it held drive again (those that no longer hold where the geometry is, as after a turn or a resize, are removed: `dropped`), and its curves can be trimmed, filleted, dimensioned, dragged one by one, deleted, and drawn to. One group is open at a time: another open group is closed first (`closed`). Finishing the sketch closes it. Returns group, restored, dropped, closed?
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "c_group",
+  "id": "sketch.group.open",
+  "label": "Edit Group Contents",
+  "panel": "",
+  "params": "group: id. Opens the group to edit its curves in place, without ungrouping it: the group stays where it is (its axis, and everything outside the group, is held where it is while it is open), the constraints it held drive again (those that no longer hold where the geometry is, as after a turn or a resize, are removed: `dropped`), and its curves can be trimmed, filleted, dimensioned, dragged one by one, deleted, and drawn to. One group is open at a time: another open group is closed first (`closed`). Finishing the sketch closes it. Returns group, restored, dropped, closed?",
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.57.0 (current) | metadata changed | unchanged |
+| [0.56.0](../../0.56.0/commands/sketch.group.open.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

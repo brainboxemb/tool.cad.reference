@@ -671,6 +671,7 @@ entities: [ids], count, spacing; count2?, spacing2?; counts: positive integer nu
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.pattern.rectangular.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.pattern.rectangular.md) | unchanged | unchanged |
 | 0.54.1 (current) | metadata changed | input: modified |
 | [0.53.0](../../0.53.0/commands/sketch.pattern.rectangular.md) | unchanged | input: modified |

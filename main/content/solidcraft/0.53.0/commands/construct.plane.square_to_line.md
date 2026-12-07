@@ -843,6 +843,7 @@ line: straight edge, sketch line or axis ref; point: vertex, sketch point, const
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/construct.plane.square_to_line.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/construct.plane.square_to_line.md) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.plane.square_to_line.md) | unchanged | input: modified |
 | 0.53.0 (current) | unchanged | unchanged |

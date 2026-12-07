@@ -752,6 +752,7 @@ bodies?: [names] (default: all, in world placement, but those in `against`; a na
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/inspect.interference.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/inspect.interference.md) | unchanged | unchanged |
 | 0.54.1 (current) | metadata changed | input: modified, output: modified |
 | [0.53.0](../../0.53.0/commands/inspect.interference.md) | metadata changed | input: modified, output: modified |

@@ -251,6 +251,7 @@ component: id or name (0 or "root": the design's own properties) → component, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/component.metadata.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/component.metadata.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/component.metadata.md) | unchanged | unchanged |

@@ -476,6 +476,7 @@ body?: a placed body name (default visible bodies); direction?: X, Y, Z or [x,y,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/inspect.overhang.report.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -107,6 +107,7 @@ pattern: exact pattern id. Refuses while any fill references it. Removes an unus
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.pattern.delete.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.pattern.delete.md) | unchanged | unchanged |
 | [0.53.0](../../0.53.0/commands/drawing.pattern.delete.md) | unchanged | unchanged |

@@ -200,6 +200,7 @@ group: id. Turns the group back into plain geometry, its axis staying as a plain
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/sketch.group.ungroup.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

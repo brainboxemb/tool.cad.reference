@@ -158,6 +158,7 @@ template: a field template such as MGN{size: 7|9|12|15}R{length: int 40..2000}; 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/generator.template.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

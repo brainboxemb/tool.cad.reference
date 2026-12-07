@@ -173,6 +173,7 @@ body?: world body name and edge?: edge index, together (default: the last select
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/select.edge_loop.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/select.edge_loop.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/select.edge_loop.md) | unchanged | unchanged |
 | 0.53.0 (current) | unchanged | unchanged |

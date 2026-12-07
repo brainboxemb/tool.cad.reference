@@ -486,6 +486,7 @@ frame: id; set: {controls?, at?, characteristic?, tolerance_mm?, diameter?, mate
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.57.0](../../0.57.0/commands/drawing.gdt.frame.edit.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.
