@@ -17,7 +17,8 @@ No loose Python scripts or repository-level implementation package. Historical r
 
 Run from the repository root after installing the local packages:
 
-- python -m cad_reference build --out build/reference
+- python -m cad_reference build --latest-only --out build/reference (production scope)
+- python -m cad_reference build --out build/archive (full local archival scope)
 - python -m cad_reference --help
 - python -m cad_reference.candidate --help
 - python -m cad_reference_solidcraft.describe --help
@@ -31,4 +32,4 @@ Tests: run python -m unittest discover -s modules/<owner>/tests -v for each owne
 
 ## Migration
 
-Phase 1 moved ownership/imports and packaging. Phase 2 replaces Python HTML presentation with Markdown and structured front matter in each scope. Pages depends only on publication and stages prepared data into the exact source template of each lane. See [website architecture](website.md). Existing native paths remain the compatibility contract. No consumer repository changes are included.
+Phase 1 moved ownership/imports and packaging. Phase 2 replaces Python HTML presentation with Markdown and structured front matter in each scope. Pages depends only on publication and stages prepared data into the exact source template of each lane. See [website architecture](website.md). Native paths for the latest published versions are unchanged; historical native lookup uses pinned source snapshots or archival builds. No consumer repository changes are included.

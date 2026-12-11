@@ -23,6 +23,7 @@ Acceptance: published notes are traceable to an exact backend release and its na
 
 - Maintain the existing compact release overview, field tables, nested structure navigation and source explanations through the shared Hugo style and browser qualification.
 - Address demonstrated readability or navigation defects rather than introducing a second presentation model.
+- Keep Pages publication limited to the latest captured reference per backend and adjacent API changes. Preserve historical source evidence and the full local archival build.
 
 ## 4. Consumer adoption
 
