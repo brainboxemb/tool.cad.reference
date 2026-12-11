@@ -12,7 +12,7 @@
   <main data-pilot-object="{{ .Params.pilotObject }}">
     <h1>{{ .Title }}</h1>
     <p><a id="open-reference" href="{{ .Params.pilotShellUrl }}">Open reference</a></p>
-    {{ if .Params.pilotPacked }}<p><a href="{{ .Params.pilotFallback }}">Full Markdown on GitHub (current build branch)</a></p>{{ else }}<p><a href="{{ .Params.pilotObject }}">{{ if .Params.pilotCompact }}Compact Markdown (native source links){{ else }}Original Markdown{{ end }}</a></p>{{ end }}
+    {{ if .Params.pilotPacked }}{{ with .Params.pilotFallback }}<p><a href="{{ . }}">Full Markdown from the published build revision</a></p>{{ else }}<p>Full Markdown is available in the prepared build; this local experiment requires JavaScript.</p>{{ end }}{{ else }}<p><a href="{{ .Params.pilotObject }}">{{ if .Params.pilotCompact }}Compact Markdown (native source links){{ else }}Original Markdown{{ end }}</a></p>{{ end }}
     <noscript>Enable JavaScript for the reference viewer, or open the Markdown document.</noscript>
   </main>
 </body>

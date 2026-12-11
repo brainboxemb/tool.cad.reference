@@ -35,7 +35,7 @@ def write_metadata(path, front):
     path.write_text(json.dumps(front, ensure_ascii=False) + "\n\n", encoding="utf-8")
 
 
-def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defer_native=False, packed=False):
+def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defer_native=False, packed=False, fallback_base=None):
     """Keep overview/catalog/research pages static; share command/detail shells."""
     prepare_static(source, stage)
     shutil.copytree(source / "data", stage / "data")
@@ -67,10 +67,12 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defe
                             pilotPacked=packed, pilotDocuments=[])
             shells[shell] = metadata
         shells[shell]["pilotDocuments"].append(obj.stem)
-        front.update(type="pilot-entry", pilotObject=asset_root + "_documents/" + obj.name,
+        front.update(type="pilot-entry",
+                     pilotObject=obj.stem if packed else asset_root + "_documents/" + obj.name,
                      pilotCompact=compact, pilotPacked=packed,
-                     pilotFallback=("https://github.com/brainboxemb/tool.cad.reference/blob/build/" +
-                                    ("dev/" if scope_root != asset_root else "main/") + relative.as_posix()),
+                     pilotFallback=(fallback_base.rstrip("/") + "/" +
+                                    ("dev/" if scope_root != asset_root else "main/") + relative.as_posix())
+                                   if fallback_base else None,
                      pilotShellUrl=scope_root + shell + "?object=" + obj.stem,
                      pilotAssetRoot=scope_root + "_pilot/")
         write_metadata(target, front)
@@ -82,12 +84,14 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defe
 
 
 def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, defer_native=False,
-                       dev_template=None, packed=False):
+                       dev_template=None, packed=False, fallback_base=None):
     """Build a disposable comparison site. Never update Git refs or production."""
     if out.exists() and any(out.iterdir()):
         raise ValueError("Pilot output must be empty")
     if out.resolve().is_relative_to(build.resolve()) or build.resolve().is_relative_to(out.resolve()):
         raise ValueError("Pilot output and build must be separate")
+    if fallback_base and not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/blob/[a-f0-9]{40}", fallback_base):
+        raise ValueError("Markdown fallback must identify an immutable build commit")
     dev_template = dev_template or template
     read_format(template)
     read_format(dev_template)
@@ -109,7 +113,7 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, 
             scope_suffix = "dev/" if lane == "dev" else ""
             expected, dynamic, shells = prepare_hextra_scope(
                 build / lane, stage, objects, asset_root=root, scope_root=root + scope_suffix,
-                defer_native=defer_native, packed=packed)
+                defer_native=defer_native, packed=packed, fallback_base=fallback_base)
             # Keep each lane's renderer pinned to its own source template.
             assets = stage / "static/_pilot"
             for name in ("markdown.mjs", "entry.mjs", "hextra.mjs", "native.mjs"):
@@ -157,12 +161,13 @@ def main():
     parser.add_argument("--parser", type=Path, required=True)
     parser.add_argument("--license", type=Path, required=True)
     parser.add_argument("--base-url", required=True)
+    parser.add_argument("--fallback-base", help="Immutable GitHub build commit URL for full Markdown fallback")
     parser.add_argument("--packed", action="store_true", help="Experimental shared Markdown packs")
     parser.add_argument("--defer-native", action="store_true", help="Load verified native JSON ranges on demand")
     args = parser.parse_args()
     build_hextra_pilot(args.build, args.out, template=args.template, parser=args.parser,
                        license_file=args.license, base_url=args.base_url, defer_native=args.defer_native,
-                       dev_template=args.dev_template, packed=args.packed)
+                       dev_template=args.dev_template, packed=args.packed, fallback_base=args.fallback_base)
 
 
 if __name__ == "__main__":
