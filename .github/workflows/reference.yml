@@ -32,7 +32,7 @@ jobs:
           for owner in solidcraft mitcad comparison reference publication pages; do
             python -m unittest discover -s "modules/$owner/tests" -v
           done
-      - run: python -m cad_reference build --out build/reference
+      - run: python -m cad_reference build --latest-only --out build/reference
         if: steps.inputs.outputs.changed == 'true'
       - uses: actions/setup-go@v5
         if: steps.inputs.outputs.changed == 'true'
@@ -53,8 +53,6 @@ jobs:
           git rev-parse HEAD > prepared-build/main/SOURCE_COMMIT.txt
           git rev-parse HEAD > prepared-build/dev/SOURCE_COMMIT.txt
           python -m cad_reference_pages.assemble --build prepared-build --out generated-site --theme site --dev-theme site --base-url "https://brainboxemb.github.io/tool.cad.reference/"
-          grep -Fq 'Version history' generated-site/solidcraft/0.50.0/commands/solid.box.html
-          grep -Fq 'Native command JSON Schema' generated-site/dev/mitcad/0.70.0/commands/add_feature.html
       - name: Install Chromium layout checker
         if: steps.inputs.outputs.changed == 'true'
         run: |
@@ -62,7 +60,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Browser layout and interaction checks
         if: steps.inputs.outputs.changed == 'true'
-        run: python -m cad_reference_pages.check_layout --site generated-site --out layout-evidence
+        run: python -m cad_reference_pages.check_latest --site generated-site --out layout-evidence
       - uses: actions/upload-artifact@v4
         if: always() && steps.inputs.outputs.changed == 'true'
         with:

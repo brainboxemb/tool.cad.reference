@@ -32,11 +32,12 @@ def change_rows(rows, old, new):
     return table(("Field or JSON Pointer", old, new), summary) + details
 
 
-def detail_body(key, category, delta, old, new, typed):
+def detail_body(key, category, delta, old, new, typed, *, previous_published=True):
     lines = [f"**{category.title()}** · {old} → {new}", "",
              link("Back to version changes", "../changes.md"), ""]
     if category != "added":
-        lines.extend([link("Previous command", f"../../{old}/commands/{key}.md"), ""])
+        lines.extend([link("Previous command", f"../../{old}/commands/{key}.md") if previous_published
+                      else f"Previous command: {old} (historical snapshot; not published as HTML).", ""])
     if category != "removed":
         lines.extend([link("Current command", f"../commands/{key}.md"), ""])
     if category != "changed":
@@ -50,7 +51,7 @@ def detail_body(key, category, delta, old, new, typed):
     return lines + ["Native metadata comparison only; runtime compatibility is not verified.", ""]
 
 
-def comparison_pages(content, prefix, old, new, delta, *, typed):
+def comparison_pages(content, prefix, old, new, delta, *, typed, previous_published=True):
     """One compact index per release and one detail page per changed record."""
     kind = "schema" if typed else "registry"
     label = "Typed schema" if typed else "Registry"
@@ -72,7 +73,7 @@ def comparison_pages(content, prefix, old, new, delta, *, typed):
                 summary = ", ".join(f"{field}: {info['state']} ({len(info['paths'])} paths)" for field, info in sorted(record.items())) if typed else ", ".join(sorted(record))
             rows.append((link(key, f"changes/{filename}"), text(summary)))
             write_page(content, relative, f"{key} — {label.lower()} changes",
-                       detail_body(key, category, record, old, new, typed),
+                       detail_body(key, category, record, old, new, typed, previous_published=previous_published),
                        referenceBackend=prefix.parts[0], referenceVersion=new, referenceKind="change-detail")
         lines.extend(table(("Command", "Change summary"), rows))
     return lines
