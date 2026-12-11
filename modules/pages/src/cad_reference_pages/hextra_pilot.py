@@ -113,6 +113,7 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, 
     with tempfile.TemporaryDirectory(prefix="reference-hextra-pilot-") as directory:
         work = Path(directory)
         objects = work / "objects" if packed else out / "_documents"
+        objects.mkdir(parents=True, exist_ok=True)
         for lane in ("main", "dev"):
             stage, rendered = work / lane, work / (lane + "-public")
             lane_template = template if lane == "main" else dev_template
@@ -133,16 +134,22 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, 
             url = base_url.rstrip("/") + "/" + scope_suffix
             subprocess.run(["hugo", "--source", str(stage), "--destination", str(rendered),
                             "--baseURL", url, "--minify"], check=True)
+            sizes = {"entry_bytes": 0, "shell_bytes": 0, "static_page_bytes": 0}
             for route in expected:
                 page = rendered / route
                 html = page.read_text(encoding="utf-8")
                 if route in dynamic:
+                    sizes["entry_bytes"] += page.stat().st_size
                     if "data-pilot-object=" not in html or page.stat().st_size > 4096:
                         raise RuntimeError(f"Entry is not compact: {lane}/{route}")
-                elif 'class="reference-body ' not in html:
-                    raise RuntimeError(f"Static reference page missing: {lane}/{route}")
+                else:
+                    sizes["static_page_bytes"] += page.stat().st_size
+                    if 'class="reference-body ' not in html:
+                        raise RuntimeError(f"Static reference page missing: {lane}/{route}")
             for route in shells:
-                html = (rendered / route / "index.html").read_text(encoding="utf-8")
+                page = rendered / route / "index.html"
+                sizes["shell_bytes"] += page.stat().st_size
+                html = page.read_text(encoding="utf-8")
                 if "data-pilot-shell=" not in html:
                     raise RuntimeError(f"Missing Hextra shell: {lane}/{route}")
             for path in (stage / "static").rglob("*"):
@@ -156,7 +163,7 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, 
                 if any((lane_out / relative).is_file() for relative in mapping):
                     raise RuntimeError("Manifest variant unexpectedly retained native aliases")
             counts[lane] = {"entries": len(dynamic), "shells": len(shells),
-                            "static_pages": len(expected) - len(dynamic)}
+                            "static_pages": len(expected) - len(dynamic), **sizes}
         print(f"Shared Markdown objects: {len(list(objects.glob('*.md')))}")
         if packed:
             print("Packed Markdown:", json.dumps(pack_documents(objects, out / "_packs"), sort_keys=True))

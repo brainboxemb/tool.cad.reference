@@ -28,6 +28,7 @@ def pack_documents(objects, target, *, limit=PACK_TARGET):
             raise ValueError(f"Unexpected document object: {path}")
         groups.setdefault(path.stem[:2], []).append(path)
     count = 0
+    largest_document = 0
     for prefix, paths in sorted(groups.items()):
         index, pending, payload = {}, [], bytearray()
 
@@ -51,6 +52,7 @@ def pack_documents(objects, target, *, limit=PACK_TARGET):
             raw = path.read_bytes()
             if not raw or digest(raw) != path.stem:
                 raise ValueError(f"Document digest mismatch: {path}")
+            largest_document = max(largest_document, len(raw))
             if pending and len(payload) + len(raw) > limit:
                 flush()
             pending.append((path.stem, len(payload), len(raw)))
@@ -59,8 +61,16 @@ def pack_documents(objects, target, *, limit=PACK_TARGET):
         (target / (prefix + ".json")).write_text(json.dumps(index, sort_keys=True,
             separators=(",", ":")) + "\n", encoding="utf-8")
     verify_packs(objects, target)
+    pack_sizes = [path.stat().st_size for path in target.glob("*.txt")]
+    index_sizes = [path.stat().st_size for path in target.glob("*.json")]
+    if max(pack_sizes, default=0) > max(limit, largest_document):
+        raise ValueError("Document pack exceeded its size bound")
     return {"documents": sum(map(len, groups.values())), "packs": count,
-            "indexes": len(groups), "bytes": sum(p.stat().st_size for p in target.iterdir())}
+            "indexes": len(groups), "bytes": sum(pack_sizes) + sum(index_sizes),
+            "target_bytes": limit, "max_pack_bytes": max(pack_sizes, default=0),
+            "max_index_bytes": max(index_sizes, default=0),
+            "oversized_packs": sum(size > limit for size in pack_sizes),
+            "largest_document_bytes": largest_document}
 
 
 def verify_packs(objects, target):
