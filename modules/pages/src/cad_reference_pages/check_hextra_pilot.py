@@ -53,6 +53,9 @@ def verify(site, out):
                         page.locator('.command:visible a[href$="/commands/solid.box.html"]').click()
                         page.locator('[data-pilot-shell][data-enhanced="true"]').wait_for()
                         assert page.url == command, page.url
+                        if page.locator("[data-pilot-shell]").get_attribute("data-pilot-packed") == "true":
+                            assert any("/_packs/" in url and url.endswith(".json") for url in requests)
+                            assert any("/_packs/" in url and url.endswith(".txt") for url in requests)
                         assert page.locator(".reference-body h1").inner_text() == "solid.box"
                         assert page.locator("#input .field-table").count() > 0
                         assert page.locator("#history").count() == 1

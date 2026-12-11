@@ -5,6 +5,30 @@ const body = root.querySelector('.reference-markdown');
 const status = root.querySelector('[role="status"]');
 const scope = new URL(root.dataset.scope, location.origin);
 
+async function loadPacked(digest) {
+  const base = new URL(root.dataset.documentRoot, location.origin);
+  const indexResponse = await fetch(new URL(digest.slice(0, 2) + '.json', base));
+  if (!indexResponse.ok) throw new Error('Document index unavailable');
+  const index = await indexResponse.json();
+  if (!Object.hasOwn(index, digest)) throw new Error('Document missing from pack index');
+  const [name, offset, length] = index[digest];
+  if (!/^[a-f0-9]{64}\.txt$/.test(name) ||
+      !Number.isSafeInteger(offset) || offset < 0 ||
+      !Number.isSafeInteger(length) || length <= 0) {
+    throw new Error('Invalid document pack descriptor');
+  }
+  const response = await fetch(new URL(name, base));
+  if (!response.ok) throw new Error('Document pack unavailable');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (offset + length > bytes.length) throw new Error('Invalid document pack range');
+  const document = bytes.subarray(offset, offset + length);
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', document));
+  if (Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !== digest) {
+    throw new Error('Document digest mismatch');
+  }
+  return new TextDecoder('utf-8', {fatal: true}).decode(document);
+}
+
 async function render() {
   const params = new URLSearchParams(location.search);
   const digest = params.get('object') || '';
@@ -13,7 +37,7 @@ async function render() {
     throw new Error('Document is not part of this lane and navigation context');
   }
   const url = new URL(digest + '.md', new URL(root.dataset.documentRoot, location.origin));
-  const {front, markdown} = parseDocument(await loadMarkdown(url));
+  const {front, markdown} = parseDocument(root.dataset.pilotPacked === "true" ? await loadPacked(digest) : await loadMarkdown(url));
   if (front.referenceBackend !== root.dataset.backend ||
       front.referenceVersion !== root.dataset.version ||
       front.referenceKind !== root.dataset.kind) {

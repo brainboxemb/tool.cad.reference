@@ -13,6 +13,7 @@ from .assemble import source_sha
 from .payload import report_payload
 from .pilot import conventional_url, prepare_static, store_bytes
 from .native_blocks import compact_document
+from .document_packs import pack_documents
 from .theme import read_format, routes
 
 
@@ -34,7 +35,7 @@ def write_metadata(path, front):
     path.write_text(json.dumps(front, ensure_ascii=False) + "\n\n", encoding="utf-8")
 
 
-def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defer_native=False):
+def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defer_native=False, packed=False):
     """Keep overview/catalog/research pages static; share command/detail shells."""
     prepare_static(source, stage)
     shutil.copytree(source / "data", stage / "data")
@@ -62,11 +63,14 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defe
                         if key in {"referenceBackend", "referenceVersion", "referenceKind"}}
             metadata.update(title="CAD Reference", type="reference", url="/" + shell,
                             pilotShell=True, pilotAssetRoot=scope_root + "_pilot/",
-                            pilotDocumentRoot=asset_root + "_documents/", pilotDocuments=[])
+                            pilotDocumentRoot=asset_root + ("_packs/" if packed else "_documents/"),
+                            pilotPacked=packed, pilotDocuments=[])
             shells[shell] = metadata
         shells[shell]["pilotDocuments"].append(obj.stem)
         front.update(type="pilot-entry", pilotObject=asset_root + "_documents/" + obj.name,
-                     pilotCompact=compact,
+                     pilotCompact=compact, pilotPacked=packed,
+                     pilotFallback=("https://github.com/brainboxemb/tool.cad.reference/blob/build/" +
+                                    ("dev/" if scope_root != asset_root else "main/") + relative.as_posix()),
                      pilotShellUrl=scope_root + shell + "?object=" + obj.stem,
                      pilotAssetRoot=scope_root + "_pilot/")
         write_metadata(target, front)
@@ -78,7 +82,7 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defe
 
 
 def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, defer_native=False,
-                       dev_template=None):
+                       dev_template=None, packed=False):
     """Build a disposable comparison site. Never update Git refs or production."""
     if out.exists() and any(out.iterdir()):
         raise ValueError("Pilot output must be empty")
@@ -94,10 +98,10 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, 
         read_format(build / lane)
         source_sha(build / lane)
     out.mkdir(parents=True, exist_ok=True)
-    objects = out / "_documents"
     counts = {}
     with tempfile.TemporaryDirectory(prefix="reference-hextra-pilot-") as directory:
         work = Path(directory)
+        objects = work / "objects" if packed else out / "_documents"
         for lane in ("main", "dev"):
             stage, rendered = work / lane, work / (lane + "-public")
             lane_template = template if lane == "main" else dev_template
@@ -105,7 +109,7 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, 
             scope_suffix = "dev/" if lane == "dev" else ""
             expected, dynamic, shells = prepare_hextra_scope(
                 build / lane, stage, objects, asset_root=root, scope_root=root + scope_suffix,
-                defer_native=defer_native)
+                defer_native=defer_native, packed=packed)
             # Keep each lane's renderer pinned to its own source template.
             assets = stage / "static/_pilot"
             for name in ("markdown.mjs", "entry.mjs", "hextra.mjs", "native.mjs"):
@@ -136,9 +140,11 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, 
             shutil.copytree(rendered, target, dirs_exist_ok=True)
             counts[lane] = {"entries": len(dynamic), "shells": len(shells),
                             "static_pages": len(expected) - len(dynamic)}
+        print(f"Shared Markdown objects: {len(list(objects.glob('*.md')))}")
+        if packed:
+            print("Packed Markdown:", json.dumps(pack_documents(objects, out / "_packs"), sort_keys=True))
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print("Hextra pilot layout:", json.dumps(counts, sort_keys=True))
-    print(f"Shared Markdown objects: {len(list(objects.glob('*.md')))}")
     return report_payload(out)
 
 
@@ -151,11 +157,12 @@ def main():
     parser.add_argument("--parser", type=Path, required=True)
     parser.add_argument("--license", type=Path, required=True)
     parser.add_argument("--base-url", required=True)
+    parser.add_argument("--packed", action="store_true", help="Experimental shared Markdown packs")
     parser.add_argument("--defer-native", action="store_true", help="Load verified native JSON ranges on demand")
     args = parser.parse_args()
     build_hextra_pilot(args.build, args.out, template=args.template, parser=args.parser,
                        license_file=args.license, base_url=args.base_url, defer_native=args.defer_native,
-                       dev_template=args.dev_template)
+                       dev_template=args.dev_template, packed=args.packed)
 
 
 if __name__ == "__main__":
