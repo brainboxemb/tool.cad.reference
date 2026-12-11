@@ -26,7 +26,7 @@ class HextraPilotTests(unittest.TestCase):
                     "url": "/solidcraft/0.61.0/commands/" + name + ".html",
                     "title": name, "type": "reference", "referenceBackend": "solidcraft",
                     "referenceVersion": "0.61.0", "referenceKind": "command",
-                    "referenceCategory": "solid"
+                    "referenceCategory": "solid" if name == "solid.box" else "other"
                 }) + "\n\n# " + name)
             expected, dynamic, shells = prepare_hextra_scope(
                 source, stage, root / "objects", asset_root="/ref/", scope_root="/ref/")
@@ -35,7 +35,7 @@ class HextraPilotTests(unittest.TestCase):
             self.assertEqual(len(shells), 1)
             self.assertEqual((stage / "content/_index.md").read_bytes(), home.read_bytes())
             self.assertEqual((stage / "static/index.json").read_bytes(), b"{}\n")
-            shell = "_viewer/solidcraft/0.61.0/command/solid/"
+            shell = "_viewer/solidcraft/0.61.0/command/"
             self.assertIn(shell, shells)
             stub = json.loads((stage / "content/solidcraft/0.61.0/commands/solid.box.md").read_text())
             self.assertTrue(stub["pilotShellUrl"].startswith("/ref/" + shell + "?object="))

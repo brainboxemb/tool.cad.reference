@@ -60,6 +60,9 @@ jobs:
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
+      - name: Browser layout and interaction checks
+        if: steps.inputs.outputs.changed == 'true'
+        run: python -m cad_reference_pages.check_layout --site generated-site --out layout-evidence
       - name: Install pinned browser Markdown parser for the pilot
         if: steps.inputs.outputs.changed == 'true'
         run: npm install --prefix "$RUNNER_TEMP/reference-pilot" --no-save --ignore-scripts markdown-it@15.0.3
@@ -90,9 +93,6 @@ jobs:
           name: pilot-evidence
           path: pilot-evidence
           if-no-files-found: warn
-      - name: Browser layout and interaction checks
-        if: steps.inputs.outputs.changed == 'true'
-        run: python -m cad_reference_pages.check_layout --site generated-site --out layout-evidence
       - uses: actions/upload-artifact@v4
         if: always() && steps.inputs.outputs.changed == 'true'
         with:

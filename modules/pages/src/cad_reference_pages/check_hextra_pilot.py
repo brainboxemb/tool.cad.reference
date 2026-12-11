@@ -1,11 +1,13 @@
 """Exercise shared Hextra shells without publishing or weakening existing layout tests."""
 import argparse
 from functools import partial
+from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import tempfile
 import threading
+from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
@@ -30,13 +32,23 @@ def verify(site, out):
                     for width in (1440, 390):
                         page = browser.new_page(viewport={"width": width, "height": 900})
                         errors, requests = [], []
-                        page.on("pageerror", lambda error: errors.append(str(error)))
+                        page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
                         page.on("request", lambda request: requests.append(request.url))
                         scope = base + lane
                         catalog = scope + "solidcraft/0.50.0/"
                         command = catalog + "commands/solid.box.html"
                         page.goto(catalog, wait_until="networkidle")
                         page.locator('.reference-body[data-enhanced="true"]').wait_for()
+                        if width == 390:
+                            menu = page.locator(".hextra-hamburger-menu")
+                            mobile = page.locator(".hextra-sidebar-container")
+                            menu.click()
+                            assert menu.get_attribute("aria-expanded") == "true"
+                            assert mobile.get_attribute("aria-hidden") == "false"
+                            assert mobile.get_by_role("link", name="Mitcad", exact=True).is_visible()
+                            menu.click()
+                            assert menu.get_attribute("aria-expanded") == "false"
+                            assert mobile.get_attribute("aria-hidden") == "true"
                         page.locator("#filter").fill("solid.box")
                         page.locator('.command:visible a[href$="/commands/solid.box.html"]').click()
                         page.locator('[data-pilot-shell][data-enhanced="true"]').wait_for()
@@ -45,7 +57,7 @@ def verify(site, out):
                         assert page.locator("#input .field-table").count() > 0
                         assert page.locator("#history").count() == 1
                         assert page.locator(".reference-sidebar a[aria-current=true]").count() >= 2
-                        raw = page.locator('.reference-markdown a[href$="/describe/solid.box.json"]')
+                        raw = page.get_by_role("link", name="Exact engine.describe JSON", exact=True)
                         assert raw.count() == 1
                         assert raw.evaluate("(e) => e.href") == catalog + "describe/solid.box.json"
                         assert page.request.get(raw.evaluate("(e) => e.href")).ok
@@ -90,7 +102,6 @@ def verify(site, out):
                 allowed = shell.get_attribute("data-pilot-allowed").split()
                 assert allowed
                 stub = page.request.get(base + "solidcraft/0.50.0/commands/solid.box.html").text()
-                from html.parser import HTMLParser
                 class Entry(HTMLParser):
                     href = None
                     def handle_starttag(self, tag, attrs):
@@ -100,10 +111,9 @@ def verify(site, out):
                 entry = Entry()
                 entry.feed(stub)
                 assert entry.href
-                from urllib.parse import urljoin
                 page.goto(urljoin(base, entry.href.split("?")[0]) + "?object=" + "0" * 64)
                 page.locator('[data-viewer-pending="error"]').wait_for()
-                assert "not part of this lane" in page.locator('[role="status"]').inner_text()
+                assert "not part of this lane" in page.locator('[data-pilot-shell] [role="status"]').inner_text()
                 page.close()
                 browser.close()
         finally:

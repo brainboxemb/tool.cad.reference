@@ -22,7 +22,7 @@ DYNAMIC_KINDS = {"command", "change-detail"}
 def shell_route(front):
     """A shell owns one navigation context, not one document."""
     fields = [front.get("referenceBackend"), front.get("referenceVersion"),
-              front.get("referenceKind"), front.get("referenceCategory") or "_"]
+              front.get("referenceKind")]
     if any(not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+", value)
            or value in {".", ".."} for value in fields):
         raise ValueError(f"Invalid shell context: {fields}")
@@ -59,7 +59,7 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defe
         shell = shell_route(front)
         if shell not in shells:
             metadata = {key: value for key, value in front.items()
-                        if key in {"referenceBackend", "referenceVersion", "referenceKind", "referenceCategory"}}
+                        if key in {"referenceBackend", "referenceVersion", "referenceKind"}}
             metadata.update(title="CAD Reference", type="reference", url="/" + shell,
                             pilotShell=True, pilotAssetRoot=asset_root + "_pilot/", pilotDocuments=[])
             shells[shell] = metadata

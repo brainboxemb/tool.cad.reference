@@ -16,8 +16,7 @@ async function render() {
   const {front, markdown} = parseDocument(await loadMarkdown(url));
   if (front.referenceBackend !== root.dataset.backend ||
       front.referenceVersion !== root.dataset.version ||
-      front.referenceKind !== root.dataset.kind ||
-      (front.referenceCategory || '') !== root.dataset.category) {
+      front.referenceKind !== root.dataset.kind) {
     throw new Error('Document and navigation scope do not match');
   }
   if (!/^\/[A-Za-z0-9_./-]+\.html$/.test(front.url) ||
@@ -31,6 +30,10 @@ async function render() {
   if (query && !query.startsWith('?')) throw new Error('Invalid document query');
   target.search = query;
   target.hash = location.hash;
+  for (const link of document.querySelectorAll('.reference-sidebar [data-reference-category]')) {
+    if (link.dataset.referenceCategory === front.referenceCategory) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
   root.querySelector('h1').textContent = front.title;
   document.title = front.title + ' | CAD Reference';
   renderDocument(body, markdown, 'content/' + route.slice(0, -5) + '.md', scope, {hextra: true, nativeBlocks: front.pilotNativeBlocks || []});

@@ -1,0 +1,14 @@
+{{- /* Hextra's hamburger controller expects a sidebar container. Keep it
+     mobile-only and limited to the reference's three global destinations. */ -}}
+<aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:hidden hx:max-md:[transform:translate3d(0,-100%,0)]" aria-hidden="true">
+  <nav class="reference-mobile-nav hextra-scrollbar hx:overflow-y-auto hx:p-4" aria-label="Reference navigation">
+    <a href="{{ site.Home.RelPermalink }}">Reference</a>
+    <a href="{{ relURL "solidcraft/" }}">SolidCraft</a>
+    <a href="{{ relURL "mitcad/" }}">Mitcad</a>
+    {{ if strings.HasSuffix site.Home.RelPermalink "/dev/" }}
+    <a href="{{ strings.TrimSuffix "dev/" site.Home.RelPermalink }}">Stable reference</a>
+    {{ else }}
+    <a href="{{ relURL "dev/" }}">Development preview</a>
+    {{ end }}
+  </nav>
+</aside>
