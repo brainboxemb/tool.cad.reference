@@ -126,13 +126,13 @@ window: a pop-out id; name: new window name → window, name
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/tab.window.rename.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/tab.window.rename.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/tab.window.rename.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/tab.window.rename.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/tab.window.rename.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/tab.window.rename.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/tab.window.rename.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/tab.window.rename.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

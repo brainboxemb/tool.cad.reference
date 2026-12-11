@@ -143,6 +143,6 @@ path: a .scdwg drawing file of this design → {path, drawing: its id, now the d
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/drawing.open_file.md) | added | not compared |
+| 0.57.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

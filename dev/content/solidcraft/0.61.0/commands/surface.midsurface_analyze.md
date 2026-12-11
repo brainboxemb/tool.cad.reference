@@ -718,11 +718,11 @@ body; max_thickness?: expr (default: the suggestion from a first look); min_thic
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/surface.midsurface_analyze.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/surface.midsurface_analyze.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/surface.midsurface_analyze.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/surface.midsurface_analyze.md) | metadata changed | input: modified, output: modified |
-| [0.52.0](../../0.52.0/commands/surface.midsurface_analyze.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/surface.midsurface_analyze.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | metadata changed | input: modified, output: modified |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

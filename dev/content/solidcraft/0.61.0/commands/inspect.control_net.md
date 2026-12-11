@@ -413,6 +413,6 @@ faces: [[x,y,z]…] points on faces of visible bodies (1…100); show?: {points?
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/inspect.control_net.md) | added | not compared |
+| 0.57.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

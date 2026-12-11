@@ -267,7 +267,7 @@ group: id. Opens the group to edit its curves in place, without ungrouping it: t
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | output: modified |
-| [0.57.0](../../0.57.0/commands/sketch.group.open.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/sketch.group.open.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

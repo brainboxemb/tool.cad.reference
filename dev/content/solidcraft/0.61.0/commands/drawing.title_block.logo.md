@@ -163,14 +163,14 @@ cell: a text cell's name in a sheet's title block; file: a PNG or JPEG as drawin
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/drawing.title_block.logo.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/drawing.title_block.logo.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/drawing.title_block.logo.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/drawing.title_block.logo.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/drawing.title_block.logo.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/drawing.title_block.logo.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/drawing.title_block.logo.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/drawing.title_block.logo.md) | unchanged | output: modified |
-| [0.45.0](../../0.45.0/commands/drawing.title_block.logo.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | unchanged | output: modified |
+| 0.45.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

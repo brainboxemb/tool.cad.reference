@@ -993,16 +993,16 @@ path: edge or sketch curve ref; t: expr, 0…1 along it (default 0.5); chain?: b
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | metadata changed | input: modified, output: modified |
-| [0.57.0](../../0.57.0/commands/construct.plane.along_path.md) | metadata changed | input: modified, output: modified |
-| [0.56.0](../../0.56.0/commands/construct.plane.along_path.md) | unchanged | input: modified, output: modified |
-| [0.54.1](../../0.54.1/commands/construct.plane.along_path.md) | unchanged | input: modified |
-| [0.53.0](../../0.53.0/commands/construct.plane.along_path.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/construct.plane.along_path.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/construct.plane.along_path.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/construct.plane.along_path.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/construct.plane.along_path.md) | unchanged | output: modified |
-| [0.45.0](../../0.45.0/commands/construct.plane.along_path.md) | unchanged | unchanged |
-| [0.43.0](../../0.43.0/commands/construct.plane.along_path.md) | unchanged | unchanged |
-| [0.42.0](../../0.42.0/commands/construct.plane.along_path.md) | baseline | not compared |
+| 0.57.0 | metadata changed | input: modified, output: modified |
+| 0.56.0 | unchanged | input: modified, output: modified |
+| 0.54.1 | unchanged | input: modified |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | unchanged | output: modified |
+| 0.45.0 | unchanged | unchanged |
+| 0.43.0 | unchanged | unchanged |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.

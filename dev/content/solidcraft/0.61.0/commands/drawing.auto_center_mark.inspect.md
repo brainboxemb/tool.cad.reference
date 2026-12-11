@@ -454,11 +454,11 @@ view: id → {view, enabled, exclusions: [{reference, status, why?, exact, candi
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/drawing.auto_center_mark.inspect.md) | metadata changed | output: modified |
-| [0.56.0](../../0.56.0/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/drawing.auto_center_mark.inspect.md) | added | not compared |
+| 0.57.0 | metadata changed | output: modified |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

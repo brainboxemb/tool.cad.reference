@@ -155,14 +155,14 @@ path, destination; also renames; refuses the current design or its linked files;
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/file.move.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/file.move.md) | metadata changed | output: modified |
-| [0.54.1](../../0.54.1/commands/file.move.md) | metadata changed | output: modified |
-| [0.53.0](../../0.53.0/commands/file.move.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/file.move.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/file.move.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/file.move.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/file.move.md) | unchanged | input: introduced, output: introduced |
-| [0.45.0](../../0.45.0/commands/file.move.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | metadata changed | output: modified |
+| 0.54.1 | metadata changed | output: modified |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | unchanged | input: introduced, output: introduced |
+| 0.45.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

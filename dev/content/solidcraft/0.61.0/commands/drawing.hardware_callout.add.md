@@ -708,7 +708,7 @@ view: a view of the part, or its flat pattern view; feature: the feature whose h
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | input: modified |
-| [0.57.0](../../0.57.0/commands/drawing.hardware_callout.add.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/drawing.hardware_callout.add.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

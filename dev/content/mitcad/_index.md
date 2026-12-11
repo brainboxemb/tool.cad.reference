@@ -7,21 +7,9 @@
 
 | Version | Commands / schemas | Queries | Features | MCP tools | Native changes |
 | --- | --- | --- | --- | --- | --- |
-| [0.86.0](0.86.0/_index.md) | 436 / 434 | 252 | 152 | 11 | [0.83.0: +42 / −0 / 203 changed](0.86.0/_index.md) |
-| [0.83.0](0.83.0/_index.md) | 412 / 410 | 239 | 147 | 11 | [0.82.0: +2 / −0 / 224 changed](0.83.0/_index.md) |
-| [0.82.0](0.82.0/_index.md) | 412 / 410 | 237 | 147 | 11 | [0.79.0: +61 / −0 / 230 changed](0.82.0/_index.md) |
-| [0.79.0](0.79.0/_index.md) | 389 / 387 | 214 | 132 | 11 | [0.77.0: +25 / −0 / 161 changed](0.79.0/_index.md) |
-| [0.77.0](0.77.0/_index.md) | 378 / 376 | 201 | 132 | 10 | [0.70.0: +71 / −0 / 387 changed](0.77.0/_index.md) |
-| [0.70.0](0.70.0/_index.md) | 345 / 343 | 177 | 118 | 10 | Baseline |
+| [0.86.0](0.86.0/_index.md) | 436 / 434 | 252 | 152 | 11 | [0.83.0: +42 / −0 / 203 changed](0.86.0/changes.md) |
 
 Native headless MCP coverage; changes count commands, queries, features and MCP tools together, including documentation changes. Baseline means no earlier captured release.
-
-## Engineering reference
-
-Version-scoped research notes. Read each note's scope and limitations; native API declarations are not runtime verification.
-
-- [Box placement and length expressions — Mitcad 0.70.0](research/0.70.0-box-dimensions.md)
-- [Sketch-to-solid profile selection — Mitcad 0.77.0](research/0.77.0-sketch-to-solid.md)
 
 ## Where does this information come from?
 

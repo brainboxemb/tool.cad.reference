@@ -590,7 +590,7 @@ feature?: name (an existing loft) | params?: {…} (solid.loft's own parameters,
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/solid.loft.handles.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/solid.loft.handles.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

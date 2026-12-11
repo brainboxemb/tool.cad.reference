@@ -30,6 +30,8 @@ Native headless MCP reference. Metadata does not verify geometry behavior or GUI
 | queries | 13 | 0 | 68 |
 | tools | 0 | 0 | 1 |
 
+[Version changes](changes.md)
+
 ## Commands (436)
 
 - [acknowledge\_warnings](commands/acknowledge_warnings.md)

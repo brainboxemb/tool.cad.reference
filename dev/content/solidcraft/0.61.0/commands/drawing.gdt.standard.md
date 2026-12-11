@@ -142,7 +142,7 @@ standard: iso|asme → the drawing's GD&T standard, saved with it, and needs_att
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/drawing.gdt.standard.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/drawing.gdt.standard.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

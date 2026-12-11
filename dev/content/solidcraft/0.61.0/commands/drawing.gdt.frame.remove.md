@@ -152,7 +152,7 @@ frame: id → removed. One undo step.
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/drawing.gdt.frame.remove.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/drawing.gdt.frame.remove.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

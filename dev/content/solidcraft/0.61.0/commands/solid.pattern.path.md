@@ -1226,16 +1226,16 @@ features: [names] | bodies: [names]; body_name_start?: integer >= 0 (default 1);
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | input: modified, output: modified |
-| [0.57.0](../../0.57.0/commands/solid.pattern.path.md) | metadata changed | output: modified |
-| [0.56.0](../../0.56.0/commands/solid.pattern.path.md) | metadata changed | input: modified, output: modified |
-| [0.54.1](../../0.54.1/commands/solid.pattern.path.md) | metadata changed | input: modified, output: modified |
-| [0.53.0](../../0.53.0/commands/solid.pattern.path.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/solid.pattern.path.md) | metadata changed | input: modified |
-| [0.50.0](../../0.50.0/commands/solid.pattern.path.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/solid.pattern.path.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/solid.pattern.path.md) | metadata changed | input: modified, output: modified |
-| [0.45.0](../../0.45.0/commands/solid.pattern.path.md) | unchanged | input: introduced, output: introduced |
-| [0.43.0](../../0.43.0/commands/solid.pattern.path.md) | unchanged | unchanged |
-| [0.42.0](../../0.42.0/commands/solid.pattern.path.md) | baseline | not compared |
+| 0.57.0 | metadata changed | output: modified |
+| 0.56.0 | metadata changed | input: modified, output: modified |
+| 0.54.1 | metadata changed | input: modified, output: modified |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | metadata changed | input: modified |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | metadata changed | input: modified, output: modified |
+| 0.45.0 | unchanged | input: introduced, output: introduced |
+| 0.43.0 | unchanged | unchanged |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.

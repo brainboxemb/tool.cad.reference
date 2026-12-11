@@ -1266,6 +1266,6 @@ face: [x,y,z] a point on the face | {"name": face name} | {"index": k} (needs `b
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/inspect.control_net_check.md) | added | not compared |
+| 0.57.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

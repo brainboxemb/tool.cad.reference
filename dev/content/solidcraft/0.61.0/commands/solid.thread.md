@@ -1240,16 +1240,16 @@ face: [x,y,z] on a cylindrical face OR faces: [{body, point:[x,y,z]}, ...] (1 to
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | metadata changed | input: modified, output: modified |
-| [0.57.0](../../0.57.0/commands/solid.thread.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/solid.thread.md) | unchanged | output: modified |
-| [0.54.1](../../0.54.1/commands/solid.thread.md) | metadata changed | input: modified, output: modified |
-| [0.53.0](../../0.53.0/commands/solid.thread.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/solid.thread.md) | metadata changed | input: introduced, output: introduced |
-| [0.50.0](../../0.50.0/commands/solid.thread.md) | metadata changed | unchanged |
-| [0.49.0](../../0.49.0/commands/solid.thread.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/solid.thread.md) | unchanged | unchanged |
-| [0.45.0](../../0.45.0/commands/solid.thread.md) | unchanged | unchanged |
-| [0.43.0](../../0.43.0/commands/solid.thread.md) | metadata changed | unchanged |
-| [0.42.0](../../0.42.0/commands/solid.thread.md) | baseline | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | output: modified |
+| 0.54.1 | metadata changed | input: modified, output: modified |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | metadata changed | input: introduced, output: introduced |
+| 0.50.0 | metadata changed | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | unchanged | unchanged |
+| 0.45.0 | unchanged | unchanged |
+| 0.43.0 | metadata changed | unchanged |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.

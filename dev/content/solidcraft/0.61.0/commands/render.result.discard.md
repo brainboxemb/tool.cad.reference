@@ -120,16 +120,16 @@ index: integer 0..7, oldest first; must be retained. Drops only that transient r
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/render.result.discard.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/render.result.discard.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/render.result.discard.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/render.result.discard.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/render.result.discard.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/render.result.discard.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/render.result.discard.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/render.result.discard.md) | unchanged | output: modified |
-| [0.45.0](../../0.45.0/commands/render.result.discard.md) | unchanged | unchanged |
-| [0.43.0](../../0.43.0/commands/render.result.discard.md) | unchanged | unchanged |
-| [0.42.0](../../0.42.0/commands/render.result.discard.md) | baseline | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | unchanged | output: modified |
+| 0.45.0 | unchanged | unchanged |
+| 0.43.0 | unchanged | unchanged |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -920,13 +920,13 @@ line: straight edge, sketch line or axis ref; point: vertex, sketch point, const
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | output: modified |
-| [0.57.0](../../0.57.0/commands/construct.plane.square_to_line.md) | metadata changed | output: modified |
-| [0.56.0](../../0.56.0/commands/construct.plane.square_to_line.md) | unchanged | input: modified, output: modified |
-| [0.54.1](../../0.54.1/commands/construct.plane.square_to_line.md) | unchanged | input: modified |
-| [0.53.0](../../0.53.0/commands/construct.plane.square_to_line.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/construct.plane.square_to_line.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/construct.plane.square_to_line.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/construct.plane.square_to_line.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/construct.plane.square_to_line.md) | added | not compared |
+| 0.57.0 | metadata changed | output: modified |
+| 0.56.0 | unchanged | input: modified, output: modified |
+| 0.54.1 | unchanged | input: modified |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

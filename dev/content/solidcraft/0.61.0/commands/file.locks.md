@@ -334,9 +334,9 @@ folder: path (the lock files directly in it, not in subfolders); prune_stale?: b
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/file.locks.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/file.locks.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/file.locks.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/file.locks.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

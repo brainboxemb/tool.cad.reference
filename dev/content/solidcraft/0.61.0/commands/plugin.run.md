@@ -882,16 +882,16 @@ path, approval: exact hash from plugin.inspect after reviewing permissions, entr
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/plugin.run.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/plugin.run.md) | unchanged | output: modified |
-| [0.54.1](../../0.54.1/commands/plugin.run.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/plugin.run.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/plugin.run.md) | unchanged | input: modified |
-| [0.50.0](../../0.50.0/commands/plugin.run.md) | unchanged | output: modified |
-| [0.49.0](../../0.49.0/commands/plugin.run.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/plugin.run.md) | metadata changed | input: modified, output: modified |
-| [0.45.0](../../0.45.0/commands/plugin.run.md) | metadata changed | input: modified, output: modified |
-| [0.43.0](../../0.43.0/commands/plugin.run.md) | unchanged | unchanged |
-| [0.42.0](../../0.42.0/commands/plugin.run.md) | baseline | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | output: modified |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | input: modified |
+| 0.50.0 | unchanged | output: modified |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | metadata changed | input: modified, output: modified |
+| 0.45.0 | metadata changed | input: modified, output: modified |
+| 0.43.0 | unchanged | unchanged |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -88,16 +88,16 @@ position: [x,y,z] (numbers, or length expressions the hole follows) on a face of
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | metadata changed | unchanged |
-| [0.57.0](../../0.57.0/commands/solid.hole.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/solid.hole.md) | metadata changed | unchanged |
-| [0.54.1](../../0.54.1/commands/solid.hole.md) | metadata changed | unchanged |
-| [0.53.0](../../0.53.0/commands/solid.hole.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/solid.hole.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/solid.hole.md) | metadata changed | unchanged |
-| [0.49.0](../../0.49.0/commands/solid.hole.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/solid.hole.md) | metadata changed | unchanged |
-| [0.45.0](../../0.45.0/commands/solid.hole.md) | unchanged | unchanged |
-| [0.43.0](../../0.43.0/commands/solid.hole.md) | metadata changed | unchanged |
-| [0.42.0](../../0.42.0/commands/solid.hole.md) | baseline | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | metadata changed | unchanged |
+| 0.54.1 | metadata changed | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | metadata changed | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | metadata changed | unchanged |
+| 0.45.0 | unchanged | unchanged |
+| 0.43.0 | metadata changed | unchanged |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.
