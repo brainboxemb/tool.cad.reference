@@ -44,6 +44,20 @@ def assert_native_anchor_parity(page, expected):
     missing = page.locator(".reference-markdown").evaluate("""(body, anchors) =>
         anchors.filter(id => !body.contains(document.getElementById(id)))""", known)
     assert not missing, (page.url, missing)
+    unresolved = expected["unresolved_full_reference_fragments"]
+    unexpected = page.locator(".reference-markdown").evaluate("""(body, anchors) =>
+        anchors.filter(id => body.contains(document.getElementById(id)))""", unresolved)
+    assert not unexpected, (page.url, "Unexpected targets for unresolved fragments", unexpected)
+    # Compare links as well as target IDs: rendering must not silently drop
+    # or redirect the unresolved links from the captured document.
+    actual_links = page.locator(".reference-markdown").evaluate("""body =>
+        [...new Set([...body.querySelectorAll('a[href^="#"]')]
+        .map(a => a.getAttribute('href')).filter(href => href.length > 1)
+        .map(href => decodeURIComponent(href.slice(1))))]""")
+    expected_links = set(expected["resolved_full_reference_fragments"]) | set(unresolved)
+    assert set(actual_links) == expected_links, (
+        page.url, "Full native fragment links differ from Goldmark",
+        sorted(expected_links - set(actual_links)), sorted(set(actual_links) - expected_links))
     return len(known)
 
 
@@ -203,19 +217,21 @@ def verify(site, out, *, native_anchor_audit=None):
                                         "first_command_pack_bytes": pack_bytes,
                                         "first_command_native_manifest_bytes": manifest_bytes})
                         page.close()
-                # Audit every other stable captured version against its independent
-                # Goldmark baseline; both lanes already cover the oldest full document.
+                # Audit every captured version in both lanes against its own
+                # independently rendered Goldmark baseline.
                 if native_anchor_audit is not None:
                     page = browser.new_page(viewport={"width": 1440, "height": 900})
                     for key, expected in sorted(native_anchor_audit.items()):
-                        if "/" in key or key in parity:
+                        if key in parity:
                             continue
-                        route = base + "mitcad/" + key + "/native-reference.html"
+                        lane, separator, version = key.rpartition("/")
+                        route = base + lane + separator + "mitcad/" + version + "/native-reference.html"
                         page.goto(route)
                         page.locator('[data-pilot-shell][data-enhanced="true"]').wait_for()
                         assert page.url == route
                         parity[key] = assert_native_anchor_parity(page, expected)
                     page.close()
+                    assert set(parity) == set(native_anchor_audit), "Incomplete native anchor audit coverage"
                 # A shell URL cannot select arbitrary objects from the shared store.
                 page = browser.new_page()
                 page.goto(base + "solidcraft/0.50.0/commands/solid.box.html")
