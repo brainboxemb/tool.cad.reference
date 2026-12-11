@@ -1,8 +1,9 @@
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
-from cad_reference.markdown import text, code, fence, write_page
+from cad_reference.markdown import text, code, fence, native_fence, write_page
 from cad_reference.schema_markdown import schema_markdown
 from cad_reference.content import native_link
 
@@ -103,3 +104,21 @@ class MarkdownTests(unittest.TestCase):
     def test_array_type_markup(self):
         from cad_reference.schema_markdown import type_markdown
         self.assertEqual(type_markdown({"type": "array", "items": {"type": "string"}}, {}), "` array ` of (` string `)")
+
+    def test_native_fence_keeps_full_markdown_and_byte_offsets(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path("example.md")
+            value = {"description": "café", "integer": 900719925474099312345}
+            block = native_fence(value, Path("native/example.json"), (0, "input"))
+            self.assertEqual(block, fence(value))
+            write_page(Path(temp), path, "Example", ["Préface", "", block, "", "After"])
+            raw = (Path(temp) / path).read_bytes()
+            front, end = json.JSONDecoder().raw_decode(raw.decode("utf-8"))
+            body = raw[len(raw.decode("utf-8")[:end].encode("utf-8")) + 2:]
+            descriptor = front["nativeBlocks"][0]
+            self.assertEqual(descriptor["pointer"], [0, "input"])
+            self.assertEqual(descriptor["source"], "native/example.json")
+            extracted = body[descriptor["offset"]:descriptor["offset"] + descriptor["length"]]
+            self.assertEqual(extracted, block.encode("utf-8"))
+            self.assertEqual(hashlib.sha256(extracted).hexdigest(), descriptor["sha256"])
+            self.assertEqual(body.decode("utf-8"), "Préface\n\n" + block + "\n\nAfter\n")

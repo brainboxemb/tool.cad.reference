@@ -1,7 +1,7 @@
 """Human-readable schema projection; exact native contracts remain authoritative."""
 import json
 import re
-from .markdown import text, code, fence, table
+from .markdown import text, code, fence, native_fence, table
 
 
 def type_text(schema):
@@ -153,7 +153,7 @@ def structure(schema, depth=0, refs=None):
     return result
 
 
-def schema_markdown(schema, title):
+def schema_markdown(schema, title, *, native_source=None, native_pointer=()):
     lines = [f"## {title}", ""]
     if schema is None:
         return lines + ["Upstream returned null: no typed schema is published for this field.", ""]
@@ -181,6 +181,7 @@ def schema_markdown(schema, title):
                 lines.append("")
         if schema.get("examples"):
             lines.extend(["### Upstream examples (not replay-verified)", "", fence(schema["examples"]), ""])
-    lines.extend(["### Exact " + title, "", fence(schema), "",
+    exact = native_fence(schema, native_source, native_pointer) if native_source is not None else fence(schema)
+    lines.extend(["### Exact " + title, "", exact, "",
                   "Required flags describe the current object only. The exact JSON Schema remains authoritative.", ""])
     return lines

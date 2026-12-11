@@ -6,7 +6,7 @@ from pathlib import Path
 from .history import build_history
 from .release_overview import release_overview
 from .changes_markdown import comparison_pages
-from .markdown import fence, link, read, table, text, write_page
+from .markdown import fence, native_fence, link, read, table, text, write_page
 from .schema_markdown import schema_markdown
 from .parameter_markdown import parameter_reference, schema_status
 from cad_reference_mitcad.snapshot import schema_for
@@ -139,11 +139,11 @@ def solidcraft_content(out, content, item, history):
         lines = []
         captured = None
         if (out / describe).is_file():
-            matches = [row for row in read(out / describe) if row.get("id") == key]
+            matches = [(index, row) for index, row in enumerate(read(out / describe)) if row.get("id") == key]
             if len(matches) != 1:
                 raise ValueError(f"Incorrect describe evidence: {key}")
             sources.append(link("Exact engine.describe JSON", native_link(doc, describe)))
-            captured = matches[0]
+            capture_index, captured = matches[0]
         schema = captured.get("input") if captured is not None else None
         if not isinstance(schema, dict) or not schema.get("description"):
             lines.extend([text(record.get("label", key)), ""])
@@ -156,7 +156,8 @@ def solidcraft_content(out, content, item, history):
         for field in ("input", "output"):
             heading = f"{field.title()} JSON Schema"
             if captured is not None and field in captured:
-                lines.extend(schema_markdown(captured[field], heading))
+                lines.extend(schema_markdown(captured[field], heading, native_source=describe,
+                                             native_pointer=(capture_index, field)))
             else:
                 reason = ("Typed schema not captured for this version and command."
                           if captured is None else "The captured response does not contain this schema field.")
@@ -164,7 +165,7 @@ def solidcraft_content(out, content, item, history):
             if field == "input" and schema is None:
                 lines.extend(parameter_reference(record.get("params")))
         lines[:0] = [" · ".join(sources), ""]
-        lines.extend(["## Registry metadata", "", "Native parameter summary:", "", fence(str(record.get("params", "")), "text"), "", fence(record), "", *schema_history(history.get(key, []), version, key)])
+        lines.extend(["## Registry metadata", "", "Native parameter summary:", "", fence(str(record.get("params", "")), "text"), "", native_fence(record, raw), "", *schema_history(history.get(key, []), version, key)])
         write_page(content, doc, key, lines, referenceBackend="solidcraft", referenceVersion=version, referenceCategory=group, referenceKind="command")
     lines = [f"{len(ids)} registered commands.", "", link("Full registry JSON", native_link(relative, prefix / "commands.json")), "",
              link("Source evidence", native_link(relative, prefix / "SOURCE.md")), ""]
@@ -238,19 +239,27 @@ def mitcad_content(out, content, item):
             value = read(out / raw)
             body = [f"{category.title()} · headless MCP", "", link("Native JSON", native_link(doc, raw)), ""]
             if key in gaps:
-                body.extend(["Listed by the native vocabulary, but its reference lookup returns an error. No schema or description is inferred.", "", fence(value), ""])
+                body.extend(["Listed by the native vocabulary, but its reference lookup returns an error. No schema or description is inferred.", "", native_fence(value, raw), ""])
             elif category == "tools":
                 body.extend([text(value.get("description", "")), ""])
                 for field in ("inputSchema", "outputSchema"):
                     if field in value:
-                        body.extend(schema_markdown(value[field], "MCP " + field))
+                        body.extend(schema_markdown(value[field], "MCP " + field,
+                                                    native_source=raw, native_pointer=(field,)))
             else:
                 body.extend([text(value[0].get("path", value[0].get("section", ""))), ""])
                 schema = schema_for(value)
                 if schema is not None:
                     if category == "commands":
-                        body.extend([link("Schema-only JSON", native_link(doc, prefix / "schemas" / f"{key}.json")), ""])
-                    body.extend(schema_markdown(schema, "Native command JSON Schema"))
+                        schema_source = prefix / "schemas" / f"{key}.json"
+                        schema_pointer = ()
+                        body.extend([link("Schema-only JSON", native_link(doc, schema_source)), ""])
+                    else:
+                        schema_source = raw
+                        schema_pointer = (next(i for i, page in enumerate(value)
+                                               if page.get("schema") is not None), "schema")
+                    body.extend(schema_markdown(schema, "Native command JSON Schema",
+                                                native_source=schema_source, native_pointer=schema_pointer))
                 elif category == "commands":
                     body.extend(["Native command reference has no JSON Schema for this entry.", ""])
                 # Upstream Markdown is retained, including its native examples, without duplicating them.
