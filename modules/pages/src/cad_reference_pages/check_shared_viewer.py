@@ -61,7 +61,7 @@ def assert_native_anchor_parity(page, expected):
     return len(known)
 
 
-def verify(site, out, *, native_anchor_audit=None):
+def verify(site, out, *, native_anchor_audit=None, fallback_base=None):
     out.mkdir(parents=True, exist_ok=True)
     results = []
     parity = {}
@@ -73,6 +73,24 @@ def verify(site, out, *, native_anchor_audit=None):
         try:
             with sync_playwright() as pw:
                 browser = pw.chromium.launch()
+                if fallback_base is not None:
+                    # Production entries provide a real build-commit URL. The
+                    # qualification uses a synthetic URL and verifies its exact
+                    # rendered destination without contacting GitHub.
+                    page = browser.new_page(java_script_enabled=False)
+                    for lane, scope_name in (("", "main"), ("dev/", "dev")):
+                        for route in ("solidcraft/0.50.0/commands/solid.box.html",
+                                      "mitcad/0.70.0/native-reference.html",
+                                      "solidcraft/0.61.0/changes/schema-solid.box.html"):
+                            entry = base + lane + route
+                            page.goto(entry)
+                            assert page.url == entry
+                            link = page.get_by_role("link", name="Full Markdown from the published build revision")
+                            expected = fallback_base.rstrip("/") + "/" + scope_name + "/content/" + route[:-5] + ".md"
+                            assert link.is_visible()
+                            assert link.get_attribute("href") == expected, (entry, link.get_attribute("href"), expected)
+                            assert page.get_by_text("Enable JavaScript for the reference viewer").is_visible()
+                    page.close()
                 for lane in ("", "dev/"):
                     for width in (1440, 390):
                         page = browser.new_page(viewport={"width": width, "height": 900})
@@ -300,9 +318,10 @@ def main():
     parser.add_argument("--site", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--native-anchor-audit", type=Path)
+    parser.add_argument("--fallback-base", help="Expected synthetic build URL; check entries without JavaScript")
     args = parser.parse_args()
     audit = json.loads(args.native_anchor_audit.read_text()) if args.native_anchor_audit else None
-    verify(args.site, args.out, native_anchor_audit=audit)
+    verify(args.site, args.out, native_anchor_audit=audit, fallback_base=args.fallback_base)
 
 
 if __name__ == "__main__":

@@ -7,6 +7,9 @@ permissions:
 jobs:
   reference:
     runs-on: ubuntu-24.04
+    env:
+      # Synthetic build URL of the same length as production; never fetched or published.
+      FALLBACK_FIXTURE: https://github.com/${{ github.repository }}/blob/${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -71,19 +74,19 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/reference-pilot" --no-save --ignore-scripts markdown-it@15.0.3
       - name: Build shared Hextra viewer comparison (no publication)
         if: steps.inputs.outputs.changed == 'true'
-        run: python -m cad_reference_pages.shared_viewer --packed --defer-native --build prepared-build --out hextra-pilot-site --template site --parser "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/LICENSE" --base-url "https://brainboxemb.github.io/tool.cad.reference/"
+        run: python -m cad_reference_pages.shared_viewer --packed --defer-native --build prepared-build --out hextra-pilot-site --template site --parser "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/LICENSE" --base-url "https://brainboxemb.github.io/tool.cad.reference/" --fallback-base "$FALLBACK_FIXTURE"
       - name: Exercise shared Hextra viewer
         if: steps.inputs.outputs.changed == 'true'
-        run: python -m cad_reference_pages.check_shared_viewer --site hextra-pilot-site --out pilot-evidence --native-anchor-audit pilot-evidence/native-anchor-audit.json
+        run: python -m cad_reference_pages.check_shared_viewer --site hextra-pilot-site --out pilot-evidence --native-anchor-audit pilot-evidence/native-anchor-audit.json --fallback-base "$FALLBACK_FIXTURE"
       - name: Compare selected candidate with existing site
         if: steps.inputs.outputs.changed == 'true'
         run: python -m cad_reference_pages.compare_candidate --preserve-native --original generated-site --candidate hextra-pilot-site --report pilot-evidence/payload-comparison.json
       - name: Evaluate native manifest delivery (incompatible URLs, no publication)
         if: steps.inputs.outputs.changed == 'true'
-        run: python -m cad_reference_pages.shared_viewer --packed --defer-native --manifest-native --build prepared-build --out manifest-pilot-site --template site --parser "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/LICENSE" --base-url "https://brainboxemb.github.io/tool.cad.reference/"
+        run: python -m cad_reference_pages.shared_viewer --packed --defer-native --manifest-native --build prepared-build --out manifest-pilot-site --template site --parser "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/LICENSE" --base-url "https://brainboxemb.github.io/tool.cad.reference/" --fallback-base "$FALLBACK_FIXTURE"
       - name: Exercise alternative native manifest viewer
         if: steps.inputs.outputs.changed == 'true'
-        run: python -m cad_reference_pages.check_shared_viewer --site manifest-pilot-site --out pilot-evidence/manifest --native-anchor-audit pilot-evidence/native-anchor-audit.json
+        run: python -m cad_reference_pages.check_shared_viewer --site manifest-pilot-site --out pilot-evidence/manifest --native-anchor-audit pilot-evidence/native-anchor-audit.json --fallback-base "$FALLBACK_FIXTURE"
       - name: Compare native delivery candidates
         if: steps.inputs.outputs.changed == 'true'
         run: python -m cad_reference_pages.compare_candidate --original hextra-pilot-site --candidate manifest-pilot-site --report pilot-evidence/manifest/payload-comparison.json
