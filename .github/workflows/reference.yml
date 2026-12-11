@@ -74,7 +74,7 @@ jobs:
         run: python -m cad_reference_pages.check_hextra_pilot --site hextra-pilot-site --out pilot-evidence
       - name: Compare selected candidate with existing site
         if: steps.inputs.outputs.changed == 'true'
-        run: python -m cad_reference_pages.compare_candidate --original generated-site --candidate hextra-pilot-site --report pilot-evidence/payload-comparison.json
+        run: python -m cad_reference_pages.compare_candidate --preserve-native --original generated-site --candidate hextra-pilot-site --report pilot-evidence/payload-comparison.json
       - name: Evaluate native manifest delivery (incompatible URLs, no publication)
         if: steps.inputs.outputs.changed == 'true'
         run: python -m cad_reference_pages.hextra_pilot --packed --defer-native --manifest-native --build prepared-build --out manifest-pilot-site --template site --parser "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/LICENSE" --base-url "https://brainboxemb.github.io/tool.cad.reference/"
