@@ -1,7 +1,7 @@
 {{ $scoped := .Params.referenceVersion }}
 <div class="reference-shell{{ if $scoped }} reference-shell--scoped{{ end }}">
   {{ if $scoped }}{{ partial "reference/navigation.html" . }}{{ end }}
-<main id="content" class="reference-body hx:py-8" data-kind="{{ .Params.referenceKind }}" data-backend="{{ .Params.referenceBackend }}">
+<main id="content" class="reference-body hx:py-8" data-kind="{{ .Params.referenceKind }}" data-backend="{{ .Params.referenceBackend }}"{{ if .Params.pilotShell }} data-pilot-shell="true" data-viewer-pending="true" data-version="{{ .Params.referenceVersion }}" data-category="{{ .Params.referenceCategory }}" data-scope="{{ site.Home.RelPermalink }}" data-asset-root="{{ .Params.pilotAssetRoot }}"{{ end }}>
   {{ if $scoped }}<nav class="api-eyebrow"><a href="{{ site.Home.RelPermalink }}">Reference</a> / <a href="{{ relURL (printf "%s/" .Params.referenceBackend) }}">{{ .Params.referenceBackend }}</a> / <a href="{{ relURL (printf "%s/%s/" .Params.referenceBackend .Params.referenceVersion) }}">{{ .Params.referenceVersion }}</a></nav>{{ end }}
   <h1>{{ .Title }}</h1>
   {{ if .IsHome }}
@@ -10,7 +10,13 @@
   {{ if eq .Params.referenceKind "catalog" }}
     {{ partial "reference/catalog-controls.html" . }}
   {{ end }}
+  {{ if .Params.pilotShell }}
+  <p role="status">Loading reference…</p>
+  <div class="reference-markdown"></div>
+  <script type="module" src="{{ .Params.pilotAssetRoot }}hextra.mjs"></script>
+  {{ else }}
   <div class="reference-markdown">{{ .Content }}</div>
+  {{ end }}
 </main>
 </div>
 {{ with resources.Get "js/reference.js" }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}

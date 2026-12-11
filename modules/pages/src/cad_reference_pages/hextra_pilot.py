@@ -1,0 +1,146 @@
+"""Local-only shared Hextra shells for heavy reference documents."""
+import argparse
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+from urllib.parse import urlsplit
+
+from .assemble import source_sha
+from .payload import report_payload
+from .pilot import conventional_url, prepare_static, store_document
+from .theme import read_format, routes
+
+
+DYNAMIC_KINDS = {"command", "change-detail"}
+
+
+def shell_route(front):
+    """A shell owns one navigation context, not one document."""
+    fields = [front.get("referenceBackend"), front.get("referenceVersion"),
+              front.get("referenceKind"), front.get("referenceCategory") or "_"]
+    if any(not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+", value)
+           or value in {".", ".."} for value in fields):
+        raise ValueError(f"Invalid shell context: {fields}")
+    return "_viewer/" + "/".join(fields) + "/"
+
+
+def write_metadata(path, front):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(front, ensure_ascii=False) + "\n\n", encoding="utf-8")
+
+
+def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root):
+    """Keep overview/catalog/research pages static; share command/detail shells."""
+    prepare_static(source, stage)
+    shutil.copytree(source / "data", stage / "data")
+    expected = routes(source / "content")
+    shells = {}
+    dynamic = set()
+    for route, path in expected.items():
+        relative = path.relative_to(source)
+        front, _ = json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8"))
+        if front["url"] != conventional_url(relative):
+            raise ValueError(f"Non-conventional pilot route: {relative}")
+        if route.startswith("_viewer/"):
+            raise ValueError(f"Reserved shell route: {route}")
+        target = stage / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if front.get("referenceKind") not in DYNAMIC_KINDS:
+            shutil.copyfile(path, target)
+            continue
+        dynamic.add(route)
+        obj = store_document(path, objects)
+        shell = shell_route(front)
+        if shell not in shells:
+            metadata = {key: value for key, value in front.items()
+                        if key in {"referenceBackend", "referenceVersion", "referenceKind", "referenceCategory"}}
+            metadata.update(title="CAD Reference", type="reference", url="/" + shell,
+                            pilotShell=True, pilotAssetRoot=asset_root + "_pilot/")
+            shells[shell] = metadata
+        front.update(type="pilot-entry", pilotObject=asset_root + "_documents/" + obj.name,
+                     pilotShellUrl=scope_root + shell + "?object=" + obj.stem,
+                     pilotAssetRoot=asset_root + "_pilot/")
+        write_metadata(target, front)
+    for route, metadata in shells.items():
+        write_metadata(stage / "content" / route / "shell.md", metadata)
+    return expected, dynamic, shells
+
+
+def build_hextra_pilot(build, out, *, template, parser, license_file, base_url):
+    """Build a disposable comparison site. Never update Git refs or production."""
+    if out.exists() and any(out.iterdir()):
+        raise ValueError("Pilot output must be empty")
+    if out.resolve().is_relative_to(build.resolve()) or build.resolve().is_relative_to(out.resolve()):
+        raise ValueError("Pilot output and build must be separate")
+    read_format(template)
+    root = urlsplit(base_url).path.rstrip("/") + "/"
+    if not root.startswith("/") or root.startswith("//"):
+        raise ValueError("Expected an absolute site path")
+    for lane in ("main", "dev"):
+        read_format(build / lane)
+        source_sha(build / lane)
+    out.mkdir(parents=True, exist_ok=True)
+    objects = out / "_documents"
+    counts = {}
+    with tempfile.TemporaryDirectory(prefix="reference-hextra-pilot-") as directory:
+        work = Path(directory)
+        for lane in ("main", "dev"):
+            stage, rendered = work / lane, work / (lane + "-public")
+            shutil.copytree(template, stage)
+            scope_suffix = "dev/" if lane == "dev" else ""
+            expected, dynamic, shells = prepare_hextra_scope(
+                build / lane, stage, objects, asset_root=root, scope_root=root + scope_suffix)
+            if lane == "main":
+                assets = stage / "static/_pilot"
+                for name in ("markdown.mjs", "entry.mjs", "hextra.mjs"):
+                    shutil.copyfile(template / "pilot/viewer" / name, assets / name)
+                shutil.copyfile(parser, assets / "markdown-it.mjs")
+                shutil.copyfile(license_file, assets / "markdown-it.LICENSE")
+            url = base_url.rstrip("/") + "/" + scope_suffix
+            subprocess.run(["hugo", "--source", str(stage), "--destination", str(rendered),
+                            "--baseURL", url, "--minify"], check=True)
+            for route in expected:
+                page = rendered / route
+                html = page.read_text(encoding="utf-8")
+                if route in dynamic:
+                    if "data-pilot-object=" not in html or page.stat().st_size > 4096:
+                        raise RuntimeError(f"Entry is not compact: {lane}/{route}")
+                elif 'class="reference-body ' not in html:
+                    raise RuntimeError(f"Static reference page missing: {lane}/{route}")
+            for route in shells:
+                html = (rendered / route / "index.html").read_text(encoding="utf-8")
+                if "data-pilot-shell=" not in html:
+                    raise RuntimeError(f"Missing Hextra shell: {lane}/{route}")
+            for path in (stage / "static").rglob("*"):
+                if path.is_file():
+                    dest = rendered / path.relative_to(stage / "static")
+                    if not dest.is_file() or path.read_bytes() != dest.read_bytes():
+                        raise RuntimeError(f"Static evidence changed: {path}")
+            target = out if lane == "main" else out / "dev"
+            shutil.copytree(rendered, target, dirs_exist_ok=True)
+            counts[lane] = {"entries": len(dynamic), "shells": len(shells),
+                            "static_pages": len(expected) - len(dynamic)}
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    print("Hextra pilot layout:", json.dumps(counts, sort_keys=True))
+    print(f"Shared Markdown objects: {len(list(objects.glob('*.md')))}")
+    return report_payload(out)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--template", type=Path, required=True)
+    parser.add_argument("--parser", type=Path, required=True)
+    parser.add_argument("--license", type=Path, required=True)
+    parser.add_argument("--base-url", required=True)
+    args = parser.parse_args()
+    build_hextra_pilot(args.build, args.out, template=args.template, parser=args.parser,
+                       license_file=args.license, base_url=args.base_url)
+
+
+if __name__ == "__main__":
+    main()

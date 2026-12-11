@@ -24,35 +24,45 @@ def conventional_url(relative):
     return "/" + document.with_suffix(".html").as_posix()
 
 
-def prepare_scope(source, stage, objects, *, asset_root):
-    """Project metadata into Hugo; preserve full Markdown bytes in one shared store."""
+def prepare_static(source, stage):
+    """Copy existing native evidence unchanged; content and Hugo data are separate."""
     read_format(source)
     source_sha(source)
-    expected = routes(source / "content")
     static = stage / "static"
     static.mkdir(parents=True)
     for path in source.iterdir():
         if path.name in {"content", "data"}:
             continue
-        if path.name in {"_pilot", "_documents", "dev"}:
+        if path.name in {"_pilot", "_documents", "_viewer", "dev"}:
             raise ValueError(f"Reserved pilot path: {path.name}")
         target = static / path.name
         if path.is_dir():
             shutil.copytree(path, target)
         else:
             shutil.copyfile(path, target)
-    assets = static / "_pilot"
-    assets.mkdir()
+    (static / "_pilot").mkdir()
+    return static
+
+
+def store_document(path, objects):
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
     objects.mkdir(parents=True, exist_ok=True)
+    obj = objects / (digest + ".md")
+    if not obj.exists():
+        obj.write_bytes(raw)
+    elif obj.read_bytes() != raw:
+        raise ValueError(f"Content address collision: {digest}")
+    return obj
+
+
+def prepare_scope(source, stage, objects, *, asset_root):
+    """Project metadata into Hugo; preserve full Markdown bytes in one shared store."""
+    prepare_static(source, stage)
+    expected = routes(source / "content")
     for route, path in expected.items():
-        raw = path.read_bytes()
-        digest = hashlib.sha256(raw).hexdigest()
-        obj = objects / (digest + ".md")
-        if not obj.exists():
-            obj.write_bytes(raw)
-        elif obj.read_bytes() != raw:
-            raise ValueError(f"Content address collision: {digest}")
-        front, _ = json.JSONDecoder().raw_decode(raw.decode("utf-8"))
+        obj = store_document(path, objects)
+        front, _ = json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8"))
         relative = path.relative_to(source)
         if front["url"] != conventional_url(relative):
             raise ValueError(f"Non-conventional pilot route: {relative}: {front['url']}")
@@ -88,7 +98,7 @@ def build_pilot(build, out, *, template, parser, license_file, base_url):
             expected = prepare_scope(source, stage, objects, asset_root=root)
             if lane == "main":
                 assets = stage / "static/_pilot"
-                for name in ("viewer.mjs", "viewer.css"):
+                for name in ("viewer.mjs", "viewer.css", "markdown.mjs"):
                     shutil.copyfile(template / "viewer" / name, assets / name)
                 shutil.copyfile(parser, assets / "markdown-it.mjs")
                 shutil.copyfile(license_file, assets / "markdown-it.LICENSE")

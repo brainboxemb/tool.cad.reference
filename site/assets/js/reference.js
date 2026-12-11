@@ -1,8 +1,10 @@
 /* Progressive enhancement of ordinary Goldmark-rendered Markdown. */
 (() => {
+  function enhanceReference() {
   const root = document.querySelector('.reference-body');
   const body = root?.querySelector('.reference-markdown');
-  if (!body) return;
+  if (!body || root.dataset.viewerPending === 'true' || root.dataset.viewerPending === 'error' || root.dataset.enhanced === 'true') return;
+  root.dataset.enhanced = 'true';
 
   // Without JS the native disclosure stays usable at every viewport.
   const sidebar = document.querySelector('.reference-sidebar > details');
@@ -360,4 +362,7 @@
     }
   }
   revealAnchor();
+  }
+  document.addEventListener('reference:rendered', enhanceReference);
+  enhanceReference();
 })();

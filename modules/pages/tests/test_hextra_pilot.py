@@ -1,0 +1,47 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from cad_reference_pages.hextra_pilot import prepare_hextra_scope, shell_route
+from cad_reference_pages.theme import FORMAT
+
+
+class HextraPilotTests(unittest.TestCase):
+    def test_shell_shared_by_context_and_static_catalog_preserved(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, stage = root / "main", root / "stage"
+            (source / "content").mkdir(parents=True)
+            (source / "data").mkdir()
+            (source / "REFERENCE_FORMAT.json").write_text(json.dumps(FORMAT))
+            (source / "SOURCE_COMMIT.txt").write_text("a" * 40)
+            (source / "index.json").write_bytes(b"{}\n")
+            home = source / "content/_index.md"
+            home.write_text('{"url":"/","title":"Home","type":"reference"}\n\nHome')
+            for name in ("solid.box", "solid.sphere"):
+                path = source / "content/solidcraft/0.61.0/commands" / (name + ".md")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps({
+                    "url": "/solidcraft/0.61.0/commands/" + name + ".html",
+                    "title": name, "type": "reference", "referenceBackend": "solidcraft",
+                    "referenceVersion": "0.61.0", "referenceKind": "command",
+                    "referenceCategory": "solid"
+                }) + "\n\n# " + name)
+            expected, dynamic, shells = prepare_hextra_scope(
+                source, stage, root / "objects", asset_root="/ref/", scope_root="/ref/")
+            self.assertEqual(len(expected), 3)
+            self.assertEqual(len(dynamic), 2)
+            self.assertEqual(len(shells), 1)
+            self.assertEqual((stage / "content/_index.md").read_bytes(), home.read_bytes())
+            self.assertEqual((stage / "static/index.json").read_bytes(), b"{}\n")
+            shell = "_viewer/solidcraft/0.61.0/command/solid/"
+            self.assertIn(shell, shells)
+            stub = json.loads((stage / "content/solidcraft/0.61.0/commands/solid.box.md").read_text())
+            self.assertTrue(stub["pilotShellUrl"].startswith("/ref/" + shell + "?object="))
+            self.assertEqual(stub["type"], "pilot-entry")
+
+    def test_unsafe_shell_context_rejected(self):
+        with self.assertRaises(ValueError):
+            shell_route({"referenceBackend": "..", "referenceVersion": "1",
+                         "referenceKind": "command"})
