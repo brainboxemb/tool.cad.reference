@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cad_reference_pages.native_store import build_native_store, verify_native_store
+from cad_reference_pages.native_store import build_native_store, native_routes, verify_native_store
 from cad_reference_pages.theme import FORMAT
 
 
@@ -29,6 +29,10 @@ class NativeStoreTests(unittest.TestCase):
             main = json.loads((out / "_native-manifests/solidcraft/1.1.0.json").read_text())
             dev = json.loads((out / "dev/_native-manifests/solidcraft/1.1.0.json").read_text())
             self.assertNotEqual(main["files"]["commands/solid.box.json"], dev["files"]["commands/solid.box.json"])
+            self.assertEqual(native_routes(out)["solidcraft/1.1.0/commands/solid.box.json"],
+                             main["files"]["commands/solid.box.json"]["object"])
+            self.assertEqual(native_routes(out / "dev")["solidcraft/1.1.0/commands/solid.box.json"],
+                             dev["files"]["commands/solid.box.json"]["object"])
             record = dev["files"]["commands/solid.box.json"]
             (out / record["object"]).write_bytes(b"corrupted")
             with self.assertRaisesRegex(ValueError, "Native object bytes changed"):

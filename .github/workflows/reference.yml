@@ -75,9 +75,15 @@ jobs:
       - name: Compare selected candidate with existing site
         if: steps.inputs.outputs.changed == 'true'
         run: python -m cad_reference_pages.compare_candidate --original generated-site --candidate hextra-pilot-site --report pilot-evidence/payload-comparison.json
-      - name: Measure alternative native manifest delivery (no publication)
+      - name: Evaluate native manifest delivery (incompatible URLs, no publication)
         if: steps.inputs.outputs.changed == 'true'
-        run: python -m cad_reference_pages.native_store --build prepared-build --out native-store --candidate hextra-pilot-site --report pilot-evidence/native-store-comparison.json
+        run: python -m cad_reference_pages.hextra_pilot --packed --defer-native --manifest-native --build prepared-build --out manifest-pilot-site --template site --parser "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/LICENSE" --base-url "https://brainboxemb.github.io/tool.cad.reference/"
+      - name: Exercise alternative native manifest viewer
+        if: steps.inputs.outputs.changed == 'true'
+        run: python -m cad_reference_pages.check_hextra_pilot --site manifest-pilot-site --out pilot-evidence/manifest
+      - name: Compare native delivery candidates
+        if: steps.inputs.outputs.changed == 'true'
+        run: python -m cad_reference_pages.compare_candidate --original hextra-pilot-site --candidate manifest-pilot-site --report pilot-evidence/manifest/payload-comparison.json
       - uses: actions/upload-artifact@v4
         if: always() && steps.inputs.outputs.changed == 'true'
         with:

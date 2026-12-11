@@ -56,6 +56,18 @@ class HextraPilotTests(unittest.TestCase):
             self.assertEqual(packed_stub["pilotObject"], stub["pilotObject"].rsplit("/", 1)[-1][:-3])
             self.assertEqual(packed_shells[shell]["pilotDocumentRoot"], "/ref/_packs/")
             self.assertEqual(packed_stub["pilotFallback"], fallback + "/dev/content/solidcraft/0.61.0/commands/solid.box.md")
+            native = source / "solidcraft/0.61.0/commands/solid.box.json"
+            native.parent.mkdir(parents=True)
+            native.write_bytes(b"{}")
+            manifest_stage = root / "manifest-stage"
+            _, _, manifest_shells = prepare_hextra_scope(
+                source, manifest_stage, root / "objects", asset_root="/ref/", scope_root="/ref/dev/",
+                packed=True, manifest_routes={"solidcraft/0.61.0/commands/solid.box.json": "_native/objects/example.json"})
+            self.assertFalse((manifest_stage / "static/solidcraft").exists())
+            self.assertEqual(json.loads((manifest_stage / "data/native_routes.json").read_text()),
+                             {"solidcraft/0.61.0/commands/solid.box.json": "/ref/_native/objects/example.json"})
+            self.assertEqual(manifest_shells[shell]["pilotNativeRoot"], "/ref/")
+            self.assertEqual(native.read_bytes(), b"{}")
 
     def test_unsafe_shell_context_rejected(self):
         with self.assertRaises(ValueError):

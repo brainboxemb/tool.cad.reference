@@ -1,5 +1,6 @@
 """Exercise shared Hextra shells without publishing or weakening existing layout tests."""
 import argparse
+import hashlib
 from functools import partial
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -15,6 +16,19 @@ from playwright.sync_api import sync_playwright
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def native_url(site, base, lane, relative):
+    """Resolve the expected raw file independently of the browser."""
+    if not (site / "_native-index.json").is_file():
+        return base + lane + relative, (site / lane / relative).read_bytes()
+    backend, version, path = relative.split("/", 2)
+    manifest = json.loads((site / lane / "_native-manifests" / backend / (version + ".json")).read_text())
+    record = manifest["files"][path]
+    raw = (site / record["object"]).read_bytes()
+    assert len(raw) == record["bytes"]
+    assert hashlib.sha256(raw).hexdigest() == record["sha256"]
+    return base + record["object"], raw
 
 
 def verify(site, out):
@@ -39,6 +53,11 @@ def verify(site, out):
                         command = catalog + "commands/solid.box.html"
                         page.goto(catalog, wait_until="networkidle")
                         page.locator('.reference-body[data-enhanced="true"]').wait_for()
+                        registry = page.get_by_role('link', name='Full registry JSON', exact=True)
+                        registry_url, registry_bytes = native_url(site, base, lane, 'solidcraft/0.50.0/commands.json')
+                        assert registry.count() == 1
+                        assert registry.evaluate('(e) => e.href') == registry_url
+                        assert page.request.get(registry_url).body() == registry_bytes
                         if width == 390:
                             menu = page.locator(".hextra-hamburger-menu")
                             mobile = page.locator(".hextra-sidebar-container")
@@ -67,8 +86,12 @@ def verify(site, out):
                         assert page.locator(".reference-sidebar a[aria-current=true]").count() >= 2
                         raw = page.get_by_role("link", name="Exact engine.describe JSON", exact=True)
                         assert raw.count() == 1
-                        assert raw.evaluate("(e) => e.href") == catalog + "describe/solid.box.json"
-                        assert page.request.get(raw.evaluate("(e) => e.href")).ok
+                        expected_url, expected_bytes = native_url(site, base, lane, "solidcraft/0.50.0/describe/solid.box.json")
+                        assert raw.evaluate("(e) => e.href") == expected_url
+                        assert page.request.get(expected_url).body() == expected_bytes
+                        if (site / "_native-index.json").is_file():
+                            assert page.request.get(catalog + "describe/solid.box.json").status == 404
+                            assert any(url == scope + "_native-manifests/solidcraft/0.50.0.json" for url in requests)
                         exact = page.locator("#input .raw-schema")
                         deferred = exact.locator("[data-native-block]").count() > 0
                         if deferred:
@@ -97,6 +120,11 @@ def verify(site, out):
                         assert page.url == scope + "mitcad/0.70.0/commands/add_feature.html"
                         assert page.locator("#native-schema .field-table").count() > 0
                         assert page.locator("#native-reference").count() == 1
+                        mitcad = page.get_by_role("link", name="Native JSON", exact=True)
+                        mitcad_url, mitcad_bytes = native_url(site, base, lane, "mitcad/0.70.0/commands/add_feature.json")
+                        assert mitcad.count() == 1
+                        assert mitcad.evaluate("(e) => e.href") == mitcad_url
+                        assert page.request.get(mitcad_url).body() == mitcad_bytes
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
                         assert not errors, errors
                         page.screenshot(path=str(out / f"hextra-{label}-{width}-mitcad.png"))
