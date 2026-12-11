@@ -1,0 +1,1111 @@
+[
+  {
+    "id": "frame.profile.insert",
+    "input": {
+      "$defs": {
+        "AnchorParam": {
+          "description": "The profile point that is placed: its origin (the default; a built-in profile's centre), `center` (its bounding box's centre), `centroid`, or a corner or edge middle of its bounding box.",
+          "enum": [
+            "origin",
+            "center",
+            "centroid",
+            "top_left",
+            "top",
+            "top_right",
+            "left",
+            "right",
+            "bottom_left",
+            "bottom",
+            "bottom_right"
+          ],
+          "type": "string"
+        },
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        },
+        "ProfileParam": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "corner_radius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "height": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "bar"
+                  ]
+                },
+                "width": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "width",
+                "height"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "diameter": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "round_bar"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "diameter"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "inner_radius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "rect_tube"
+                  ]
+                },
+                "outer_radius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "wall": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "width": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "width",
+                "height",
+                "wall"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "diameter": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "round_tube"
+                  ]
+                },
+                "wall": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "diameter",
+                "wall"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "angle"
+                  ]
+                },
+                "root_radius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "thickness": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "toe_radius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "width": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "width",
+                "height",
+                "thickness"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "flange": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "flange_slope": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "height": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "channel"
+                  ]
+                },
+                "root_radius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "toe_radius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "web": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "width": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "height",
+                "width",
+                "web",
+                "flange"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "flange": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "height": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "i_beam"
+                  ]
+                },
+                "root_radius": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "web": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "width": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "height",
+                "width",
+                "web",
+                "flange"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "bar",
+                    "round_bar",
+                    "rect_tube",
+                    "round_tube",
+                    "angle",
+                    "channel",
+                    "i_beam"
+                  ]
+                },
+                "size": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "size"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A built-in profile: {\"kind\": bar | round_bar | rect_tube | round_tube | angle | channel | i_beam, \u2026its dimensions}. Each dimension is a number in the design's units or a length expression over its parameters (\"tube_wall\", \"2 in\"); a channel's `flange_slope` is an angle, a number of degrees or an angle expression. `frame.profile.list` gives each kind's dimensions and an example. A dimension that is left out and isn't required takes a default worked out from the profile's size. Or a standard steel size by name, {\"size\": \"RSC 203x89\"}, alone: it brings its own dimensions (`frame.profile.list` lists the sizes)."
+        },
+        "Radians": {
+          "description": "An angle in radians, counter-clockwise: a number of at most 1e6 in size.",
+          "maximum": 1000000.0,
+          "minimum": -1000000.0,
+          "type": "number"
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Draw a built-in profile into a sketch as lines and arcs, placed by its anchor and turned about\nit. A tube's inside is drawn too, so the wall is one profile. One undo step.",
+      "properties": {
+        "anchor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnchorParam"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The profile point that is placed on `at`. Default: origin."
+        },
+        "angle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Radians"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How far the profile turns about the anchor, in radians counter-clockwise (not degrees).\nDefault: 0."
+        },
+        "at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the anchor goes, in sketch mm. Default: the origin."
+        },
+        "fixed": {
+          "default": null,
+          "description": "Lock the curves, so that solving the sketch keeps the shape. Default: true.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "profile": {
+          "$ref": "#/$defs/ProfileParam",
+          "description": "The profile, as `frame.profile.list` describes the kinds."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch to draw in, by id or name. Default: the sketch being edited."
+        }
+      },
+      "required": [
+        "profile"
+      ],
+      "title": "ProfileInsertParams",
+      "type": "object"
+    },
+    "label": "Insert Profile",
+    "output": {
+      "$defs": {
+        "CreatedIds": {
+          "description": "The ids of what a sketch edit added, stable and never reused.",
+          "properties": {
+            "constraints": {
+              "description": "The constraints added, dimensions apart.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "The curves added.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "The dimensions added.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "points": {
+              "description": "The points added.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The wires added. Left out when there are none.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        },
+        "ProfileOut": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "corner_radius": {
+                  "type": "number"
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "kind": {
+                  "enum": [
+                    "bar"
+                  ]
+                },
+                "width": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "width",
+                "height"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "diameter": {
+                  "type": "number"
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "round_bar"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "diameter"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "inner_radius": {
+                  "type": "number"
+                },
+                "kind": {
+                  "enum": [
+                    "rect_tube"
+                  ]
+                },
+                "outer_radius": {
+                  "type": "number"
+                },
+                "wall": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "width",
+                "height",
+                "wall"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "diameter": {
+                  "type": "number"
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "round_tube"
+                  ]
+                },
+                "wall": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "diameter",
+                "wall"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "kind": {
+                  "enum": [
+                    "angle"
+                  ]
+                },
+                "root_radius": {
+                  "type": "number"
+                },
+                "thickness": {
+                  "type": "number"
+                },
+                "toe_radius": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "width",
+                "height",
+                "thickness"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "flange": {
+                  "type": "number"
+                },
+                "flange_slope": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "kind": {
+                  "enum": [
+                    "channel"
+                  ]
+                },
+                "root_radius": {
+                  "type": "number"
+                },
+                "toe_radius": {
+                  "type": "number"
+                },
+                "web": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "height",
+                "width",
+                "web",
+                "flange"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "flange": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "kind": {
+                  "enum": [
+                    "i_beam"
+                  ]
+                },
+                "root_radius": {
+                  "type": "number"
+                },
+                "web": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "height",
+                "width",
+                "web",
+                "flange"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A built-in profile: {\"kind\", \u2026its dimensions}, each in mm but a channel's `flange_slope`, in degrees."
+        },
+        "ProfileSection": {
+          "description": "A profile's section, as `frame.profile.properties` and `frame.profile.insert` report it.\nLengths are in mm, areas in mm\u00b2 and second moments in mm\u2074.",
+          "properties": {
+            "area": {
+              "description": "The section's area, mm\u00b2.",
+              "format": "double",
+              "type": "number"
+            },
+            "centroid": {
+              "description": "The centroid [x, y], mm, in the profile's own plane (x across, y up) from the centre of its\nbounding box.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "height": {
+              "description": "The bounding box's height, mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "ixx": {
+              "description": "\u222b y\u00b2 dA about the centroid: bending about the x axis, mm\u2074.",
+              "format": "double",
+              "type": "number"
+            },
+            "ixy": {
+              "description": "\u222b x\u00b7y dA about the centroid, mm\u2074.",
+              "format": "double",
+              "type": "number"
+            },
+            "iyy": {
+              "description": "\u222b x\u00b2 dA about the centroid: bending about the y axis, mm\u2074.",
+              "format": "double",
+              "type": "number"
+            },
+            "mass_per_m": {
+              "description": "With a `density`: the mass of a metre of the profile, kg/m.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "profile": {
+              "$ref": "#/$defs/ProfileOut",
+              "description": "The profile with every default filled in."
+            },
+            "size": {
+              "description": "The standard size it is, by name, when it was given as one.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "width": {
+              "description": "The bounding box's width, mm.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "profile",
+            "area",
+            "centroid",
+            "ixx",
+            "iyy",
+            "ixy",
+            "width",
+            "height"
+          ],
+          "type": "object"
+        },
+        "SketchSolve": {
+          "description": "The sketch's solve after an edit.",
+          "properties": {
+            "dof": {
+              "description": "The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "planar_dof": {
+              "description": "For a sketch with drawn 3D curves, or with infinite lines whose points slide along\nthem: the planar sketch's own degrees of freedom, each such point's slide counted (#28843).",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "solved": {
+              "description": "Whether the constraints solved, keeping the sketch's orientation.",
+              "type": "boolean"
+            },
+            "wires_solved": {
+              "description": "For a sketch with drawn 3D curves: whether its 3D constraints hold.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "solved",
+            "dof"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `frame.profile.insert` returns.",
+      "properties": {
+        "created": {
+          "$ref": "#/$defs/CreatedIds",
+          "description": "What the insertion added to the sketch."
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "section": {
+          "$ref": "#/$defs/ProfileSection",
+          "description": "The inserted profile's section, as `frame.profile.properties` reports it."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchSolve"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch's solve, or null when it was not solved again."
+        }
+      },
+      "required": [
+        "created",
+        "section",
+        "sketch"
+      ],
+      "title": "ProfileInsertResult",
+      "type": "object"
+    },
+    "params": "profile: {kind: bar|round_bar|rect_tube|round_tube|angle|channel|i_beam, \u2026its dimensions: each a number in the design's units or a length expression over its parameters (\"tube_wall\", \"2 in\"); a channel's flange_slope is an angle (a number of degrees)} (frame.profile.list gives each kind's dimensions and an example; dimensions left out take defaults from the profile's size) | {size: a standard steel size by name, such as \"RSC 203x89\", \"PFC 200x90x30\", \"RSA 50x50x5\", \"SHS 100x100x5\", \"RHS 200x100x6.3\" or \"CHS 42.4x3.2\" (frame.profile.list lists them), alone: it brings its dimensions}; at?: [x,y] (sketch mm, default the origin); anchor?: origin|center|centroid|top_left|top|top_right|left|right|bottom_left|bottom|bottom_right (the profile point placed on `at`: its origin, the default and a built-in profile's centre, its bounding box's centre, its centroid, or a corner or edge middle of its bounding box); angle?: radians, counter-clockwise; fixed?: bool (default true: the curves are locked, so solving the sketch keeps the shape); sketch?: id|name (default: the sketch being edited). Returns the section as frame.profile.properties does. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete\u2026)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

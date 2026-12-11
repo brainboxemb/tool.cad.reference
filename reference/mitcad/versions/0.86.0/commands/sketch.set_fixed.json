@@ -1,0 +1,60 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.set_fixed",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Fixes points and curves where they are, or frees them. Its reference: model_reference {\"command\": \"sketch.set_fixed\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.set_fixed",
+          "entities": [
+            "p1"
+          ],
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.set_fixed"
+        },
+        "entities": {
+          "description": "The points and curves (p<n>, c<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fixed": {
+          "default": true,
+          "description": "Fixed",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "entities"
+      ],
+      "title": "sketch.set_fixed",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.set_fixed` | `entities`, `fixed` (default true) | |\n\n## A line's or an arc's midpoint as a constraint's point\n\nGitHub mitcad/Mitcad#1049. A constraint's point may be the midpoint of a\nline or an arc, written `c<n>:mid` (`\"c4:mid\"`), without a point entity\nthere:\n\n- **Where.** Coincident's `point` and `entity`, Horizontal and Vertical of\n  two points (`horizontal_points`, `vertical_points`: `a`, `b`) and\n  Symmetry's `a` and `b` (as a point: the other one a point or a midpoint\n  too). Nothing else takes it: not Midpoint, Equal Spacing (whose `c4`\n  anchor stays a line's midpoint or a circle's or arc's centre), Tangent's\n  `at`, dimensions, `sketch.set_fixed`, `sketch.remove` or a selection; a\n  plain entity id never reads as one.\n",
+    "truncated": false
+  }
+]

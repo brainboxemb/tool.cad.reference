@@ -1,0 +1,364 @@
+[
+  {
+    "id": "render.library.studio.apply",
+    "input": {
+      "$defs": {
+        "RigInput": {
+          "additionalProperties": false,
+          "description": "A rig as the studio commands take it: which authored rig, how much of it, and where the\nsubject is.",
+          "properties": {
+            "center_mm": {
+              "description": "The subject's centre, in mm: each within \u00b11e12.",
+              "items": {
+                "maximum": 1000000000000.0,
+                "minimum": -1000000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "id": {
+              "description": "The rig, as `render.library.list` gives its id with `kind` `rigs` (`RIG-\u2026`).",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "type": "string"
+            },
+            "subject_extent_mm": {
+              "description": "The subject's largest size, in mm: 0.001 to 1000000. The rig scales to it.",
+              "format": "double",
+              "maximum": 1000000.0,
+              "minimum": 0.001,
+              "type": "number"
+            },
+            "variant": {
+              "description": "`complete` for every rig, `emitters_only` for a rig with passive cards, which it leaves\nout.",
+              "enum": [
+                "complete",
+                "emitters_only"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "variant",
+            "center_mm",
+            "subject_extent_mm"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Save an authored lighting rig in a CPU raytrace or GPU path setup for a subject, in one undo\nstep: its lights, and its passive cards as the setup's stage. The setup's existing lighting\nand environment go, and with them an existing stage only with `replace_stage`. The subject's\nclearance from the lights is checked against bounding boxes, not exact geometry.",
+      "properties": {
+        "enable_indirect": {
+          "default": false,
+          "description": "Adopt the indirect lighting a CPU sun rig needs, as `render.library.studio.prepare`\nreports it. Without it, such a rig is refused. Default: false.",
+          "type": "boolean"
+        },
+        "expected_revision": {
+          "description": "The design's revision when the caller last read it, as `render.library.studio.prepare`\ngives it. If the design changed since, the call is refused. Default: not checked.",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The render setup, saved or new.",
+          "type": "string"
+        },
+        "replace_lighting_and_environment": {
+          "const": true,
+          "description": "Must be true: the rig replaces the setup's lighting and environment, so that one thing\nowns the energy.",
+          "type": "boolean"
+        },
+        "replace_stage": {
+          "default": false,
+          "description": "Replace a stage the setup already has. Without it, such a setup is refused. Default: false.",
+          "type": "boolean"
+        },
+        "rig": {
+          "$ref": "#/$defs/RigInput",
+          "description": "The rig and the subject it is scaled to."
+        },
+        "set": {
+          "additionalProperties": false,
+          "default": {},
+          "description": "Changes to the setup before the rig is added, as `render.settings.set` takes them: an\nobject of at most 15 of the setup's fields. The setup must render with the CPU raytracer\nor the GPU path tracer. Default: none.",
+          "maxProperties": 15,
+          "properties": {
+            "backend": {},
+            "background": {},
+            "camera": {},
+            "coats": {},
+            "environment_intensity": {},
+            "environment_rotation": {},
+            "exposure_ev": {},
+            "format": {},
+            "height": {},
+            "job": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "method": {
+                      "enum": [
+                        "raster"
+                      ]
+                    },
+                    "transparent_background": {
+                      "default": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "method"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "method": {
+                      "enum": [
+                        "cpu_raytrace"
+                      ]
+                    },
+                    "options": {
+                      "description": "CPU options; HDR lighting samples are independent of camera samples. Progressive sampling requires primary_samples: 1.",
+                      "properties": {
+                        "primary_samples": {
+                          "default": 1,
+                          "description": "Camera rays per pixel for fixed sampling.",
+                          "enum": [
+                            1,
+                            4,
+                            16
+                          ],
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "transparent_background": {
+                      "default": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "method"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "method": {
+                      "enum": [
+                        "gpu_path"
+                      ]
+                    },
+                    "options": {
+                      "description": "Saved GPU path tracing options.",
+                      "type": "object"
+                    },
+                    "transparent_background": {
+                      "default": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "method"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "Saved render job. Use method (raster, cpu_raytrace or gpu_path), not the runtime integrator key. Null clears the job. See docs/render-settings.md."
+            },
+            "mode": {},
+            "optics": {},
+            "stage": {},
+            "surfaces": {},
+            "width": {}
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "rig",
+        "name",
+        "replace_lighting_and_environment"
+      ],
+      "title": "StudioApplyParams",
+      "type": "object"
+    },
+    "label": "Apply Authored Studio Lights",
+    "output": {
+      "$defs": {
+        "RigProjection": {
+          "description": "What a rig was scaled to.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The rig.",
+              "type": "string"
+            },
+            "passive_cards_included": {
+              "description": "The passive cards in the stage: all of them for `complete`.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "passive_cards_omitted": {
+              "description": "The passive cards left out: all of them for `emitters_only`.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "physical_units": {
+              "description": "Always says the lengths are world millimetres and the radiance is relative linear sRGB.",
+              "type": "string"
+            },
+            "reference_calibration_not_remeasured": {
+              "description": "Always true: the rig's calibration is as authored.",
+              "type": "boolean"
+            },
+            "scale": {
+              "description": "The rig's size in mm divided by 1000.",
+              "format": "double",
+              "type": "number"
+            },
+            "variant": {
+              "description": "The variant asked for.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "variant",
+            "passive_cards_omitted",
+            "passive_cards_included",
+            "scale",
+            "physical_units",
+            "reference_calibration_not_remeasured"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `render.library.studio.apply` returns.",
+      "properties": {
+        "clearance": {
+          "description": "Says the clearance was checked against bounding boxes, not exact geometry.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The render setup.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "projection": {
+          "$ref": "#/$defs/RigProjection",
+          "description": "What the rig was scaled to."
+        },
+        "setup": {
+          "description": "The setup as saved, as the render settings commands give it.",
+          "properties": {
+            "backend": {
+              "type": "string"
+            },
+            "background": {
+              "items": {
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "camera": {
+              "type": "object"
+            },
+            "coats": {},
+            "environment_intensity": {
+              "type": "number"
+            },
+            "environment_rotation": {
+              "type": "number"
+            },
+            "exposure_ev": {
+              "type": "number"
+            },
+            "format": {
+              "type": "string"
+            },
+            "height": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "job": {
+              "type": "object"
+            },
+            "mode": {
+              "type": "string"
+            },
+            "optics": {},
+            "stage": {
+              "type": "array"
+            },
+            "surfaces": {},
+            "width": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "backend",
+            "mode",
+            "camera",
+            "width",
+            "height",
+            "format",
+            "exposure_ev",
+            "environment_rotation",
+            "environment_intensity",
+            "background"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "setup",
+        "projection",
+        "clearance"
+      ],
+      "title": "StudioApplied",
+      "type": "object"
+    },
+    "params": "rig: id, variant, center_mm and subject_extent_mm; name; set?: typed CPU/GPU setup patch; expected_revision?:u64; enable_indirect?:false (explicit CPU Sun adoption after review); replace_lighting_and_environment:true required. Saves the explicit rig projection in one undo, removing prior lighting/environment only with that confirmation. Subject clearance still needs review; passive cards are never silently omitted.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

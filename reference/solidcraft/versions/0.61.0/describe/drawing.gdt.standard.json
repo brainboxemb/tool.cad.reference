@@ -1,0 +1,62 @@
+[
+  {
+    "id": "drawing.gdt.standard",
+    "input": {
+      "$defs": {
+        "GdtStandard": {
+          "description": "iso: ISO 1101:2017 with ISO 5459:2024; asme: ASME Y14.5-2018",
+          "enum": [
+            "iso",
+            "asme"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "standard": {
+          "$ref": "#/$defs/GdtStandard"
+        }
+      },
+      "required": [
+        "standard"
+      ],
+      "title": "StandardParams",
+      "type": "object"
+    },
+    "label": "Set GD&T Standard",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "changed": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "needs_attention": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "standard": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "standard",
+        "changed"
+      ],
+      "title": "StandardResult",
+      "type": "object"
+    },
+    "params": "standard: iso|asme \u2192 the drawing's GD&T standard, saved with it, and needs_attention: frames it refuses (concentricity and symmetry are ISO only). Unset, a drawing on an ISO 216 A-size first sheet reads as ISO, any other as ASME. One undo step if changed.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "renumber_drawing_sheets",
+    "path": "Renumbering a drawing's sheets",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Renames each sheet named Sheet and digits to Sheet and its place in the drawing, from 1; other names stay and their places count. One undo step; none when every default name already matches. Result: drawing, renamed (how many names changed). Its reference: model_reference {\"command\": \"renumber_drawing_sheets\"}.",
+      "examples": [
+        {
+          "cmd": "renumber_drawing_sheets",
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "renumber_drawing_sheets"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "renumber_drawing_sheets",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Renumbering a drawing's sheets",
+    "sections": [],
+    "text": "Renumbering a drawing's sheets\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `renumber_drawing_sheets` | `drawing` | `drawing`, `renamed` (how many names changed); undo step `Renumber Sheets of Drawing1` |\n\n## Renumbering a drawing's sheets\n\nAfter a drawing's sheets are moved (`move_drawing_sheet`), their default\nnames no longer follow their order (`Sheet3`, `Sheet1`, `Sheet2`).\n`renumber_drawing_sheets` numbers them again.\n\n```json\n{\"cmd\": \"renumber_drawing_sheets\", \"drawing\": \"D1\"}\n```\n\nA default name is `Sheet` followed by digits only (`Sheet3`, `Sheet12`).\nEach sheet with one is renamed `Sheet<n>`, `n` its place in the drawing\nfrom 1; a sheet with any other name keeps it, and its place still counts\n(`Sheet4`, `Assembly`, `Sheet1` become `Sheet1`, `Assembly`, `Sheet3`).\nOnly names change: the order, the views, annotations, notes, templates\nand title blocks stay, and the title blocks' sheet numbers, which follow\nthe places, are the same. One undo step; when every default name already\nmatches, `renamed` is 0 and there is no change and no undo step. A\ndrawing that is not there is refused.\n",
+    "truncated": false
+  }
+]

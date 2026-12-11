@@ -1,0 +1,51 @@
+[
+  {
+    "brief": false,
+    "command": "remove_comment_attachment",
+    "path": "Comments",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Removes an image from a comment or one of its replies; its id is not given again. Its reference: model_reference {\"command\": \"remove_comment_attachment\"}.",
+      "examples": [
+        {
+          "cmd": "remove_comment_attachment",
+          "comment": "C1",
+          "id": "A2"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "remove_comment_attachment"
+        },
+        "comment": {
+          "description": "The comment (C3)",
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "description": "The image (A2), as the comments query lists it",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "comment",
+        "id"
+      ],
+      "title": "remove_comment_attachment",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Comments",
+    "sections": [],
+    "text": "Comments\n\n| Command | Fields | Result |\n|---|---|---|\n| `remove_comment_attachment` | `comment`, `id` (`A2`) | the image goes from the comment or the reply it is on; undo step `Remove Image`; its id is not given again |\n\n## Editing comments and replies\n\nWhat stays: the author and the time of the comment or reply, its target\nand place, its other replies, the status and the resolution (an addressed\ncomment stays addressed after its text changes; opening it again is\n`reopen_comment`'s), and the images kept, with their ids and bytes. A\ncommand with only `id` and `text` (`{\"cmd\": \"edit_comment\", \"id\": \"C1\",\n\"text\": \"…\"}`) changes the comment's text and answers `changed` alone.\nMCP passes the command as given (an edit names no author), and an\neffective edit grows the `comments` revision, so a subscriber of\n`mitcad://comments` hears of it. `remove_comment_attachment` removes one\nimage alone (the image viewer's Remove Image).\n",
+    "truncated": false
+  }
+]

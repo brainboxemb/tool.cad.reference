@@ -1,0 +1,401 @@
+[
+  {
+    "id": "markup.add",
+    "input": {
+      "$defs": {
+        "FeatureRef": {
+          "anyOf": [
+            {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "A feature of the timeline: its id, or its name."
+        },
+        "MarkupView": {
+          "additionalProperties": false,
+          "description": "The camera a markup is seen from: the orbit camera's target (mm), yaw and pitch (degrees),\ndistance (mm, above 0) and field of view (degrees, 0 for orthographic, below 180).",
+          "properties": {
+            "distance": {
+              "format": "double",
+              "type": "number"
+            },
+            "fov": {
+              "default": 0.0,
+              "description": "Default: 0 (orthographic).",
+              "format": "double",
+              "type": "number"
+            },
+            "pitch": {
+              "format": "double",
+              "type": "number"
+            },
+            "target": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "yaw": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "target",
+            "yaw",
+            "pitch",
+            "distance"
+          ],
+          "type": "object"
+        },
+        "OccurrencePath": {
+          "description": "A component path: occurrence ids from the top of the assembly down, 1 to 64 of them.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Mark a place in the design with a note. Say what it is on with one of `face`, `edge`,\n`feature`, `occurrence`, `body` or `at`; with none, the `view`, else the one thing selected.\nWrites only the set beside the design: the design and its undo history stay as they are.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Point3",
+          "description": "A point (mm). Alone: the face of a body it lies on, found exactly, else the point in space."
+        },
+        "body": {
+          "default": null,
+          "description": "The body a `face` or `edge` is on; alone, the body itself; with `at`, the face of it the\npoint lies on.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "by": {
+          "default": null,
+          "description": "Who marks it: the reviewer. Default: `agent`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "edge": {
+          "default": null,
+          "description": "An edge by its name, as `model.edges` lists it. With several edges between the same faces,\n`at` says which.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "face": {
+          "default": null,
+          "description": "A face by its lasting name, as `model.faces` lists it. With `at`, the point marked on it,\nwhich must lie on the face. Without `body`, the one body with a face of that name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "feature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FeatureRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A feature of the timeline, by id or name."
+        },
+        "occurrence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OccurrencePath"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A placed component, by its occurrence path."
+        },
+        "set": {
+          "default": null,
+          "description": "The set's file (`\u2026markups.json`). Default: the one beside the design's file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "The note (1 to 4,000 characters).",
+          "type": "string"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarkupView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The camera it was marked from, for Go there."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "MarkupAddParams",
+      "type": "object"
+    },
+    "label": "Add Markup",
+    "output": {
+      "$defs": {
+        "MarkupAnchor": {
+          "description": "What a markup is on, as the set keeps it. `kind` says which: `face` (`body`, `maker`: the\nfeature that made the body, `face`: its lasting name, `at`, `config`?), `edge` (`body`,\n`maker`, `edge`, `at`, `config`?), `body` (`body`, `maker`, `at`?, `config`?), `feature`\n(`feature`: its id, `name`, `at`?), `occurrence` (`path`, `name`, `at`?), `point` (`at`),\n`view` (nothing: the markup's view) or `unanchored` (`why`, `given`?).",
+          "properties": {
+            "at": {
+              "description": "The point marked (mm), where it was then.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "body": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "config": {
+              "description": "The configuration active when it was marked.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "edge": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "face": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "feature": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "given": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "type": "string"
+            },
+            "maker": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "path": {
+              "items": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "why": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "MarkupFound": {
+          "description": "Where a markup's anchor stands in the model now. `state`: `anchored` (there, at `at`),\n`moved` (there, now at `at`, `moved_by` mm from `was`), `hidden` (the history marker, a\nsuppression or another configuration leaves it out of the model; still in the design),\n`gone` (deleted or replaced: `why` says what it was, in words) or `unchecked` (it could not be\nmeasured: `why`).",
+          "properties": {
+            "at": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "moved_by": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "state": {
+              "type": "string"
+            },
+            "was": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "why": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "The result of `markup.add`.",
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/MarkupAnchor"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "found": {
+          "$ref": "#/$defs/MarkupFound"
+        },
+        "guid": {
+          "type": "string"
+        },
+        "markup": {
+          "description": "The new markup's number.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "set": {
+          "description": "The set's file.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "markup",
+        "guid",
+        "set",
+        "anchor",
+        "found"
+      ],
+      "title": "MarkupMade",
+      "type": "object"
+    },
+    "params": "text; face?: name (+ body?); edge?: name (+ body?); body?; at?: [x,y,z] (a point on a face, or in space); feature?; occurrence?: [ids]; view?: {target, yaw, pitch, distance, fov}; by?; set? \u2192 markup, guid, anchor, found",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "render.library.preview",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Preview a hash-checked bundled source. Surface previews are original base-colour PNGs;\nHDR previews are fixed-exposure equirectangular PNGs from the actual source, not CAD renders.",
+      "properties": {
+        "id": {
+          "description": "The exact surface or HDR id (`SURF-\u2026` or `HDR-\u2026`) from `render.library.list`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "LibraryPreviewParams",
+      "type": "object"
+    },
+    "label": "Inspect Render Library Source",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `render.library.preview` returns: a surface map or a bounded HDR source panorama.",
+      "properties": {
+        "bytes": {
+          "description": "The PNG file's bytes, each 0 to 255.",
+          "items": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "document_changed": {
+          "description": "Always false.",
+          "type": "boolean"
+        },
+        "fidelity": {
+          "description": "Identifies an authored base-colour source map or a fixed-exposure HDR source panorama.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The selected library resource's id.",
+          "type": "string"
+        },
+        "mime": {
+          "description": "Always `image/png`.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sha256": {
+          "description": "The picture's SHA-256, in hex.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "mime",
+        "sha256",
+        "bytes",
+        "fidelity",
+        "document_changed"
+      ],
+      "title": "LibraryPreview",
+      "type": "object"
+    },
+    "params": "id: SURF-*. Returns bounded hash-verified original base-color PNG bytes and source-map fidelity label, not a rendered material thumbnail. No external paths, rendering or document edits.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

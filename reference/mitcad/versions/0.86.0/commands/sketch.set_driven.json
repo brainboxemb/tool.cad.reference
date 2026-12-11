@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.set_driven",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes a dimension driven or driving. Its reference: model_reference {\"command\": \"sketch.set_driven\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.set_driven",
+          "dimension": "k3",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.set_driven"
+        },
+        "dimension": {
+          "description": "The dimension (k<n>)",
+          "type": "string"
+        },
+        "driven": {
+          "default": true,
+          "description": "Driven (true) or driving",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "dimension"
+      ],
+      "title": "sketch.set_driven",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.set_driven` | `dimension`, `driven` (default true) | driving again keeps the measured value; driven, its own parameter becomes its reference parameter |\n\n## Values\n\n- A driven sketch dimension has a read-only **reference parameter**\n  (mitcad#231): the next free `d<n>`, commented `Sketch1 length (driven)`,\n  kind `reference` in the `parameters` query, owned by the sketch. Its\n  value is what the dimension measures, set each time the sketch solves;\n  its expression is that value as a number. It can be renamed and used in\n  expressions; `set_parameter` with a value, an expression or a unit is\n  refused. `sketch.set_dimension` on the dimension makes it driving, and\n  the reference becomes its model parameter under the same name;\n  `sketch.set_driven` makes a driving dimension's own parameter its\n  reference, keeping the name.\n\n### Sketch commands > Rounded corners of offsets and partly implied constraints\n\n- **A constraint implied only in part is kept.** `sketch.add_constraint`\n  (and `sketch.add_dimension`, `sketch.set_driven`, `sketch.set_active`\n  and the holds of Move/Copy) refuse what the others imply in full: it\n  raises the solve's redundant count and takes no degree of freedom away\n  (`SketchEdit::require_needed` with `edit::Freedom`; \"the new constraint\n  would over-constrain the sketch: it takes no freedom away, the others\n  already fix all it constrains (a dimension can be added as driven)\"; a\n  person reads one whole message for each kind of change, `conflict::implied`\n  since mitcad#3303: \"the new constraint would over-constrain the sketch:\n  it takes no freedom away, the others already fix all it constrains\", \"the\n  new dimension … (it can be added as a driven dimension)\", the sentence\n  above being the agents' detail). A\n  constraint that contradicts the others is refused by what blocks it\n  (\"… can't hold with the new constraint\", [Conflicting\n  constraints](#conflicting-constraints)). One that raises the count but\n  takes at least one degree of freedom away is added: the centre of an arc\n  tangent to two parallel offset lines slides along the corner's bisector\n  (its radius is free); a `coincident` of the centre with the corner is two\n  equations of which one (the centre on the bisector) follows from the\n  tangents, and it fixes the radius. Before, it was refused as if the\n  others fixed all it constrains. Where removing older geometric\n  constraints brings the count back, they still go in its favour first\n  ([A constraint that replaces one it makes\n  redundant](#a-constraint-that-replaces-one-it-makes-redundant)); else\n  its redundant part is listed in `redundant` like any other, and undo,\n  the constraint list and the sketch's status show it as any constraint.\n\n## Tangent distance from a line that cuts the circle\n\n- **Made driving.** `sketch.set_driven` with `driven: false`, or\n  `sketch.set_dimension` with a value, on such a driven dimension whose\n  value is negative makes it `inside` first: it then drives the depth,\n  starting from the depth it measures. Its reference parameter becomes its\n  parameter as before, now reading the positive depth; when other\n  parameters use it, the result's `notes` say so (\"the dimension now\n  measures how far the circle reaches across the line, a positive value:\n  what uses its value reads that from now on\"), with the parameters in the\n  note's detail.\n\n## Make Driven and Make Driving on a sketch dimension\n\n`sketch.set_driven` (`dimension`, `driven`, default true) is one undo step\nnamed by the switch: **Make Driven in Sketch1** when it makes a driving\ndimension driven, **Make Driving in Sketch1** when it makes a driven one\ndriving (before, both were \"Change Dimension in Sketch1\"), as\n`sketch3d.set_driven` names its steps. Driving again keeps the measured\nvalue; a driving dimension that would over-constrain the sketch is refused\nin words and the dimension stays driven. The sketch's context menu on one\nselected dimension sends it (app/COMMANDS.md, Sketch Dimension).\n",
+    "truncated": false
+  }
+]

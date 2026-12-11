@@ -1,0 +1,139 @@
+[
+  {
+    "id": "sketch.offset.break",
+    "input": {
+      "$defs": {
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Break the association of an offset: its curves stay as ordinary geometry, with their points\nfree to edit, and the dimension that drove them goes. Downstream features that used the\noffset's boundary keep that exact boundary. One undo step.",
+      "properties": {
+        "curve": {
+          "description": "A curve the offset made, by id.",
+          "type": "string"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "curve"
+      ],
+      "title": "OffsetBreakParams",
+      "type": "object"
+    },
+    "label": "Break Offset Association",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.offset.break` returns.",
+      "properties": {
+        "created": {
+          "description": "What the command added to its sketch: the ids the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        },
+        "curve": {
+          "description": "The curve that was named.",
+          "type": "string"
+        },
+        "curves": {
+          "description": "Every curve that stopped being an offset output, when the association had several.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "curve",
+        "sketch"
+      ],
+      "title": "OffsetBreakResult",
+      "type": "object"
+    },
+    "params": "curve: derived offset curve id (retains geometry and makes its points editable)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

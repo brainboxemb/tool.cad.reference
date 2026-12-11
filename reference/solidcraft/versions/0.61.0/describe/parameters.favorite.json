@@ -1,0 +1,66 @@
+[
+  {
+    "id": "parameters.favorite",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Mark a parameter as a favourite, listed first, or unmark it. One undo step.",
+      "properties": {
+        "favorite": {
+          "default": null,
+          "description": "Whether it's a favourite. Default: true.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The parameter, by name.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ParamFavoriteParams",
+      "type": "object"
+    },
+    "label": "Favorite Parameter",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `parameters.favorite` returns.",
+      "properties": {
+        "favorite": {
+          "description": "Whether it's now a favourite.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "favorite"
+      ],
+      "title": "ParamFavorited",
+      "type": "object"
+    },
+    "params": "name, favorite?: bool (default true)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
