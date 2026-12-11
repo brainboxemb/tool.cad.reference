@@ -1,0 +1,50 @@
+[
+  {
+    "id": "inspect.analysis",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Say which view analysis is on (zebra, draft, overhang, curvature map, environment map,\naccessibility, continuity, isocurves or curvature combs: one at a time), or turn it off.",
+      "properties": {
+        "off": {
+          "default": null,
+          "description": "Turn the view analysis on now off.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "title": "AnalysisParams",
+      "type": "object"
+    },
+    "label": "View Analysis",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `inspect.analysis` returns.",
+      "properties": {
+        "active": {
+          "description": "The command id of the view analysis on (after `off`), or null when none is.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "active"
+      ],
+      "title": "AnalysisState",
+      "type": "object"
+    },
+    "params": "off?: true turns the view analysis on now off. \u2192 active: the command id of the view analysis on (inspect.zebra, inspect.draft, inspect.overhang, inspect.curvature_map, inspect.environment_map, inspect.accessibility, inspect.thickness, inspect.continuity, inspect.isocurve or inspect.curvature_comb), or null. One is on at a time: turning one on turns the one on before off. Read-only without `off`",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

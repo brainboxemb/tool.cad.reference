@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "add_rigid_group",
+    "path": "Joints > Commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a rigid group: occurrences that move as one. Result: uid, name. Its reference: model_reference {\"command\": \"add_rigid_group\"}.",
+      "examples": [
+        {
+          "cmd": "add_rigid_group",
+          "name": "Fastener",
+          "occurrences": [
+            "Bolt:1",
+            "Nut:1"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "add_rigid_group"
+        },
+        "component": {
+          "description": "The component (uid or name) it goes into; the active component when left out",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name",
+          "type": "string"
+        },
+        "occurrences": {
+          "description": "The occurrences (uids or names, or paths from the group's component): those placed in it, or parts of one Flexible placement in it",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrences"
+      ],
+      "title": "add_rigid_group",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Commands and queries",
+    "sections": [],
+    "text": "Joints > Commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_rigid_group` | `occurrences` (two or more, by uids, names or paths from the component: each down through the Flexible placements it lies in, mitcad#4009, keeping its own path: members at different levels make a group across levels, mitcad#4012), `name`, `component`; the members' placements at the marker are recorded (`relative`, mitcad#2946) | `uid`, `name` |\n\n## Rigid Groups hold where they were made\n\nA rigid group joins its members into one unit for the joints after it\n(see [What recompute does](#what-recompute-does)). Made after the joints\nthat place its members, as a group made in a grown assembly usually is\n(GitHub mitcad/Mitcad#929), it held nothing: a drive, a drag or an\nanimation of such a joint re-solved it at its own point of the timeline,\nwhere the group was not yet in effect, so the joint moved its member and\nleft the others behind. Now the group records where its members are and\nholds them there wherever it is in the timeline:\n\n- **Recorded.** `add_rigid_group`, `add_feature`, `add_feature_at`,\n  `edit_feature`, `edit_features` and their previews give a\n  `rigid_group` without `relative` its members' placements at the\n  marker: each member after the first in the first member's coordinates\n  (`relative`, rows as an occurrence's transform). An edit that keeps\n  the same members in the same order keeps the record the group has; a\n  definition that gives `relative` keeps it (one per member after the\n  first, rigid, or the feature fails). Imported groups are added the same\n  way. A group saved without the record (by earlier versions) joins its\n  members as before.\n\n## Rigid groups on the parts of Flexible placements\n\n**Members from picks** (`joints::rigid_group_members`, used by\n`add_rigid_group`; the app's Rigid Group does the same with the\ncomponents query's `flexible`): each pick goes down through the Flexible\nplacements it lies in, and its member is the occurrence it reaches in\nthe component the last of them places. Picks on Base and on Top inside\nCap, both in the Flexible Switch:1, give `Switch:1/Base:1` and\n`Switch:1/Cap:1` (Cap is rigid in Switch: Top moves with it). Picks that\nlie apart (one inside Switch:1, one on a component of the root) each keep\ntheir own path since mitcad#4012 (before it they gave the occurrences\nplaced in the root).\n\n```json\n{\"cmd\": \"add_rigid_group\", \"occurrences\": [\"O1/O3\", \"O1/O4/O6\"], \"component\": \"C0\"}\n→ the group of O1/O3 and O1/O4 (O1 Flexible, O4 rigid in O1's component)\n```\n\nModel tests: `rigid_group_flexible_parts_4009_tests.rs`\n(`mitcad-model-tests-joints`): a group of the root on Base and Cap of a\nFlexible linked placement holds them together while a rigid joint of the\nroot moves Base, Cap's components with it, and a second Flexible\nplacement of the design and the linked file stay; DOF lists one unit and\na drag of Cap takes Base along; the members from picks, files as before (picks in two places keep\ntheir own paths since mitcad#4012); Flexible taken off warns. App:\n`joint_holder_rigid_group_4009.cpp` (app.unit), the UI test\n`ui-joint-holder-rigid-group` (`tools/ui-joint-holder-rigid-group-test.sh`).\n\n## Rigid groups across levels\n\n**Members from picks** (`joints::rigid_group_members`, `add_rigid_group`,\nthe app's Rigid Group): each pick keeps its own path down through the\nFlexible placements it lies in; picks on Base inside the Flexible\nSwitch:1 and on the bracket give `Switch:1/Base:1` and the bracket, no\nlonger Switch:1 whole. The holder question stays as for Joint.\n\n```json\n{\"cmd\": \"add_rigid_group\", \"occurrences\": [\"O1/O3\", \"O7\"], \"component\": \"C0\"}\n→ Base:1 inside the Flexible Switch:1 (O1) held to Bracket:1 (O7) of the root\n```\n\nModel tests: `rigid_group_across_levels_4012_tests.rs`\n(`mitcad-model-tests-joints`): a group of the root between Base, a free\npart of a Flexible linked placement, and a bracket of the root holds them\ntogether while a rigid joint of the root moves the bracket onto a\ngrounded post, and while one moves Base there instead; the placement's\nother parts, a second Flexible placement of the design, the design's own\nplacements and the linked file do not change; DOF lists the group on both\nunits, a drag of the bracket takes Base along, Move to Component offers\nthe placement; picks in two Flexible placements give a member in each,\nand that group holds them together; with the placement rigid the group\njoins nothing and says why.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,253 @@
+[
+  {
+    "brief": false,
+    "command": "add_drawing_annotation",
+    "path": "Weld symbols on drawing views",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, ...), a text note on a sheet (type text without view), or a line, arc or text drawn on the sheet or in a view. Result: the annotation's id (ids for a series). Its reference: model_reference {\"command\": \"add_drawing_annotation\"}.",
+      "examples": [
+        {
+          "at": [
+            20,
+            30
+          ],
+          "cmd": "add_drawing_annotation",
+          "drawing": "D1",
+          "text": "Break sharp edges",
+          "type": "text"
+        },
+        {
+          "along": "horizontal",
+          "at": [
+            120,
+            170
+          ],
+          "cmd": "add_drawing_annotation",
+          "drawing": "D1",
+          "picks": [
+            [
+              100,
+              150
+            ],
+            [
+              140,
+              150
+            ]
+          ],
+          "type": "linear",
+          "view": 1
+        },
+        {
+          "cmd": "add_drawing_annotation",
+          "drawing": "D1",
+          "points": [
+            [
+              10,
+              10
+            ],
+            [
+              60,
+              10
+            ]
+          ],
+          "type": "line",
+          "width": "thick"
+        }
+      ],
+      "properties": {
+        "along": {
+          "description": "A linear dimension's direction",
+          "enum": [
+            "horizontal",
+            "vertical",
+            "aligned"
+          ],
+          "type": "string"
+        },
+        "angle": {
+          "description": "A hatch's angle, degrees (45 when left out)",
+          "enum": [
+            45,
+            135
+          ],
+          "type": "integer"
+        },
+        "at": {
+          "description": "Where its dimension line or text goes; a text note's place: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "balloons": {
+          "default": false,
+          "description": "A parts list's balloons, one on each row's bodies the view shows",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "add_drawing_annotation"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "edge_break": {
+          "description": "An edge break symbol's type of edge (passing, undercut, either) and signed limits in the drawing's length unit (ISO 13715); an undercut's sign alone when left out (model_reference {\"section\": \"Edge break symbols on drawing views\"})",
+          "type": "object"
+        },
+        "finish": {
+          "description": "A surface finish symbol (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "format": {
+          "description": "Its value's format: prefix, decimals, own text, fit (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "frame": {
+          "description": "A feature control frame (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "height": {
+          "description": "Its letters' height, mm",
+          "type": "number"
+        },
+        "letter": {
+          "description": "A datum label's letter",
+          "type": "string"
+        },
+        "pattern": {
+          "description": "A line's or an arc's pattern (over pen)",
+          "enum": [
+            "continuous",
+            "dashed",
+            "chain",
+            "phantom"
+          ],
+          "type": "string"
+        },
+        "pen": {
+          "description": "A line's or an arc's pen by its older name",
+          "enum": [
+            "thin",
+            "thick",
+            "extra_thick",
+            "hidden",
+            "chain"
+          ],
+          "type": "string"
+        },
+        "picks": {
+          "description": "What it is attached to: picks of model topology seen in the view ({\"body\", \"occurrence\", \"edge\" or \"face\", \"point\": start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found",
+          "items": {
+            "type": [
+              "object",
+              "array"
+            ]
+          },
+          "type": "array"
+        },
+        "points": {
+          "description": "A line's two ends, an arc's centre, start and end, sheet mm",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "refs": {
+          "description": "A line's or an arc's points in a view: one per point, the pick its click snapped to (drawing_pick with want snap: an edge's end, a straight edge's middle, a circle's center) or null; the point follows it",
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "type": "array"
+        },
+        "series": {
+          "description": "Linear dimensions made at once: from the first pick to each other one (baseline) or from each to the next (chain)",
+          "enum": [
+            "baseline",
+            "chain"
+          ],
+          "type": "string"
+        },
+        "sheet": {
+          "description": "A text note's, a line's or an arc's sheet, from 0 (default 0)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spacing": {
+          "description": "A hatch's spacing, paper mm, 0.5 to 20 (2.5 when left out)",
+          "type": "number"
+        },
+        "table": {
+          "description": "A hole table's, a parts list's or a bend table's settings (at: its place) (model_reference {\"section\": \"Tables on drawing views\"})",
+          "type": "object"
+        },
+        "terminator": {
+          "description": "A datum label's terminator; by its pick when left out",
+          "enum": [
+            "triangle",
+            "dot"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "description": "A note's or a text's words",
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "Its tolerance (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "type": {
+          "description": "Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, bend_table, edge_break, dimension (its picks choose the type), text, line, arc or hatch (a closed area of a view)",
+          "type": "string"
+        },
+        "view": {
+          "description": "The view it is on (every type but a sheet's text note, line and arc)",
+          "type": "integer"
+        },
+        "weld": {
+          "description": "A weld symbol's welds, sizes and tail; a fillet on the arrow side when left out (model_reference {\"section\": \"Weld symbols on drawing views\"})",
+          "type": "object"
+        },
+        "width": {
+          "description": "A line's or an arc's width (over pen)",
+          "enum": [
+            "thin",
+            "thick",
+            "extra_thick"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "type"
+      ],
+      "title": "add_drawing_annotation",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Weld symbols on drawing views",
+    "sections": [],
+    "text": "Weld symbols on drawing views\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_drawing_annotation` with `\"type\": \"weld\"` | `drawing`, `view`, `picks` (one: an edge, a corner or a point, or a sheet point the view picks there), `at` (where the reference line starts, sheet mm), `weld` (below; a fillet on the arrow side when left out), `height` | `annotation`; one undo step `Add weld symbol 3 to Drawing1` |\n\nEdge break symbols on drawing views\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_drawing_annotation` with `\"type\": \"edge_break\"` | `drawing`, `view`, `picks` (one: an edge, a corner or a point, or a sheet point the view picks there), `at` (where the reference line starts, sheet mm), `edge_break` (below; an undercut's sign alone, `-`, when left out), `height` | `annotation`; one undo step `Add edge break symbol 3 to Drawing1` |\n\nAnnotations on drawing views\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_drawing_annotation` | `drawing`, `view`, `type` (below), `picks` (picks or sheet points), `along`, `at` (a sheet point: a dimension's line and text there, a leader's text, a symbol), `format`, `tolerance`, `text`, `letter`, `frame`, `finish`, `weld` (a weld symbol's, mitcad#2350), `series`, `terminator` (a datum label's, mitcad#1296); a text note: `\"type\": \"text\"`, `sheet` (0), `at`, `text`, `height` (3.5 mm) | `annotation` (its id), `annotations` (all of a series); undo step `Add dimension 3 to Drawing1`, `Add note 4 to Drawing1`, `Add 2 dimensions to Drawing1` |\n\n## Parameters in drawings' texts\n\n- **Where.** A text note on the sheet (`add_drawing_annotation` `type`\n  `text` without a view), a text drawn in a view (`text` with a view), a\n  leader note (`note`) and a title block field's `text` (as\n  `edit_drawing_title_block` and a template give it). In a note or a text\n  only the references are filled in: its other braces are its own words\n  (`{title}` stays `{title}`). In a title block field the reference is one\n  more of the names in braces beside `{title}`, `{material}` and the\n  properties (`drawing_templates.rs`), whose meaning does not change.\n\n## Bend Order\n\n- **Drawings**: a Flat Pattern view's bend notes start with the bend's\n  number (`1: UP 90° R3`); the `drawing` query lists its `bend_lines` in\n  the bend order, each with `number`. A table annotation `bend_table`\n  (`add_drawing_annotation` with `at` and an optional `table`, as a hole\n  table; no picks) lists the bends of the Flat Pattern its view shows, a\n  row per bend in the bend order: the columns `order`, `direction` (`UP`,\n  `DOWN`), `angle` (`90°`) and `radius` (in the sheet's units), any of\n  them in any order (`columns`), sorted by `order` unless `sort` names\n  another, its title `BENDS (mm)` unless `title` is given; tags, origin,\n  levels and grouping are refused. A view that shows no Flat Pattern is\n  refused (`a bend table lists the bends of a Flat Pattern: this view\n  shows no Flat Pattern; …`). Its `drawing` query entry has `columns`,\n  `available`, `sort`, `rows` and `cells` (the rows' texts). Code:\n  `core/model-api/src/drawing_bend_table.rs`, `drawing_flat.rs`\n  (`bend_numbers`), `tables_def.rs` (`BEND_COLUMNS`, `check_bends`).\n\n## Drawing picks on edges and faces stored as splines\n\nA drawing reads the edges and faces of the bodies its views show\n(`DrawingAnnotationsOps::geometry_kept`, the body geometry `drawing_pick`,\nthe Dimension tool and `add_drawing_annotation` pick from) as the `edges`\nand `faces` queries do ([Faces and edges with\ngeometry](#faces-and-edges-with-geometry), mitcad#1863): an edge stored as\na B-spline or Bezier curve within 1e-6 mm of a line or a circle is that\nline or circle, and a face stored as a B-spline, Bezier, revolution or\nextrusion surface within 1e-6 mm of a plane or a cylinder is that one\n(`face_lists::recognise_listed_edges` and `recognise_listed_faces`, which\nask `Kernel::recognised_edge_geometries` and\n`Kernel::recognised_face_geometries` about the stored ones only). A body\nfolded by `sheet_fold` or a sheet feature stores its flanges' planes, its\nbends' cylinders and its holes' rims as splines, and so does the developed\nblank of a Flat Pattern view; before, a hole's rim was picked as the chord\nbetween its ends (`drawing_pick` with `want` `circle` or `round` found\nnothing) and no diameter, radius or angle could be placed on such a body\n(GitHub mitcad/Mitcad#1115). Now, in the folded views and in a Flat\nPattern view:\n\n- a hole's rim seen end on, or its wall, gives its diameter, a rounded\n  slot's end and a bend's arc seen end on their true radius, and a hole's\n  wall seen from the side its diameter, to the Diameter and Radius types\n  and to the Dimension tool's Auto;\n\n- two straight flange edges give the angle between them as the view sees\n  it, to the Angle type and to Auto;\n\n- linear dimensions are picked as before, now on the edges' true lines.\n\n## Lines and arcs that follow their snaps, and Hatch\n\n**References.** `add_drawing_annotation` of a `line` or an `arc` with a\n`view` takes `refs`: one per point of `points` (a line's two ends; an\narc's centre, start and end), each the `pick` a `drawing_pick` with\n`\"want\": \"snap\"` answered for that click (an edge's end, a straight\nedge's middle, a circle's or an arc's centre: a pick with `point`, or an\nextreme point) or `null` where the click snapped to nothing or onto a\ncentre line's foot (a pick alone does not find that again). Each given\npick is checked on the view: refused when it is a whole edge or face\n(\"its second end refers to a point of the model: …\"), when the view does\nnot show it, or when the point is not where it lies (an arc's end: not\nin its direction from the centre). The points are kept as before: where\nthe item was drawn.\n\n```json\n{\"cmd\": \"add_drawing_annotation\", \"drawing\": \"D1\", \"view\": 1, \"type\": \"line\",\n \"points\": [[130, 165], [150, 135]],\n \"refs\": [{\"body\": \"F2.b0\", \"edge\": \"E{…|…}\", \"point\": \"end\"},\n          {\"body\": \"F2.b0\", \"edge\": \"E{…|…}\", \"point\": \"center\"}]}\n{\"cmd\": \"add_drawing_annotation\", \"drawing\": \"D1\", \"view\": 1, \"type\": \"hatch\",\n \"at\": [135, 160], \"angle\": 135, \"spacing\": 2.5}\n```\n\nCode: `core/model/src/drawing/annotate_def.rs` (`SketchItem`'s `refs`,\n`Hatch`, `through`, `arc_through`), `core/model-api/src/drawing_view_sketch.rs`\n(`followed`, `bounding_curves`, `hatch_area`),\n`core/model-api/src/drawing_annotations.rs` (`add_sketch_item`,\n`edit_sketch_item`, `checked_refs`, `drawn_followed`, the sheet's draw),\n`core/model-drawing/src/annotate.rs` (`lay_out_hatch`). Tests:\n`core/model-tests/drawing/src/view_sketch_follow_tests.rs` (a plate's\ntop view: a line from a corner to an edge's middle and an arc about the\nhole's centre after the length and the hole's place change, the edge\ngone; lines and arcs without references; the view scaled and turned; a\nhatch in the outline without its hole, in an area two drawn lines close,\nwhere none closes, in the SVG and DXF files),\n`core/model-api/src/drawing_view_sketch.rs` (unit tests).\n\n## Drawing picks take only what the view draws\n\nGitHub mitcad/Mitcad#1098: a dimension from a board's edge to a small\nthrough hole's centre could take a point next to the centre that the view\ndoes not draw: with a first pick (`from`), the hole circle's extreme point\non the line from it lies within 2 mm of paper of a click by the centre,\nand as it lies on the drawn circle it was ranked before the centre; or the\npoint where the hole's seam, seen end on, meets the rim. `drawing_pick`\n(and `add_drawing_annotation`'s picks given as sheet points, which use the\nsame picker) now take only what the view draws, for every `type` and\n`want` but `snap`:\n\n- **Left out of a click**: a seam (an edge between a face and itself) and\n  its ends, unless the seam lies on a visible line of the view where the\n  click is nearest it (a revolved body's outer outline, mitcad#1909); an\n  edge the view sees end on (a point) and its ends (a corner there is\n  still the drawn edges' ends that meet there); a whole circle's rim\n  point (an extreme point of a whole circle or round face seen end on, a\n  hole's; an arc's, a silhouette's and a round face's seen from the side\n  stay, as they stand for a drawn line, such as the top of a bend's\n  outline); a centre (`\"point\": \"center\"`) unless a centre\n  mark or a centre line the view draws (its automatic ones, its centre\n  mark, centre pattern and centreline annotations) passes within 0.05 mm\n  of paper of it. A circle within reach is taken instead, and a\n  dimension to it measures to its centre; `want: point` still takes a\n  circle's centre through its circle. Where no centre lies within the\n  click's reach, the centres stay for a click on a centre mark's line\n  (mitcad#1338).\n\n- **`choices`** (a press held still, \"The choices of a press held still on\n  a view\") lists them all: also the circles' and round faces' rim points\n  along the view's x and y without `from`. With `choices` the answer has\n  `choices` also when the click itself takes nothing (`\"pick\": null`) but\n  something undrawn lies within reach; with nothing there, neither.\n\n- **Words**: each answer (the click's and each choice) has `seam: true`\n  for a seam or a point of one, `rim: true` for a whole circle's rim point, and\n  `feature`, the name of the feature that made the round face (a cylinder\n  or a torus) the pick is of or bounds (`Hole1` for a hole's circle,\n  centre, rim point or seam), so that the application can name a centre\n  and a point beside it differently.\n\n- **Unchanged**: picks already stored (an annotation's `pick` objects)\n  resolve as before, drawn or not; `snap` takes any point.\n\n## Drawing picks: hidden and tangent lines only where the view draws them\n\nFollow-up of [Drawing picks take only what the view\ndraws](#drawing-picks-take-only-what-the-view-draws-mitcad3175) (GitHub\nmitcad/Mitcad#1098). Before, an edge on a hidden line or on a tangent\nline (an edge between faces that meet tangentially) was only ranked after\nthe visible ones: where nothing visible lay within reach, a click took it\neven when the view did not draw it. `drawing_pick` (and\n`add_drawing_annotation`'s picks given as sheet points), for every `type`\nand `want` but `snap`, now also leave out of a plain click:\n\n- an edge, its end (`start`, `end`) or its extreme point that lies where\n  the click is nearest it on a hidden line of a view whose style has no\n  `hidden_lines` (or that draws none, an isometric or a section view), or\n  on a tangent line of a view whose style has no `tangent_edges`. Where\n  the view draws the line (hidden lines dashed, tangent edges thin), the\n  click takes it as before.\n\n- What lies on a line the view draws (a visible one, a cut face's\n  outline, a hidden line it shows) is always taken. To tell a hidden or a\n  tangent line from one the view does not draw for another reason (a\n  thread's convention), the view is projected again with every line, once\n  per query and kept in the views' projection cache; an edge on no line\n  of that projection, or on a visible line of it, is taken as before. A\n  drawing drawn only from the cache takes the edge as before.\n\n- **`choices`** lists them, each with `undrawn`: `hidden` or `tangent`\n  (a hidden tangent line: `tangent` where the view has no tangent edges),\n  so that the application names them (\"Hidden edge of Plate\", \"Tangent\n  edge point of Plate\").\n\n- **Unchanged**: stored picks resolve as before, so existing dimensions\n  keep their references; `snap` takes any point.\n\n## An ordinate's placing preview\n\n`drawing_snap`'s answer to an ordinate's placing click\n(`add_drawing_annotation` with `\"type\": \"ordinate\"` and `at`) gives, beside\nits `type`, `along`, `label` and `value`, the ordinate it makes as a linear\ndimension's answer does: `ends`, its origin and the point it dimensions\n(sheet mm), and `direction`, the axis it measures along (a unit vector on\nthe sheet: the view's x for `horizontal`, its y for `vertical`, as turned\nwith its view). The axis is always its `along` (Horizontal when left out),\nnever where the click lies: the click only places its value, at the level\nits `line_offset` gives. So the application previews the ordinate as it\nwill be drawn: its line from the point across the axis to the click's\nlevel.\n\nSeveral ordinates from one origin are separate `add_drawing_annotation`\ncommands with the same first pick: each its own undo step, its own `along`\nand its own signed value, kept as placed when later ones are added along\nanother axis.\n\n## Local section boundaries\n\n`add_local_section` (and each entry of `local_sections`) also takes:\n\n- `sketch_at: [x, y]`: a sheet point on a line or arc drawn in the view\n  (`add_drawing_annotation` `type` `line` or `arc` with `view`), within 3\n  mm of paper: the boundary is the closed loop of the view's drawn lines\n  and arcs through the nearest one whose ends lie within 0.5 mm of paper\n  of each other (drawn lines' ends meet only as near as they were\n  clicked), made to meet exactly by moving a line's end to the other's\n  (two arcs must meet within 0.00001 mm), or a whole circle alone. Its\n  shape is `sketched`; the loop is kept in the local section (`sides`)\n  and, since mitcad#3614, linked to the lines and arcs (`sketch`, see\n  \"Linked sketched local-section boundaries\" below): later edits of the\n  lines move it. The lines stay drawn as they are. No `boundary` with\n  it.\n\n## Drawing picks: a round face only where the view draws it\n\nA follow-up of \"a plain click takes hidden and tangent lines only where\nthe view draws them\" (mitcad#3499). `drawing_pick` (and\n`add_drawing_annotation`'s picks given as sheet points), for every `type`\nand `want` but `snap`:\n\n- **A round face seen from the side** (`seen` `axis`) is left out of a\n  plain click when none of its two outlines (its radius either side of\n  its axis; half of four points along each within a tenth of its radius,\n  as the automatic centrelines judge a drawn face) lies on a line the\n  view draws (a visible line, a cut face's outline, a hidden line it\n  shows) while one lies on a hidden or a tangent line of the view's\n  projection with every line. A face on no line of that projection\n  either is taken as before. **`choices`** lists it with `undrawn`:\n  `hidden` where an outline lies on a hidden line the view leaves out\n  (also when a tangent line lies there too), else `tangent`.\n\n- **A straight edge the view draws along a round face's axis** (both its\n  ends on the axis's line, within 0.05 mm of paper): a click on the axis\n  (within half the radius) for `any`, `dimension` or `datum` takes that\n  edge rather than the face, whichever is nearer the eye. `round` and\n  `circle` still take the face.\n\n- **Unchanged**: stored picks resolve as before; `snap` takes any point.\n\n## A drawing dimension's text on several lines\n\n- **Its texts.** `add_drawing_annotation` and `edit_drawing_annotation`\n  keep, in `format`, a line break at the end of `before` and at the start\n  of `after` (as a hole callout's, mitcad#2212) and every line break\n  inside `before`, `after` and `replace`; spaces at their ends are\n  trimmed. A break at the end of `before` puts its text on lines above the\n  value, one at the start of `after` puts its text on lines below it; a\n  break inside a text starts a new line there. The value and its\n  tolerance are worked out as before while `replace` is null.\n\n## Annotations on drawing views\n\n**Datum labels on an extension line and on a face** (mitcad#1296, ISO\n5459):\n\n- `terminator`: `\"triangle\"` or `\"dot\"` (a filled dot, 1 mm radius,\n  the leader from its middle), given on `add_drawing_annotation` and\n  `edit_drawing_annotation` (`null`: back to the default); left out, a\n  dot on a face picked face on and a triangle on anything else. Only a\n  datum label has one.\n\n## Tables on drawing views\n\n`add_drawing_annotation` takes a table's place, `at` (its upper left\ncorner on the sheet, mm; needed), and `table`, its settings:\n\n- `columns`: the columns shown, in order. A hole table's: `tag`, `x`,\n  `y`, `size` (`Ø6.6`, with a counterbore or countersink), `depth`\n  (`THRU` or the depth), `thread` (the designation, `-` without). A\n  parts list's own: `item`, `quantity`, `name` (a library part's\n  designation, else the component's name), `part_number` (the parts\n  list's: the component's own `Part number`, else its library or BUILD\n  entry's, mitcad#2138), `description`\n  (the property `Description`), `material` (the computed `Material`);\n  any other column is a property of the components, `Key` or\n  `Set/Key`, as the `parts_list` query's `properties` give them (its\n  header the key in capitals). Left out: all of a hole table's; `item`,\n  `quantity`, `name`, `description`, `material` of a parts list's.\n\n- `sort` (a column; a hole table's tags, a parts list's names when left\n  out or `null`) and `descending` (false): numbers first, by value, then\n  tags by their letters and numbers, then other text alphabetically\n  (cells alike in that order by their texts as they are). A table sorts\n  by a column it does not show too (mitcad#718). A parts list is\n  numbered in that order; sorted by `item`, it is numbered by name and\n  `descending` lists it from the last number up.\n\n- A hole table's `tags`: `by_size` (default: a letter per size, depth\n  and thread, A, B, … without I, O and Q, then AA, AB, …, and a number\n  per hole of it along the view's x and then y: A1, A2, B1) or `numbers`\n  (1, 2, … in that order); `origin` when it has no pick: `corner`\n  (default: the view's lower left corner, marked with a cross) or `model`\n  (the drawing's component's origin). Its X and Y are measured along the\n  view's axes from its origin, in the sheet's unit; a picked origin is a\n  point of the model, found again on every draw.\n\n- A parts list's `levels`: `top` (default: the components of the\n  occurrences right below the view's subject: a view of an occurrence\n  lists what is in it, as do its balloons) or `parts` (the components\n  whose bodies the view shows, at any depth); the bodies of the drawing's\n  own component are rows of their own (their name and material). On a\n  section, a detail or a broken view it lists only the bodies the view\n  shows something of: those whose own projection keeps a line behind\n  the plane, inside the circle or beside the breaks (mitcad#718). The\n  components' BOM Structures act on its rows and balloons\n  ([mitcad#1985](#bom-structure-and-the-bill-of-materials-views-mitcad1985)).\n\n- `title`: over the table; `HOLES (mm)` (the sheet's unit) and `PARTS\n  LIST` when left out or `null`.\n\n## Drawing defaults, sketches, patterns and turned views\n\n**The drawing's decimals and letters.** `add_drawing` and\n`edit_drawing` take `decimals` (0 to 6) and `text_height` (paper mm,\nmore than 0 and at most 100); `edit_drawing` takes `null` for none (undo\nstep `Edit Drawing1`; `Rename Drawing1` for a name alone). They are what\nevery dimension and annotation of the drawing takes unless it has its\nown: a dimension's value its `format`'s `decimals` (else the drawing's,\nelse as many as it needs, up to three), and the retrieved sketch\ndimensions the drawing's; an annotation's letters (dimensions, leaders,\ndatum labels, frames, finish symbols, balloons, tables, whose cells and\nrows grow with them) its own `height`, else the drawing's, else 3.5 mm;\na text note's and a text's likewise. `add_drawing_annotation` and\n`edit_drawing_annotation` take `height` for every annotation now\n(`null`: the drawing's again; before, a text note's only). The\n`drawing` query gives the drawing's `decimals` and `text_height` (null\nwhen none). File: the drawing's `defaults` (`decimals`, `text_height`),\nan annotation's `height`; left out when none.\n\n**Lines, arcs and texts outside the model.** `add_drawing_annotation`\ntakes `\"type\": \"line\"` (`points`: its two ends), `\"arc\"` (`points`: its\ncentre, its start and its end, counter-clockwise from the start; an end\nthe way the start lies makes a whole circle) and `\"text\"` with a `view`\n(`at`, `text`, `height`), each with `pen` (`thin` (default), `thick`,\n`extra_thick` (0.7 mm, ISO 128's extra wide line, mitcad#1402), `hidden`,\n`chain`; not a text's) and, instead of a view, a `sheet` (0):\npoints are sheet millimetres. On the sheet they are kept in sheet\nmillimetres (a text on the sheet is a text note); in a view in its\ncoordinates (model millimetres in the view's plane), so that they move,\nscale and turn with the view; they pick nothing of the model and follow\nnothing else. Their ids are the drawing's annotation ids:\n`edit_drawing_annotation` takes `points` (as when added), `pen`, `text`,\n`height`, `at` (a text's place) and `move` (a drag on the sheet), undo\nsteps `Add line 4 to Drawing1`, `Move arc 5 of Drawing1`, `Edit text 6\nof Drawing1`; `delete_drawing_annotation` deletes them, and a view's\ndeletion takes its own along. The `drawing` query lists them among the\nsheet's `annotations` in their file form (`type`, `id`, `from` and `to`;\n`center`, `radius`, `start`, `end` in radians; `text`, `at`, `height`;\n`pen`) with `view` (null on the sheet), `label` (a text's lines joined by\n` / `, else `line` or `arc`) and `box`; a view lists their ids under\n`sketch`. Group: `sketch` (`A<id>`). Files: a sheet's and a view's\n`sketch`, left out when empty. Refused: other annotations' fields on\nthem, a line of no length, an arc of no size or turning backwards, a\ntext without its text or place, a pen for a text, `points` or `pen` for\nother annotations, a text in a sheet's `sketch` in a file.\n\n**A drawn line's width and pattern (mitcad#1447).** A line's or an arc's\npen is a `width` (`thin` (default, 0.18 mm), `thick` (0.35 mm),\n`extra_thick` (0.7 mm)) and a `pattern` (`continuous` (default),\n`dashed` (3 mm dashes, 1 mm gaps), `chain` (long dash dotted, 12, 1.5,\n0.5, 1.5 mm)), any width with any pattern; the dashes are the same at\nevery width. `add_drawing_annotation` and `edit_drawing_annotation` take\nboth (an edit changes the one given and keeps the other), and still take\n`pen`: `thin`, `thick` and `extra_thick` are that width and continuous,\n`hidden` thin and dashed, `chain` thin and chain; given with `width` or\n`pattern`, `pen` sets both first and those change their part. Refused\nwhere `pen` is (a text, other annotations: \"no points or pen\"), and an\nunknown width or pattern. The `drawing` query gives every line and arc\nits `width` and `pattern` beside its file form. Files: a pen one of the\nfive names says exactly is written as before, as `pen` (left out when\nthin and continuous), so that a file of those pens is the same as before\nand older versions read it; the four other combinations are written as\n`width` and `pattern` (older versions do not read a file that has one). Old files'\n`pen` is read as above: nothing an existing drawing draws changes. The\nsheet draws a combination with its width's line width and its pattern's\ndashes (the drawing query's pens `thin`, `thick`, `extra_thick`,\n`hidden`, `chain` as before, and `dashed_thick`, `dashed_extra_thick`,\n`chain_thick`, `chain_extra_thick`), and so do the PDF and SVG files; DXF\nand DWG put each new combination on a layer of its own (`HIDDEN_THICK`,\n`HIDDEN_EXTRA_THICK`, `SECTION_LINE_THICK`, `SECTION_LINE_EXTRA_THICK`;\n`export_drawing`'s layers). Model edges, hatching, section lines and the frame keep their\nfixed pens.\n\n## Dimension spacing\n\n| Query | Fields | Result |\n|---|---|---|\n| `drawing_snap` | `command`: an `add_drawing_annotation` with its `at`, or an `edit_drawing_annotation` with its `move`; `free` (false): placed as given, only the result's description | `at` (a new one) or `move` (a drag): the snapped place, or the one given; `snapped`; `line_offset` and `text_offset` that place gives; `family` and `beyond` (its distance as its family measures it, when it has one); when snapped `spacing`, `multiple` and `from` (the dimension the spacing came from). A note's, a datum label's or a frame's drag (*Leader angles*, below): `move`, `snapped`, `text_offset`, and when snapped `angle`. What else is no dimension (a table, a line drawn outside the model; a note's placing click) gets the place given and `\"snapped\": false`. Another command is refused |\n\n## Read-only BOM grouping\n\nA drawing parts-list annotation's `table.group_identical` boolean uses the\nsame comparison, defaults to false, and can be supplied to\n`add_drawing_annotation` or `edit_drawing_annotation`. It is saved with the\ntable as usual, with every source key and placement retaining the grouped\nitem number for balloons. Row levels, sorting and shown property columns\ncontinue to apply.\n\n## Dimensions chosen by their picks\n\n`add_drawing_annotation` with `\"type\": \"dimension\"` makes the dimension\nits picks choose (*Annotations on drawing views*; the application's\nDimension tool sends it with its Type Auto, the default):\n\n| Picks | Makes |\n|---|---|\n| one circle (whole) seen end on or from the side, or one round face seen from the side | `diameter` |\n| one arc | `radius` |\n| one straight edge | `linear` from its `start` to its `end` (two picks of it are kept: its length) |\n| one piece of a section's cut line (`on_cut`, mitcad#1361) | `linear` from the piece's `start` to its `end`, as a straight edge's |\n| one or both cut lines of a round face cut along its axis (`on_cut` on a round face, mitcad#4047), or one and the face | `diameter` of the face picked whole |\n| two straight edges that are not parallel (on a view seen from an angle: none) | `angle` |\n| any other two | `linear` |\n\n## Line styles in drawing views\n\n**The long dash double dotted pattern.** Every pattern takes `phantom`\nnow (ISO 128 type 05, the phantom line: 12, 1.5, 0.5, 1.5, 0.5, 1.5 mm),\nthe lines and arcs drawn by hand too (`add_drawing_annotation`,\n`edit_drawing_annotation`; *Drawing defaults, sketches, patterns and\nturned views*), written as `width` and `pattern` in files. Pens of the\n`drawing` query: `phantom`, `phantom_thick`, `phantom_extra_thick`.\n\n## A drawn line's own edge, the hovered body and the preview's value\n\n**The preview's value.** `drawing_snap`'s answer to a placing click\n(`add_drawing_annotation` with `at`) also gives `label`, what the\nannotation writes there as the sheet writes it (a dimension's value with\nits prefix, decimals and tolerance, its own words before and after), and\na dimension's `value` (mm or radians); neither when it would be broken.\n\n## A drawing's own hole callouts\n\nA drawing annotation of the type `hole_callout` (`add_drawing_annotation`\non a view, as the other leaders) writes a hole's size information on a\nleader note, picked on the view instead of a hole table:\n\n- **Its pick** is one circle seen end on, or a round face seen from the\n  side, of a hole, picked as a center mark's is (`drawing_pick` with\n  `\"type\": \"hole_callout\"` wants a circle or a round face). `at` is where\n  its text goes; it is drawn as a note is, the text on a shoulder at the\n  end of a leader with an arrow, in the drawing's letters (`height`: its\n  own).\n\n- **Its arrow** (mitcad#2212): on a circle seen end on its text is kept\n  from the hole's centre, as a diameter dimension's is (`text_offset`:\n  the shoulder from the centre, paper mm; stored with\n  `\"text_from_center\": true`), and the arrow lands where the line from the\n  shoulder to the centre crosses the circle, so the leader always points\n  at the centre: placed left of the hole the arrow is on its left, and a\n  drag of the text (`shift`) takes the arrow round the hole; the 45°\n  snap of a leader's drag (`drawing_snap`) turns it about the centre.\n  Without `at` its text goes up and right of the circle's right side. On\n  a round face seen from the side the arrow stays at the pick's point\n  nearest where it was clicked, its text kept from it. A callout written\n  before keeps its text where it was drawn: its `text_offset` (from where\n  its arrow was) is read so when it is drawn, its arrow then pointing at\n  the centre, and stored from the centre at its next move;\n  `edit_drawing_annotation`'s `text_offset` is from the centre.\n\n- **Its lines** are the model's hole callout's (*Hole callouts*,\n  `api/hole_callouts.rs`, the engine `mitcad_model_drawing::compose::hole_callout`),\n  worked out whenever the sheet is drawn, so that they follow the hole's\n  size, depth and thread: the count of the feature's holes (`4x`), the\n  thread of a tapped hole or `Ø` and the drill, `THRU` or `↧` and the\n  depth, then the counterbore (`⌴ Ø11 ↧ 6.8`) or countersink\n  (`⌵ Ø12 × 90°`); a round face of a thread feature its thread; on a\n  circle that is no hole feature's, the circle's `Ø`. In the sheet's\n  length unit.\n\n- **Its own texts** are `format`'s `before`, `after` and `replace`, as a\n  dimension's (`edit_drawing_annotation`'s `format`; no `decimals`,\n  `prefix` or `tolerance`, no `text`: refused). `before` goes in front of\n  the first line and `after` after the last, a space between; a line\n  break in either makes a line of its own (the lines of `before` but its\n  last stand above the first line, the lines of `after` but its first\n  below the last). A line break at the end of `before` puts all its lines\n  above the first line (`\"TYP\\n\"`: `TYP` on a line of its own), one at\n  the start of `after` all its lines below the last (`\"\\n2 PLACES\"`;\n  mitcad#2212); `edit_drawing_annotation` keeps such a line break, the\n  spaces around it and further empty lines trimmed, and the sheet trims\n  each line's spaces and drops empty lines. They are kept while the\n  hole's lines change. `replace` puts the drawing's own text (its lines\n  split at line breaks) in place of the hole's lines, `before` and\n  `after` kept, so that it no longer follows the hole while set; an empty\n  one (`null`) is the hole's lines again.\n\n- **The `drawing` query** gives its entry the hole's lines as they are\n  now, `lines`, and on one line each (split at `\\n`) `measured`, what\n  `replace` takes the place of (the panel's placeholder and Measured\n  row); `label` is what the sheet writes, its lines joined by ` / `.\n\n- **Refused** when its pick gives no hole or circle, with the reason in\n  words (`a hole callout points at a hole: a circle seen end on, or a\n  round face seen from the side`); one whose hole is gone is broken as\n  the other annotations are.\n\n- One undo step each: `Add hole callout 3 to Drawing1`, `Edit hole\n  callout 3 of Drawing1`, `Move hole callout 3 of Drawing1`. Kept in the\n  design file with its pick and `format`; drawn into the PDF, SVG, DXF\n  and DWG exports and prints as the sheet draws it (its group `hole-callout`).\n\n- `keep_drawing_model_items` keeps a model hole callout as a drawing\n  `hole_callout` on the same pick (*The model's items in drawing views*).\n",
+    "truncated": false
+  }
+]

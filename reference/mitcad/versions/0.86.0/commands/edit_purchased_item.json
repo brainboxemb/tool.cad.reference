@@ -1,0 +1,74 @@
+[
+  {
+    "brief": false,
+    "command": "edit_purchased_item",
+    "path": "Purchased items of a design",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes a purchased item of the design; what is left out stays. One undo step that recomputes nothing. Result: the item as add_purchased_item gives it. Its reference: model_reference {\"command\": \"edit_purchased_item\"}.",
+      "examples": [
+        {
+          "cmd": "edit_purchased_item",
+          "designation": "Magnet 6x2",
+          "quantity": "8"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "edit_purchased_item"
+        },
+        "designation": {
+          "description": "The item",
+          "type": "string"
+        },
+        "length": {
+          "description": "Its new length; the empty text removes it: an expression of the design's parameters (\"Cells * 4\", \"if(Magnets; 8; 0)\", \"Width - 2 mm\") or a number",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "new_designation": {
+          "description": "Its new designation",
+          "type": "string"
+        },
+        "part_number": {
+          "description": "The supplier's article number",
+          "type": "string"
+        },
+        "quantity": {
+          "description": "Its new quantity: an expression of the design's parameters (\"Cells * 4\", \"if(Magnets; 8; 0)\", \"Width - 2 mm\") or a number",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "supplier": {
+          "description": "Who sells it",
+          "type": "string"
+        },
+        "supplier_url": {
+          "description": "Its product page",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "designation"
+      ],
+      "title": "edit_purchased_item",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Purchased items of a design",
+    "sections": [],
+    "text": "Purchased items of a design\n\n| Command | Fields | Effect |\n|---|---|---|\n| `edit_purchased_item` | `designation` (the item), any of `new_designation`, `quantity`, `length` (the empty text removes it), `supplier`, `part_number`, `supplier_url` | changes the item, what is left out stays; undo step `Edit Purchased Item Magnet 6x2` (none when nothing changes); refused as `add_purchased_item` is, and an item the design does not have (`the design has no purchased item Washer`); result the item |\n\n## Purchased items of a design\n\nCode: `core/model/src/document/purchased_items.rs` (`PurchasedItem`,\n`PurchasedRow`, `Document::purchased_items_of`, `purchased_item_rows`,\n`add_purchased_item`, `edit_purchased_item`, `remove_purchased_item`; the\nrenames and the delete refusal through `bindings.rs`),\n`core/model-api/src/purchased_items.rs` (the commands and the query),\n`core/model-api/src/bearings.rs` (`purchased_rows`, the parts list's\npurchased rows) and `core/model-api/src/libraries.rs` (the views). Tests:\n`core/model-tests/links/src/purchased_items_tests.rs` (a design with two\nexpression rows: the parts list's rows and quantities, a parameter change,\na quantity of 0 left out, the commands' refusals and undo, renames, a\nused parameter not deleted, the design file; the design inserted from a\nlibrary with options: an option change, two placements doubling the rows).\nInserted without options, nested and on drawings (mitcad#2941):\n`DocState::purchased_items_of`, `inserted_purchased_rows` and\n`all_purchased_rows` (what an insert keeps), `ComponentDef::purchased`\n(`core/model/src/assembly.rs`), kept by the inserts\n(`document/components.rs`, `document/library_parts.rs`), the copies\n(`document/copy.rs`), the links' reads (`document/link_updates.rs`,\n`document/link_tree.rs`, `document/link_parts.rs`) and the design file\n(`file/v2.rs`); the drawing parts lists' rows in\n`core/model-api/src/drawing_tables.rs` (`shown_purchased`). Tests:\n`core/model-tests/links/src/purchased_inserted_tests.rs` (a design linked\nand copied without options, a nested design, a drawing's parts list, each\nwith two placements doubling the rows). The cases of mitcad#2950:\n`DocState::nested_purchased_rows` (the designs inside a source taken\nwhole), `link_purchased_rows`, `stale_purchased_rows` and\n`take_purchased_rows` (links saved before, read on opening by\n`document/link_updates.rs` and `document/library_parts.rs`),\n`rows_as_items` (`document/save_component.rs`), the conversion\n(`document/convert_derived.rs`) and the envelopes\n(`document/envelope.rs`). Tests:\n`core/model-tests/links/src/purchased_cases_tests.rs` (a design with a\ndesign inside it inserted from a library with options, an option change\nand two placements; a copied design saved as a design and replaced by a\nlink; a library part converted to features; an occurrence shown by its\nenvelope in a component of its own; a linked design, a design linked with\nits components and a library part saved before, opened).\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "reattach_feature",
+    "path": "Linked faces followed by their names in the design, Update Link's preview and Re-attach",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Re-attach: a feature (a joint, a constraint, any feature) whose faces a linked design read again could not find takes the faces proposed for them (the reattach_proposal query), everything else of it kept, one undo step; refused when none of its faces has a proposal. Result: uid. Its reference: model_reference {\"command\": \"reattach_feature\"}.",
+      "examples": [
+        {
+          "cmd": "reattach_feature",
+          "uid": "F12"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "reattach_feature"
+        },
+        "uid": {
+          "description": "The feature to re-attach",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid"
+      ],
+      "title": "reattach_feature",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Linked faces followed by their names in the design, Update Link's preview and Re-attach",
+    "sections": [],
+    "text": "## Linked faces followed by their names in the design, Update Link's preview and Re-attach\n\nGitHub mitcad/Mitcad#1242: a linked board whose width and hole positions\nchanged in its own Sketch1 (no feature added or removed) broke every\ndrawing dimension and joint on its faces at Update Link, because\n[Faces of a linked design followed when it is read\nagain](#faces-of-a-linked-design-followed-when-it-is-read-again-mitcad3087)\nfound a face only on its old surface. The faces keep their names\n`<feature>:import(<j>)`; what changed is how a face of the old bodies is\nfound in the new ones (`core/model/src/document/linked_faces.rs`):\n\n- **Each linked body records where it comes from.** A body of a linked\n  design (a design's bodies as one base feature, its chosen parts, or a\n  design linked with its components) keeps `source` in the base feature's\n  body: `{\"body\": \"O3/F2.b0\", \"faces\": [[\"F2:side(c1[c4,c2])\"], …]}`, the\n  body in the design (after the occurrences it is placed through, when the\n  design's bodies come in as one, so two placements of one body are told\n  apart) and the names of each of its faces there, sorted, in the body's\n  face order (face `i` is `import(<first face + i>)`), unpainted faces too.\n  A record only: it changes neither the body nor its evaluation; the\n  reference renames pass over it. A mesh body records none; a kernel that\n  cannot list faces' names records a body without faces.\n- **Found by its names first.** A face is the one face of the new body of\n  the same id that has a name only it had among the old body's faces and\n  only that face has among the new body's, when both bodies record names of\n  the same body of the design, on a surface of the same type (a plane\n  stays a plane, a round face a round face). So a side moved by a width\n  change and a hole moved along the board are their faces, wherever they\n  are now, and the drawing's dimensions and the joints on them show and\n  follow the new sizes.\n- **Then by its geometry**, as before, where the names do not tell: a\n  body whose faces are named by their places in the design (a body read\n  there from a STEP or other file, or linked there: `import(…)` names), a\n  link saved before the record, a face whose names changed. Never as a\n  face that another old face is by its names: a face that is gone is not\n  taken for its neighbour that now lies where it was.\n- **Gone, with a proposal.** A face found by neither is gone as before\n  (`<feature>:replaced(<feature>:import(<j>))`, the update's line per\n  feature). When the old and the new body have as many faces and the face\n  at its place in the new body's face order is on a surface of the same\n  type (and is not another old face by its names), that face is proposed:\n  the new body records it in `source.proposed`. Nothing uses it until the\n  person confirms it (Re-attach, below).\n- **Links saved before.** A link whose bodies have no record yet reads its\n  unchanged file once when the design opens (`update_links`, no undo\n  step, nothing said): the file is the revision its bodies were read from,\n  so the names it gives are theirs; the next change then finds faces by\n  them. `update_link` (Update Link) leaves such a read to the next opening\n  and changes only what changed. A link shown by its envelope, a board and\n  a design without bodies record nothing.\n\n**Update Link's preview.** `update_link` takes `\"hold_if_breaking\": true`:\nan update that would leave items broken is then not made, and the answer\nsays `\"held\": true` with them in `broken`, found as the update itself\nfinds them; the design and its undo history stay as they were. Either way\nthe answer lists `broken`: each `{\"kind\", \"name\"}`, `kind` one of\n`joint`, `as_built_joint`, `constraint`, `motion_link`, `feature` (with\n`feature`, its uid), `annotation` (the model's) or `drawing_annotation`\n(with `drawing`, `sheet`, `annotation` (its number) and `type`).\n\n```json\n{\"cmd\": \"update_link\", \"component\": \"Brace\", \"hold_if_breaking\": true}\n→ {\"updated\": [\"C1\"], \"held\": true, \"messages\": [], \"layers_left_out\": [],\n   \"broken\": [{\"kind\": \"drawing_annotation\", \"name\": \"Drawing1\", \"drawing\": \"D1\",\n               \"sheet\": \"Sheet1\", \"annotation\": 3, \"type\": \"linear\"}]}\n```\n\nThe query `link_update_preview` (`component` and `base` as `update_link`\ntakes them) answers the same without changing anything, made or not:\n`updated` (the components it would update), `messages` (with the lines of\nthe faces it would mark as gone), `layers_left_out` and `broken`. Both read\nthe linked files, so MCP runs neither (file IO); `mitcad-cli run` does\n(`--query` for the preview).\n\n**Re-attach.** The query `reattach_proposal` (`{\"pick\": <any JSON>}`: a\ndrawing's pick, a joint's origin, a feature's definition, a face's name)\nanswers `pick` with each face marked gone replaced by the face proposed\nfor it, also inside edges' and vertices' names, or `null` when none is\nproposed. The command `reattach_feature` (`{\"uid\": \"F12\"}`) puts the\nproposed faces into a feature's definition, everything else of it (its\nparameters, offsets, limits) as it was, one undo step `Re-attach\n<name>`; refused with nothing changed when none of its faces has a\nproposal (\"Joint1 uses no geometry of a linked design that another was\nproposed for; pick it again in its panel\"). A drawing's annotation takes\nits new pick through `edit_drawing_annotation`'s `picks`, its format,\ntolerance, place and texts kept.\n\nUnchanged: the link's file and version, when links are read, unrelated\nfeatures and annotations, appearances, and mesh bodies.\n\nCode: `core/model/src/document/linked_faces.rs` (`linked_source`,\n`found_by_name`, `claimed`, `proposal`, `Document::reattach_proposal`,\n`Document::reattach_feature`, `Document::link_lacks_face_names`),\n`link_updates.rs` (`Document::update_link_checked`), `features/base.rs`\n(`LinkedSource`). Tests: `core.model` (`linked_faces.rs`: a moved side and\nholes found by their names, reordered too; names of another placement or\nsurface type, or two faces', tell nothing; a gone face not taken for its\nneighbour; a proposal only at its place in a body of as many faces;\n`import(…)` names tell nothing), `core/model-tests/links/src/linked_face_names_3643_tests.rs`\n(the record, kept in the file, given once to a link saved before when the\ndesign opens and not by Update Link; an update asked to hold that breaks\nnothing is made; the proposal in a pick and an edge's name, none\nelsewhere), `cli.link_face_names_reported` (the board of the report:\nfive drawing dimensions and two joints kept with the new values and\nplaces after its Sketch1 edit, by Update Link, by the opening and for a link\nsaved before the record; a hole gone: held with that dimension\nalone listed, then broken alone).\n\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "inspect.surface_types",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Show or hide the Surface Types colours (`inspect.surface_types`), the Inspect panel's toggle.",
+      "properties": {
+        "enabled": {
+          "description": "True colours every face by how the kernel holds it, false shows the model's own looks;\nleft out, the command toggles them.",
+          "type": "boolean"
+        }
+      },
+      "title": "SurfaceTypesParams",
+      "type": "object"
+    },
+    "label": "Surface Types",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `inspect.surface_types` returns: whether the Surface Types colours are shown now.",
+      "properties": {
+        "enabled": {
+          "description": "Whether every face is coloured by how the kernel holds it. A view setting: never saved\nwith the design, and no appearance is changed.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "SurfaceTypesResult",
+      "type": "object"
+    },
+    "params": "enabled?: bool (omitted: toggle); colours every face by the surface label the kernel stores it on (plane, cylinder, ..., B-spline, NURBS), in the component colours' palette, without changing appearances",
+    "state": {
+      "checked": false,
+      "pressed": false
+    }
+  }
+]

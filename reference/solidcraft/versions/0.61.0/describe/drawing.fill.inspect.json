@@ -1,0 +1,176 @@
+[
+  {
+    "id": "drawing.fill.inspect",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "fill": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "Inspect",
+      "type": "object"
+    },
+    "label": "Inspect Sheet Fill",
+    "output": {
+      "$defs": {
+        "Boundary": {
+          "additionalProperties": false,
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "holes": {
+              "items": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "outer": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "outer",
+            "holes"
+          ],
+          "type": "object"
+        },
+        "Paint": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "solid",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "hatch",
+                  "type": "string"
+                },
+                "pattern": {
+                  "type": "string"
+                },
+                "pen_width_mm": {
+                  "format": "double",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "pattern",
+                "pen_width_mm"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "Reading": {
+          "properties": {
+            "boundary": {
+              "$ref": "#/$defs/Boundary"
+            },
+            "fill": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "paint": {
+              "$ref": "#/$defs/Paint"
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sheet": {
+              "type": "string"
+            },
+            "sketch": {
+              "type": "string"
+            },
+            "status": {
+              "$ref": "#/$defs/Status"
+            }
+          },
+          "required": [
+            "fill",
+            "sheet",
+            "sketch",
+            "boundary",
+            "paint",
+            "status"
+          ],
+          "type": "object"
+        },
+        "Status": {
+          "enum": [
+            "current",
+            "lost_boundary",
+            "failed"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "drawing": {
+          "type": "string"
+        },
+        "fills": {
+          "items": {
+            "$ref": "#/$defs/Reading"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "drawing",
+        "fills"
+      ],
+      "title": "Readings",
+      "type": "object"
+    },
+    "params": "fill?: exact fill id, else all fills in the open drawing. Reports complete boundary identity, paint and current, lost-boundary or failed status without changing saved geometry.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "set_projection_position",
+    "path": "Positions of an assembly",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes the Position a linked projection of another component's body sees its source in; position left out or null: the design as it is. One undo step; the projected geometry follows. Result: sketch, projection, position, warnings. Its reference: model_reference {\"command\": \"set_projection_position\"}.",
+      "examples": [
+        {
+          "cmd": "set_projection_position",
+          "position": "Low",
+          "projection": 0,
+          "sketch": "F7"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_projection_position"
+        },
+        "position": {
+          "description": "The saved Position: its name, or its id",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "projection": {
+          "description": "The projection's index in the sketch's projections",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sketch": {
+          "description": "The sketch (F<n>)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "projection"
+      ],
+      "title": "set_projection_position",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Positions of an assembly",
+    "sections": [],
+    "text": "## Positions of an assembly\n\nA **Position** is a named, saved state of an assembly: the values of its\njoints' free motions and of chosen parameters. A sketch of one component\ncan project another component's edges, faces and vertices as a Position\nhas them, so that features of a chassis are placed by a carriage at\nseveral points of its travel, or by a five-axis mechanism in several\nstates, from one assembly definition: no copy of a component is made.\nThe design itself stays as it is; each projection stays where its own\nPosition puts its source. Code: `core/model/src/assembly_positions.rs`\n(the data), `core/model/src/document/assembly_positions.rs` (the\ncommands and the definition a Position is evaluated in),\n`core/model/src/recompute/positions.rs` (the evaluation) and\n`core/model-api/src/assembly_positions.rs`.\n\n```json\n{\"cmd\": \"drive_joint\", \"joint\": \"Slide\", \"values\": {\"tz\": 40}}\n{\"cmd\": \"capture_assembly_position\", \"name\": \"Low\"}\n{\"cmd\": \"drive_joint\", \"joint\": \"Slide\", \"values\": {\"tz\": 120}}\n{\"cmd\": \"capture_assembly_position\", \"name\": \"High\"}\n{\"cmd\": \"sketch.project\", \"sketch\": \"F9\", \"source\": \"F4:side(c1)\", \"body\": \"F4.b0\",\n \"occurrence\": \"O2\", \"position\": \"Low\"}\n{\"cmd\": \"sketch.project\", \"sketch\": \"F9\", \"source\": \"F4:side(c1)\", \"body\": \"F4.b0\",\n \"occurrence\": \"O2\", \"position\": \"High\"}\n```\n\n- `capture_assembly_position` `{name?, parameters?}` (Capture Position,\n  in the Assemble group): a new Position, `Position1`, `Position2`, … when\n  no name is given. It keeps the value of every free motion of the joints\n  before the marker (mm, radians; `joint_value`), but a motion that a\n  motion link couples to one it keeps already, and a motion driven by an\n  expression of other parameters: that one follows its parameters\n  (parameter-driven kinematics), and the Position keeps those it is told\n  to. `parameters` names the parameters it keeps (a number in mm or\n  radians, a text as its text); left out, the configuration's options. A\n  design with nothing to keep is refused. One undo step.\n- `recapture_assembly_position` `{position, parameters?}`: the Position\n  captured again where the design is now, its id and name kept, so the\n  projections made in it follow; the same parameters unless others are\n  named.\n- `rename_assembly_position` `{position, new_name}`: the projections\n  keep it (they name its id). `delete_assembly_position` `{position}`:\n  answer `deleted` (the id) and `users`, the sketches that still name it;\n  their projections keep their last geometry and warn that the saved\n  position is no longer in the design. Ids are never reused.\n- `show_assembly_position` `{position}` (Show Position): the design's\n  joints driven to the Position's values (within their limits, the\n  motions linked to them following, as Play Study keeps a step) and its\n  parameters set, one undo step. Projections made in Positions do not\n  move.\n- `position` names a Position by its name, else by its id. Each command's\n  answer is the Position: `id`, `name`, `joints` (`joint`, its `name`,\n  `motion`, `value`), `parameters` (`name`, `value` or `text`) and\n  `users`. The `assembly_positions` query lists them all as\n  `{\"positions\": […]}`.\n- `sketch.project` with `position` (Project, with the Position picked\n  beside the source): an edge, a face or a vertex of another component's\n  body, picked with `occurrence` (and `context`), or with `section` its\n  section, seen where the Position places both occurrences and as it\n  makes the body. Always linked; the projection's `link` keeps the\n  Position's id (`{\"source\", \"target\", \"position\"}`), so another\n  projection of the same edge in another Position is a curve of its own.\n  Refused for another sketch's curves, construction planes, axes and\n  points, intersection curves, geometry of the sketch's own component and\n  together with `assembly_link`.\n- `set_projection_position` `{sketch, projection, position?}`: the\n  Position a linked projection of another component's body sees its\n  source in, picked again (the index in the `sketch` query's\n  `projections`); `position` null or left out: the design as it is. One\n  undo step; the projected curves follow.\n- **Evaluation.** Before a recompute goes through the timeline, each\n  Position a feature before the marker uses is evaluated as the design's\n  own definition with the Position's parameters set and its joints driven\n  to its values, through the whole timeline, with the features that use\n  Positions left out (none sees itself), in the document's cache: what\n  the Position does not change comes from the cache. A projection in a\n  Position reads the placements of both occurrences (inside flexible ones\n  too) and the source component's bodies at the end of that evaluation,\n  recorded as reads in the Position (`Read::InPosition`,\n  `Read::PositionProblem`), so it is evaluated again when the Position\n  gives something else. A Position that gives the same keeps the\n  projection's cached result.\n- **Editing the source.** A dimension of the source that the Position\n  does not keep (the carriage's hole diameter) changes in every Position:\n  each projection follows. A parameter the Position keeps takes the\n  Position's value there.\n- **Problems** keep the projection's geometry as the sketch's definition\n  keeps it, as for any linked projection that cannot follow. Deleting a\n  Position, capturing it again and `set_projection_position` first have\n  the sketches that use it keep their projections where they are shown\n  (`Document::followed_sketch`, in the same undo step), so a deleted\n  Position's projections stay where they were. The warning says in\n  words: the Position is gone (`the saved position it uses is no longer\n  in the design`), a joint it sets is gone or does not hold at its value\n  (`a joint cannot hold at the value the saved position gives it`), a\n  parameter it sets is gone or refuses its value, the occurrence the\n  source is in is gone (`the occurrence it is projected from, or the one\n  of this sketch, is no longer in the design`), the body or the edge is\n  gone (as for any linked projection). The agents' detail names the\n  Position, joint or parameter.\n- **Unchanged:** a projection without a Position, the configuration\n  chosen, joint drags, Drive Joint and motion study playback work as\n  before; a design without Positions evaluates nothing more.\n- File: `assembly_positions` (`id`, `name`, `joints`: `{\"joint\",\n  \"motion\", \"value\"}`, `parameters`: `{\"name\", \"value\"}` or `{\"name\",\n  \"text\"}`), left out without Positions.\n- Tests: `core/model-tests/joints/src/assembly_positions_3395_tests.rs`\n  (the reporter's sliding carriage: two projections in two Positions stay\n  when a third is shown, a common dimension edited moves both, the same\n  with a motion study's steps; a five-axis mechanism with coupled joints\n  and a parameter-driven axis saved and reopened without a copy, a\n  renamed Position kept; the problems in words; the ordinary projection,\n  configuration, drag and study unchanged).\n\n",
+    "truncated": false
+  }
+]

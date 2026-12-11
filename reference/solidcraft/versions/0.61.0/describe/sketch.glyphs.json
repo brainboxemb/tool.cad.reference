@@ -1,0 +1,230 @@
+[
+  {
+    "id": "sketch.glyphs",
+    "input": {
+      "$defs": {
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "List every constraint of a sketch with where its glyph is drawn (sketch coordinates), what it\nis and whether it fails or is redundant, with the sketch's freedom. Changes nothing.",
+      "properties": {
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "title": "GlyphsParams",
+      "type": "object"
+    },
+    "label": "Constraint Glyphs",
+    "output": {
+      "$defs": {
+        "Glyph": {
+          "description": "One constraint of `sketch.glyphs`, with where its glyph goes.",
+          "properties": {
+            "at": {
+              "description": "Where to draw the glyph, [x, y] in sketch coordinates; `null` when it has no place.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "dimension": {
+              "description": "Whether it is a dimension.",
+              "type": "boolean"
+            },
+            "driven": {
+              "description": "Whether it is driven (it measures; it does not constrain).",
+              "type": "boolean"
+            },
+            "failing": {
+              "description": "Whether it is one of the constraints the solver could not satisfy.",
+              "type": "boolean"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The constraint's id.",
+              "type": "string"
+            },
+            "name": {
+              "description": "Its kind, such as `Horizontal` or `Radius`.",
+              "type": "string"
+            },
+            "param": {
+              "description": "The parameter a driving dimension takes its value from; `null` for none.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "redundant": {
+              "description": "Whether the others imply it (it removes no freedom) though it holds: shown dimmed.",
+              "type": "boolean"
+            },
+            "value": {
+              "description": "A dimension's value (mm, or radians for an angle); `null` for another constraint.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "dimension",
+            "driven",
+            "value",
+            "param",
+            "at",
+            "failing",
+            "redundant"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.glyphs` returns.",
+      "properties": {
+        "conflicts": {
+          "description": "The ids of the constraints that fail.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created": {
+          "description": "What the command added to its sketch: the ids the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        },
+        "dof": {
+          "description": "The degrees of freedom left.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fully_constrained": {
+          "description": "Whether nothing is left free.",
+          "type": "boolean"
+        },
+        "glyphs": {
+          "description": "Its constraints, in order.",
+          "items": {
+            "$ref": "#/$defs/Glyph"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "planar_dof": {
+          "description": "The planar sketch's own degrees of freedom, its drawn 3D curves' left out (#10608) and\nits infinite lines' points sliding along them counted (#28843).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sketch": {
+          "description": "The sketch's feature id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sketch",
+        "glyphs",
+        "dof",
+        "planar_dof",
+        "fully_constrained",
+        "conflicts"
+      ],
+      "title": "GlyphsResult",
+      "type": "object"
+    },
+    "params": "sketch?: id|name: every constraint with where to draw its glyph (sketch coordinates)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

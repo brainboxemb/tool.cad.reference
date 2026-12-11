@@ -1,0 +1,50 @@
+[
+  {
+    "brief": false,
+    "command": "set_body_transparent",
+    "path": "Commands > Visibility and display > Transparent bodies and occurrences",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Draws a body see-through or opaque. Its reference: model_reference {\"command\": \"set_body_transparent\"}.",
+      "examples": [
+        {
+          "cmd": "set_body_transparent",
+          "transparent": true,
+          "uid": "F2.b0"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_body_transparent"
+        },
+        "transparent": {
+          "description": "See-through or opaque",
+          "type": "boolean"
+        },
+        "uid": {
+          "description": "The body (its uid, F2.b0)",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid",
+        "transparent"
+      ],
+      "title": "set_body_transparent",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Transparent bodies and occurrences",
+    "sections": [],
+    "text": "Commands > Visibility and display > Transparent bodies and occurrences\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_body_transparent` | `uid`, `transparent` | undo step `Make Body1 Transparent` / `Make Body1 Opaque` unless nothing changes; nothing recomputed; the body must exist at the marker |",
+    "truncated": false
+  }
+]

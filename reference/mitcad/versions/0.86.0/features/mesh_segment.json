@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"mesh_segment\", \"body\": \"F2.b0\", \"angle\": \"20 deg\", \"tolerance\": 0.05}",
+    "feature": "mesh_segment",
+    "path": "Mesh tools for reverse engineering > Segment",
+    "permitted": true,
+    "section": "Segment",
+    "text": "### Segment\n\n```json\n{\"type\": \"mesh_segment\", \"body\": \"F2.b0\", \"angle\": \"20 deg\", \"tolerance\": 0.05}\n```\n\nThe mesh split into regions by curvature, **one new mesh body per region**\n(`<feature>.b0`, `.b1`, …, largest first; faces `<feature>:import(<k>)`):\n\n1. Smooth patches: triangles joined across edges where their normals\n   differ by at most `angle` (radians, more than 0 and at most 90\n   degrees); edges of one or of more than two triangles end a patch.\n2. A patch within `tolerance` (mm) of the plane fitted to it is a plane,\n   else within it of the cylinder fitted to it a cylinder.\n3. A patch that is neither is searched for planes inside it (grown from\n   its largest triangles while each new triangle's corners lie within the\n   tolerance of the region's plane, kept with at least a twentieth of the\n   patch's area); what is left, piece by connected piece, is fitted again,\n   and free-form where nothing fits.\n\nAt most 500000 triangles and 1000 regions. Information: `Found 3 regions of\nthe mesh; planes: 1, cylinders: 1, free-form: 0`. Default name `Segment<n>`.\n",
+    "truncated": false
+  }
+]

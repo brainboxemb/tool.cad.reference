@@ -1,0 +1,154 @@
+[
+  {
+    "id": "drawing.sketch.create",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "description": "Exact sheet or view id in the open drawing, as returned by drawing.inspect.",
+          "type": "string"
+        },
+        "view": {
+          "default": null,
+          "description": "Host Sheet tile displaying the owner's sheet; omitted in a headless session.",
+          "format": "uint64",
+          "maximum": 9007199254740992,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "owner"
+      ],
+      "title": "Create",
+      "type": "object"
+    },
+    "label": "Create Sheet Sketch",
+    "output": {
+      "$defs": {
+        "Point": {
+          "properties": {
+            "at": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "fixed": {
+              "type": "boolean"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "at",
+            "fixed"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dof": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "drawing": {
+          "type": "string"
+        },
+        "editing": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "type": "array"
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "sketch": {
+          "type": "string"
+        },
+        "sketching_view": {
+          "description": "Stable host Sheet tile; distinct from the drawing view owning the geometry.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "solved": {
+          "type": "boolean"
+        },
+        "view": {
+          "description": "The view it belongs to; left out for a sheet's own sketch.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "drawing",
+        "sheet",
+        "sketch",
+        "name",
+        "editing",
+        "solved",
+        "dof",
+        "points",
+        "curves",
+        "constraints"
+      ],
+      "title": "Reading",
+      "type": "object"
+    },
+    "params": "owner: exact sheet or drawing-view id in the open drawing; name?: text; view?: open Sheet tile displaying the owner's sheet. Hosted calls default to the focused or most recent matching Sheet tile and return sketching_view; headless calls omit view and have no tile owner. Creates and enters one sketch: a sheet's in paper XY millimetres, a drawing view's in model millimetres in its plane; one drawing undo step.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
