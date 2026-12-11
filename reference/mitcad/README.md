@@ -1,5 +1,21 @@
 # Mitcad reference
 
+## 0.86.0
+
+Native headless MCP reference captured from released runtime v0.3.14 (upstream [0aac068e](https://github.com/mitcad/Mitcad/tree/0aac068e57630ff8189792266a720de7d63dc0e8)). Two independent read-only sessions returned equal data; see [capture provenance](versions/0.86.0/SOURCE.json) and [capture run 48755340248](https://github.com/brainboxemb/tool.cad.reference/actions/runs/48755340248).
+
+| Native category | Count |
+| --- | ---: |
+| Model commands | 436 |
+| Model commands with native schema | 434 |
+| Queries | 252 |
+| Feature types | 152 |
+| MCP transport tools | 11 |
+
+Seven lookup gaps (four queries, three feature types) remain recorded. Native metadata does not establish geometry behavior.
+
+Reproduce into a fresh output directory using the [candidate procedure](../../docs/capture.md) with `--backend mitcad --version 0.86.0 --runtime-release v0.3.14 --upstream-commit 0aac068e57630ff8189792266a720de7d63dc0e8`.
+
 ## 0.83.0
 
 Native headless MCP reference captured from released runtime v0.3.13 (upstream [ab8bc64c](https://github.com/mitcad/Mitcad/tree/ab8bc64c756322cf4a6231696b8ef215fb8b25b5)). Two independent read-only sessions returned equal data; see [capture provenance](versions/0.83.0/SOURCE.json) and [capture run 47787423411](https://github.com/brainboxemb/tool.cad.reference/actions/runs/47787423411).
