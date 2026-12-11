@@ -13,6 +13,17 @@ from .payload import report_payload
 from .theme import read_format, routes
 
 
+def conventional_url(relative):
+    """The generator's public URL convention; validate it before using it in JS."""
+    if not relative.parts or relative.parts[0] != "content" or relative.suffix != ".md":
+        raise ValueError(f"Invalid document path: {relative}")
+    document = Path(*relative.parts[1:])
+    if document.name == "_index.md":
+        directory = document.parent.as_posix()
+        return "/" if directory == "." else "/" + directory + "/"
+    return "/" + document.with_suffix(".html").as_posix()
+
+
 def prepare_scope(source, stage, objects, *, asset_root):
     """Project metadata into Hugo; preserve full Markdown bytes in one shared store."""
     read_format(source)
@@ -32,7 +43,6 @@ def prepare_scope(source, stage, objects, *, asset_root):
             shutil.copyfile(path, target)
     assets = static / "_pilot"
     assets.mkdir()
-    mapping = {}
     objects.mkdir(parents=True, exist_ok=True)
     for route, path in expected.items():
         raw = path.read_bytes()
@@ -44,15 +54,14 @@ def prepare_scope(source, stage, objects, *, asset_root):
             raise ValueError(f"Content address collision: {digest}")
         front, _ = json.JSONDecoder().raw_decode(raw.decode("utf-8"))
         relative = path.relative_to(source)
-        mapping[relative.as_posix()] = front["url"].lstrip("/")
+        if front["url"] != conventional_url(relative):
+            raise ValueError(f"Non-conventional pilot route: {relative}: {front['url']}")
         front.update(pilotObject=asset_root + "_documents/" + obj.name,
                      pilotSource=relative.as_posix(),
                      pilotAssetRoot=asset_root + "_pilot/")
         target = stage / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(front, ensure_ascii=False) + "\n\n", encoding="utf-8")
-    (assets / "routes.json").write_text(json.dumps(mapping, separators=(",", ":"), sort_keys=True),
-                                        encoding="utf-8")
     return expected
 
 

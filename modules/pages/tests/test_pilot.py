@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cad_reference_pages.pilot import prepare_scope
+from cad_reference_pages.pilot import conventional_url, prepare_scope
 from cad_reference_pages.theme import FORMAT
 
 
@@ -37,8 +37,7 @@ class PilotTests(unittest.TestCase):
                 self.assertEqual(stub["pilotObject"], "/ref/_documents/" + name)
                 self.assertEqual(stub["pilotSource"], "content/_index.md")
                 self.assertEqual((stage / "static/index.json").read_bytes(), b'{"native": true}\n')
-                self.assertEqual(json.loads((stage / "static/_pilot/routes.json").read_text()),
-                                 {"content/_index.md": ""})
+                self.assertFalse((stage / "static/_pilot/routes.json").exists())
             self.assertEqual(len(list(objects.iterdir())), 1)
             self.assertEqual(main.read_bytes(), dev.read_bytes())
 
@@ -50,3 +49,25 @@ class PilotTests(unittest.TestCase):
                 doc = fixture(root / lane, lane)
                 prepare_scope(doc.parent.parent, root / (lane + "-stage"), objects, asset_root="/ref/")
             self.assertEqual(len(list(objects.iterdir())), 2)
+
+    def test_route_convention(self):
+        for path, expected in (
+            ("content/_index.md", "/"),
+            ("content/solidcraft/_index.md", "/solidcraft/"),
+            ("content/solidcraft/0.61.0/commands/solid.box.md",
+             "/solidcraft/0.61.0/commands/solid.box.html"),
+            ("content/mitcad/0.86.0/changes.md", "/mitcad/0.86.0/changes.html"),
+        ):
+            self.assertEqual(conventional_url(Path(path)), expected)
+        with self.assertRaises(ValueError):
+            conventional_url(Path("solidcraft/commands.json"))
+
+    def test_nonconventional_route_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            doc = fixture(root / "main", "Home")
+            (doc.parent / "other.md").write_text(
+                json.dumps({"url": "/unexpected.html", "title": "Other"}) + "\n\nOther")
+            with self.assertRaisesRegex(ValueError, "Non-conventional pilot route"):
+                prepare_scope(root / "main", root / "stage", root / "objects",
+                              asset_root="/ref/")

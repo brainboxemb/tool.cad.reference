@@ -14,15 +14,21 @@ async function load(url, type) {
   return response[type]();
 }
 
-function resolveLink(href, routes) {
-  // Match the source website's link hook for generated, plain relative paths.
+function resolveLink(href) {
+  // The build validates the public URL convention for every generated document.
   if (!/^[a-zA-Z0-9_./-]+$/.test(href) || href.startsWith('/')) return href;
   const source = new URL(root.dataset.source, scope);
   const target = new URL(href, source);
   if (!target.pathname.startsWith(scope.pathname)) return href;
   const path = target.pathname.slice(scope.pathname.length);
-  if (Object.hasOwn(routes, path)) return new URL(routes[path], scope).href;
   if (!path.startsWith('content/')) return target.href;
+  const document = path.slice('content/'.length);
+  if (document.endsWith('/_index.md') || document === '_index.md') {
+    return new URL(document.slice(0, -'_index.md'.length), scope).href;
+  }
+  if (document.endsWith('.md')) {
+    return new URL(document.slice(0, -3) + '.html', scope).href;
+  }
   return href;
 }
 
@@ -39,17 +45,14 @@ function headingIds() {
 }
 
 async function render() {
-  const [raw, routes] = await Promise.all([
-    load(root.dataset.pilotObject, 'text'),
-    load(new URL('_pilot/routes.json', scope), 'json')
-  ]);
+  const raw = await load(root.dataset.pilotObject, 'text');
   const boundary = raw.indexOf('\n\n');
   if (boundary < 0) throw new Error('Missing document front matter');
   JSON.parse(raw.slice(0, boundary));
   // Markdown-it disables raw HTML and rejects unsafe link protocols by default.
   body.innerHTML = parser.render(raw.slice(boundary + 2));
   for (const a of body.querySelectorAll('a[href]')) {
-    a.setAttribute('href', resolveLink(a.getAttribute('href'), routes));
+    a.setAttribute('href', resolveLink(a.getAttribute('href')));
   }
   headingIds();
   status.textContent = '';
