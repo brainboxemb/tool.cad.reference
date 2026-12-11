@@ -1,5 +1,47 @@
+// Resolve the optional content-addressed native delivery interface.
+// Old native URLs are not aliases in this explicitly incompatible experiment.
+export function createNativeResolver(scope, assetRoot) {
+  const root = new URL(assetRoot, location.origin);
+  if (root.origin !== scope.origin || !scope.pathname.startsWith(root.pathname)) {
+    throw new Error('Invalid shared native root');
+  }
+  const manifests = new Map();
+  return async function resolveNative(url) {
+    if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return url;
+    const relative = url.pathname.slice(scope.pathname.length);
+    const match = /^(solidcraft|mitcad)\/(\d+\.\d+\.\d+)\/([A-Za-z0-9_./-]+)$/.exec(relative);
+    if (!match || relative.endsWith('/') || relative.endsWith('.html')) return url;
+    const [, backend, version, path] = match;
+    if (path.split('/').includes('..')) throw new Error('Invalid native path');
+    const key = backend + '/' + version;
+    if (!manifests.has(key)) {
+      const request = fetch(new URL('_native-manifests/' + key + '.json', scope)).then(async response => {
+        if (!response.ok) throw new Error('Native manifest unavailable');
+        const manifest = await response.json();
+        if (manifest.format !== 1 || manifest.backend !== backend || manifest.version !== version) {
+          throw new Error('Native manifest identity mismatch');
+        }
+        return manifest.files;
+      });
+      manifests.set(key, request);
+    }
+    const records = await manifests.get(key);
+    if (!Object.hasOwn(records, path)) throw new Error('Native record missing from manifest: ' + relative);
+    const {object, sha256, bytes} = records[path];
+    if (!/^[a-f0-9]{64}$/.test(sha256) || !Number.isSafeInteger(bytes) || bytes < 0 ||
+        !new RegExp('^_native/objects/' + sha256.slice(0, 2) + '/' + sha256 + '\\.(json|md|txt|bin)$').test(object)) {
+      throw new Error('Invalid native object descriptor');
+    }
+    const target = new URL(object, root);
+    if (target.origin !== scope.origin || !target.pathname.startsWith(root.pathname)) {
+      throw new Error('Native object escapes shared root');
+    }
+    return target;
+  };
+}
+
 // Present exact native byte ranges; never round numbers through JavaScript JSON.
-export function installNativeBlocks(body, descriptors, scope) {
+export async function installNativeBlocks(body, descriptors, scope, resolveNative = null) {
   if (!descriptors.length) return;
   const cache = new Map();
   const loaders = new Map();
@@ -34,8 +76,12 @@ export function installNativeBlocks(body, descriptors, scope) {
         !Number.isSafeInteger(offset + length) || !/^[a-f0-9]{64}$/.test(sha256)) {
       throw new Error('Invalid native block range');
     }
-    const url = new URL(source, scope);
-    if (url.origin !== location.origin || !url.pathname.startsWith(scope.pathname) || url.href !== link.href) {
+    const original = new URL(source, scope);
+    if (original.origin !== location.origin || !original.pathname.startsWith(scope.pathname)) {
+      throw new Error('Native block source escapes its lane');
+    }
+    const url = resolveNative ? await resolveNative(original) : original;
+    if (url.origin !== location.origin || url.href !== link.href) {
       throw new Error('Native block source does not match the lane');
     }
     const paragraph = link.parentElement;

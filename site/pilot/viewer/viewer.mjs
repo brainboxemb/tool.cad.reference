@@ -7,7 +7,7 @@ const scope = new URL(root.dataset.scope, location.origin);
 
 async function render() {
   const {markdown} = parseDocument(await loadMarkdown(root.dataset.pilotObject));
-  renderDocument(body, markdown, root.dataset.source, scope);
+  await renderDocument(body, markdown, root.dataset.source, scope);
   status.textContent = '';
   root.dataset.ready = 'true';
   if (location.hash) {

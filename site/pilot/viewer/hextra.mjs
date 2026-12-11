@@ -1,4 +1,5 @@
 import {loadMarkdown, parseDocument, renderDocument} from './markdown.mjs';
+import {createNativeResolver} from './native.mjs';
 
 const root = document.querySelector('[data-pilot-shell]');
 const body = root.querySelector('.reference-markdown');
@@ -60,7 +61,9 @@ async function render() {
   }
   root.querySelector('h1').textContent = front.title;
   document.title = front.title + ' | CAD Reference';
-  renderDocument(body, markdown, 'content/' + route.slice(0, -5) + '.md', scope, {hextra: true, nativeBlocks: front.pilotNativeBlocks || []});
+  const resolveNative = root.dataset.nativeRoot ? createNativeResolver(scope, root.dataset.nativeRoot) : null;
+  await renderDocument(body, markdown, 'content/' + route.slice(0, -5) + '.md', scope,
+    {hextra: true, nativeBlocks: front.pilotNativeBlocks || [], resolveNative});
   history.replaceState(null, '', target.href);
   status.remove();
   root.dataset.viewerPending = 'false';
@@ -68,6 +71,7 @@ async function render() {
 }
 
 render().catch(error => {
+  body.replaceChildren();
   status.textContent = 'Reference could not be loaded: ' + error.message;
   root.dataset.viewerPending = 'error';
 });

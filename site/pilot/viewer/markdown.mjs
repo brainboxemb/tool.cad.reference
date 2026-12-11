@@ -45,11 +45,19 @@ function headingIds(body) {
   }
 }
 
-export function renderDocument(body, markdown, sourcePath, scope, {hextra = false, nativeBlocks = []} = {}) {
+export async function renderDocument(body, markdown, sourcePath, scope, {hextra = false, nativeBlocks = [], resolveNative = null} = {}) {
   // The parser rejects unsafe link protocols and treats raw HTML as text.
   body.innerHTML = parser.render(markdown);
-  for (const a of body.querySelectorAll('a[href]')) {
+  const links = [...body.querySelectorAll('a[href]')];
+  for (const a of links) {
     a.setAttribute('href', resolveLink(a.getAttribute('href'), sourcePath, scope));
+  }
+  if (resolveNative) {
+    await Promise.all(links.map(async a => {
+      const original = new URL(a.href, scope);
+      const target = await resolveNative(original);
+      if (target.href !== original.href) a.href = target.href;
+    }));
   }
   headingIds(body);
   if (hextra) {
@@ -61,5 +69,5 @@ export function renderDocument(body, markdown, sourcePath, scope, {hextra = fals
       wrapper.append(pre);
     }
   }
-  installNativeBlocks(body, nativeBlocks, scope);
+  await installNativeBlocks(body, nativeBlocks, scope, resolveNative);
 }
