@@ -68,6 +68,21 @@ class SharedViewerTests(unittest.TestCase):
                              {"solidcraft/0.61.0/commands/solid.box.json": "/ref/_native/objects/example.json"})
             self.assertEqual(manifest_shells[shell]["pilotNativeRoot"], "/ref/")
             self.assertEqual(native.read_bytes(), b"{}")
+            changed = source / "content/solidcraft/0.61.0/commands/solid.box.md"
+            changed.write_text(changed.read_text() + "\n\nDEV-only note.")
+            _, _, distinct_shells = prepare_shared_scope(
+                source, root / "distinct-stage", root / "objects",
+                asset_root="/ref/", scope_root="/ref/dev/", packed=True)
+            stable = set(shells[shell]["pilotDocuments"])
+            development = set(distinct_shells[shell]["pilotDocuments"])
+            self.assertEqual(len(stable & development), 1)
+            self.assertEqual(len(stable - development), 1)
+            self.assertEqual(len(development - stable), 1)
+            changed.write_text(changed.read_text().replace("/solidcraft/0.61.0/commands/solid.box.html",
+                                                            "/invalid.html"))
+            with self.assertRaisesRegex(ValueError, "Non-conventional pilot route"):
+                prepare_shared_scope(source, root / "invalid-stage", root / "objects",
+                                     asset_root="/ref/", scope_root="/ref/dev/")
 
     def test_unsafe_shell_context_rejected(self):
         with self.assertRaises(ValueError):

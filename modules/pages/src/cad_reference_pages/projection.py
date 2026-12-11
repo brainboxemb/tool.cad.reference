@@ -55,7 +55,3 @@ def store_bytes(raw, objects):
     return obj
 
 
-def store_document(path, objects):
-    return store_bytes(path.read_bytes(), objects)
-
-

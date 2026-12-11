@@ -31,6 +31,13 @@ def native_url(site, base, lane, relative):
     return base + record["object"], raw
 
 
+def assert_local_anchors(page):
+    missing = page.locator(".reference-markdown").evaluate("""body =>
+        [...body.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href'))
+        .filter(href => href.length > 1 && !document.getElementById(decodeURIComponent(href.slice(1))))""")
+    assert not missing, missing
+
+
 def verify(site, out):
     out.mkdir(parents=True, exist_ok=True)
     results = []
@@ -86,6 +93,7 @@ def verify(site, out):
                         assert page.locator(".reference-body h1").inner_text() == "solid.box"
                         assert page.locator("#input .field-table").count() > 0
                         assert page.locator("#history").count() == 1
+                        assert_local_anchors(page)
                         assert page.locator(".reference-sidebar a[aria-current=true]").count() >= 2
                         raw = page.get_by_role("link", name="Exact engine.describe JSON", exact=True)
                         assert raw.count() == 1
@@ -123,15 +131,31 @@ def verify(site, out):
                         assert page.url == scope + "mitcad/0.70.0/commands/add_feature.html"
                         assert page.locator("#native-schema .field-table").count() > 0
                         assert page.locator("#native-reference").count() == 1
+                        assert_local_anchors(page)
                         mitcad = page.get_by_role("link", name="Native JSON", exact=True)
                         mitcad_url, mitcad_bytes = native_url(site, base, lane, "mitcad/0.70.0/commands/add_feature.json")
                         assert mitcad.count() == 1
                         assert mitcad.evaluate("(e) => e.href") == mitcad_url
                         assert page.request.get(mitcad_url).body() == mitcad_bytes
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
-                        assert not errors, errors
                         page.screenshot(path=str(out / f"hextra-{label}-{width}-mitcad.png"))
-                        results.append({"lane": label, "width": width, "pages": 2,
+                        change = scope + "solidcraft/0.61.0/changes/schema-solid.box.html"
+                        page.goto(change)
+                        page.locator('[data-pilot-shell][data-enhanced="true"]').wait_for()
+                        assert page.url == change
+                        assert "typed schema changes" in page.locator(".reference-body h1").inner_text()
+                        assert page.locator(".reference-markdown .change-table").count() > 0
+                        back = page.get_by_role("link", name="Back to version changes", exact=True)
+                        assert back.evaluate("(e) => e.href") == scope + "solidcraft/0.61.0/changes.html"
+                        previous = page.get_by_role("link", name="Previous command", exact=True)
+                        assert previous.evaluate("(e) => e.href") == scope + "solidcraft/0.57.0/commands/solid.box.html"
+                        current = page.get_by_role("link", name="Current command", exact=True)
+                        assert current.evaluate("(e) => e.href") == scope + "solidcraft/0.61.0/commands/solid.box.html"
+                        assert_local_anchors(page)
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+                        assert not errors, errors
+                        page.screenshot(path=str(out / f"hextra-{label}-{width}-change-detail.png"))
+                        results.append({"lane": label, "width": width, "pages": 3,
                                         "first_command_pack_bytes": pack_bytes,
                                         "first_command_native_manifest_bytes": manifest_bytes})
                         page.close()

@@ -138,3 +138,10 @@ class PagesTests(unittest.TestCase):
              patch("cad_reference_pages.assemble.publish_tree", return_value="published") as write:
             self.assertEqual(publish_pages(root, root / "build", root / "out", **options), "published")
             self.assertEqual(write.call_args.args, (root, "gh-pages", "tree", "old", "Pages from build " + commit))
+
+    def test_legacy_static_publication_is_not_available(self):
+        root = Path("unused")
+        with patch("cad_reference_pages.assemble.output_tree") as tree:
+            with self.assertRaisesRegex(ValueError, "compatible shared renderer"):
+                publish_pages(root, root / "build", root / "out", base_url="https://example.invalid/ref/")
+            tree.assert_not_called()
