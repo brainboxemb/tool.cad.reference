@@ -170,6 +170,12 @@ def verify(site, out, *, native_anchor_audit=None):
                         notice = page.locator(".native-anchor-notice")
                         notice.wait_for(state="visible")
                         assert "no replacement target has been inferred" in notice.inner_text()
+                        page.evaluate("location.hash = 'fitting-the-face-to-the-thread-mitcad1632'")
+                        upstream = notice.get_by_role("link", name="Inspect the recorded upstream source")
+                        expected = ("https://github.com/mitcad/Mitcad/blob/"
+                                    "806a4210126ab977ba678708dd476496ddbd2968/"
+                                    "core/model-api/src/commands.md#fitting-the-face-to-the-thread-mitcad1632")
+                        assert upstream.get_attribute("href") == expected
                         page.evaluate("location.hash = 'fillet'")
                         notice.wait_for(state="hidden")
                         assert page.locator(".reference-markdown #fillet").is_visible()

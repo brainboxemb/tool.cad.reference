@@ -30,6 +30,14 @@
       if (nativeNotice) {
         nativeNotice.textContent = 'The captured native reference does not resolve this fragment: #' + id +
           '. The full version-specific text is shown below; no replacement target has been inferred.';
+        const commit = root.dataset.nativeUpstreamCommit;
+        if (/^[a-f0-9]{40}$/.test(commit || '')) {
+          const upstream = document.createElement('a');
+          upstream.href = 'https://github.com/mitcad/Mitcad/blob/' + commit +
+            '/core/model-api/src/commands.md#' + encodeURIComponent(id);
+          upstream.textContent = 'Inspect the recorded upstream source';
+          nativeNotice.append(' ', upstream, '.');
+        }
         nativeNotice.hidden = false;
         nativeNotice.scrollIntoView({block: 'start'});
       }

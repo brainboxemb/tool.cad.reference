@@ -85,6 +85,9 @@ async function render() {
   document.title = front.title + ' | CAD Reference';
   const resolveNative = root.dataset.nativeRoot ? createNativeResolver(scope, root.dataset.nativeRoot) : null;
   const content = front.referenceKind === 'native-reference' ? await loadNativeReference(front, resolveNative) : markdown;
+  if (front.referenceKind === 'native-reference' && /^[a-f0-9]{40}$/.test(front.nativeUpstreamCommit || '')) {
+    root.dataset.nativeUpstreamCommit = front.nativeUpstreamCommit;
+  }
   await renderDocument(body, content, 'content/' + route.slice(0, -5) + '.md', scope,
     {hextra: true, nativeBlocks: front.pilotNativeBlocks || [], resolveNative,
       upstreamCommit: front.referenceKind === 'native-reference' ? front.nativeUpstreamCommit : null});
