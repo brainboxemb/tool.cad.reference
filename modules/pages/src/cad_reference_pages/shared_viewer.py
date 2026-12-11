@@ -1,4 +1,4 @@
-"""Local-only shared Hextra shells for heavy reference documents."""
+"""Shared Hextra shells and content-addressed reference documents."""
 import argparse
 import hashlib
 import json
@@ -35,7 +35,7 @@ def write_metadata(path, front):
     path.write_text(json.dumps(front, ensure_ascii=False) + "\n\n", encoding="utf-8")
 
 
-def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defer_native=False, packed=False, fallback_base=None, manifest_routes=None):
+def prepare_shared_scope(source, stage, objects, *, asset_root, scope_root, defer_native=False, packed=False, fallback_base=None, manifest_routes=None):
     """Keep overview/catalog/research pages static; share command/detail shells."""
     prepare_static(source, stage, skip=BACKENDS if manifest_routes is not None else ())
     shutil.copytree(source / "data", stage / "data")
@@ -87,9 +87,9 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defe
     return expected, dynamic, shells
 
 
-def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, defer_native=False,
+def build_shared_viewer(build, out, *, template, parser, license_file, base_url, defer_native=False,
                        dev_template=None, packed=False, fallback_base=None, manifest_native=False):
-    """Build a disposable comparison site. Never update Git refs or production."""
+    """Assemble a complete site without writing any Git refs."""
     if out.exists() and any(out.iterdir()):
         raise ValueError("Pilot output must be empty")
     if out.resolve().is_relative_to(build.resolve()) or build.resolve().is_relative_to(out.resolve()):
@@ -121,14 +121,14 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, 
             scope_suffix = "dev/" if lane == "dev" else ""
             lane_out = out if lane == "main" else out / "dev"
             mapping = native_routes(lane_out) if manifest_native else None
-            expected, dynamic, shells = prepare_hextra_scope(
+            expected, dynamic, shells = prepare_shared_scope(
                 build / lane, stage, objects, asset_root=root, scope_root=root + scope_suffix,
                 defer_native=defer_native, packed=packed, fallback_base=fallback_base,
                 manifest_routes=mapping)
             # Keep each lane's renderer pinned to its own source template.
             assets = stage / "static/_pilot"
             for name in ("markdown.mjs", "entry.mjs", "hextra.mjs", "native.mjs"):
-                shutil.copyfile(lane_template / "pilot/viewer" / name, assets / name)
+                shutil.copyfile(lane_template / "viewer" / name, assets / name)
             shutil.copyfile(parser, assets / "markdown-it.mjs")
             shutil.copyfile(license_file, assets / "markdown-it.LICENSE")
             url = base_url.rstrip("/") + "/" + scope_suffix
@@ -187,7 +187,7 @@ def main():
     parser.add_argument("--packed", action="store_true", help="Experimental shared Markdown packs")
     parser.add_argument("--defer-native", action="store_true", help="Load verified native JSON ranges on demand")
     args = parser.parse_args()
-    build_hextra_pilot(args.build, args.out, template=args.template, parser=args.parser,
+    build_shared_viewer(args.build, args.out, template=args.template, parser=args.parser,
                        license_file=args.license, base_url=args.base_url, defer_native=args.defer_native,
                        dev_template=args.dev_template, packed=args.packed, fallback_base=args.fallback_base,
                        manifest_native=args.manifest_native)

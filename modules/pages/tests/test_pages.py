@@ -78,7 +78,7 @@ class PagesTests(unittest.TestCase):
             with patch("cad_reference_pages.assemble.git", side_effect=[commit, ""]), \
                  patch("cad_reference_pages.assemble.remote_sha", return_value=commit), \
                  patch("cad_reference_pages.assemble.extract_template", side_effect=[main, dev]), \
-                 patch("cad_reference_pages.assemble.build_hextra_pilot") as renderer:
+                 patch("cad_reference_pages.assemble.build_shared_viewer") as renderer:
                 with self.assertRaisesRegex(RuntimeError, "compatible source-pinned dev"):
                     assemble_shared_candidate(root, build, out, **options)
                 renderer.assert_not_called()
@@ -90,7 +90,7 @@ class PagesTests(unittest.TestCase):
             with patch("cad_reference_pages.assemble.git", side_effect=[commit, ""]), \
                  patch("cad_reference_pages.assemble.remote_sha", return_value=commit), \
                  patch("cad_reference_pages.assemble.extract_template", side_effect=[main, dev]), \
-                 patch("cad_reference_pages.assemble.build_hextra_pilot", side_effect=render) as renderer:
+                 patch("cad_reference_pages.assemble.build_shared_viewer", side_effect=render) as renderer:
                 self.assertEqual(assemble_shared_candidate(root, build, out, **options), commit)
                 self.assertEqual(renderer.call_args.kwargs["fallback_base"],
                                  "https://github.com/example/reference/blob/" + commit)

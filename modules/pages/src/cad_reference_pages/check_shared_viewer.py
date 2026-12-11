@@ -177,7 +177,7 @@ def verify(site, out):
         finally:
             server.shutdown()
             server.server_close()
-    (out / "hextra-pilot-results.json").write_text(json.dumps(results, indent=2) + "\n")
+    (out / "shared-viewer-results.json").write_text(json.dumps(results, indent=2) + "\n")
 
 
 def main():

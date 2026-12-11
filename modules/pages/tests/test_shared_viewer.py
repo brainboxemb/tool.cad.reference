@@ -3,11 +3,11 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cad_reference_pages.hextra_pilot import prepare_hextra_scope, shell_route
+from cad_reference_pages.shared_viewer import prepare_shared_scope, shell_route
 from cad_reference_pages.theme import FORMAT
 
 
-class HextraPilotTests(unittest.TestCase):
+class SharedViewerTests(unittest.TestCase):
     def test_shell_shared_by_context_and_static_catalog_preserved(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -28,7 +28,7 @@ class HextraPilotTests(unittest.TestCase):
                     "referenceVersion": "0.61.0", "referenceKind": "command",
                     "referenceCategory": "solid" if name == "solid.box" else "other"
                 }) + "\n\n# " + name)
-            expected, dynamic, shells = prepare_hextra_scope(
+            expected, dynamic, shells = prepare_shared_scope(
                 source, stage, root / "objects", asset_root="/ref/", scope_root="/ref/")
             self.assertEqual(len(expected), 3)
             self.assertEqual(len(dynamic), 2)
@@ -43,13 +43,13 @@ class HextraPilotTests(unittest.TestCase):
             self.assertEqual(len(shells[shell]["pilotDocuments"]), 2)
             self.assertIn(stub["pilotObject"].rsplit("/", 1)[-1][:-3], shells[shell]["pilotDocuments"])
             self.assertEqual(shells[shell]["pilotDocumentRoot"], "/ref/_documents/")
-            _, _, dev_shells = prepare_hextra_scope(source, root / "dev-stage", root / "objects",
+            _, _, dev_shells = prepare_shared_scope(source, root / "dev-stage", root / "objects",
                                                    asset_root="/ref/", scope_root="/ref/dev/")
             self.assertEqual(dev_shells[shell]["pilotAssetRoot"], "/ref/dev/_pilot/")
             self.assertEqual(dev_shells[shell]["pilotDocumentRoot"], "/ref/_documents/")
             self.assertEqual(dev_shells[shell]["pilotDocuments"], shells[shell]["pilotDocuments"])
             fallback = "https://github.com/example/reference/blob/" + "f" * 40
-            _, _, packed_shells = prepare_hextra_scope(
+            _, _, packed_shells = prepare_shared_scope(
                 source, root / "packed-stage", root / "objects",
                 asset_root="/ref/", scope_root="/ref/dev/", packed=True, fallback_base=fallback)
             packed_stub = json.loads((root / "packed-stage/content/solidcraft/0.61.0/commands/solid.box.md").read_text())
@@ -60,7 +60,7 @@ class HextraPilotTests(unittest.TestCase):
             native.parent.mkdir(parents=True)
             native.write_bytes(b"{}")
             manifest_stage = root / "manifest-stage"
-            _, _, manifest_shells = prepare_hextra_scope(
+            _, _, manifest_shells = prepare_shared_scope(
                 source, manifest_stage, root / "objects", asset_root="/ref/", scope_root="/ref/dev/",
                 packed=True, manifest_routes={"solidcraft/0.61.0/commands/solid.box.json": "_native/objects/example.json"})
             self.assertFalse((manifest_stage / "static/solidcraft").exists())
