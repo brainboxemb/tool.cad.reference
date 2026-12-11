@@ -10,7 +10,8 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>drawing.export — registry changes – CAD Reference</title>
   <meta name="description" content="Changed · 0.57.0 → 0.61.0
-Back to version changes Previous command Current command Registry fields Field or JSON Pointer 0.57.0 0.61.0 params See value pair 1 See value pair 1 Value pair 1: params 0.57.0
+Back to version changes Previous command: 0.57.0 (historical snapshot; not published as HTML).
+Current command Registry fields Field or JSON Pointer 0.57.0 0.61.0 params See value pair 1 See value pair 1 Value pair 1: params 0.57.0
 &#34;sheet: id or name; format?: svg (default) | png | pdf | dxf (millimetres, layers VISIBLE, THIN, HIDDEN, DASHED, TEXT and FILL, each entity at its line&#39;s weight; pictures are left out and counted in report.pictures_left_out); pdf only: text?: text (default: real text in an embedded font, selectable and searchable, with the same look) | outlines (glyph outlines only, no text in the file), sheets?: [id or name, ...], one page each in that order (a pdf given neither sheet nor sheets holds every sheet, in the drawing&#39;s order), each page the sheet&#39;s paper size, its lines and text vector, shaded views and images embedded; path?: a file with the format&#39;s extension, required for png and pdf (else the reply holds an svg&#39;s or dxf&#39;s text, at most 64 MiB); png only: dpi?: 25 to 2400 (default the sheet&#39;s own), colour?: grey (default) | black_white | rgb | transparent; paper?: white (default) | blueprint | prussian_blue, whose png is rgb; stamp?: bool (pdf, svg and png; default true for pdf, false for svg and png; refused for dxf): a small provenance line in each sheet&#39;s bottom left corner, or above its title block where the line would run into it (`&lt;design&gt; | Rev &lt;revision&gt; | ID &lt;12 hex&gt; | Prov &lt;12 hex&gt; | Signed: &lt;signer&#39;s name&gt; (key &lt;last 8 hex of its fingerprint&gt;)`, never the user id&#39;s email address; `Unsigned` for a design with no signature), on a PROVENANCE layer, and in a pdf (XMP and Info entries) or svg (&lt;metadata&gt;) the full design hash, provenance head, drawing, revision, signer fingerprint and SolidCraft version, which file.verify_export checks → {sheet, pages? (a pdf&#39;s sheets), format, bytes, path | svg | dxf, report: {widths_snapped, pieces_merged, pixels?: [width, height], pictures_left_out?}, stamp?: {design, drawing?, revision?, design_hash, provenance_head?, signer?, signer_fingerprint?, version, line}, stamp_note? (why a stamp asked for is not in the file), views: [{view, status: drawn|placeholder|failed, reason?, stats?}]}. The sheet as drawing.scene draws it: its drawing border, each image on it, then each view&#39;s lines, then centre annotations, parts lists and revision tables, then its title block&#39;s lines. Refused, naming them, while any view or sketch on the sheet failed or any fill failed or lost its boundary or any image won&#39;t decode; a placeholder view draws nothing. Omitted centre annotations are listed in annotation_failures with their reasons. What lies outside a sheet written is listed in outside_sheet: [{kind: outside_sheet, sheet, object: {kind, id}, why}], as drawing.check lists it for those sheets, in page order (a view outside its sheet&#39;s drawing space or over its title block; a dimension, centre annotation, balloon, image or table off the paper); the file is written all the same. A view of another configuration evaluates a copy of the design; the design is unchanged.&#34; 0.61.0" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.61.0/changes/registry-drawing.export.html" itemprop="url" />
 
 <meta property="og:title" content="drawing.export — registry changes">
@@ -21,8 +22,7 @@ Back to version changes Previous command Current command Registry fields Field o
       Changed · 0.57.0 → 0.61.0
 Back to version changes
 
-Previous command
-
+Previous command: 0.57.0 (historical snapshot; not published as HTML).
 Current command
 
 Registry fields
@@ -68,13 +68,15 @@ Value pair 1: params
 
 	<meta itemprop="name" content="drawing.export — registry changes">
 	<meta itemprop="description" content="Changed · 0.57.0 → 0.61.0
-Back to version changes Previous command Current command Registry fields Field or JSON Pointer 0.57.0 0.61.0 params See value pair 1 See value pair 1 Value pair 1: params 0.57.0
+Back to version changes Previous command: 0.57.0 (historical snapshot; not published as HTML).
+Current command Registry fields Field or JSON Pointer 0.57.0 0.61.0 params See value pair 1 See value pair 1 Value pair 1: params 0.57.0
 &#34;sheet: id or name; format?: svg (default) | png | pdf | dxf (millimetres, layers VISIBLE, THIN, HIDDEN, DASHED, TEXT and FILL, each entity at its line&#39;s weight; pictures are left out and counted in report.pictures_left_out); pdf only: text?: text (default: real text in an embedded font, selectable and searchable, with the same look) | outlines (glyph outlines only, no text in the file), sheets?: [id or name, ...], one page each in that order (a pdf given neither sheet nor sheets holds every sheet, in the drawing&#39;s order), each page the sheet&#39;s paper size, its lines and text vector, shaded views and images embedded; path?: a file with the format&#39;s extension, required for png and pdf (else the reply holds an svg&#39;s or dxf&#39;s text, at most 64 MiB); png only: dpi?: 25 to 2400 (default the sheet&#39;s own), colour?: grey (default) | black_white | rgb | transparent; paper?: white (default) | blueprint | prussian_blue, whose png is rgb; stamp?: bool (pdf, svg and png; default true for pdf, false for svg and png; refused for dxf): a small provenance line in each sheet&#39;s bottom left corner, or above its title block where the line would run into it (`&lt;design&gt; | Rev &lt;revision&gt; | ID &lt;12 hex&gt; | Prov &lt;12 hex&gt; | Signed: &lt;signer&#39;s name&gt; (key &lt;last 8 hex of its fingerprint&gt;)`, never the user id&#39;s email address; `Unsigned` for a design with no signature), on a PROVENANCE layer, and in a pdf (XMP and Info entries) or svg (&lt;metadata&gt;) the full design hash, provenance head, drawing, revision, signer fingerprint and SolidCraft version, which file.verify_export checks → {sheet, pages? (a pdf&#39;s sheets), format, bytes, path | svg | dxf, report: {widths_snapped, pieces_merged, pixels?: [width, height], pictures_left_out?}, stamp?: {design, drawing?, revision?, design_hash, provenance_head?, signer?, signer_fingerprint?, version, line}, stamp_note? (why a stamp asked for is not in the file), views: [{view, status: drawn|placeholder|failed, reason?, stats?}]}. The sheet as drawing.scene draws it: its drawing border, each image on it, then each view&#39;s lines, then centre annotations, parts lists and revision tables, then its title block&#39;s lines. Refused, naming them, while any view or sketch on the sheet failed or any fill failed or lost its boundary or any image won&#39;t decode; a placeholder view draws nothing. Omitted centre annotations are listed in annotation_failures with their reasons. What lies outside a sheet written is listed in outside_sheet: [{kind: outside_sheet, sheet, object: {kind, id}, why}], as drawing.check lists it for those sheets, in page order (a view outside its sheet&#39;s drawing space or over its title block; a dimension, centre annotation, balloon, image or table off the paper); the file is written all the same. A view of another configuration evaluates a copy of the design; the design is unchanged.&#34; 0.61.0">
-	<meta itemprop="wordCount" content="965">
+	<meta itemprop="wordCount" content="972">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="drawing.export — registry changes">
 	<meta name="twitter:description" content="Changed · 0.57.0 → 0.61.0
-Back to version changes Previous command Current command Registry fields Field or JSON Pointer 0.57.0 0.61.0 params See value pair 1 See value pair 1 Value pair 1: params 0.57.0
+Back to version changes Previous command: 0.57.0 (historical snapshot; not published as HTML).
+Current command Registry fields Field or JSON Pointer 0.57.0 0.61.0 params See value pair 1 See value pair 1 Value pair 1: params 0.57.0
 &#34;sheet: id or name; format?: svg (default) | png | pdf | dxf (millimetres, layers VISIBLE, THIN, HIDDEN, DASHED, TEXT and FILL, each entity at its line&#39;s weight; pictures are left out and counted in report.pictures_left_out); pdf only: text?: text (default: real text in an embedded font, selectable and searchable, with the same look) | outlines (glyph outlines only, no text in the file), sheets?: [id or name, ...], one page each in that order (a pdf given neither sheet nor sheets holds every sheet, in the drawing&#39;s order), each page the sheet&#39;s paper size, its lines and text vector, shaded views and images embedded; path?: a file with the format&#39;s extension, required for png and pdf (else the reply holds an svg&#39;s or dxf&#39;s text, at most 64 MiB); png only: dpi?: 25 to 2400 (default the sheet&#39;s own), colour?: grey (default) | black_white | rgb | transparent; paper?: white (default) | blueprint | prussian_blue, whose png is rgb; stamp?: bool (pdf, svg and png; default true for pdf, false for svg and png; refused for dxf): a small provenance line in each sheet&#39;s bottom left corner, or above its title block where the line would run into it (`&lt;design&gt; | Rev &lt;revision&gt; | ID &lt;12 hex&gt; | Prov &lt;12 hex&gt; | Signed: &lt;signer&#39;s name&gt; (key &lt;last 8 hex of its fingerprint&gt;)`, never the user id&#39;s email address; `Unsigned` for a design with no signature), on a PROVENANCE layer, and in a pdf (XMP and Info entries) or svg (&lt;metadata&gt;) the full design hash, provenance head, drawing, revision, signer fingerprint and SolidCraft version, which file.verify_export checks → {sheet, pages? (a pdf&#39;s sheets), format, bytes, path | svg | dxf, report: {widths_snapped, pieces_merged, pixels?: [width, height], pictures_left_out?}, stamp?: {design, drawing?, revision?, design_hash, provenance_head?, signer?, signer_fingerprint?, version, line}, stamp_note? (why a stamp asked for is not in the file), views: [{view, status: drawn|placeholder|failed, reason?, stats?}]}. The sheet as drawing.scene draws it: its drawing border, each image on it, then each view&#39;s lines, then centre annotations, parts lists and revision tables, then its title block&#39;s lines. Refused, naming them, while any view or sketch on the sheet failed or any fill failed or lost its boundary or any image won&#39;t decode; a placeholder view draws nothing. Omitted centre annotations are listed in annotation_failures with their reasons. What lies outside a sheet written is listed in outside_sheet: [{kind: outside_sheet, sheet, object: {kind, id}, why}], as drawing.check lists it for those sheets, in page order (a view outside its sheet&#39;s drawing space or over its title block; a dimension, centre annotation, balloon, image or table off the paper); the file is written all the same. A view of another configuration evaluates a copy of the design; the design is unchanged.&#34; 0.61.0">
 
     <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
@@ -204,28 +206,6 @@ Back to version changes Previous command Current command Registry fields Field o
       <div class="reference-release-links">
       
         <a href="/tool.cad.reference/dev/solidcraft/0.61.0/" aria-current="true">0.61.0</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.57.0/">0.57.0</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.56.0/">0.56.0</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.54.1/">0.54.1</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.53.0/">0.53.0</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.52.0/">0.52.0</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.50.0/">0.50.0</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.49.0/">0.49.0</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.48.1/">0.48.1</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.45.0/">0.45.0</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.43.0/">0.43.0</a>
-      
-        <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
       
       </div>
       
@@ -500,8 +480,7 @@ Back to version changes Previous command Current command Registry fields Field o
   <div class="reference-markdown"><p><strong>Changed</strong> · 0.57.0 → 0.61.0</p>
 <p><a href="/tool.cad.reference/dev/solidcraft/0.61.0/changes.html">Back to version changes</a>
 </p>
-<p><a href="/tool.cad.reference/dev/solidcraft/0.57.0/commands/drawing.export.html">Previous command</a>
-</p>
+<p>Previous command: 0.57.0 (historical snapshot; not published as HTML).</p>
 <p><a href="/tool.cad.reference/dev/solidcraft/0.61.0/commands/drawing.export.html">Current command</a>
 </p>
 <h2 data-hextra-search-id="registry-fields">Registry fields<span class="hx:absolute hx:-mt-20" id="registry-fields"></span>

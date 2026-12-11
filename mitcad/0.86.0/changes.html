@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>Mitcad 0.86.0 changes – CAD Reference</title>
+  <meta name="description" content="Native metadata changes: 0.83.0 → 0.86.0.
+Includes documentation changes; runtime compatibility is not verified.
+Exact native JSON diff Commands Commands: added (24) add_shop_drawings capture_assembly_position clone_body delete_assembly_position delete_nest discard_history duplicate_drawing_sheet freeze_datum nest_parts paste_drawing_items pose_by_move pose_occurrence reattach_feature recapture_assembly_position release_pattern_copy rename_assembly_position renumber_drawing_sheets reset_assembly_pose set_assembly_pose set_projection_position show_assembly_position sketch.convert_to_curve sketch.printable_circle sketch.set_projection_link Commands: removed (0) None.
+Commands: changed (94) acknowledge_warnings add_analysis add_as_built_joint add_casework add_comment add_drawing add_drawing_annotation add_drawing_sheet add_drawing_view add_feature add_glue_flap add_joint add_rigid_group build_connect build_edit build_place build_upgrade cam_generate cam_machine_put cam_operation_add cam_operation_edit cam_setup_add cam_setup_edit cam_tool_put configure convert_derived_part copy_occurrence create_appearance create_component delete_drawing_view delete_feature delete_occurrence delete_parameter drag_occurrence drive_joint edit_analysis edit_appearance edit_comment edit_drawing edit_drawing_annotation edit_drawing_sheet edit_drawing_view edit_feature insert_component merge_undo move_drawing_sheet move_to_component paste_new redo remove_comment_attachment rename_body rename_component reopen_comment reorder_feature reparent_occurrence set_body_visible set_component_parameters set_feature_visible set_folder_visible set_isolation set_occurrence_flexible set_property set_units sheet_flange_profile sketch.add_constraint sketch.add_dimension sketch.add_line sketch.add_text sketch.arc sketch.break sketch.chamfer sketch.convert_projected sketch.create sketch.drag sketch.edit_offset sketch.edit_pattern sketch.edit_text sketch.explode_text sketch.extend sketch.fillet sketch.move sketch.offset sketch.project sketch.rectangular_pattern sketch.remove sketch.set_construction sketch.set_dimension sketch.set_driven sketch.trim sketch3d.add_point sketch3d.drag sketch3d.set_driven trace_image_reference undo Features Features: added (5) composite_curve curve_on_face offset_curve pocket_insert print_regions Features: removed (0) None." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.86.0/changes.html" itemprop="url" />
+
+<meta property="og:title" content="Mitcad 0.86.0 changes">
+<meta
+  property="og:description"
+  content="
+    
+      Native metadata changes: 0.83.0 → 0.86.0.
+Includes documentation changes; runtime compatibility is not verified.
+Exact native JSON diff
+
+Commands
+    Commands: added (24)
+    
+add_shop_drawings
+
+capture_assembly_position
+
+clone_body
+
+delete_assembly_position
+
+delete_nest
+
+discard_history
+
+duplicate_drawing_sheet
+
+freeze_datum
+
+nest_parts
+
+paste_drawing_items
+
+pose_by_move
+
+pose_occurrence
+
+reattach_feature
+
+recapture_assembly_position
+
+release_pattern_copy
+
+rename_assembly_position
+
+renumber_drawing_sheets
+
+reset_assembly_pose
+
+set_assembly_pose
+
+set_projection_position
+
+show_assembly_position
+
+sketch.convert_to_curve
+
+sketch.printable_circle
+
+sketch.set_projection_link
+
+
+Commands: removed (0)
+    None.
+Commands: changed (94)
+    
+acknowledge_warnings
+
+add_analysis
+
+add_as_built_joint
+
+add_casework
+
+add_comment
+
+add_drawing
+
+add_drawing_annotation
+
+add_drawing_sheet
+
+add_drawing_view
+
+add_feature
+
+add_glue_flap
+
+add_joint
+
+add_rigid_group
+
+build_connect
+
+build_edit
+
+build_place
+
+build_upgrade
+
+cam_generate
+
+cam_machine_put
+
+cam_operation_add
+
+cam_operation_edit
+
+cam_setup_add
+
+cam_setup_edit
+
+cam_tool_put
+
+configure
+
+convert_derived_part
+
+copy_occurrence
+
+create_appearance
+
+create_component
+
+delete_drawing_view
+
+delete_feature
+
+delete_occurrence
+
+delete_parameter
+
+drag_occurrence
+
+drive_joint
+
+edit_analysis
+
+edit_appearance
+
+edit_comment
+
+edit_drawing
+
+edit_drawing_annotation
+
+edit_drawing_sheet
+
+edit_drawing_view
+
+edit_feature
+
+insert_component
+
+merge_undo
+
+move_drawing_sheet
+
+move_to_component
+
+paste_new
+
+redo
+
+remove_comment_attachment
+
+rename_body
+
+rename_component
+
+reopen_comment
+
+reorder_feature
+
+reparent_occurrence
+
+set_body_visible
+
+set_component_parameters
+
+set_feature_visible
+
+set_folder_visible
+
+set_isolation
+
+set_occurrence_flexible
+
+set_property
+
+set_units
+
+sheet_flange_profile
+
+sketch.add_constraint
+
+sketch.add_dimension
+
+sketch.add_line
+
+sketch.add_text
+
+sketch.arc
+
+sketch.break
+
+sketch.chamfer
+
+sketch.convert_projected
+
+sketch.create
+
+sketch.drag
+
+sketch.edit_offset
+
+sketch.edit_pattern
+
+sketch.edit_text
+
+sketch.explode_text
+
+sketch.extend
+
+sketch.fillet
+
+sketch.move
+
+sketch.offset
+
+sketch.project
+
+sketch.rectangular_pattern
+
+sketch.remove
+
+sketch.set_construction
+
+sketch.set_dimension
+
+sketch.set_driven
+
+sketch.trim
+
+sketch3d.add_point
+
+sketch3d.drag
+
+sketch3d.set_driven
+
+trace_image_reference
+
+undo
+
+
+Features
+    Features: added (5)
+    
+composite_curve
+
+curve_on_face
+
+offset_curve
+
+pocket_insert
+
+print_regions
+
+
+Features: removed (0)
+    None.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.86.0/changes.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="Mitcad 0.86.0 changes">
+	<meta itemprop="description" content="Native metadata changes: 0.83.0 → 0.86.0.
+Includes documentation changes; runtime compatibility is not verified.
+Exact native JSON diff Commands Commands: added (24) add_shop_drawings capture_assembly_position clone_body delete_assembly_position delete_nest discard_history duplicate_drawing_sheet freeze_datum nest_parts paste_drawing_items pose_by_move pose_occurrence reattach_feature recapture_assembly_position release_pattern_copy rename_assembly_position renumber_drawing_sheets reset_assembly_pose set_assembly_pose set_projection_position show_assembly_position sketch.convert_to_curve sketch.printable_circle sketch.set_projection_link Commands: removed (0) None.
+Commands: changed (94) acknowledge_warnings add_analysis add_as_built_joint add_casework add_comment add_drawing add_drawing_annotation add_drawing_sheet add_drawing_view add_feature add_glue_flap add_joint add_rigid_group build_connect build_edit build_place build_upgrade cam_generate cam_machine_put cam_operation_add cam_operation_edit cam_setup_add cam_setup_edit cam_tool_put configure convert_derived_part copy_occurrence create_appearance create_component delete_drawing_view delete_feature delete_occurrence delete_parameter drag_occurrence drive_joint edit_analysis edit_appearance edit_comment edit_drawing edit_drawing_annotation edit_drawing_sheet edit_drawing_view edit_feature insert_component merge_undo move_drawing_sheet move_to_component paste_new redo remove_comment_attachment rename_body rename_component reopen_comment reorder_feature reparent_occurrence set_body_visible set_component_parameters set_feature_visible set_folder_visible set_isolation set_occurrence_flexible set_property set_units sheet_flange_profile sketch.add_constraint sketch.add_dimension sketch.add_line sketch.add_text sketch.arc sketch.break sketch.chamfer sketch.convert_projected sketch.create sketch.drag sketch.edit_offset sketch.edit_pattern sketch.edit_text sketch.explode_text sketch.extend sketch.fillet sketch.move sketch.offset sketch.project sketch.rectangular_pattern sketch.remove sketch.set_construction sketch.set_dimension sketch.set_driven sketch.trim sketch3d.add_point sketch3d.drag sketch3d.set_driven trace_image_reference undo Features Features: added (5) composite_curve curve_on_face offset_curve pocket_insert print_regions Features: removed (0) None.">
+	<meta itemprop="wordCount" content="308">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mitcad 0.86.0 changes">
+	<meta name="twitter:description" content="Native metadata changes: 0.83.0 → 0.86.0.
+Includes documentation changes; runtime compatibility is not verified.
+Exact native JSON diff Commands Commands: added (24) add_shop_drawings capture_assembly_position clone_body delete_assembly_position delete_nest discard_history duplicate_drawing_sheet freeze_datum nest_parts paste_drawing_items pose_by_move pose_occurrence reattach_feature recapture_assembly_position release_pattern_copy rename_assembly_position renumber_drawing_sheets reset_assembly_pose set_assembly_pose set_projection_position show_assembly_position sketch.convert_to_curve sketch.printable_circle sketch.set_projection_link Commands: removed (0) None.
+Commands: changed (94) acknowledge_warnings add_analysis add_as_built_joint add_casework add_comment add_drawing add_drawing_annotation add_drawing_sheet add_drawing_view add_feature add_glue_flap add_joint add_rigid_group build_connect build_edit build_place build_upgrade cam_generate cam_machine_put cam_operation_add cam_operation_edit cam_setup_add cam_setup_edit cam_tool_put configure convert_derived_part copy_occurrence create_appearance create_component delete_drawing_view delete_feature delete_occurrence delete_parameter drag_occurrence drive_joint edit_analysis edit_appearance edit_comment edit_drawing edit_drawing_annotation edit_drawing_sheet edit_drawing_view edit_feature insert_component merge_undo move_drawing_sheet move_to_component paste_new redo remove_comment_attachment rename_body rename_component reopen_comment reorder_feature reparent_occurrence set_body_visible set_component_parameters set_feature_visible set_folder_visible set_isolation set_occurrence_flexible set_property set_units sheet_flange_profile sketch.add_constraint sketch.add_dimension sketch.add_line sketch.add_text sketch.arc sketch.break sketch.chamfer sketch.convert_projected sketch.create sketch.drag sketch.edit_offset sketch.edit_pattern sketch.edit_text sketch.explode_text sketch.extend sketch.fillet sketch.move sketch.offset sketch.project sketch.rectangular_pattern sketch.remove sketch.set_construction sketch.set_dimension sketch.set_driven sketch.trim sketch3d.add_point sketch3d.drag sketch3d.set_driven trace_image_reference undo Features Features: added (5) composite_curve curve_on_face offset_curve pocket_insert print_regions Features: removed (0) None.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.86.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.86.0/" aria-current="true">0.86.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-commands"><span>commands</span><small>436</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-features"><span>features</span><small>152</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-queries"><span>queries</span><small>252</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="changes" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.86.0/">0.86.0</a></nav>
+  <h1>Mitcad 0.86.0 changes</h1>
+  
+  
+  <div class="reference-markdown"><p>Native metadata changes: 0.83.0 → 0.86.0.</p>
+<p>Includes documentation changes; runtime compatibility is not verified.</p>
+<p><a href="/tool.cad.reference/mitcad/0.86.0/native-changes-from-0.83.0.json">Exact native JSON diff</a>
+</p>
+<h2 data-hextra-search-id="commands">Commands<span class="hx:absolute hx:-mt-20" id="commands"></span>
+    <a href="#commands" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="commands-added-24">Commands: added (24)<span class="hx:absolute hx:-mt-20" id="commands-added-24"></span>
+    <a href="#commands-added-24" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_shop_drawings.html">add_shop_drawings</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/capture_assembly_position.html">capture_assembly_position</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/clone_body.html">clone_body</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/delete_assembly_position.html">delete_assembly_position</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/delete_nest.html">delete_nest</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/discard_history.html">discard_history</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/duplicate_drawing_sheet.html">duplicate_drawing_sheet</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/freeze_datum.html">freeze_datum</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/nest_parts.html">nest_parts</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/paste_drawing_items.html">paste_drawing_items</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/pose_by_move.html">pose_by_move</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/pose_occurrence.html">pose_occurrence</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/reattach_feature.html">reattach_feature</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/recapture_assembly_position.html">recapture_assembly_position</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/release_pattern_copy.html">release_pattern_copy</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/rename_assembly_position.html">rename_assembly_position</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/renumber_drawing_sheets.html">renumber_drawing_sheets</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/reset_assembly_pose.html">reset_assembly_pose</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_assembly_pose.html">set_assembly_pose</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_projection_position.html">set_projection_position</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/show_assembly_position.html">show_assembly_position</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.convert_to_curve.html">sketch.convert_to_curve</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.printable_circle.html">sketch.printable_circle</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.set_projection_link.html">sketch.set_projection_link</a>
+</li>
+</ul>
+<h3 data-hextra-search-id="commands-removed-0">Commands: removed (0)<span class="hx:absolute hx:-mt-20" id="commands-removed-0"></span>
+    <a href="#commands-removed-0" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>None.</p>
+<h3 data-hextra-search-id="commands-changed-94">Commands: changed (94)<span class="hx:absolute hx:-mt-20" id="commands-changed-94"></span>
+    <a href="#commands-changed-94" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/acknowledge_warnings.html">acknowledge_warnings</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_analysis.html">add_analysis</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_as_built_joint.html">add_as_built_joint</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_casework.html">add_casework</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_comment.html">add_comment</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_drawing.html">add_drawing</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_drawing_annotation.html">add_drawing_annotation</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_drawing_sheet.html">add_drawing_sheet</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_drawing_view.html">add_drawing_view</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_feature.html">add_feature</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_glue_flap.html">add_glue_flap</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_joint.html">add_joint</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/add_rigid_group.html">add_rigid_group</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/build_connect.html">build_connect</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/build_edit.html">build_edit</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/build_place.html">build_place</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/build_upgrade.html">build_upgrade</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/cam_generate.html">cam_generate</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/cam_machine_put.html">cam_machine_put</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/cam_operation_add.html">cam_operation_add</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/cam_operation_edit.html">cam_operation_edit</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/cam_setup_add.html">cam_setup_add</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/cam_setup_edit.html">cam_setup_edit</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/cam_tool_put.html">cam_tool_put</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/configure.html">configure</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/convert_derived_part.html">convert_derived_part</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/copy_occurrence.html">copy_occurrence</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/create_appearance.html">create_appearance</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/create_component.html">create_component</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/delete_drawing_view.html">delete_drawing_view</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/delete_feature.html">delete_feature</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/delete_occurrence.html">delete_occurrence</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/delete_parameter.html">delete_parameter</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/drag_occurrence.html">drag_occurrence</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/drive_joint.html">drive_joint</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/edit_analysis.html">edit_analysis</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/edit_appearance.html">edit_appearance</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/edit_comment.html">edit_comment</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/edit_drawing.html">edit_drawing</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/edit_drawing_annotation.html">edit_drawing_annotation</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/edit_drawing_sheet.html">edit_drawing_sheet</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/edit_drawing_view.html">edit_drawing_view</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/edit_feature.html">edit_feature</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/insert_component.html">insert_component</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/merge_undo.html">merge_undo</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/move_drawing_sheet.html">move_drawing_sheet</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/move_to_component.html">move_to_component</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/paste_new.html">paste_new</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/redo.html">redo</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/remove_comment_attachment.html">remove_comment_attachment</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/rename_body.html">rename_body</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/rename_component.html">rename_component</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/reopen_comment.html">reopen_comment</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/reorder_feature.html">reorder_feature</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/reparent_occurrence.html">reparent_occurrence</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_body_visible.html">set_body_visible</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_component_parameters.html">set_component_parameters</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_feature_visible.html">set_feature_visible</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_folder_visible.html">set_folder_visible</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_isolation.html">set_isolation</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_occurrence_flexible.html">set_occurrence_flexible</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_property.html">set_property</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/set_units.html">set_units</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sheet_flange_profile.html">sheet_flange_profile</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.add_constraint.html">sketch.add_constraint</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.add_dimension.html">sketch.add_dimension</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.add_line.html">sketch.add_line</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.add_text.html">sketch.add_text</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.arc.html">sketch.arc</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.break.html">sketch.break</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.chamfer.html">sketch.chamfer</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.convert_projected.html">sketch.convert_projected</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.create.html">sketch.create</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.drag.html">sketch.drag</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.edit_offset.html">sketch.edit_offset</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.edit_pattern.html">sketch.edit_pattern</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.edit_text.html">sketch.edit_text</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.explode_text.html">sketch.explode_text</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.extend.html">sketch.extend</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.fillet.html">sketch.fillet</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.move.html">sketch.move</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.offset.html">sketch.offset</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.project.html">sketch.project</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.rectangular_pattern.html">sketch.rectangular_pattern</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.remove.html">sketch.remove</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.set_construction.html">sketch.set_construction</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.set_dimension.html">sketch.set_dimension</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.set_driven.html">sketch.set_driven</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch.trim.html">sketch.trim</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch3d.add_point.html">sketch3d.add_point</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch3d.drag.html">sketch3d.drag</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/sketch3d.set_driven.html">sketch3d.set_driven</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/trace_image_reference.html">trace_image_reference</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/commands/undo.html">undo</a>
+</li>
+</ul>
+<h2 data-hextra-search-id="features">Features<span class="hx:absolute hx:-mt-20" id="features"></span>
+    <a href="#features" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="features-added-5">Features: added (5)<span class="hx:absolute hx:-mt-20" id="features-added-5"></span>
+    <a href="#features-added-5" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/composite_curve.html">composite_curve</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/curve_on_face.html">curve_on_face</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/offset_curve.html">offset_curve</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/pocket_insert.html">pocket_insert</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/print_regions.html">print_regions</a>
+</li>
+</ul>
+<h3 data-hextra-search-id="features-removed-0">Features: removed (0)<span class="hx:absolute hx:-mt-20" id="features-removed-0"></span>
+    <a href="#features-removed-0" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>None.</p>
+<h3 data-hextra-search-id="features-changed-40">Features: changed (40)<span class="hx:absolute hx:-mt-20" id="features-changed-40"></span>
+    <a href="#features-changed-40" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/as_built_joint.html">as_built_joint</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/blend_curve.html">blend_curve</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/chamfer.html">chamfer</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/circular_pattern.html">circular_pattern</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/constraint_set.html">constraint_set</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/construction_axis.html">construction_axis</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/construction_plane.html">construction_plane</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/construction_point.html">construction_point</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/delete_face.html">delete_face</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/draft.html">draft</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/emboss.html">emboss</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/extend_surface.html">extend_surface</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/extrude.html">extrude</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/fillet.html">fillet</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/hole.html">hole</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/joint.html">joint</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/joint_origin.html">joint_origin</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/loft.html">loft</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/mesh_convert.html">mesh_convert</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/offset_face.html">offset_face</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/patch.html">patch</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/path_pattern.html">path_pattern</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/pipe.html">pipe</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/placeholder.html">placeholder</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/rectangular_pattern.html">rectangular_pattern</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/replace_face.html">replace_face</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/rigid_group.html">rigid_group</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/sheet_bend.html">sheet_bend</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/sheet_convert.html">sheet_convert</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/sheet_corner_chamfer.html">sheet_corner_chamfer</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/sheet_corner_round.html">sheet_corner_round</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/sheet_fold.html">sheet_fold</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/shell.html">shell</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/sketch.html">sketch</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/split_body.html">split_body</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/split_face.html">split_face</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/split_for_bed.html">split_for_bed</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/stitch.html">stitch</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/thicken.html">thicken</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/features/thread.html">thread</a>
+</li>
+</ul>
+<h2 data-hextra-search-id="queries">Queries<span class="hx:absolute hx:-mt-20" id="queries"></span>
+    <a href="#queries" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="queries-added-13">Queries: added (13)<span class="hx:absolute hx:-mt-20" id="queries-added-13"></span>
+    <a href="#queries-added-13" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/assembly_positions.html">assembly_positions</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/body_timeline.html">body_timeline</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_cutting_calculate.html">cam_cutting_calculate</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_holder_from_body.html">cam_holder_from_body</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_holders.html">cam_holders</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_nests.html">cam_nests</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_playback.html">cam_playback</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_timeline.html">cam_timeline</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_tool_bodies.html">cam_tool_bodies</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/copy_drawing_items.html">copy_drawing_items</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/discard_history.html">discard_history</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/reattach_proposal.html">reattach_proposal</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/symmetry_check.html">symmetry_check</a>
+</li>
+</ul>
+<h3 data-hextra-search-id="queries-removed-0">Queries: removed (0)<span class="hx:absolute hx:-mt-20" id="queries-removed-0"></span>
+    <a href="#queries-removed-0" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>None.</p>
+<h3 data-hextra-search-id="queries-changed-68">Queries: changed (68)<span class="hx:absolute hx:-mt-20" id="queries-changed-68"></span>
+    <a href="#queries-changed-68" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/analyses.html">analyses</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/annotations.html">annotations</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/appearances.html">appearances</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/autoselect_profiles.html">autoselect_profiles</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/board_options.html">board_options</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/bodies.html">bodies</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/build_cut_list.html">build_cut_list</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/build_junctions.html">build_junctions</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/build_parts.html">build_parts</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/build_preview.html">build_preview</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_my_post_template.html">cam_my_post_template</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_operation_auto.html">cam_operation_auto</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_operations.html">cam_operations</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_post.html">cam_post</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_setups.html">cam_setups</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_simulate.html">cam_simulate</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_thread_standard.html">cam_thread_standard</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_tool_shape.html">cam_tool_shape</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_toolpaths.html">cam_toolpaths</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/comments.html">comments</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/components.html">components</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/configure.html">configure</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/curvature_comb.html">curvature_comb</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/datum.html">datum</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/dependents.html">dependents</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/document.html">document</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/drawing.html">drawing</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/drawing_pick.html">drawing_pick</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/drawing_snap.html">drawing_snap</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/drawings.html">drawings</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/edges.html">edges</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/faces.html">faces</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/feature.html">feature</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/feature_curves.html">feature_curves</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/form.html">form</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/geometric_characteristics.html">geometric_characteristics</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/hole_sizes.html">hole_sizes</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/image_reference_trace.html">image_reference_trace</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/instances.html">instances</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/joint_drag.html">joint_drag</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/joint_holder.html">joint_holder</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/joints.html">joints</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/library_parts.html">library_parts</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/measure.html">measure</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/mount_frames.html">mount_frames</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/mount_preview.html">mount_preview</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/move_to_component.html">move_to_component</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/next_datum_letter.html">next_datum_letter</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/parameters.html">parameters</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/parts_list.html">parts_list</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/place_frame.html">place_frame</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/policy.html">policy</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/printed_fit_parameters.html">printed_fit_parameters</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/profile.html">profile</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/profiles.html">profiles</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/properties.html">properties</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/reparent_occurrence.html">reparent_occurrence</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/save_component_as_design.html">save_component_as_design</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/section.html">section</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/sheet_bodies.html">sheet_bodies</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/sheet_reference.html">sheet_reference</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/sheet_seam.html">sheet_seam</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/sketch.html">sketch</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/sketch_fragment.html">sketch_fragment</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/sketch_loop.html">sketch_loop</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/thread_sizes.html">thread_sizes</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/threads.html">threads</a>
+</li>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/queries/timeline.html">timeline</a>
+</li>
+</ul>
+<h2 data-hextra-search-id="tools">Tools<span class="hx:absolute hx:-mt-20" id="tools"></span>
+    <a href="#tools" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="tools-added-0">Tools: added (0)<span class="hx:absolute hx:-mt-20" id="tools-added-0"></span>
+    <a href="#tools-added-0" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>None.</p>
+<h3 data-hextra-search-id="tools-removed-0">Tools: removed (0)<span class="hx:absolute hx:-mt-20" id="tools-removed-0"></span>
+    <a href="#tools-removed-0" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>None.</p>
+<h3 data-hextra-search-id="tools-changed-1">Tools: changed (1)<span class="hx:absolute hx:-mt-20" id="tools-changed-1"></span>
+    <a href="#tools-changed-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><a href="/tool.cad.reference/mitcad/0.86.0/tools/model_export.html">model_export</a>
+</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>
