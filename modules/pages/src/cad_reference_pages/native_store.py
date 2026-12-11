@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from .assemble import source_sha
+from .projection import source_sha
 from .payload import measure_payload
 from .theme import read_format
 

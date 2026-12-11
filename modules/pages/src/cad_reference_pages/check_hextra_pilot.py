@@ -80,6 +80,9 @@ def verify(site, out):
                             assert sum(url.endswith(".txt") for url in pack_requests) == 1
                             pack_bytes = sum((site / "_packs" / url.rsplit("/", 1)[-1]).stat().st_size
                                              for url in pack_requests)
+                        manifest_requests = [url for url in requests if url.startswith(scope + "_native-manifests/")]
+                        manifest_bytes = sum((site / lane / url.removeprefix(scope)).stat().st_size
+                                             for url in manifest_requests)
                         assert page.locator(".reference-body h1").inner_text() == "solid.box"
                         assert page.locator("#input .field-table").count() > 0
                         assert page.locator("#history").count() == 1
@@ -129,7 +132,8 @@ def verify(site, out):
                         assert not errors, errors
                         page.screenshot(path=str(out / f"hextra-{label}-{width}-mitcad.png"))
                         results.append({"lane": label, "width": width, "pages": 2,
-                                        "first_command_pack_bytes": pack_bytes})
+                                        "first_command_pack_bytes": pack_bytes,
+                                        "first_command_native_manifest_bytes": manifest_bytes})
                         page.close()
                 # A shell URL cannot select arbitrary objects from the shared store.
                 page = browser.new_page()

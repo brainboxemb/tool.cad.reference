@@ -8,14 +8,9 @@ import tempfile
 
 from .payload import report_payload, require_capacity
 from .theme import theme_scope, read_format
+from .projection import source_sha
+from .hextra_pilot import build_hextra_pilot
 from cad_reference_publication.publish import git, remote_sha, fetch_parent, output_tree, publish_tree
-
-
-def source_sha(scope):
-    sha = (scope / "SOURCE_COMMIT.txt").read_text(encoding="utf-8").strip()
-    if len(sha) != 40 or any(c not in "0123456789abcdef" for c in sha):
-        raise ValueError(f"Invalid source commit in {scope}")
-    return sha
 
 
 def extract_template(repo, scope, dest):
@@ -54,10 +49,12 @@ def assemble_shared_candidate(repo, build, out, *, base_url, parser, license_fil
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
         raise ValueError("Invalid GitHub repository name")
     source = git(build, "rev-parse", "HEAD")
+    if not re.fullmatch(r"[a-f0-9]{40}", source):
+        raise ValueError("Invalid build commit")
     if remote_sha(repo, "build") != source:
         raise RuntimeError("Build advanced; refusing stale Pages candidate")
-    # Local import: the candidate renderer also uses source_sha from this module.
-    from .hextra_pilot import build_hextra_pilot
+    if git(build, "status", "--porcelain", "--untracked-files=all"):
+        raise RuntimeError("Build checkout is dirty; refusing an unpinned Pages candidate")
     with tempfile.TemporaryDirectory(prefix="reference-templates-") as temp:
         root = Path(temp)
         main = extract_template(repo, build / "main", root / "main")

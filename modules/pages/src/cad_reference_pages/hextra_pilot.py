@@ -9,9 +9,8 @@ import subprocess
 import tempfile
 from urllib.parse import urlsplit
 
-from .assemble import source_sha
 from .payload import report_payload
-from .pilot import conventional_url, prepare_static, store_bytes
+from .projection import source_sha, conventional_url, prepare_static, store_bytes
 from .native_blocks import compact_document
 from .document_packs import pack_documents
 from .native_store import BACKENDS, build_native_store, native_routes, verify_native_store

@@ -75,10 +75,10 @@ class PagesTests(unittest.TestCase):
             commit = "a" * 40
             options = {"base_url": "https://example.invalid/ref/", "parser": root / "parser.mjs",
                        "license_file": root / "LICENSE", "repository": "example/reference"}
-            with patch("cad_reference_pages.assemble.git", return_value=commit), \
+            with patch("cad_reference_pages.assemble.git", side_effect=[commit, ""]), \
                  patch("cad_reference_pages.assemble.remote_sha", return_value=commit), \
                  patch("cad_reference_pages.assemble.extract_template", side_effect=[main, dev]), \
-                 patch("cad_reference_pages.hextra_pilot.build_hextra_pilot") as renderer:
+                 patch("cad_reference_pages.assemble.build_hextra_pilot") as renderer:
                 with self.assertRaisesRegex(RuntimeError, "compatible source-pinned dev"):
                     assemble_shared_candidate(root, build, out, **options)
                 renderer.assert_not_called()
@@ -87,10 +87,10 @@ class PagesTests(unittest.TestCase):
             def render(build, out, **kwargs):
                 out.mkdir()
                 (out / "index.html").write_text("candidate")
-            with patch("cad_reference_pages.assemble.git", return_value=commit), \
+            with patch("cad_reference_pages.assemble.git", side_effect=[commit, ""]), \
                  patch("cad_reference_pages.assemble.remote_sha", return_value=commit), \
                  patch("cad_reference_pages.assemble.extract_template", side_effect=[main, dev]), \
-                 patch("cad_reference_pages.hextra_pilot.build_hextra_pilot", side_effect=render) as renderer:
+                 patch("cad_reference_pages.assemble.build_hextra_pilot", side_effect=render) as renderer:
                 self.assertEqual(assemble_shared_candidate(root, build, out, **options), commit)
                 self.assertEqual(renderer.call_args.kwargs["fallback_base"],
                                  "https://github.com/example/reference/blob/" + commit)
@@ -99,3 +99,15 @@ class PagesTests(unittest.TestCase):
                 self.assertEqual(renderer.call_args.kwargs["template"], main)
                 self.assertEqual(renderer.call_args.kwargs["dev_template"], dev)
             self.assertEqual((out / "BUILD_COMMIT.txt").read_text(), commit + "\n")
+
+    def test_shared_candidate_rejects_dirty_checkout(self):
+        root = Path("unused")
+        commit = "a" * 40
+        with patch("cad_reference_pages.assemble.git", side_effect=[commit, " M main/index.json"]), \
+             patch("cad_reference_pages.assemble.remote_sha", return_value=commit), \
+             patch("cad_reference_pages.assemble.extract_template") as extract:
+            with self.assertRaisesRegex(RuntimeError, "Build checkout is dirty"):
+                assemble_shared_candidate(root, root / "build", root / "out",
+                                          base_url="https://example.invalid/ref/", parser=root / "parser",
+                                          license_file=root / "LICENSE", repository="example/reference")
+            extract.assert_not_called()
