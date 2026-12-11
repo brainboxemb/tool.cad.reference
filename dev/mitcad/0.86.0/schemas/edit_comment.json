@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Edits a comment or, with reply, one of its replies: its text, images removed and images attached after the ones it keeps, all checked first and one undo step; give at least one of text, attachments and remove_attachments. The author, the time, the target, the status and the resolution stay; kept images keep their ids. Result: changed (false when nothing changes), and attachments (the new images' ids) when it attached any. Its reference: model_reference {\"command\": \"edit_comment\"}.",
+  "examples": [
+    {
+      "cmd": "edit_comment",
+      "id": "C1",
+      "text": "Make this wall 4 mm"
+    },
+    {
+      "cmd": "edit_comment",
+      "id": "C1",
+      "remove_attachments": [
+        "A3"
+      ],
+      "reply": 2
+    }
+  ],
+  "properties": {
+    "attachments": {
+      "description": "Images to attach: a picture of the place or of the result; comment_attachment gives one back",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "description": "The PNG or JPEG file's bytes in base64, at most 4 MB of file",
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "description": "The file's name, shown with the image (capture.png)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "cmd": {
+      "const": "edit_comment"
+    },
+    "id": {
+      "description": "The comment (C3)",
+      "minLength": 1,
+      "type": "string"
+    },
+    "remove_attachments": {
+      "description": "Images of this comment or reply to remove (A2), as the comments query lists them; replace an image by removing it and attaching another",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reply": {
+      "description": "The reply to edit, from 1 as the comments query lists them; left out: the comment itself",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "text": {
+      "description": "Its new text; left out: the text stays",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "id"
+  ],
+  "title": "edit_comment",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

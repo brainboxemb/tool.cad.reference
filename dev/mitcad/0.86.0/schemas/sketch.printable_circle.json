@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Printable Circle: the profile of a hole printed lying down, a circle with a pointed cap. One major circular arc around center and two straight flanks, each Tangent to the arc where they meet, joined at the cap's tip; a construction axis from the centre to the tip is Vertical, so the tip points along the sketch's +Y (orient the sketch so +Y is up from the print bed). The arc's Diameter and the Cap Angle (the angle between the flanks at the tip) are driving dimensions. Refused in words, nothing added, for a diameter of 0 or less and a cap angle of 0 or less, or of 180 degrees or more. Result: made (the arc, then the flank on the right and the one on the left), dimensions (the diameter's, then the cap angle's). Its reference: model_reference {\"command\": \"sketch.printable_circle\"}.",
+  "examples": [
+    {
+      "cap_angle": "120 deg",
+      "center": [
+        0,
+        0
+      ],
+      "cmd": "sketch.printable_circle",
+      "diameter": 12,
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "cap_angle": {
+      "description": "The angle between the flanks at the tip: a number in radians or a text with a unit (\"120 deg\"), a parameter's name or an expression; 90 degrees by default: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "center": {
+      "description": "Its centre: an existing point \"p<n>\", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "cmd": {
+      "const": "sketch.printable_circle"
+    },
+    "construction": {
+      "default": false,
+      "description": "The outline as construction geometry (the axis is construction either way)",
+      "type": "boolean"
+    },
+    "diameter": {
+      "description": "The circle's diameter, mm: a number, a parameter's name or an expression: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "center",
+    "diameter"
+  ],
+  "title": "sketch.printable_circle",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

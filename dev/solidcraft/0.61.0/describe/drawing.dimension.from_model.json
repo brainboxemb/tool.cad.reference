@@ -1,0 +1,240 @@
+[
+  {
+    "id": "drawing.dimension.from_model",
+    "input": {
+      "$defs": {
+        "DrawingViewId": {
+          "description": "A view's id: 13 characters of lowercase Crockford base32.",
+          "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Bring the model's own dimensions into a view.",
+      "properties": {
+        "body": {
+          "description": "Only dimensions of this body, by name.",
+          "type": "string"
+        },
+        "feature": {
+          "description": "Only this feature's own dimensions and its sketch's, by id or name.",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "Only this sketch's dimensions, by id or name.",
+          "type": "string"
+        },
+        "view": {
+          "$ref": "#/$defs/DrawingViewId"
+        }
+      },
+      "required": [
+        "view"
+      ],
+      "title": "FromModelParams",
+      "type": "object"
+    },
+    "label": "Model Dimensions",
+    "output": {
+      "$defs": {
+        "Added": {
+          "description": "A model dimension brought in.",
+          "properties": {
+            "dimension": {
+              "description": "The new dimension, by id.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "from": {
+              "$ref": "#/$defs/ModelSource"
+            }
+          },
+          "required": [
+            "dimension",
+            "from"
+          ],
+          "type": "object"
+        },
+        "ModelSource": {
+          "description": "A model dimension: a sketch and its constraint's id, or a feature and its parameter's label.",
+          "properties": {
+            "constraint": {
+              "description": "The constraint's id, for a sketch's dimension.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "feature": {
+              "description": "The feature's id, for a feature's parameter.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kind": {
+              "$ref": "#/$defs/SourceKind"
+            },
+            "param": {
+              "description": "The parameter's label, for a feature's parameter.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sketch": {
+              "description": "The sketch's feature id, for a sketch's dimension.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "SkipReason": {
+          "description": "Why a model dimension wasn't brought in. A closed list, so a script can act on it.",
+          "oneOf": [
+            {
+              "const": "already_shown",
+              "description": "A dimension of the drawing already shows it.",
+              "type": "string"
+            },
+            {
+              "const": "not_supported",
+              "description": "A kind this command doesn't bring in yet.",
+              "type": "string"
+            },
+            {
+              "const": "driven",
+              "description": "A driven (reference) sketch dimension.",
+              "type": "string"
+            },
+            {
+              "const": "not_face_on",
+              "description": "The view doesn't look along the sketch's normal.",
+              "type": "string"
+            },
+            {
+              "const": "not_found",
+              "description": "What it measures isn't found as one edge, corner or face.",
+              "type": "string"
+            },
+            {
+              "const": "not_drawn",
+              "description": "The view doesn't draw its body.",
+              "type": "string"
+            },
+            {
+              "const": "unmeasurable",
+              "description": "The view can't measure it so.",
+              "type": "string"
+            },
+            {
+              "const": "value_differs",
+              "description": "What it found reads another value.",
+              "type": "string"
+            },
+            {
+              "const": "in_component",
+              "description": "A sketch in a component placed through an occurrence.",
+              "type": "string"
+            }
+          ]
+        },
+        "Skipped": {
+          "description": "A model dimension left out, and why.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "from": {
+              "$ref": "#/$defs/ModelSource"
+            },
+            "reason": {
+              "$ref": "#/$defs/SkipReason"
+            },
+            "shown_as": {
+              "description": "The dimension that already shows it, by id.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "why": {
+              "description": "Why, in words.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "reason",
+            "why"
+          ],
+          "type": "object"
+        },
+        "SourceKind": {
+          "description": "What defines a model dimension. A closed list.",
+          "enum": [
+            "sketch",
+            "feature"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `drawing.dimension.from_model` returns, each list in timeline order, then in the sketch's\nown order of dimensions.",
+      "properties": {
+        "added": {
+          "items": {
+            "$ref": "#/$defs/Added"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "skipped": {
+          "items": {
+            "$ref": "#/$defs/Skipped"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "added",
+        "skipped"
+      ],
+      "title": "FromModelResult",
+      "type": "object"
+    },
+    "params": "view: a saved view's id; sketch?: a sketch's id or name (only its dimensions); feature?: a feature's id or name (only its own dimensions and its sketch's); body?: a body's name (only dimensions of features that made a face of it); the filters narrow together \u2192 {added: [{dimension, from}], skipped: [{from, reason, why, shown_as?}]}, in timeline order, then the sketch's own order: the model's own dimensions brought into the view as dimensions of the drawing, each placed where drawing.dimension.add places one (they can overlap: nothing is laid out). from is {kind: sketch, sketch, constraint} or {kind: feature, feature, param}. A sketch's Length, Distance, DistanceX, DistanceY, Radius, Diameter and Angle come in on a view that sees the sketch face on, found at the sketch's points on the model; an extrude's Distance comes in as the distance between its two caps, a box's Length, Width and Height as the distance between its two faces along x, y or z, a fillet's Radius and a hole's Diameter as the radial dimension of a circular edge of that size on a face it made (a hole's on a view that sees that edge edge-on as the diameter between its wall's silhouettes), a cylinder's Height as the distance between its caps and its Radius as a cap edge's radius, or on a side view as its diameter between its silhouettes. Each is kept only when it reads the model dimension's value. reason is one of a closed list: already_shown (a dimension of the drawing shows it: shown_as), not_supported, driven (a driven sketch dimension), not_face_on, not_found (no edge, corner or face, or several, at its points), not_drawn (the view doesn't draw its body), unmeasurable, value_differs (what was found reads another value), in_component (a sketch or feature of a placed component, not supported yet). Each model dimension shows once on the drawing: deleting its dimension frees it. One undo step; none when nothing is added.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

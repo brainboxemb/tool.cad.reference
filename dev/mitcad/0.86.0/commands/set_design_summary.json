@@ -1,0 +1,59 @@
+[
+  {
+    "brief": false,
+    "command": "set_design_summary",
+    "path": "Design properties",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets the design's summary; a field left out keeps its value, an empty text removes it. Result: changed, summary. Its reference: model_reference {\"command\": \"set_design_summary\"}.",
+      "examples": [
+        {
+          "cmd": "set_design_summary",
+          "keywords": "steel, wall",
+          "title": "Bracket"
+        }
+      ],
+      "properties": {
+        "author": {
+          "description": "Its author",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "set_design_summary"
+        },
+        "comments": {
+          "description": "Its comments",
+          "type": "string"
+        },
+        "keywords": {
+          "description": "Its keywords",
+          "type": "string"
+        },
+        "subject": {
+          "description": "Its subject",
+          "type": "string"
+        },
+        "title": {
+          "description": "Its title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "set_design_summary",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Design properties",
+    "sections": [],
+    "text": "Design properties\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_design_summary` | `title`, `subject`, `author`, `keywords`, `comments` (each optional: a field left out keeps its value; an empty or blank text removes the property) | `changed` (how many changed), `summary` as below. One undo step, `Design Properties`; none when nothing changes. A user's text over an imported one keeps the import's value beside it (`edited` in `property_sets`) |",
+    "truncated": false
+  }
+]

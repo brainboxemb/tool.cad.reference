@@ -1,0 +1,48 @@
+[
+  {
+    "brief": false,
+    "command": "set_occurrence_flexible",
+    "path": "Components and occurrences > Component commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes an occurrence flexible (its component's joints move in its parent for it alone) or rigid. Result: flexible. Its reference: model_reference {\"command\": \"set_occurrence_flexible\"}.",
+      "examples": [
+        {
+          "cmd": "set_occurrence_flexible",
+          "occurrence": "Hinge:1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_occurrence_flexible"
+        },
+        "flexible": {
+          "default": true,
+          "description": "true flexible, false rigid",
+          "type": "boolean"
+        },
+        "occurrence": {
+          "description": "The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence"
+      ],
+      "title": "set_occurrence_flexible",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Component commands and queries",
+    "sections": [],
+    "text": "Components and occurrences > Component commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_occurrence_flexible` | `occurrence`, `flexible` (default true) | `flexible`; its component's joints move in its parent for it alone, and its free parts are placed there by the parent's joints alone ([Flexible subassemblies](#flexible-subassemblies-mitcad1793)) |\n\nJoints > Flexible subassemblies\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_occurrence_flexible` | `occurrence` (uid, name or path), `flexible` (default true) | `flexible`; one undo step `Make Hinge:1 Flexible` (`… Rigid`), none when nothing changes |\n\n### Joints > Flexible subassemblies\n\n```json\n{\"cmd\": \"set_occurrence_flexible\", \"occurrence\": \"Hinge:1\"}\n{\"cmd\": \"drive_joint\", \"joint\": \"Joint1\", \"occurrence\": \"Hinge:1\", \"values\": {\"rz\": \"90 deg\"}}\n{\"cmd\": \"drag_occurrence\", \"occurrence\": \"Hinge:1/Arm:1\", \"point\": [50, 0, 0], \"target\": [0, 50, 0]}\n```\n\n## A whole design linked with its components\n\n`insert_component` linked (the default) of a whole design that has\ncomponents (no `parts`, not a library part; with `parameters` or\n`config` too, see Options below) keeps the design's structure, read only, so that its occurrence can be made\nFlexible ([Flexible subassemblies](#flexible-subassemblies-mitcad1793))\nand moves as a flexible copy does:\n\n- **Flexible.** The linked component has components in it, so its\n  occurrence can be made flexible (`set_occurrence_flexible`): the\n  design's joints then move in the parent for it alone (`drive_joint` with\n  `occurrence`, drags, Animate), and the parent's joints may join the\n  design's parts (`\"occurrence\": \"O1/O3\"`).\n\n## Joints inside a library design\n\nA library design whose parts are components joined by joints (a box\nwhose lid turns on a revolute hinge with limits, a folding stand, a\nclamp) keeps its components and joints when it is inserted, so that its\nhinge opens and closes in the design with Drive Joint and Animate Joint\nand its limits hold. It is the mechanism of [A whole design linked with\nits components](#a-whole-design-linked-with-its-components-mitcad2209),\nextended to library parts:\n\n- **Read only, flexible.** Nothing of it is edited here (`drive_joint`\n  of its joints without `occurrence` is refused: `Hinge box is linked\n  from boxes/hinge-box.mitcad; it changes only with that file`). Its\n  occurrence made Flexible (`set_occurrence_flexible`) drives the joints\n  for it alone: `drive_joint` with `occurrence`, drags, Animate Joint.\n\n## A new linked subassembly starts Flexible\n\n`insert_component` with `link` (its default) of a design with\ncomponents, with or without `config` and `parameters`, and another\nplacement of a linked component the design already has in the same\noptions (`reused`), make the new occurrence Flexible\n([Flexible subassemblies](#flexible-subassemblies-mitcad1793)) when the\nmechanism it keeps can move: a joint or as-built joint of the linked\ncomponent, or of a placement nested in it that the design makes\nflexible, that is not suppressed (a row's suppression leaves it out of\nthe link), has a free motion that is not driven and whose limits leave it\ntravel, and does not join two parts the design holds fixed (grounded,\nthe component's own bodies, or tied to those or to each other by a\nrigid group). Otherwise, and for a copy, a flat link (chosen parts, a\ndesign without components) and a library part, the occurrence is rigid\nas before. The default is part of the insert's undo step (`Insert\n<file>`), so one undo takes the occurrence and its state away; nested\nplacements keep the states the design gives them. Nothing sets it later:\nexisting occurrences, opening a design, `update_link`, `replace_component`\n(whose inserted occurrence goes) and copies keep their own state, and\n`set_occurrence_flexible` with `false` keeps a new placement rigid\nthrough saving, reopening and updating the link. The answer of\n`insert_component` is unchanged; the `components` query's `flexible` of\nthe occurrence and the `joints` query's `flexible` entry show it.\n",
+    "truncated": false
+  }
+]

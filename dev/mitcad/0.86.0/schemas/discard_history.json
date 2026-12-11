@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Discard History: the bodies a component's timeline leaves become bodies of one new base feature and the sketches, construction geometry and modelling features that made them are removed; what refers to the bodies follows them. Linked and library components are refused; BUILD parts and sheet metal bodies keep their features. With flatten, the bodies of the visible occurrences inside become the component's own and those occurrences go. One undo step; the discard_history query tells what it would do first. Result: the plan carried out (counts, lost, left_alone). Its reference: model_reference {\"command\": \"discard_history\"}.",
+  "examples": [
+    {
+      "cmd": "discard_history",
+      "component": "Part"
+    },
+    {
+      "cmd": "discard_history",
+      "flatten": true,
+      "one_body_per_component": true
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "discard_history"
+    },
+    "component": {
+      "description": "The component by uid (C3) or name; empty or left out: the design's root",
+      "type": "string"
+    },
+    "flatten": {
+      "default": false,
+      "description": "Also take in the bodies of every visible occurrence inside, placed as they are now",
+      "type": "boolean"
+    },
+    "one_body_per_component": {
+      "default": false,
+      "description": "With flatten: each placed component's bodies as one body",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "discard_history",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

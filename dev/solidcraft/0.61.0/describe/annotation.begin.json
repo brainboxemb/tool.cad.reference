@@ -1,0 +1,66 @@
+[
+  {
+    "id": "annotation.begin",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What `annotation.begin` takes.",
+      "properties": {
+        "plane": {
+          "default": null,
+          "description": "The annotation plane the tools put annotations on (none: the first tool picks one).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "title": "BeginParams",
+      "type": "object"
+    },
+    "label": "Annotate",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `annotation.begin`, `annotation.finish` and `annotation.cancel` return.",
+      "properties": {
+        "annotating": {
+          "description": "Whether Annotate mode is open now.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "plane": {
+          "description": "Its active annotation plane.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "steps": {
+          "description": "The changes made in the mode that Finish kept as one step, or Cancel took back.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "annotating",
+        "plane",
+        "steps"
+      ],
+      "title": "ModeResult",
+      "type": "object"
+    },
+    "params": "plane?: an annotation plane's id \u2192 enters Annotate mode on that plane (none: the first tool picks one), or, already in it, makes that plane the active one. An open sketch is finished first. Nothing in the design changes; Finish keeps what the mode did as one undo step.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

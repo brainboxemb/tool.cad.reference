@@ -1,0 +1,141 @@
+[
+  {
+    "id": "annotation.frame.inspect",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "One frame by id.",
+      "properties": {
+        "frame": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "frame"
+      ],
+      "title": "FrameParams",
+      "type": "object"
+    },
+    "label": "Inspect Model Feature Control Frame",
+    "output": {
+      "$defs": {
+        "ReferenceResult": {
+          "description": "One face or edge an annotation references.",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kind": {
+              "description": "`face` or `edge`.",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "path": {
+              "items": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "body",
+            "name"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "A frame or a datum, as add, inspect and the list give it.",
+      "properties": {
+        "attention": {
+          "description": "Why it needs attention: a lost reference, a datum letter no datum has, a grammar the standard\nor pick refuses, a repeated letter.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "component": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "frames": {
+          "description": "A datum's: the frames that name its letters.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Its id; a dimension's constraint id."
+        },
+        "kind": {
+          "description": "`frame`, `datum` or `dimension`.",
+          "type": "string"
+        },
+        "plane": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "record": {
+          "description": "The record as saved."
+        },
+        "references": {
+          "description": "The persistent names of the faces and edges it references, as `model.faces` gives them.",
+          "items": {
+            "$ref": "#/$defs/ReferenceResult"
+          },
+          "type": "array"
+        },
+        "status": {
+          "description": "`ok`, `ambiguous`, `suppressed`, `failed` or `lost`: lost annotations are kept.",
+          "type": "string"
+        },
+        "text": {
+          "description": "A frame's text (`\u2316 \u23000.1 \u24c2 | A | B | C`), a datum's letters, a dimension's tolerance.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "plane",
+        "component",
+        "record",
+        "references",
+        "status"
+      ],
+      "title": "ItemResult",
+      "type": "object"
+    },
+    "params": "frame: id \u2192 the saved record, its text, the faces and edges it references by persistent name, its status (a lost reference reads lost and is kept) and why it needs attention. Read-only.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

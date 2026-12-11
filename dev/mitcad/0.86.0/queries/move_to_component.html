@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>move_to_component – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Moving features into components
+Native reference text Moving features into components
+Query Fields Result move_to_component as the command, without the top-level name and names component, name, everything, bodies (the component’s at the marker: uid, name), hybrid_assembly, groups (bodies with names, features with uid, name, type), conflicts (feature, name, groups (indices), staying bodies, message), together (the expanded groups, or null), problems, destinations, keep_together (the requested boolean) Selection sets A moved item takes its members along (mitcad#2219), in the undo step that moves it: the features (and the bodies they made) that move_to_component (into new components or a destination) or move_history_into_component puts into another component are placed by the occurrence path that leads there now, and so are the bodies a transfer_bodies moves (seen at its source’s path: at its destination’s); an occurrence reparented (reparent_occurrence) takes the paths through it along (the occurrence’s own member and what it places); Save Component as Design with Replace renames the members&#39; references as it renames the comments’. A member that becomes one the set has already is kept once. Undo puts them back with the move. Deleting or rolling back a body transfer later does not take its bodies’ members back to the source. Decals Its face is a face reference ({&#34;body&#34;, &#34;face&#34;}, see References to geometry ) with an optional occurrence (the body’s UID path from the design root). Planar, cylindrical and conical faces take a decal. The face is found again by its topological name at the timeline marker each time the decal is asked for (a face renamed by a sketch change is followed, as references are), so the decal follows it when the model changes; one whose face is gone keeps its settings and says why (error) until it is put on another face. The occurrence follows the edits that move the body’s occurrence or the body (mitcad#2527): Reparent Occurrence, move_to_component (also with an explicit destination, mitcad#2555) and move_history_into_component, a linked design that comes back with its root (mitcad#2441) and Save Component as Design with Replace.
+The face’s coordinates (mm): on a planar face its plane’s frame (the model origin projected onto the plane is the origin, the default x axis, as a sketch on the face has it), turned so that its normal points out of the material; on a cylindrical or conical face its development, as a sketch on such a face has it (sketches on curved faces ): x around the axis from the reference direction across it (the model X axis, else Y), to the right seen from outside, and y along the axis counted towards &#43;Z (else &#43;Y, else &#43;X) from the face’s low end (a cone’s other end when the low end is its apex). On a curved face the decal is wrapped: its width is measured along the developed face. These are the coordinates of the face’s component, so move_to_component into an existing component placed elsewhere (an explicit destination, mitcad#2555), which rebuilds the moved bodies in the destination’s coordinates, rewrites the center and angle of the decals on their faces in the same undo step: the decals lie where they lay, the same way round." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.86.0/queries/move_to_component.html" itemprop="url" />
+
+<meta property="og:title" content="move_to_component">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Moving features into components
+Native reference text
+    Moving features into components
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					move_to_component
+					as the command, without the top-level name and names
+					component, name, everything, bodies (the component&rsquo;s at the marker: uid, name), hybrid_assembly, groups (bodies with names, features with uid, name, type), conflicts (feature, name, groups (indices), staying bodies, message), together (the expanded groups, or null), problems, destinations, keep_together (the requested boolean)
+			
+	
+
+Selection sets
+    
+A moved item takes its members along (mitcad#2219), in the undo
+step that moves it: the features (and the bodies they made) that
+move_to_component (into new components or a destination) or
+move_history_into_component puts into another component are placed by
+the occurrence path that leads there now, and so are the bodies a
+transfer_bodies moves (seen at its source&rsquo;s path: at its
+destination&rsquo;s); an occurrence reparented (reparent_occurrence) takes
+the paths through it along (the occurrence&rsquo;s own member and what it
+places); Save Component as Design with Replace renames the members&#39;
+references as it renames the comments&rsquo;. A member that becomes one the
+set has already is kept once. Undo puts them back with the move. Deleting
+or rolling back a body transfer later does not take its bodies&rsquo; members
+back to the source.
+
+Decals
+    
+
+Its face is a face reference ({&quot;body&quot;, &quot;face&quot;}, see References
+to geometry
+) with an optional occurrence
+(the body&rsquo;s UID path from the design root). Planar, cylindrical and
+conical faces take a decal. The face is found again by its topological
+name at the timeline marker each time the decal is asked for (a face
+renamed by a sketch change is followed, as references are), so the
+decal follows it when the model changes; one whose face is gone keeps
+its settings and says why (error) until it is put on another face.
+The occurrence follows the edits that move the body&rsquo;s occurrence or
+the body (mitcad#2527): Reparent Occurrence, move_to_component (also
+with an explicit destination, mitcad#2555) and
+move_history_into_component, a linked design that comes back with
+its root (mitcad#2441) and Save Component as Design with Replace.
+
+
+The face&rsquo;s coordinates (mm): on a planar face its plane&rsquo;s frame (the
+model origin projected onto the plane is the origin, the default x
+axis, as a sketch on the face has it), turned so that its normal points
+out of the material; on a cylindrical or conical face its development,
+as a sketch on such a face has it (sketches on curved
+faces
+): x around the
+axis from the reference direction across it (the model X axis, else Y),
+to the right seen from outside, and y along the axis counted towards
+&#43;Z (else &#43;Y, else &#43;X) from the face&rsquo;s low end (a cone&rsquo;s other end when
+the low end is its apex). On a curved face the decal is wrapped: its
+width is measured along the developed face. These are the coordinates
+of the face&rsquo;s component, so move_to_component into an existing
+component placed elsewhere (an explicit destination, mitcad#2555),
+which rebuilds the moved bodies in the destination&rsquo;s coordinates,
+rewrites the center and angle of the decals on their faces in the
+same undo step: the decals lie where they lay, the same way round.
+
+
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.86.0/queries/move_to_component.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="move_to_component">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Moving features into components
+Native reference text Moving features into components
+Query Fields Result move_to_component as the command, without the top-level name and names component, name, everything, bodies (the component’s at the marker: uid, name), hybrid_assembly, groups (bodies with names, features with uid, name, type), conflicts (feature, name, groups (indices), staying bodies, message), together (the expanded groups, or null), problems, destinations, keep_together (the requested boolean) Selection sets A moved item takes its members along (mitcad#2219), in the undo step that moves it: the features (and the bodies they made) that move_to_component (into new components or a destination) or move_history_into_component puts into another component are placed by the occurrence path that leads there now, and so are the bodies a transfer_bodies moves (seen at its source’s path: at its destination’s); an occurrence reparented (reparent_occurrence) takes the paths through it along (the occurrence’s own member and what it places); Save Component as Design with Replace renames the members&#39; references as it renames the comments’. A member that becomes one the set has already is kept once. Undo puts them back with the move. Deleting or rolling back a body transfer later does not take its bodies’ members back to the source. Decals Its face is a face reference ({&#34;body&#34;, &#34;face&#34;}, see References to geometry ) with an optional occurrence (the body’s UID path from the design root). Planar, cylindrical and conical faces take a decal. The face is found again by its topological name at the timeline marker each time the decal is asked for (a face renamed by a sketch change is followed, as references are), so the decal follows it when the model changes; one whose face is gone keeps its settings and says why (error) until it is put on another face. The occurrence follows the edits that move the body’s occurrence or the body (mitcad#2527): Reparent Occurrence, move_to_component (also with an explicit destination, mitcad#2555) and move_history_into_component, a linked design that comes back with its root (mitcad#2441) and Save Component as Design with Replace.
+The face’s coordinates (mm): on a planar face its plane’s frame (the model origin projected onto the plane is the origin, the default x axis, as a sketch on the face has it), turned so that its normal points out of the material; on a cylindrical or conical face its development, as a sketch on such a face has it (sketches on curved faces ): x around the axis from the reference direction across it (the model X axis, else Y), to the right seen from outside, and y along the axis counted towards &#43;Z (else &#43;Y, else &#43;X) from the face’s low end (a cone’s other end when the low end is its apex). On a curved face the decal is wrapped: its width is measured along the developed face. These are the coordinates of the face’s component, so move_to_component into an existing component placed elsewhere (an explicit destination, mitcad#2555), which rebuilds the moved bodies in the destination’s coordinates, rewrites the center and angle of the decals on their faces in the same undo step: the decals lie where they lay, the same way round.">
+	<meta itemprop="wordCount" content="1783">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="move_to_component">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Moving features into components
+Native reference text Moving features into components
+Query Fields Result move_to_component as the command, without the top-level name and names component, name, everything, bodies (the component’s at the marker: uid, name), hybrid_assembly, groups (bodies with names, features with uid, name, type), conflicts (feature, name, groups (indices), staying bodies, message), together (the expanded groups, or null), problems, destinations, keep_together (the requested boolean) Selection sets A moved item takes its members along (mitcad#2219), in the undo step that moves it: the features (and the bodies they made) that move_to_component (into new components or a destination) or move_history_into_component puts into another component are placed by the occurrence path that leads there now, and so are the bodies a transfer_bodies moves (seen at its source’s path: at its destination’s); an occurrence reparented (reparent_occurrence) takes the paths through it along (the occurrence’s own member and what it places); Save Component as Design with Replace renames the members&#39; references as it renames the comments’. A member that becomes one the set has already is kept once. Undo puts them back with the move. Deleting or rolling back a body transfer later does not take its bodies’ members back to the source. Decals Its face is a face reference ({&#34;body&#34;, &#34;face&#34;}, see References to geometry ) with an optional occurrence (the body’s UID path from the design root). Planar, cylindrical and conical faces take a decal. The face is found again by its topological name at the timeline marker each time the decal is asked for (a face renamed by a sketch change is followed, as references are), so the decal follows it when the model changes; one whose face is gone keeps its settings and says why (error) until it is put on another face. The occurrence follows the edits that move the body’s occurrence or the body (mitcad#2527): Reparent Occurrence, move_to_component (also with an explicit destination, mitcad#2555) and move_history_into_component, a linked design that comes back with its root (mitcad#2441) and Save Component as Design with Replace.
+The face’s coordinates (mm): on a planar face its plane’s frame (the model origin projected onto the plane is the origin, the default x axis, as a sketch on the face has it), turned so that its normal points out of the material; on a cylindrical or conical face its development, as a sketch on such a face has it (sketches on curved faces ): x around the axis from the reference direction across it (the model X axis, else Y), to the right seen from outside, and y along the axis counted towards &#43;Z (else &#43;Y, else &#43;X) from the face’s low end (a cone’s other end when the low end is its apex). On a curved face the decal is wrapped: its width is measured along the developed face. These are the coordinates of the face’s component, so move_to_component into an existing component placed elsewhere (an explicit destination, mitcad#2555), which rebuilds the moved bodies in the destination’s coordinates, rewrites the center and angle of the decals on their faces in the same undo step: the decals lie where they lay, the same way round.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.86.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.86.0/" aria-current="true">0.86.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.83.0/">0.83.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.86.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.86.0/#category-commands"><span>commands</span><small>436</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.86.0/#category-features"><span>features</span><small>152</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.86.0/#category-queries" aria-current="true"><span>queries</span><small>252</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.86.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.86.0/">0.86.0</a></nav>
+  <h1>move_to_component</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.86.0/queries/move_to_component.json">Native JSON</a>
+</p>
+<p>Moving features into components</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Moving features into components</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>move_to_component</code></td>
+					<td>as the command, without the top-level <code>name</code> and <code>names</code></td>
+					<td><code>component</code>, <code>name</code>, <code>everything</code>, <code>bodies</code> (the component&rsquo;s at the marker: <code>uid</code>, <code>name</code>), <code>hybrid_assembly</code>, <code>groups</code> (<code>bodies</code> with names, <code>features</code> with <code>uid</code>, <code>name</code>, <code>type</code>), <code>conflicts</code> (<code>feature</code>, <code>name</code>, <code>groups</code> (indices), <code>staying</code> bodies, <code>message</code>), <code>together</code> (the expanded groups, or null), <code>problems</code>, <code>destinations</code>, <code>keep_together</code> (the requested boolean)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="selection-sets">Selection sets<span class="hx:absolute hx:-mt-20" id="selection-sets"></span>
+    <a href="#selection-sets" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>A moved item takes its members along</strong> (mitcad#2219), in the undo
+step that moves it: the features (and the bodies they made) that
+<code>move_to_component</code> (into new components or a <code>destination</code>) or
+<code>move_history_into_component</code> puts into another component are placed by
+the occurrence path that leads there now, and so are the bodies a
+<code>transfer_bodies</code> moves (seen at its source&rsquo;s path: at its
+destination&rsquo;s); an occurrence reparented (<code>reparent_occurrence</code>) takes
+the paths through it along (the occurrence&rsquo;s own member and what it
+places); Save Component as Design with Replace renames the members'
+references as it renames the comments&rsquo;. A member that becomes one the
+set has already is kept once. Undo puts them back with the move. Deleting
+or rolling back a body transfer later does not take its bodies&rsquo; members
+back to the source.</li>
+</ul>
+<h2 data-hextra-search-id="decals">Decals<span class="hx:absolute hx:-mt-20" id="decals"></span>
+    <a href="#decals" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong>Its face</strong> is a face reference (<code>{&quot;body&quot;, &quot;face&quot;}</code>, see <a href="#references-to-geometry">References
+to geometry</a>
+) with an optional <code>occurrence</code>
+(the body&rsquo;s UID path from the design root). Planar, cylindrical and
+conical faces take a decal. The face is found again by its topological
+name at the timeline marker each time the decal is asked for (a face
+renamed by a sketch change is followed, as references are), so the
+decal follows it when the model changes; one whose face is gone keeps
+its settings and says why (<code>error</code>) until it is put on another face.
+The <code>occurrence</code> follows the edits that move the body&rsquo;s occurrence or
+the body (mitcad#2527): Reparent Occurrence, <code>move_to_component</code> (also
+with an explicit <code>destination</code>, mitcad#2555) and
+<code>move_history_into_component</code>, a linked design that comes back with
+its root (mitcad#2441) and Save Component as Design with Replace.</p>
+</li>
+<li>
+<p><strong>The face&rsquo;s coordinates</strong> (mm): on a planar face its plane&rsquo;s frame (the
+model origin projected onto the plane is the origin, the default x
+axis, as a sketch on the face has it), turned so that its normal points
+out of the material; on a cylindrical or conical face its development,
+as a sketch on such a face has it (<a href="#sketches-on-cylindrical-and-conical-faces">sketches on curved
+faces</a>
+): <code>x</code> around the
+axis from the reference direction across it (the model X axis, else Y),
+to the right seen from outside, and <code>y</code> along the axis counted towards
++Z (else +Y, else +X) from the face&rsquo;s low end (a cone&rsquo;s other end when
+the low end is its apex). On a curved face the decal is wrapped: its
+width is measured along the developed face. These are the coordinates
+of the face&rsquo;s component, so <code>move_to_component</code> into an existing
+component placed elsewhere (an explicit <code>destination</code>, mitcad#2555),
+which rebuilds the moved bodies in the destination&rsquo;s coordinates,
+rewrites the <code>center</code> and <code>angle</code> of the decals on their faces in the
+same undo step: the decals lie where they lay, the same way round.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="construction-sets">Construction sets<span class="hx:absolute hx:-mt-20" id="construction-sets"></span>
+    <a href="#construction-sets" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>A deleted item leaves its set</strong> in the step that deletes it, and so
+does an item moved into another component (<code>move_to_component</code>,
+<code>move_history_into_component</code>); a deleted component takes its sets
+along. Undo brings them back with the item. A body that a later feature
+consumes or that the marker rolls back stays a member, inactive.</li>
+</ul>
+<h2 data-hextra-search-id="construction-planes-moved-into-a-component-placed-differently">Construction planes moved into a component placed differently<span class="hx:absolute hx:-mt-20" id="construction-planes-moved-into-a-component-placed-differently"></span>
+    <a href="#construction-planes-moved-into-a-component-placed-differently" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>move_to_component</code> with an existing <code>destination</code> (see &ldquo;Choosing an
+existing or new destination&rdquo; in <a href="commands-2.md">commands-2.md</a>
+) also
+takes construction planes when the destination is placed differently from
+the source: the plane is made again in the destination&rsquo;s coordinates and
+keeps its place and orientation in the design, its definition (an Offset
+Plane&rsquo;s distance, a plane through points or lines) and its parameters. Its
+origin datums (<code>&quot;xy&quot;</code>, <code>&quot;x&quot;</code>, <code>&quot;origin&quot;</code>, …) and fixed planes, axes and
+points become fixed ones where they were (<code>{&quot;origin&quot;, &quot;normal&quot;, &quot;x_axis&quot;}</code>, <code>{&quot;origin&quot;, &quot;direction&quot;}</code>, <code>{&quot;point&quot;}</code>), a fixed plane&rsquo;s frame
+is moved along; construction features, faces, edges and sketches it is
+made from go with it (the move&rsquo;s dependency plan) or, held by other
+components, are read through its links as before. A sketch on such a
+plane moves with it and keeps its frame on the plane.</p>
+<h2 data-hextra-search-id="sketch-profiles-of-other-components-through-copies-moves-saves-and-replacements">Sketch profiles of other components through copies, moves, saves and replacements<span class="hx:absolute hx:-mt-20" id="sketch-profiles-of-other-components-through-copies-moves-saves-and-replacements"></span>
+    <a href="#sketch-profiles-of-other-components-through-copies-moves-saves-and-replacements" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Follows <em>Sketch profiles of another component</em>. A profile reference&rsquo;s
+<code>link</code> (the occurrence a region of another component&rsquo;s sketch was picked
+at, and the one the feature&rsquo;s component is seen at) is kept, or rewritten
+as the other occurrence links are, by every edit that moves occurrences,
+features or components, in every feature that takes profiles (Extrude,
+Revolve, Sweep, Patch, Emboss, Helix, Cell Grid, Sheet Face with its panel
+slots, Sheet Cut, Perforate&rsquo;s outline, a Flex item&rsquo;s profile and a Loft&rsquo;s
+profile sections). The body stays where the design shows the regions:</p>
+<ul>
+<li><strong>Move Features into a Component</strong> (<code>move_to_component</code>, into a new
+component or an existing one with <code>destination</code>): a moved sketch is
+read through its new occurrence; a moved feature sees the regions from
+its new component. An Extrude with a distance extent moves into an
+existing component placed elsewhere and keeps its body where it was.</li>
+</ul>
+<h2 data-hextra-search-id="moving-features-into-components">Moving features into components<span class="hx:absolute hx:-mt-20" id="moving-features-into-components"></span>
+    <a href="#moving-features-into-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A design often starts in the root: sketches, extrudes and fillets made
+there, and components only later. The root then holds modelled bodies
+and components (a hybrid assembly), and Create Components from Bodies
+moves a body into a component without the features that made it.
+<code>move_to_component</code> (mitcad#171, <code>document/move_features.rs</code>) moves the
+features themselves into new components placed where they were, as if
+they had been made there:</p>
+<ul>
+<li>
+<p><strong>Everything</strong> (no <code>bodies</code>, <code>features</code> or <code>groups</code>): every modelled
+feature of <code>component</code> (default the root) goes into one new component,
+placed in it at the identity and grounded; the component keeps only
+components and the features that place or relate them (Move and
+Position of occurrences, joints, rigid groups, assembly constraints).
+A feature that makes a component (a new-component operation, Component
+from Bodies) goes too when it uses what goes; the component it made
+stays placed where it is.</p>
+</li>
+<li>
+<p><strong>Bodies, features, groups:</strong> <code>bodies</code> and <code>features</code> go into one new
+component with the features that made those bodies; <code>groups</code> (lists of
+bodies) into a component each, named after the body when it is one
+(otherwise <code>Component&lt;n&gt;</code>; <code>name</code> or <code>names</code> choose). Which features go
+follows the last recompute (the bodies each feature set, removed or
+read) and the references (for features after the marker, suppressed or
+failed): a feature goes with the features it refers to, those that
+refer to it and those that work on the same bodies.</p>
+</li>
+<li>
+<p><strong>Conflicts:</strong> a feature that would belong to two components, or
+works on a body that stays (a combine or a cut through bodies of two
+groups, a sketch on a face of a body that stays, a sketch two groups
+use), refuses the move with the reason (<code>Combine1 ties Body1, Body2, which would go into different components; …</code>), unless <code>&quot;together&quot;: true</code> keeps such bodies in one component (a body that would stay goes
+along). A feature that stays and uses what would go, which no
+occurrence path can follow (a Move of occurrences about an edge of a
+moving body), refuses it in every case.</p>
+</li>
+<li>
+<p><strong>Nothing moves:</strong> features keep their uids, timeline order,
+parameters and the topological names of what they make. References
+from elsewhere take the new occurrence into their paths: sketch planes
+and projections of other components and combines&rsquo; tools
+(<a href="#geometry-of-other-components">Geometry of other components</a>
+),
+joint and constraint origins, Isolate, comments on the moved bodies and
+the drawings&rsquo; recorded view bodies and picks of them (mitcad#1318); a
+moved feature&rsquo;s own links are
+seen from the new occurrence. The move is refused when a feature that
+worked fails after it, or a definition that checked no longer does.</p>
+</li>
+<li>
+<p><strong>Cut scopes follow</strong> (mitcad#859): a moved extrusion&rsquo;s <code>cut_scope</code>
+(also a saved one of an extrusion that does not cut) takes the
+destination as its <code>context</code> (the component and its occurrence path)
+and so do its targets in the component it left; any scope&rsquo;s
+<code>excluded_bodies</code> of the bodies that went name their new place. What
+the component keeps stays named where it is: an automatic scope&rsquo;s
+exclusion of it, and another component&rsquo;s cut into it, then name both
+places. The same holds for an explicit <code>destination</code> and for
+<code>move_history_into_component</code>.</p>
+</li>
+<li>
+<p><code>move_history_into_component</code> with <code>feature</code>, a <code>component_from_bodies</code>:
+the features that made its bodies go into the component it made, which
+then has their history (Paste New copies it), and the feature goes.
+Refused when one of them also works on a body that stays.</p>
+</li>
+<li>
+<p>Each command is one undo step (<code>Move Features of Root into Component1</code>,
+<code>Move History into Body1</code>).</p>
+</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>move_to_component</code></td>
+					<td><code>component</code> (default the root), <code>bodies</code>, <code>features</code>, or <code>groups</code>; <code>name</code> or <code>names</code>; <code>together</code> (default false); optional <code>source_occurrence</code> and <code>destination</code> below</td>
+					<td><code>components</code>: <code>component</code>, <code>occurrence</code>, <code>name</code>, <code>bodies</code>, <code>features</code>; explicit destinations also return <code>created</code></td>
+			</tr>
+			<tr>
+					<td><code>move_history_into_component</code></td>
+					<td><code>feature</code></td>
+					<td><code>component</code>, <code>name</code>, <code>features</code></td>
+			</tr>
+			<tr>
+					<td><code>set_hybrid_assembly</code></td>
+					<td><code>allowed</code> (default true)</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>move_to_component</code></td>
+					<td>as the command, without the top-level <code>name</code> and <code>names</code></td>
+					<td><code>component</code>, <code>name</code>, <code>everything</code>, <code>bodies</code> (the component&rsquo;s at the marker: <code>uid</code>, <code>name</code>), <code>hybrid_assembly</code>, <code>groups</code> (<code>bodies</code> with names, <code>features</code> with <code>uid</code>, <code>name</code>, <code>type</code>), <code>conflicts</code> (<code>feature</code>, <code>name</code>, <code>groups</code> (indices), <code>staying</code> bodies, <code>message</code>), <code>together</code> (the expanded groups, or null), <code>problems</code>, <code>destinations</code>, <code>keep_together</code> (the requested boolean)</td>
+			</tr>
+			<tr>
+					<td><code>feature_references</code></td>
+					<td><code>def</code> (a definition as <code>add_feature</code> takes it)</td>
+					<td><code>features</code> it refers to, <code>components</code> they are in</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="design-policy">Design policy<span class="hx:absolute hx:-mt-20" id="design-policy"></span>
+    <a href="#design-policy" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Enforcement.</strong> Every JSON command and preview (<code>Document::command</code>,
+<code>run_script</code>, <code>preview</code>, the bridge&rsquo;s <code>add_base_feature</code>) is checked:
+the change is computed on a copy of the definition and refused, with the
+reason, when it adds a violation, before anything is evaluated or
+committed. Violations are counted per owner, setting, object and owner on
+the other side, so editing an existing sketch or feature that breaks a
+setting is allowed, a new link of it that breaks one is not, and removing
+violations always is. Moves (<code>move_to_component</code>, also into an existing
+component), pastes, inserts and new components are covered by the same
+check: a move that would put a sketch where sketches are refused, or
+change which owner an existing link reaches into one that refuses it, is
+refused atomically. Importers that call the model directly replay a file
+as it is and are not checked (<code>Document::without_policy_checks</code> around
+commands they run). Activating an owner is always allowed; nothing is
+redirected into another component, except a new component (below).</p>
+<h2 data-hextra-search-id="body-transfers">Body transfers<span class="hx:absolute hx:-mt-20" id="body-transfers"></span>
+    <a href="#body-transfers" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>transfer_bodies</code></td>
+					<td><code>bodies</code>, <code>source_occurrence</code></td>
+					<td><code>component</code>, <code>name</code> (the bodies&rsquo; component), <code>source_occurrence</code>, <code>bodies</code> (<code>uid</code>, <code>name</code>), <code>destinations</code>: every placed component by occurrence path, the root first, as <code>move_to_component</code>&rsquo;s rows (<code>component</code>, <code>name</code>, <code>occurrence</code>, <code>path</code>, <code>parent_occurrence</code>, <code>eligible</code>, <code>reason</code>)</td>
+			</tr>
+	</tbody>
+</table>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

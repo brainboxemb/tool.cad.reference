@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Merges the undo steps made since an undo depth into one step with this label. Result: undo_depth. Its reference: model_reference {\"command\": \"merge_undo\"}.",
+  "examples": [
+    {
+      "cmd": "merge_undo",
+      "depth": 2,
+      "label": "Draw the outline"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "merge_undo"
+    },
+    "depth": {
+      "description": "The undo depth before the steps (at most the current depth)",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "label": {
+      "description": "The merged step's label",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "depth",
+    "label"
+  ],
+  "title": "merge_undo",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "The live server makes each model_command call one undo step already.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

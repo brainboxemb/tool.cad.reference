@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Clone Body: a copy of a body at the timeline marker that becomes the only body of a new component inside the body's component, where the body is, with its own occurrence. Changes before that step change both bodies; later features change the one they work on. One undo step. Result: feature (the copy step), body, body_name, component_feature, component, name, occurrence. Its reference: model_reference {\"command\": \"clone_body\"}.",
+  "examples": [
+    {
+      "body": "F3.b0",
+      "cmd": "clone_body"
+    }
+  ],
+  "properties": {
+    "body": {
+      "description": "The body to clone, by uid (F3.b0); it must exist at the timeline marker",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "clone_body"
+    }
+  },
+  "required": [
+    "cmd",
+    "body"
+  ],
+  "title": "clone_body",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

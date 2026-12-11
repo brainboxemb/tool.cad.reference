@@ -1,0 +1,54 @@
+[
+  {
+    "id": "annotation.finish",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "No parameters: an empty object, as the handlers take it.",
+      "title": "NoParams",
+      "type": "object"
+    },
+    "label": "Finish Annotate",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `annotation.begin`, `annotation.finish` and `annotation.cancel` return.",
+      "properties": {
+        "annotating": {
+          "description": "Whether Annotate mode is open now.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "plane": {
+          "description": "Its active annotation plane.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "steps": {
+          "description": "The changes made in the mode that Finish kept as one step, or Cancel took back.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "annotating",
+        "plane",
+        "steps"
+      ],
+      "title": "ModeResult",
+      "type": "object"
+    },
+    "params": "Leaves Annotate mode, keeping what it did as one undo step \u2192 steps: how many changes were made in it.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

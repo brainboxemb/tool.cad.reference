@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Drives a joint's free motions. Result: uid, parameters, state, values; contact and warnings when a contact set stopped it. Its reference: model_reference {\"command\": \"drive_joint\"}.",
+  "examples": [
+    {
+      "cmd": "drive_joint",
+      "joint": "Revolute1",
+      "values": {
+        "rz": "30 deg"
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drive_joint"
+    },
+    "joint": {
+      "description": "A joint by its uid or name",
+      "type": "string"
+    },
+    "occurrence": {
+      "description": "A flexible occurrence: the joint of its component driven for it alone",
+      "type": "string"
+    },
+    "values": {
+      "description": "The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\"30 deg\"); null takes a motion's value away",
+      "propertyNames": {
+        "enum": [
+          "tx",
+          "ty",
+          "tz",
+          "rx",
+          "ry",
+          "rz"
+        ]
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "joint",
+    "values"
+  ],
+  "title": "drive_joint",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

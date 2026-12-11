@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"plastic_rule\", \"rule_name\": \"ABS (1.5mm)\", \"material\": \"ABS Plastic\",\n \"thickness\": 1.5, \"draft_angle\": \"2 deg\", \"clearance\": 0.1, \"min_thickness\": 1.2,\n \"max_thickness\": 3.5}",
+    "feature": "plastic_rule",
+    "path": "Plastic part features > plastic_rule",
+    "permitted": true,
+    "section": "plastic_rule",
+    "text": "### plastic_rule\n\n```json\n{\"type\": \"plastic_rule\", \"rule_name\": \"ABS (1.5mm)\", \"material\": \"ABS Plastic\",\n \"thickness\": 1.5, \"draft_angle\": \"2 deg\", \"clearance\": 0.1, \"min_thickness\": 1.2,\n \"max_thickness\": 3.5}\n```\n\nA molded part's design values; it changes no body. `thickness` is the\nnominal wall; `nominal_radius` (default half the thickness), `clearance`\n(0.1 mm), `knife_edge` (1 mm), `reveal_height` (0.5 mm),\n`thickness_variation` (0.15 times the thickness), `draft_angle` (2\ndegrees), `min_draft_angle` (0.5 degrees), `min_thickness` and\n`max_thickness` (no limit without). A boss, rest or groove names one by\nits uid in `rule`: a left-out `draft_angle` of a boss or rest and a\nleft-out `gap` of a groove are the rule's draft and clearance (a lip\nnames one too, for its side draft; the side draft of a lip or groove and\na boss's rib and hole drafts take the rule's draft when their flag asks\nfor it, mitcad#2511), and the\nfeature warns when its draft is below the rule's `min_draft_angle`, or a\nwall (a boss's around its hole, a hollow rest's) is outside the rule's\nthicknesses. A suppressed rule is not used (a warning says so); a failed\none fails the features that name it. Refused: a thickness not above 0,\nnegative values, drafts of 85 degrees or more, a smallest thickness above\nthe largest.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.release_plane",
+    "path": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Frees plane-bound arcs' and circles' normals. Its reference: model_reference {\"command\": \"sketch3d.release_plane\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.release_plane",
+          "curves": [
+            "c4"
+          ],
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch3d.release_plane"
+        },
+        "curves": {
+          "description": "The curves (c<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The 3D sketch (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "curves"
+      ],
+      "title": "sketch3d.release_plane",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "sections": [],
+    "text": "3D sketches: `spatial_sketch` and `sketch3d`\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.release_plane` | `curves` (plane-bound arcs and circles, as a converted sketch has them) | `Release Plane`: the normal starts along its axis and is free from then on |\n\n### 3D sketches: `spatial_sketch` and `sketch3d` > Turning a planar sketch into a 3D sketch\n\n| Planar | 3D sketch |\n|---|---|\n| point `(x, y)` | point `(x, y, 0)` |\n| line | line; a centre line becomes a construction line |\n| arc, circle | arc or circle whose normal is bound to +Z (`plane`; `sketch3d.release_plane` frees it) |\n| ellipse, elliptical arc, text | plane-bound ellipse, elliptical arc, text |\n| spline (control-point or fit-point, open or closed) | spline of the same kind, degree, weights and knots |\n| coincidence of two points | 3D coincidence (`coincident`) |\n| a fixed point or curve | in-plane fix (`in_plane_fixed`: its x and y) |\n| every other constraint and dimension | in-plane relation or dimension (`in_plane`), evaluated on the x and y of its points, with its id, value, expression and driving state |\n",
+    "truncated": false
+  }
+]

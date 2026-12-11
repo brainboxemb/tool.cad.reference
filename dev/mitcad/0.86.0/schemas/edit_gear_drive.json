@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Makes a gear drive again from a changed definition, in one undo step; its component and occurrence stay. Refused while other features use its members. Result: as add_gear_drive. Its reference: model_reference {\"command\": \"edit_gear_drive\"}.",
+  "examples": [
+    {
+      "cmd": "edit_gear_drive",
+      "component": "Planetary Drive",
+      "drive": {
+        "face_width": 8,
+        "module": 1,
+        "planet_teeth": 30,
+        "planets": 3,
+        "sun_teeth": 24,
+        "type": "planetary"
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "edit_gear_drive"
+    },
+    "component": {
+      "description": "The drive's component, or one of its members, by uid or name",
+      "type": "string"
+    },
+    "drive": {
+      "description": "The drive: type (planetary, gear_train, rack_pinion, bevel_pair), module (mm), face_width (mm), optional pressure_angle and helix_angle (radians) and backlash (mm), contact_set; a planetary set's sun_teeth, planet_teeth, planets, fixed (ring, sun or carrier), sun_bore, planet_bore, rim, carrier_thickness; a gear train's teeth (in order) with compound, stage_gap and bore; a rack and pinion's pinion_teeth, rack_teeth, rack_height and bore; a bevel pair's teeth (two) and shaft_angle. model_reference {\"section\": \"Gear Drive\"}",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "component",
+    "drive"
+  ],
+  "title": "edit_gear_drive",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

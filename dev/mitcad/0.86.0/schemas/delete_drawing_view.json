@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes a view with the views that come from it (on a cut sheet: a part; a view of a linked design's drawing alone, its design untouched). Result: drawing, deleted (the views' ids). Its reference: model_reference {\"command\": \"delete_drawing_view\"}.",
+  "examples": [
+    {
+      "cmd": "delete_drawing_view",
+      "drawing": "D1",
+      "view": 3
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "delete_drawing_view"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "view": {
+      "description": "The view by its id in the drawing (the drawing query lists them)",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "view"
+  ],
+  "title": "delete_drawing_view",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
