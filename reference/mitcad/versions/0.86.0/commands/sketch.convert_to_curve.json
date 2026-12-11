@@ -1,0 +1,61 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.convert_to_curve",
+    "path": "Convert to Curve",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Convert to Curve: one path of joined pieces (two or more joined lines, open or a closed loop of three or more, or a line and one arc, elliptical arc, open spline or conic joined to it, in any pick order) replaced by one smooth cubic spline that stays within the tolerance of every piece and joint. An open path keeps its two end points (what attaches to them keeps holding the spline); a closed loop becomes a closed spline, smooth at its join, that still bounds the profile. Constraints and driven dimensions among the pieces go with them. Refused in words, the sketch unchanged, for a fork, pieces that do not join, a fit that misses the tolerance, a projected, fixed, offset, patterned or block piece, another curve on a joint, a constraint tying the path to other geometry, a driving dimension on it, and a later feature that uses its curves, points or a profile it bounds. One undo step. Result: made (the spline), replaced (the pieces in path order), removed_points, dropped (constraint and dimension ids), closed, tolerance, deviation (mm, both ways), control_points. Its reference: model_reference {\"command\": \"sketch.convert_to_curve\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.convert_to_curve",
+          "curves": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.convert_to_curve"
+        },
+        "curves": {
+          "description": "The pieces (c<n>), in any order",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "How far the spline may be from the path, mm; default 5 % of the median piece length",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "curves"
+      ],
+      "title": "sketch.convert_to_curve",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Convert to Curve",
+    "sections": [],
+    "text": "## Convert to Curve\n\n`sketch.convert_to_curve` replaces one path of joined sketch pieces with\none smooth, editable cubic spline within a tolerance, as one undo step\n`Convert to Curve in <sketch>`. The Sketch tab's Modify › Convert to\nCurve… runs it on the selected pieces (app/COMMANDS.md).\n\n| Field | Type | Meaning |\n|---|---|---|\n| `sketch` | feature uid | The sketch. |\n| `curves` | curve ids (`c11`, …) | The pieces, in any order: at least two lines (an open chain, or a simple closed loop of three or more), or exactly one line and one arc, elliptical arc, open spline, open fitted spline or conic joined at one end. |\n| `tolerance` | mm, optional | How far the spline may be from the path, both ways (the path's samples to the spline and the spline's to the path, along every piece and at the joins). Left out: 5% of the median nonzero piece length (`to_curve::default_tolerance`). Zero or less: \"the tolerance must be greater than zero\". |\n\n```json\n{\"cmd\": \"sketch.convert_to_curve\", \"sketch\": \"F1\", \"curves\": [\"c11\", \"c12\", \"c13\"], \"tolerance\": 0.2}\n```\n\n- **The path.** The pieces are ordered by how they join (shared points\n  and point-to-point Coincidents), so the pick order does not matter. A\n  joint where three or more of the pieces meet (\"the pieces fork\"), two\n  or more separate groups or a single piece is refused, as are circles,\n  closed splines and centerlines, two curves neither of which is a line,\n  and a mix of construction and normal pieces. A closed loop is lines\n  only; it closes at its one joint that something outside the path is\n  attached to (two such joints are refused), else at its first joint.\n- **The fit.** The pieces are sampled (24 samples a piece, the joints at\n  their exact kept positions) and fitted with `point_fit::fit` (open or\n  closed ends) to as few control points as the pieces need (a line one,\n  an arc one plus one a quarter turn, a spline its control count less\n  one; three more for the fit, at most point_fit's maximum). The\n  deviation is measured both ways at 48 samples a piece. When it is over\n  the tolerance the sketch keeps its pieces and the command fails: \"the\n  closest smooth curve is X mm off the path, more than the tolerance of\n  Y mm: raise the tolerance or convert fewer pieces\".\n- **What stays.** The path's two end points keep their ids (an open path)\n  and so every curve, constraint and dimension attached there; a closed\n  spline starts and ends on its kept join point and is tangent-continuous\n  there, and its region stays a profile. The spline is construction when\n  every piece was.\n- **What goes, and the refusals.** The points between the pieces go.\n  Nothing changes, with the reason in words, when:\n  - another curve meets the path at such a point or uses it;\n  - a removed point is fixed or cannot be merged;\n  - a constraint ties a piece or a removed point to other geometry (\"a\n    Parallel constraint ties the path to other geometry: delete it first,\n    then convert\");\n  - a dimension holds a piece: a driving one, or a driven one to other\n    geometry (\"a dimension holds the path: delete it first, then\n    convert\");\n  - a piece is projected, an offset's source or result, a pattern's\n    original or copy, part of a block instance, fixed, a text's path, an\n    equation curve or a conic with rhos;\n  - a later feature of the timeline uses a profile the path bounds, or one\n    of its curves or removed points (a sweep's path, a projection in a\n    later sketch): \"<feature> uses a profile the path bounds: converting\n    the path would break it\".\n\n  Constraints and driven dimensions among the pieces themselves (a\n  Horizontal on one line, a Coincident at an inner joint) are dropped with\n  them and listed in `dropped`.\n- **Result.** The editing commands' result plus `made` (`[\"c<spline>\"]`),\n  `replaced` (the pieces in path order), `removed_points`, `dropped`,\n  `closed`, `tolerance` (the one used), `deviation` (the fit's, at most\n  the tolerance) and `control_points`.\n\nCode: `core/sketch/src/to_curve.rs` (`SketchEdit::curve_chain`,\n`SketchEdit::convert_to_curve`, `default_tolerance`),\n`core/model-api/src/sketch_convert_curve.rs` (the command and the\nlater-feature check). Tests: `core/sketch/src/to_curve_3633_tests.rs`\n(an arc of seven lines in shuffled order, two lines, a line and an arc in\nboth pick orders, a line and a spline, a closed 12-gon, attached ends,\nthe fork, joint, disjoint, single-piece, circle, outside-constraint,\ndimension, fixed and tolerance refusals);\n`core/model-tests/sketch-curves/src/sketch_convert_curve_3633_tests.rs`\n(undo and redo, a closed loop extruded, a later extrude's profile and an\noutside constraint refused, an attached end kept);\n`cli.sketch_convert_curve_reported`\n(`tools/cli/sketch-convert-curve-reported-test.py`, the real kernel): the\nreported case of MitCad Cloud report #1265, an open path of seven joined\nlines rebuilt by `tools/cli/tests/convert_curve_reported_rebuilt.json`\nand saved as `seven-line-path-rebuilt.mitcad` (its SHA-256 printed for the\nprivate test files' journal), and, from `cloud-1265/` under\n`MITCAD_MITCAD_REPORTED`, the reporter's own design (an open path of seven\njoined lines of 32 to 46 mm, a default tolerance of about 1.77 mm), taken\nout of the report's archive by content id, and each loose design there:\nthe path, found from the `sketch` query alone\nand given in reverse order, becomes one spline on its two end points\nwithin the default tolerance (measured again both ways by the test),\nnothing else in the sketch changes, the spline stays after a save and an\nopen, and Undo and Redo take it back and again.\n\n",
+    "truncated": false
+  }
+]

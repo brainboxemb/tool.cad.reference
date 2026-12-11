@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Trace Image",
+    "permitted": true,
+    "purpose": "Tells which lines, arcs, circles and splines tracing an image reference into a sketch would make, and the traced paths, without changing anything.",
+    "query": "image_reference_trace",
+    "section": "Trace Image",
+    "sections": [],
+    "text": "Trace Image\n\n| Command / query | Fields | Result |\n|---|---|---|\n| `image_reference_trace` query | the same | `curves`: per traced path `{closed, curves}`, each curve `{type: line, start, end}`, `{type: arc, center, start, end, ccw}`, `{type: circle, center, radius}` or `{type: spline, control, knots, closed}` in the sketch's coordinates; `paths`: the traced paths before fitting, `{points, closed}`; and the counts and settings as the command's. Changes nothing (a tool's live preview) |\n\n## Trace Image\n\nThe sketch's **Trace Image** command (`sketch.trace_image`, app/COMMANDS.md\n\"Trace Image\") previews the command with its panel's settings and keeps it\non OK; the live piece of its magnetic path, from the last point to the\npointer, is `image_reference_trace` with two `points`, `least_size` 0 and\n`constraints` false, read at each move of the pointer. The image decoded\nlast is kept by its format and its file's SHA-256, so that tracing the same\nimage again does not decode it again.\n",
+    "truncated": false
+  }
+]

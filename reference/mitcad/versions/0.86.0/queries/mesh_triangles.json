@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Mesh triangles picked one by one: the mesh_triangles query",
+    "permitted": true,
+    "purpose": "Gives triangles of a mesh body with their corners: those with the numbers asked for, or the one nearest a point and how far the point lies from it, numbered as Remove Region takes them.",
+    "query": "mesh_triangles",
+    "section": "Mesh triangles picked one by one: the mesh_triangles query",
+    "sections": [],
+    "text": "## Mesh triangles picked one by one: the mesh_triangles query\n\n```json\n{\"query\": \"mesh_triangles\", \"body\": \"F2.b0\", \"point\": [8, 2, 10]}\n```\n\n```json\n{\"query\": \"mesh_triangles\", \"body\": \"F2.b0\", \"triangles\": [17, 18]}\n```\n\nA mesh body's triangles, numbered as `mesh_remove`'s `triangles` takes\nthem (the mesh after its corners are joined: the stored order, triangles\nwithout three corners left out). With `point` (in the coordinates of the\nbody's component, where a click hit the mesh): the triangle nearest to it,\nwith `distance` (mm) from the point; with `triangles`: those numbers, a\nnumber past the mesh's triangles left out. One of the two, not both.\nResult: `body`, `count` (the mesh's triangles) and `triangles`: [{`triangle`\n(its number), `corners` (its three corners, [x, y, z] each, in the body's\ncoordinates), `distance` (with `point` only)}], empty for a mesh without\ntriangles. Refused for a body that is no mesh body. Code:\n`core/model-api/src/mesh_tools.rs`, the nearest triangle\n`mitcad_model::mesh_tools::region::triangle_at`.\n\nThe Remove Region panel's **Select With** **Triangles** asks it for each\nclick on the mesh and sends the triangles picked as `mesh_remove`'s\n`triangles` (app/COMMANDS.md, \"Remove Region's Triangles\"); the feature\nitself is unchanged.\n\nTests: `core/model-api/src/mesh_tools.rs`\n(`mesh_triangles_by_a_point_and_by_numbers`, mock kernel: a point on a\nface, a point off the mesh, numbers, the refusals) and\n`core/model/src/mesh_tools/tests.rs`\n(`a_click_names_its_triangle_and_picked_triangles_go_by_number`: clicks\ninside triangles of a noisy box, two removed by number, filled).\n\n",
+    "truncated": false
+  }
+]

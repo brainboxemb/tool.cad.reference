@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "freeze_datum",
+    "path": "An assembly's datums and patterns of components > Freeze a datum in place",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Freeze in Place: a construction plane, axis or point that references other components' geometry is fixed where it is now and keeps no reference to them, so it stays when they are deleted. One undo step. Result: feature. Its reference: model_reference {\"command\": \"freeze_datum\"}.",
+      "examples": [
+        {
+          "cmd": "freeze_datum",
+          "feature": "F4"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "freeze_datum"
+        },
+        "feature": {
+          "description": "The construction plane, axis or point (F4)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "feature"
+      ],
+      "title": "freeze_datum",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Freeze a datum in place",
+    "sections": [],
+    "text": "An assembly's datums and patterns of components > Freeze a datum in place\n\n| Command | Fields | Result |\n|---|---|---|\n| `freeze_datum` | `feature`: a construction plane, axis or point that references other components' geometry | `feature` |\n\n### An assembly's datums and patterns of components > Freeze a datum in place\n\n```json\n{\"cmd\": \"freeze_datum\", \"feature\": \"F4\"}\n```\n",
+    "truncated": false
+  }
+]

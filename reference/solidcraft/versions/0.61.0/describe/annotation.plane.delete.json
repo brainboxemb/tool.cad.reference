@@ -1,0 +1,67 @@
+[
+  {
+    "id": "annotation.plane.delete",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "One annotation plane by id.",
+      "properties": {
+        "plane": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "plane"
+      ],
+      "title": "PlaneParams",
+      "type": "object"
+    },
+    "label": "Delete Annotation Plane",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What edit and delete return.",
+      "properties": {
+        "changed": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "id": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "needs_attention": {
+          "description": "Frames that now name a letter no datum of their component has: kept, and they need\nattention.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "changed"
+      ],
+      "title": "ChangeResult",
+      "type": "object"
+    },
+    "params": "plane: id \u2192 removed, with its dimensions, frames, datums and the notes on it, and needs_attention: frames elsewhere in the component that name its datums' letters. One undo step.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

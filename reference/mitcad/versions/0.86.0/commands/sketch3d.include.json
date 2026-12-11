@@ -1,0 +1,61 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.include",
+    "path": "3D sketches: `spatial_sketch` and `sketch3d` > Linked references of 3D sketches",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes (or reuses) a source curve's reference curve. Its reference: model_reference {\"command\": \"sketch3d.include\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.include",
+          "sketch": "F2",
+          "source": {
+            "curve": "c3",
+            "sketch": "F1"
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch3d.include"
+        },
+        "projected": {
+          "default": false,
+          "description": "Projected onto the sketch's plane",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The 3D sketch (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "source": {
+          "description": "The source curve: \"origin\", or an object that names its kind by its keys ({\"body\", \"vertex\"}, {\"body\", \"edge\", \"at\"}, {\"body\", \"face\"}, {\"sketch\", \"point\"}, {\"sketch\", \"curve\", \"at\"}, {\"feature\"}), with \"occurrence\" (and \"context\") for another component's geometry",
+          "type": [
+            "string",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "source"
+      ],
+      "title": "sketch3d.include",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Linked references of 3D sketches",
+    "sections": [],
+    "text": "3D sketches: `spatial_sketch` and `sketch3d` > Linked references of 3D sketches\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.include` | `source` (a curve), `projected` | `made` the reference curve, `reused` (true when the sketch had it); undo step `Include in 3DSketch1` (`Project ...` when projected) |\n\n## A 3D Equation Curve through a Move or a projection, and a Pipe wider than its near pass\n\n- **Where the curve comes from.** A piece of a Sweep's or a Pipe's\n  `path`, a Loft's rail or `centerline` is checked as a 3D Equation Curve\n  when it is made from one (`path::equation_sources`): the curve itself\n  (`{\"feature\": \"F5\"}`); a Move's moved curve (`{\"feature\": \"F7\"}`, a\n  Move whose `curves` list it, copy or not, a Move of a Move too: each\n  moved piece from the piece of the curve it moves, in the order of\n  `curves`); or a curve of a planar sketch made by a linked projection of\n  either of them (`sketch.project` with `{\"feature\": …}`, the path\n  `{\"sketch\": …, \"curves\": [...]}`), also one a 3D sketch keeps in its\n  planar records after `sketch3d.convert` (the path `{\"spatial_sketch\":\n  …}`). A 3D sketch's own reference curve of the curve (`sketch3d.include`)\n  is no path piece and is refused as such (`spatial_path::not_a_piece`).\n  Each piece is checked as the feature reads it (moved, projected) with\n  the source curve's tolerance; any other piece is not checked.\n",
+    "truncated": false
+  }
+]

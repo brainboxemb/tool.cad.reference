@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Motion studies and contact sets",
+    "permitted": true,
+    "purpose": "Lists the pairs of bodies in the active contact sets that pass through each other at the timeline marker.",
+    "query": "contact_check",
+    "section": "Motion studies and contact sets",
+    "sections": [],
+    "text": "Motion studies and contact sets\n\n| Query | Fields | Result |\n|---|---|---|\n| `contact_check` | | `overlaps`: the pairs of the active sets that pass through each other at the marker (`set`, `volume`, `bodies`) |\n\n## Long live queries as model jobs\n\nA live `model_query` (docs/mcp.md) reads the window's document on its UI\nthread. The analyses that check exact geometry across many bodies or many\npositions run on the model's worker as a model job instead, as the\napplication's own analyses do: `interference`, `assembly_path`,\n`contact_check`, `print_overhangs`, `print_thickness`, `print_min_gap`,\n`draft_analysis`, `point_cloud_deviation`, `min_radius_analysis`,\n`accessibility_analysis` (mitcad#2638) and `thickness_analysis`\n(`mitcad_mcp::query_jobs::JOB_QUERIES`; the bridge's `mcp_query_job`\nnames the job of a checked query, empty for one read inline). Their\nresult is the same as read inline; quick reads stay inline, since a job\nstops the background evaluation while it runs.\n",
+    "truncated": false
+  }
+]
