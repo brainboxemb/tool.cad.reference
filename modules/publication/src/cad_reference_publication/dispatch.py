@@ -6,7 +6,7 @@ import subprocess
 from .publish import git, remote_sha
 
 
-RENDERER = "latest-reference-v1"
+SCOPE = "latest-reference-v1"
 
 
 def read_at(repo, revision, path):
@@ -23,10 +23,10 @@ def pages_ready(repo):
         return False
     for sha in (main, build):
         git(repo, "fetch", "--no-tags", "origin", sha)
-    if read_at(repo, main, "site/PAGES_SCOPE.txt") != RENDERER:
+    if read_at(repo, main, "site/PAGES_SCOPE.txt") != SCOPE:
         return False
     for lane in ("main", "dev"):
-        if read_at(repo, build, f"{lane}/PAGES_SCOPE.txt") != RENDERER:
+        if read_at(repo, build, f"{lane}/PAGES_SCOPE.txt") != SCOPE:
             return False
         source = read_at(repo, build, f"{lane}/SOURCE_COMMIT.txt")
         if source is None:
@@ -34,7 +34,7 @@ def pages_ready(repo):
         if not re.fullmatch(r"[a-f0-9]{40}", source):
             raise ValueError(f"Invalid source revision in build:{lane}")
         git(repo, "fetch", "--no-tags", "origin", source)
-        if read_at(repo, source, "site/PAGES_SCOPE.txt") != RENDERER:
+        if read_at(repo, source, "site/PAGES_SCOPE.txt") != SCOPE:
             return False
     return remote_sha(repo, "main") == main and remote_sha(repo, "build") == build
 

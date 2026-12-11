@@ -236,12 +236,14 @@ def mitcad_content(out, content, item, *, latest_only=False):
                             "Includes documentation changes; runtime compatibility is not verified.", "",
                             link("Exact native JSON diff", native_link(prefix / "changes.md", prefix / diff_name)), ""]
             for kind, changes in sorted(delta.items()):
-                change_lines.extend(["## " + kind.title(), "",
-                                     *table(("Change", "Count", "Entries"), [
-                                         (state.title(), str(len(changes[state])),
-                                          ", ".join(link(key, f"{kind}/{key}.md") if state != "removed" else text(key)
-                                                    for key in sorted(changes[state])) or "None")
-                                         for state in ("added", "removed", "changed")])])
+                change_lines.extend(["## " + kind.title(), ""])
+                for state in ("added", "removed", "changed"):
+                    keys = sorted(changes[state])
+                    change_lines.extend([f"### {kind.title()}: {state} ({len(keys)})", ""])
+                    change_lines.extend(["- " + (link(key, f"{kind}/{key}.md")
+                                                 if state != "removed" else text(key))
+                                         for key in keys] or ["None."])
+                    change_lines.append("")
             write_page(content, prefix / "changes.md", f"Mitcad {version} changes", change_lines,
                        referenceBackend="mitcad", referenceVersion=version, referenceKind="changes")
             lines.extend([link("Version changes", "changes.md"), ""])

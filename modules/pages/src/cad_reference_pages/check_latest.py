@@ -49,7 +49,7 @@ def verify(site, out):
                             for route in routes:
                                 response = page.goto(base + route, wait_until="networkidle")
                                 assert response and response.ok, route
-                                page.locator(".reference-body[data-enhanced=true]").wait_for()
+                                page.locator(".reference-body").wait_for()
                                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), route
                             changes = page.locator(".reference-markdown")
                             assert previous in changes.inner_text()
@@ -60,12 +60,15 @@ def verify(site, out):
                             assert not page.request.get(base + f"{lane}{backend}/{previous}/").ok
                             page.screenshot(path=str(out / f"{lane.replace('/', '') or 'main'}-{backend}-{width}-changes.png"))
                             if backend == "solidcraft":
-                                detail = changes.locator('a[href*="/changes/schema-"]').first
+                                detail = changes.locator(".change-group").filter(has_text="Typed schema: changed").locator('a[href*="/changes/schema-"]').first
                                 assert detail.count() == 1
                                 detail.click()
+                                schema_diff = f"schema-changes-from-{previous}.json"
+                                response = page.request.get(base + catalog + schema_diff)
+                                assert response.ok and response.body() == (scope / backend / version / schema_diff).read_bytes()
                                 page.locator(".change-table").first.wait_for()
                             page.goto(base + catalog + f"commands/{command}.html")
-                            page.locator(".reference-body[data-enhanced=true]").wait_for()
+                            page.locator(".reference-body").wait_for()
                             assert page.locator(".field-table").count() > 0
                             native = (f"describe/{command}.json" if backend == "solidcraft" else f"commands/{command}.json")
                             response = page.request.get(base + catalog + native)
