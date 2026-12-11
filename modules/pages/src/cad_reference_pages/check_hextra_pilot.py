@@ -127,11 +127,18 @@ def verify(site, out):
                 # A corrupt response must never reach the Markdown renderer.
                 if (site / "_packs").is_dir():
                     page = browser.new_page()
-                    page.route("**/_packs/*.txt", lambda route: route.fulfill(
-                        status=200, content_type="text/plain", body="corrupt pack"))
+                    def corrupt(route):
+                        response = route.fetch()
+                        data = bytearray(response.body())
+                        # Mutate every byte so the selected range is always corrupted,
+                        # even when it starts well inside a shared pack.
+                        for i in range(len(data)):
+                            data[i] ^= 1
+                        route.fulfill(status=200, content_type="text/plain", body=bytes(data))
+                    page.route("**/_packs/*.txt", corrupt)
                     page.goto(base + "solidcraft/0.50.0/commands/solid.box.html")
                     page.locator('[data-viewer-pending="error"]').wait_for()
-                    assert "pack range" in page.locator('[data-pilot-shell] [role="status"]').inner_text()
+                    assert "Document digest mismatch" in page.locator('[data-pilot-shell] [role="status"]').inner_text()
                     assert page.locator(".reference-markdown").inner_text() == ""
                     page.close()
                 browser.close()
