@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from cad_reference_pages.payload import measure_payload, report_payload
+from cad_reference_pages.payload import measure_payload, report_payload, require_capacity
 
 
 class PayloadTests(unittest.TestCase):
@@ -69,3 +69,14 @@ class PayloadTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(ValueError):
                 measure_payload(Path(directory) / "missing")
+
+    def test_publication_guard_refuses_oversized_site(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_bytes(b"1234")
+            with patch("cad_reference_pages.payload.PUBLISHED_SITE_LIMIT_BYTES", 4):
+                with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    self.assertFalse(require_capacity(root)["over_limit"])
+                    (root / "index.html").write_bytes(b"12345")
+                    with self.assertRaisesRegex(RuntimeError, "refusing publication"):
+                        require_capacity(root)

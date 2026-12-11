@@ -60,6 +60,6 @@ export function renderDocument(body, markdown, sourcePath, scope, {hextra = fals
       pre.before(wrapper);
       wrapper.append(pre);
     }
-    }
+  }
   installNativeBlocks(body, nativeBlocks, scope);
 }

@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import tempfile
 
-from .payload import report_payload
+from .payload import report_payload, require_capacity
 from .theme import theme_scope, read_format
 from cad_reference_publication.publish import git, remote_sha, fetch_parent, output_tree, publish_tree
 
@@ -54,7 +54,7 @@ def publish_pages(repo, build, out, *, base_url):
         dev = extract_template(repo, build / "dev", root / "dev")
         assemble(build, out, theme=main, dev_theme=dev, base_url=base_url)
     (out / "BUILD_COMMIT.txt").write_text(source + "\n", encoding="utf-8")
-    report_payload(out)
+    require_capacity(out)
     tree = output_tree(repo, out)
     parent = fetch_parent(repo, "gh-pages")
     if remote_sha(repo, "build") != source:

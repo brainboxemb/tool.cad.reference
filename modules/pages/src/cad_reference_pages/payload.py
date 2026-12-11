@@ -58,3 +58,13 @@ def report_payload(root: Path) -> dict:
             file=sys.stderr,
         )
     return inventory
+
+def require_capacity(root: Path) -> dict:
+    """Fail before any publication write when the documented site limit is exceeded."""
+    inventory = report_payload(root)
+    if inventory["over_limit"]:
+        raise RuntimeError(
+            f"Pages payload {inventory['total_bytes']} exceeds "
+            f"{inventory['limit_bytes']} bytes; refusing publication"
+        )
+    return inventory
