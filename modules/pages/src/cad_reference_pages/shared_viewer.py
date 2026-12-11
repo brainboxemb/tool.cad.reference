@@ -17,7 +17,7 @@ from .native_store import BACKENDS, build_native_store, native_routes, verify_na
 from .theme import read_format, routes
 
 
-DYNAMIC_KINDS = {"command", "change-detail"}
+DYNAMIC_KINDS = {"command", "change-detail", "native-reference"}
 
 
 def shell_route(front):
@@ -33,6 +33,23 @@ def shell_route(front):
 def write_metadata(path, front):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(front, ensure_ascii=False) + "\n\n", encoding="utf-8")
+
+
+def native_reference_document(path, source, front):
+    """Project only a verified pointer to the already published full native Markdown."""
+    relative = f"mitcad/{front['referenceVersion']}/reference.md"
+    if (front.get("referenceBackend") != "mitcad" or
+            not re.fullmatch(r"\d+\.\d+\.\d+", front["referenceVersion"]) or
+            front.get("nativeReferenceSource") != relative):
+        raise ValueError(f"Invalid native reference source: {path}")
+    original = (source / relative).read_bytes()
+    generated = path.read_text(encoding="utf-8")
+    _, end = json.JSONDecoder().raw_decode(generated)
+    if generated[end:] != "\n\n" + original.decode("utf-8").rstrip() + "\n":
+        raise ValueError(f"Native reference Markdown differs from captured source: {path}")
+    metadata = dict(front, pilotReference={"source": relative, "bytes": len(original),
+                                         "sha256": hashlib.sha256(original).hexdigest()})
+    return json.dumps(metadata, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8") + b"\n\n"
 
 
 def prepare_shared_scope(source, stage, objects, *, asset_root, scope_root, defer_native=False, packed=False, fallback_base=None, manifest_routes=None):
@@ -58,7 +75,10 @@ def prepare_shared_scope(source, stage, objects, *, asset_root, scope_root, defe
             shutil.copyfile(path, target)
             continue
         dynamic.add(route)
-        raw, compact = compact_document(path, source) if defer_native else (path.read_bytes(), False)
+        if front["referenceKind"] == "native-reference":
+            raw, compact = native_reference_document(path, source, front), True
+        else:
+            raw, compact = compact_document(path, source) if defer_native else (path.read_bytes(), False)
         obj = store_bytes(raw, objects)
         shell = shell_route(front)
         if shell not in shells:

@@ -9,6 +9,7 @@ from .changes_markdown import comparison_pages
 from .markdown import fence, native_fence, link, read, table, text, write_page
 from .schema_markdown import schema_markdown
 from .parameter_markdown import parameter_reference, schema_status
+from .native_markdown import rebase_fragments
 from cad_reference_mitcad.snapshot import schema_for
 
 
@@ -216,8 +217,17 @@ def mitcad_content(out, content, item):
     relative = prefix / "_index.md"
     manifest = item["source"]
     index = read(base / "index.json")
+    native_source = prefix / "reference.md"
+    full_reference = prefix / "native-reference.md"
+    # Preserve the full captured resource as independently readable Markdown.
+    # Pages can load its existing native bytes instead of publishing them twice.
+    write_page(content, full_reference, f"Mitcad {version} — full native reference",
+               [(out / native_source).read_text(encoding="utf-8")],
+               referenceBackend="mitcad", referenceVersion=version,
+               referenceKind="native-reference", nativeReferenceSource=native_source.as_posix())
     lines = ["Native headless MCP reference. Metadata does not verify geometry behavior or GUI availability.", "",
              f'{manifest["command_schema_count"]} native command schemas.', "",
+             link("Full native reference", "native-reference.md"), "",
              link("Original command reference", native_link(relative, prefix / "reference.md")), "",
              link("Capture provenance", native_link(relative, prefix / "SOURCE.json")), "",
              link("Upstream license", native_link(relative, prefix / "LICENSE")), ""]
@@ -266,7 +276,10 @@ def mitcad_content(out, content, item):
                 native = "".join(page.get("text", "") for page in value)
                 if value[0].get("example") and value[0]["example"] not in native:
                     body.extend(["## Upstream example (not replay-verified)", "", fence(str(value[0]["example"])), ""])
-                body.extend(["## Native reference text", "", native, ""])
+                body.extend(["## Native reference text", "",
+                             "Fragment links in the captured excerpt refer to the "
+                             + link("full native reference", "../native-reference.md") + ".", "",
+                             rebase_fragments(native, "../native-reference.md"), ""])
             write_page(content, doc, key, body, referenceBackend="mitcad", referenceVersion=version, referenceCategory=category, referenceKind="command")
             lines.append("- " + link(key, f"{category}/{key}.md") + (" — native lookup gap" if key in gaps else ""))
         lines.append("")

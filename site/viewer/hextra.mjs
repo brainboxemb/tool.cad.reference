@@ -30,6 +30,28 @@ async function loadPacked(digest) {
   return new TextDecoder('utf-8', {fatal: true}).decode(document);
 }
 
+async function loadNativeReference(front, resolveNative) {
+  const descriptor = front.pilotReference;
+  const expected = 'mitcad/' + front.referenceVersion + '/reference.md';
+  if (!descriptor || front.referenceBackend !== 'mitcad' ||
+      !/^\d+\.\d+\.\d+$/.test(front.referenceVersion) ||
+      descriptor.source !== expected || !Number.isSafeInteger(descriptor.bytes) ||
+      descriptor.bytes < 1 || !/^[a-f0-9]{64}$/.test(descriptor.sha256)) {
+    throw new Error('Invalid full native reference descriptor');
+  }
+  const source = new URL(expected, scope);
+  const target = resolveNative ? await resolveNative(source) : source;
+  const response = await fetch(target, {credentials: 'same-origin'});
+  if (!response.ok) throw new Error('Native reference unavailable');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  if (bytes.length !== descriptor.bytes ||
+      Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !== descriptor.sha256) {
+    throw new Error('Native reference digest mismatch');
+  }
+  return new TextDecoder('utf-8', {fatal: true}).decode(bytes);
+}
+
 async function render() {
   const params = new URLSearchParams(location.search);
   const digest = params.get('object') || '';
@@ -62,7 +84,8 @@ async function render() {
   root.querySelector('h1').textContent = front.title;
   document.title = front.title + ' | CAD Reference';
   const resolveNative = root.dataset.nativeRoot ? createNativeResolver(scope, root.dataset.nativeRoot) : null;
-  await renderDocument(body, markdown, 'content/' + route.slice(0, -5) + '.md', scope,
+  const content = front.referenceKind === 'native-reference' ? await loadNativeReference(front, resolveNative) : markdown;
+  await renderDocument(body, content, 'content/' + route.slice(0, -5) + '.md', scope,
     {hextra: true, nativeBlocks: front.pilotNativeBlocks || [], resolveNative});
   history.replaceState(null, '', target.href);
   status.remove();

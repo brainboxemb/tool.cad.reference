@@ -1,9 +1,13 @@
 {{- $dest := .Destination -}}
-{{- if and .PageInner.File (not (hasPrefix $dest "/")) (findRE `^[a-zA-Z0-9_./-]+$` $dest) -}}
-  {{- $resolved := path.Join "content" .PageInner.File.Dir $dest -}}
+{{- $path := replaceRE `#.*{{- $dest := .Destination -}}
+ "" $dest -}}
+{{- $fragment := strings.TrimPrefix $path $dest -}}
+{{- if and .PageInner.File (not (hasPrefix $path "/")) (findRE `^[a-zA-Z0-9_./-]+{{- $dest := .Destination -}}
+ $path) -}}
+  {{- $resolved := path.Join "content" .PageInner.File.Dir $path -}}
   {{- if hasPrefix $resolved "content/" -}}
     {{- if isset site.Data.reference_routes $resolved -}}
-      {{- $dest = relURL (index site.Data.reference_routes $resolved) -}}
+      {{- $dest = printf "%s%s" (relURL (index site.Data.reference_routes $resolved)) $fragment -}}
     {{- end -}}
   {{- else if not (hasPrefix $resolved "../") -}}
     {{- $mapped := "" -}}
@@ -11,9 +15,9 @@
       {{- if isset . $resolved -}}{{- $mapped = index . $resolved -}}{{- end -}}
     {{- end -}}
     {{- if $mapped -}}
-      {{- $dest = $mapped -}}
+      {{- $dest = printf "%s%s" $mapped $fragment -}}
     {{- else if fileExists (printf "static/%s" $resolved) -}}
-      {{- $dest = relURL $resolved -}}
+      {{- $dest = printf "%s%s" (relURL $resolved) $fragment -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

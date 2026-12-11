@@ -13,12 +13,28 @@
   setSidebar();
   desktop.addEventListener('change', setSidebar);
 
+  const nativeNotice = root.dataset.kind === 'native-reference' ? document.createElement('p') : null;
+  if (nativeNotice) {
+    nativeNotice.hidden = true;
+    nativeNotice.setAttribute('role', 'status');
+    nativeNotice.className = 'native-anchor-notice';
+    body.before(nativeNotice);
+  }
   function revealAnchor() {
+    if (nativeNotice) nativeNotice.hidden = true;
     if (!location.hash) return;
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
     const target = document.getElementById(id);
-    if (!target || !body.contains(target)) return;
+    if (!target || !body.contains(target)) {
+      if (nativeNotice) {
+        nativeNotice.textContent = 'The captured native reference does not resolve this fragment: #' + id +
+          '. The full version-specific text is shown below; no replacement target has been inferred.';
+        nativeNotice.hidden = false;
+        nativeNotice.scrollIntoView({block: 'start'});
+      }
+      return;
+    }
     for (let node = target; node && node !== body; node = node.parentElement) {
       if (node.tagName === 'DETAILS') node.open = true;
     }
@@ -158,6 +174,10 @@
     summary.append(preview, action);
     details.append(summary, content);
     cell.append(details);
+  }
+
+  if (root.dataset.kind === 'native-reference') {
+    for (const table of body.querySelectorAll('table')) wrapTable(table, 'reference-table');
   }
 
   if (root.dataset.kind === 'overview') {

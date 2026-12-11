@@ -17,18 +17,20 @@ export function parseDocument(raw) {
 }
 
 export function resolveLink(href, sourcePath, scope) {
-  if (!/^[a-zA-Z0-9_./-]+$/.test(href) || href.startsWith('/')) return href;
+  const match = /^([a-zA-Z0-9_./-]+)(#.*)?$/.exec(href);
+  if (!match || href.startsWith('/')) return href;
+  const [, relative, fragment = ''] = match;
   const source = new URL(sourcePath, scope);
-  const target = new URL(href, source);
+  const target = new URL(relative, source);
   if (!target.pathname.startsWith(scope.pathname)) return href;
   const path = target.pathname.slice(scope.pathname.length);
-  if (!path.startsWith('content/')) return target.href;
+  if (!path.startsWith('content/')) return target.href + fragment;
   const document = path.slice('content/'.length);
   if (document.endsWith('/_index.md') || document === '_index.md') {
-    return new URL(document.slice(0, -'_index.md'.length), scope).href;
+    return new URL(document.slice(0, -'_index.md'.length), scope).href + fragment;
   }
   if (document.endsWith('.md')) {
-    return new URL(document.slice(0, -3) + '.html', scope).href;
+    return new URL(document.slice(0, -3) + '.html', scope).href + fragment;
   }
   return href;
 }
