@@ -1,4 +1,5 @@
 """Rebase fragment links from captured excerpts to their full native document."""
+import posixpath
 import re
 
 
@@ -8,13 +9,15 @@ FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
 # that syntax, including code examples, is retained.
 INLINE = re.compile(
     r"\\[^\n]|(?<!\x60)(?P<ticks>\x60+)(?!\x60).*?(?<!\x60)(?P=ticks)(?!\x60)"
-    r"|(?P<link>\]\((?P<fragment>#[A-Za-z0-9_%.:\-]+)(?=[ \t)]))",
+    r"|(?P<link>\]\((?P<destination>#[A-Za-z0-9_%.:\-]+|\.\./[A-Za-z0-9_./-]+(?:#[A-Za-z0-9_%.:\-]+)?)(?=[ \t)]))",
     re.DOTALL,
 )
 
 
-def rebase_fragments(markdown, target):
-    """Return a readable excerpt whose original fragment links have full scope."""
+def rebase_fragments(markdown, target, upstream_commit=None):
+    """Project native links in the context of their original full document."""
+    if upstream_commit is not None and not re.fullmatch(r"[a-f0-9]{40}", upstream_commit):
+        raise ValueError("Invalid native upstream revision")
     parts, prose, opened = [], [], None
 
     def flush():
@@ -24,7 +27,16 @@ def rebase_fragments(markdown, target):
         def replace(match):
             if match.group("link") is None:
                 return match.group()
-            return "](" + target + match.group("fragment")
+            destination = match.group("destination")
+            if destination.startswith("#"):
+                return "](" + target + destination
+            if upstream_commit:
+                path, separator, fragment = destination.partition("#")
+                resolved = posixpath.normpath(posixpath.join("core/model-api/src", path))
+                if resolved != "." and not resolved.startswith(("../", "/")):
+                    return ("](https://github.com/mitcad/Mitcad/blob/" + upstream_commit + "/"
+                            + resolved + separator + fragment)
+            return match.group()
 
         parts.append(INLINE.sub(replace, "".join(prose)))
         prose.clear()

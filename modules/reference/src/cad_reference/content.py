@@ -218,13 +218,17 @@ def mitcad_content(out, content, item):
     manifest = item["source"]
     index = read(base / "index.json")
     native_source = prefix / "reference.md"
+    upstream_commit = manifest.get("upstream_commit")
+    if not isinstance(upstream_commit, str) or not re.fullmatch(r"[a-f0-9]{40}", upstream_commit):
+        upstream_commit = None
     full_reference = prefix / "native-reference.md"
     # Preserve the full captured resource as independently readable Markdown.
     # Pages can load its existing native bytes instead of publishing them twice.
     write_page(content, full_reference, f"Mitcad {version} — full native reference",
                [(out / native_source).read_text(encoding="utf-8")],
                referenceBackend="mitcad", referenceVersion=version,
-               referenceKind="native-reference", nativeReferenceSource=native_source.as_posix())
+               referenceKind="native-reference", nativeReferenceSource=native_source.as_posix(),
+               nativeUpstreamCommit=upstream_commit)
     lines = ["Native headless MCP reference. Metadata does not verify geometry behavior or GUI availability.", "",
              f'{manifest["command_schema_count"]} native command schemas.', "",
              link("Full native reference", "native-reference.md"), "",
@@ -279,7 +283,7 @@ def mitcad_content(out, content, item):
                 body.extend(["## Native reference text", "",
                              "Fragment links in the captured excerpt refer to the "
                              + link("full native reference", "../native-reference.md") + ".", "",
-                             rebase_fragments(native, "../native-reference.md"), ""])
+                             rebase_fragments(native, "../native-reference.md", upstream_commit), ""])
             write_page(content, doc, key, body, referenceBackend="mitcad", referenceVersion=version, referenceCategory=category, referenceKind="command")
             lines.append("- " + link(key, f"{category}/{key}.md") + (" — native lookup gap" if key in gaps else ""))
         lines.append("")

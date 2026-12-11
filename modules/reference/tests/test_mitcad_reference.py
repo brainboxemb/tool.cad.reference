@@ -36,6 +36,7 @@ class MitcadReferenceTests(unittest.TestCase):
             full = (base / "native-reference.md").read_text()
             metadata, end = json.JSONDecoder().raw_decode(full)
             self.assertEqual(metadata["nativeReferenceSource"], "mitcad/0.70.0/reference.md")
+            self.assertEqual(metadata["nativeUpstreamCommit"], item["source"]["upstream_commit"])
             original = (dest / metadata["nativeReferenceSource"]).read_text()
             self.assertEqual(full[end + 2:], original.rstrip() + "\n")
             self.assertIn("native lookup gap", (base / "_index.md").read_text())

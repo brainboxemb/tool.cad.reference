@@ -86,7 +86,8 @@ async function render() {
   const resolveNative = root.dataset.nativeRoot ? createNativeResolver(scope, root.dataset.nativeRoot) : null;
   const content = front.referenceKind === 'native-reference' ? await loadNativeReference(front, resolveNative) : markdown;
   await renderDocument(body, content, 'content/' + route.slice(0, -5) + '.md', scope,
-    {hextra: true, nativeBlocks: front.pilotNativeBlocks || [], resolveNative});
+    {hextra: true, nativeBlocks: front.pilotNativeBlocks || [], resolveNative,
+      upstreamCommit: front.referenceKind === 'native-reference' ? front.nativeUpstreamCommit : null});
   history.replaceState(null, '', target.href);
   status.remove();
   root.dataset.viewerPending = 'false';

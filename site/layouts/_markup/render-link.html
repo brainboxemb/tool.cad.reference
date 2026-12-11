@@ -1,7 +1,13 @@
 {{- $dest := .Destination -}}
 {{- $path := replaceRE `#.*$` "" $dest -}}
 {{- $fragment := strings.TrimPrefix $path $dest -}}
-{{- if and .PageInner.File (not (hasPrefix $path "/")) (findRE `^[a-zA-Z0-9_./-]+$` $path) -}}
+{{- $commit := .PageInner.Params.nativeUpstreamCommit | default "" -}}
+{{- if and (eq .PageInner.Params.referenceKind "native-reference") (findRE `^[a-f0-9]{40}$` $commit) (hasPrefix $path "../") (findRE `^[a-zA-Z0-9_./-]+$` $path) -}}
+  {{- $upstreamPath := path.Join "core/model-api/src" $path -}}
+  {{- if and (ne $upstreamPath ".") (not (hasPrefix $upstreamPath "../")) -}}
+    {{- $dest = printf "https://github.com/mitcad/Mitcad/blob/%s/%s%s" $commit $upstreamPath $fragment -}}
+  {{- end -}}
+{{- else if and .PageInner.File (not (hasPrefix $path "/")) (findRE `^[a-zA-Z0-9_./-]+$` $path) -}}
   {{- $resolved := path.Join "content" .PageInner.File.Dir $path -}}
   {{- if hasPrefix $resolved "content/" -}}
     {{- if isset site.Data.reference_routes $resolved -}}
