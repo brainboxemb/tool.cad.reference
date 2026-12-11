@@ -35,11 +35,13 @@ jobs:
         with:
           hugo-version: "0.169.0"
           extended: true
+      - name: Install pinned browser Markdown parser
+        run: npm install --prefix "$RUNNER_TEMP/reference-renderer" --no-save --ignore-scripts markdown-it@15.0.3
       - name: Assemble and publish both scopes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python -m cad_reference_pages.assemble --build prepared-build --out generated-site --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" --publish
+          python -m cad_reference_pages.assemble --build prepared-build --out generated-site --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" --publish --shared --parser "$RUNNER_TEMP/reference-renderer/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-renderer/node_modules/markdown-it/LICENSE" --repository "${{ github.repository }}"
       - name: Resolve configured Pages source
         id: mode
         env:

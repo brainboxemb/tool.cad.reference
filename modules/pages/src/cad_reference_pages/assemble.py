@@ -75,17 +75,26 @@ def assemble_shared_candidate(repo, build, out, *, base_url, parser, license_fil
     return source
 
 
-def publish_pages(repo, build, out, *, base_url):
-    source = git(build, "rev-parse", "HEAD")
-    if remote_sha(repo, "build") != source:
-        raise RuntimeError("Build advanced; refusing stale Pages publication")
-    with tempfile.TemporaryDirectory(prefix="reference-templates-") as temp:
-        root = Path(temp)
-        main = extract_template(repo, build / "main", root / "main")
-        dev = extract_template(repo, build / "dev", root / "dev")
-        assemble(build, out, theme=main, dev_theme=dev, base_url=base_url)
-    (out / "BUILD_COMMIT.txt").write_text(source + "\n", encoding="utf-8")
-    require_capacity(out)
+def publish_pages(repo, build, out, *, base_url, shared=False, parser=None,
+                  license_file=None, repository=None):
+    """Publish only a fully assembled, current and capacity-qualified site."""
+    if shared:
+        if not all((parser, license_file, repository)):
+            raise ValueError("Shared publication requires a pinned parser, license and repository")
+        source = assemble_shared_candidate(repo, build, out, base_url=base_url,
+                                           parser=parser, license_file=license_file,
+                                           repository=repository)
+    else:
+        source = git(build, "rev-parse", "HEAD")
+        if remote_sha(repo, "build") != source:
+            raise RuntimeError("Build advanced; refusing stale Pages publication")
+        with tempfile.TemporaryDirectory(prefix="reference-templates-") as temp:
+            root = Path(temp)
+            main = extract_template(repo, build / "main", root / "main")
+            dev = extract_template(repo, build / "dev", root / "dev")
+            assemble(build, out, theme=main, dev_theme=dev, base_url=base_url)
+        (out / "BUILD_COMMIT.txt").write_text(source + "\n", encoding="utf-8")
+        require_capacity(out)
     tree = output_tree(repo, out)
     parent = fetch_parent(repo, "gh-pages")
     if remote_sha(repo, "build") != source:
@@ -98,6 +107,7 @@ def main():
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--shared", action="store_true", help="Publish the compatible packed Hextra renderer")
     parser.add_argument("--shared-candidate", action="store_true", help="Source-pinned shared viewer rehearsal; never publish")
     parser.add_argument("--parser", type=Path)
     parser.add_argument("--license", type=Path)
@@ -108,14 +118,21 @@ def main():
     parser.add_argument("--base-url", required=True)
     args = parser.parse_args()
     if args.shared_candidate:
-        if args.publish or args.compact or args.theme or args.dev_theme or not all((args.parser, args.license, args.repository)):
+        if args.publish or args.shared or args.compact or args.theme or args.dev_theme or not all((args.parser, args.license, args.repository)):
             parser.error("Shared candidate requires parser, license and repository; no publication or template overrides")
         print(assemble_shared_candidate(Path.cwd(), args.build.resolve(), args.out.resolve(),
                                         base_url=args.base_url, parser=args.parser.resolve(),
                                         license_file=args.license.resolve(), repository=args.repository))
         return
+    if args.shared:
+        if not args.publish or args.compact or args.theme or args.dev_theme or not all((args.parser, args.license, args.repository)):
+            parser.error("Shared publication requires --publish, parser, license and repository; no template overrides")
+        print(publish_pages(Path.cwd(), args.build.resolve(), args.out.resolve(), base_url=args.base_url,
+                            shared=True, parser=args.parser.resolve(), license_file=args.license.resolve(),
+                            repository=args.repository))
+        return
     if args.parser or args.license or args.repository:
-        parser.error("Parser, license and repository are only for shared-candidate rehearsal")
+        parser.error("Parser, license and repository are only for shared rendering")
     if args.publish:
         if args.theme or args.dev_theme or args.compact:
             parser.error("Publication resolves templates from recorded source commits; compact is local only")

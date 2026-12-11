@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from cad_reference_pages.assemble import assemble, assemble_shared_candidate, extract_template, source_sha
+from cad_reference_pages.assemble import assemble, assemble_shared_candidate, extract_template, publish_pages, source_sha
 from cad_reference_pages.theme import FORMAT
 from cad_reference_publication.publish import git
 
@@ -111,3 +111,30 @@ class PagesTests(unittest.TestCase):
                                           base_url="https://example.invalid/ref/", parser=root / "parser",
                                           license_file=root / "LICENSE", repository="example/reference")
             extract.assert_not_called()
+
+    def test_shared_publication_writes_only_after_candidate_and_freshness(self):
+        root = Path("unused")
+        commit = "a" * 40
+        options = {"base_url": "https://example.invalid/ref/", "shared": True,
+                   "parser": root / "parser", "license_file": root / "LICENSE",
+                   "repository": "example/reference"}
+        with patch("cad_reference_pages.assemble.assemble_shared_candidate", side_effect=RuntimeError("capacity")), \
+             patch("cad_reference_pages.assemble.output_tree") as tree:
+            with self.assertRaisesRegex(RuntimeError, "capacity"):
+                publish_pages(root, root / "build", root / "out", **options)
+            tree.assert_not_called()
+        with patch("cad_reference_pages.assemble.assemble_shared_candidate", return_value=commit), \
+             patch("cad_reference_pages.assemble.output_tree", return_value="tree"), \
+             patch("cad_reference_pages.assemble.fetch_parent", return_value="old"), \
+             patch("cad_reference_pages.assemble.remote_sha", return_value="advanced"), \
+             patch("cad_reference_pages.assemble.publish_tree") as write:
+            with self.assertRaisesRegex(RuntimeError, "Build advanced"):
+                publish_pages(root, root / "build", root / "out", **options)
+            write.assert_not_called()
+        with patch("cad_reference_pages.assemble.assemble_shared_candidate", return_value=commit), \
+             patch("cad_reference_pages.assemble.output_tree", return_value="tree"), \
+             patch("cad_reference_pages.assemble.fetch_parent", return_value="old"), \
+             patch("cad_reference_pages.assemble.remote_sha", return_value=commit), \
+             patch("cad_reference_pages.assemble.publish_tree", return_value="published") as write:
+            self.assertEqual(publish_pages(root, root / "build", root / "out", **options), "published")
+            self.assertEqual(write.call_args.args, (root, "gh-pages", "tree", "old", "Pages from build " + commit))

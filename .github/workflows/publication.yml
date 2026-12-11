@@ -43,20 +43,7 @@ jobs:
           name: cad-reference
           path: build/reference
           if-no-files-found: error
-      - name: Dispatch Pages
+      - name: Dispatch Pages when both source-pinned renderers are compatible
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          git fetch --no-tags origin refs/heads/main
-          if ! git cat-file -e FETCH_HEAD:site/REFERENCE_FORMAT.json; then
-            echo "::notice::Markdown scope ready; waiting for compatible main Pages workflow."
-            exit 0
-          fi
-          git fetch --no-tags origin refs/heads/build
-          for lane in main dev; do
-            if ! git cat-file -e "FETCH_HEAD:$lane/REFERENCE_FORMAT.json"; then
-              echo "::notice::Waiting for compatible $lane build scope."
-              exit 0
-            fi
-          done
-          gh workflow run pages.yml --ref main
+        run: python -m cad_reference_publication.dispatch
