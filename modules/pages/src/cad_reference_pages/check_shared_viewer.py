@@ -166,6 +166,9 @@ def verify(site, out, *, native_anchor_audit=None):
                             parity[key] = assert_native_anchor_parity(page, native_anchor_audit[key])
                         assert page.locator(".native-anchor-notice").is_hidden()
                         assert page.request.get(reference_url).body() == reference_bytes
+                        architecture = ("https://github.com/mitcad/Mitcad/blob/"
+                                        "806a4210126ab977ba678708dd476496ddbd2968/docs/architecture.md")
+                        assert page.locator(f'.reference-markdown a[href="{architecture}"]').count() > 0
                         page.evaluate("location.hash = 'cad-reference-qualification-missing-anchor'")
                         notice = page.locator(".native-anchor-notice")
                         notice.wait_for(state="visible")
@@ -175,6 +178,7 @@ def verify(site, out, *, native_anchor_audit=None):
                         expected = ("https://github.com/mitcad/Mitcad/blob/"
                                     "806a4210126ab977ba678708dd476496ddbd2968/"
                                     "core/model-api/src/commands.md#fitting-the-face-to-the-thread-mitcad1632")
+                        page.wait_for_function("(href) => document.querySelector(\'.native-anchor-notice a\')?.getAttribute(\'href\') === href", arg=expected)
                         assert upstream.get_attribute("href") == expected
                         page.evaluate("location.hash = 'fillet'")
                         notice.wait_for(state="hidden")
@@ -250,6 +254,21 @@ def verify(site, out, *, native_anchor_audit=None):
                     assert "Document digest mismatch" in page.locator('[data-pilot-shell] [role="status"]').inner_text()
                     assert page.locator(".reference-markdown").inner_text() == ""
                     page.close()
+                # The full reference is a separate verified source fetch, not
+                # merely trusted because its compact descriptor was verified.
+                page = browser.new_page()
+                reference_url, _ = native_url(site, base, "", "mitcad/0.70.0/reference.md")
+                def corrupt_reference(route):
+                    response = route.fetch()
+                    raw = bytearray(response.body())
+                    raw[0] ^= 1
+                    route.fulfill(status=200, content_type="text/markdown", body=bytes(raw))
+                page.route(reference_url, corrupt_reference)
+                page.goto(base + "mitcad/0.70.0/native-reference.html")
+                page.locator('[data-viewer-pending="error"]').wait_for()
+                assert "Native reference digest mismatch" in page.locator('[data-pilot-shell] [role="status"]').inner_text()
+                assert page.locator(".reference-markdown").inner_text() == ""
+                page.close()
                 browser.close()
         finally:
             server.shutdown()
