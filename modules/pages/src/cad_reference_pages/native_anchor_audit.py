@@ -102,6 +102,7 @@ def audit(site, base_url):
                     for key in unresolved],
                 "unresolved_full_reference_fragments": sorted(set(native_links) - original.ids),
                 "resolved_excerpt_fragments": sorted(set(excerpt_links) & original.ids),
+                "resolved_full_reference_fragments": sorted(set(native_links) & original.ids),
             }
     if not records:
         raise ValueError("No versioned Mitcad native reference pages were audited")

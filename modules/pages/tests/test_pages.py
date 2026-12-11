@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from cad_reference_pages.assemble import assemble, assemble_shared_candidate, extract_template, publish_pages, source_sha
 from cad_reference_pages.theme import FORMAT
-from cad_reference_publication.publish import git
+from cad_reference_publication.publish import git, publish, remote_sha
 
 
 def format_at(path):
@@ -145,3 +145,65 @@ class PagesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "compatible shared renderer"):
                 publish_pages(root, root / "build", root / "out", base_url="https://example.invalid/ref/")
             tree.assert_not_called()
+
+    def test_source_pinned_publication_in_disposable_git_repository(self):
+        """Use real Git scopes/refs; only the expensive Hugo renderer is replaced."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            remote, repo, scope = root / "remote", root / "repo", root / "scope"
+            for path in (remote, repo, scope):
+                path.mkdir()
+            git(remote, "init", "--bare")
+            git(repo, "init", "-b", "main")
+            git(repo, "config", "user.name", "Test")
+            git(repo, "config", "user.email", "test@example.invalid")
+            format_at(repo / "site")
+            (repo / "site/PAGES_RENDERER.txt").write_text("packed-hextra-v1\n")
+            (repo / "site/marker.txt").write_text("stable")
+            git(repo, "add", ".")
+            git(repo, "commit", "-m", "stable template")
+            main = git(repo, "rev-parse", "HEAD")
+            git(repo, "branch", "dev")
+            git(repo, "remote", "add", "origin", str(remote))
+            git(repo, "push", "origin", "main", "dev")
+            format_at(scope)
+            (scope / "README.md").write_text("generated reference")
+            (scope / "index.json").write_text("{}")
+            publish(repo, scope, "main")
+            git(repo, "switch", "dev")
+            (repo / "site/marker.txt").write_text("development")
+            git(repo, "commit", "-am", "development template")
+            dev = git(repo, "rev-parse", "HEAD")
+            git(repo, "push", "origin", "dev")
+            build_commit = publish(repo, scope, "dev")
+            build = root / "build"
+            git(root, "clone", "--branch", "build", "--single-branch", str(remote), str(build))
+            self.assertEqual(source_sha(build / "main"), main)
+            self.assertEqual(source_sha(build / "dev"), dev)
+            out = root / "site-output"
+            options = {"base_url": "https://example.invalid/ref/", "shared": True,
+                       "parser": root / "parser", "license_file": root / "LICENSE",
+                       "repository": "example/reference"}
+            def render(source, dest, **kwargs):
+                self.assertEqual(source, build)
+                self.assertEqual((kwargs["template"] / "marker.txt").read_text(), "stable")
+                self.assertEqual((kwargs["dev_template"] / "marker.txt").read_text(), "development")
+                self.assertEqual(kwargs["fallback_base"],
+                                 "https://github.com/example/reference/blob/" + build_commit)
+                dest.mkdir()
+                (dest / "index.html").write_text("fixture stable")
+                (dest / "dev").mkdir()
+                (dest / "dev/index.html").write_text("fixture development")
+            with patch("cad_reference_pages.assemble.build_shared_viewer", side_effect=render):
+                revision = publish_pages(repo, build, out, **options)
+            self.assertEqual(remote_sha(repo, "gh-pages"), revision)
+            self.assertEqual(git(remote, "show", revision + ":BUILD_COMMIT.txt"), build_commit)
+            self.assertEqual(git(remote, "show", revision + ":dev/index.html"), "fixture development")
+            (build / "main/index.json").write_text('{"dirty":true}')
+            with patch("cad_reference_pages.assemble.build_shared_viewer") as renderer:
+                with self.assertRaisesRegex(RuntimeError, "Build checkout is dirty"):
+                    publish_pages(repo, build, root / "dirty-output", **options)
+                renderer.assert_not_called()
+            self.assertEqual(remote_sha(repo, "gh-pages"), revision)
+            self.assertEqual(remote_sha(repo, "main"), main)
+            self.assertEqual(remote_sha(repo, "dev"), dev)

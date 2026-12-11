@@ -38,9 +38,19 @@ def assert_local_anchors(page):
     assert not missing, missing
 
 
-def verify(site, out):
+def assert_native_anchor_parity(page, expected):
+    known = sorted(set(expected["resolved_excerpt_fragments"]) |
+                   set(expected["resolved_full_reference_fragments"]))
+    missing = page.locator(".reference-markdown").evaluate("""(body, anchors) =>
+        anchors.filter(id => !body.contains(document.getElementById(id)))""", known)
+    assert not missing, (page.url, missing)
+    return len(known)
+
+
+def verify(site, out, *, native_anchor_audit=None):
     out.mkdir(parents=True, exist_ok=True)
     results = []
+    parity = {}
     with tempfile.TemporaryDirectory() as temp:
         (Path(temp) / "tool.cad.reference").symlink_to(site.resolve(), target_is_directory=True)
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temp))
@@ -151,6 +161,9 @@ def verify(site, out):
                         assert page.url == native_route + "#fillet"
                         assert reference_url in requests
                         assert page.locator(".reference-markdown #fillet").count() == 1
+                        if native_anchor_audit is not None:
+                            key = lane + "0.70.0"
+                            parity[key] = assert_native_anchor_parity(page, native_anchor_audit[key])
                         assert page.locator(".native-anchor-notice").is_hidden()
                         assert page.request.get(reference_url).body() == reference_bytes
                         page.evaluate("location.hash = 'cad-reference-qualification-missing-anchor'")
@@ -180,6 +193,19 @@ def verify(site, out):
                                         "first_command_pack_bytes": pack_bytes,
                                         "first_command_native_manifest_bytes": manifest_bytes})
                         page.close()
+                # Audit every other stable captured version against its independent
+                # Goldmark baseline; both lanes already cover the oldest full document.
+                if native_anchor_audit is not None:
+                    page = browser.new_page(viewport={"width": 1440, "height": 900})
+                    for key, expected in sorted(native_anchor_audit.items()):
+                        if "/" in key or key in parity:
+                            continue
+                        route = base + "mitcad/" + key + "/native-reference.html"
+                        page.goto(route)
+                        page.locator('[data-pilot-shell][data-enhanced="true"]').wait_for()
+                        assert page.url == route
+                        parity[key] = assert_native_anchor_parity(page, expected)
+                    page.close()
                 # A shell URL cannot select arbitrary objects from the shared store.
                 page = browser.new_page()
                 page.goto(base + "solidcraft/0.50.0/commands/solid.box.html")
@@ -223,14 +249,19 @@ def verify(site, out):
             server.shutdown()
             server.server_close()
     (out / "shared-viewer-results.json").write_text(json.dumps(results, indent=2) + "\n")
+    if native_anchor_audit is not None:
+        (out / "native-anchor-parity.json").write_text(json.dumps(parity, indent=2, sort_keys=True) + "\n")
+        print("Native anchor parity:", json.dumps(parity, sort_keys=True))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--native-anchor-audit", type=Path)
     args = parser.parse_args()
-    verify(args.site, args.out)
+    audit = json.loads(args.native_anchor_audit.read_text()) if args.native_anchor_audit else None
+    verify(args.site, args.out, native_anchor_audit=audit)
 
 
 if __name__ == "__main__":
