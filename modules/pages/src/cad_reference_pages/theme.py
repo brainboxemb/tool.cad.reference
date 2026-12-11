@@ -30,7 +30,7 @@ def routes(content):
     return result
 
 
-def theme_scope(source, target, template, base_url):
+def theme_scope(source, target, template, base_url, *, compact=False):
     read_format(source)
     read_format(template)
     expected = routes(source / "content")
@@ -51,7 +51,16 @@ def theme_scope(source, target, template, base_url):
                 shutil.copytree(path, static / path.name, dirs_exist_ok=True)
             else:
                 shutil.copyfile(path, static / path.name)
-        subprocess.run(["hugo", "--source", str(site), "--destination", str(output), "--baseURL", base_url], check=True)
+        command = ["hugo", "--source", str(site), "--destination", str(output), "--baseURL", base_url]
+        if compact:
+            # Experiment only: retain Hextra and ordinary HTML, omit token-level code spans.
+            hook = site / "layouts/_markup/render-codeblock.html"
+            if hook.exists():
+                raise ValueError(f"Refusing to overwrite an existing code-block hook: {hook}")
+            hook.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(site / "experiments/compact-codeblock.html", hook)
+            command.append("--minify")
+        subprocess.run(command, check=True)
         for route in expected:
             page = output / route
             if not page.is_file() or 'class="reference-body ' not in page.read_text(encoding="utf-8"):

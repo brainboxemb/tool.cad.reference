@@ -30,7 +30,7 @@ def extract_template(repo, scope, dest):
     return template
 
 
-def assemble(build, out, *, theme, dev_theme, base_url):
+def assemble(build, out, *, theme, dev_theme, base_url, compact=False):
     if out.exists() and any(out.iterdir()):
         raise ValueError("Pages output must be empty")
     for lane, template in (("main", theme), ("dev", dev_theme)):
@@ -38,8 +38,9 @@ def assemble(build, out, *, theme, dev_theme, base_url):
         read_format(scope)
         read_format(template)
         source_sha(scope)
-    theme_scope(build / "main", out, theme, base_url.rstrip("/") + "/")
-    theme_scope(build / "dev", out / "dev", dev_theme, base_url.rstrip("/") + "/dev/")
+    options = {"compact": True} if compact else {}
+    theme_scope(build / "main", out, theme, base_url.rstrip("/") + "/", **options)
+    theme_scope(build / "dev", out / "dev", dev_theme, base_url.rstrip("/") + "/dev/", **options)
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
 
@@ -66,18 +67,20 @@ def main():
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--compact", action="store_true", help="Local compact static HTML experiment")
     parser.add_argument("--theme", type=Path)
     parser.add_argument("--dev-theme", type=Path)
     parser.add_argument("--base-url", required=True)
     args = parser.parse_args()
     if args.publish:
-        if args.theme or args.dev_theme:
-            parser.error("Publication resolves templates from recorded source commits")
+        if args.theme or args.dev_theme or args.compact:
+            parser.error("Publication resolves templates from recorded source commits; compact is local only")
         print(publish_pages(Path.cwd(), args.build.resolve(), args.out.resolve(), base_url=args.base_url))
     else:
         if not args.theme or not args.dev_theme:
             parser.error("Local assembly requires both --theme and --dev-theme")
-        assemble(args.build, args.out, theme=args.theme, dev_theme=args.dev_theme, base_url=args.base_url)
+        assemble(args.build, args.out, theme=args.theme, dev_theme=args.dev_theme, base_url=args.base_url,
+                 compact=args.compact)
         report_payload(args.out)
 
 

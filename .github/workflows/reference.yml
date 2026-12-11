@@ -66,6 +66,12 @@ jobs:
       - name: Build experimental shared Markdown site (no publication)
         if: steps.inputs.outputs.changed == 'true'
         run: python -m cad_reference_pages.pilot --build prepared-build --out pilot-site --template site/pilot --parser "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/LICENSE" --base-url "https://brainboxemb.github.io/tool.cad.reference/"
+      - name: Build compact static HTML comparison (no publication)
+        if: steps.inputs.outputs.changed == 'true'
+        run: python -m cad_reference_pages.assemble --compact --build prepared-build --out compact-site --theme site --dev-theme site --base-url "https://brainboxemb.github.io/tool.cad.reference/"
+      - name: Compare publication experiments
+        if: steps.inputs.outputs.changed == 'true'
+        run: python -m cad_reference_pages.compare_experiments --original generated-site --compact compact-site --pilot pilot-site --out pilot-evidence/payload-comparison.json
       - name: Exercise experimental Markdown viewer
         if: steps.inputs.outputs.changed == 'true'
         run: python -m cad_reference_pages.check_pilot --site pilot-site --out pilot-evidence
