@@ -132,6 +132,13 @@ def verify(site, out):
                         assert page.locator("#native-schema .field-table").count() > 0
                         assert page.locator("#native-reference").count() == 1
                         assert_local_anchors(page)
+                        native_route = scope + "mitcad/0.70.0/native-reference.html"
+                        native_link = page.locator('.reference-markdown a[href$="/native-reference.html#fillet"]').first
+                        assert native_link.count() == 1
+                        assert native_link.evaluate("(e) => e.href") == native_route + "#fillet"
+                        # The complete native resource is fetched only on demand.
+                        reference_url, reference_bytes = native_url(site, base, lane, "mitcad/0.70.0/reference.md")
+                        assert reference_url not in requests
                         mitcad = page.get_by_role("link", name="Native JSON", exact=True)
                         mitcad_url, mitcad_bytes = native_url(site, base, lane, "mitcad/0.70.0/commands/add_feature.json")
                         assert mitcad.count() == 1
@@ -139,6 +146,20 @@ def verify(site, out):
                         assert page.request.get(mitcad_url).body() == mitcad_bytes
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
                         page.screenshot(path=str(out / f"hextra-{label}-{width}-mitcad.png"))
+                        native_link.click()
+                        page.locator('[data-pilot-shell][data-enhanced="true"]').wait_for()
+                        assert page.url == native_route + "#fillet"
+                        assert reference_url in requests
+                        assert page.locator(".reference-markdown #fillet").count() == 1
+                        assert page.locator(".native-anchor-notice").is_hidden()
+                        assert page.request.get(reference_url).body() == reference_bytes
+                        page.evaluate("location.hash = 'cad-reference-qualification-missing-anchor'")
+                        notice = page.locator(".native-anchor-notice")
+                        notice.wait_for(state="visible")
+                        assert "no replacement target has been inferred" in notice.inner_text()
+                        page.evaluate("location.hash = 'fillet'")
+                        notice.wait_for(state="hidden")
+                        assert page.locator(".reference-markdown #fillet").is_visible()
                         change = scope + "solidcraft/0.61.0/changes/schema-solid.box.html"
                         page.goto(change)
                         page.locator('[data-pilot-shell][data-enhanced="true"]').wait_for()
@@ -155,7 +176,7 @@ def verify(site, out):
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
                         assert not errors, errors
                         page.screenshot(path=str(out / f"hextra-{label}-{width}-change-detail.png"))
-                        results.append({"lane": label, "width": width, "pages": 3,
+                        results.append({"lane": label, "width": width, "pages": 4,
                                         "first_command_pack_bytes": pack_bytes,
                                         "first_command_native_manifest_bytes": manifest_bytes})
                         page.close()

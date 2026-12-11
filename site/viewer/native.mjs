@@ -33,6 +33,8 @@ export function createNativeResolver(scope, assetRoot) {
       throw new Error('Invalid native object descriptor');
     }
     const target = new URL(object, root);
+    target.hash = url.hash;
+    target.search = url.search;
     if (target.origin !== scope.origin || !target.pathname.startsWith(root.pathname)) {
       throw new Error('Native object escapes shared root');
     }

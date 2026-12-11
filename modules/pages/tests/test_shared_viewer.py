@@ -1,9 +1,10 @@
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
-from cad_reference_pages.shared_viewer import prepare_shared_scope, shell_route
+from cad_reference_pages.shared_viewer import native_reference_document, prepare_shared_scope, shell_route
 from cad_reference_pages.theme import FORMAT
 
 
@@ -88,3 +89,25 @@ class SharedViewerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             shell_route({"referenceBackend": "..", "referenceVersion": "1",
                          "referenceKind": "command"})
+
+    def test_native_reference_uses_existing_source_without_duplicate_body(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "mitcad/0.70.0/reference.md"
+            source.parent.mkdir(parents=True)
+            raw = b"# Native\n\n## Target\n\n" + b"x" * 10000 + b"\n"
+            source.write_bytes(raw)
+            front = {"referenceBackend": "mitcad", "referenceVersion": "0.70.0",
+                     "referenceKind": "native-reference", "nativeReferenceSource": "mitcad/0.70.0/reference.md",
+                     "url": "/mitcad/0.70.0/native-reference.html"}
+            page = root / "page.md"
+            page.write_bytes(json.dumps(front).encode() + b"\n\n" + raw)
+            projected = native_reference_document(page, root, front)
+            self.assertLess(len(projected), 500)
+            self.assertEqual(json.loads(projected)["pilotReference"], {
+                "source": "mitcad/0.70.0/reference.md", "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest()})
+            self.assertEqual(source.read_bytes(), raw)
+            page.write_bytes(page.read_bytes() + b"modified")
+            with self.assertRaisesRegex(ValueError, "differs from captured source"):
+                native_reference_document(page, root, front)
