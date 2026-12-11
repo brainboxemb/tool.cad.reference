@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from cad_reference_pages.assemble import assemble, extract_template, source_sha
+from cad_reference_pages.assemble import assemble, assemble_shared_candidate, extract_template, source_sha
 from cad_reference_pages.theme import FORMAT
 from cad_reference_publication.publish import git
 
@@ -63,3 +63,39 @@ class PagesTests(unittest.TestCase):
             template = extract_template(repo,scope,root/"extract")
             self.assertEqual((template/"marker.txt").read_text(),"first")
             self.assertEqual(source_sha(scope),first)
+
+    def test_shared_candidate_rejects_mixed_templates_and_pins_fallback(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            main, dev = root / "main", root / "dev"
+            for template in (main, dev):
+                format_at(template)
+            (main / "PAGES_RENDERER.txt").write_text("packed-hextra-v1\n")
+            build, out = root / "build", root / "public"
+            commit = "a" * 40
+            options = {"base_url": "https://example.invalid/ref/", "parser": root / "parser.mjs",
+                       "license_file": root / "LICENSE", "repository": "example/reference"}
+            with patch("cad_reference_pages.assemble.git", return_value=commit), \
+                 patch("cad_reference_pages.assemble.remote_sha", return_value=commit), \
+                 patch("cad_reference_pages.assemble.extract_template", side_effect=[main, dev]), \
+                 patch("cad_reference_pages.hextra_pilot.build_hextra_pilot") as renderer:
+                with self.assertRaisesRegex(RuntimeError, "compatible source-pinned dev"):
+                    assemble_shared_candidate(root, build, out, **options)
+                renderer.assert_not_called()
+            self.assertFalse(out.exists())
+            (dev / "PAGES_RENDERER.txt").write_text("packed-hextra-v1\n")
+            def render(build, out, **kwargs):
+                out.mkdir()
+                (out / "index.html").write_text("candidate")
+            with patch("cad_reference_pages.assemble.git", return_value=commit), \
+                 patch("cad_reference_pages.assemble.remote_sha", return_value=commit), \
+                 patch("cad_reference_pages.assemble.extract_template", side_effect=[main, dev]), \
+                 patch("cad_reference_pages.hextra_pilot.build_hextra_pilot", side_effect=render) as renderer:
+                self.assertEqual(assemble_shared_candidate(root, build, out, **options), commit)
+                self.assertEqual(renderer.call_args.kwargs["fallback_base"],
+                                 "https://github.com/example/reference/blob/" + commit)
+                self.assertTrue(renderer.call_args.kwargs["packed"])
+                self.assertTrue(renderer.call_args.kwargs["defer_native"])
+                self.assertEqual(renderer.call_args.kwargs["template"], main)
+                self.assertEqual(renderer.call_args.kwargs["dev_template"], dev)
+            self.assertEqual((out / "BUILD_COMMIT.txt").read_text(), commit + "\n")
