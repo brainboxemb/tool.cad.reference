@@ -207,6 +207,7 @@ occurrence: id or name; path?: [occurrence ids] (checked when given); bom_type: 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/occurrence.bom_type.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/occurrence.bom_type.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/occurrence.bom_type.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/occurrence.bom_type.md) | unchanged | unchanged |

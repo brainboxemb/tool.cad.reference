@@ -361,6 +361,7 @@ path: an exported .pdf, .svg or .step file; design? (default: the design's curre
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/file.verify_export.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/file.verify_export.md) | added | not compared |
 

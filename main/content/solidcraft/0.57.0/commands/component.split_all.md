@@ -257,6 +257,7 @@ folder?: where the part files go (default: the design's folder); overwrite?: boo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/component.split_all.md) | unchanged | unchanged |
 | 0.57.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

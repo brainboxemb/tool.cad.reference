@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Removes relations, dimensions, curves and points. Its reference: model_reference {\"command\": \"sketch3d.remove\"}.",
+  "examples": [
+    {
+      "cmd": "sketch3d.remove",
+      "items": [
+        "c3"
+      ],
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch3d.remove"
+    },
+    "dependents": {
+      "default": false,
+      "description": "Also what uses a listed point",
+      "type": "boolean"
+    },
+    "items": {
+      "description": "p<n>, c<n>, k<n>",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The 3D sketch (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "items"
+  ],
+  "title": "sketch3d.remove",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

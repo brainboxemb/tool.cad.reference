@@ -389,6 +389,7 @@ view: a saved view's id; to_mm: [x, y] for its centre; break_alignment?: place a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.view.move.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/drawing.view.move.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.view.move.md) | unchanged | unchanged |

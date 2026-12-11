@@ -302,6 +302,7 @@ module (mm), teeth (6..1000), pressure_angle? (deg, default 20), face_width? (mm
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/gear.insert.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/gear.insert.md) | added | not compared |
 

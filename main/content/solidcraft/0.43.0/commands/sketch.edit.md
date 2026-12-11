@@ -175,6 +175,7 @@ sketch: id or name; restore_marker?: nonnegative timeline position, null (end) o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.edit.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.edit.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.edit.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.edit.md) | unchanged | unchanged |

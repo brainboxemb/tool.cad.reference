@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets the design's configuration table. Result: rows (count), options, added, warnings. Its reference: model_reference {\"command\": \"set_configurations\"}.",
+  "examples": [
+    {
+      "cmd": "set_configurations",
+      "configurations": {
+        "options": [
+          "Size"
+        ],
+        "rows": [
+          {
+            "name": "M5",
+            "values": {
+              "Size": "'M5'"
+            }
+          },
+          {
+            "name": "M6",
+            "values": {
+              "Size": "'M6'"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cmd": "set_configurations",
+      "configurations": null
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_configurations"
+    },
+    "configurations": {
+      "additionalProperties": false,
+      "description": "The table; null or an empty table removes it (model_reference {\"section\": \"Configurations: options, rows and rules\"})",
+      "properties": {
+        "closed": {
+          "default": false,
+          "description": "Only the rows' combinations are valid",
+          "type": "boolean"
+        },
+        "default": {
+          "description": "The row a design is inserted in; the first when left out",
+          "type": "string"
+        },
+        "open": {
+          "description": "A closed table's open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "options": {
+          "description": "The options: user parameters' names in choice order",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "parameters": {
+          "description": "The other parameters a closed table's rows set",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "designation": {
+                "description": "How a bill of materials names a part made in this row",
+                "type": "string"
+              },
+              "name": {
+                "description": "Unique in the table (M5x16)",
+                "type": "string"
+              },
+              "part_number": {
+                "description": "The supplier's article number",
+                "type": "string"
+              },
+              "select": {
+                "description": "An old table's selector values; migrated into values",
+                "type": "object"
+              },
+              "supplier_url": {
+                "description": "The supplier's product page (https)",
+                "type": "string"
+              },
+              "values": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Expressions by parameter: the options' constants ('M5', \"16 mm\") and a closed table's other parameters",
+                "type": "object"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "comment": {
+                "type": "string"
+              },
+              "else": {
+                "description": "Actions when the condition does not hold",
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "enabled": {
+                "default": true,
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "then": {
+                "description": "Actions: an option's restriction (option with values, exclude, min, max, step), require (with message), forbid, in_table with columns, or warn (a message: the combination is allowed, and configure and the form report the warning)",
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "when": {
+                "description": "A condition (Color = 'Black'); true when left out",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "selectors": {
+          "description": "An old table's cascaded choices; migrated to options",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "set_configurations",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

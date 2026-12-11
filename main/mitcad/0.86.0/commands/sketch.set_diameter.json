@@ -1,0 +1,56 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.set_diameter",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes a radius dimension a diameter or a diameter a radius, in place; what uses its parameter keeps its value. Its reference: model_reference {\"command\": \"sketch.set_diameter\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.set_diameter",
+          "diameter": false,
+          "dimension": "k3",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.set_diameter"
+        },
+        "diameter": {
+          "default": true,
+          "description": "Diameter (true) or radius",
+          "type": "boolean"
+        },
+        "dimension": {
+          "description": "The dimension (k<n>)",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "dimension"
+      ],
+      "title": "sketch.set_diameter",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.set_diameter` | `dimension` (a `radius` or `diameter`), `diameter` (default true; false: a radius) | in place, driving or driven as it is; what uses its parameter keeps its value; undo step `Make Diameter in Sketch1` / `Make Radius in Sketch1` (see [Radius and diameter switched in place](#radius-and-diameter-switched-in-place-mitcad3213)) |\n\n## Radius and diameter switched in place\n\nGitHub mitcad/Mitcad#792. `sketch.set_diameter` makes a placed `radius`\ndimension a `diameter` (`\"diameter\": true`, the default) or a `diameter` a\n`radius` (`false`):\n\n```json\n{\"cmd\": \"sketch.set_diameter\", \"sketch\": \"F1\", \"dimension\": \"k3\", \"diameter\": false}\n```\n\nThe dimension keeps its id, its curve (a circle or an arc), its `text`\nposition and whether it drives; the sketch keeps its size. One undo step,\n`Make Diameter in Sketch1` or `Make Radius in Sketch1`; switching to what\nit is already changes nothing; any other kind of dimension is refused (\"the\ndimension is not a radius or a diameter\").\n",
+    "truncated": false
+  }
+]

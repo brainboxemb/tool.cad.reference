@@ -356,6 +356,7 @@ after?: a sheet (id or name; default the last); name?; size?: {standard: a3} or 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.sheet.add.md) | unchanged | input: modified |
 | [0.57.0](../../0.57.0/commands/drawing.sheet.add.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.sheet.add.md) | unchanged | unchanged |

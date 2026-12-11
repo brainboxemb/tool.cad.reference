@@ -547,6 +547,7 @@ name, expression (number or text), unit?: mm|cm|m|in|ft|deg|rad|""|text (new par
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/parameters.change.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/parameters.change.md) | metadata changed | input: modified |
 | [0.56.0](../../0.56.0/commands/parameters.change.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/parameters.change.md) | unchanged | unchanged |

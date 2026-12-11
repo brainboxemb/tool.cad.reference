@@ -1,0 +1,62 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Look up the model API reference: commands, queries, feature definitions, values and units, identities. Give at most one of these:\nNo arguments: the contents (the sections' headings), the names of every query, command and feature type this server permits, and the commands with a JSON Schema (schemas).\nsection: a heading or a name it lists (\"Values\", \"split_body\", \"Sketch commands\"). feature: a feature type's section with an example definition. Both come in brief: the fields and tables without nested details.\nquery, command: its entry, its table rows or the section that describes it in prose (section, path); a command also its JSON Schema (schema) where one exists, with this server's restrictions.\nsearch: the sections and excerpts that contain a text.\nguide (how to model well in MitCad rather than what exists): \"index\" lists the topics with when to read each, as the contents' guides do; read the topic that fits the task; \"bug-reporting\" after an unexpected result.\nSize: extended: true gives the whole text (for a query or a command also what other sections say of it). brief: true says an answer was shortened on purpose; truncated: true that it was cut at 64 kB: pass its next_offset as offset for the rest.\nResources: mitcad://reference/commands is the whole reference (about 1 MB), and mitcad://guide/<id> each guide.\nPictures: to see what a document looks like, model_render draws it (PNG).",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "command": {
+        "description": "A command's name (its cmd), e.g. \"add_feature\" or \"sketch.add_line\": its entry, and its JSON Schema where one exists",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "extended": {
+        "default": false,
+        "description": "With section or feature: the whole text instead of the brief one (nested details, every example, the subsections' texts); with query or command: its entry and what other sections of the reference say of it",
+        "type": "boolean"
+      },
+      "feature": {
+        "description": "A feature type (a definition's type), e.g. \"extrude\" or \"construction_plane\"",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "guide": {
+        "description": "A guide on how to model well here: \"index\" (the topics, with when to read each) or a topic's id, e.g. \"principles\", or \"bug-reporting\" for a report of an unexpected result",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "offset": {
+        "description": "Where a truncated answer continues: its next_offset",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "query": {
+        "description": "A query's name, e.g. \"bodies\" or \"faces\"",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "search": {
+        "description": "A text to find in any case, e.g. \"bbox\"",
+        "maxLength": 1024,
+        "minLength": 2,
+        "type": "string"
+      },
+      "section": {
+        "description": "A section's heading, or a name its heading lists, e.g. \"Values\", \"split_body\" or \"Sketch commands\"",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "name": "model_reference"
+}

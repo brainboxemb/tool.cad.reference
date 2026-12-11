@@ -465,6 +465,7 @@ parent: a saved view's id; mode?: folded (default) or along_reference: the view 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.view.auxiliary.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.view.auxiliary.md) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/drawing.view.auxiliary.md) | unchanged | unchanged |

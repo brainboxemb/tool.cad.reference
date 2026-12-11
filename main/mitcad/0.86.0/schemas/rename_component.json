@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Renames a component, by a name or by a text formula (one of the two). With a name, its only body, default-named, is renamed with it and the component's formula is taken off; a formula's value becomes the name and follows its parameters. Result: renamed_body (uid, name) or null, and with a formula name. Its reference: model_reference {\"command\": \"rename_component\"}.",
+  "examples": [
+    {
+      "cmd": "rename_component",
+      "component": "C2",
+      "name": "Bracket"
+    },
+    {
+      "cmd": "rename_component",
+      "component": "C2",
+      "formula": "'Panel ' & Width"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "rename_component"
+    },
+    "component": {
+      "description": "The component: its uid (C2; C0 the root) or name",
+      "type": "string"
+    },
+    "formula": {
+      "description": "A text formula giving the name, e.g. 'Panel ' & Width: refused when it cannot be evaluated, gives an empty name or one another component has; leave out with name",
+      "type": "string"
+    },
+    "name": {
+      "description": "Its new name (unique); leave out with formula",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "component"
+  ],
+  "title": "rename_component",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

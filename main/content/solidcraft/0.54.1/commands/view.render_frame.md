@@ -167,6 +167,7 @@ aspect?: 16:9|3:2|1:1|4:5|9:16|custom; thirds?, safe_area?, centre_mark?: bool. 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/view.render_frame.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/view.render_frame.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/view.render_frame.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

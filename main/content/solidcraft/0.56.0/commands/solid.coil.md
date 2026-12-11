@@ -1835,6 +1835,7 @@ diameter (optional when axis is a circular edge, a cylinder face or a flat end f
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/solid.coil.md) | metadata changed | input: modified, output: modified |
 | [0.57.0](../../0.57.0/commands/solid.coil.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/solid.coil.md) | unchanged | input: modified |

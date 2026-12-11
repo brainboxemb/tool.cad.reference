@@ -754,6 +754,7 @@ bodies?: [names] (default: every solid body, in world placement, but those in `a
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/inspect.clearance.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/inspect.clearance.md) | metadata changed | unchanged |
 | 0.56.0 (current) | metadata changed | output: modified |
 | [0.54.1](../../0.54.1/commands/inspect.clearance.md) | metadata changed | input: modified, output: modified |

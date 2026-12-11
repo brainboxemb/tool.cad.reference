@@ -426,6 +426,7 @@ study: id|name; occurrences?: [ids or names] (two or more, checked against each 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/motion.interference.md) | unchanged | input: modified, output: modified |
 | [0.57.0](../../0.57.0/commands/motion.interference.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/motion.interference.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/motion.interference.md) | unchanged | unchanged |

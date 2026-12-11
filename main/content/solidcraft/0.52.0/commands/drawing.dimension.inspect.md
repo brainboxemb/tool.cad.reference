@@ -559,6 +559,7 @@ dimension: its id → {dimension, view, record: as saved, status: ok, overridden
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.dimension.inspect.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/drawing.dimension.inspect.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.dimension.inspect.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.dimension.inspect.md) | unchanged | unchanged |

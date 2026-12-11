@@ -1,0 +1,38 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceKind": "change-detail",
+  "referenceVersion": "0.61.0",
+  "title": "sketch.project_to_surface — registry changes",
+  "type": "reference",
+  "url": "/solidcraft/0.61.0/changes/registry-sketch.project_to_surface.html"
+}
+
+**Changed** · 0.57.0 → 0.61.0
+
+[Back to version changes](../changes.md)
+
+[Previous command](../../0.57.0/commands/sketch.project_to_surface.md)
+
+[Current command](../commands/sketch.project_to_surface.md)
+
+## Registry fields
+
+| Field or JSON Pointer | 0.57.0 | 0.61.0 |
+| --- | --- | --- |
+| ` params ` | See value pair 1 | See value pair 1 |
+
+#### Value pair 1: ` params `
+
+**0.57.0**
+
+```json
+"curves: [{sketch, curve}…] (curves of other sketches), face: [x,y,z] point on the target face, body?: projected along the active sketch's normal onto the face, as linked 3D curves. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)"
+```
+
+**0.61.0**
+
+```json
+"curves: [{sketch, curve}…] (curves of other sketches), face: [x,y,z] point on the target face, body?, direction?: sketch|curve (default sketch: along the active sketch's normal; curve: along the normal of the sketch each curve is drawn in): projected onto the face, as linked 3D curves. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)"
+```
+
+Native metadata comparison only; runtime compatibility is not verified.

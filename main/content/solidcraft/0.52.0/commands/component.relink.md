@@ -501,6 +501,7 @@ component: id or name of a linked component; path: a saved design (.sc or .json)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/component.relink.md) | unchanged | input: modified |
 | [0.57.0](../../0.57.0/commands/component.relink.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/component.relink.md) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/component.relink.md) | unchanged | unchanged |

@@ -308,6 +308,7 @@ id: NATIVE-STUDIO-001..025; name; set?: typed CPU/GPU setup patch; expected_revi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/render.preset.resolve.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.preset.resolve.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.preset.resolve.md) | unchanged | unchanged |

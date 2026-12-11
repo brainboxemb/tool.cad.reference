@@ -1,0 +1,62 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.set_projection_link",
+    "path": "Projection Link of projected geometry, and what a projection reused",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Projection Link: the Project results that list any of the entities follow their sources again (linked true) or keep their geometry where it is, fixed reference geometry, with their sources remembered (linked false); entity ids stay, so constraints and profiles that use them stay. Turning on needs a remembered source (a projection made linked, or with keep_source); one that is gone or no longer matches its curves is refused in words and nothing changes. Section curves, a sketch's face outline, projections seen in a saved Position and projections linked to an assembly's file are not switched. One undo step. Result: changed (the entities), projections (how many), linked. Its reference: model_reference {\"command\": \"sketch.set_projection_link\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.set_projection_link",
+          "entities": [
+            "c4"
+          ],
+          "linked": false,
+          "sketch": "F2"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.set_projection_link"
+        },
+        "entities": {
+          "description": "Curves and points of the projections (c<n>, p<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "linked": {
+          "default": true,
+          "description": "Follow the source again; false keeps the geometry where it is",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "entities",
+        "linked"
+      ],
+      "title": "sketch.set_projection_link",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Projection Link of projected geometry, and what a projection reused",
+    "sections": [],
+    "text": "## Projection Link of projected geometry, and what a projection reused\n\nGitHub mitcad/Mitcad#1337: a Project result's link to its source can be\nturned off and on again, and the application's Project applies each pick\nat once (app/COMMANDS.md, \"Project's picks applied at once and Projection\nLink\"). The sketch keeps the projections with Projection Link off in\n`unlinked_projections` (`core/sketch/src/projection_link.rs`,\n`core/model/src/document/projection_link.rs`), each as a `projections`\nrecord: its source, body, link and entities.\n\n```json\n{\"cmd\": \"sketch.project\", \"sketch\": \"F2\", \"source\": {\"sketch\": \"F1\", \"curve\": \"c5\"},\n \"linked\": false, \"keep_source\": true}\n{\"cmd\": \"sketch.set_projection_link\", \"sketch\": \"F2\", \"entities\": [\"c9\"], \"linked\": true}\n```\n\n- **`sketch.project` with `keep_source`** (default false, as before):\n  without `linked`, the projection is made as an unlinked one (fixed\n  reference geometry, joined to the unlinked projected geometry there) and\n  its record goes to the sketch's `unlinked_projections`, so that its link\n  can be turned on later. Ignored with `linked`, a `position` or\n  `assembly_link` (linked anyway) and for a section. Without it an unlinked\n  projection records nothing, as before.\n- **`reused`** in `sketch.project`'s answer (with or without a link): the\n  sketch's entities the projection used instead of new ones, the curves it\n  left out as the same (`a curve is in the sketch already: not projected\n  again`) and the points its new curves end on or its new points joined.\n  `entities` stays the new entities only. The application's per-pick\n  Project keeps them when another pick is taken back.\n- **`sketch.set_projection_link`**: every Project result of the sketch\n  that lists one of `entities` keeps its entities where they are and no\n  longer follows its source (`linked` false; the record moves to\n  `unlinked_projections`), or follows it again (`linked` true; the record\n  moves back to `projections`, the last ones). Entity ids stay, so the\n  constraints, dimensions and profiles that use them stay; turned on, the\n  entities move to where the source is at the next evaluation, each the\n  fresh curve of its kind most like it, as a linked projection follows.\n  One undo step, `Projection Link Off in <sketch>` or `Projection Link On\n  in <sketch>`. Answer: the sketch edit's report with `changed` (the\n  entities of the projections that changed), `projections` (how many) and\n  `linked`.\n- Refusals, in words, nothing changed: an entity that does not exist;\n  `the selected geometry follows its source already` and `… does not\n  follow its source already`; `the selected geometry has no recorded\n  source to link to: project its source again` (an unlinked projection\n  made without `keep_source`, of this or an earlier version); section\n  curves (Intersect), a sketch's face outline (`automatic`) and a\n  projection seen in a saved Position keep their links (`the link of the\n  selected geometry is not switched here: …`); geometry linked to an\n  assembly's file is Freeze Projection's and Update Assembly\n  Projections'. Turned on, a projection whose source is gone (`Projection\n  Link cannot turn on: the source of the selected geometry is gone; the\n  geometry stays where it is, unlinked`) or whose curves no longer match\n  it is refused after the evaluation and the design is as before\n  (`Document::all_or_nothing`).\n- Deleting or converting an entity takes it out of its remembered record,\n  which goes with its last entity, as with `projections`. Save Component\n  and reparenting rewrite the records' links as the linked ones'; a copy\n  of the sketch into another component remembers no sources. The `sketch`\n  query lists `unlinked_projections` when there are any.\n- A removal (`sketch.remove` and the edits that drop entities) that\n  leaves a linked projection with no curve, only points the curves of\n  other linked projections of the same kind use (a projection whose line\n  was deleted while a later projection's line ends on its corner, as the\n  application's Project takes a pick back), hands those points to the\n  projection whose curve uses them, which follows them with that curve,\n  and the emptied projection goes. A point no other projection's curve\n  uses keeps its projection, as before.\n- Tests: `core/sketch/src/projection_link_3836_tests.rs` (the record\n  moved, its entities and ids kept, the refusals, a deleted line\n  forgetting the record, `join_existing`'s `reused`, a removed projected\n  line handing its shared corner to the other projection) and\n  `core/model-tests/api/src/projection_link_3836_tests.rs` (a projection of\n  another sketch's line made unlinked with `keep_source` stays when the\n  source widens, links and follows with its id and the line drawn from its\n  end, Undo and Redo, off again and through a save and reopen links again;\n  an unlinked projection without `keep_source` and one whose source line\n  was deleted refused; `reused` of a line projected after the whole\n  sketch).\n\n",
+    "truncated": false
+  }
+]

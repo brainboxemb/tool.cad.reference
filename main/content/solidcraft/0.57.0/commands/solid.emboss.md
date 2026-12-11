@@ -1056,6 +1056,7 @@ sketch, profiles?; depth; mode?: emboss|deboss; targets?; face?: world point [x,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/solid.emboss.md) | unchanged | input: modified, output: modified |
 | 0.57.0 (current) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/solid.emboss.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/solid.emboss.md) | unchanged | input: modified |

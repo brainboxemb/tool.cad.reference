@@ -684,6 +684,7 @@ variants: [{name, set: {parameter: number | expression}}] (1 to 12; up to 16 exi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/inspect.parameter_variants.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/inspect.parameter_variants.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/inspect.parameter_variants.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/inspect.parameter_variants.md) | unchanged | unchanged |

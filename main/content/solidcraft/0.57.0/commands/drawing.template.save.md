@@ -140,6 +140,7 @@ path: a .scdwgt file (a .json or .scdwg path gets a .scdwgt file beside it with 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.template.save.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | input: modified, output: modified |
 | [0.56.0](../../0.56.0/commands/drawing.template.save.md) | metadata changed | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.template.save.md) | unchanged | unchanged |

@@ -337,6 +337,7 @@ Native parameter summary:
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/form.prototype.inspect.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/form.prototype.inspect.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/form.prototype.inspect.md) | unchanged | unchanged |

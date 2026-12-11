@@ -713,6 +713,7 @@ body; max_thickness?: expr (default: the suggestion from a first look); min_thic
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/surface.midsurface_analyze.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/surface.midsurface_analyze.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/surface.midsurface_analyze.md) | unchanged | unchanged |

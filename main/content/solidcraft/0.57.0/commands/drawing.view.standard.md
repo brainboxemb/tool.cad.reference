@@ -403,6 +403,7 @@ sheet: id or name; view?: the main view's direction, as drawing.view.base takes 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.view.standard.md) | metadata changed | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.view.standard.md) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/drawing.view.standard.md) | unchanged | unchanged |

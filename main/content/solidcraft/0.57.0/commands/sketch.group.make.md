@@ -300,6 +300,7 @@ curves: [ids] (from the selection: its curves, and a selected point as the origi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.group.make.md) | unchanged | output: modified |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.group.make.md) | added | not compared |
 

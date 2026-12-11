@@ -355,6 +355,7 @@ center, major: end of the major axis [x,y] (a coordinate of either may be an exp
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.ellipse.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/sketch.ellipse.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.ellipse.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.ellipse.md) | unchanged | unchanged |

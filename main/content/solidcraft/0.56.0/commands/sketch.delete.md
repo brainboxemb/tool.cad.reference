@@ -320,6 +320,7 @@ entities: [curve, point, constraint or group ids] (a group's id or its axis line
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.delete.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.delete.md) | metadata changed | unchanged |
 | 0.56.0 (current) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/sketch.delete.md) | unchanged | unchanged |

@@ -164,6 +164,7 @@ report: id from diagnostics.report_issue. Returns {report, status, message?, url
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/diagnostics.report_issue_status.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/diagnostics.report_issue_status.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/diagnostics.report_issue_status.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

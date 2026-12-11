@@ -1012,6 +1012,7 @@ faces: [{face:[x,y,z],body,index,path?,number?}] planar end faces of frame membe
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/frame.end_plate.md) | metadata changed | input: modified, output: modified |
 | 0.57.0 (current) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/frame.end_plate.md) | added | not compared |
 

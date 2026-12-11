@@ -555,6 +555,7 @@ items: [{type: body|edge|face|feature|sketch_curve|sketch_point|profile, …} or
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/select.set.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/select.set.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/select.set.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/select.set.md) | metadata changed | unchanged |

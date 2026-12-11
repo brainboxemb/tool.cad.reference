@@ -119,6 +119,7 @@ section: a saved section's name; the section on show stays as it is
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/inspect.section.delete.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/inspect.section.delete.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/inspect.section.delete.md) | unchanged | input: modified |
 | [0.54.1](../../0.54.1/commands/inspect.section.delete.md) | unchanged | unchanged |

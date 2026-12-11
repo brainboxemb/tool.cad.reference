@@ -312,6 +312,7 @@ path: the design to look for (.sc); root: a folder scanned recursively for .sc d
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/inspect.where_used.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/inspect.where_used.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/inspect.where_used.md) | unchanged | unchanged |

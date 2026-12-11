@@ -1,0 +1,53 @@
+[
+  {
+    "brief": false,
+    "command": "set_body_visible",
+    "path": "Commands > Visibility and display",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Shows or hides a body, or makes its visibility follow a condition; one of visible and expression. Its reference: model_reference {\"command\": \"set_body_visible\"}.",
+      "examples": [
+        {
+          "cmd": "set_body_visible",
+          "uid": "F2.b0",
+          "visible": false
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_body_visible"
+        },
+        "expression": {
+          "description": "Instead of visible: a condition the visibility follows (Lid = 'Yes'); \"\" removes it",
+          "type": "string"
+        },
+        "uid": {
+          "description": "The body (its uid, F2.b0)",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "visible": {
+          "description": "Shown or hidden",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid"
+      ],
+      "title": "set_body_visible",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Visibility and display",
+    "sections": [],
+    "text": "Commands > Visibility and display\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_body_visible` | `uid`, `visible`, or `expression` (a condition; [Bindings](commands-2.md#bindings-values-from-expressions)) | |\n\nBindings: values from expressions\n\n| Command | `expression` | Undo step |\n|---|---|---|\n| `set_body_visible` | a condition: shown while it holds | `Show Body1 When` |\n\n## Thicken hides its surfaces\n\nA command that makes a `thicken` start to thicken a surface body (`add_feature` of a\nThicken, or an `edit_feature` that gives one a body of `bodies` it did not\nthicken before) hides that body in the same undo step (GitHub\nmitcad/Mitcad#1299), so that the view shows the solid made of it, as a\nsketch hides when a feature first uses it: the body's `visible` becomes\nfalse (the `bodies` query lists it with `\"visible\": false`). The body\nstays in the design with its faces and their names; Undo shows it again,\nand `set_body_visible` shows it. Which Thicken thickens which body is\ncompared before and after the command, so an edit that keeps them (another\nthickness, the operation), a recompute and a reopen leave a body shown by\nhand shown; another Thicken of the body hides it again. A body that is\nhidden already, or whose visibility follows a condition (`visible_when`,\nmitcad#800), keeps it. Only `bodies` are hidden: the `participants`, and\nthe bodies a join, cut or intersection without participants works on,\nkeep their visibility; deleting or suppressing the Thicken later leaves\nthe body's visibility as it is. The `.solidcraft` import shows a\nthickened surface again unless the file names it among its hidden bodies.\n\n## The eyes of a component's folders\n\n- A hidden folder leaves everything in it out of the view: `bodies` the\n  component's bodies (the `instances` query and what reads it, as an\n  occurrence's light bulb does; the command previews too), `sketches`\n  its sketches (planar and 3D), `construction` its construction planes,\n  axes, points and Intersection Curves. The component's folder is one for\n  all its occurrences. No item's own light bulb (`set_feature_visible`,\n  `set_body_visible`) and no body's Show When condition changes, and\n  they can still be changed while the folder is hidden: showing the\n  folder again shows what they show.\n",
+    "truncated": false
+  }
+]

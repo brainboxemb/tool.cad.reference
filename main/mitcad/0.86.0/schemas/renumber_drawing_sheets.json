@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Renames each sheet named Sheet and digits to Sheet and its place in the drawing, from 1; other names stay and their places count. One undo step; none when every default name already matches. Result: drawing, renamed (how many names changed). Its reference: model_reference {\"command\": \"renumber_drawing_sheets\"}.",
+  "examples": [
+    {
+      "cmd": "renumber_drawing_sheets",
+      "drawing": "D1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "renumber_drawing_sheets"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "renumber_drawing_sheets",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

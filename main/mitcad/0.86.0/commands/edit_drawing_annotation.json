@@ -1,0 +1,326 @@
+[
+  {
+    "brief": false,
+    "command": "edit_drawing_annotation",
+    "path": "Weld symbols on drawing views",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes an annotation; what is given changes, null sets a field back to its default. Its reference: model_reference {\"command\": \"edit_drawing_annotation\"}.",
+      "examples": [
+        {
+          "annotation": 3,
+          "cmd": "edit_drawing_annotation",
+          "drawing": "D1",
+          "move": [
+            5,
+            0
+          ]
+        },
+        {
+          "annotation": 4,
+          "cmd": "edit_drawing_annotation",
+          "drawing": "D1",
+          "height": null,
+          "text": "2x"
+        },
+        {
+          "add_missing_balloons": true,
+          "annotation": 6,
+          "cmd": "edit_drawing_annotation",
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "add_missing_balloons": {
+          "default": false,
+          "description": "Given alone on a parts list: a balloon on each of its rows that no balloon of its view shows (hidden ones count), placed as its balloons are and clear of every balloon's circle, in one undo step; the result lists their ids (balloons) and the rows left without one (unfilled: item and reason, no_edge, other_list or no_room)",
+          "type": "boolean"
+        },
+        "along": {
+          "description": "A linear dimension's direction",
+          "enum": [
+            "horizontal",
+            "vertical",
+            "aligned"
+          ],
+          "type": "string"
+        },
+        "angle": {
+          "description": "A hatch's angle, degrees",
+          "enum": [
+            45,
+            135
+          ],
+          "type": "integer"
+        },
+        "annotation": {
+          "description": "The annotation by its id",
+          "type": "integer"
+        },
+        "arrows": {
+          "description": "A linear, a diameter's or an angle's arrows inside pointing out or outside pointing in; null: Auto, outside where the line or the circle is too small for two arrows",
+          "enum": [
+            "inside",
+            "outside",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "description": "Its dimension line or text through this point; a text note's new place: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "edit_drawing_annotation"
+        },
+        "color": {
+          "description": "A dimension's, a hole callout's, a center mark's or a centerline's own color on the sheet and in the exported files; null: Auto, the sheet's ink",
+          "enum": [
+            "red",
+            "yellow",
+            "green",
+            "cyan",
+            "blue",
+            "magenta",
+            "gray",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "edge_break": {
+          "description": "An edge break symbol's type of edge and signed limits as a whole (model_reference {\"section\": \"Edge break symbols on drawing views\"})",
+          "type": "object"
+        },
+        "finish": {
+          "description": "A surface finish symbol; null removes it",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "format": {
+          "description": "What of its value's format changes (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "frame": {
+          "description": "A feature control frame (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": "object"
+        },
+        "height": {
+          "description": "Its letters' height, mm (null: the drawing's); null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hidden": {
+          "description": "An annotation on a view hidden on the sheet (kept, not drawn, exported or printed), or shown again",
+          "type": "boolean"
+        },
+        "letter": {
+          "description": "A datum label's letter",
+          "type": "string"
+        },
+        "line_offset": {
+          "description": "Its dimension line's offset, mm; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "move": {
+          "description": "Its line or text moved by this (a drag): [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "pattern": {
+          "description": "A line's or an arc's pattern; a center mark's or a centerline's own (null: Auto, the drawing's)",
+          "enum": [
+            "continuous",
+            "dashed",
+            "chain",
+            "phantom",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pen": {
+          "description": "A line's or an arc's pen by its older name",
+          "enum": [
+            "thin",
+            "thick",
+            "extra_thick",
+            "hidden",
+            "chain"
+          ],
+          "type": "string"
+        },
+        "picks": {
+          "description": "What it is attached to: picks of model topology seen in the view ({\"body\", \"occurrence\", \"edge\" or \"face\", \"point\": start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found",
+          "items": {
+            "type": [
+              "object",
+              "array"
+            ]
+          },
+          "type": "array"
+        },
+        "points": {
+          "description": "A line's or an arc's points, as when it was added",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "reach": {
+          "description": "A center mark's or a centerline's ends, paper mm, signed (positive runs on, negative stops short, 0 where it always ended): a line's or an arc's start and end, a cross's left, right, top and bottom arms; each given changes; with linked (Link Ends) an end given moves its opposite by as much; null: all 0, not linked",
+          "properties": {
+            "bottom": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "left": {
+              "type": "number"
+            },
+            "linked": {
+              "type": "boolean"
+            },
+            "right": {
+              "type": "number"
+            },
+            "start": {
+              "type": "number"
+            },
+            "top": {
+              "type": "number"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "refs": {
+          "description": "With points: what a line's or an arc's points refer to, one per point (a pick or null); without it a point left where it was keeps its reference and one moved drops it",
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "type": "array"
+        },
+        "slide": {
+          "description": "A datum label's triangle or a frame's arrow dragged by this: its tip slides along its pick: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "spacing": {
+          "description": "A hatch's spacing, paper mm, 0.5 to 20",
+          "type": "number"
+        },
+        "table": {
+          "description": "A hole table's, a parts list's or a bend table's settings (model_reference {\"section\": \"Tables on drawing views\"})",
+          "type": "object"
+        },
+        "terminator": {
+          "description": "A datum label's terminator; null: by its pick",
+          "enum": [
+            "triangle",
+            "dot",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Its words",
+          "type": "string"
+        },
+        "text_offset": {
+          "description": "Its text's offset [x, y], mm; null sets it back",
+          "items": {
+            "type": "number"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "tolerance": {
+          "description": "Its tolerance; null removes it (model_reference {\"section\": \"Annotations on drawing views\"})",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "weld": {
+          "description": "A weld symbol's welds, sizes and tail as a whole (model_reference {\"section\": \"Weld symbols on drawing views\"})",
+          "type": "object"
+        },
+        "width": {
+          "description": "A line's or an arc's width",
+          "enum": [
+            "thin",
+            "thick",
+            "extra_thick"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "annotation"
+      ],
+      "title": "edit_drawing_annotation",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Weld symbols on drawing views",
+    "sections": [],
+    "text": "Weld symbols on drawing views\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_drawing_annotation` | `weld` (the whole symbol: what is not given goes), `move`, `at`, `picks`, `height` | `Edit weld symbol 3 of Drawing1`, `Move weld symbol 3 of Drawing1` |\n\nEdge break symbols on drawing views\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_drawing_annotation` | `edge_break` (the whole requirement: what is not given goes), `move`, `at`, `picks`, `height` | `Edit edge break symbol 3 of Drawing1`, `Move edge break symbol 3 of Drawing1` |\n\nAnnotations on drawing views\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_drawing_annotation` | `drawing`, `annotation`, and what changes: `move` (`[dx, dy]`, a drag on the sheet), `slide` (`[dx, dy]`, a drag of a datum label's triangle, a frame's arrow, or a note's or a balloon's arrowhead: its tip slides along its pick, below; mitcad#1295, mitcad#3186), `at`, `picks` (drawn afresh), `along`, `format` (the fields that change; `null` back to the default), `tolerance` (`null`: none), `text`, `letter`, `frame`, `finish`, `weld`, `line_offset`, `text_offset` (`null`: the default), `arrows` (`inside`, `outside`; `null`: Auto, mitcad#4120); a text note's `text`, `at`, `move`, `height` | undo step `Move dimension 3 of Drawing1` (a move alone) or `Edit dimension 3 of Drawing1` |\n\n## Hidden views and annotations, and the sheets' contents\n\n**Hidden, kept.** `edit_drawing_view` with `\"hidden\": true` hides a view\non its sheet, `false` shows it again; `edit_drawing_annotation` with\n`hidden` does the same for an annotation on a view (dimensions, centre\nmarks, notes, symbols, tables, balloons). Alone, the undo step is `Hide\nview 3 of Drawing1`, `Show view 3 of Drawing1`, `Hide dimension 4 of\nDrawing1`, `Show note 5 of Drawing1`; with other fields it is the edit's\n(`Edit view 3 of Drawing1`). Hiding or showing projects nothing and\nrecomputes nothing, and an annotation is hidden without its view being\nworked out (so one whose view cannot be drawn hides too). A text note on\nthe sheet and a line, an arc or a text drawn on the sheet or in a view\nare not hidden (`a text note has a text, a place and a height only`,\n`only an annotation on a view is hidden or shown again`). Nothing is\nremoved: the view keeps its place, scale, style, subject, breaks, label,\nannotations and the views from it; the annotation its picks and places.\nThe design file writes `\"hidden\": true` on them (left out when shown);\na MitCad from before reads no such field and refuses the file.\n\n## Moving a note's or a balloon's arrow\n\n`edit_drawing_annotation` with `slide` (`[dx, dy]`, a drag on the sheet)\ntakes a note and a balloon too, besides a datum label and a feature\ncontrol frame (commands-2.md, *Annotations on drawing views*, `slide`\nand `tip_along`). The arrow's tip moves to the point of its pick nearest\nwhere the drag takes it, clamped to the pick's ends (a point pick keeps\nits point; a face picked face on moves the point over the face's plane);\n`at` and `tip_along` become that point's, so the arrow keeps its place\nalong the edge when the model or the view changes. Unlike a datum's\nsquare or a frame, which keep their `text_offset` and follow the tip, a\nnote's shoulder and a balloon's circle stay where they are on the sheet:\n`text_offset` is set again from the new tip (from the default, 10, 8 for\na note and 12, 10 for a balloon, when it was left out). The picks stay,\nso a balloon, also one a parts list placed (`balloons`), keeps its body\nand occurrence and with them its row's number. One undo step, `Move note\n3 of Drawing1` or `Move balloon 7 of Drawing1`. A `move` still moves the\ntext or the circle alone. A note's and a balloon's `tip_along` is a\nfraction from 0 to 1, as a frame's; left out until the arrow is first\nslid (the arrow then is the pick's point nearest `at`, as before). The\nother annotations still refuse `slide`.\n\nCode: `core/model-drawing/src/annotate.rs` (`slid`, `kept_label`,\n`keep_label`), `core/model-api/src/drawing_annotations.rs`\n(`edit_drawing_annotation`), `core/model/src/drawing/annotate_def.rs`\n(`ViewAnnotation::check`). Tests: `core/model-drawing/src/annotate.rs`\n(`a_notes_and_a_balloons_arrow_slides_along_its_edge_and_its_label_stays`:\nthe slide, its clamp, an edge made twice as long, the label dragged\nalone), `core/model-tests/drawing-views/src/drawing_annotation_tests.rs`\n(`a_notes_arrow_slides_along_its_edge_and_its_text_stays`: the slide,\nits undo, the text dragged alone, the file, a longer edge in the model)\nand `core/model-tests/drawing/src/table_tests.rs`\n(`a_parts_list_balloons_arrow_slides_along_its_edge_and_keeps_its_row`:\na balloon the parts list placed slid to its edge's ends, its circle,\npick and number kept, the file, undo).\n\n## Drawing annotation colors\n\nA drawing's dimension (`linear`, `angle`, `radius`, `diameter`,\n`ordinate`), `hole_callout`, `center_mark`, `centerline` and\n`center_pattern` take a color of their own: `edit_drawing_annotation`'s\n`color`, one of `red`, `yellow`, `green`, `cyan`, `blue`, `magenta`,\n`gray`; `null` sets it back to Auto (the sheet's ink). It is stored as the\nannotation's `color` (left out for Auto, so drawings written before open\nas they were) and listed in the `drawing` query's annotation entries. A\ncolor on another annotation, a text note, or a line, arc or text drawn on\nthe sheet is refused in words (\"only a dimension, a hole callout, a center\nmark or a centerline has a color of its own\"). A color alone (or with\n`hidden`) changes nothing else and is one undo step, `Color <kind> <id> of\n<drawing>`, without working the view out, so a broken annotation takes\none too; several annotations are colored or reset as one step by running\none edit each and `merge_undo` (the Drawing panel's multiple selection).\nThe model's annotations a view brings in and the center marks and\ncenterlines a view draws by itself are always in Auto.\n\nCode: `core/model/src/drawing/annotate_def.rs` (`AnnotationColor`,\n`ViewAnnotation::color`, `AnnotationType::takes_color`),\n`core/model-drawing/src/annotate.rs` (`lay_out`), `svg.rs`, `pdf.rs`,\n`dxf.rs` (`annotation_layer`), `core/model-api/src/drawing_annotations.rs`\n(`edit_drawing_annotation`), `core/model-api/src/drawings.rs`\n(`group_json`, `annotation_colors_json`). Tests:\n`core/model-drawing/src/annotation_color_tests.rs` (the groups and the four\nwriters, the DWG read back), `core/model-tests/drawing/src/annotation_color_tests.rs`\n(mock kernel: two dimensions in two colors, a multiple selection set and\nreset in one step, save and reopen, a model and a view change, the\nexported files read back, Auto as before). The panel:\n[app/COMMANDS.md](../../../app/COMMANDS.md#drawing-annotation-colors-mitcad3188).\n\n## Lines and arcs that follow their snaps, and Hatch\n\n`edit_drawing_annotation` keeps the references when the pen changes. An\nitem that refers is edited where it is drawn now: given new `points`, a\npoint left where it was keeps its reference and a point moved drops its\nown, unless `refs` comes with the `points` (then those, checked as when\nadded); a `move` (a drag of the whole item) drops them all. `refs` alone,\non the sheet, or on a text or a hatch is refused. Paths and names of the\nreferences follow the design as annotations' picks do (an occurrence\nmoved to another parent, a component's drawing copied).\n\n**Hatch.** `\"type\": \"hatch\"` with a `view`, `at` (a sheet point inside\nthe area), `angle` (45 (default) or 135 degrees) and `spacing` (paper mm,\n0.5 to 20; default 2.5, section hatching's plain one): the area of the\nview around `at` that its visible edges (lines, arcs and circles as they\nare, polylines as lines, B-splines as themselves) and its own lines and\narcs as drawn close, found with the sketches' region finder\n(`mitcad_model::sketch::regions`): the area the point lies in, its holes\nleft out. The point is kept in the view's coordinates and the area found\nagain on every draw, so it follows the design. Drawn by\n`hatching::draw` on the hatch pen in its group (`sketch`, `A<id>`), so it\nis in the sheet and in every export and print as section hatching is\n(DXF and DWG on the `HATCH` layer). Where no area closes around the\npoint it is `broken: true` with \"no closed area lies around its point: …\"\nand listed beside the view. `edit_drawing_annotation` takes `angle`,\n`spacing`, `at` and `move`; `delete_drawing_annotation` deletes it.\nRefused: on the sheet (\"a hatch is drawn in a view\"), `points`, a pen, a\ntext or a height, a spacing out of range, `angle` or `spacing` on\nanything else.\n\n## Drawing center line ends, section letters and Drawing settings\n\n**A center mark's and a centerline's ends and pattern.** A `center_mark`\nor `centerline` added by hand takes a reach and a pattern of its own:\n`edit_drawing_annotation`'s `reach`, an object of signed paper mm, each\nend given changing and the others staying: a line's or an arc's `start`\nand `end` (a centerline's first and second end by its picks, between\nparallel edges along the first edge's direction; a curved slot's arc its\ncounter-clockwise start and its end, along the arc; a round face's axis\nseen from the side from its start), a cross's `left`, `right`, `top` and\n`bottom` arms on the sheet's axes it draws them along. Positive runs the\nend on beyond where it always ended (the circle's rim or the line's last\npick and 2.5 mm), negative stops it short, 0 is where it always ended.\n`linked` (Link Ends, off by default) is stored with them: an end given\nwhile it is on moves the opposite end on its axis (start with end, left\nwith right, top with bottom) by as much, unless that one is given too.\n`reach: null` sets every end back to 0 and Link Ends off. `pattern` sets\nits pattern (`continuous`, `dashed`, `chain`, `phantom`, narrow); `null`\nis Auto, the drawing's `center_pattern`, else long dash dotted (a small\ncircle's cross continuous, as always). They are stored as the\nannotation's `reach` (its non-zero ends and `linked`) and `pattern`, left\nout when unset, so drawings written before draw as they did; the\n`drawing` query's annotation entries list them. An edit of the ends lays\nthe annotation out on its picks first and is refused in words where an\narm would end at or behind its center (\"a center mark's arm is shortened\npast its center\"), a line's ends would meet or pass one another, or an\narc's would (\"… past its other end\"); every end moves at most 500 mm\neither way. A reach or a pattern on another annotation, a pattern of\nAuto or a reach on a line or an arc drawn in a view, is refused in words.\nThe undo step is `Edit <kind> <id> of <drawing>`.\n\n## Linked sketched local-section boundaries\n\n- **Edits follow:** every drawing change (`set_drawing`) makes a linked\n  boundary's `sides` again of its lines and arcs when one of them changed\n  (`edit_drawing_annotation` `points`, a move, a turn of the view): the\n  loop of those lines and arcs only, from the first, their ends joining\n  within 0.5 mm of paper as when picked. Lines drawn since do not change\n  it, even where they branch from it. While the lines and arcs do not\n  close it (a corner moved by editing one line after the other) the local\n  section keeps the sides it had, and follows again once they close. A\n  change of anything else (a view's scale) leaves it as it is.\n\n## A drawing dimension's text on several lines\n\n- **Its texts.** `add_drawing_annotation` and `edit_drawing_annotation`\n  keep, in `format`, a line break at the end of `before` and at the start\n  of `after` (as a hole callout's, mitcad#2212) and every line break\n  inside `before`, `after` and `replace`; spaces at their ends are\n  trimmed. A break at the end of `before` puts its text on lines above the\n  value, one at the start of `after` puts its text on lines below it; a\n  break inside a text starts a new line there. The value and its\n  tolerance are worked out as before while `replace` is null.\n\n## Missing balloons of a parts list\n\nA parts list's rows follow the design, its balloons do not: a row added\nafter the list was placed with `\"balloons\": true` (or after its balloons\nwere placed by hand) has none ([Tables on drawing\nviews](commands-2.md#tables-on-drawing-views)). `edit_drawing_annotation`\non a parts list with `\"add_missing_balloons\": true` fills the gaps once,\non the list's own view; the model never does it on its own when the\ndesign changes.\n\n```json\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 6, \"add_missing_balloons\": true}\n```\n\nThe app's Bill of Materials has **Add Missing Balloons** in its context\nmenu on the sheet (app/COMMANDS.md).\n\n## Linked faces followed by their names in the design, Update Link's preview and Re-attach\n\n**Re-attach.** The query `reattach_proposal` (`{\"pick\": <any JSON>}`: a\ndrawing's pick, a joint's origin, a feature's definition, a face's name)\nanswers `pick` with each face marked gone replaced by the face proposed\nfor it, also inside edges' and vertices' names, or `null` when none is\nproposed. The command `reattach_feature` (`{\"uid\": \"F12\"}`) puts the\nproposed faces into a feature's definition, everything else of it (its\nparameters, offsets, limits) as it was, one undo step `Re-attach\n<name>`; refused with nothing changed when none of its faces has a\nproposal (\"Joint1 uses no geometry of a linked design that another was\nproposed for; pick it again in its panel\"). A drawing's annotation takes\nits new pick through `edit_drawing_annotation`'s `picks`, its format,\ntolerance, place and texts kept.\n\n## A side-on radius's or diameter's value dragged along its line\n\nA radius or a diameter of a circle seen edge on or a round face seen from\nthe side is drawn as a linear dimension across it. Its drag\n(`edit_drawing_annotation`'s `move`, and the `drawing_snap` query's\nanswer for it) now moves it as a linear dimension's drag does: the\ndrag's part across the line moves the line (`line_offset`), its part along\nthe line moves the value along it (`text_offset`'s along part), also past\neither extension line, the line run on to it, under ISO and ASME. Before,\nonly the line moved and the value stayed between the extension lines.\n\nCode: `core/model-drawing/src/annotate.rs` (`moved`, `side_on`, shared\nwith `round`; `asme_drawn_between`), `core/model-api/src/drawing_annotations.rs`\n(`edit_drawing_annotation`), `core/model-api/src/drawing_spacing.rs`.\nTests: `core/model-drawing/src/annotate_side_on_drag_tests.rs` (a 10 mm\nhole seen from the side at 1:5 and a 40 mm one at 1:1, its value dragged\npast either extension line with the line run on to it, a drag across, a\ndrag of nothing, under ISO and ASME; a radius and a circle seen edge on;\nan ASME value past the end dragged from there; a circle seen end on as\nbefore).\n\n## Dimension arrows inside or outside\n\n- **`arrows`** on the annotation: `\"inside\"` or `\"outside\"`, kept in the\n  file (left out for Auto). Taken by a linear dimension (horizontal,\n  vertical or aligned), a diameter (seen end on or from the side) and an\n  angle; anything else refuses it in words (`only a linear, a diameter or\n  an angle dimension has its arrows inside or outside by choice`; a text\n  note: `a text note has a text, a place and a height only`).\n  `edit_drawing_annotation` sets it (`\"arrows\": \"outside\"`) or sets it\n  back to Auto (`\"arrows\": null`), one undo step (`Edit dimension 3 of\n  Drawing1`); other edits keep it. An ASME dimension on an upright line\n  too short for its value (its value on an elbow, mitcad#2621) set to\n  Inside keeps the line run on from its end to the elbow. An angle set to\n  Outside has its arrows beyond the arc's ends, pointing in, the arc run\n  on past each; where that run-on would close the arc into a circle, its\n  arrows stay inside.\n\nCode: `core/model/src/drawing/annotate_def.rs` (`ArrowSide`,\n`ViewAnnotation::arrows`, `outside_arrows`, `AnnotationType::takes_arrows`),\n`core/model-drawing/src/annotate.rs` (`dimension_line`,\n`unidirectional_text`, `round`, `diameter_end_on`, `angle`),\n`core/model-drawing/src/compose.rs` (`too_short_for_arrows`),\n`core/model-api/src/drawing_annotations.rs` (`edit_drawing_annotation`).\nTests: `core/model-drawing/src/annotate_arrows_tests.rs` (a Ø13 circle\nat 1:2 outside, its run-on, ISO and ASME; a Ø40 at 1:1 inside; Inside\nand Outside forcing a diameter seen end on and from the side and a\nlinear dimension of room and of none, ISO and ASME; an angle's arrows\noutside with its arc run on; a radius refused a choice) and\n`core/model-tests/drawing/src/arrow_side_4120_tests.rs` (the Ø13 hole at\n1:2 through the api: its arrows outside by themselves; a linear set\nOutside and the diameter Inside, one undo step each, saved and opened\nagain; back to Auto; a center mark, a text note and an unknown side\nrefused).\n\n## Annotations on drawing views\n\n**Datum labels on an extension line and on a face** (mitcad#1296, ISO\n5459):\n\n- `terminator`: `\"triangle\"` or `\"dot\"` (a filled dot, 1 mm radius,\n  the leader from its middle), given on `add_drawing_annotation` and\n  `edit_drawing_annotation` (`null`: back to the default); left out, a\n  dot on a face picked face on and a triangle on anything else. Only a\n  datum label has one.\n\n- `arrows` (mitcad#4120): a linear's, a diameter's or an angle's arrows\n  `\"inside\"` or `\"outside\"`, set by `edit_drawing_annotation` (`null`:\n  Auto, outside where the line or a circle's diameter is too short for\n  two arrows); see *Dimension arrows inside or outside* in commands.md.\n\n**Datum letters** are one set for the model and its drawings: a datum\nlabel of a drawing takes the first letter that neither the model's nor\nany drawing's datum labels have and no frame refers to (the model's\n`next_datum_letter`, which counts the drawings' too), and a letter in use\nanywhere is refused (`datum A exists: DatumA`, `datum B exists: a datum\nlabel of Drawing1`), in the model as on a drawing. An edit that keeps an\nannotation's letter is no new claim (a file where two drawings share a\nletter edits as before). A copy of a component (Paste New, Insert\nComponent as a copy) gives its drawings' datum labels the next free\nletters where theirs are in use in the design, and their frames refer\nto the new letters (mitcad#718). A datum's new letter reaches every frame\nthat refers to its old one, in the same undo step (mitcad#745): a model\ndatum's (`edit_annotation` with `letter`) the model's frames and every\ndrawing's, a drawing datum's (`edit_drawing_annotation` with `letter`)\nits own drawing's frames, the other drawings' and the model's. A frame,\nof the model or of a drawing, warns of a datum no label has only when\nneither the model nor any drawing has that label.\n\n## Tables on drawing views\n\n`edit_drawing_annotation` takes `table` with what changes, `picks` (a\nhole table's origin; `[]`: none), and `move` or `at` (a table's place on\nthe sheet: whatever its picks); undo steps `Add hole table 5 to\nDrawing1`, `Edit parts list 6 of Drawing1`, `Move balloon 7 of Drawing1`.\nA balloon is dragged as a note is: its circle's place is kept from its\npick (`text_offset`, 12, 10 mm when left out), so it moves with its\ncomponent.\n\n## Drawing defaults, sketches, patterns and turned views\n\n**The drawing's decimals and letters.** `add_drawing` and\n`edit_drawing` take `decimals` (0 to 6) and `text_height` (paper mm,\nmore than 0 and at most 100); `edit_drawing` takes `null` for none (undo\nstep `Edit Drawing1`; `Rename Drawing1` for a name alone). They are what\nevery dimension and annotation of the drawing takes unless it has its\nown: a dimension's value its `format`'s `decimals` (else the drawing's,\nelse as many as it needs, up to three), and the retrieved sketch\ndimensions the drawing's; an annotation's letters (dimensions, leaders,\ndatum labels, frames, finish symbols, balloons, tables, whose cells and\nrows grow with them) its own `height`, else the drawing's, else 3.5 mm;\na text note's and a text's likewise. `add_drawing_annotation` and\n`edit_drawing_annotation` take `height` for every annotation now\n(`null`: the drawing's again; before, a text note's only). The\n`drawing` query gives the drawing's `decimals` and `text_height` (null\nwhen none). File: the drawing's `defaults` (`decimals`, `text_height`),\nan annotation's `height`; left out when none.\n\n**Lines, arcs and texts outside the model.** `add_drawing_annotation`\ntakes `\"type\": \"line\"` (`points`: its two ends), `\"arc\"` (`points`: its\ncentre, its start and its end, counter-clockwise from the start; an end\nthe way the start lies makes a whole circle) and `\"text\"` with a `view`\n(`at`, `text`, `height`), each with `pen` (`thin` (default), `thick`,\n`extra_thick` (0.7 mm, ISO 128's extra wide line, mitcad#1402), `hidden`,\n`chain`; not a text's) and, instead of a view, a `sheet` (0):\npoints are sheet millimetres. On the sheet they are kept in sheet\nmillimetres (a text on the sheet is a text note); in a view in its\ncoordinates (model millimetres in the view's plane), so that they move,\nscale and turn with the view; they pick nothing of the model and follow\nnothing else. Their ids are the drawing's annotation ids:\n`edit_drawing_annotation` takes `points` (as when added), `pen`, `text`,\n`height`, `at` (a text's place) and `move` (a drag on the sheet), undo\nsteps `Add line 4 to Drawing1`, `Move arc 5 of Drawing1`, `Edit text 6\nof Drawing1`; `delete_drawing_annotation` deletes them, and a view's\ndeletion takes its own along. The `drawing` query lists them among the\nsheet's `annotations` in their file form (`type`, `id`, `from` and `to`;\n`center`, `radius`, `start`, `end` in radians; `text`, `at`, `height`;\n`pen`) with `view` (null on the sheet), `label` (a text's lines joined by\n` / `, else `line` or `arc`) and `box`; a view lists their ids under\n`sketch`. Group: `sketch` (`A<id>`). Files: a sheet's and a view's\n`sketch`, left out when empty. Refused: other annotations' fields on\nthem, a line of no length, an arc of no size or turning backwards, a\ntext without its text or place, a pen for a text, `points` or `pen` for\nother annotations, a text in a sheet's `sketch` in a file.\n\n**A drawn line's width and pattern (mitcad#1447).** A line's or an arc's\npen is a `width` (`thin` (default, 0.18 mm), `thick` (0.35 mm),\n`extra_thick` (0.7 mm)) and a `pattern` (`continuous` (default),\n`dashed` (3 mm dashes, 1 mm gaps), `chain` (long dash dotted, 12, 1.5,\n0.5, 1.5 mm)), any width with any pattern; the dashes are the same at\nevery width. `add_drawing_annotation` and `edit_drawing_annotation` take\nboth (an edit changes the one given and keeps the other), and still take\n`pen`: `thin`, `thick` and `extra_thick` are that width and continuous,\n`hidden` thin and dashed, `chain` thin and chain; given with `width` or\n`pattern`, `pen` sets both first and those change their part. Refused\nwhere `pen` is (a text, other annotations: \"no points or pen\"), and an\nunknown width or pattern. The `drawing` query gives every line and arc\nits `width` and `pattern` beside its file form. Files: a pen one of the\nfive names says exactly is written as before, as `pen` (left out when\nthin and continuous), so that a file of those pens is the same as before\nand older versions read it; the four other combinations are written as\n`width` and `pattern` (older versions do not read a file that has one). Old files'\n`pen` is read as above: nothing an existing drawing draws changes. The\nsheet draws a combination with its width's line width and its pattern's\ndashes (the drawing query's pens `thin`, `thick`, `extra_thick`,\n`hidden`, `chain` as before, and `dashed_thick`, `dashed_extra_thick`,\n`chain_thick`, `chain_extra_thick`), and so do the PDF and SVG files; DXF\nand DWG put each new combination on a layer of its own (`HIDDEN_THICK`,\n`HIDDEN_EXTRA_THICK`, `SECTION_LINE_THICK`, `SECTION_LINE_EXTRA_THICK`;\n`export_drawing`'s layers). Model edges, hatching, section lines and the frame keep their\nfixed pens.\n\n## Dimension spacing\n\n| Query | Fields | Result |\n|---|---|---|\n| `drawing_snap` | `command`: an `add_drawing_annotation` with its `at`, or an `edit_drawing_annotation` with its `move`; `free` (false): placed as given, only the result's description | `at` (a new one) or `move` (a drag): the snapped place, or the one given; `snapped`; `line_offset` and `text_offset` that place gives; `family` and `beyond` (its distance as its family measures it, when it has one); when snapped `spacing`, `multiple` and `from` (the dimension the spacing came from). A note's, a datum label's or a frame's drag (*Leader angles*, below): `move`, `snapped`, `text_offset`, and when snapped `angle`. What else is no dimension (a table, a line drawn outside the model; a note's placing click) gets the place given and `\"snapped\": false`. Another command is refused |\n\n**Leader angles** (mitcad#1294). A drag of a note's text, a datum\nlabel's square or a feature control frame (`edit_drawing_annotation`\nwith `move`) snaps in `drawing_snap` so that its leader runs at a\nmultiple of 45 degrees (0, 45, 90, … 315, counter-clockwise from the\nsheet's x) when it would run within 4 degrees of one, its length kept:\na note's leader from its arrow to its shoulder, a frame's from its\narrow to the side of the frame it leaves, a datum's from its triangle's\napex to the side of its square it meets (*Annotations on drawing\nviews*). `free`: as dragged. The answer's `angle` is the snapped one.\nA hole callout's drag also returns `preview` when the callout can be\ndrawn. Its `group` has the same items as in the drawing's `groups` and\nits `box` gives the bounds in sheet millimetres. The group is laid out\nafter applying the answer's `move`, with or without a snap (mitcad#2253).\nThe logic is `core/model-drawing/src/annotate.rs` (`leader_line`,\n`snap_leader`, `datum_label`); tests there (a datum on a horizontal edge\nwith its square below left, above, left and right; a frame left, right,\nabove and below its arrow; drags near 45, 90 and 180 degrees and ten\ndegrees off) and in `spacing_tests.rs`.\n\n## Read-only BOM grouping\n\nA drawing parts-list annotation's `table.group_identical` boolean uses the\nsame comparison, defaults to false, and can be supplied to\n`add_drawing_annotation` or `edit_drawing_annotation`. It is saved with the\ntable as usual, with every source key and placement retaining the grouped\nitem number for balloons. Row levels, sorting and shown property columns\ncontinue to apply.\n\n## Line styles in drawing views\n\n**The long dash double dotted pattern.** Every pattern takes `phantom`\nnow (ISO 128 type 05, the phantom line: 12, 1.5, 0.5, 1.5, 0.5, 1.5 mm),\nthe lines and arcs drawn by hand too (`add_drawing_annotation`,\n`edit_drawing_annotation`; *Drawing defaults, sketches, patterns and\nturned views*), written as `width` and `pattern` in files. Pens of the\n`drawing` query: `phantom`, `phantom_thick`, `phantom_extra_thick`.\n\n## ASME values past a line's end dragged from where they are\n\nUnder ASME a linear (or aligned) dimension's value that does not fit\nbetween the feet of its line is drawn beyond the line's end, past an arrow\n(above). A drag of such a dimension without a `text_offset`\n(`edit_drawing_annotation`'s `move`, and the `drawing_snap` query's\nanswer for it) starts from where the value is drawn, as far beyond the end\nas the value's width in its own letters (`height`, else the drawing's)\ntakes it: a drag of nothing leaves the value where it is, and the value\nfollows the pointer from there (its `text_offset` gets the along part\nthat keeps it in place, plus the drag's along part). A value that fits,\na short upright line's elbow and every ISO dimension start their drag as\nbefore. `annotate::moved` takes the dimension's words for this (`None`:\nfrom the line's middle, as before); the api passes them for linear\ndimensions.\n\nCode: `core/model-drawing/src/annotate.rs` (`moved`, `linear_feet`,\n`asme_drawn_along`), `core/model-api/src/drawing_annotations.rs`\n(`value_words`, `edit_drawing_annotation`), `drawing_spacing.rs`. Tests:\n`core/model-drawing/src/annotate_asme_drag_tests.rs` (a drag of 0 mm and\nof 5 mm past the end, either end and an aligned line, a value that fits,\nISO unchanged) and\n`core/model-tests/drawing-views/src/asme_leader_tests.rs`\n(`an_asme_value_past_its_line_s_end_is_dragged_from_where_it_is`: the\n`drawing` query's text at the place the PDF export writes it, before and\nafter each drag).\n\n## A drawing's own hole callouts\n\nA drawing annotation of the type `hole_callout` (`add_drawing_annotation`\non a view, as the other leaders) writes a hole's size information on a\nleader note, picked on the view instead of a hole table:\n\n- **Its arrow** (mitcad#2212): on a circle seen end on its text is kept\n  from the hole's centre, as a diameter dimension's is (`text_offset`:\n  the shoulder from the centre, paper mm; stored with\n  `\"text_from_center\": true`), and the arrow lands where the line from the\n  shoulder to the centre crosses the circle, so the leader always points\n  at the centre: placed left of the hole the arrow is on its left, and a\n  drag of the text (`shift`) takes the arrow round the hole; the 45°\n  snap of a leader's drag (`drawing_snap`) turns it about the centre.\n  Without `at` its text goes up and right of the circle's right side. On\n  a round face seen from the side the arrow stays at the pick's point\n  nearest where it was clicked, its text kept from it. A callout written\n  before keeps its text where it was drawn: its `text_offset` (from where\n  its arrow was) is read so when it is drawn, its arrow then pointing at\n  the centre, and stored from the centre at its next move;\n  `edit_drawing_annotation`'s `text_offset` is from the centre.\n\n- **Its own texts** are `format`'s `before`, `after` and `replace`, as a\n  dimension's (`edit_drawing_annotation`'s `format`; no `decimals`,\n  `prefix` or `tolerance`, no `text`: refused). `before` goes in front of\n  the first line and `after` after the last, a space between; a line\n  break in either makes a line of its own (the lines of `before` but its\n  last stand above the first line, the lines of `after` but its first\n  below the last). A line break at the end of `before` puts all its lines\n  above the first line (`\"TYP\\n\"`: `TYP` on a line of its own), one at\n  the start of `after` all its lines below the last (`\"\\n2 PLACES\"`;\n  mitcad#2212); `edit_drawing_annotation` keeps such a line break, the\n  spaces around it and further empty lines trimmed, and the sheet trims\n  each line's spaces and drops empty lines. They are kept while the\n  hole's lines change. `replace` puts the drawing's own text (its lines\n  split at line breaks) in place of the hole's lines, `before` and\n  `after` kept, so that it no longer follows the hole while set; an empty\n  one (`null`) is the hole's lines again.\n",
+    "truncated": false
+  }
+]

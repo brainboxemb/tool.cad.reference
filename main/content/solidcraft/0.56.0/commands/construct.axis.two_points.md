@@ -887,6 +887,7 @@ a, b: point refs (vertices, sketch points, points); name?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/construct.axis.two_points.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/construct.axis.two_points.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.axis.two_points.md) | unchanged | input: modified |

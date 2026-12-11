@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves a print plate in the order. Its reference: model_reference {\"command\": \"move_print_plate\"}.",
+  "examples": [
+    {
+      "cmd": "move_print_plate",
+      "index": 0,
+      "plate": "Vase"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "move_print_plate"
+    },
+    "index": {
+      "description": "Its place in the order, from 0",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "plate": {
+      "description": "A print plate by its id (plate2) or name",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "plate",
+    "index"
+  ],
+  "title": "move_print_plate",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

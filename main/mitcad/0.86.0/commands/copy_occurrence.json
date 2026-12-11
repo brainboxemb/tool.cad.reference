@@ -1,0 +1,103 @@
+[
+  {
+    "brief": false,
+    "command": "copy_occurrence",
+    "path": "Components and occurrences > Component commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Another occurrence of the same component (a linked copy). Result: occurrence, name. Its reference: model_reference {\"command\": \"copy_occurrence\"}.",
+      "examples": [
+        {
+          "cmd": "copy_occurrence",
+          "occurrence": "O1",
+          "transform": {
+            "translation": [
+              40,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "copy_occurrence"
+        },
+        "occurrence": {
+          "description": "The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)",
+          "type": "string"
+        },
+        "transform": {
+          "description": "Where the copy is placed; default where the original is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\"translation\": [x, y, z] (mm, default 0), \"rotation\": {\"axis\": [x, y, z], \"angle\": radians, right-handed}} (the rotation about an axis through the origin, applied first)",
+          "oneOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "maxItems": 4,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "rotation": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "angle": {
+                      "type": "number"
+                    },
+                    "axis": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "axis",
+                    "angle"
+                  ],
+                  "type": "object"
+                },
+                "translation": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence"
+      ],
+      "title": "copy_occurrence",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Component commands and queries",
+    "sections": [],
+    "text": "Components and occurrences > Component commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `copy_occurrence` | `occurrence`, `transform` (optional) | `occurrence`, `name` |\n\n## Components and occurrences\n\n- **Copies.** `copy_occurrence` places the same component again (one\n  definition). `paste_new` makes a new component, a copy of the\n  definition with its history: its features (new ids, their source's\n  names, see [Copied features keep their names](#copied-features-keep-their-names-mitcad3831);\n  references among them follow), their own parameters (copied with their\n  expressions; other parameters are shared), the components placed in it\n  and, for a component a new-component operation made, that feature. A\n  component made from bodies, or linked, is copied as its bodies (a base\n  feature), retaining body material, visibility and appearance assignments;\n  face overrides follow the snapshot's new face names. Both go into the\n  active component, which must not be in the copied one.\n\n### Joints > Flexible subassemblies\n\n- **Copies keep them** (mitcad#1805). A copy and paste of a flexible\n  occurrence (`copy_occurrence`) is flexible with the same values. A copy\n  of its component with new feature uids (Paste New, an unlinked insert,\n  Save Component as Design) keeps the flexible occurrences placed in it\n  and the one pasted flexible, their values renamed to the copied\n  joints; the values of joints the copy leaves out (after the timeline\n  marker) are left out.\n\n## One part of a library design inserted alone\n\n- **Paste New of a part.** A linked component is copied as its bodies (a\n  base feature) without its library record, so a copy of a part's\n  occurrence joins no options group: Edit Options on the parts inserted\n  together leaves it as it is, and it has no options of its own\n  (`set_component_parameters` on it is refused). Copy and Paste\n  (`copy_occurrence`) places the same component again, which stays in its\n  group as every occurrence of it does.\n\n## Constraint rows a later Move moves off\n\nA move along a direction the row leaves free, a move of an occurrence\nboth sides are in (the sub-assembly that holds both), a move that puts\nthe side back, and a copy of an occurrence (`copy_occurrence`, which is\nnot on the row) leave the set healthy. Undo, suppressing the feature,\nmoving it before the set (the set then places the occurrences after it)\nand reopening the design follow, as each recompute checks again. A drag\n(`drag_occurrence`) is not such a feature and is unchanged: it keeps the\njoints and constraint sets or is refused. Joints have their own warning\nfor an occurrence a later Move or captured position places again\n(`… is placed again by a move later in the timeline …`); rows brought\ninto a flexible occurrence's solve are not checked here.\n\n## Copied features keep their names\n\n- Unchanged: `copy_occurrence` (Paste) places the same definition and\n  copies nothing; components are named as before (`Part (1)`), bodies as\n  before (an Envelope's body after its feature, `Envelope1 (2)` when a\n  body already has that name); the mount frames of an inserted part are\n  named `mount:<name>` apart from the frames already there, as before;\n  Save Component as Design keeps the source's names, as before; a copy\n  of bodies only (a component made from bodies, a linked one) is a base\n  feature with a generated name, as before.\n",
+    "truncated": false
+  }
+]

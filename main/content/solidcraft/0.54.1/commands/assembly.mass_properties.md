@@ -615,6 +615,7 @@ every_placement?: bool (default false: an occurrence inside a subassembly placed
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/assembly.mass_properties.md) | metadata changed | output: modified |
 | [0.57.0](../../0.57.0/commands/assembly.mass_properties.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/assembly.mass_properties.md) | unchanged | unchanged |
 | 0.54.1 (current) | metadata changed | output: modified |

@@ -446,6 +446,7 @@ primitive?: box|cylinder|quadball|sphere|pipe|face|torus|tube; dimensions?: [x,y
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/form.prototype.create.md) | unchanged | output: modified |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/form.prototype.create.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/form.prototype.create.md) | unchanged | unchanged |

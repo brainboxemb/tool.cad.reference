@@ -268,6 +268,7 @@ component: id or name of a component that is not linked; path?: the part file to
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/component.save_part.md) | unchanged | unchanged |
 | 0.57.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

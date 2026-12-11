@@ -724,6 +724,7 @@ joint: id|name; from, to: its value the sweep runs between (degrees for angles, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/joint.sweep.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/joint.sweep.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/joint.sweep.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

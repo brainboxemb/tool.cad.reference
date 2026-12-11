@@ -1,0 +1,24 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceKind": "change-detail",
+  "referenceVersion": "0.61.0",
+  "title": "sketch.blend_curve — typed schema changes",
+  "type": "reference",
+  "url": "/solidcraft/0.61.0/changes/schema-sketch.blend_curve.html"
+}
+
+**Changed** · 0.57.0 → 0.61.0
+
+[Back to version changes](../changes.md)
+
+[Previous command](../../0.57.0/commands/sketch.blend_curve.md)
+
+[Current command](../commands/sketch.blend_curve.md)
+
+## Input: modified
+
+| Field or JSON Pointer | 0.57.0 | 0.61.0 |
+| --- | --- | --- |
+| ` /properties/construction ` | **Not present** | ` {"default": null, "description": "Make the blend curve construction geometry, which is not part of a profile. Default: false.", "type": ["boolean", "null"]} ` |
+
+Native metadata comparison only; runtime compatibility is not verified.

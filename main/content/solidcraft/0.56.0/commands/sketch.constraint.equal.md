@@ -449,6 +449,7 @@ a, b: two lines, two circles/arcs or two ellipses (both half-axes alike) (in a 3
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.constraint.equal.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.constraint.equal.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | input: modified |
 | [0.54.1](../../0.54.1/commands/sketch.constraint.equal.md) | unchanged | unchanged |

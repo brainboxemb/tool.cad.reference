@@ -493,6 +493,7 @@ param? | feature? | joint? | material? | appearance? | folder? (target name or i
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/config.column.md) | unchanged | input: modified |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/config.column.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/config.column.md) | unchanged | unchanged |

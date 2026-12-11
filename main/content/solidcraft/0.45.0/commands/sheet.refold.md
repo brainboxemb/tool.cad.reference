@@ -368,6 +368,7 @@ body? (default: the last unfolded sheet)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sheet.refold.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sheet.refold.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/sheet.refold.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/sheet.refold.md) | unchanged | unchanged |

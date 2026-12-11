@@ -182,6 +182,7 @@ curve: derived offset curve id (retains geometry and makes its points editable)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.offset.break.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.offset.break.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.offset.break.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.offset.break.md) | unchanged | unchanged |

@@ -812,6 +812,7 @@ sketch?: id|name (default: active or last sketch), drawn on a flat face of a she
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sheet.tab.md) | unchanged | input: modified, output: modified |
 | [0.57.0](../../0.57.0/commands/sheet.tab.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/sheet.tab.md) | unchanged | output: modified |
 | 0.54.1 (current) | unchanged | input: modified |

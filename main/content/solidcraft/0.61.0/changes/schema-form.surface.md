@@ -1,0 +1,38 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceKind": "change-detail",
+  "referenceVersion": "0.61.0",
+  "title": "form.surface — typed schema changes",
+  "type": "reference",
+  "url": "/solidcraft/0.61.0/changes/schema-form.surface.html"
+}
+
+**Changed** · 0.57.0 → 0.61.0
+
+[Back to version changes](../changes.md)
+
+[Previous command](../../0.57.0/commands/form.surface.md)
+
+[Current command](../commands/form.surface.md)
+
+## Input: modified
+
+| Field or JSON Pointer | 0.57.0 | 0.61.0 |
+| --- | --- | --- |
+| ` /$defs/FormContinuity ` | **Not present** | `` {"anyOf": [{"pattern": "^\\s*[gG][0-4]\\s*$", "type": "string"}, {"minimum": 0, "type": "integer"}], "description": "A continuity: `g0`, `g1` or `g2`, or its number (0, 1 or 2)."} `` |
+| ` /properties/continuity/$ref ` | **Not present** | ` "#/$defs/FormContinuity" ` |
+| ` /properties/continuity/default ` | ` 0 ` | **Not present** |
+| ` /properties/continuity/format ` | ` "uint" ` | **Not present** |
+| ` /properties/continuity/minimum ` | ` 0 ` | **Not present** |
+| ` /properties/continuity/type ` | ` "integer" ` | **Not present** |
+
+## Output: modified
+
+| Field or JSON Pointer | 0.57.0 | 0.61.0 |
+| --- | --- | --- |
+| ` /properties/make_symmetric ` | **Not present** | ` {"description": "What Make Symmetric did: groups (mirrored pairs), fixed (points on the plane), moved,\nlargest_move, mismatched, deviation."} ` |
+| ` /properties/repair ` | **Not present** | ` {"description": "Retained authoring data whose external support needs explicit reattachment (null when\nthere is none).", "type": ["string", "null"]} ` |
+| ` /properties/symmetry/description ` | **Not present** | ` "The Form's own mirror plane through its origin (0 YZ, 1 XZ, 2 XY); null with symmetry off,\nbut also with a mirror about another plane, an offset one included." ` |
+| ` /properties/symmetry_plane ` | **Not present** | ` {"description": "The mirror plane whenever the Form is mirrored: {origin, normal} in mm in the editor's\nframe."} ` |
+
+Native metadata comparison only; runtime compatibility is not verified.

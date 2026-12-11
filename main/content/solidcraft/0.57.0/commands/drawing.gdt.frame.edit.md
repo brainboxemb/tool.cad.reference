@@ -490,6 +490,7 @@ frame: id; set: {controls?, at?, characteristic?, tolerance_mm?, diameter?, mate
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.gdt.frame.edit.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.gdt.frame.edit.md) | added | not compared |
 

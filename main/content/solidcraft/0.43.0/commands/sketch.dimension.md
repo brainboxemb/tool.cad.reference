@@ -481,6 +481,7 @@ entities: [refs] (a line midpoint is "mid:line_id"; a model edge or vertex, {edg
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.dimension.md) | metadata changed | input: modified |
 | [0.57.0](../../0.57.0/commands/sketch.dimension.md) | metadata changed | input: modified |
 | [0.56.0](../../0.56.0/commands/sketch.dimension.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.dimension.md) | unchanged | unchanged |

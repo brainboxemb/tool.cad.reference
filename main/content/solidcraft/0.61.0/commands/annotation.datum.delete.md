@@ -1,0 +1,149 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "annotation",
+  "referenceKind": "command",
+  "referenceVersion": "0.61.0",
+  "title": "annotation.datum.delete",
+  "type": "reference",
+  "url": "/solidcraft/0.61.0/commands/annotation.datum.delete.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.61.0/commands/annotation.datum.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.61.0/describe/annotation.datum.delete.json)
+
+## Input JSON Schema
+
+One datum by id.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` datum ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One datum by id.",
+  "properties": {
+    "datum": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "datum"
+  ],
+  "title": "DatumParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What edit and delete return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of (` string `) | Yes |  |  |
+| ` id ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` dry_run ` | ` boolean ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` needs_attention ` | ` array ` of (` integer `) | No | Frames that now name a letter no datum of their component has: kept, and they need attention. |  |
+
+
+### Structure: ` changed `
+
+- ` Array item ` — ` string `
+
+### Structure: ` needs_attention `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What edit and delete return.",
+  "properties": {
+    "changed": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "id": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "needs_attention": {
+      "description": "Frames that now name a letter no datum of their component has: kept, and they need\nattention.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "changed"
+  ],
+  "title": "ChangeResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+datum: id → removed, and needs_attention: the frames that name its letters, which stay and need attention. One undo step.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "annotation.datum.delete",
+  "label": "Delete Model Datum Feature",
+  "panel": "",
+  "params": "datum: id → removed, and needs_attention: the frames that name its letters, which stay and need attention. One undo step.",
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.61.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

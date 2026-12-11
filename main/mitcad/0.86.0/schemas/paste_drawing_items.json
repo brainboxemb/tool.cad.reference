@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Pastes the items a copy_drawing_items query gave onto a sheet of a drawing, each with a fresh id: moved by offset, or with their anchor at at; in place when neither is given. A view needs its parent view and an annotation its view, copied with it or (in the drawing copied from) on that sheet. From another design only text notes and lines not attached to the model. Not on a cut sheet. One undo step. Result: drawing, sheet, views and annotations (the new ids). Its reference: model_reference {\"command\": \"paste_drawing_items\"}.",
+  "examples": [
+    {
+      "at": [
+        200,
+        150
+      ],
+      "cmd": "paste_drawing_items",
+      "drawing": "D1",
+      "items": {
+        "anchor": [
+          60,
+          60
+        ],
+        "notes": [
+          {
+            "at": [
+              60,
+              60
+            ],
+            "id": 7,
+            "text": "NOTE"
+          }
+        ]
+      },
+      "sheet": 1
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "Where the group's anchor goes: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "paste_drawing_items"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "from": {
+      "description": "The drawing copied from, as the copy's drawing; default this drawing",
+      "type": "string"
+    },
+    "items": {
+      "description": "The items as copy_drawing_items gave them: views, linked, view_items, notes, sketch and anchor",
+      "type": "object"
+    },
+    "offset": {
+      "description": "Instead of at: how far the group moves from where it was: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "other_design": {
+      "default": false,
+      "description": "The items were copied from another design",
+      "type": "boolean"
+    },
+    "sheet": {
+      "description": "The sheet pasted onto, from 0",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "sheet",
+    "items"
+  ],
+  "title": "paste_drawing_items",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

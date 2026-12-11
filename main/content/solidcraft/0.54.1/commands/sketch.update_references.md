@@ -443,6 +443,7 @@ sketch?: id|name (default: every sketch with links); capture?: bool (first captu
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.update_references.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.update_references.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.update_references.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

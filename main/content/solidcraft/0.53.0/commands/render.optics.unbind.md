@@ -179,6 +179,7 @@ name: saved setup; target: exact saved definition/feature/component/occurrence_p
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/render.optics.unbind.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/render.optics.unbind.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.optics.unbind.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.optics.unbind.md) | unchanged | unchanged |

@@ -887,6 +887,7 @@ a, b: edge or line refs (where they meet, or come closest); name?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/construct.point.two_edges.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/construct.point.two_edges.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.point.two_edges.md) | unchanged | input: modified |

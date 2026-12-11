@@ -1263,6 +1263,7 @@ base?: XY|XZ|YZ|construction plane name or id, or a planar face {face: [x,y,z], 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/construct.plane.at_angle.md) | metadata changed | input: modified, output: modified |
 | 0.57.0 (current) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/construct.plane.at_angle.md) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.plane.at_angle.md) | unchanged | input: modified |

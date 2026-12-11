@@ -499,6 +499,7 @@ component?: id or name (default the design); levels?: flat (default: every part 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/assembly.bom.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/assembly.bom.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/assembly.bom.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/assembly.bom.md) | unchanged | unchanged |

@@ -399,6 +399,7 @@ placement: its id → {placement, record (its angle in radians), status: ok, amb
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.symbol.placed.inspect.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.symbol.placed.inspect.md) | added | not compared |
 

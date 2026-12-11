@@ -534,6 +534,7 @@ vertices: [[x,y,z], …] (a point at each vertex to chamfer: a corner where exac
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/solid.vertex_chamfer.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/solid.vertex_chamfer.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/solid.vertex_chamfer.md) | added | not compared |

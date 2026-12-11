@@ -616,6 +616,7 @@ note: its id → {note, align?: left, centre or right (none for a note saved bef
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.note.inspect.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/drawing.note.inspect.md) | metadata changed | unchanged |
 | 0.56.0 (current) | metadata changed | output: modified |
 | [0.54.1](../../0.54.1/commands/drawing.note.inspect.md) | unchanged | unchanged |

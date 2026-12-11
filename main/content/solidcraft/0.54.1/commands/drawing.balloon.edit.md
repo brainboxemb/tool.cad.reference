@@ -202,6 +202,7 @@ balloon: its id; set: {at?: [x, y], parts_list?: a table's id, or null to read t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.balloon.edit.md) | metadata changed | input: modified |
 | [0.57.0](../../0.57.0/commands/drawing.balloon.edit.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.balloon.edit.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

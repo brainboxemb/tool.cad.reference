@@ -522,6 +522,7 @@ body; face: [x,y,z] on its large flat face (a plate of even thickness; recesses 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sheet.convert.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sheet.convert.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/sheet.convert.md) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/sheet.convert.md) | unchanged | unchanged |

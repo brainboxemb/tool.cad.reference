@@ -1,0 +1,144 @@
+[
+  {
+    "id": "sketch.constraint.along_axis",
+    "input": {
+      "$defs": {
+        "AxisName": {
+          "description": "x, y or z, in any case.",
+          "pattern": "^[XxYyZz]$",
+          "type": "string"
+        },
+        "SketchRef": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Make drawn 3D lines parallel to an axis.",
+      "properties": {
+        "axis": {
+          "$ref": "#/$defs/AxisName",
+          "description": "The axis of the sketch's 3D space (its component's, for a sketch in a component)."
+        },
+        "line": {
+          "default": null,
+          "description": "A drawn 3D line's id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lines": {
+          "default": null,
+          "description": "Several drawn 3D lines' ids, each made parallel to the axis.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "sketch": {
+          "$ref": "#/$defs/SketchRef",
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "axis"
+      ],
+      "title": "AlongAxisParams",
+      "type": "object"
+    },
+    "label": "Along Axis",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.constraint.along_axis` returns.",
+      "properties": {
+        "constraints": {
+          "description": "The constraint ids, one per line (an existing one when the line already had it).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created": {
+          "description": "What the command added to its sketch: the ids the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "constraints",
+        "sketch"
+      ],
+      "title": "AlongAxisResult",
+      "type": "object"
+    },
+    "params": "line: a drawn 3D line's id | lines: [ids]; axis: x|y|z (the axes of the sketch's 3D space: its component's, for a sketch in a component); sketch?: id|name. Holds each line parallel to the axis; refused when that conflicts with the sketch's other 3D constraints. Returns one constraint id per line",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

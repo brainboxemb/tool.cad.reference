@@ -162,6 +162,7 @@ name, path?: file → profile (a `solidcraft-profile/1` document), written to `p
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/settings.profile.export.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/settings.profile.export.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/settings.profile.export.md) | unchanged | unchanged |

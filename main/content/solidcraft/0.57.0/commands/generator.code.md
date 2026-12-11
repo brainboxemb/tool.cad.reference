@@ -143,6 +143,7 @@ generator: an installed package's id or its folder; parameters: the field values
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/generator.code.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/generator.code.md) | added | not compared |
 

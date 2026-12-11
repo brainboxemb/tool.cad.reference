@@ -1,0 +1,324 @@
+[
+  {
+    "id": "sketch.update_references",
+    "input": {
+      "$defs": {
+        "SketchKey": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Read each reference where its source is now, solve and store the sketch, and rebuild what\nfollows it.",
+      "properties": {
+        "capture": {
+          "default": null,
+          "description": "First capture the uncaptured moves of the occurrence placements the references read.\nDefault: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "files": {
+          "default": null,
+          "description": "First update linked designs, one component at a time; a component whose file can't be\nread keeps its bodies and is reported unavailable. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reproject": {
+          "default": null,
+          "description": "Also read the frozen projections where their sources are now, once: a stale or partly\norphaned one gets its missing and moved edges back, its healthy curves keep their ids and\nthe constraints on them. They stay frozen afterwards. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchKey"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch. Default: the sketch being edited, else every sketch with references."
+        }
+      },
+      "title": "UpdateReferencesParams",
+      "type": "object"
+    },
+    "label": "Update References",
+    "output": {
+      "$defs": {
+        "FailedFeature": {
+          "description": "A feature after the updated sketches that failed to rebuild.",
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "feature": {
+              "description": "The feature's id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "feature",
+            "name",
+            "error"
+          ],
+          "type": "object"
+        },
+        "FilesUpdate": {
+          "description": "What updating linked designs did.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "unavailable": {
+              "items": {
+                "$ref": "#/$defs/UnavailableFile"
+              },
+              "type": "array"
+            },
+            "unchanged": {
+              "description": "The ones it found unchanged, by name.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "updated": {
+              "description": "The linked components `component.update_links` updated, by name.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "updated",
+            "unchanged",
+            "unavailable"
+          ],
+          "type": "object"
+        },
+        "LinkUpdate": {
+          "anyOf": [
+            {
+              "properties": {
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "link": {
+                  "description": "The link's id.",
+                  "type": "string"
+                },
+                "sketch": {
+                  "description": "The sketch's feature id.",
+                  "format": "uint64",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "source": {
+                  "description": "The source, in words.",
+                  "type": "string"
+                },
+                "status": {
+                  "description": "`changed`, `unchanged`, `frozen` or `lost`.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sketch",
+                "link",
+                "source",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "sketch": {
+                  "description": "The sketch's feature id.",
+                  "format": "uint64",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "warnings": {
+                  "description": "What updating its references reported.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "sketch",
+                "warnings"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "One entry of what `sketch.update_references` did: a link and how it went, or a sketch's\nwarnings."
+        },
+        "UnavailableFile": {
+          "description": "A linked component whose design file couldn't be read.",
+          "properties": {
+            "component": {
+              "description": "The component's id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "error": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "component",
+            "error"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.update_references` returns.",
+      "properties": {
+        "captured": {
+          "description": "The occurrences whose moves were captured (with `capture`).",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "created": {
+          "description": "What the command added to its sketch: the ids the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        },
+        "failed": {
+          "items": {
+            "$ref": "#/$defs/FailedFeature"
+          },
+          "type": "array"
+        },
+        "files": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FilesUpdate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What updating linked designs did (with `files`), else `null`."
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/LinkUpdate"
+          },
+          "type": "array"
+        },
+        "ok": {
+          "description": "Nothing failed, no reference is lost and every linked design could be read.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "links",
+        "captured",
+        "files",
+        "failed",
+        "ok"
+      ],
+      "title": "UpdateReferencesResult",
+      "type": "object"
+    },
+    "params": "sketch?: id|name (default: every sketch with links); capture?: bool (first capture the uncaptured moves of the placements the links read); files?: bool (first update linked designs, one component at a time: a component whose file cannot be read keeps its bodies and is reported unavailable); reproject?: bool (also read the frozen projections once, where their sources are now: a stale or partly orphaned one gets its missing and moved edges back, its healthy curves keep their ids and the constraints on them; they report changed, unchanged or lost (the source is gone: ok is false) and stay frozen). Reads each link where its source is now, solves and stores the sketch, rebuilds what follows. Reports each link changed, unchanged, frozen or lost, and the features that failed (ok: false)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

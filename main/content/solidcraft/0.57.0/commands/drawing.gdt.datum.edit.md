@@ -348,6 +348,7 @@ datum: id; set: {controls?, at?, letters?}; dry_run? → what changed, and needs
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.gdt.datum.edit.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.gdt.datum.edit.md) | added | not compared |
 

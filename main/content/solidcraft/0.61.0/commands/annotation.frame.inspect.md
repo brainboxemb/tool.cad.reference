@@ -1,0 +1,251 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "annotation",
+  "referenceKind": "command",
+  "referenceVersion": "0.61.0",
+  "title": "annotation.frame.inspect",
+  "type": "reference",
+  "url": "/solidcraft/0.61.0/commands/annotation.frame.inspect.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.61.0/commands/annotation.frame.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.61.0/describe/annotation.frame.inspect.json)
+
+## Input JSON Schema
+
+One frame by id.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` frame ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One frame by id.",
+  "properties": {
+    "frame": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "frame"
+  ],
+  "title": "FrameParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+A frame or a datum, as add, inspect and the list give it.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` not specified ` | Yes | Its id; a dimension's constraint id. |  |
+| ` kind ` | ` string ` | Yes | \`frame\`, \`datum\` or \`dimension\`. |  |
+| ` plane ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` record ` | ` not specified ` | Yes | The record as saved. |  |
+| ` references ` | ` array ` of ([` ReferenceResult `](#output-json-schema-type-referenceresult)) | Yes | The persistent names of the faces and edges it references, as \`model.faces\` gives them. |  |
+| ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\`, \`failed\` or \`lost\`: lost annotations are kept. |  |
+| ` attention ` | ` array ` of (` string `) | No | Why it needs attention: a lost reference, a datum letter no datum has, a grammar the standard or pick refuses, a repeated letter. |  |
+| ` dry_run ` | ` boolean ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` frames ` | ` array ` of (` integer `) | No | A datum's: the frames that name its letters. |  |
+| ` text ` | ` string \| null ` | No | A frame's text (\`⌖ ⌀0.1 Ⓜ \| A \| B \| C\`), a datum's letters, a dimension's tolerance. |  |
+
+
+### Structure: ` attention `
+
+- ` Array item ` — ` string `
+
+### Structure: ` frames `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` references `
+
+- ` Array item ` — [` ReferenceResult `](#output-json-schema-type-referenceresult)
+
+### Referenced types
+
+#### Output JSON Schema type ReferenceResult
+
+` object `
+
+One face or edge an annotation references.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |  |
+| ` kind ` | ` string ` | Yes | \`face\` or \`edge\`. |  |
+| ` name ` | ` string ` | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` path ` | ` array ` of (` integer `) | No |  |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "ReferenceResult": {
+      "description": "One face or edge an annotation references.",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "`face` or `edge`.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "body",
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A frame or a datum, as add, inspect and the list give it.",
+  "properties": {
+    "attention": {
+      "description": "Why it needs attention: a lost reference, a datum letter no datum has, a grammar the standard\nor pick refuses, a repeated letter.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "component": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "frames": {
+      "description": "A datum's: the frames that name its letters.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "id": {
+      "description": "Its id; a dimension's constraint id."
+    },
+    "kind": {
+      "description": "`frame`, `datum` or `dimension`.",
+      "type": "string"
+    },
+    "plane": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "record": {
+      "description": "The record as saved."
+    },
+    "references": {
+      "description": "The persistent names of the faces and edges it references, as `model.faces` gives them.",
+      "items": {
+        "$ref": "#/$defs/ReferenceResult"
+      },
+      "type": "array"
+    },
+    "status": {
+      "description": "`ok`, `ambiguous`, `suppressed`, `failed` or `lost`: lost annotations are kept.",
+      "type": "string"
+    },
+    "text": {
+      "description": "A frame's text (`⌖ ⌀0.1 Ⓜ | A | B | C`), a datum's letters, a dimension's tolerance.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "plane",
+    "component",
+    "record",
+    "references",
+    "status"
+  ],
+  "title": "ItemResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+frame: id → the saved record, its text, the faces and edges it references by persistent name, its status (a lost reference reads lost and is kept) and why it needs attention. Read-only.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "inspect",
+  "id": "annotation.frame.inspect",
+  "label": "Inspect Model Feature Control Frame",
+  "panel": "",
+  "params": "frame: id → the saved record, its text, the faces and edges it references by persistent name, its status (a lost reference reads lost and is kept) and why it needs attention. Read-only.",
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.61.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

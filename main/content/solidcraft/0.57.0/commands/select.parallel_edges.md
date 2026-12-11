@@ -138,6 +138,7 @@ body?: solid body name, edge?: edge index; both default to the selected edge →
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/select.parallel_edges.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/select.parallel_edges.md) | added | not compared |
 

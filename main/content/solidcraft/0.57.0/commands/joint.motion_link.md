@@ -584,6 +584,7 @@ a, b: joints; ratio (b = ratio · a + offset): b's units per a's (mm per deg for
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/joint.motion_link.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/joint.motion_link.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/joint.motion_link.md) | unchanged | unchanged |

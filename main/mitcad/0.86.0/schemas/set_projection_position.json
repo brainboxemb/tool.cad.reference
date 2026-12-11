@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes the Position a linked projection of another component's body sees its source in; position left out or null: the design as it is. One undo step; the projected geometry follows. Result: sketch, projection, position, warnings. Its reference: model_reference {\"command\": \"set_projection_position\"}.",
+  "examples": [
+    {
+      "cmd": "set_projection_position",
+      "position": "Low",
+      "projection": 0,
+      "sketch": "F7"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_projection_position"
+    },
+    "position": {
+      "description": "The saved Position: its name, or its id",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "projection": {
+      "description": "The projection's index in the sketch's projections",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sketch": {
+      "description": "The sketch (F<n>)",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "projection"
+  ],
+  "title": "set_projection_position",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

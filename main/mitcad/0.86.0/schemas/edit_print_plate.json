@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Renames a print plate and sets or takes away its own print process values. Its reference: model_reference {\"command\": \"edit_print_plate\"}.",
+  "examples": [
+    {
+      "cmd": "edit_print_plate",
+      "name": "Vases",
+      "plate": "Vase",
+      "values": {
+        "layer_height": null,
+        "spiral_vase": true
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "edit_print_plate"
+    },
+    "name": {
+      "description": "Its new name",
+      "minLength": 1,
+      "type": "string"
+    },
+    "plate": {
+      "description": "A print plate by its id (plate2) or name",
+      "minLength": 1,
+      "type": "string"
+    },
+    "values": {
+      "additionalProperties": true,
+      "description": "Print Process values by their keys in the key map's JSON form (spiral_vase, layer_height, perimeter_generator; model_reference {\"query\": \"print_keys\"}); a key's null takes its value away",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "plate"
+  ],
+  "title": "edit_print_plate",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

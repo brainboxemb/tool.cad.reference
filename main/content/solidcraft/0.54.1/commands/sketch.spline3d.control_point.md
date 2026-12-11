@@ -362,6 +362,7 @@ points: [[x,y,z]…] world control points (3 or more, coordinates numbers or exp
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.spline3d.control_point.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/sketch.spline3d.control_point.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.spline3d.control_point.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | output: modified |

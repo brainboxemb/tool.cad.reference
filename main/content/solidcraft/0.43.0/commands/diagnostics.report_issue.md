@@ -269,6 +269,7 @@ title: string; description?: string; type?: bug | feature | question; app?: slug
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/diagnostics.report_issue.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/diagnostics.report_issue.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/diagnostics.report_issue.md) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/diagnostics.report_issue.md) | unchanged | unchanged |

@@ -614,6 +614,7 @@ sketch? (default: active or last sketch) + curves: straight sketch lines on a fa
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sheet.bead.md) | unchanged | output: modified |
 | 0.57.0 (current) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/sheet.bead.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/sheet.bead.md) | unchanged | unchanged |

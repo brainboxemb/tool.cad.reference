@@ -893,6 +893,7 @@ a, b, c: plane or planar face refs; name?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/construct.point.three_planes.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/construct.point.three_planes.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.point.three_planes.md) | unchanged | input: modified |

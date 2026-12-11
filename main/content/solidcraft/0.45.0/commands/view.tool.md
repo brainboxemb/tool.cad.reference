@@ -176,6 +176,7 @@ tool: orbit|pan|zoom|none → tool; latch a camera tool, none releases it (a dra
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/view.tool.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/view.tool.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/view.tool.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.tool.md) | unchanged | unchanged |
