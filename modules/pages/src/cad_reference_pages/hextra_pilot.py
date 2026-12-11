@@ -67,7 +67,9 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root):
                      pilotAssetRoot=asset_root + "_pilot/")
         write_metadata(target, front)
     for route, metadata in shells.items():
-        # Content lookup names are separate from public shell URLs.\n        key = hashlib.sha256(route.encode("utf-8")).hexdigest()\n        write_metadata(stage / "content/pilot-shells" / (key + ".md"), metadata)
+        # Content lookup names are separate from public shell URLs.
+        key = hashlib.sha256(route.encode("utf-8")).hexdigest()
+        write_metadata(stage / "content/pilot-shells" / (key + ".md"), metadata)
     return expected, dynamic, shells
 
 
