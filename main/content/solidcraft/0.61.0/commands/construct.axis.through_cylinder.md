@@ -896,16 +896,16 @@ face: ref (a cylinder, cone or torus face, or a circular edge); name?
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | output: modified |
-| [0.57.0](../../0.57.0/commands/construct.axis.through_cylinder.md) | metadata changed | output: modified |
-| [0.56.0](../../0.56.0/commands/construct.axis.through_cylinder.md) | unchanged | input: modified, output: modified |
-| [0.54.1](../../0.54.1/commands/construct.axis.through_cylinder.md) | unchanged | input: modified |
-| [0.53.0](../../0.53.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/construct.axis.through_cylinder.md) | unchanged | output: modified |
-| [0.45.0](../../0.45.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |
-| [0.43.0](../../0.43.0/commands/construct.axis.through_cylinder.md) | unchanged | unchanged |
-| [0.42.0](../../0.42.0/commands/construct.axis.through_cylinder.md) | baseline | not compared |
+| 0.57.0 | metadata changed | output: modified |
+| 0.56.0 | unchanged | input: modified, output: modified |
+| 0.54.1 | unchanged | input: modified |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | unchanged | output: modified |
+| 0.45.0 | unchanged | unchanged |
+| 0.43.0 | unchanged | unchanged |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.

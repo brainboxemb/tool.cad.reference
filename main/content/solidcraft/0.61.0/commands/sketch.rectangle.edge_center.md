@@ -706,13 +706,13 @@ anchor: [x,y], a point id or "mid:<line>" (the midpoint of one edge); corner: [x
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/sketch.rectangle.edge_center.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/sketch.rectangle.edge_center.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/sketch.rectangle.edge_center.md) | metadata changed | unchanged |
-| [0.53.0](../../0.53.0/commands/sketch.rectangle.edge_center.md) | unchanged | input: modified |
-| [0.52.0](../../0.52.0/commands/sketch.rectangle.edge_center.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/sketch.rectangle.edge_center.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/sketch.rectangle.edge_center.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/sketch.rectangle.edge_center.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | metadata changed | unchanged |
+| 0.53.0 | unchanged | input: modified |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

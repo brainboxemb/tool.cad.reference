@@ -1552,16 +1552,16 @@ sketch?: id|name; curves?: [curve ids] and/or profiles? (as surface.extrude); ax
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | metadata changed | input: modified, output: modified |
-| [0.57.0](../../0.57.0/commands/surface.revolve.md) | metadata changed | output: modified |
-| [0.56.0](../../0.56.0/commands/surface.revolve.md) | unchanged | output: modified |
-| [0.54.1](../../0.54.1/commands/surface.revolve.md) | unchanged | input: modified |
-| [0.53.0](../../0.53.0/commands/surface.revolve.md) | unchanged | input: modified |
-| [0.52.0](../../0.52.0/commands/surface.revolve.md) | unchanged | input: modified |
-| [0.50.0](../../0.50.0/commands/surface.revolve.md) | metadata changed | input: modified |
-| [0.49.0](../../0.49.0/commands/surface.revolve.md) | metadata changed | input: modified |
-| [0.48.1](../../0.48.1/commands/surface.revolve.md) | unchanged | output: modified |
-| [0.45.0](../../0.45.0/commands/surface.revolve.md) | unchanged | input: introduced, output: introduced |
-| [0.43.0](../../0.43.0/commands/surface.revolve.md) | unchanged | unchanged |
-| [0.42.0](../../0.42.0/commands/surface.revolve.md) | baseline | not compared |
+| 0.57.0 | metadata changed | output: modified |
+| 0.56.0 | unchanged | output: modified |
+| 0.54.1 | unchanged | input: modified |
+| 0.53.0 | unchanged | input: modified |
+| 0.52.0 | unchanged | input: modified |
+| 0.50.0 | metadata changed | input: modified |
+| 0.49.0 | metadata changed | input: modified |
+| 0.48.1 | unchanged | output: modified |
+| 0.45.0 | unchanged | input: introduced, output: introduced |
+| 0.43.0 | unchanged | unchanged |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.

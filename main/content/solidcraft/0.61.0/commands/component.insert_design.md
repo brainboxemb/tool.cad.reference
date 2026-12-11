@@ -940,16 +940,16 @@ path: a .sc design, or a file an installed importer plugin reads (format?: its p
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | metadata changed | input: modified |
-| [0.57.0](../../0.57.0/commands/component.insert_design.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/component.insert_design.md) | metadata changed | input: modified |
-| [0.54.1](../../0.54.1/commands/component.insert_design.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/component.insert_design.md) | metadata changed | input: modified, output: modified |
-| [0.52.0](../../0.52.0/commands/component.insert_design.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/component.insert_design.md) | metadata changed | input: modified |
-| [0.49.0](../../0.49.0/commands/component.insert_design.md) | metadata changed | input: modified, output: modified |
-| [0.48.1](../../0.48.1/commands/component.insert_design.md) | metadata changed | output: modified |
-| [0.45.0](../../0.45.0/commands/component.insert_design.md) | metadata changed | input: modified |
-| [0.43.0](../../0.43.0/commands/component.insert_design.md) | metadata changed | input: modified |
-| [0.42.0](../../0.42.0/commands/component.insert_design.md) | baseline | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | metadata changed | input: modified |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | metadata changed | input: modified, output: modified |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | metadata changed | input: modified |
+| 0.49.0 | metadata changed | input: modified, output: modified |
+| 0.48.1 | metadata changed | output: modified |
+| 0.45.0 | metadata changed | input: modified |
+| 0.43.0 | metadata changed | input: modified |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.

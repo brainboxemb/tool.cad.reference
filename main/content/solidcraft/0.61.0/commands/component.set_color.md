@@ -215,7 +215,7 @@ component: id or name; color: "#rrggbb" or [r, g, b] for a colour of its own, le
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/component.set_color.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/component.set_color.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

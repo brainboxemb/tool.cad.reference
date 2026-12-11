@@ -1670,16 +1670,16 @@ joint; a?, b?: joint origins as joint.create takes them (a side left out keeps i
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/joint.edit.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/joint.edit.md) | metadata changed | input: modified |
-| [0.54.1](../../0.54.1/commands/joint.edit.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/joint.edit.md) | metadata changed | input: modified, output: modified |
-| [0.52.0](../../0.52.0/commands/joint.edit.md) | unchanged | input: modified, output: modified |
-| [0.50.0](../../0.50.0/commands/joint.edit.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/joint.edit.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/joint.edit.md) | metadata changed | input: modified, output: modified |
-| [0.45.0](../../0.45.0/commands/joint.edit.md) | metadata changed | input: modified |
-| [0.43.0](../../0.43.0/commands/joint.edit.md) | unchanged | unchanged |
-| [0.42.0](../../0.42.0/commands/joint.edit.md) | baseline | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | metadata changed | input: modified |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | metadata changed | input: modified, output: modified |
+| 0.52.0 | unchanged | input: modified, output: modified |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | metadata changed | input: modified, output: modified |
+| 0.45.0 | metadata changed | input: modified |
+| 0.43.0 | unchanged | unchanged |
+| 0.42.0 | baseline | not compared |
 
 Metadata changes are not a compatibility guarantee.

@@ -289,6 +289,6 @@ sketch?: id|name (default active); color?: "#rrggbb" or [r, g, b] (0-255), left 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | output: modified |
-| [0.57.0](../../0.57.0/commands/sketch.set_color.md) | added | not compared |
+| 0.57.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

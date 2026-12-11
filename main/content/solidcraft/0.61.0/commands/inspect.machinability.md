@@ -960,8 +960,8 @@ body?: name; bodies?: [names] (default: every visible solid body); machine?: 3ax
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/inspect.machinability.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/inspect.machinability.md) | metadata changed | output: modified |
-| [0.54.1](../../0.54.1/commands/inspect.machinability.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | metadata changed | output: modified |
+| 0.54.1 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

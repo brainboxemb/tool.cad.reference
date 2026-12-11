@@ -142,11 +142,11 @@ name: what to call the Section Analysis on show (its planes, hidden ones too, an
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/inspect.section.save.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/inspect.section.save.md) | metadata changed | input: modified |
-| [0.54.1](../../0.54.1/commands/inspect.section.save.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/inspect.section.save.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/inspect.section.save.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/inspect.section.save.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | metadata changed | input: modified |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

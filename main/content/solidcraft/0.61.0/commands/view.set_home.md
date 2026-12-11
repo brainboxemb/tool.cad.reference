@@ -364,11 +364,11 @@ camera: {target: [x,y,z], yaw, pitch, distance, fov?, roll?, up?: z|y} (Home goe
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | output: modified |
-| [0.57.0](../../0.57.0/commands/view.set_home.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/view.set_home.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/view.set_home.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/view.set_home.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/view.set_home.md) | unchanged | input: modified |
-| [0.50.0](../../0.50.0/commands/view.set_home.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | input: modified |
+| 0.50.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

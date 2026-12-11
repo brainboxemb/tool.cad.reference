@@ -149,14 +149,14 @@ angle_deg?: 1…179 (default 30), body?: solid body name (default: every shown s
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/select.sharp_edges.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/select.sharp_edges.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/select.sharp_edges.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/select.sharp_edges.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/select.sharp_edges.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/select.sharp_edges.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/select.sharp_edges.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/select.sharp_edges.md) | unchanged | output: modified |
-| [0.45.0](../../0.45.0/commands/select.sharp_edges.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | unchanged | output: modified |
+| 0.45.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

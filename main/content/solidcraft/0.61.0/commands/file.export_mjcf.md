@@ -431,11 +431,11 @@ path; expand_linked?: bool (default false: each linked component is one welded b
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/file.export_mjcf.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/file.export_mjcf.md) | unchanged | unchanged |
-| [0.54.1](../../0.54.1/commands/file.export_mjcf.md) | metadata changed | input: modified, output: modified |
-| [0.53.0](../../0.53.0/commands/file.export_mjcf.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/file.export_mjcf.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/file.export_mjcf.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | metadata changed | input: modified, output: modified |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

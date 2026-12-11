@@ -11,7 +11,7 @@
 
 [Back to version changes](../changes.md)
 
-[Previous command](../../0.57.0/commands/construct.plane.offset.md)
+Previous command: 0.57.0 (historical snapshot; not published as HTML).
 
 [Current command](../commands/construct.plane.offset.md)
 

@@ -419,6 +419,6 @@ Native parameter summary:
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | metadata changed | output: modified |
-| [0.57.0](../../0.57.0/commands/route.list.md) | added | not compared |
+| 0.57.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

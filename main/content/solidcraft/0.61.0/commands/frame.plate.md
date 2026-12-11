@@ -795,13 +795,13 @@ face: [x,y,z] on a planar support face (world mm); body?, index?, path?: exact f
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | output: modified |
-| [0.57.0](../../0.57.0/commands/frame.plate.md) | metadata changed | output: modified |
-| [0.56.0](../../0.56.0/commands/frame.plate.md) | unchanged | output: modified |
-| [0.54.1](../../0.54.1/commands/frame.plate.md) | unchanged | unchanged |
-| [0.53.0](../../0.53.0/commands/frame.plate.md) | unchanged | unchanged |
-| [0.52.0](../../0.52.0/commands/frame.plate.md) | unchanged | unchanged |
-| [0.50.0](../../0.50.0/commands/frame.plate.md) | unchanged | unchanged |
-| [0.49.0](../../0.49.0/commands/frame.plate.md) | unchanged | unchanged |
-| [0.48.1](../../0.48.1/commands/frame.plate.md) | added | not compared |
+| 0.57.0 | metadata changed | output: modified |
+| 0.56.0 | unchanged | output: modified |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

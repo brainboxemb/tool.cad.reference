@@ -349,7 +349,7 @@ datum: id; set: {controls?, at?, letters?}; dry_run? → what changed, and needs
 | Version | Registry | Typed schema |
 | --- | --- | --- |
 | 0.61.0 (current) | unchanged | unchanged |
-| [0.57.0](../../0.57.0/commands/drawing.gdt.datum.edit.md) | metadata changed | unchanged |
-| [0.56.0](../../0.56.0/commands/drawing.gdt.datum.edit.md) | added | not compared |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

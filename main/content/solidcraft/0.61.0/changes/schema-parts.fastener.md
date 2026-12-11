@@ -11,7 +11,7 @@
 
 [Back to version changes](../changes.md)
 
-[Previous command](../../0.57.0/commands/parts.fastener.md)
+Previous command: 0.57.0 (historical snapshot; not published as HTML).
 
 [Current command](../commands/parts.fastener.md)
 
