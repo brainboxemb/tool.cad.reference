@@ -103,12 +103,12 @@ def upstream_source(backend, commit):
     return [link("Recorded upstream source (" + commit[:8] + ")", f"https://github.com/{repo}/tree/{commit}"), ""]
 
 
-def schema_history(rows, version, key):
+def schema_history(rows, version, key, *, latest_only=False):
     result = []
     for row in reversed(rows):
         v = row["version"]
         label = v + (" (current)" if v == version else "")
-        if row["present"] and v != version:
+        if not latest_only and row["present"] and v != version:
             label = link(label, f"../../{v}/commands/{key}.md")
         state = ", ".join(f"{field}: {value}" for field, value in row["schema"].items())
         result.append((label, text(row["registry"]), text(state or ("unchanged" if row["schema_compared"] else "not compared"))))
@@ -116,7 +116,7 @@ def schema_history(rows, version, key):
             "Metadata changes are not a compatibility guarantee.", ""]
 
 
-def solidcraft_content(out, content, item, history):
+def solidcraft_content(out, content, item, history, *, latest_only=False):
     version = item["version"]
     prefix = Path("solidcraft") / version
     base = out / prefix
@@ -164,7 +164,7 @@ def solidcraft_content(out, content, item, history):
             if field == "input" and schema is None:
                 lines.extend(parameter_reference(record.get("params")))
         lines[:0] = [" · ".join(sources), ""]
-        lines.extend(["## Registry metadata", "", "Native parameter summary:", "", fence(str(record.get("params", "")), "text"), "", fence(record), "", *schema_history(history.get(key, []), version, key)])
+        lines.extend(["## Registry metadata", "", "Native parameter summary:", "", fence(str(record.get("params", "")), "text"), "", fence(record), "", *schema_history(history.get(key, []), version, key, latest_only=latest_only)])
         write_page(content, doc, key, lines, referenceBackend="solidcraft", referenceVersion=version, referenceCategory=group, referenceKind="command")
     lines = [f"{len(ids)} registered commands.", "", link("Full registry JSON", native_link(relative, prefix / "commands.json")), "",
              link("Source evidence", native_link(relative, prefix / "SOURCE.md")), ""]
@@ -189,7 +189,7 @@ def solidcraft_content(out, content, item, history):
                 changes.extend([link(f"Exact {('typed schema' if field.startswith('schema') else 'registry')} JSON diff",
                                      native_link(prefix / "changes.md", prefix / (name + ".json"))), "",
                                 *comparison_pages(content, prefix, old, version, read(base / (name + ".json")),
-                                                  typed=field.startswith("schema"))])
+                                                  typed=field.startswith("schema"), previous_published=not latest_only)])
         write_page(content, prefix / "changes.md", f"SolidCraft {version} changes", changes, referenceBackend="solidcraft", referenceVersion=version, referenceKind="changes")
     lines.extend([f"## Schema gaps ({len(gaps)} commands)", "",
                   "Native null means the backend returned no typed schema. Field absent means the captured "
@@ -208,7 +208,7 @@ def solidcraft_content(out, content, item, history):
     return [{"name": group, "count": len(rows)} for group, rows in sorted(groups.items())]
 
 
-def mitcad_content(out, content, item):
+def mitcad_content(out, content, item, *, latest_only=False):
     version = item["version"]
     prefix = Path("mitcad") / version
     base = out / prefix
@@ -229,6 +229,24 @@ def mitcad_content(out, content, item):
                           (text(kind), str(delta["added"]), str(delta["removed"]), str(delta["changed"]))
                           for kind, delta in sorted(item["native_changes"].items())
                       ])])
+        if latest_only:
+            diff_name = f"native-changes-from-{old}.json"
+            delta = read(base / diff_name)
+            change_lines = [f"Native metadata changes: {old} → {version}.", "",
+                            "Includes documentation changes; runtime compatibility is not verified.", "",
+                            link("Exact native JSON diff", native_link(prefix / "changes.md", prefix / diff_name)), ""]
+            for kind, changes in sorted(delta.items()):
+                change_lines.extend(["## " + kind.title(), ""])
+                for state in ("added", "removed", "changed"):
+                    keys = sorted(changes[state])
+                    change_lines.extend([f"### {kind.title()}: {state} ({len(keys)})", ""])
+                    change_lines.extend(["- " + (link(key, f"{kind}/{key}.md")
+                                                 if state != "removed" else text(key))
+                                         for key in keys] or ["None."])
+                    change_lines.append("")
+            write_page(content, prefix / "changes.md", f"Mitcad {version} changes", change_lines,
+                       referenceBackend="mitcad", referenceVersion=version, referenceKind="changes")
+            lines.extend([link("Version changes", "changes.md"), ""])
     for category, names in sorted(index.items()):
         lines.extend([f"## {category.title()} ({len(names)})", ""])
         gaps = manifest["lookup_gaps"].get(category, [])
@@ -265,7 +283,7 @@ def mitcad_content(out, content, item):
     return [{"name": category, "count": len(names)} for category, names in sorted(index.items())]
 
 
-def research_pages(source, out, content, backend, releases):
+def research_pages(source, out, content, backend, releases, *, latest_only=False):
     """Publish version-prefixed research notes using the existing Markdown renderer."""
     links = []
     for path in sorted((source / backend / "research").glob("*.md")):
@@ -274,6 +292,8 @@ def research_pages(source, out, content, backend, releases):
             continue
         version = match.group(1)
         if version not in releases:
+            if latest_only:
+                continue
             raise ValueError(f"Research version has no reference catalog: {path}")
         heading, _, body = path.read_text(encoding="utf-8").partition("\n")
         if not heading.startswith("# "):
@@ -298,30 +318,37 @@ def research_pages(source, out, content, backend, releases):
             "native API declarations are not runtime verification.", "", *links, ""]
 
 
-def generate_content(out, source):
+def generate_content(out, source, *, latest_only=False):
     index = read(out / "index.json")
     content = out / "content"
     navigation = {}
     home = ["Versioned engineering reference for SolidCraft and Mitcad.", "", link("Machine index", "../index.json"), ""]
+    if latest_only:
+        home.extend(["Only the latest captured reference per backend is published, with changes from the preceding capture. Historical snapshots remain in the source repository.", "",
+                     link("Historical source snapshots", "https://github.com/brainboxemb/tool.cad.reference/tree/main/reference"), ""])
     for backend, versions in index.items():
         categories = {}
         releases = []
         history = build_history(out / backend, versions) if backend == "solidcraft" else {}
-        for item in reversed(versions):
+        selected = versions
+        if latest_only:
+            selected = [next(item for item in reversed(versions)
+                             if item.get("registry") or item.get("native_reference"))]
+        for item in reversed(selected):
             version = item["version"]
             if item.get("native_reference"):
-                categories[version] = mitcad_content(out, content, item)
+                categories[version] = mitcad_content(out, content, item, latest_only=latest_only)
             elif item.get("registry"):
-                categories[version] = solidcraft_content(out, content, item, history)
+                categories[version] = solidcraft_content(out, content, item, history, latest_only=latest_only)
             else:
                 continue
             releases.append(version)
         navigation[backend] = {"versions": releases, "categories": categories}
         write_page(content, Path(backend) / "_index.md", title(backend),
-                   release_overview(backend, versions, categories) + research_pages(source, out, content, backend, releases)
+                   release_overview(backend, selected, categories, latest_only=latest_only) + research_pages(source, out, content, backend, releases, latest_only=latest_only)
                    + source_notes(backend), referenceKind="overview")
         home.extend(["## " + link(title(backend), f"{backend}/_index.md"), "",
-                     *release_overview(backend, versions, categories, prefix=f"{backend}/")])
+                     *release_overview(backend, selected, categories, prefix=f"{backend}/", latest_only=latest_only)])
     write_page(content, Path("_index.md"), "CAD reference", home, referenceKind="overview")
     data = out / "data"
     data.mkdir()

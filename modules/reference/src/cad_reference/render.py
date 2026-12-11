@@ -18,7 +18,7 @@ def write_json(path: Path, value) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def build(source: Path, out: Path) -> None:
+def build(source: Path, out: Path, *, latest_only=False) -> None:
     if out.exists() and any(out.iterdir()):
         raise ValueError(f"Output directory must be empty: {out}")
     if out.resolve() == source.resolve() or source.resolve() in out.resolve().parents:
@@ -89,7 +89,20 @@ def build(source: Path, out: Path) -> None:
                 entry["schema_changes"] = {key: len(delta[key]) for key in ("added", "removed", "changed")}
             previous_schemas = (version.name, schemas) if schemas is not None else None
             previous = (version.name, records)
+    # Compute comparisons from every immutable snapshot before choosing the
+    # published view. Historical raw data is available from the source branch.
     write_json(out / "index.json", index)
+    generate_content(out, source, latest_only=latest_only)
+    if latest_only:
+        for backend, versions in index.items():
+            current = next(item for item in reversed(versions)
+                           if item.get("registry") or item.get("native_reference"))
+            for item in versions:
+                if item != current:
+                    shutil.rmtree(out / backend / item["version"])
+            index[backend] = [current]
+        write_json(out / "index.json", index)
+        (out / "PAGES_SCOPE.txt").write_text("latest-reference-v1\n", encoding="utf-8")
     lines = ["# CAD backend reference", ""]
     for backend, versions in index.items():
         lines.extend([f"## {backend}", ""])
@@ -107,4 +120,3 @@ def build(source: Path, out: Path) -> None:
         lines.append("")
     lines.extend(["## Developer documentation", "", "[Generated Markdown reference](content/_index.md)", ""])
     (out / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    generate_content(out, source)

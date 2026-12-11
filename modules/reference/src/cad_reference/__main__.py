@@ -13,6 +13,7 @@ def main():
     b = sub.add_parser("build")
     b.add_argument("--source", type=Path, default=Path("reference"))
     b.add_argument("--out", type=Path, required=True)
+    b.add_argument("--latest-only", action="store_true", help="Generate the latest reference and adjacent API changes only")
     d = sub.add_parser("diff")
     d.add_argument("before", type=Path)
     d.add_argument("after", type=Path)
@@ -31,7 +32,7 @@ def main():
                 p.add_argument("--command", required=True)
     a = parser.parse_args()
     if a.action == "build":
-        build(a.source, a.out)
+        build(a.source, a.out, latest_only=a.latest_only)
     elif a.action == "diff":
         result = compare(load_registry(a.before), load_registry(a.after))
         a.out.mkdir(parents=True, exist_ok=True)
