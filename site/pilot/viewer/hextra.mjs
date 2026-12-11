@@ -9,6 +9,9 @@ async function render() {
   const params = new URLSearchParams(location.search);
   const digest = params.get('object') || '';
   if (!/^[a-f0-9]{64}$/.test(digest)) throw new Error('Invalid document identifier');
+  if (!root.dataset.pilotAllowed.split(' ').includes(digest)) {
+    throw new Error('Document is not part of this lane and navigation context');
+  }
   const url = new URL('../_documents/' + digest + '.md', new URL(root.dataset.assetRoot, location.origin));
   const {front, markdown} = parseDocument(await loadMarkdown(url));
   if (front.referenceBackend !== root.dataset.backend ||

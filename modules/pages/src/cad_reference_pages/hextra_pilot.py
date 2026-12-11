@@ -1,5 +1,6 @@
 """Local-only shared Hextra shells for heavy reference documents."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -58,14 +59,15 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root):
             metadata = {key: value for key, value in front.items()
                         if key in {"referenceBackend", "referenceVersion", "referenceKind", "referenceCategory"}}
             metadata.update(title="CAD Reference", type="reference", url="/" + shell,
-                            pilotShell=True, pilotAssetRoot=asset_root + "_pilot/")
+                            pilotShell=True, pilotAssetRoot=asset_root + "_pilot/", pilotDocuments=[])
             shells[shell] = metadata
+        shells[shell]["pilotDocuments"].append(obj.stem)
         front.update(type="pilot-entry", pilotObject=asset_root + "_documents/" + obj.name,
                      pilotShellUrl=scope_root + shell + "?object=" + obj.stem,
                      pilotAssetRoot=asset_root + "_pilot/")
         write_metadata(target, front)
     for route, metadata in shells.items():
-        write_metadata(stage / "content" / route / "shell.md", metadata)
+        # Content lookup names are separate from public shell URLs.\n        key = hashlib.sha256(route.encode("utf-8")).hexdigest()\n        write_metadata(stage / "content/pilot-shells" / (key + ".md"), metadata)
     return expected, dynamic, shells
 
 

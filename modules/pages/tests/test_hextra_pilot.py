@@ -40,6 +40,8 @@ class HextraPilotTests(unittest.TestCase):
             stub = json.loads((stage / "content/solidcraft/0.61.0/commands/solid.box.md").read_text())
             self.assertTrue(stub["pilotShellUrl"].startswith("/ref/" + shell + "?object="))
             self.assertEqual(stub["type"], "pilot-entry")
+            self.assertEqual(len(shells[shell]["pilotDocuments"]), 2)
+            self.assertIn(stub["pilotObject"].rsplit("/", 1)[-1][:-3], shells[shell]["pilotDocuments"])
 
     def test_unsafe_shell_context_rejected(self):
         with self.assertRaises(ValueError):
