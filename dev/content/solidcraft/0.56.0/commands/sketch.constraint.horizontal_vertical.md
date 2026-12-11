@@ -396,6 +396,7 @@ line: id | points: [a, b] (point ids or {midpoint: line_id}; accepted midpoints 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.constraint.horizontal_vertical.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.constraint.horizontal_vertical.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | input: modified |
 | [0.54.1](../../0.54.1/commands/sketch.constraint.horizontal_vertical.md) | unchanged | unchanged |

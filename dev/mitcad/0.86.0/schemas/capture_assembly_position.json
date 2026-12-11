@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Capture Position: keeps the values of the joints' free motions (but those a motion link or an expression of other parameters drives) and of chosen parameters as a named Position of the assembly. A projection made in it (sketch.project with position) sees its source where the Position puts it, while the design moves on. One undo step. Result: id, name, joints {joint, name, motion, value; occurrence and occurrence_name for a flexible occurrence's own value}, parameters {name, value or text}, users (sketches). Its reference: model_reference {\"command\": \"capture_assembly_position\"}.",
+  "examples": [
+    {
+      "cmd": "capture_assembly_position",
+      "name": "Low",
+      "parameters": [
+        "travel"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "capture_assembly_position"
+    },
+    "name": {
+      "description": "Its name; Position1, Position2, ... when left out",
+      "type": "string"
+    },
+    "parameters": {
+      "description": "The parameters it keeps, by name (a configuration's options when left out; [] for none)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "capture_assembly_position",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

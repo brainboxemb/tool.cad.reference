@@ -177,6 +177,7 @@ anchor?: [x,y,z] (the point in model space, mm; without it, where the selection 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/note.add.md) | metadata changed | input: modified |
 | [0.57.0](../../0.57.0/commands/note.add.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/note.add.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

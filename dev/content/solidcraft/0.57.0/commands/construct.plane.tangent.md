@@ -989,6 +989,7 @@ face: ref (any face: a cylinder, cone, sphere or torus, or another curved face s
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/construct.plane.tangent.md) | unchanged | output: modified |
 | 0.57.0 (current) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/construct.plane.tangent.md) | unchanged | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/construct.plane.tangent.md) | unchanged | input: modified |

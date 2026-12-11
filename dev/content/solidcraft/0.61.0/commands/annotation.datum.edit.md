@@ -1,0 +1,336 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "annotation",
+  "referenceKind": "command",
+  "referenceVersion": "0.61.0",
+  "title": "annotation.datum.edit",
+  "type": "reference",
+  "url": "/solidcraft/0.61.0/commands/annotation.datum.edit.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.61.0/commands/annotation.datum.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.61.0/describe/annotation.datum.edit.json)
+
+## Input JSON Schema
+
+What \`annotation.datum.edit\` takes.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` datum ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` set ` | [` DatumSet `](#input-json-schema-type-datumset) | Yes |  |  |
+| ` dry_run ` | ` boolean ` | No |  | default: ` false ` |
+
+
+### Referenced types
+
+#### Input JSON Schema type DatumSet
+
+` object `
+
+A datum's changes.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` at ` | ` array \| null ` | No |  | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` controls ` | [` ModelControlsParam `](#input-json-schema-type-modelcontrolsparam) \| ` null ` | No |  |  |
+| ` letters ` | ` string \| null ` | No |  |  |
+
+
+#### Input JSON Schema type DrawingDimensionEdge
+
+` array ` of (` number `) \| ` object `
+
+An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
+
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `
+- ` anyOf 2 ` — ` object `
+
+#### Input JSON Schema type DrawingDimensionFace
+
+` array ` of (` number `) \| ` object `
+
+A face: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's faces as the model lists them), with path? as an edge's.
+
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `
+- ` anyOf 2 ` — ` object `
+
+#### Input JSON Schema type ModelControlsParam
+
+` object ` \| ` object ` \| ` object `
+
+What a frame controls, or what a datum feature is, on the model: \`\{face\}\` a face (the leader ends where it is picked), \`\{edge, along?\}\` an edge (the leader ends \`along\` it, 0 to 1 from its start; default its middle), or \`\{dimension\}\` a size dimension on the same plane (its constraint id).
+
+- ` oneOf 1 ` — ` object `
+    - ` face ` — [` DrawingDimensionFace `](#input-json-schema-type-drawingdimensionface) (required in this object)
+- ` oneOf 2 ` — ` object `
+    - ` edge ` — ` object ` (required in this object)
+        - ` along ` — ` number \| null `: default: ` null `; format: ` "double" `
+        - ` edge ` — [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) (required in this object)
+- ` oneOf 3 ` — ` object `
+    - ` dimension ` — ` string ` (required in this object)
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DatumSet": {
+      "additionalProperties": false,
+      "description": "A datum's changes.",
+      "properties": {
+        "at": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "controls": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelControlsParam"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "letters": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "DrawingDimensionEdge": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "type": "object"
+        }
+      ],
+      "description": "An edge: a point on it [x, y, z] in the design's frame, or {point} or {body, index} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top."
+    },
+    "DrawingDimensionFace": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "type": "object"
+        }
+      ],
+      "description": "A face: a point on it [x, y, z] in the design's frame, or {point} or {body, index} (its index among the body's faces as the model lists them), with path? as an edge's."
+    },
+    "ModelControlsParam": {
+      "description": "What a frame controls, or what a datum feature is, on the model: `{face}` a face (the leader\nends where it is picked), `{edge, along?}` an edge (the leader ends `along` it, 0 to 1 from its\nstart; default its middle), or `{dimension}` a size dimension on the same plane (its constraint\nid).",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "face": {
+              "$ref": "#/$defs/DrawingDimensionFace"
+            }
+          },
+          "required": [
+            "face"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "edge": {
+              "additionalProperties": false,
+              "properties": {
+                "along": {
+                  "default": null,
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "edge": {
+                  "$ref": "#/$defs/DrawingDimensionEdge"
+                }
+              },
+              "required": [
+                "edge"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "dimension": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "dimension"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What `annotation.datum.edit` takes.",
+  "properties": {
+    "datum": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "dry_run": {
+      "default": false,
+      "type": "boolean"
+    },
+    "set": {
+      "$ref": "#/$defs/DatumSet"
+    }
+  },
+  "required": [
+    "datum",
+    "set"
+  ],
+  "title": "DatumEditParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What edit and delete return.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` changed ` | ` array ` of (` string `) | Yes |  |  |
+| ` id ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` dry_run ` | ` boolean ` | No |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` needs_attention ` | ` array ` of (` integer `) | No | Frames that now name a letter no datum of their component has: kept, and they need attention. |  |
+
+
+### Structure: ` changed `
+
+- ` Array item ` — ` string `
+
+### Structure: ` needs_attention `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What edit and delete return.",
+  "properties": {
+    "changed": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "id": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "needs_attention": {
+      "description": "Frames that now name a letter no datum of their component has: kept, and they need\nattention.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "changed"
+  ],
+  "title": "ChangeResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+datum: id; set: {controls?, at?, letters?}; dry_run? → what changed, and needs_attention: the frames that name its old letters, which no datum has now. Frames are never changed by it. One undo step if changed.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "edit",
+  "id": "annotation.datum.edit",
+  "label": "Edit Model Datum Feature",
+  "panel": "",
+  "params": "datum: id; set: {controls?, at?, letters?}; dry_run? → what changed, and needs_attention: the frames that name its old letters, which no datum has now. Frames are never changed by it. One undo step if changed.",
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.61.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

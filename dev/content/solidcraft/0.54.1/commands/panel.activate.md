@@ -1300,6 +1300,7 @@ target or legacy id, expected_revision?: activate open tab without focus
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/panel.activate.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/panel.activate.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/panel.activate.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

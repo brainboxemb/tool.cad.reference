@@ -508,6 +508,7 @@ face: {body, point}; holes?: all|[[x,y,z]] (points on the inner loops to remove;
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/surface.untrim.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/surface.untrim.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/surface.untrim.md) | unchanged | output: modified |
 | 0.54.1 (current) | unchanged | unchanged |

@@ -257,6 +257,7 @@ name?: the drawing's name (default: the design's); template?: a built-in's name 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.create.md) | unchanged | input: modified |
 | [0.57.0](../../0.57.0/commands/drawing.create.md) | metadata changed | input: modified |
 | [0.56.0](../../0.56.0/commands/drawing.create.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

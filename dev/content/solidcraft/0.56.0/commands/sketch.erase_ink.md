@@ -168,6 +168,7 @@ strokes: [{sketch: id or name, wire: stroke id}]. Erases the strokes in one undo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.erase_ink.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.erase_ink.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.erase_ink.md) | unchanged | unchanged |

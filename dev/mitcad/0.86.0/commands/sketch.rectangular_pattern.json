@@ -1,0 +1,186 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.rectangular_pattern",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Copies in rows and columns. Result: constraints (the pattern's id). Its reference: model_reference {\"command\": \"sketch.rectangular_pattern\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.rectangular_pattern",
+          "count": [
+            3,
+            2
+          ],
+          "entities": [
+            "c5"
+          ],
+          "sketch": "F1",
+          "spacing": [
+            10,
+            "pitch"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.rectangular_pattern"
+        },
+        "count": {
+          "description": "[n1, n2]",
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "direction": {
+          "default": [
+            1,
+            0
+          ],
+          "description": "The first direction",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "direction2": {
+          "description": "The second direction, not parallel to the first; default a quarter turn from the first",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "distance_type": {
+          "default": [
+            "spacing",
+            "spacing"
+          ],
+          "description": "Per direction, what its spacing value is: spacing (instance to instance), extent (first to last instance position), or fit (Fit to Extent: the count is as many complete sets of the originals as the extent holds, each the originals' width plus the gap apart; the given count is not read). Not with guide or size_increment when fit",
+          "items": {
+            "enum": [
+              "spacing",
+              "extent",
+              "fit"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "entities": {
+          "description": "The originals (p<n>, c<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "gap": {
+          "description": "Per direction, Fit to Extent's Minimum Gap between the sets, zero or more; default 0",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "guide": {
+          "description": "One row only: each copy's guided point slides along the second direction onto the guide, with the points of the curves centred on it",
+          "properties": {
+            "curve": {
+              "description": "The guide: a line, circle or arc not patterned (c<n>)",
+              "type": "string"
+            },
+            "point": {
+              "description": "The guided point, a point of the originals (p<n>)",
+              "type": "string"
+            }
+          },
+          "required": [
+            "curve",
+            "point"
+          ],
+          "type": "object"
+        },
+        "size_increment": {
+          "description": "The copies of the circle measure the dimension plus the step times their place in the copy order",
+          "properties": {
+            "dimension": {
+              "description": "A driving diameter or radius dimension of a patterned circle (k<n>)",
+              "type": "string"
+            },
+            "step": {
+              "description": "The change per copy, signed, in the dimension's measure: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "dimension",
+            "step"
+          ],
+          "type": "object"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "spacing": {
+          "description": "[s1, s2]: values, signed, not zero",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "symmetric": {
+          "description": "Per direction: the originals in the middle (an odd count)",
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "entities",
+        "count",
+        "spacing"
+      ],
+      "title": "sketch.rectangular_pattern",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.rectangular_pattern` | `entities`, `direction` (default [1, 0]), `direction2` (the second direction, at any angle to the first but parallel, refused then; left out: a quarter turn counter-clockwise from the first, mitcad#1969), `count` [n1, n2], `spacing` [s1, s2] (values, signed: a negative spacing goes against its direction, mitcad#447; not zero), `symmetric` ([bool, bool], default none: per direction the originals are the middle instance, an odd count, and the copies lie on both sides), `guide` and `size_increment` (mitcad#3525: see \"Guided copies and size increments of sketch rectangular patterns\") | as above |\n\n## Guided copies and size increments of sketch rectangular patterns\n\nGitHub mitcad/Mitcad#1170: a row of copies that follows a curve, and\ncopies whose size changes by a step. A sketch `rectangular` pattern takes\ntwo optional fields, in `sketch.rectangular_pattern` and in the stored\nrecord (left out when unset; no new file version, and an older MitCad\nrefuses a design with one, as an unknown field):\n\n```json\n{\"cmd\": \"sketch.rectangular_pattern\", \"sketch\": \"F3\", \"entities\": [\"c2\", \"c3\", \"c4\", \"c5\"],\n \"direction\": [1, 0], \"count\": [5, 1], \"spacing\": [10, 10],\n \"guide\": {\"curve\": \"c1\", \"point\": \"p7\"}}\n{\"cmd\": \"sketch.rectangular_pattern\", \"sketch\": \"F1\", \"entities\": [\"c1\"],\n \"count\": [5, 1], \"spacing\": [20, 10],\n \"size_increment\": {\"dimension\": \"k3\", \"step\": -2}}\n```\n\n- **`guide`**: `curve` a line, circle or arc of the sketch that is not\n  patterned, `point` the guided point, a point of the originals that no\n  curve keeps at a distance (not an arc's end; a slot's cap centre, a\n  circle's centre). One row only (`count` [n, 1]). Each copy keeps the\n  pitch along the first direction; its guided point slides along the\n  second direction (its reach: `direction2`, or a quarter turn from the\n  first) until it lies on the guide, and the points of the patterned\n  curves centred on the guided point move with it (a cap arc's ends,\n  which are the ends of the slot's sides), so the curves between them\n  stretch. The solve binds the guided point's copy by `Slid` (the source\n  point moved by the pitch, then any distance along the reach) and\n  `PointOnCurve` to the guide (its whole line or circle), the points\n  moving with it by `TurnedVector` (turned by nothing) next to it; the\n  rest as before, so the copies add no degrees of freedom and follow the\n  guide, the originals and the spacing. Where a copy starts: the\n  intersection of its reach with the guide line or arc nearest to its\n  plain place. `sketch.rectangular_pattern` and `sketch.edit_pattern`\n  refuse, in words, a guide that is no line, circle or arc (`a guide\n  curve is a line, a circle or an arc`), a patterned one, a guided point\n  that is not the originals' or an arc's end, two rows (`a pattern with a\n  guide curve has one row: set the second quantity to 1`), a guide line\n  along the reach, a reach that misses the guide line or arc (`the guide\n  curve does not cross the second direction through every copy`) and one\n  that meets it at two places equally near (`… the copy's place is\n  ambiguous`). After every solved edit a guided copy that lies past the\n  end of its guide line or arc refuses the edit (`the guide curve does not\n  reach every copy of the pattern`). A guide curve or guided point\n  deleted takes the guide away with a note (`the pattern's guide curve\n  is gone: its copies are plain copies again`).\n\n- **`size_increment`**: `dimension` a driving diameter or radius\n  dimension of a patterned circle, `step` a value (signed; zero allowed),\n  the pattern's own parameter `patterns[k5].size_increment` (its third\n  value, after the two spacings) or a parameter named. The copy at\n  `[i, j]` measures the dimension plus `step` times its copy order `(i -\n  i0) + n1 (j - j0)` (`[i0, j0]` the originals' index, `n1` the first\n  count; negative before the originals of a symmetric direction): a 12 mm\n  circle with `\"step\": -2` and five instances gives 12, 10, 8, 6 and 4 mm.\n  The solve binds each copy of the circle by `RadiusStep` to its source\n  (its neighbour toward the originals), the step times the copies between\n  them (halved for a diameter), instead of `EqualSize`. A size of zero or\n  less is refused (`the size increment makes a copy's size zero or\n  less`), when the pattern is made or edited and when the dimension or\n  the step changes later. A dimension deleted takes the increment away\n  with a note.\n\n- **`sketch.edit_pattern`** takes `guide` and `size_increment` of a\n  rectangular pattern in the same form, `null` taking either away (left\n  out: kept); a circular pattern refuses them. The `sketch` query lists\n  both on the pattern, with the step among `values`.\n\n## Sketch Rectangular Pattern's Distance Type\n\n`sketch.rectangular_pattern` and `sketch.edit_pattern` take, per\ndirection, what the direction's `spacing` value is (GitHub\nmitcad/Mitcad#1360):\n\n- **`distance_type`**: `[t1, t2]`, each `\"spacing\"` (the default: from\n  one instance to the next, as before), `\"extent\"` (from the first\n  instance position to the last: the step is the value divided by the\n  count minus one; a symmetric direction's two outer positions; a\n  direction of count 1 has no step) or `\"fit\"` (Fit to Extent, below).\n  Left out of `sketch.rectangular_pattern`: both `\"spacing\"`; left out of\n  `sketch.edit_pattern`: as stored. A negative value goes against the\n  direction in every type (Flip).\n\n- **`gap`**: `[g1, g2]`, the Minimum Gaps of Fit to Extent (numbers,\n  expressions or parameter names, zero or more; slots\n  `patterns[k<n>].gap1` and `.gap2`, after the spacings and the size\n  increment's step). Made with the first `\"fit\"` direction (0 when not\n  given) and kept when the directions go back to `\"spacing\"` or\n  `\"extent\"`.\n\n- **Fit to Extent** (`\"fit\"`): the direction's count is computed, the\n  given `count` for it is not read (any number from 1). It is as many\n  complete instances of the originals as `|spacing|` holds, measured from\n  the near edge of the first instance to the far edge of the last, each\n  the originals' width plus the gap from the next, the originals\n  included; odd for a symmetric direction. The width is the originals'\n  range in the pattern's placement basis: along the first direction, of\n  the coordinate a move along it changes and a move along the second\n  direction keeps (and the other way round), so a grid at an angle packs\n  its cells. Lines, circles, arcs, ellipses and elliptical arcs are\n  measured exactly, splines by dense samples, fit point splines by their\n  fit points, points as points. The step is the width plus the gap.\n  Refused, with the reason in words: originals without width along the\n  direction and a gap of 0 (\"enter a Minimum Gap greater than zero\"),\n  originals wider than the extent, an extent that holds only the\n  originals (no copy), more than 1000 instances, and a guide or a size\n  increment with a `\"fit\"` direction (they change each copy's size).\n\n- **Counts follow.** The count is computed whenever the patterns are\n  synced (every sketch edit) and stored in the pattern. An edit whose\n  solve gives the originals another width syncs and solves again; an\n  evaluation with parameter values set outside the sketch (the extent, a\n  dimension of the originals) makes the definition again for that\n  evaluation when the count or the width changed, as an offset is made\n  again (the `sketch` query and the next edit read that definition). A\n  deleted copy's instance stays in `skipped` while it is an instance.\n\n- **Stored:** `distance_type` is written only when a direction is not\n  `\"spacing\"`, `gap` only once made; older patterns read as before. The\n  `sketch` query's patterns carry both, and `values` lists the gaps after\n  the spacings and the step.\n",
+    "truncated": false
+  }
+]

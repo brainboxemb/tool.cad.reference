@@ -726,6 +726,7 @@ face: [x,y,z] a point on the face | {"name": face name from model.faces} | {"ind
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/model.control_net.md) | unchanged | unchanged |
 | 0.57.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

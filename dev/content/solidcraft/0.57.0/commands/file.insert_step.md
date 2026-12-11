@@ -1714,6 +1714,7 @@ path: STEP, IGES, FreeCAD .FCStd or Rhino .3dm file, or a file an installed, ena
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/file.insert_step.md) | unchanged | input: modified, output: modified |
 | 0.57.0 (current) | metadata changed | input: modified |
 | [0.56.0](../../0.56.0/commands/file.insert_step.md) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/file.insert_step.md) | metadata changed | input: modified, output: modified |

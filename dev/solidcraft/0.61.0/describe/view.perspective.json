@@ -1,0 +1,53 @@
+[
+  {
+    "id": "view.perspective",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`view.perspective`: draw the view in perspective or orthographic. A display setting the app\nkeeps, not saved with the design; a sketch being edited is always drawn orthographic.",
+      "properties": {
+        "enabled": {
+          "description": "True draws the view in perspective, false orthographic.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "PerspectiveParams",
+      "type": "object"
+    },
+    "label": "Perspective view",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `view.perspective` returns.",
+      "properties": {
+        "enabled": {
+          "description": "Whether the view is drawn in perspective now.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "PerspectiveResult",
+      "type": "object"
+    },
+    "params": "enabled: bool \u2192 enabled; draw the view in perspective, or orthographic when false; a sketch being edited is always shown orthographic",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

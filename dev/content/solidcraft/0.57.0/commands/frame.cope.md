@@ -439,6 +439,7 @@ member: round-tube frame member; tools: 1..16 distinct straight round-tube membe
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/frame.cope.md) | unchanged | output: modified |
 | 0.57.0 (current) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/frame.cope.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/frame.cope.md) | unchanged | unchanged |

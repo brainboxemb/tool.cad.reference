@@ -695,6 +695,7 @@ line: sketch + curve (a sketch line on a flat face of the sheet; followed when t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sheet.fold.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sheet.fold.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/sheet.fold.md) | unchanged | output: modified |
 | 0.54.1 (current) | unchanged | unchanged |

@@ -129,6 +129,7 @@ route: id|name → route (the deleted id). One undo step
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/route.delete.md) | unchanged | unchanged |
 | 0.57.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

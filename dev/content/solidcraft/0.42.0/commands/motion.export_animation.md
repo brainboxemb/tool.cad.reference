@@ -411,6 +411,7 @@ study: id|name, or joint: id|name with from and to (degrees for angles, mm for d
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/motion.export_animation.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/motion.export_animation.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/motion.export_animation.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/motion.export_animation.md) | unchanged | input: modified, output: modified |

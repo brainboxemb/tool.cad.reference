@@ -361,6 +361,7 @@ name (a row's name, or its id from config.table); from? (row to copy, by name or
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/config.row.md) | metadata changed | input: modified, output: modified |
 | [0.57.0](../../0.57.0/commands/config.row.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/config.row.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/config.row.md) | unchanged | unchanged |

@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a joint: origin a on geometry of one occurrence joined to origin b on another's. Result: uid, name, parameters, state, solved. Its reference: model_reference {\"command\": \"add_joint\"}.",
+  "examples": [
+    {
+      "a": {
+        "geometry": "z",
+        "occurrence": "Arm:1"
+      },
+      "b": {
+        "geometry": "z"
+      },
+      "cmd": "add_joint",
+      "kind": "revolute"
+    },
+    {
+      "a": {
+        "geometry": "xy",
+        "occurrence": "Carriage:1"
+      },
+      "b": {
+        "geometry": "xy"
+      },
+      "cmd": "add_joint",
+      "kind": "slider",
+      "limits": {
+        "tx": {
+          "max": "stroke",
+          "min": 0
+        }
+      },
+      "name": "Slide",
+      "position": {
+        "tx": 10
+      },
+      "slide_axis": "x"
+    }
+  ],
+  "properties": {
+    "a": {
+      "additionalProperties": false,
+      "description": "The first origin (the occurrence that moves)",
+      "properties": {
+        "frame_override": {
+          "additionalProperties": false,
+          "description": "The frame moved or turned: origin, z_axis, x_axis, shift ([x, y, z] each, all optional); relative: {origin, z_axis, x_axis, nearest} in the resolved frame's own axes instead (BUILD's parts on a plane or a face)",
+          "properties": {
+            "origin": {
+              "type": "array"
+            },
+            "relative": {
+              "additionalProperties": false,
+              "properties": {
+                "nearest": {
+                  "type": "boolean"
+                },
+                "origin": {
+                  "type": "array"
+                },
+                "x_axis": {
+                  "type": "array"
+                },
+                "z_axis": {
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "shift": {
+              "type": "array"
+            },
+            "x_axis": {
+              "type": "array"
+            },
+            "z_axis": {
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "geometry": {
+          "description": "The geometry the frame is on: an origin plane, axis or point (\"xy\", \"z\", \"origin\"), a construction feature (\"F5\"), or an object naming a face, edge or vertex of a body ({\"body\", \"face\"}), a sketch's curve or point ({\"sketch\", \"curve\"}, {\"sketch\", \"point\"}); model_reference {\"section\": \"Joints\"}",
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "occurrence": {
+          "default": "",
+          "description": "The occurrence by a path from the joint's component, uids or names (\"O1/O4\", \"Arm:1\"); \"\" or left out: the component's own geometry",
+          "type": "string"
+        }
+      },
+      "required": [
+        "geometry"
+      ],
+      "type": "object"
+    },
+    "angle": {
+      "description": "An angle about the joint's z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "b": {
+      "additionalProperties": false,
+      "description": "The second origin",
+      "properties": {
+        "frame_override": {
+          "additionalProperties": false,
+          "description": "The frame moved or turned: origin, z_axis, x_axis, shift ([x, y, z] each, all optional); relative: {origin, z_axis, x_axis, nearest} in the resolved frame's own axes instead (BUILD's parts on a plane or a face)",
+          "properties": {
+            "origin": {
+              "type": "array"
+            },
+            "relative": {
+              "additionalProperties": false,
+              "properties": {
+                "nearest": {
+                  "type": "boolean"
+                },
+                "origin": {
+                  "type": "array"
+                },
+                "x_axis": {
+                  "type": "array"
+                },
+                "z_axis": {
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "shift": {
+              "type": "array"
+            },
+            "x_axis": {
+              "type": "array"
+            },
+            "z_axis": {
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "geometry": {
+          "description": "The geometry the frame is on: an origin plane, axis or point (\"xy\", \"z\", \"origin\"), a construction feature (\"F5\"), or an object naming a face, edge or vertex of a body ({\"body\", \"face\"}), a sketch's curve or point ({\"sketch\", \"curve\"}, {\"sketch\", \"point\"}); model_reference {\"section\": \"Joints\"}",
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "occurrence": {
+          "default": "",
+          "description": "The occurrence by a path from the joint's component, uids or names (\"O1/O4\", \"Arm:1\"); \"\" or left out: the component's own geometry",
+          "type": "string"
+        }
+      },
+      "required": [
+        "geometry"
+      ],
+      "type": "object"
+    },
+    "cmd": {
+      "const": "add_joint"
+    },
+    "component": {
+      "description": "The component (uid or name) it goes into; the active component when left out",
+      "type": "string"
+    },
+    "flip": {
+      "default": false,
+      "description": "Flips the joint's z axis",
+      "type": "boolean"
+    },
+    "kind": {
+      "description": "The joint's kind: its free motions",
+      "enum": [
+        "rigid",
+        "revolute",
+        "slider",
+        "cylindrical",
+        "pin_slot",
+        "planar",
+        "ball"
+      ],
+      "type": "string"
+    },
+    "limits": {
+      "description": "The free motions' limits, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\"30 deg\"): {\"min\", \"max\", \"rest\"} each, all optional",
+      "propertyNames": {
+        "enum": [
+          "tx",
+          "ty",
+          "tz",
+          "rx",
+          "ry",
+          "rz"
+        ]
+      },
+      "type": "object"
+    },
+    "name": {
+      "description": "Its name; default the next Joint<n>",
+      "type": "string"
+    },
+    "offset": {
+      "description": "An offset along the joint's z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "position": {
+      "description": "The values the free motions are driven to, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\"30 deg\")",
+      "propertyNames": {
+        "enum": [
+          "tx",
+          "ty",
+          "tz",
+          "rx",
+          "ry",
+          "rz"
+        ]
+      },
+      "type": "object"
+    },
+    "slide_axis": {
+      "default": "z",
+      "description": "A slider's axis in the joint's frame",
+      "enum": [
+        "x",
+        "y",
+        "z"
+      ],
+      "type": "string"
+    },
+    "start": {
+      "description": "The motions' values where the joint starts, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\"30 deg\") (numbers only)",
+      "propertyNames": {
+        "enum": [
+          "tx",
+          "ty",
+          "tz",
+          "rx",
+          "ry",
+          "rz"
+        ]
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "kind",
+    "a",
+    "b"
+  ],
+  "title": "add_joint",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

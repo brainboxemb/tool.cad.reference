@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Fills the opening a boundary edge of the cage lies on, so that the cage closes there: one face, or with quads and an even number of edges round it a grid of quads. On a symmetric cage the mirrored opening is filled too; an opening across the symmetry plane is refused. Result: faces, vertices (the new ones), closed; undo step Fill Hole in <Form>. Its reference: model_reference {\"command\": \"form.fill_hole\"}.",
+  "examples": [
+    {
+      "cmd": "form.fill_hole",
+      "edge": [
+        5,
+        6
+      ],
+      "form": "F1"
+    },
+    {
+      "cmd": "form.fill_hole",
+      "edge": [
+        5,
+        6
+      ],
+      "form": "F1",
+      "quads": true
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "form.fill_hole"
+    },
+    "edge": {
+      "description": "An edge of the opening (boundary true in form_cage): [a, b], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them)",
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "form": {
+      "description": "The Form (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "preview": {
+      "default": false,
+      "description": "Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag",
+      "type": "boolean"
+    },
+    "quads": {
+      "default": false,
+      "description": "A grid of quads, as edge loops across one face would leave, when the opening has an even number of edges",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "form",
+    "edge"
+  ],
+  "title": "form.fill_hole",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

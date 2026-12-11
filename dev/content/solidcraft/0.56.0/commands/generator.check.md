@@ -181,6 +181,7 @@ generator: an installed package's id or its folder → generator, passed, result
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/generator.check.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/generator.check.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 

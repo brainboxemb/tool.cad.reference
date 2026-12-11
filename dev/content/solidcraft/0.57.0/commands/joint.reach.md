@@ -1207,6 +1207,7 @@ occurrence: id|name; path?: [occurrence ids from the top of the assembly down to
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/joint.reach.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/joint.reach.md) | metadata changed | input: modified, output: modified |
 | [0.54.1](../../0.54.1/commands/joint.reach.md) | unchanged | unchanged |

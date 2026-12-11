@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Puts a machine with its tool library into the design, replacing the machine of its id. Result: machine (its id). Its reference: model_reference {\"command\": \"cam_machine_put\"}.",
+  "examples": [
+    {
+      "cmd": "cam_machine_put",
+      "machine": {
+        "id": "router",
+        "machine": {
+          "controller": "grbl",
+          "max_feed": 5000,
+          "name": "Router",
+          "rapid_feed": 8000,
+          "spindle": {
+            "max_rpm": 24000,
+            "min_rpm": 8000,
+            "nose_diameter": 52,
+            "nose_length": 60
+          },
+          "travel": {
+            "max": [
+              800,
+              600,
+              0
+            ],
+            "min": [
+              0,
+              0,
+              -80
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cmd": "cam_machine_put",
+      "machine": {
+        "id": "lathe",
+        "machine": {
+          "controller": "fanuc_turning",
+          "lathe": {
+            "chuck_diameter": 160,
+            "chuck_length": 50,
+            "turret_stations": 12
+          },
+          "max_feed": 5000,
+          "name": "Lathe",
+          "rapid_feed": 20000,
+          "spindle": {
+            "max_rpm": 3000,
+            "min_rpm": 50,
+            "nose_diameter": 0,
+            "nose_length": 0
+          },
+          "travel": {
+            "max": [
+              150,
+              0,
+              200
+            ],
+            "min": [
+              -5,
+              0,
+              -300
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "cam_machine_put"
+    },
+    "machine": {
+      "description": "The machine: id (letters, digits, _ and -), machine {name, controller (grbl, grblhal, reprapfirmware, millenniumos, mach3, mach4, linuxcnc, carvera, carvera_air, estlcam, haas_pre_ngc), travel {min, max} (mm, machine coordinates), spindle {min_rpm, max_rpm, spin_up_seconds, nose_diameter, nose_length, power_kw}, max_feed, rapid_feed (mm/min), rigidity (router, small, medium, heavy: the speeds and feeds calculator's cut sizes), zones, tool_changer, park, lathe}, tools {tools} (model_reference {\"section\": \"CAM: setups, operations and machines\"}). A lathe has lathe {turret_stations (1 to 99), chuck_diameter, chuck_length (mm), axes} and a turning controller (fanuc_turning, linuxcnc_turning, linuxcnc_turning_t_station_offset, linuxcnc_turning_t_offset_station; cam_dialects lists them with lathe true); its travel and zones are in the lathe's axes: X the distance from the spindle axis (a radius, Y unused), Z along the spindle (model_reference {\"section\": \"CAM: turning on a lathe\"})",
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        "machine": {
+          "type": "object"
+        },
+        "origin": {
+          "type": "object"
+        },
+        "tools": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "machine"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "machine"
+  ],
+  "title": "cam_machine_put",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

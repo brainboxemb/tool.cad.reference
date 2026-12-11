@@ -176,6 +176,7 @@ component: id or name of a component linked to a design; parameters: the design'
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/component.set_link_parameters.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/component.set_link_parameters.md) | added | not compared |
 

@@ -1,0 +1,177 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "material",
+  "referenceKind": "command",
+  "referenceVersion": "0.61.0",
+  "title": "material.assign",
+  "type": "reference",
+  "url": "/solidcraft/0.61.0/commands/material.assign.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.61.0/commands/material.assign.json) · [Exact engine.describe JSON](../../../../solidcraft/0.61.0/describe/material.assign.json)
+
+## Input JSON Schema
+
+Give bodies a physical material (a built-in one, or one made with \`material.create\`), which their mass and density come from. One undo step.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` string ` \| ` array ` of (` string `) | Yes | The bodies, by name: one or a list, at least one, each an existing body. |  |
+| ` material ` | ` string ` | Yes | The material's name (Steel, Aluminum, ABS Plastic, …, or one made with \`material.create\`; \`material.list\` lists them). Letter case and spaces at either end don't matter. |  |
+
+
+### Structure: ` bodies `
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Give bodies a physical material (a built-in one, or one made with `material.create`), which\ntheir mass and density come from. One undo step.",
+  "properties": {
+    "bodies": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        }
+      ],
+      "description": "The bodies, by name: one or a list, at least one, each an existing body."
+    },
+    "material": {
+      "description": "The material's name (Steel, Aluminum, ABS Plastic, …, or one made with `material.create`;\n`material.list` lists them). Letter case and spaces at either end don't matter.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "bodies",
+    "material"
+  ],
+  "title": "MaterialAssignParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`material.assign\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that got the material. |  |
+| ` material ` | ` string ` | Yes | The material's name as the design has it. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |  |
+
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `material.assign` returns.",
+  "properties": {
+    "bodies": {
+      "description": "The bodies that got the material.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "material": {
+      "description": "The material's name as the design has it.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "bodies",
+    "material"
+  ],
+  "title": "MaterialAssignResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+bodies: [names]; material: name (Steel, Aluminum, ABS Plastic, …, or one made with material.create; `material.list`)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "material",
+  "id": "material.assign",
+  "label": "Physical Material",
+  "panel": "MODIFY",
+  "params": "bodies: [names]; material: name (Steel, Aluminum, ABS Plastic, …, or one made with material.create; `material.list`)",
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.61.0 (current) | unchanged | unchanged |
+| [0.57.0](../../0.57.0/commands/material.assign.md) | metadata changed | unchanged |
+| [0.56.0](../../0.56.0/commands/material.assign.md) | unchanged | unchanged |
+| [0.54.1](../../0.54.1/commands/material.assign.md) | unchanged | unchanged |
+| [0.53.0](../../0.53.0/commands/material.assign.md) | unchanged | unchanged |
+| [0.52.0](../../0.52.0/commands/material.assign.md) | unchanged | unchanged |
+| [0.50.0](../../0.50.0/commands/material.assign.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/material.assign.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/material.assign.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/material.assign.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/material.assign.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/material.assign.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -487,6 +487,7 @@ material: built-in or design-owned name. Returns assigned density, default appea
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/material.inspect.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/material.inspect.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/material.inspect.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/material.inspect.md) | unchanged | unchanged |

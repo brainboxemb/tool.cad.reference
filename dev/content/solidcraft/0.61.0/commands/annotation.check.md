@@ -1,0 +1,345 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "annotation",
+  "referenceKind": "command",
+  "referenceVersion": "0.61.0",
+  "title": "annotation.check",
+  "type": "reference",
+  "url": "/solidcraft/0.61.0/commands/annotation.check.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.61.0/commands/annotation.check.json) · [Exact engine.describe JSON](../../../../solidcraft/0.61.0/describe/annotation.check.json)
+
+## Input JSON Schema
+
+What \`annotation.check\` takes.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer \| null ` | No | Only this component's annotations (default: every component's). | default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What `annotation.check` takes.",
+  "properties": {
+    "component": {
+      "default": null,
+      "description": "Only this component's annotations (default: every component's).",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "title": "CheckParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`annotation.check\` returns.
+
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` counts ` | ` array ` of ([` CheckCount `](#output-json-schema-type-checkcount)) | Yes |  |  |
+| ` findings ` | ` array ` of ([` CheckFinding `](#output-json-schema-type-checkfinding)) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Structure: ` counts `
+
+- ` Array item ` — [` CheckCount `](#output-json-schema-type-checkcount)
+
+### Structure: ` findings `
+
+- ` Array item ` — [` CheckFinding `](#output-json-schema-type-checkfinding)
+
+### Referenced types
+
+#### Output JSON Schema type CheckCount
+
+` object `
+
+How many findings of one kind.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` count ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint" ` |
+| ` kind ` | [` CheckKind `](#output-json-schema-type-checkkind) | Yes |  |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+#### Output JSON Schema type CheckFinding
+
+` object `
+
+One thing \`annotation.check\` found.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes |  | minimum: ` 0 `; format: ` "uint64" ` |
+| ` fix ` | ` string ` | Yes | What fixes it, with the command that does it. |  |
+| ` kind ` | [` CheckKind `](#output-json-schema-type-checkkind) | Yes |  |  |
+| ` object ` | [` CheckedRecord `](#output-json-schema-type-checkedrecord) | Yes |  |  |
+| ` why ` | ` string ` | Yes | What is wrong. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+| ` plane ` | ` integer \| null ` | No | The plane it is on (none for a bend note on no plane). | minimum: ` 0 `; format: ` "uint64" ` |
+
+
+#### Output JSON Schema type CheckKind
+
+` "lost" ` \| ` "ambiguous" ` \| ` "suppressed" ` \| ` "failed" ` \| ` "unmeasurable" ` \| ` "missing_datum" ` \| ` "invalid_frame" ` \| ` "duplicate_datum" ` \| ` "other_component" ` \| ` "not_a_size" `
+
+What a finding of \`annotation.check\` is about.
+
+- ` oneOf 1 ` — ` "lost" `: What it references is gone from the model.
+- ` oneOf 2 ` — ` "ambiguous" `: Its name finds several faces or edges, and none is chosen.
+- ` oneOf 3 ` — ` "suppressed" `: A feature it depends on is suppressed or rolled back.
+- ` oneOf 4 ` — ` "failed" `: A feature it depends on failed.
+- ` oneOf 5 ` — ` "unmeasurable" `: It can't be worked out yet (for example on a placed component).
+- ` oneOf 6 ` — ` "missing_datum" `: A frame names a datum letter no datum feature of its component has.
+- ` oneOf 7 ` — ` "invalid_frame" `: A frame whose grammar its component's standard or its pick refuses.
+- ` oneOf 8 ` — ` "duplicate_datum" `: A datum feature whose letters another of its component has too.
+- ` oneOf 9 ` — ` "other_component" `: A frame or datum feature on a face or edge of a body of another component.
+- ` oneOf 10 ` — ` "not_a_size" `: A frame or datum feature on a plane dimension that measures no feature of size: a location, a pitch, a length along an arc, or two faces that face the same way.
+
+#### Output JSON Schema type CheckedRecord
+
+` object `
+
+The record a finding names.
+
+| Field | Type | Required here | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| ` id ` | ` not specified ` | Yes | Its id; a dimension's constraint id. |  |
+| ` kind ` | ` string ` | Yes | \`plane\`, \`frame\`, \`datum\`, \`dimension\` or \`bend\_note\`. |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "CheckCount": {
+      "description": "How many findings of one kind.",
+      "properties": {
+        "count": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/CheckKind"
+        }
+      },
+      "required": [
+        "kind",
+        "count"
+      ],
+      "type": "object"
+    },
+    "CheckFinding": {
+      "description": "One thing `annotation.check` found.",
+      "properties": {
+        "component": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fix": {
+          "description": "What fixes it, with the command that does it.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/CheckKind"
+        },
+        "object": {
+          "$ref": "#/$defs/CheckedRecord"
+        },
+        "plane": {
+          "description": "The plane it is on (none for a bend note on no plane).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "why": {
+          "description": "What is wrong.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "object",
+        "component",
+        "why",
+        "fix"
+      ],
+      "type": "object"
+    },
+    "CheckKind": {
+      "description": "What a finding of `annotation.check` is about.",
+      "oneOf": [
+        {
+          "const": "lost",
+          "description": "What it references is gone from the model.",
+          "type": "string"
+        },
+        {
+          "const": "ambiguous",
+          "description": "Its name finds several faces or edges, and none is chosen.",
+          "type": "string"
+        },
+        {
+          "const": "suppressed",
+          "description": "A feature it depends on is suppressed or rolled back.",
+          "type": "string"
+        },
+        {
+          "const": "failed",
+          "description": "A feature it depends on failed.",
+          "type": "string"
+        },
+        {
+          "const": "unmeasurable",
+          "description": "It can't be worked out yet (for example on a placed component).",
+          "type": "string"
+        },
+        {
+          "const": "missing_datum",
+          "description": "A frame names a datum letter no datum feature of its component has.",
+          "type": "string"
+        },
+        {
+          "const": "invalid_frame",
+          "description": "A frame whose grammar its component's standard or its pick refuses.",
+          "type": "string"
+        },
+        {
+          "const": "duplicate_datum",
+          "description": "A datum feature whose letters another of its component has too.",
+          "type": "string"
+        },
+        {
+          "const": "other_component",
+          "description": "A frame or datum feature on a face or edge of a body of another component.",
+          "type": "string"
+        },
+        {
+          "const": "not_a_size",
+          "description": "A frame or datum feature on a plane dimension that measures no feature of size: a\nlocation, a pitch, a length along an arc, or two faces that face the same way.",
+          "type": "string"
+        }
+      ]
+    },
+    "CheckedRecord": {
+      "description": "The record a finding names.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Its id; a dimension's constraint id."
+        },
+        "kind": {
+          "description": "`plane`, `frame`, `datum`, `dimension` or `bend_note`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `annotation.check` returns.",
+  "properties": {
+    "counts": {
+      "items": {
+        "$ref": "#/$defs/CheckCount"
+      },
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/CheckFinding"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "findings",
+    "counts"
+  ],
+  "title": "CheckResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+component?: id (default: every component) → {findings: [{kind, object: {kind: plane|frame|datum|dimension|bend_note, id}, plane?, component, why, fix}], counts: [{kind, count}]}: what makes the model annotations wrong, in plane order (on each plane: the plane, its dimensions, datums, frames), then the bend notes. kind is one of a closed list: lost, ambiguous, suppressed, failed, unmeasurable (a plane, frame, datum, plane dimension or bend note whose reference isn't found as one thing, depends on a suppressed or failed feature, or can't be worked out yet; a plane's dimensions, frames and datums are not listed again for their plane's status), missing_datum (a frame naming a datum letter no datum feature of its component has), invalid_frame (a frame whose grammar its component's standard or its pick refuses), duplicate_datum (a datum feature whose letters another of its component has too), other_component (a frame or datum feature on a face or edge of a body of another component than its plane's), not_a_size (a frame or datum feature on a plane dimension that measures no feature of size: one end at the centre of a circle or arc, a pattern's spacing, a length along an arc, or two faces that face the same way). fix says what fixes it and with which command. Lost records are kept, never deleted. Read-only: the same design always gives the same answer.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "inspect",
+  "id": "annotation.check",
+  "label": "Check Annotations",
+  "panel": "",
+  "params": "component?: id (default: every component) → {findings: [{kind, object: {kind: plane|frame|datum|dimension|bend_note, id}, plane?, component, why, fix}], counts: [{kind, count}]}: what makes the model annotations wrong, in plane order (on each plane: the plane, its dimensions, datums, frames), then the bend notes. kind is one of a closed list: lost, ambiguous, suppressed, failed, unmeasurable (a plane, frame, datum, plane dimension or bend note whose reference isn't found as one thing, depends on a suppressed or failed feature, or can't be worked out yet; a plane's dimensions, frames and datums are not listed again for their plane's status), missing_datum (a frame naming a datum letter no datum feature of its component has), invalid_frame (a frame whose grammar its component's standard or its pick refuses), duplicate_datum (a datum feature whose letters another of its component has too), other_component (a frame or datum feature on a face or edge of a body of another component than its plane's), not_a_size (a frame or datum feature on a plane dimension that measures no feature of size: one end at the centre of a circle or arc, a pattern's spacing, a length along an arc, or two faces that face the same way). fix says what fixes it and with which command. Lost records are kept, never deleted. Read-only: the same design always gives the same answer.",
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.61.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

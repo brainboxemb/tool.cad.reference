@@ -1041,6 +1041,7 @@ expected_revision?: restore current workspace's registered default
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/layout.reset.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/layout.reset.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/layout.reset.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/layout.reset.md) | unchanged | unchanged |

@@ -635,6 +635,7 @@ feature: the Hole feature's id; point?: its sketch point id (one of the holes it
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.hole_callout.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/drawing.hole_callout.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.hole_callout.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.hole_callout.md) | metadata changed | output: modified |

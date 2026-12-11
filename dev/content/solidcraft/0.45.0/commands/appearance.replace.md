@@ -59,6 +59,7 @@ from: library name | saved look {name,color,opacity,pbr?} (copy appearance.list 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/appearance.replace.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/appearance.replace.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/appearance.replace.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/appearance.replace.md) | unchanged | unchanged |

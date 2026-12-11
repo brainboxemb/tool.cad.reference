@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Show Position: drives the design's joints to a Position's values and sets its parameters, as one undo step. Projections made in Positions stay where their own Positions put their sources. Result: as capture_assembly_position. Its reference: model_reference {\"command\": \"show_assembly_position\"}.",
+  "examples": [
+    {
+      "cmd": "show_assembly_position",
+      "position": "Low"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "show_assembly_position"
+    },
+    "position": {
+      "description": "The saved Position: its name, or its id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "position"
+  ],
+  "title": "show_assembly_position",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

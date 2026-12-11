@@ -112,6 +112,7 @@ off?: true turns the view analysis on now off. → active: the command id of the
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/inspect.analysis.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/inspect.analysis.md) | metadata changed | unchanged |
 | 0.56.0 (current) | metadata changed | input: modified |
 | [0.54.1](../../0.54.1/commands/inspect.analysis.md) | unchanged | unchanged |

@@ -7,6 +7,7 @@
 
 | Version | Commands / schemas | Queries | Features | MCP tools | Native changes |
 | --- | --- | --- | --- | --- | --- |
+| [0.86.0](0.86.0/_index.md) | 436 / 434 | 252 | 152 | 11 | [0.83.0: +42 / −0 / 203 changed](0.86.0/_index.md) |
 | [0.83.0](0.83.0/_index.md) | 412 / 410 | 239 | 147 | 11 | [0.82.0: +2 / −0 / 224 changed](0.83.0/_index.md) |
 | [0.82.0](0.82.0/_index.md) | 412 / 410 | 237 | 147 | 11 | [0.79.0: +61 / −0 / 230 changed](0.82.0/_index.md) |
 | [0.79.0](0.79.0/_index.md) | 389 / 387 | 214 | 132 | 11 | [0.77.0: +25 / −0 / 161 changed](0.79.0/_index.md) |

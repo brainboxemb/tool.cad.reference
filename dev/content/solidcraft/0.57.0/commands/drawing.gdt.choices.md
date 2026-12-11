@@ -248,6 +248,7 @@ pick: surface (an edge or a face) | size (a size dimension); characteristic → 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.gdt.choices.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.gdt.choices.md) | added | not compared |
 

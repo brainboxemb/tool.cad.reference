@@ -353,6 +353,7 @@ sketch?: id|name (default active): the ends of profile curves (not construction,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.loose_ends.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.loose_ends.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.loose_ends.md) | unchanged | unchanged |

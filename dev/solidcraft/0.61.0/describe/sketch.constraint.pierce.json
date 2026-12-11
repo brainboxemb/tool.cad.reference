@@ -1,0 +1,180 @@
+[
+  {
+    "id": "sketch.constraint.pierce",
+    "input": {
+      "$defs": {
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Hold a point of the sketch being edited where a curve of an earlier sketch crosses this\nsketch's plane (a Pierce constraint). The point follows the curve when that sketch changes.",
+      "properties": {
+        "curve": {
+          "additionalProperties": false,
+          "description": "The pierced curve: `{sketch, curve}`, an earlier sketch (its id or name) and the id of one\nof its curves.",
+          "properties": {
+            "curve": {
+              "type": "string"
+            },
+            "sketch": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "required": [
+            "sketch",
+            "curve"
+          ],
+          "type": "object"
+        },
+        "if_redundant": {
+          "default": null,
+          "description": "`refuse` (any case) refuses the constraint when the others already determine it. Anything\nelse keeps it, shown dimmed as redundant. Read only then.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "point": {
+          "description": "The point of this sketch (its id, or `<curve>.start` / `.end` / `.center`).",
+          "type": "string"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "point",
+        "curve"
+      ],
+      "title": "PierceParams",
+      "type": "object"
+    },
+    "label": "Pierce",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.constraint.horizontal_vertical`, `horizontal`, `vertical`, `parallel`, `perpendicular`, `collinear`,\n`concentric` and `midpoint` return.",
+      "properties": {
+        "constraint": {
+          "description": "The new constraint's id.",
+          "type": "string"
+        },
+        "created": {
+          "description": "What the command added to its sketch: the ids the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        },
+        "determined_by": {
+          "description": "With `redundant`: the constraints that determine it, as \"id (Name)\".",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "redundant": {
+          "description": "`true` when other constraints already determined it: it is kept, shown as redundant (not\nwhen `if_redundant` is `refuse`, which refuses the call instead). Absent otherwise.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "constraint",
+        "sketch"
+      ],
+      "title": "ConstraintResult",
+      "type": "object"
+    },
+    "params": "point: a point of this sketch; curve: {sketch, curve}, a curve of an earlier sketch (its id or name, and the curve's id) that crosses this sketch's plane: the point is held where it crosses (the first crossing along the curve) and follows the curve when that sketch changes",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

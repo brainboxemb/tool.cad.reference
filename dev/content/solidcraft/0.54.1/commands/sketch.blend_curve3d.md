@@ -285,6 +285,7 @@ a, b: an end of each of two 3D curves of the sketch, as the curve's id and `.sta
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.blend_curve3d.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/sketch.blend_curve3d.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.blend_curve3d.md) | unchanged | unchanged |
 | 0.54.1 (current) | added | not compared |

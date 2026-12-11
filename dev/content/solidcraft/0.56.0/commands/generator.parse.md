@@ -286,6 +286,7 @@ generator: an installed package's id or its folder; code: the ordering code; opt
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/generator.parse.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/generator.parse.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 

@@ -544,6 +544,7 @@ no parameters → occurrences: [{occurrence (0: the design's own bodies), name, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/assembly.mass_properties.md) | metadata changed | output: modified |
 | [0.57.0](../../0.57.0/commands/assembly.mass_properties.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/assembly.mass_properties.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/assembly.mass_properties.md) | metadata changed | output: modified |

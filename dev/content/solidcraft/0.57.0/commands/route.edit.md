@@ -262,6 +262,7 @@ route: id|name; anchors?: [{occurrence, point, radius?, round?}…] (replace the
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/route.edit.md) | metadata changed | input: modified |
 | 0.57.0 (current) | added | not compared |
 
 Metadata changes are not a compatibility guarantee.

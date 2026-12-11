@@ -201,6 +201,7 @@ group: id. Opens the group to edit its curves in place, without ungrouping it: t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.group.open.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.group.open.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 

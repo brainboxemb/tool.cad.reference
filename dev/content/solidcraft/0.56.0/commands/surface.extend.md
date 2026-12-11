@@ -796,6 +796,7 @@ body: surface name; edges: [[x,y,z]] (points on boundary edges to push out); dis
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/surface.extend.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/surface.extend.md) | metadata changed | output: modified |
 | 0.56.0 (current) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/surface.extend.md) | unchanged | input: modified |

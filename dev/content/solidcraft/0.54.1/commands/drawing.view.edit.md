@@ -994,6 +994,7 @@ view: a saved view's id; set: {scale?, visual_style?, reference_style?, referenc
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.view.edit.md) | metadata changed | input: modified |
 | [0.57.0](../../0.57.0/commands/drawing.view.edit.md) | metadata changed | input: modified |
 | [0.56.0](../../0.56.0/commands/drawing.view.edit.md) | unchanged | input: modified |
 | 0.54.1 (current) | unchanged | unchanged |

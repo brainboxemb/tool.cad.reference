@@ -1,0 +1,166 @@
+[
+  {
+    "id": "timeline.move_to_group",
+    "input": {
+      "$defs": {
+        "FeatureList": {
+          "description": "Features, each by id or name.",
+          "items": {
+            "$ref": "#/$defs/FeatureRef"
+          },
+          "maxItems": 10000,
+          "minItems": 0,
+          "type": "array"
+        },
+        "FeatureRef": {
+          "description": "A feature by id (a whole number) or by name.",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "FolderId": {
+          "description": "A timeline folder, by id.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "FolderIds": {
+          "description": "Timeline folder ids.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        "JointList": {
+          "description": "Joints, each by id or name.",
+          "items": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "features"
+          ]
+        },
+        {
+          "required": [
+            "joints"
+          ]
+        },
+        {
+          "required": [
+            "groups"
+          ]
+        }
+      ],
+      "description": "Move features, joints and folders into a timeline folder, or to the top level. They leave the\nfolders they were in, and each folder must still hold one unbroken run of features. Give at\nleast one of `features`, `joints` and `groups`. One undo step.",
+      "properties": {
+        "features": {
+          "$ref": "#/$defs/FeatureList",
+          "description": "Features to move, by id or name. Default: none."
+        },
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FolderId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The folder to move them into, by id. Default: the top level, also when `null`."
+        },
+        "groups": {
+          "$ref": "#/$defs/FolderIds",
+          "description": "Folders to move, by id. A folder can't go into itself or one of its own folders. Default:\nnone."
+        },
+        "joints": {
+          "$ref": "#/$defs/JointList",
+          "description": "Joints to move, by id or name. Default: none."
+        }
+      },
+      "title": "TimelineMoveToGroupParams",
+      "type": "object"
+    },
+    "label": "Move Features to Folder",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `timeline.move_to_group` returns.",
+      "properties": {
+        "features": {
+          "description": "The features moved, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "group": {
+          "description": "The folder they are in now, by id; `null` at the top level.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "groups": {
+          "description": "The folders moved, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "joints": {
+          "description": "The joints moved, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "features",
+        "joints",
+        "groups",
+        "group"
+      ],
+      "title": "TimelineMovedToGroup",
+      "type": "object"
+    },
+    "params": "features?: [id|name], joints?: [id|name], groups?: [ids], group?: id (omit or null to move to the timeline root)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

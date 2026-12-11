@@ -349,6 +349,7 @@ p0, p1: diameter ends; construction?: bool; connect?: bool (default true: a new 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.circle.two_point.md) | metadata changed | input: modified |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.circle.two_point.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.circle.two_point.md) | metadata changed | unchanged |

@@ -307,6 +307,7 @@ camera: complete Render Camera snapshot (target, yaw, pitch, distance, fov; roll
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/render.camera.set.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/render.camera.set.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/render.camera.set.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

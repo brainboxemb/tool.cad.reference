@@ -215,6 +215,7 @@ owner: exact sheet id in the open drawing; name?: text. Creates and enters one s
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.sketch.create.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/drawing.sketch.create.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.sketch.create.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.sketch.create.md) | unchanged | unchanged |

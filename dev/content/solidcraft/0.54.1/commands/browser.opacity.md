@@ -302,6 +302,7 @@ percent: 0..100 (a whole number; 0 is not drawn, 100 is as the appearance says);
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/browser.opacity.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/browser.opacity.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/browser.opacity.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

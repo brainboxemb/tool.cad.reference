@@ -185,6 +185,7 @@ position: number of features to keep active, or "end" (omit = end)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/timeline.rollback.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/timeline.rollback.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/timeline.rollback.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/timeline.rollback.md) | unchanged | unchanged |

@@ -141,6 +141,7 @@ body: name (a mesh or solid body): its section with the sketch plane, fitted wit
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.fit_curves_to_section.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/sketch.fit_curves_to_section.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.fit_curves_to_section.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.fit_curves_to_section.md) | unchanged | unchanged |

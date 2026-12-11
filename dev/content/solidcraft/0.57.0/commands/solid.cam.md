@@ -596,6 +596,7 @@ base_radius (mm, > 0), roller_radius? (mm, >= 0, default 0), stages ([{law: dwel
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/solid.cam.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/solid.cam.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/solid.cam.md) | added | not compared |

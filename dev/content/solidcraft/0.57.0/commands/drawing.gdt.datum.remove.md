@@ -151,6 +151,7 @@ datum: id → removed, and needs_attention: the frames that name its letters, wh
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.gdt.datum.remove.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.gdt.datum.remove.md) | added | not compared |
 

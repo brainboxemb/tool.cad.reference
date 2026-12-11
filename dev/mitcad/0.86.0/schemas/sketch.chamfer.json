@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A line across a corner with its distance (and distance or angle) dimensions, or across several corners: the first corner dimensioned, the others by expressions of its parameters. Give a and b, or curves and/or points. Its reference: model_reference {\"command\": \"sketch.chamfer\"}.",
+  "examples": [
+    {
+      "a": "c1",
+      "b": "c2",
+      "cmd": "sketch.chamfer",
+      "distance": 2,
+      "sketch": "F1"
+    },
+    {
+      "cmd": "sketch.chamfer",
+      "curves": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "distance": 2,
+      "distance2": 5,
+      "flip": [
+        [
+          "c1",
+          "c4"
+        ]
+      ],
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "a": {
+      "description": "A line of the corner (c<n>)",
+      "type": "string"
+    },
+    "angle": {
+      "description": "Instead of distance2: the angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "b": {
+      "description": "The other line",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "sketch.chamfer"
+    },
+    "curves": {
+      "description": "Several corners: where two of these lines end together (two lines alone: their corner, the first taking distance)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "distance": {
+      "description": "The distance along a (at several corners: along the line from which a counter-clockwise turn of less than 180 degrees reaches the other): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "distance2": {
+      "description": "The distance along b: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "flip": {
+      "description": "With curves or points: corners, each by its two lines in either order, whose lines swap (which takes distance)",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "points": {
+      "description": "Several corners: these corner points (p<n>)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "distance"
+  ],
+  "title": "sketch.chamfer",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

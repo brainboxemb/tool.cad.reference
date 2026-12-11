@@ -345,6 +345,7 @@ no parameters → {saved, skipped, saved_count, skipped_count}: saves every open
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/file.save_all.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/file.save_all.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 

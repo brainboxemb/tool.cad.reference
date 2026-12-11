@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves an occurrence that no joint, constraint or rigid group holds from where it is shown, for this session only: its pose. Its Assembly Pose turns on. Not saved, no undo step, no timeline feature; refused for a joined, grounded, patterned or linked occurrence. Result: occurrence, assembly_pose {on, posed, joined}. Its reference: model_reference {\"command\": \"pose_occurrence\"}.",
+  "examples": [
+    {
+      "by": {
+        "translation": [
+          0,
+          40,
+          0
+        ]
+      },
+      "cmd": "pose_occurrence",
+      "occurrence": "Arm:1"
+    }
+  ],
+  "properties": {
+    "by": {
+      "description": "The motion in the design's coordinates: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\"translation\": [x, y, z] (mm, default 0), \"rotation\": {\"axis\": [x, y, z], \"angle\": radians, right-handed}} (the rotation about an axis through the origin, applied first)",
+      "oneOf": [
+        {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "rotation": {
+              "additionalProperties": false,
+              "properties": {
+                "angle": {
+                  "type": "number"
+                },
+                "axis": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "axis",
+                "angle"
+              ],
+              "type": "object"
+            },
+            "translation": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "cmd": {
+      "const": "pose_occurrence"
+    },
+    "occurrence": {
+      "description": "The occurrence: a path from the root (\"O1/O3\", \"Hinge:1/Arm:1\") or a uid or name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence",
+    "by"
+  ],
+  "title": "pose_occurrence",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

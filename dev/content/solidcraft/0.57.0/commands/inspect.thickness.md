@@ -687,6 +687,7 @@ min?: the thinnest wall wanted, a length (default 1 mm), shown yellow and thinne
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/inspect.thickness.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/inspect.thickness.md) | added | not compared |
 

@@ -589,6 +589,7 @@ feature?: name (an existing loft) | params?: {…} (solid.loft's own parameters,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/solid.loft.handles.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/solid.loft.handles.md) | added | not compared |
 

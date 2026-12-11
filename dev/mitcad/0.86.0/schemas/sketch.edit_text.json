@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes a text; the fields left out stay. Its reference: model_reference {\"command\": \"sketch.edit_text\"}.",
+  "examples": [
+    {
+      "bold": true,
+      "cmd": "sketch.edit_text",
+      "id": "t5",
+      "sketch": "F1",
+      "text": "v2"
+    }
+  ],
+  "properties": {
+    "align": {
+      "description": "Horizontal alignment",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "type": "string"
+    },
+    "angle": {
+      "description": "Its angle, radians",
+      "type": "number"
+    },
+    "at": {
+      "description": "Where it starts: [x, y] in mm, sketch coordinates (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "bold": {
+      "type": "boolean"
+    },
+    "cap_height": {
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "sketch.edit_text"
+    },
+    "flip_x": {
+      "type": "boolean"
+    },
+    "flip_y": {
+      "type": "boolean"
+    },
+    "font": {
+      "description": "An installed font's family",
+      "type": "string"
+    },
+    "font_file": {
+      "description": "A font file's path; \"\" leaves the file for font",
+      "type": "string"
+    },
+    "height": {
+      "description": "Its height, mm",
+      "type": "number"
+    },
+    "id": {
+      "description": "The text (t<n>)",
+      "type": "string"
+    },
+    "ink_top": {
+      "type": "boolean"
+    },
+    "italic": {
+      "type": "boolean"
+    },
+    "line_spacing": {
+      "description": "Line spacing",
+      "type": "number"
+    },
+    "no_kerning": {
+      "type": "boolean"
+    },
+    "path": {
+      "description": "Along a curve: {\"curve\", \"above\", \"fit\"}",
+      "type": "object"
+    },
+    "pen_align": {
+      "type": "boolean"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "spacing": {
+      "description": "Extra letter spacing",
+      "type": "number"
+    },
+    "text": {
+      "description": "Its new text",
+      "type": "string"
+    },
+    "valign": {
+      "description": "Vertical alignment",
+      "enum": [
+        "baseline",
+        "bottom",
+        "middle",
+        "top"
+      ],
+      "type": "string"
+    },
+    "value": {
+      "description": "A text parameter or expression to follow; \"\" stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "wrap": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "id"
+  ],
+  "title": "sketch.edit_text",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -328,6 +328,7 @@ view: id; enabled: bool. Disabling removes the rule and its exclusions; one undo
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.auto_center_mark.set.md) | metadata changed | unchanged |
 | [0.57.0](../../0.57.0/commands/drawing.auto_center_mark.set.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/drawing.auto_center_mark.set.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.auto_center_mark.set.md) | unchanged | unchanged |

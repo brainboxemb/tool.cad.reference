@@ -465,6 +465,7 @@ direction?: X, Y, Z or [x,y,z] build direction (default +Z); angle?: limit in de
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/inspect.overhang.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/inspect.overhang.md) | added | not compared |
 

@@ -1134,6 +1134,7 @@ Same request as render.preflight. Captures an immutable product scene and queues
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/render.start.md) | unchanged | input: modified |
 | [0.57.0](../../0.57.0/commands/render.start.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/render.start.md) | unchanged | output: modified |

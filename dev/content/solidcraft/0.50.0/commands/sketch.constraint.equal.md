@@ -408,6 +408,7 @@ a, b: lines or circles/arcs (in a 3D sketch, two drawn 3D lines or two drawn 3D 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.constraint.equal.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.constraint.equal.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.constraint.equal.md) | unchanged | input: modified |
 | [0.54.1](../../0.54.1/commands/sketch.constraint.equal.md) | unchanged | unchanged |

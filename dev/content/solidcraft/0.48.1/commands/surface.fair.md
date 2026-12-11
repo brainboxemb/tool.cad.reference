@@ -524,6 +524,7 @@ body: surface name; faces?: [[x,y,z]] points on the faces to fair (default: ever
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/surface.fair.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/surface.fair.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/surface.fair.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/surface.fair.md) | unchanged | unchanged |

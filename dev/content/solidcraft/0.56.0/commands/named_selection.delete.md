@@ -120,6 +120,7 @@ selection: name (its items stay in the design)
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/named_selection.delete.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/named_selection.delete.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 

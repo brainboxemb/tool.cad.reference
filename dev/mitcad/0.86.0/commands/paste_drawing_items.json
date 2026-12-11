@@ -1,0 +1,102 @@
+[
+  {
+    "brief": false,
+    "command": "paste_drawing_items",
+    "path": "Duplicating drawing sheets and copying sheet items",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Pastes the items a copy_drawing_items query gave onto a sheet of a drawing, each with a fresh id: moved by offset, or with their anchor at at; in place when neither is given. A view needs its parent view and an annotation its view, copied with it or (in the drawing copied from) on that sheet. From another design only text notes and lines not attached to the model. Not on a cut sheet. One undo step. Result: drawing, sheet, views and annotations (the new ids). Its reference: model_reference {\"command\": \"paste_drawing_items\"}.",
+      "examples": [
+        {
+          "at": [
+            200,
+            150
+          ],
+          "cmd": "paste_drawing_items",
+          "drawing": "D1",
+          "items": {
+            "anchor": [
+              60,
+              60
+            ],
+            "notes": [
+              {
+                "at": [
+                  60,
+                  60
+                ],
+                "id": 7,
+                "text": "NOTE"
+              }
+            ]
+          },
+          "sheet": 1
+        }
+      ],
+      "properties": {
+        "at": {
+          "description": "Where the group's anchor goes: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "paste_drawing_items"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "from": {
+          "description": "The drawing copied from, as the copy's drawing; default this drawing",
+          "type": "string"
+        },
+        "items": {
+          "description": "The items as copy_drawing_items gave them: views, linked, view_items, notes, sketch and anchor",
+          "type": "object"
+        },
+        "offset": {
+          "description": "Instead of at: how far the group moves from where it was: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "other_design": {
+          "default": false,
+          "description": "The items were copied from another design",
+          "type": "boolean"
+        },
+        "sheet": {
+          "description": "The sheet pasted onto, from 0",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "sheet",
+        "items"
+      ],
+      "title": "paste_drawing_items",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Duplicating drawing sheets and copying sheet items",
+    "sections": [],
+    "text": "Duplicating drawing sheets and copying sheet items\n\n| Command or query | Fields | Result |\n| --- | --- | --- |\n| `paste_drawing_items` | `drawing`, `sheet`, `items`, `at` or `offset` (sheet mm; neither: in place) | `drawing`, `sheet`, `views`, `annotations` (the new ids); undo step `Paste 3 items into Drawing1` |\n\nPasting drawing items into another drawing or design\n\n| Command or query | New fields | Result |\n| --- | --- | --- |\n| `paste_drawing_items` | `from` (the drawing copied from, the copy's `drawing`; left out: this drawing), `other_design` (true: copied from another design; default false) | as before; `views` lists the linked views' new ids too |\n\n## Duplicating drawing sheets and copying sheet items\n\n```json\n{\"cmd\": \"duplicate_drawing_sheet\", \"drawing\": \"D1\", \"sheet\": 0}\n{\"query\": \"copy_drawing_items\", \"drawing\": \"D1\", \"sheet\": 0, \"views\": [1, 2], \"annotations\": [7]}\n{\"cmd\": \"paste_drawing_items\", \"drawing\": \"D1\", \"sheet\": 1, \"items\": {\"notes\": [{\"id\": 7, \"text\": \"NOTE\", \"at\": [60, 60]}], \"anchor\": [60, 60]}, \"at\": [200, 150]}\n```\n\n`duplicate_drawing_sheet` inserts the copy right after the sheet, with\nits size, orientation, projection, units, template, title block,\nautomatic annotations and hatching, and copies of its views, annotations,\ntext notes and lines at the same places. A sheet named `Sheet` and digits\ngives the copy the first free `Sheet<n>`; another name gives\n`<name> Copy` (`<name> Copy 2`, … when taken).\n\n`paste_drawing_items` adds the copies with fresh ids, moved by `offset`\nor by `at` less `anchor`; annotations on a view and what is drawn in it\nkeep their place on their view, tables and what is on the sheet move. What\nrefers to an item copied with it follows the copy: a projected, section\nor detail view's parent, a pick's center pattern or centerline, a local\nsection's lines. Model references stay, so the copies follow the design\nas the originals do. A copied section's or detail's letter becomes the\ndrawing's next free one, and a copied datum label's letter the design's\nnext free datum letter, the frames copied with it referring to the new\none. A view whose parent view, or an annotation whose view, is neither\ncopied with it nor on the sheet pasted on is refused in words, the\ndrawing unchanged; a cut sheet is neither duplicated, copied from nor\npasted onto.\n\n## Pasting drawing items into another drawing or design\n\n```json\n{\"cmd\": \"paste_drawing_items\", \"drawing\": \"D2\", \"sheet\": 0, \"from\": \"D1\", \"items\": {\"notes\": [{\"id\": 7, \"text\": \"NOTE\", \"at\": [60, 60]}], \"anchor\": [60, 60]}, \"at\": [200, 150]}\n{\"cmd\": \"paste_drawing_items\", \"drawing\": \"D1\", \"sheet\": 0, \"from\": \"D1\", \"other_design\": true, \"items\": {\"notes\": [{\"id\": 7, \"text\": \"NOTE\", \"at\": [60, 60]}], \"anchor\": [60, 60]}}\n```\n\nA linked view pastes as a view does: a fresh id of the drawing's views,\nmoved with the group, the same source design, drawing, view and scale.\n",
+    "truncated": false
+  }
+]

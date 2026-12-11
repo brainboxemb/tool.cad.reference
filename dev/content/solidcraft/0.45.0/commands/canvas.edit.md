@@ -349,6 +349,7 @@ canvas: id or name; center?, width?, angle?: deg, opacity?, flip?, visible?, nam
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/canvas.edit.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/canvas.edit.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/canvas.edit.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/canvas.edit.md) | unchanged | unchanged |

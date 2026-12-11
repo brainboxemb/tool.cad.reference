@@ -1180,6 +1180,7 @@ target or legacy id, expected_revision?: transient presentation without resizing
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/panel.peek.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/panel.peek.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/panel.peek.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/panel.peek.md) | unchanged | unchanged |

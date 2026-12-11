@@ -1,0 +1,56 @@
+[
+  {
+    "brief": false,
+    "command": "add_shop_drawings",
+    "path": "Shop drawings of the wooden parts",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes shop drawings of the wooden parts in one undo step (Shop Drawings Drawing1): a drawing with a sheet per part, named after it, with a base view looking at its largest face, the views right of it and above it (the dados, grooves and tongues on its edges), the drawing's automatic dimensions, and notes: its size (a Build panel's as cut, from the cut list), material, grain, edge banding and size before banding, and the joints it is in. The parts: the bodies given, else every Build panel and every body a Wood Joint joins (a casework's panels too). Refused in words without parts. Result: drawing, name, sheets [{sheet, body, name, views, notes}]. model_reference {\"section\": \"Shop drawings of the wooden parts\"}. Its reference: model_reference {\"command\": \"add_shop_drawings\"}.",
+      "examples": [
+        {
+          "cmd": "add_shop_drawings"
+        },
+        {
+          "bodies": [
+            "F2.b0",
+            "F5.b0"
+          ],
+          "cmd": "add_shop_drawings",
+          "name": "Bookshelf"
+        }
+      ],
+      "properties": {
+        "bodies": {
+          "description": "The parts' body uids; left out: every panel and every body a wood joint joins",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cmd": {
+          "const": "add_shop_drawings"
+        },
+        "name": {
+          "description": "The drawing's name; default the next free Drawing<n>",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "add_shop_drawings",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Shop drawings of the wooden parts",
+    "sections": [],
+    "text": "Shop drawings of the wooden parts\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `add_shop_drawings` | `bodies` (body uids; left out: every BUILD panel's bodies, every body a `wood_joint` joins and every body whose material is a wood or a wood-based panel, in that order, each once), `name` (the drawing's; `add_drawing`'s next free `Drawing<n>`) | `drawing`, `name`, `sheets` `[{sheet, body, name, views, notes}]`; undo step `Shop Drawings <name>` |",
+    "truncated": false
+  }
+]

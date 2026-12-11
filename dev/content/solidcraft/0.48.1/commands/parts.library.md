@@ -264,6 +264,7 @@ family? → families (name, standard, system: metric|inch, sizes, lengths) and, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/parts.library.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/parts.library.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/parts.library.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/parts.library.md) | unchanged | unchanged |

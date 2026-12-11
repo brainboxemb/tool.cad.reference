@@ -216,6 +216,7 @@ objects: ids of things on the open drawing's sheets: views, dimensions, notes (h
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.object.move.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.object.move.md) | added | not compared |
 

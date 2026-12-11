@@ -557,6 +557,7 @@ bodies: [surface names]; thickness: expr (negative: against the normal); symmetr
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/surface.thicken.md) | metadata changed | input: modified, output: modified |
 | [0.57.0](../../0.57.0/commands/surface.thicken.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/surface.thicken.md) | unchanged | input: modified, output: modified |
 | 0.54.1 (current) | unchanged | unchanged |

@@ -531,6 +531,7 @@ params?: [parameter names]; features?: [feature names]; joints?: [joint ids or n
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/config.configure.md) | metadata changed | input: modified |
 | [0.57.0](../../0.57.0/commands/config.configure.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/config.configure.md) | unchanged | unchanged |

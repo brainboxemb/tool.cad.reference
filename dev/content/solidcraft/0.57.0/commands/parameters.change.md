@@ -584,6 +584,7 @@ name, expression (number or text), unit?: a unit expressions know (mm, in, deg, 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/parameters.change.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | input: modified |
 | [0.56.0](../../0.56.0/commands/parameters.change.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/parameters.change.md) | unchanged | unchanged |

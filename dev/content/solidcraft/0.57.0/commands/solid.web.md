@@ -571,6 +571,7 @@ sketch, curves: [open curve ids] (one wall each); thickness; depth? (default: to
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/solid.web.md) | metadata changed | input: modified, output: modified |
 | 0.57.0 (current) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/solid.web.md) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/solid.web.md) | unchanged | unchanged |

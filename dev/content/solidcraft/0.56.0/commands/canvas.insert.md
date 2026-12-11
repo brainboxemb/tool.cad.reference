@@ -688,6 +688,7 @@ path: a PNG, JPEG or SVG file (an SVG is drawn into a PNG); resolution?: pixels 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/canvas.insert.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/canvas.insert.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/canvas.insert.md) | unchanged | unchanged |

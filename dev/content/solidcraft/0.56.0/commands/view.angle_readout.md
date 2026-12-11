@@ -120,6 +120,7 @@ enabled: bool → enabled; show the view's pitch, yaw and roll (degrees, as view
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/view.angle_readout.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/view.angle_readout.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.angle_readout.md) | unchanged | unchanged |

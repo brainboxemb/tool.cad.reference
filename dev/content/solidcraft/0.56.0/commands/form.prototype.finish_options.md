@@ -117,6 +117,7 @@ tolerance?: CAD fitting expression in mm; operation?: new|join|cut|intersect. St
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/form.prototype.finish_options.md) | metadata changed | unchanged |
 | [0.57.0](../../0.57.0/commands/form.prototype.finish_options.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/form.prototype.finish_options.md) | unchanged | unchanged |

@@ -453,6 +453,7 @@ view: id → {view, enabled, exclusions: [{reference, status, why?, exact, candi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.auto_center_mark.inspect.md) | unchanged | unchanged |

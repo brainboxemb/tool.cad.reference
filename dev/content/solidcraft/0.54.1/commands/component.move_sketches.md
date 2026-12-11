@@ -189,6 +189,7 @@ sketches: [ids or names] (a number is an id; a string is an exact name, then an 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/component.move_sketches.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/component.move_sketches.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/component.move_sketches.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

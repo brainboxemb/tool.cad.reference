@@ -878,6 +878,7 @@ edge: edge or line ref; plane: plane or planar face ref; name?
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/construct.point.edge_plane.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/construct.point.edge_plane.md) | metadata changed | output: modified |
 | [0.56.0](../../0.56.0/commands/construct.point.edge_plane.md) | unchanged | input: modified, output: modified |
 | 0.54.1 (current) | unchanged | input: modified |

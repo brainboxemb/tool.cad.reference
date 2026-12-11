@@ -1208,6 +1208,7 @@ joint?: id|name (default: every joint) → joints: [{id, name, type, suppressed,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/joint.inspect.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/joint.inspect.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/joint.inspect.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/joint.inspect.md) | unchanged | unchanged |

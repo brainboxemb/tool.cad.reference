@@ -438,6 +438,7 @@ direction?: [x,y,z] the tool comes from (default Z, from above); clear?: true tu
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/inspect.accessibility.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/inspect.accessibility.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | output: modified |
 | [0.54.1](../../0.54.1/commands/inspect.accessibility.md) | unchanged | unchanged |

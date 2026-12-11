@@ -135,6 +135,7 @@ selection: name → {selected, skipped}: its items become the selection; items t
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/named_selection.apply.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/named_selection.apply.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 

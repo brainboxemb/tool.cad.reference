@@ -321,6 +321,7 @@ point, line | a, b in pick order: a point and a line (either way round), or two 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.constraint.midpoint.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.constraint.midpoint.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.constraint.midpoint.md) | unchanged | input: modified |
 | [0.54.1](../../0.54.1/commands/sketch.constraint.midpoint.md) | unchanged | unchanged |

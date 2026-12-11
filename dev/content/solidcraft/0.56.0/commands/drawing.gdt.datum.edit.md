@@ -344,6 +344,7 @@ datum: id; set: {controls?, at?, letters?}; dry_run? → what changed, and needs
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.gdt.datum.edit.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/drawing.gdt.datum.edit.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 

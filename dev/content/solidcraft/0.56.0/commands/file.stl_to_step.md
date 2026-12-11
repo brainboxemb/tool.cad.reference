@@ -61,6 +61,7 @@ input: STL (.stl) file path; output: STEP (.step or .stp) file path; units?: mm|
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/file.stl_to_step.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/file.stl_to_step.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/file.stl_to_step.md) | unchanged | unchanged |

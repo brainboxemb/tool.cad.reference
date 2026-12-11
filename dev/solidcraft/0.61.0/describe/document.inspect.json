@@ -1,0 +1,975 @@
+[
+  {
+    "id": "document.inspect",
+    "input": {
+      "$defs": {
+        "BodiesDetail": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "enum": [
+                "names"
+              ],
+              "type": "string"
+            }
+          ],
+          "description": "true: each body as `measure` says; \"names\": only the body names, nothing measured; false: no bodies."
+        },
+        "TimelineDetail": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "enum": [
+                "summary"
+              ],
+              "type": "string"
+            }
+          ],
+          "description": "true: every feature with its state and timing; \"summary\": id, name and type, with error, warning, suppressed and rolled_back only when set; false: no timeline."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Read the design: its name, units, properties, parameters, timeline, bodies and sketches, the\nselection and the undo and redo depth. Read-only.",
+      "properties": {
+        "bodies": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BodiesDetail"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How much of each body to give: true (the default) as `measure` says; `\"names\"` only their\nnames, nothing measured; false leaves `bodies` out."
+        },
+        "measure": {
+          "default": null,
+          "description": "Measure each body too (volume, area, centre of mass, box, counts, as `inspect.measure`\ndoes), in place of its feature. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sketch_counts": {
+          "default": null,
+          "description": "Give each sketch also its plane and its number of points and constraints. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "timeline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimelineDetail"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How much of the timeline to give: true (the default) each feature with its state and\ntiming; `\"summary\"` each as its id, name and type, with `error`, `warning`, `suppressed`\nand `rolled_back` only when it has them (a reply a large design keeps small). Both include\n`timeline_folders`; false leaves out `timeline` and `timeline_folders`."
+        }
+      },
+      "title": "DocumentInspectParams",
+      "type": "object"
+    },
+    "label": "Inspect Design",
+    "output": {
+      "$defs": {
+        "BodyFailure": {
+          "description": "Why a body has no measurement.",
+          "properties": {
+            "edges": {
+              "format": "int64",
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "error": {
+              "type": "string"
+            },
+            "faces": {
+              "description": "The counts known of a body that could not be measured, where a reply has them\n(`inspect.measure` has none).",
+              "format": "int64",
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "vertices": {
+              "format": "int64",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "type": "object"
+        },
+        "BodyFigures": {
+          "description": "The measurements of a body.",
+          "properties": {
+            "area_mm2": {
+              "description": "Its surface area (mm\u00b2).",
+              "format": "double",
+              "type": "number"
+            },
+            "bbox": {
+              "$ref": "#/$defs/BoundingBox"
+            },
+            "center_of_mass": {
+              "description": "Its centre of mass at uniform density; `null` unless it is closed.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "closed": {
+              "description": "Whether it encloses a volume.",
+              "type": "boolean"
+            },
+            "edges": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "face_types": {
+              "additionalProperties": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "description": "The merged faces by kind of surface.",
+              "type": "object"
+            },
+            "faces": {
+              "description": "Faces, with split pieces of one analytic surface counted once. These, the edges and the\nvertices count the body's stored B-rep: a sheet metal body's perforation holes, which its\nvolume, area and centre of mass leave out, are not in it and are not counted.",
+              "format": "int64",
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kernel": {
+              "$ref": "#/$defs/KernelCounts",
+              "description": "The kernel's own counts, which split closed curves and surfaces."
+            },
+            "measured_by": {
+              "description": "What volume, area and centre come from: `smlib` (exact) or `mesh` (a mesh body's own\ntriangles).",
+              "type": "string"
+            },
+            "notes": {
+              "description": "Anything the measurement says about itself.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "vertices": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "volume_mm3": {
+              "description": "Its volume (mm\u00b3); `null` unless it is closed.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "closed",
+            "volume_mm3",
+            "area_mm2",
+            "center_of_mass",
+            "bbox",
+            "faces",
+            "edges",
+            "vertices",
+            "face_types",
+            "kernel",
+            "measured_by",
+            "notes"
+          ],
+          "type": "object"
+        },
+        "BodyMeasurement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BodyFigures"
+            },
+            {
+              "$ref": "#/$defs/BodyFailure"
+            }
+          ],
+          "description": "One body measured: its name and the measurement or why there is none.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
+        },
+        "BoundingBox": {
+          "description": "An axis-aligned box (mm).",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "max": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "min": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "type": "object"
+        },
+        "DocumentBodies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DocumentBody"
+              },
+              "type": "array"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "`document.inspect`'s bodies: each in full, or only their names with `bodies: \"names\"`."
+        },
+        "DocumentBody": {
+          "anyOf": [
+            {
+              "description": "Without `measure`.",
+              "properties": {
+                "feature": {
+                  "description": "The feature that made it, by id.",
+                  "format": "uint64",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "feature"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/BodyMeasurement",
+              "description": "With `measure`."
+            }
+          ],
+          "description": "A body of the design: measured with `measure`, else with the feature that made it.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "removed_later": {
+              "description": "Present, and true, when the timeline is rolled back and the body is deleted further on.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "visible": {
+              "description": "Whether it is shown.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "visible"
+          ],
+          "type": "object"
+        },
+        "DocumentParam": {
+          "description": "A parameter of the design.",
+          "properties": {
+            "comment": {
+              "type": "string"
+            },
+            "error": {
+              "description": "Why the expression doesn't evaluate; `null` when it does.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "expression": {
+              "description": "What it is defined as.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "model": {
+              "description": "Whether a dimension or feature made it, not the user.",
+              "type": "boolean"
+            },
+            "name": {
+              "type": "string"
+            },
+            "unit": {
+              "description": "`mm`, `deg` or empty (no unit).",
+              "type": "string"
+            },
+            "value": {
+              "description": "What the expression comes to; `null` when it doesn't evaluate.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "expression",
+            "unit",
+            "value",
+            "model",
+            "comment",
+            "error"
+          ],
+          "type": "object"
+        },
+        "DocumentSketch": {
+          "description": "A sketch of the design, in short.",
+          "properties": {
+            "constraints": {
+              "description": "With `sketch_counts`: how many constraints it has.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "curves": {
+              "description": "How many curves it has.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "dof": {
+              "description": "Its remaining degrees of freedom (0: fully constrained), its drawn 3D curves' included.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "description": "Its feature id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "plane": {
+              "additionalProperties": true,
+              "description": "With `sketch_counts`: where it lies.",
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "points": {
+              "description": "With `sketch_counts`: how many points it has.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "profiles": {
+              "description": "How many profiles it closes.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "status": {
+              "$ref": "#/$defs/SketchStatus"
+            },
+            "visible": {
+              "description": "Whether it is shown.",
+              "type": "boolean"
+            },
+            "wires_ok": {
+              "description": "Whether its 3D constraints hold (true when it has none, #10608).",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "dof",
+            "status",
+            "wires_ok",
+            "curves",
+            "profiles",
+            "visible"
+          ],
+          "type": "object"
+        },
+        "ErrorCodeReply": {
+          "description": "A failed kernel call's stable code: equal for two failures of one kind at one place in the\nkernel, whatever the design, its numbers or its names, so failures are grouped by it.",
+          "properties": {
+            "call": {
+              "description": "The kernel call that failed, such as `blend`.",
+              "type": "string"
+            },
+            "class": {
+              "description": "The kernel's class of the error: `refusal` (a fact of the geometry: change the input),\n`defect` (the kernel's fault), `port_failure` (a part of the kernel not ported, or a\npreparation it needs), or `unclassed` (none of them, and every failure of kind 0).",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kind": {
+              "description": "The kernel's number for the kind of failure, never reused; 0 for one the kernel's\noperations library decided itself.",
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "operation": {
+              "description": "The kernel routine that failed (a module path), or for kind 0 the library's name of the\nerror.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "call",
+            "kind",
+            "operation",
+            "class"
+          ],
+          "type": "object"
+        },
+        "GeometryDefect": {
+          "description": "What an import found wrong with a part's geometry: on the body made of the part, or, for a\npart that was not imported, on the component that would have held it.",
+          "properties": {
+            "body": {
+              "description": "The body made of the part; absent for a part that was not imported.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "component": {
+              "description": "The component (id) that holds a part that was not imported, or the nearest one above it\nthat the import made.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "detail": {
+              "description": "The import's note, in its own words.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kind": {
+              "description": "What kind of problem: `imported_as_surfaces`, `face_left_out`, `open_body`,\n`faces_not_shown`, `needs_repair`, `repaired`, `not_imported` or `refused`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        },
+        "KernelCounts": {
+          "description": "A body's topology counts as the kernel has them.",
+          "properties": {
+            "edges": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "faces": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "shells": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "vertices": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "faces",
+            "edges",
+            "vertices",
+            "shells"
+          ],
+          "type": "object"
+        },
+        "SketchStatus": {
+          "description": "Whether a sketch's constraints solved.",
+          "enum": [
+            "solved",
+            "failed"
+          ],
+          "type": "string"
+        },
+        "TimelineEntry": {
+          "description": "A feature of the timeline.",
+          "properties": {
+            "error": {
+              "description": "Why it failed; `null` when it did not.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "error_code": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ErrorCodeReply"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The stable code of the kernel call it failed with; present only when it failed with one."
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ms": {
+              "description": "How long it took to evaluate (ms); `null` when it has no result.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "note": {
+              "description": "An informational message when a hole's start moved to the first face.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rolled_back": {
+              "description": "Whether the timeline marker has rolled it back.",
+              "type": "boolean"
+            },
+            "suppressed": {
+              "type": "boolean"
+            },
+            "type": {
+              "description": "The feature's kind, such as `Extrude`.",
+              "type": "string"
+            },
+            "warning": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "type",
+            "suppressed",
+            "rolled_back",
+            "error",
+            "warning",
+            "ms"
+          ],
+          "type": "object"
+        },
+        "TimelineFolder": {
+          "description": "A folder in `document.inspect`'s timeline.",
+          "properties": {
+            "features": {
+              "description": "The feature ids directly in this folder.",
+              "items": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The folder id, as `timeline.inspect {group}` takes it.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "joints": {
+              "description": "The joint ids directly in this folder.",
+              "items": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "name": {
+              "type": "string"
+            },
+            "parent": {
+              "description": "The parent folder id, or `null` at the top level.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "parent",
+            "features",
+            "joints"
+          ],
+          "type": "object"
+        },
+        "TimelineRow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimelineEntry"
+            },
+            {
+              "$ref": "#/$defs/TimelineSummary"
+            }
+          ],
+          "description": "A feature of `document.inspect`'s timeline: in full, or in short with `timeline: \"summary\"`."
+        },
+        "TimelineSummary": {
+          "description": "A feature in short: what it is, and only the states it has.",
+          "properties": {
+            "error": {
+              "description": "Why it failed; present only when it did.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "error_code": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ErrorCodeReply"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The stable code of the kernel call it failed with; present only when it failed with one."
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "note": {
+              "description": "An informational message when a hole's start moved to the first face.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rolled_back": {
+              "description": "Present, and true, only when the timeline marker has rolled it back.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "suppressed": {
+              "description": "Present, and true, only when it is suppressed.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "type": {
+              "description": "The feature's kind, such as `Extrude`.",
+              "type": "string"
+            },
+            "warning": {
+              "description": "Present only when it has one.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "type"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `document.inspect` returns.",
+      "properties": {
+        "active_sketch": {
+          "description": "The sketch being edited, by feature id; `null` when none.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "bodies": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DocumentBodies"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its bodies (only their names with `bodies: \"names\"`); left out with `bodies: false`."
+        },
+        "defects": {
+          "description": "What imports found wrong with the geometry of the parts they brought in, as the Browser\nmarks it; left out when nothing is.",
+          "items": {
+            "$ref": "#/$defs/GeometryDefect"
+          },
+          "type": "array"
+        },
+        "dirty": {
+          "description": "Whether it has changes that are not saved.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "hidden_origin": {
+          "description": "The parts of the origin that are hidden, by name.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "marker": {
+          "description": "The timeline marker: features from this index on are rolled back.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "description": "Its metadata object as saved, other tools' keys included.",
+          "type": "object"
+        },
+        "name": {
+          "description": "The design's name.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "params": {
+          "description": "The design's parameters.",
+          "items": {
+            "$ref": "#/$defs/DocumentParam"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The file it is saved in; `null` when it has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "redo": {
+          "description": "How many redo steps there are.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "revision": {
+          "description": "How many times the session's design changed.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "selection": {
+          "description": "What is selected, each as the selection commands take it.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "sketches": {
+          "description": "Its sketches.",
+          "items": {
+            "$ref": "#/$defs/DocumentSketch"
+          },
+          "type": "array"
+        },
+        "timeline": {
+          "description": "Its features, in timeline order (in short with `timeline: \"summary\"`); left out with\n`timeline: false`.",
+          "items": {
+            "$ref": "#/$defs/TimelineRow"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "timeline_folders": {
+          "description": "Its timeline folders, including empty folders. Left out with `timeline: false`.",
+          "items": {
+            "$ref": "#/$defs/TimelineFolder"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "undo": {
+          "description": "How many undo steps there are.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "units": {
+          "description": "Its length unit.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "units",
+        "metadata",
+        "path",
+        "dirty",
+        "revision",
+        "active_sketch",
+        "marker",
+        "params",
+        "sketches",
+        "selection",
+        "undo",
+        "redo",
+        "hidden_origin"
+      ],
+      "title": "DocumentInspectResult",
+      "type": "object"
+    },
+    "params": "measure?: bool (include body measurements); sketch_counts?: bool (each sketch also gives its plane and its number of points and constraints); timeline?: true (default) | \"summary\" (each feature as id, name, type, with error, warning, suppressed and rolled_back only when set) | false (left out); bodies?: true (default) | \"names\" (only the body names, nothing measured) | false (left out)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

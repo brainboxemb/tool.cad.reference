@@ -223,6 +223,7 @@ show?: hidden|transparent|wireframe, pick?: bool (at least one) → what was set
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/view.isolate_others.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/view.isolate_others.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.isolate_others.md) | unchanged | unchanged |

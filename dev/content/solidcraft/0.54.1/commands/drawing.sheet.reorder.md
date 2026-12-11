@@ -287,6 +287,7 @@ sheets: every sheet's id, in the new order → the drawing's sheets. One undo st
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.sheet.reorder.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/drawing.sheet.reorder.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/drawing.sheet.reorder.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

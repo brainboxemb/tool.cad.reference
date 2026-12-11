@@ -301,6 +301,7 @@ occurrence or path: exact placement; at: [x,y,z] world point on it; point: [x,y,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/occurrence.drag.md) | metadata changed | input: modified, output: modified |
 | [0.57.0](../../0.57.0/commands/occurrence.drag.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/occurrence.drag.md) | unchanged | unchanged |

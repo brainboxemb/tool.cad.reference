@@ -1230,6 +1230,7 @@ route: a saved route, by id or name — or anchors: [{occurrence: id|name or occ
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/route.check.md) | metadata changed | input: modified, output: modified |
 | 0.57.0 (current) | metadata changed | input: modified, output: modified |
 | [0.56.0](../../0.56.0/commands/route.check.md) | added | not compared |
 

@@ -161,6 +161,7 @@ frame: id → the saved record, its text, its reference's status and why it need
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.gdt.frame.inspect.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/drawing.gdt.frame.inspect.md) | metadata changed | unchanged |
 | 0.56.0 (current) | added | not compared |
 

@@ -417,6 +417,7 @@ row: a row's id → {row, rows, next, tags_lost?: the revision tags bound to it,
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/drawing.revision.delete.md) | metadata changed | unchanged |
 | [0.57.0](../../0.57.0/commands/drawing.revision.delete.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/drawing.revision.delete.md) | unchanged | unchanged |

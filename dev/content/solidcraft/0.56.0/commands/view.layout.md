@@ -157,6 +157,7 @@ mode: floating|compact → validated workspace layout; display only, never opens
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/view.layout.md) | unchanged | unchanged |
 | [0.57.0](../../0.57.0/commands/view.layout.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/view.layout.md) | unchanged | unchanged |

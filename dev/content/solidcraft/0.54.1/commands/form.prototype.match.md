@@ -441,6 +441,7 @@ body and exactly one of face or closed edges; edge: a free Form boundary edge; o
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/form.prototype.match.md) | unchanged | input: modified, output: modified |
 | [0.57.0](../../0.57.0/commands/form.prototype.match.md) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/form.prototype.match.md) | unchanged | unchanged |
 | 0.54.1 (current) | unchanged | unchanged |

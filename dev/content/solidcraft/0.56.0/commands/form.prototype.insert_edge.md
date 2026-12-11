@@ -360,6 +360,7 @@ face: active logical ID; axis?: 0 (split U) or 1 (split V). Insert a local dyadi
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/form.prototype.insert_edge.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/form.prototype.insert_edge.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/form.prototype.insert_edge.md) | unchanged | unchanged |

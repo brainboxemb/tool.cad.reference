@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Takes an occurrence's pose away: it shows where it is built again; its Assembly Pose stays on. Result: occurrence, assembly_pose, reset (false when it had no pose). Its reference: model_reference {\"command\": \"reset_assembly_pose\"}.",
+  "examples": [
+    {
+      "cmd": "reset_assembly_pose",
+      "occurrence": "Arm:1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "reset_assembly_pose"
+    },
+    "occurrence": {
+      "description": "The occurrence: a path from the root (\"O1/O3\", \"Hinge:1/Arm:1\") or a uid or name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence"
+  ],
+  "title": "reset_assembly_pose",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

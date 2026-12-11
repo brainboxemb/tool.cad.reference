@@ -1,0 +1,109 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceKind": "change-detail",
+  "referenceVersion": "0.61.0",
+  "title": "file.export_stl — typed schema changes",
+  "type": "reference",
+  "url": "/solidcraft/0.61.0/changes/schema-file.export_stl.html"
+}
+
+**Changed** · 0.57.0 → 0.61.0
+
+[Back to version changes](../changes.md)
+
+[Previous command](../../0.57.0/commands/file.export_stl.md)
+
+[Current command](../commands/file.export_stl.md)
+
+## Input: modified
+
+| Field or JSON Pointer | 0.57.0 | 0.61.0 |
+| --- | --- | --- |
+| ` /$defs/FlatFacesParam ` | See value pair 1 | See value pair 1 |
+| ` /properties/flat_faces ` | **Not present** | ` {"anyOf": [{"$ref": "#/$defs/FlatFacesParam"}, {"type": "null"}], "description": "How the faces on a plane are meshed: shaped (as every curved face) or compact (from the\nface's boundary alone; a box is 12 triangles). Default: shaped."} ` |
+
+#### Value pair 1: ` /$defs/FlatFacesParam `
+
+**0.57.0**
+
+Not present.
+
+**0.61.0**
+
+```json
+{
+  "description": "How a mesh export meshes the faces that lie on a plane (#24520).",
+  "oneOf": [
+    {
+      "const": "shaped",
+      "description": "As every curved face: points a set side apart, shaped to a smallest angle of 25 degrees.",
+      "type": "string"
+    },
+    {
+      "const": "compact",
+      "description": "From the face's boundary alone, as few triangles as it allows: a box is 12. Curved faces\nare meshed as with `shaped`, and the mesh stays closed.",
+      "type": "string"
+    }
+  ]
+}
+```
+
+## Output: modified
+
+| Field or JSON Pointer | 0.57.0 | 0.61.0 |
+| --- | --- | --- |
+| ` /$defs/PmiWritten ` | See value pair 1 | See value pair 1 |
+| ` /properties/pmi ` | **Not present** | `` {"anyOf": [{"$ref": "#/$defs/PmiWritten"}, {"type": "null"}], "description": "STEP with `pmi: true`: the semantic PMI written and what was not."} `` |
+
+#### Value pair 1: ` /$defs/PmiWritten `
+
+**0.57.0**
+
+Not present.
+
+**0.61.0**
+
+```json
+{
+  "description": "What `file.export_step` with `pmi: true` wrote as semantic PMI.",
+  "properties": {
+    "datums": {
+      "description": "Datums written, each with its datum feature.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "dimensions": {
+      "description": "Dimensions written, with their ± tolerances.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "not_written": {
+      "description": "Each datum, frame or dimension not written, with why.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "tolerances": {
+      "description": "Geometric tolerances written.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "datums",
+    "tolerances",
+    "dimensions"
+  ],
+  "type": "object"
+}
+```
+
+Native metadata comparison only; runtime compatibility is not verified.

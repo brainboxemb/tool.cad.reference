@@ -276,6 +276,7 @@ constraint?: {command: a sketch.constraint.* id, params}: ends a drag made of `s
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.drag_end.md) | unchanged | output: modified |
 | [0.57.0](../../0.57.0/commands/sketch.drag_end.md) | metadata changed | unchanged |
 | 0.56.0 (current) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.drag_end.md) | unchanged | unchanged |

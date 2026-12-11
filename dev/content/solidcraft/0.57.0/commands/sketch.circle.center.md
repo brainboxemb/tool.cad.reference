@@ -576,6 +576,7 @@ center: [x,y] or point ref (a coordinate may be an expression over the design's 
 
 | Version | Registry | Typed schema |
 | --- | --- | --- |
+| [0.61.0](../../0.61.0/commands/sketch.circle.center.md) | unchanged | unchanged |
 | 0.57.0 (current) | metadata changed | unchanged |
 | [0.56.0](../../0.56.0/commands/sketch.circle.center.md) | unchanged | unchanged |
 | [0.54.1](../../0.54.1/commands/sketch.circle.center.md) | metadata changed | unchanged |
