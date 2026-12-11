@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "pose_by_move",
+    "path": "Assembly Pose",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Poses the occurrences a move_occurrence definition moves where it would put them, for this session, without adding the Move (Pose Component). Its preview is the Move's. Result: posed (uids), names. Its reference: model_reference {\"command\": \"pose_by_move\"}.",
+      "examples": [
+        {
+          "cmd": "pose_by_move",
+          "def": {
+            "occurrences": [
+              "O1"
+            ],
+            "transform": {
+              "type": "translate_xyz",
+              "x": 0,
+              "y": 40,
+              "z": 0
+            },
+            "type": "move_occurrence"
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "pose_by_move"
+        },
+        "component": {
+          "description": "The component the Move would be in (uid or name); the active one when left out",
+          "type": "string"
+        },
+        "def": {
+          "description": "A move_occurrence feature definition: occurrences and transform",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "def"
+      ],
+      "title": "pose_by_move",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Assembly Pose",
+    "sections": [],
+    "text": "## Assembly Pose\n\nGitHub mitcad/Mitcad#1184. Components are posed for the session, apart\nfrom the design: to see and pick what one hides, or to stage it before a\nJoint or Constraint, without a Move in the timeline. Code:\n`core/model/src/assembly_pose.rs` (the data),\n`core/model/src/document/assembly_poses.rs` (the commands) and\n`core/model-api/src/assembly_poses.rs`.\n\n- **An occurrence's Assembly Pose** is on or off for the session. An\n  occurrence that no joint, constraint row or rigid group holds\n  (unjoined) has it off by default and shows where it is built: its own\n  placement, moved by the timeline's features. One they hold (joined) has\n  it on by default and shows where they place it. A Joint or Constraint\n  added to an occurrence turns its Assembly Pose on (one more joint, row\n  or group holds it). The `components` query's tree gives each occurrence\n  whose state is not an unjoined one's default `assembly_pose`: `{\"on\",\n  \"posed\", \"joined\"}`.\n- `set_assembly_pose` `{occurrence, on}`: turned on or off. Off, a posed\n  occurrence shows where it is built (its pose kept for the next on), and\n  a joined one where it was before the first joint, constraint set or rigid\n  group placed it (`Recomputed::as_built`); on, its pose or where the\n  joints place it. Answer: `occurrence` (its path of names) and\n  `assembly_pose`.\n- `pose_occurrence` `{occurrence, by}`: an unjoined occurrence moved by\n  `by` (a transform in the design's coordinates, rows or `{translation,\n  rotation}` as `create_component`'s) from where it is shown: its pose,\n  its Assembly Pose on. The pose is where a recompute starts it, in place\n  of its own placement: a Move of it in the timeline moves it on from\n  there. Refused for a joined occurrence (`a component that joints or\n  constraints hold is not posed: drag it to move it along them`), a\n  grounded one, one a pattern places and one of a linked design.\n- `reset_assembly_pose` `{occurrence}`: the pose taken away, its Assembly\n  Pose still on; `reset` false when it had none.\n- `pose_by_move` `{def, component?}` (Pose Component): the occurrences a\n  `move_occurrence` definition moves, posed where its preview puts them,\n  without adding the Move. Its preview (`preview` with this command) is\n  the Move's `add_feature` preview. Answer: `posed` (uids) and `names`.\n  A definition that is not a `move_occurrence` is refused (`Pose Component\n  moves components: pick a component, not a body`).\n- **Not the design:** a pose is no undo step and no timeline feature, no\n  file keeps it, and the design stays saved (`modified` false). Undo and\n  Redo keep the poses as they are. The occurrence's own placement\n  (`transform`, what the file keeps) stays. Each command recomputes the\n  design from the start with the poses and gives it a new revision.\n- **Joints and constraints take precedence:** a pose is only where a\n  recompute starts an occurrence. A joint or constraint placed on it moves\n  it as always, its free motions staying where the pose put them (the\n  solver's start); its limits hold. A drag of a joined occurrence\n  (`drag_occurrence`) keeps where it leaves it as its own placement and\n  takes its pose away.\n- Tests: the unit tests of `assembly_pose.rs` and\n  `core/model-tests/joints/src/assembly_pose_3494_tests.rs` (the reported\n  case: two unjoined occurrences and one on a slider; a pose, off and on,\n  a turn, an undo, Reset; joined and grounded refused; the slider's\n  occurrence as built while off; a slider added to a posed occurrence\n  starting from the pose and dragged along it; Pose Component without a\n  Move).\n\n",
+    "truncated": false
+  }
+]

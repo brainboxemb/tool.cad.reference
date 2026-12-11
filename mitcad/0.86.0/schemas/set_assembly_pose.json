@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Turns an occurrence's Assembly Pose on or off for this session. On, a posed occurrence shows where it is posed and one that joints or constraints hold where they place it; off, it shows where it is built. Not saved, no undo step, no timeline feature; the design is recomputed. A Joint or Constraint added to an occurrence turns it on. Result: occurrence, assembly_pose {on, posed, joined}. Its reference: model_reference {\"command\": \"set_assembly_pose\"}.",
+  "examples": [
+    {
+      "cmd": "set_assembly_pose",
+      "occurrence": "Arm:1",
+      "on": true
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_assembly_pose"
+    },
+    "occurrence": {
+      "description": "The occurrence: a path from the root (\"O1/O3\", \"Hinge:1/Arm:1\") or a uid or name",
+      "type": "string"
+    },
+    "on": {
+      "description": "Assembly Pose on",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence",
+    "on"
+  ],
+  "title": "set_assembly_pose",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

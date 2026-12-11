@@ -1,0 +1,108 @@
+[
+  {
+    "id": "doc.recovery_list",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "List the designs that apps which crashed, or closed with unsaved changes, autosaved. Nothing is\nchanged.",
+      "properties": {
+        "dir": {
+          "default": null,
+          "description": "The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "RecoveryListParams",
+      "type": "object"
+    },
+    "label": "Recoverable Designs",
+    "output": {
+      "$defs": {
+        "RecoveredDesign": {
+          "description": "One autosaved design that can be recovered.",
+          "properties": {
+            "features": {
+              "description": "How many features the design had.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The entry's id, for `doc.recover` and `doc.recovery_discard`.",
+              "type": "string"
+            },
+            "name": {
+              "description": "The design's name.",
+              "type": "string"
+            },
+            "path": {
+              "description": "The design's file, or null when it never had one.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "saved_at": {
+              "description": "When it was autosaved (Unix seconds).",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "path",
+            "name",
+            "saved_at",
+            "features"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `doc.recovery_list` returns.",
+      "properties": {
+        "designs": {
+          "description": "The designs, the newest first (at most 1000).",
+          "items": {
+            "$ref": "#/$defs/RecoveredDesign"
+          },
+          "type": "array"
+        },
+        "dir": {
+          "description": "The recovery folder that was read.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "dir",
+        "designs"
+      ],
+      "title": "RecoveryListResult",
+      "type": "object"
+    },
+    "params": "dir? (default: the recovery folder) \u2192 designs autosaved by apps that crashed or closed with unsaved changes",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

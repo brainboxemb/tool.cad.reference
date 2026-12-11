@@ -1,0 +1,795 @@
+# Typed schema changes: 0.57.0 → 0.61.0
+
+Exact input/output schema metadata; not a compatibility classification.
+
+## Added (54)
+
+- `annotation.begin`
+- `annotation.cancel`
+- `annotation.check`
+- `annotation.choices`
+- `annotation.datum.add`
+- `annotation.datum.delete`
+- `annotation.datum.edit`
+- `annotation.datum.inspect`
+- `annotation.finish`
+- `annotation.frame.add`
+- `annotation.frame.delete`
+- `annotation.frame.edit`
+- `annotation.frame.inspect`
+- `annotation.list`
+- `annotation.plane.add`
+- `annotation.plane.delete`
+- `annotation.plane.edit`
+- `annotation.plane.list`
+- `annotation.standard`
+- `assemble.begin`
+- `assemble.cancel`
+- `assemble.finish`
+- `bend_note.delete`
+- `bend_note.list`
+- `bend_note.place`
+- `body.triangle_edges`
+- `component.mirror`
+- `drawing.template.import`
+- `file.apps`
+- `file.send_to_app`
+- `form.prototype.make_symmetric`
+- `inspect.face_kernel_info`
+- `inspect.surface_types`
+- `markup.add`
+- `markup.delete`
+- `markup.edit`
+- `markup.image`
+- `markup.list`
+- `markup.reject`
+- `markup.reopen`
+- `markup.reply`
+- `markup.resolve`
+- `route.accept`
+- `route.body`
+- `sheet.bend_notes.add`
+- `sketch.dimension_tolerance`
+- `solid.wedge`
+- `view.review`
+- `weld.execution_class`
+- `weld.export`
+- `weld.import_points`
+- `weld.size_up_to`
+- `weld.status`
+- `weld.symbol.place`
+
+## Removed (0)
+
+
+## Changed (332)
+
+- `appearance.list`
+  - output: modified (11 changed paths)
+- `assembly.constraint.create`
+  - output: modified (1 changed paths)
+- `assembly.mass_properties`
+  - output: modified (2 changed paths)
+- `body.rename`
+  - input: modified (1 changed paths)
+- `body.repair`
+  - output: modified (3 changed paths)
+- `browser.find`
+  - output: modified (1 changed paths)
+- `browser.visibility`
+  - input: modified (1 changed paths)
+- `canvas.decal`
+  - output: modified (1 changed paths)
+- `canvas.insert`
+  - output: modified (1 changed paths)
+- `canvas.to_sketch`
+  - output: modified (1 changed paths)
+- `component.insert_design`
+  - input: modified (2 changed paths)
+- `component.relink`
+  - input: modified (2 changed paths)
+- `config.column`
+  - input: modified (4 changed paths)
+- `config.configure`
+  - input: modified (3 changed paths)
+- `config.row`
+  - input: modified (2 changed paths)
+  - output: modified (8 changed paths)
+- `construct.axis`
+  - output: modified (2 changed paths)
+- `construct.axis.edge`
+  - output: modified (2 changed paths)
+- `construct.axis.normal_to_face`
+  - output: modified (2 changed paths)
+- `construct.axis.through_cylinder`
+  - output: modified (2 changed paths)
+- `construct.axis.two_planes`
+  - output: modified (2 changed paths)
+- `construct.axis.two_points`
+  - output: modified (2 changed paths)
+- `construct.plane`
+  - output: modified (2 changed paths)
+- `construct.plane.along_path`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `construct.plane.at_angle`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `construct.plane.axis_point`
+  - output: modified (2 changed paths)
+- `construct.plane.midplane`
+  - output: modified (2 changed paths)
+- `construct.plane.offset`
+  - input: modified (4 changed paths)
+  - output: modified (2 changed paths)
+- `construct.plane.perpendicular`
+  - output: modified (2 changed paths)
+- `construct.plane.square_to_line`
+  - output: modified (2 changed paths)
+- `construct.plane.tangent`
+  - output: modified (2 changed paths)
+- `construct.plane.three_points`
+  - output: modified (2 changed paths)
+- `construct.plane.two_edges`
+  - output: modified (2 changed paths)
+- `construct.point`
+  - output: modified (2 changed paths)
+- `construct.point.along_path`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `construct.point.average`
+  - output: modified (2 changed paths)
+- `construct.point.center`
+  - output: modified (2 changed paths)
+- `construct.point.edge_plane`
+  - output: modified (2 changed paths)
+- `construct.point.three_planes`
+  - output: modified (2 changed paths)
+- `construct.point.two_edges`
+  - output: modified (2 changed paths)
+- `construct.point.vertex`
+  - output: modified (2 changed paths)
+- `doc.open`
+  - input: modified (2 changed paths)
+- `document.close`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `drawing.balloon.edit`
+  - input: modified (3 changed paths)
+- `drawing.center_line.add`
+  - input: modified (1 changed paths)
+- `drawing.check`
+  - output: modified (5 changed paths)
+- `drawing.create`
+  - input: modified (1 changed paths)
+- `drawing.dimension.add`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `drawing.dimension.edit`
+  - input: modified (2 changed paths)
+- `drawing.dimension.inspect`
+  - output: modified (2 changed paths)
+- `drawing.dimension.repair`
+  - output: modified (2 changed paths)
+- `drawing.export`
+  - input: modified (1 changed paths)
+  - output: modified (1 changed paths)
+- `drawing.hardware_callout.add`
+  - input: modified (1 changed paths)
+- `drawing.image.add`
+  - output: modified (1 changed paths)
+- `drawing.note.add`
+  - input: modified (1 changed paths)
+- `drawing.note.edit`
+  - input: modified (1 changed paths)
+- `drawing.print`
+  - output: modified (1 changed paths)
+- `drawing.scene`
+  - output: modified (2 changed paths)
+- `drawing.sheet.add`
+  - input: modified (2 changed paths)
+- `drawing.sheet.set`
+  - input: modified (2 changed paths)
+- `drawing.symbol.place`
+  - input: modified (1 changed paths)
+- `drawing.template.apply`
+  - output: modified (1 changed paths)
+- `drawing.view.base`
+  - input: modified (2 changed paths)
+- `drawing.view.break`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `drawing.view.edit`
+  - input: modified (7 changed paths)
+- `drawing.view.inspect`
+  - output: modified (6 changed paths)
+- `drawing.view.snapshot`
+  - input: modified (3 changed paths)
+  - output: modified (1 changed paths)
+- `edit.redo`
+  - output: modified (1 changed paths)
+- `edit.restore_checkpoint`
+  - input: modified (2 changed paths)
+- `edit.undo`
+  - output: modified (1 changed paths)
+- `face.delete`
+  - output: modified (2 changed paths)
+- `file.export`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `file.export_3mf`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `file.export_obj`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `file.export_sdf`
+  - input: modified (2 changed paths)
+- `file.export_step`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `file.export_stl`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `file.insert_step`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `file.save`
+  - output: modified (1 changed paths)
+- `file.save_all`
+  - output: modified (1 changed paths)
+- `file.save_as`
+  - output: modified (1 changed paths)
+- `file.save_mesh`
+  - input: modified (2 changed paths)
+- `form.edit`
+  - output: modified (4 changed paths)
+- `form.pipe`
+  - output: modified (4 changed paths)
+- `form.prototype.close`
+  - output: modified (4 changed paths)
+- `form.prototype.commit`
+  - input: modified (2 changed paths)
+- `form.prototype.create`
+  - output: modified (4 changed paths)
+- `form.prototype.extrude_drag`
+  - output: modified (4 changed paths)
+- `form.prototype.insert_edge`
+  - output: modified (4 changed paths)
+- `form.prototype.insert_loop`
+  - output: modified (4 changed paths)
+- `form.prototype.insert_points`
+  - output: modified (4 changed paths)
+- `form.prototype.inspect`
+  - output: modified (4 changed paths)
+- `form.prototype.match`
+  - input: modified (6 changed paths)
+  - output: modified (4 changed paths)
+- `form.prototype.parameters`
+  - output: modified (4 changed paths)
+- `form.prototype.project`
+  - output: modified (4 changed paths)
+- `form.prototype.quality`
+  - output: modified (4 changed paths)
+- `form.prototype.redo`
+  - output: modified (4 changed paths)
+- `form.prototype.refine`
+  - output: modified (4 changed paths)
+- `form.prototype.set_surface_vertices`
+  - output: modified (4 changed paths)
+- `form.prototype.set_vertices`
+  - output: modified (4 changed paths)
+- `form.prototype.symmetry`
+  - output: modified (4 changed paths)
+- `form.prototype.tool.apply`
+  - output: modified (4 changed paths)
+- `form.prototype.tool.begin`
+  - output: modified (4 changed paths)
+- `form.prototype.tool.cancel`
+  - output: modified (4 changed paths)
+- `form.prototype.tool.preview`
+  - input: modified (20 changed paths)
+  - output: modified (4 changed paths)
+- `form.prototype.topology`
+  - output: modified (4 changed paths)
+- `form.prototype.transform`
+  - output: modified (4 changed paths)
+- `form.prototype.undo`
+  - output: modified (4 changed paths)
+- `form.prototype.unweld`
+  - output: modified (4 changed paths)
+- `form.prototype.weld`
+  - output: modified (4 changed paths)
+- `form.refined_weld`
+  - output: modified (2 changed paths)
+- `form.surface`
+  - input: modified (6 changed paths)
+  - output: modified (4 changed paths)
+- `frame.cope`
+  - output: modified (2 changed paths)
+- `frame.end_cap`
+  - output: modified (2 changed paths)
+- `frame.end_plate`
+  - input: modified (4 changed paths)
+  - output: modified (2 changed paths)
+- `frame.end_plate.inspect`
+  - output: modified (3 changed paths)
+- `frame.gusset`
+  - output: modified (2 changed paths)
+- `frame.member`
+  - input: modified (4 changed paths)
+  - output: modified (2 changed paths)
+- `frame.multi_trim`
+  - output: modified (2 changed paths)
+- `frame.plate`
+  - output: modified (2 changed paths)
+- `frame.profile.insert`
+  - output: modified (1 changed paths)
+- `frame.remove_member`
+  - output: modified (2 changed paths)
+- `frame.rotate_member`
+  - output: modified (2 changed paths)
+- `frame.trim`
+  - output: modified (2 changed paths)
+- `inspect.holes`
+  - output: modified (3 changed paths)
+- `inspect.measure`
+  - output: modified (1 changed paths)
+- `joint.as_built`
+  - output: modified (1 changed paths)
+- `joint.create`
+  - input: modified (1 changed paths)
+  - output: modified (1 changed paths)
+- `library.apply`
+  - output: modified (1 changed paths)
+- `mesh.convert`
+  - output: modified (2 changed paths)
+- `mesh.reduce`
+  - output: modified (2 changed paths)
+- `model.threads`
+  - output: modified (1 changed paths)
+- `motion.interference`
+  - input: modified (1 changed paths)
+  - output: modified (4 changed paths)
+- `motion.play`
+  - input: modified (2 changed paths)
+  - output: modified (1 changed paths)
+- `note.add`
+  - input: modified (2 changed paths)
+- `note.list`
+  - output: modified (3 changed paths)
+- `occurrence.drag`
+  - input: modified (5 changed paths)
+  - output: modified (3 changed paths)
+- `parameters.users`
+  - output: modified (1 changed paths)
+- `parts.fastener`
+  - input: modified (3 changed paths)
+- `parts.insert`
+  - input: modified (3 changed paths)
+- `plastic.boss`
+  - output: modified (2 changed paths)
+- `plastic.lip`
+  - output: modified (2 changed paths)
+- `plastic.rest`
+  - output: modified (2 changed paths)
+- `plastic.snap_fit`
+  - output: modified (2 changed paths)
+- `plugin.inspect`
+  - output: modified (1 changed paths)
+- `plugin.install`
+  - output: modified (1 changed paths)
+- `plugin.list`
+  - output: modified (1 changed paths)
+- `render.library.preview`
+  - input: modified (2 changed paths)
+  - output: modified (3 changed paths)
+- `render.preflight`
+  - input: modified (2 changed paths)
+- `render.start`
+  - input: modified (2 changed paths)
+- `route.check`
+  - input: modified (8 changed paths)
+  - output: modified (12 changed paths)
+- `route.create`
+  - input: modified (4 changed paths)
+- `route.edit`
+  - input: modified (4 changed paths)
+- `route.list`
+  - output: modified (5 changed paths)
+- `shaft_spline.insert`
+  - output: modified (2 changed paths)
+- `sheet.bead`
+  - output: modified (2 changed paths)
+- `sheet.convert`
+  - output: modified (2 changed paths)
+- `sheet.corner_join`
+  - output: modified (2 changed paths)
+- `sheet.flange`
+  - input: modified (4 changed paths)
+  - output: modified (2 changed paths)
+- `sheet.flat_pattern`
+  - output: modified (9 changed paths)
+- `sheet.fold`
+  - output: modified (2 changed paths)
+- `sheet.hardware`
+  - output: modified (2 changed paths)
+- `sheet.hem`
+  - output: modified (2 changed paths)
+- `sheet.jog`
+  - output: modified (2 changed paths)
+- `sheet.path_flange`
+  - output: modified (2 changed paths)
+- `sheet.perforate`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `sheet.recognize`
+  - output: modified (2 changed paths)
+- `sheet.refold`
+  - output: modified (2 changed paths)
+- `sheet.tab`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `sheet.unfold`
+  - output: modified (2 changed paths)
+- `sketch.blend_curve`
+  - input: modified (1 changed paths)
+- `sketch.break`
+  - input: modified (1 changed paths)
+  - output: modified (1 changed paths)
+- `sketch.cancel`
+  - output: modified (2 changed paths)
+- `sketch.chain`
+  - output: modified (1 changed paths)
+- `sketch.circle.two_point`
+  - input: modified (6 changed paths)
+- `sketch.constraint.along_axis`
+  - output: modified (1 changed paths)
+- `sketch.constraint.coincident`
+  - output: modified (3 changed paths)
+- `sketch.constraint.collinear`
+  - output: modified (1 changed paths)
+- `sketch.constraint.concentric`
+  - output: modified (1 changed paths)
+- `sketch.constraint.equal`
+  - output: modified (3 changed paths)
+- `sketch.constraint.fix`
+  - output: modified (1 changed paths)
+- `sketch.constraint.horizontal`
+  - output: modified (1 changed paths)
+- `sketch.constraint.horizontal_vertical`
+  - output: modified (1 changed paths)
+- `sketch.constraint.midpoint`
+  - output: modified (1 changed paths)
+- `sketch.constraint.on_plane`
+  - output: modified (1 changed paths)
+- `sketch.constraint.parallel`
+  - output: modified (1 changed paths)
+- `sketch.constraint.perpendicular`
+  - output: modified (1 changed paths)
+- `sketch.constraint.pierce`
+  - output: modified (1 changed paths)
+- `sketch.constraint.symmetry`
+  - output: modified (1 changed paths)
+- `sketch.constraint.tangent`
+  - output: modified (3 changed paths)
+- `sketch.constraint.vertical`
+  - output: modified (1 changed paths)
+- `sketch.construction`
+  - output: modified (2 changed paths)
+- `sketch.copy`
+  - output: modified (1 changed paths)
+- `sketch.create`
+  - output: modified (1 changed paths)
+- `sketch.create3d`
+  - output: modified (1 changed paths)
+- `sketch.cut`
+  - output: modified (1 changed paths)
+- `sketch.delete`
+  - output: modified (2 changed paths)
+- `sketch.detach_point`
+  - output: modified (2 changed paths)
+- `sketch.dimension`
+  - input: modified (6 changed paths)
+- `sketch.dimension_text`
+  - output: modified (2 changed paths)
+- `sketch.drag`
+  - output: modified (2 changed paths)
+- `sketch.drag_end`
+  - output: modified (2 changed paths)
+- `sketch.draw.dimensioned`
+  - input: modified (1 changed paths)
+- `sketch.drawing_bounds`
+  - output: modified (1 changed paths)
+- `sketch.edit`
+  - output: modified (1 changed paths)
+- `sketch.edit_ink`
+  - output: modified (1 changed paths)
+- `sketch.edit_text`
+  - input: modified (2 changed paths)
+- `sketch.erase_ink`
+  - output: modified (1 changed paths)
+- `sketch.export_dxf`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `sketch.export_svg`
+  - output: modified (2 changed paths)
+- `sketch.extend`
+  - output: modified (2 changed paths)
+- `sketch.fillet`
+  - input: modified (1 changed paths)
+- `sketch.finish`
+  - output: modified (2 changed paths)
+- `sketch.freeze_link`
+  - output: modified (1 changed paths)
+- `sketch.glyphs`
+  - output: modified (2 changed paths)
+- `sketch.group.close`
+  - output: modified (1 changed paths)
+- `sketch.group.make`
+  - output: modified (1 changed paths)
+- `sketch.group.open`
+  - output: modified (1 changed paths)
+- `sketch.group.properties`
+  - output: modified (1 changed paths)
+- `sketch.group.ungroup`
+  - output: modified (1 changed paths)
+- `sketch.inspect`
+  - output: modified (2 changed paths)
+- `sketch.link_visibility`
+  - output: modified (1 changed paths)
+- `sketch.loose_ends`
+  - output: modified (1 changed paths)
+- `sketch.loose_ends.tie`
+  - output: modified (1 changed paths)
+- `sketch.move3d`
+  - output: modified (1 changed paths)
+- `sketch.move_ink`
+  - output: modified (1 changed paths)
+- `sketch.move_point`
+  - output: modified (2 changed paths)
+- `sketch.move_points`
+  - output: modified (2 changed paths)
+- `sketch.offset`
+  - input: modified (3 changed paths)
+- `sketch.offset.break`
+  - output: modified (1 changed paths)
+- `sketch.options`
+  - output: modified (3 changed paths)
+- `sketch.paste`
+  - output: modified (1 changed paths)
+- `sketch.paste_ink`
+  - output: modified (1 changed paths)
+- `sketch.pattern.circular`
+  - output: modified (2 changed paths)
+- `sketch.pattern.rectangular`
+  - output: modified (2 changed paths)
+- `sketch.polygon.circumscribed`
+  - input: modified (3 changed paths)
+- `sketch.polygon.inscribed`
+  - input: modified (4 changed paths)
+- `sketch.project`
+  - input: modified (2 changed paths)
+- `sketch.project_to_surface`
+  - input: modified (2 changed paths)
+- `sketch.references`
+  - output: modified (1 changed paths)
+- `sketch.remove_link`
+  - output: modified (1 changed paths)
+- `sketch.repair_link`
+  - output: modified (1 changed paths)
+- `sketch.replace`
+  - output: modified (1 changed paths)
+- `sketch.resume_link`
+  - output: modified (1 changed paths)
+- `sketch.scale`
+  - output: modified (1 changed paths)
+- `sketch.scale_ink`
+  - output: modified (1 changed paths)
+- `sketch.set_color`
+  - output: modified (1 changed paths)
+- `sketch.slot.center_point`
+  - input: modified (5 changed paths)
+- `sketch.slot.center_to_center`
+  - input: modified (5 changed paths)
+- `sketch.slot.overall`
+  - input: modified (5 changed paths)
+- `sketch.snap`
+  - output: modified (1 changed paths)
+- `sketch.solve`
+  - output: modified (2 changed paths)
+- `sketch.spline.handles`
+  - output: modified (1 changed paths)
+- `sketch.spline.insert_point`
+  - output: modified (1 changed paths)
+- `sketch.spline.remove_point`
+  - output: modified (1 changed paths)
+- `sketch.spline.reset_handles`
+  - output: modified (1 changed paths)
+- `sketch.spline.reverse`
+  - output: modified (1 changed paths)
+- `sketch.text`
+  - input: modified (1 changed paths)
+- `sketch.toggle_diameter`
+  - output: modified (1 changed paths)
+- `sketch.transform`
+  - output: modified (1 changed paths)
+- `sketch.trim`
+  - output: modified (1 changed paths)
+- `sketch.trim.path`
+  - output: modified (1 changed paths)
+- `sketch.unlink_curve_group`
+  - output: modified (2 changed paths)
+- `sketch.update_references`
+  - output: modified (1 changed paths)
+- `solid.align`
+  - output: modified (2 changed paths)
+- `solid.boundary_fill`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `solid.bounding_solid`
+  - output: modified (2 changed paths)
+- `solid.box`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `solid.cell_grid`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `solid.chamfer`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `solid.coil`
+  - input: modified (5 changed paths)
+  - output: modified (2 changed paths)
+- `solid.combine`
+  - output: modified (1 changed paths)
+- `solid.cone`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `solid.cylinder`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `solid.dogbone`
+  - output: modified (2 changed paths)
+- `solid.dome`
+  - output: modified (2 changed paths)
+- `solid.draft`
+  - output: modified (2 changed paths)
+- `solid.emboss`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `solid.extrude`
+  - input: modified (17 changed paths)
+  - output: modified (2 changed paths)
+- `solid.fillet`
+  - output: modified (2 changed paths)
+- `solid.finger_joint`
+  - output: modified (2 changed paths)
+- `solid.mirror`
+  - input: modified (7 changed paths)
+  - output: modified (9 changed paths)
+- `solid.move`
+  - output: modified (3 changed paths)
+- `solid.offset_face`
+  - output: modified (2 changed paths)
+- `solid.pattern.circular`
+  - input: modified (1 changed paths)
+  - output: modified (1 changed paths)
+- `solid.pattern.path`
+  - input: modified (1 changed paths)
+  - output: modified (1 changed paths)
+- `solid.pattern.rectangular`
+  - input: modified (1 changed paths)
+  - output: modified (1 changed paths)
+- `solid.pipe`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `solid.press_pull`
+  - output: modified (2 changed paths)
+- `solid.remove`
+  - output: modified (2 changed paths)
+- `solid.replace_face`
+  - output: modified (2 changed paths)
+- `solid.revolve`
+  - input: modified (10 changed paths)
+  - output: modified (2 changed paths)
+- `solid.rib`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `solid.scale`
+  - output: modified (2 changed paths)
+- `solid.shell`
+  - output: modified (2 changed paths)
+- `solid.sphere`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `solid.split_body`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `solid.split_face`
+  - output: modified (2 changed paths)
+- `solid.sweep`
+  - input: modified (6 changed paths)
+  - output: modified (2 changed paths)
+- `solid.tab_slot`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `solid.thread`
+  - input: modified (4 changed paths)
+  - output: modified (1 changed paths)
+- `solid.torus`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `solid.transform_face`
+  - output: modified (2 changed paths)
+- `solid.vertex_chamfer`
+  - output: modified (2 changed paths)
+- `solid.web`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `surface.blend`
+  - output: modified (2 changed paths)
+- `surface.boundary`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `surface.chamfer`
+  - output: modified (2 changed paths)
+- `surface.extend`
+  - output: modified (2 changed paths)
+- `surface.extrude`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `surface.fair`
+  - output: modified (2 changed paths)
+- `surface.fillet`
+  - output: modified (2 changed paths)
+- `surface.loft`
+  - input: modified (4 changed paths)
+  - output: modified (2 changed paths)
+- `surface.match`
+  - output: modified (2 changed paths)
+- `surface.midsurface`
+  - output: modified (2 changed paths)
+- `surface.morph`
+  - output: modified (2 changed paths)
+- `surface.offset`
+  - output: modified (2 changed paths)
+- `surface.patch`
+  - input: modified (2 changed paths)
+  - output: modified (2 changed paths)
+- `surface.reverse_normal`
+  - output: modified (2 changed paths)
+- `surface.revolve`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `surface.ruled`
+  - output: modified (2 changed paths)
+- `surface.stitch`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `surface.sweep`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `surface.thicken`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `surface.trim`
+  - output: modified (2 changed paths)
+- `surface.unstitch`
+  - output: modified (2 changed paths)
+- `surface.untrim`
+  - output: modified (2 changed paths)
+- `timeline.delete`
+  - input: modified (1 changed paths)
+- `view.list`
+  - output: modified (2 changed paths)
+- `view.pick`
+  - input: modified (1 changed paths)
+- `view.reset_home`
+  - output: modified (2 changed paths)
+- `view.set_home`
+  - output: modified (2 changed paths)
+- `weld.create`
+  - input: modified (6 changed paths)
+
+Unchanged: 758. See JSON for exact before/after values and JSON Pointer paths.

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Removes points' attachments and their relations with reference curves. Its reference: model_reference {\"command\": \"sketch3d.detach\"}.",
+  "examples": [
+    {
+      "cmd": "sketch3d.detach",
+      "points": [
+        "p1"
+      ],
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch3d.detach"
+    },
+    "points": {
+      "description": "The points (p<n>)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The 3D sketch (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "points"
+  ],
+  "title": "sketch3d.detach",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

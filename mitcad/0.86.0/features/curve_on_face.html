@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>curve_on_face – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Curves on faces, offset curves and plane sections
+Native reference text Curves on faces, offset curves and plane sections Curves that go with surfaces (GitHub mitcad/Mitcad#1166): two feature types and a third input form of intersection_curve. Each makes a 3D curve, the feature’s curve (FeatureOutput::curve, one piece F5:curve1): makes_curve, so it is a path as {&#34;feature&#34;: &#34;F5&#34;} (Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe, Pattern on Path), the feature_curves query lists it, Project and Intersect take it, the preview’s report carries its curve, and the Browser files it in the Construction folder. Neither keeps a stored result (store.rs): the curve is made again." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.86.0/features/curve_on_face.html" itemprop="url" />
+
+<meta property="og:title" content="curve_on_face">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Curves on faces, offset curves and plane sections
+Native reference text
+    Curves on faces, offset curves and plane sections
+    Curves that go with surfaces (GitHub mitcad/Mitcad#1166): two feature
+types and a third input form of intersection_curve. Each makes a 3D
+curve, the feature&rsquo;s curve (FeatureOutput::curve, one piece
+F5:curve1): makes_curve, so it is a path
+ as {&quot;feature&quot;: &quot;F5&quot;} (Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe,
+Pattern on Path), the feature_curves query lists it, Project and
+Intersect take it, the preview&rsquo;s report carries its curve, and the
+Browser files it in the Construction folder. Neither keeps a stored
+result (store.rs): the curve is made again.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.86.0/features/curve_on_face.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="curve_on_face">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Curves on faces, offset curves and plane sections
+Native reference text Curves on faces, offset curves and plane sections Curves that go with surfaces (GitHub mitcad/Mitcad#1166): two feature types and a third input form of intersection_curve. Each makes a 3D curve, the feature’s curve (FeatureOutput::curve, one piece F5:curve1): makes_curve, so it is a path as {&#34;feature&#34;: &#34;F5&#34;} (Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe, Pattern on Path), the feature_curves query lists it, Project and Intersect take it, the preview’s report carries its curve, and the Browser files it in the Construction folder. Neither keeps a stored result (store.rs): the curve is made again.">
+	<meta itemprop="wordCount" content="1096">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="curve_on_face">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Curves on faces, offset curves and plane sections
+Native reference text Curves on faces, offset curves and plane sections Curves that go with surfaces (GitHub mitcad/Mitcad#1166): two feature types and a third input form of intersection_curve. Each makes a 3D curve, the feature’s curve (FeatureOutput::curve, one piece F5:curve1): makes_curve, so it is a path as {&#34;feature&#34;: &#34;F5&#34;} (Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe, Pattern on Path), the feature_curves query lists it, Project and Intersect take it, the preview’s report carries its curve, and the Browser files it in the Construction folder. Neither keeps a stored result (store.rs): the curve is made again.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.86.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.86.0/" aria-current="true">0.86.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-commands"><span>commands</span><small>436</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-features" aria-current="true"><span>features</span><small>152</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-queries"><span>queries</span><small>252</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.86.0/">0.86.0</a></nav>
+  <h1>curve_on_face</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.86.0/features/curve_on_face.json">Native JSON</a>
+</p>
+<p>Curves on faces, offset curves and plane sections</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="curves-on-faces-offset-curves-and-plane-sections">Curves on faces, offset curves and plane sections<span class="hx:absolute hx:-mt-20" id="curves-on-faces-offset-curves-and-plane-sections"></span>
+    <a href="#curves-on-faces-offset-curves-and-plane-sections" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Curves that go with surfaces (GitHub mitcad/Mitcad#1166): two feature
+types and a third input form of <code>intersection_curve</code>. Each makes a 3D
+curve, the feature&rsquo;s curve (<code>FeatureOutput::curve</code>, one piece
+<code>F5:curve1</code>): <code>makes_curve</code>, so it is a <a href="#paths">path</a>
+ as <code>{&quot;feature&quot;: &quot;F5&quot;}</code> (Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe,
+Pattern on Path), the <code>feature_curves</code> query lists it, Project and
+Intersect take it, the preview&rsquo;s report carries its <code>curve</code>, and the
+Browser files it in the Construction folder. Neither keeps a stored
+result (<code>store.rs</code>): the curve is made again.</p>
+<p><strong><code>curve_on_face</code></strong>: a free curve through fit points on one face.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;curve_on_face&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F1:side0&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;points&#34;</span>: [[<span style="color:#ae81ff">7.0710678118654755</span>, <span style="color:#ae81ff">-7.0710678118654755</span>, <span style="color:#ae81ff">15</span>], [<span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">15</span>], [<span style="color:#ae81ff">7.0710678118654755</span>, <span style="color:#ae81ff">7.0710678118654755</span>, <span style="color:#ae81ff">15</span>]]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>face</code>: a face of a body of the feature&rsquo;s component, or of another
+component&rsquo;s body with <code>links</code> (the second round of mitcad#3532): <code>{&quot;F7.b0&quot;: {&quot;source&quot;: &quot;O1&quot;}}</code>, the body linked from the occurrence it was picked
+at, as an Isoparametric Curve&rsquo;s face (mitcad#2554). The body is read in
+its component and moved, with the points, into the feature&rsquo;s
+coordinates by the placements at its point of the timeline; only the
+face&rsquo;s body may be linked. Copy, Move to Component, Save as Component,
+Reparent and Replace Component carry the link as they carry an
+Isoparametric Curve&rsquo;s.</li>
+<li><code>points</code>: 2 to 200 points in order, in the coordinates of the face&rsquo;s
+body (where the view&rsquo;s clicks give them: the linked component&rsquo;s for a
+linked face); none twice in a row, all finite. Reorient Design turns
+them with the design (with the linked component for a linked face).</li>
+<li>The kernel (<code>Kernel::curve_on_face</code>) takes each point to the face&rsquo;s
+point nearest to it and lays a spline through them in the face&rsquo;s own
+surface parameters (chord-length spaced, continuous across a periodic
+surface&rsquo;s seam), so the curve lies on the surface all along; the 3D
+curve is a B-spline within 1e-6 mm of it. A face of several pieces
+takes the piece nearest to the first point.</li>
+<li>Refusals in words: fewer than two points (<code>a curve on a face needs at least two points on the face</code>), two points at one place, a reference
+that is no face; at evaluation, a curve that runs outside the face
+between two points (<code>the curve leaves the face between its points: it would cross a hole or the face's boundary; move or add points so that it stays on the face</code>, placed on the face).</li>
+</ul>
+<p><strong><code>offset_curve</code></strong>: a curve at a distance from a source, measured along a
+face.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;offset_curve&#34;</span>, <span style="color:#f92672">&#34;source&#34;</span>: {<span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F6&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F1:side0&#34;</span>}, <span style="color:#f92672">&#34;distance&#34;</span>: <span style="color:#e6db74">&#34;d&#34;</span>, <span style="color:#f92672">&#34;flip&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>source</code>: a path (<a href="#paths">paths</a>
+: edges of a body, sketch curves, a
+curve feature&rsquo;s curve, a 3D sketch&rsquo;s curves), lying on the face within
+0.01 mm (the import&rsquo;s geometric tolerance, mitcad#224).</li>
+<li><code>face</code>: the face the distance is measured along.</li>
+<li><code>distance</code> (a length, a value or a parameter): positive to the left of
+the source&rsquo;s direction seen from outside the face (the face&rsquo;s normal
+out of the body crossed with the source&rsquo;s tangent), negative to the
+right; not zero. <code>flip</code> (left out when false) takes the other side.</li>
+<li>The kernel (<code>Kernel::offset_curve_on_face</code>) offsets the source in
+smooth runs, split where it turns at a corner (more than half a degree
+where two of its curves meet; a closed source with corners starts at
+one). Along each run it starts from places at most 0.5 mm apart (64 to
+2000 of them), goes from each across the face square to the source for
+the distance in steps of at most 0.05 mm, each step turned into the
+surface&rsquo;s tangent plane (a geodesic within the steps&rsquo; accuracy, by the
+midpoint rule), and fits one spline in the face&rsquo;s surface parameters
+through the places reached. At a corner (the second round of
+mitcad#3532) the runs&rsquo; offsets are cut where they cross when the source
+turns towards the offset&rsquo;s side, and joined by the corner&rsquo;s own
+offset, an arc at the distance round the corner (places at most five
+degrees apart), when it turns away; a closed source closes the same
+way. Each piece is a B-spline within 1e-6 mm of the surface, and the
+feature&rsquo;s curve is the pieces in order, <code>F5:curve1</code>, <code>F5:curve2</code>, …
+(one piece for a smooth source), one path.</li>
+<li>Refusals in words, at evaluation: a source off the face (<code>the offset curve's source does not lie on the face: pick a curve or an edge on it</code>), an offset that runs off the face or into a hole (<code>the offset runs off the face: the face cannot hold the curve at that distance on that side</code>), one that folds over itself where the source bends more tightly
+than the distance, and runs whose offsets never cross at a corner
+(<code>the offset's sides meet nowhere at a corner of the source: its parts there are too short for the distance</code>).</li>
+</ul>
+<p><strong>Plane sections in <code>intersection_curve</code>.</strong> An input of faces and bodies
+(<code>{&quot;geometry&quot;: [...]}</code>) may instead hold one origin plane, construction
+plane or fixed plane by itself: <code>{&quot;geometry&quot;: [&quot;F9&quot;]}</code>, <code>{&quot;geometry&quot;: [&quot;xy&quot;]}</code>. The curve is then where the plane cuts the other input&rsquo;s faces
+and bodies (<code>Kernel::section_curves</code> of each body, of its picked faces
+where faces are picked, as a sketch&rsquo;s Intersect takes it), joined into one
+curve from its end nearer to the origin, as the faces-and-bodies form&rsquo;s
+is. It follows the plane and the bodies. Refused: a plane beside faces or
+bodies in one input, both inputs planes (<code>both inputs are planes, which meet in a straight line: …</code>), a construction feature that is no plane;
+at evaluation a plane that cuts nothing (<code>the plane does not cut the faces or bodies: they have no curve in common</code>). Sketch Intersect stays the way
+to put a section into a sketch.</p>
+<p>Code: <code>core/model/src/features/curve_on_face.rs</code> (<code>CurveOnFaceDef</code>),
+<code>core/model/src/features/offset_curve.rs</code> (<code>OffsetCurveDef</code>),
+<code>core/model/src/features/intersection_curve.rs</code> (<code>IntersectionCurveDef::section</code>),
+<code>core/model-base/src/kernel.rs</code> (<code>Kernel::curve_on_face</code>,
+<code>Kernel::offset_curve_on_face</code>), <code>geometry/src/curve_on_face.cpp</code>
+(<code>geometry::curve_on_face</code>, <code>geometry::offset_curve_on_face</code>), the bridge
+in <code>core/ffi/src/kernel/intersection_curve.rs</code>. Tests:
+<code>core/model-tests/features-curves/src/curves_on_faces_3532_tests.rs</code> (the
+mock kernel: the curve through its points, a Pipe and a Surface Sweep
+along it, a Timeline edit and save/reopen, the refusals; an offset
+following its parameter and Flip, through save/reopen, one off the face;
+a construction plane&rsquo;s section following the plane, the refusals),
+<code>geometry/tests/test_curve_on_face.cpp</code> (<code>geometry.curve_on_face</code>: arcs on
+a cylinder across its seam, a trimmed B-spline face, a hole refused;
+offsets along a cylinder, a box&rsquo;s top and a sphere, the refusals),
+<code>tools/cli/tests/surface_curves_3532.json</code> and
+<code>surface_curves_3532_reopened.json</code> (<code>cli.surface_curves_3532</code> and
+<code>cli.surface_curves_3532_reopened</code>: the real kernel on a cylinder with a
+window through its side, each curve a pipe&rsquo;s path, through Timeline edits
+and save/reopen).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>cam_post – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON CAM: setups, operations and machines
+Native reference text CAM: setups, operations and machines
+Query Fields Result cam_post setup, dialect, units (millimetres, inches), operations (ids of the setup’s operations; all when left out, mitcad#2806: Post Process of some of a setup’s operations ) {text, extension, dialect, label, units}: the setup’s G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup’s, else its machine’s controller): “MitCad does not write G-code for that controller.” (“lathe G-code” on a lathe) CAM: live tools on the sub-spindle cam_post: before its first live operation the sub-spindle stops (sub_stop), its C axis goes on (sub_c_axis_on), feeds go per minute (G98) and the live tool starts; every side is written as on the main spindle (indexed and clamped with sub_c_clamp and sub_c_unclamp, G83/G87, polar and cylindrical interpolation, planes with G17, G19, G68.2), in the sub-spindle’s work offset; before the next turning operation and at the end live_stop, sub_c_axis_off, G99. The program check reads it back with the lathe’s own codes: their sub_stop stops the spindle that holds the part, as M5 does. CAM: the sub-spindle’s body, its moving zones and a Z-only control cam_post with sub_mirror_z_only: the live tools on the sub-spindle are written in the control’s senses: their Y and C turned round (the C axis indexed or clamped at the angle turned round, polar and cylindrical interpolation’s C, the planes’ Y and C, the drilling cycles’ places), their arcs across Y the other way (G2 for G3); the turning, X and Z and the hand-over as they are.
+An operation on the main spindle after the sub-spindle’s (its first not suppressed one): cam_generate refuses it (state failed, error “It is on the main spindle after the sub-spindle’s operations: move it before them.”) and computes the others; cam_setups and cam_operations give it a problem with the same words; cam_post and cam_simulate refuse the setup with it (“Turn Facing 3: It is on the main spindle after …”)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.86.0/queries/cam_post.html" itemprop="url" />
+
+<meta property="og:title" content="cam_post">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+CAM: setups, operations and machines
+Native reference text
+    CAM: setups, operations and machines
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					cam_post
+					setup, dialect, units (millimetres, inches), operations (ids of the setup&rsquo;s operations; all when left out, mitcad#2806: Post Process of some of a setup&rsquo;s operations
+)
+					{text, extension, dialect, label, units}: the setup&rsquo;s G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup&rsquo;s, else its machine&rsquo;s controller): &ldquo;MitCad does not write G-code for that controller.&rdquo; (&ldquo;lathe G-code&rdquo; on a lathe)
+			
+	
+
+CAM: live tools on the sub-spindle
+    
+cam_post: before its first live operation the sub-spindle stops
+(sub_stop), its C axis goes on (sub_c_axis_on), feeds go per minute
+(G98) and the live tool starts; every side is written as on the main
+spindle (indexed and clamped with sub_c_clamp and sub_c_unclamp,
+G83/G87, polar and cylindrical interpolation, planes with G17,
+G19, G68.2), in the sub-spindle&rsquo;s work offset; before the next
+turning operation and at the end live_stop, sub_c_axis_off, G99.
+The program check reads it back with the lathe&rsquo;s own codes: their
+sub_stop stops the spindle that holds the part, as M5 does.
+
+CAM: the sub-spindle&rsquo;s body, its moving zones and a Z-only control
+    
+
+cam_post with sub_mirror_z_only: the live tools on the
+sub-spindle are written in the control&rsquo;s senses: their Y and C turned
+round (the C axis indexed or clamped at the angle turned round, polar
+and cylindrical interpolation&rsquo;s C, the planes&rsquo; Y and C, the drilling
+cycles&rsquo; places), their arcs across Y the other way (G2 for G3); the
+turning, X and Z and the hand-over as they are.
+
+
+An operation on the main spindle after the sub-spindle&rsquo;s (its
+first not suppressed one): cam_generate refuses it (state
+failed, error &ldquo;It is on the main spindle after the sub-spindle&rsquo;s
+operations: move it before them.&rdquo;) and computes the others;
+cam_setups and cam_operations give it a problem with the same
+words; cam_post and cam_simulate refuse the setup with it
+(&ldquo;Turn Facing 3: It is on the main spindle after …&rdquo;).
+
+
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.86.0/queries/cam_post.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="cam_post">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON CAM: setups, operations and machines
+Native reference text CAM: setups, operations and machines
+Query Fields Result cam_post setup, dialect, units (millimetres, inches), operations (ids of the setup’s operations; all when left out, mitcad#2806: Post Process of some of a setup’s operations ) {text, extension, dialect, label, units}: the setup’s G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup’s, else its machine’s controller): “MitCad does not write G-code for that controller.” (“lathe G-code” on a lathe) CAM: live tools on the sub-spindle cam_post: before its first live operation the sub-spindle stops (sub_stop), its C axis goes on (sub_c_axis_on), feeds go per minute (G98) and the live tool starts; every side is written as on the main spindle (indexed and clamped with sub_c_clamp and sub_c_unclamp, G83/G87, polar and cylindrical interpolation, planes with G17, G19, G68.2), in the sub-spindle’s work offset; before the next turning operation and at the end live_stop, sub_c_axis_off, G99. The program check reads it back with the lathe’s own codes: their sub_stop stops the spindle that holds the part, as M5 does. CAM: the sub-spindle’s body, its moving zones and a Z-only control cam_post with sub_mirror_z_only: the live tools on the sub-spindle are written in the control’s senses: their Y and C turned round (the C axis indexed or clamped at the angle turned round, polar and cylindrical interpolation’s C, the planes’ Y and C, the drilling cycles’ places), their arcs across Y the other way (G2 for G3); the turning, X and Z and the hand-over as they are.
+An operation on the main spindle after the sub-spindle’s (its first not suppressed one): cam_generate refuses it (state failed, error “It is on the main spindle after the sub-spindle’s operations: move it before them.”) and computes the others; cam_setups and cam_operations give it a problem with the same words; cam_post and cam_simulate refuse the setup with it (“Turn Facing 3: It is on the main spindle after …”).">
+	<meta itemprop="wordCount" content="5072">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="cam_post">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON CAM: setups, operations and machines
+Native reference text CAM: setups, operations and machines
+Query Fields Result cam_post setup, dialect, units (millimetres, inches), operations (ids of the setup’s operations; all when left out, mitcad#2806: Post Process of some of a setup’s operations ) {text, extension, dialect, label, units}: the setup’s G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup’s, else its machine’s controller): “MitCad does not write G-code for that controller.” (“lathe G-code” on a lathe) CAM: live tools on the sub-spindle cam_post: before its first live operation the sub-spindle stops (sub_stop), its C axis goes on (sub_c_axis_on), feeds go per minute (G98) and the live tool starts; every side is written as on the main spindle (indexed and clamped with sub_c_clamp and sub_c_unclamp, G83/G87, polar and cylindrical interpolation, planes with G17, G19, G68.2), in the sub-spindle’s work offset; before the next turning operation and at the end live_stop, sub_c_axis_off, G99. The program check reads it back with the lathe’s own codes: their sub_stop stops the spindle that holds the part, as M5 does. CAM: the sub-spindle’s body, its moving zones and a Z-only control cam_post with sub_mirror_z_only: the live tools on the sub-spindle are written in the control’s senses: their Y and C turned round (the C axis indexed or clamped at the angle turned round, polar and cylindrical interpolation’s C, the planes’ Y and C, the drilling cycles’ places), their arcs across Y the other way (G2 for G3); the turning, X and Z and the hand-over as they are.
+An operation on the main spindle after the sub-spindle’s (its first not suppressed one): cam_generate refuses it (state failed, error “It is on the main spindle after the sub-spindle’s operations: move it before them.”) and computes the others; cam_setups and cam_operations give it a problem with the same words; cam_post and cam_simulate refuse the setup with it (“Turn Facing 3: It is on the main spindle after …”).">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.86.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.86.0/" aria-current="true">0.86.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-commands"><span>commands</span><small>436</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-features"><span>features</span><small>152</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-queries" aria-current="true"><span>queries</span><small>252</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.86.0/">0.86.0</a></nav>
+  <h1>cam_post</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.86.0/queries/cam_post.json">Native JSON</a>
+</p>
+<p>CAM: setups, operations and machines</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CAM: setups, operations and machines</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_post</code></td>
+					<td><code>setup</code>, <code>dialect</code>, <code>units</code> (<code>millimetres</code>, <code>inches</code>), <code>operations</code> (ids of the setup&rsquo;s operations; all when left out, mitcad#2806: <a href="commands.md#cam-post-process-of-some-of-a-setups-operations-mitcad2806">Post Process of some of a setup&rsquo;s operations</a>
+)</td>
+					<td><code>{text, extension, dialect, label, units}</code>: the setup&rsquo;s G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup&rsquo;s, else its machine&rsquo;s controller): &ldquo;MitCad does not write G-code for that controller.&rdquo; (&ldquo;lathe G-code&rdquo; on a lathe)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-live-tools-on-the-sub-spindle">CAM: live tools on the sub-spindle<span class="hx:absolute hx:-mt-20" id="cam-live-tools-on-the-sub-spindle"></span>
+    <a href="#cam-live-tools-on-the-sub-spindle" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_post</code>:</strong> before its first live operation the sub-spindle stops
+(<code>sub_stop</code>), its C axis goes on (<code>sub_c_axis_on</code>), feeds go per minute
+(<code>G98</code>) and the live tool starts; every side is written as on the main
+spindle (indexed and clamped with <code>sub_c_clamp</code> and <code>sub_c_unclamp</code>,
+<code>G83</code>/<code>G87</code>, polar and cylindrical interpolation, planes with <code>G17</code>,
+<code>G19</code>, <code>G68.2</code>), in the sub-spindle&rsquo;s work offset; before the next
+turning operation and at the end <code>live_stop</code>, <code>sub_c_axis_off</code>, <code>G99</code>.
+The program check reads it back with the lathe&rsquo;s own codes: their
+<code>sub_stop</code> stops the spindle that holds the part, as <code>M5</code> does.</li>
+</ul>
+<h2 data-hextra-search-id="cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control">CAM: the sub-spindle&rsquo;s body, its moving zones and a Z-only control<span class="hx:absolute hx:-mt-20" id="cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control"></span>
+    <a href="#cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong><code>cam_post</code></strong> with <code>sub_mirror_z_only</code>: the live tools on the
+sub-spindle are written in the control&rsquo;s senses: their Y and C turned
+round (the C axis indexed or clamped at the angle turned round, polar
+and cylindrical interpolation&rsquo;s C, the planes&rsquo; Y and C, the drilling
+cycles&rsquo; places), their arcs across Y the other way (G2 for G3); the
+turning, X and Z and the hand-over as they are.</p>
+</li>
+<li>
+<p><strong>An operation on the main spindle after the sub-spindle&rsquo;s</strong> (its
+first not suppressed one): <code>cam_generate</code> refuses it (<code>state</code>
+<code>failed</code>, <code>error</code> &ldquo;It is on the main spindle after the sub-spindle&rsquo;s
+operations: move it before them.&rdquo;) and computes the others;
+<code>cam_setups</code> and <code>cam_operations</code> give it a <code>problem</code> with the same
+words; <code>cam_post</code> and <code>cam_simulate</code> refuse the setup with it
+(&ldquo;Turn Facing 3: It is on the main spindle after …&rdquo;).</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="cam-linuxcnc-on-a-lathe">CAM: LinuxCNC on a lathe<span class="hx:absolute hx:-mt-20" id="cam-linuxcnc-on-a-lathe"></span>
+    <a href="#cam-linuxcnc-on-a-lathe" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A lathe&rsquo;s <code>controller</code> may be <code>linuxcnc_turning</code> (&ldquo;LinuxCNC (turning)&rdquo;,
+<code>.ngc</code>; GitHub mitcad/Mitcad#669), listed by <code>cam_dialects</code> with
+<code>&quot;lathe&quot;: true</code> after <code>fanuc_turning</code>; a setup&rsquo;s <code>dialect</code> and
+<code>cam_post</code>&rsquo;s <code>dialect</code> take it too. The milling dialect <code>linuxcnc</code> still
+does not post a lathe setup (&ldquo;MitCad does not write lathe G-code for that
+controller.&rdquo;), and <code>linuxcnc_turning</code> on a mill is refused as a turning
+dialect (&ldquo;The machine Router is a milling machine; LinuxCNC (turning)
+writes for lathes.&rdquo;).</p>
+<ul>
+<li><strong><code>cam_post</code>:</strong> every operation longhand, also with
+<code>post.canned_cycles</code> (the program says so in a comment): <code>%</code>, no
+program number, <code>G21 G18 G7 G90 G91.1 G40 G80 G95</code> (diameter mode,
+feeds per revolution), <code>G64 P</code> with <code>post.arc_tolerance</code>, the work
+offset; per tool change the change position&rsquo;s rapid and <code>T&lt;station&gt; M6 G43</code> (<code>G43 H&lt;offset&gt;</code> for a tool with an offset number of its own;
+<code>T&lt;station&gt; M6</code> alone with <code>post.tool_length_offset</code> false, for an M6
+remapped to apply the offset); the spindle <code>G96 D&lt;limit&gt; S&lt;m/min&gt; M3</code>
+(ft/min in inches) or <code>G97 S&lt;rpm&gt; M3</code>, started again after each change
+(M6 stops it there); coolant <code>M8</code>, mist <code>M7</code>, <code>M9</code>; G0 to G3 (X a
+diameter, I a radius); threads as <code>G33 Z K</code> passes, K the lead along
+the move in every block; <code>G97</code> (a constant speed again, mitcad#2803),
+<code>M2</code> and <code>%</code> at the end. Read back as LinuxCNC reads it before it is
+given (<code>cycles</code> empty). A lathe whose T word is remapped to load the
+tool and apply its offsets has controllers of its own
+(<a href="#cam-linuxcnc-on-a-lathe-with-a-remapped-t-word-mitcad2804">mitcad#2804</a>
+).</li>
+</ul>
+<h2 data-hextra-search-id="cam-manual-g-code-in-a-lathe-setup">CAM: manual G-code in a lathe setup<span class="hx:absolute hx:-mt-20" id="cam-manual-g-code-in-a-lathe-setup"></span>
+    <a href="#cam-manual-g-code-in-a-lathe-setup" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>
+<p><strong><code>cam_post</code>:</strong> each block after its operation (blocks after one
+operation in their order), the last ones before the program&rsquo;s end:
+before it the coolant off, the live tool and the C axis off, the rapid
+to the tool change position, the spindle stopped; its lines as they
+are, trimmed, blank ones left out, numbered with the others when
+<code>post.line_numbers</code>, between <code>(MANUAL CODE BEGIN: &lt;NAME&gt;, NOT SIMULATED OR READ BACK)</code> and <code>(MANUAL CODE END)</code> (written even without comments);
+after it the dialect&rsquo;s modes, the work offset (the sub-spindle&rsquo;s after
+the hand-over), <code>M9</code> and the spindle&rsquo;s stop, and the next operation from
+its tool change. The result gains <code>manual</code>: <code>[{name, from, to}]</code>, the
+lines (from 1) of each block&rsquo;s opening and closing comments; the lines
+between are not read back. A setup without blocks posts as before (no
+<code>manual</code>).</p>
+</li>
+<li>
+<p><strong>Refused at <code>cam_post</code>, in words</strong> (&ldquo;The manual G-code Bar pull cannot
+be written for Fanuc (turning): its line 2 has M30, the program&rsquo;s end;
+the post writes the end after the operations.&rdquo;): characters other than
+printable ASCII (tabs too), a comment not closed, <code>%</code>, an N word, M2 and
+M30, the fencing comments&rsquo; text; on Fanuc controls an O word, M99 and
+lower case letters outside comments; on LinuxCNC an O word other than
+<code>o&lt;name&gt; call</code>. A block between the parting off and the first operation
+on the sub-spindle (inside the hand-over, both spindles holding the
+part): &ldquo;The manual G-code Bar pull is inside the hand-over to the
+sub-spindle, while both spindles hold the part: put it before the
+parting off or after the first operation on the sub-spindle.&rdquo;</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="cam-turn-finishing-into-undercuts">CAM: Turn Finishing into undercuts<span class="hx:absolute hx:-mt-20" id="cam-turn-finishing-into-undercuts"></span>
+    <a href="#cam-turn-finishing-into-undercuts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The finish takes the undercut in one pass, so with <code>&quot;tool&quot;</code> and <code>&quot;free&quot;</code>
+the depth it goes under the bridged contour (radius, measured along X at
+every point of the contour, between the vertices of an arc too) must not
+pass the insert&rsquo;s depth of cut (the tool&rsquo;s <code>flute_length</code>), unless a
+roughing before it leaves less there (mitcad#2549). The
+operation fails with the depths in words, &ldquo;The undercut is 2 mm deep
+(radius), 1 mm deeper than the insert&rsquo;s depth of cut (1 mm): rough it
+first with a Turn Roughing that plunges, finish it with Don&rsquo;t plunge, or
+with an insert that cuts that deep.&rdquo;, the deepest
+point of the contour as its place (a point, painted on hover), and the
+detail for agents with where it is: &ldquo;The undercut at Z -12 is 2 mm deep
+(radius), 1 mm deeper than the insert&rsquo;s depth of cut (1 mm).&rdquo; (work Z;
+in the raw <code>error</code>&rsquo;s placed tail). A plunging finish is a G70 only where its contour is the
+roughing&rsquo;s (a part without an undercut); otherwise <code>cam_post</code> writes it
+move by move. <code>cam_simulate</code> draws a turning tool&rsquo;s or boring bar&rsquo;s
+trailing edge rising at its back angle behind the nose, so a wall
+steeper than the tool can follow shows as a gouge; a tool without one
+keeps the flat edge behind the nose.</p>
+<h2 data-hextra-search-id="cam-turn-roughing-into-undercuts">CAM: Turn Roughing into undercuts<span class="hx:absolute hx:-mt-20" id="cam-turn-roughing-into-undercuts"></span>
+    <a href="#cam-turn-roughing-into-undercuts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>With <code>&quot;tool&quot;</code> or <code>&quot;free&quot;</code> the roughing goes into the undercuts:</p>
+<ul>
+<li><strong>Written as moves</strong>: a G71 cannot plunge. A roughing without a plunge
+stays a G71 where the post writes cycles, in the same program too;
+<code>cam_post</code> writes the plunging one&rsquo;s generated moves.</li>
+</ul>
+<h2 data-hextra-search-id="cam-linuxcnc-on-a-lathe-with-a-remapped-t-word">CAM: LinuxCNC on a lathe with a remapped T word<span class="hx:absolute hx:-mt-20" id="cam-linuxcnc-on-a-lathe-with-a-remapped-t-word"></span>
+    <a href="#cam-linuxcnc-on-a-lathe-with-a-remapped-t-word" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>GitHub mitcad/Mitcad#869: a LinuxCNC lathe whose T word is remapped to
+load the tool and apply its geometry and wear offsets reads a bare <code>T3</code>
+as tool 3 without wear, and a G43 after the change applies the geometry
+alone. Two turning dialects write for such a lathe, listed by
+<code>cam_dialects</code> with <code>&quot;lathe&quot;: true</code> after <code>linuxcnc_turning</code>, taken as a
+lathe&rsquo;s <code>controller</code>, a setup&rsquo;s <code>dialect</code> and <code>cam_post</code>&rsquo;s <code>dialect</code>
+(opt-in: nothing chooses them by itself):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Id</th>
+					<th>Label</th>
+					<th>Station 3, offset number 13</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>linuxcnc_turning_t_station_offset</code></td>
+					<td>LinuxCNC (turning, T remap: station, offset)</td>
+					<td><code>T0313</code></td>
+			</tr>
+			<tr>
+					<td><code>linuxcnc_turning_t_offset_station</code></td>
+					<td>LinuxCNC (turning, T remap: offset, station)</td>
+					<td><code>T1303</code> (the order of LinuxCNC&rsquo;s <code>lathe-fanucy</code> sample)</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>
+<p><strong><code>cam_post</code>:</strong> the <code>linuxcnc_turning</code> program line for line (<code>.ngc</code>,
+motion, G33 threads with K, <code>G30</code> alone before each change with
+<code>change_g30</code>, the spindle started again after each change, coolant),
+but each tool change is the T word alone with two digits each, no <code>M6</code>
+(the T word is the whole change, as on a Fanuc lathe) and no
+G43 whatever <code>post.tool_length_offset</code> says (the remap applies the
+offsets), and the program&rsquo;s list of tools names each tool by the same
+word (<code>(T0313 THREADING TOOL)</code>). A tool without an offset number of its
+own takes its station&rsquo;s (<code>T0303</code>); a design&rsquo;s machine tool takes its
+own as <code>offset</code> (<a href="#cam-a-lathe-tools-own-offset-number-mitcad2828">CAM: a lathe tool&rsquo;s own offset number</a>
+).
+Read back as LinuxCNC reads it.</p>
+</li>
+<li>
+<p><strong>Refused in words before posting:</strong> a station or offset number outside
+1 to 99 (&ldquo;Thread: the tool&rsquo;s turret station and offset number must each
+be from 1 to 99 to fit the remapped T word.&rdquo;, after the tools&rsquo; own
+check, &ldquo;A turret station must be from 1 to 99.&rdquo;); the rest as
+<code>linuxcnc_turning</code>, naming the dialect (&ldquo;LinuxCNC (turning, T remap:
+station, offset) has flood and mist coolant here, no air blast.&rdquo;).</p>
+</li>
+<li>
+<p><code>linuxcnc_turning</code> and <code>fanuc_turning</code> write as before.</p>
+</li>
+</ul>
+<p>Code: <code>core/cam/src/turning/post.rs</code> (<code>LinuxCncTurningRemappedT</code>,
+<code>TRemap</code>, <code>TurningPost::tool_refusal</code>; everything but the tool change
+and the tool list calls <code>LinuxCncTurning</code>&rsquo;s own code). Tests:
+<code>core/cam/src/turning/linuxcnc_tests.rs</code>
+(<code>a_remapped_t_word_in_either_order</code>: the reference program&rsquo;s exact text
+against <code>linuxcnc_turning</code>&rsquo;s, <code>T0313</code> against <code>T1303</code>, G30, the
+refusals; <code>a_remapped_t_word_refuses_numbers_it_cannot_hold</code>),
+<code>core/cam/tests/sim/linuxcnc_lathe_sim.rs</code> (<code>core.cam_linuxcnc_sim</code>:
+the shaft through LinuxCNC&rsquo;s interpreter on a remap of each order and on
+the installed <code>lathe-fanucy</code> sample, each tool change&rsquo;s tool and its
+geometry plus wear offsets in X and Z, the threading tool&rsquo;s station 5
+and offset number 15 told apart, with G30 too),
+<code>core/model-tests/cam/src/turning_tests.rs</code>
+(<code>a_lathe_on_linuxcnc_with_a_remapped_t_word</code>: both controllers saved,
+opened again and posted by <code>cam_post</code>).</p>
+<h2 data-hextra-search-id="cam-a-lathe-job-without-a-model-end-to-end">CAM: A lathe job without a model end to end<span class="hx:absolute hx:-mt-20" id="cam-a-lathe-job-without-a-model-end-to-end"></span>
+    <a href="#cam-a-lathe-job-without-a-model-end-to-end" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The setup without bodies of <a href="#cam-points-profiles-for-turning-mitcad2766">Points profiles for
+turning</a>
+ carries a whole job
+on an empty design (GitHub mitcad/Mitcad#853): <code>cam_setup_add</code> with
+<code>stock</code> <code>{&quot;kind&quot;: &quot;around_bodies&quot;, &quot;top&quot;: 1}</code> and <code>lathe</code>
+<code>{&quot;stock_diameter&quot;: 30, &quot;stock_length&quot;: 60, &quot;profiles&quot;: [...]}</code>, then
+Turn Facing, and Turn Roughing and Turn Finishing with <code>turning.profile</code>;
+<code>cam_generate</code>, <code>cam_post</code> and <code>cam_simulate</code> as for a modeled part.</p>
+<h2 data-hextra-search-id="cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post">CAM: posts of your own and the changed lines of a repeat post<span class="hx:absolute hx:-mt-20" id="cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post"></span>
+    <a href="#cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>GitHub mitcad/Mitcad#895. A post of your own (&ldquo;My Post&rdquo;) is a copy of a
+built-in dialect as data, written by its own code: later revisions of
+the built-in dialect never change what it writes, and what it cannot
+write is refused in words, never written differently. The design keeps
+the posts its machines use (the file&rsquo;s <code>cam.posts</code>); a machine&rsquo;s
+<code>controller</code>, a setup&rsquo;s <code>dialect</code> and <code>cam_post</code>&rsquo;s <code>dialect</code> name one as
+<code>my:&lt;id&gt;</code>. Post Process keeps the program it last wrote to a file for
+each setup (<code>cam.posted</code>) and <code>cam_post</code> compares a repeat post with it.
+What a post holds, its lines and values in braces:
+<a href="../../../docs/cam.md">docs/cam.md</a>
+, &ldquo;Posts of your own&rdquo;.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_my_post_put</code></td>
+					<td><code>id</code> (letters, digits, <code>_</code>, <code>-</code>), <code>post</code> (as <code>cam_my_post_template</code> gives it: <code>{format: &quot;mitcad-cam-post&quot;, revision, version, name, base, milling | turning}</code>)</td>
+					<td><code>{controller: &quot;my:&lt;id&gt;&quot;, version}</code>: kept in the design, replacing the post of that id; its version one up when it changed, the same when it did not; undo <code>Set CAM Post</code>. Refused in words: a post a newer MitCad saved (&ldquo;This post was saved by a newer MitCad, which writes programs in ways this MitCad does not know: it refuses to post with it rather than write the program differently.&rdquo;), settings this MitCad does not know, a value in braces its part does not have, a character a controller does not read, a tape mark inside a line, more than 64 posts</td>
+			</tr>
+			<tr>
+					<td><code>cam_my_post_delete</code></td>
+					<td><code>id</code></td>
+					<td><code>{}</code>; undo <code>Delete CAM Post</code>. Refused while a machine or a setup writes with it</td>
+			</tr>
+			<tr>
+					<td><code>cam_post_record</code></td>
+					<td><code>setup</code> (id or name), <code>record</code> (<code>cam_post</code>&rsquo;s <code>record</code>: <code>{dialect, units, program, choices, mitcad}</code>, with <code>text</code>, the program written, and <code>date</code>, <code>2026-12-01</code>)</td>
+					<td><code>{}</code>: the program the setup&rsquo;s next <code>cam_post</code> compares with, replacing the earlier one (a text over 2 MB is kept by its fingerprint only); undo <code>Record Posted Program</code>. No input of the toolpaths: they stay up to date</td>
+			</tr>
+			<tr>
+					<td><code>cam_my_post_from_library</code></td>
+					<td><code>library</code> (<code>user</code>, <code>project</code>), <code>id</code>, <code>project</code> (the project&rsquo;s folder)</td>
+					<td><code>{controller}</code>: the library&rsquo;s post copied into the design as it is</td>
+			</tr>
+			<tr>
+					<td><code>cam_my_post_to_library</code></td>
+					<td><code>id</code>, <code>library</code>, <code>project</code></td>
+					<td><code>{path}</code>: the design&rsquo;s post written to <code>cam/posts/&lt;id&gt;.json</code> of the library; the design is unchanged</td>
+			</tr>
+			<tr>
+					<td><code>cam_holder_save</code></td>
+					<td><code>body</code>, <code>name</code>, <code>deviation</code> (optional), <code>replace</code> (optional)</td>
+					<td><code>{id, name, path, gauge_length, diameter, replaced}</code> (TL6b): the body saved as a holder of the user&rsquo;s own to <code>cam/holders/&lt;id&gt;.json</code> of the user&rsquo;s library (<code>format: mitcad-cam-holder</code>: name, gauge length, outline and the body&rsquo;s mesh as <code>cam_holder_from_body</code> makes them; the mesh <code>{vertices, triangles}</code> packed as a point cloud&rsquo;s points are, base64 of little-endian f32 <code>x, y, h</code> and u32 corners), the id made from the name. A holder of that name (case and spaces free) is replaced only with <code>replace</code>; refused in words otherwise. The design is unchanged; a tool whose holder names it (<code>cam_tool_put</code>, a machine from a library) brings a copy into the design (<code>cam.holders</code>), which it then uses before the library&rsquo;s</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>
+<p><strong><code>cam_post</code></strong> with a post of your own writes the program as the post
+says (<code>label</code> its name, <code>extension</code> its own, <code>my_post: {name, version, base}</code>); on a lathe it is read back as its control reads it. Refused in
+words before anything is written, the machine&rsquo;s controller kept: a post
+the design does not keep (&ldquo;The controller is a post of your own that
+this design does not keep: put the post into the design again (Save as
+My Post, or from the library) or choose another controller.&rdquo;), one a
+newer MitCad saved, one of the other kind (&ldquo;The post of your own the
+machine writes with is a turning post: a milling machine needs a
+milling post.&rdquo;).</p>
+</li>
+<li>
+<p><strong><code>cam_post</code></strong>&rsquo;s <code>compare</code>, against the program last recorded for the
+setup: <code>{&quot;state&quot;: &quot;first&quot;}</code> without one; else <code>state</code> (<code>same</code>: the
+same text; <code>post_changed</code>: the same program and choices, another text;
+<code>toolpaths_changed</code>; <code>choices_changed</code>), <code>posted</code> (its date), <code>mitcad</code>,
+<code>dialect</code>, <code>units</code>, <code>lines</code>, <code>toolpaths_changed</code>, <code>choices_changed</code>,
+and with <code>post_changed</code> the changed lines: <code>changed</code> (per run the
+longer side), <code>removed</code>, <code>added</code>, <code>changes: [{old_line, new_line, old, new}]</code> (lines 1-based; at most 2000 lines carried) and <code>complete</code>.
+<code>record</code> is what <code>cam_post_record</code> keeps once the text is written.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="cam-a-lathe-tools-own-offset-number">CAM: a lathe tool&rsquo;s own offset number<span class="hx:absolute hx:-mt-20" id="cam-a-lathe-tools-own-offset-number"></span>
+    <a href="#cam-a-lathe-tools-own-offset-number" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_post</code></strong> writes it with every tool change and in the program&rsquo;s
+list of tools, each dialect in its own words, station 3 with offset 13:</li>
+</ul>
+<h2 data-hextra-search-id="cam-machine-libraries-edited-in-place-and-tool-tables">CAM: machine libraries edited in place and tool tables<span class="hx:absolute hx:-mt-20" id="cam-machine-libraries-edited-in-place-and-tool-tables"></span>
+    <a href="#cam-machine-libraries-edited-in-place-and-tool-tables" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_library_machine</code></td>
+					<td><code>library</code>, <code>id</code>, <code>project</code></td>
+					<td><code>{library, id, version, path, machine: {id, machine, tools}}</code>: a library&rsquo;s machine whole</td>
+			</tr>
+			<tr>
+					<td><code>cam_tool_uses</code></td>
+					<td><code>machine</code> (the design&rsquo;s machine)</td>
+					<td><code>{machine, uses: [{setup, setup_name, operation, name, tool, role (tool, rest_from), has_tool}], missing}</code>: the operations of the setups on it with the tool numbers they use; <code>missing</code> the numbers they use that no tool of the machine has (none for a machine the design does not keep)</td>
+			</tr>
+			<tr>
+					<td><code>cam_tool_libraries</code></td>
+					<td><code>project</code></td>
+					<td><code>{libraries: [{library, id, name, version, path, tools: [{id, version, tool}]}], problems}</code>: the standard libraries of the user&rsquo;s folder and the project&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>cam_crib_changes</code></td>
+					<td><code>library</code>, <code>machine</code>, <code>project</code></td>
+					<td><code>{machine, version, tools: [{number, name, status (crib_only, up_to_date, library_changed, library_tool_gone), source, library_version, changes: [{field, now, then, own}]}]}</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_crib_groups</code></td>
+					<td><code>library</code>, <code>project</code></td>
+					<td><code>{groups: [{tool, members: [{machine, machine_name, number, name, own}]}]}</code>: the library&rsquo;s cribs&rsquo; tools not from a standard library (lathe tools left out) grouped by the same tool (kind and its values, diameter, shank, flute length, flutes and neck to a thousandth) of the same name (case and spaces aside), never two tools of one machine in a group; <code>tool</code> the library tool the group would make, <code>own</code> the fields a member would keep as its own</td>
+			</tr>
+			<tr>
+					<td><code>cam_design_tool_changes</code></td>
+					<td><code>machine</code> (the design&rsquo;s), <code>project</code></td>
+					<td><code>{machine, crib: {library, id, version} or null, tools: [{number, name, status (same, crib_changed, not_in_crib), changes, used_by: [{operation, name, setup}]}]}</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_cutting_calculate</code></td>
+					<td>a tool&rsquo;s row: <code>tool</code> (as <code>cam_tool_put</code> takes it), <code>material</code>, <code>machine</code> (a design machine&rsquo;s id, or <code>{min_rpm, max_rpm, max_feed, power_kw, rigidity}</code>); an operation&rsquo;s values: <code>setup</code>, <code>operation</code> (a new one when left out), <code>changes</code> (as <code>cam_operation_auto</code> takes them), <code>material</code> (the setup&rsquo;s <code>stock_material</code> when left out)</td>
+					<td><code>{spindle_rpm, feed, plunge_feed, stepdown, stepover, vc, chip_load, power_kw, notes, material, cut}</code> and for a tool <code>row: {material, spindle_rpm, feed, plunge_feed}</code> (worked out for a full-width cut, so safe in every operation using the tool: the table&rsquo;s chip load, never raised for a light stepover), for an operation <code>changes</code> (<code>cutting</code>, and where it has them <code>stepover</code> and the whole <code>depths</code> with <code>step_down</code>, as <code>cam_operation_edit</code> takes them). Nothing is changed. Refused in words: a tool kind or operation it does not work out (slot, dovetail and lollipop mills, thread mills, counterbores, boring heads, probes, lathe tools and turning), no material, no machine</td>
+			</tr>
+			<tr>
+					<td><code>cam_timeline</code></td>
+					<td><code>setup</code>; <code>operations</code> (ids; the whole setup when left out, as <code>cam_post</code>)</td>
+					<td><code>{setup, work_offset (&quot;G54&quot;…), machine_origin ([x, y, z] or null: machine = work + it), rapid_feed, total (s), tool_changes, operator_stops, operations: [{id, name, tool: {number, name}, spindle_rpm, start, link, duration, moves: [[start, duration, kind, feed, x, y, z]]}], events: [{kind: retract (z) / tool_change (tool, name, previous, change: manual/controller/program) / spin_up (rpm) / park, start, duration}], tools: [{number, name, duration, operations}]}</code>, with <code>earlier_left_out</code> for a selection. Seconds to the µs; kinds <code>rapid</code>, <code>line</code>, <code>plunge</code>, <code>arc</code>; work coordinates. An operation&rsquo;s <code>duration</code> (its moves after the first) is <code>cam_generate</code>&rsquo;s, its <code>link</code> the first rapid from where the tool was (after a tool change: from above its first point at the safe height); no acceleration, tool changes 0 s (docs/cam.md &ldquo;Simulation timeline&rdquo;). A lathe setup (two axes; live tools and the sub-spindle refused in words): <code>turning: true</code>, <code>machine_origin</code> null, moves at <code>[x radius, 0, z]</code> with kinds <code>rapid</code>, <code>line</code>, <code>arc</code>, <code>thread</code> and two more columns <code>rpm</code>, <code>per_rev</code> (null for a rapid), feeds per revolution timed at the spindle&rsquo;s speed of the move, events <code>reposition</code> (<code>to</code>, the tool change position) before each tool change and at the end, the turret&rsquo;s change <code>controller</code>. Refused without a machine or while an operation fails</td>
+			</tr>
+			<tr>
+					<td><code>cam_playback</code></td>
+					<td><code>setup</code>; <code>at</code> (<code>{done, fraction}</code>: moves of the program cut and the share of the next; the end when left out); <code>session</code> (the one the caller has); <code>operations</code> (ids: some of the setup&rsquo;s, as <code>cam_post</code>; a session of their own) and <code>start</code> (<code>earlier</code>, the default: from the stock the operations left out before the last one chosen leave, as Post takes them as cut; <code>raw</code>: from the raw stock), the first answer&rsquo;s <code>selection</code> <code>{operations, start, earlier, earlier_cut}</code>; <code>resolution</code>, <code>max_nodes</code>, <code>tolerance</code> as <code>cam_simulate</code></td>
+					<td>A new session (<code>session</code> left out, not the model&rsquo;s, or the design changed): <code>{session, full: true, setup, work, grid, moves, operations: [{id, name, first, moves}], initial, heights, part, remaining, rapid_cuts (with </code>index<code>, the move's in the program), removed, keyframes: {count, interval, bytes}, at, tip}</code>; within it <code>{session, full: false, runs, at, tip}</code>, <code>runs</code> the nodes changed since its last answer (<code>0, -n</code> for unchanged). The stock is what a straight run to the place cuts, bit for bit; the session is built once (keyframes every 32 moves within 256 MB), reports progress and stops on cancel (docs/cam.md &ldquo;Simulation playback&rdquo;). A lathe setup (two axes, as <code>cam_timeline</code>): <code>turning: true</code>, <code>section</code> (the nodes&rsquo; Z), <code>initial</code> and <code>heights</code> as <code>{inner, outer}</code> radii runs, <code>runs</code> the same way, <code>left</code>, <code>left_at</code>, <code>gouges</code>, <code>rapid_cuts</code> (<code>{message, operation, at}</code>), <code>zones</code> and <code>turret</code> per operation as <code>cam_simulate</code>; the end is <code>cam_simulate</code>&rsquo;s turned stock to the bit</td>
+			</tr>
+			<tr>
+					<td><code>cam_tools_place</code></td>
+					<td><code>machine</code> (whole, as it is now), <code>tools</code> (as the machines keep them), <code>reserved</code> (numbers not to give)</td>
+					<td><code>{machine, placed: [{from, to, name}], left_out: [{number, name, reason}]}</code>: the tools added as they would be: a tool keeps its number when it is free and within the machine&rsquo;s slots (a lathe&rsquo;s turret stations, else 1 to 999) and not <code>reserved</code>, else takes the next free one above it; a lathe tool is left out on a milling machine (&ldquo;it is a lathe tool and this machine takes milling tools only&rdquo;), a milling tool on a lathe without live tools; a live tool&rsquo;s <code>mount</code> is dropped on a milling machine. Nothing is kept</td>
+			</tr>
+			<tr>
+					<td><code>cam_tools_read</code></td>
+					<td><code>path</code> (a tools file, a machine file, a tool library&rsquo;s JSON or <code>.tools</code> file; at most 64 MB)</td>
+					<td><code>{kind (tools, machine, library), machine, tools, skipped: [{number, name, reason}]}</code>: a tools file&rsquo;s tools (<code>{&quot;format&quot;: &quot;mitcad-cam-tools&quot;, &quot;version&quot;: 1, …, &quot;tools&quot;}</code>), a machine file&rsquo;s machine (as a library keeps it, under the <code>id</code> it names, else the file&rsquo;s name) with its tools, or a tool library&rsquo;s milling tools in millimetres numbered as the records number them (0: none): flat, face and slot mills as flat end mills, ball and lollipop mills, bull nose and radius mills (<code>RE</code>), chamfer and engraving mills (twice <code>TA</code>, the <code>tip-diameter</code>), drills, spot and center drills (<code>SIG</code>); the sizes <code>DC</code>, <code>SFDM</code>, <code>LCF</code>, <code>LB</code> (else <code>OAL</code>), <code>NOF</code>, the holder&rsquo;s description and the first preset&rsquo;s <code>n</code>, <code>v_f</code>, <code>v_f_plunge</code>, converted from inches. Skipped with the reason: holders, probes, lathe tools, tapered mills, a record without a cutting diameter. Refused: &ldquo;The file cannot be read.&rdquo;, &ldquo;The file is neither a tools file, a machine file nor a tool library.&rdquo;</td>
+			</tr>
+			<tr>
+					<td><code>cam_tools_export</code></td>
+					<td><code>machine</code> (whole), <code>numbers</code> (the tools in this order; all when left out), <code>format</code> (<code>csv</code>, <code>tsv</code>, <code>tools</code>, <code>machine</code>), <code>version</code> (a machine file&rsquo;s)</td>
+					<td><code>{text}</code>: a CSV table (CR LF lines, fields with a comma, a quote or a line break quoted) or a tab-separated one, their headings with the units (<code>Diameter (mm)</code>, <code>Point Angle (deg)</code>, <code>Spindle Speed (rpm)</code>, <code>Feed (mm/min)</code>; a lathe&rsquo;s <code>Station</code>, <code>Kind</code>, <code>Holder Size (mm)</code> and its insert columns after), the values as the machine keeps them; a tools file; or the machine file with its <code>id</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-haas-mills-on-the-classic-control-and-an-example-machine">CAM: Haas mills on the classic control and an example machine<span class="hx:absolute hx:-mt-20" id="cam-haas-mills-on-the-classic-control-and-an-example-machine"></span>
+    <a href="#cam-haas-mills-on-the-classic-control-and-an-example-machine" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_dialects</code></strong> lists <code>{&quot;id&quot;: &quot;haas_pre_ngc&quot;, &quot;label&quot;: &quot;Haas pre-NGC&quot;, &quot;extension&quot;: &quot;nc&quot;}</code> with the other milling dialects, so a
+milling machine&rsquo;s <code>controller</code> and a setup&rsquo;s <code>dialect</code> take it, and
+<strong><code>cam_post</code></strong> writes it (docs/cam.md, <em>Post-processors</em>, Haas
+pre-NGC): <code>%</code> and the program number <code>O1000</code> around the program, every
+length, feed and dwell with its decimal point, no feed mode code (G93,
+G94, G95) at the start or after drilling, <code>T M6</code> with <code>G43 H</code> and
+nothing moving Z before the first length offset, one M code a line,
+canned cycles with <code>G98</code> and <code>G80</code>; a rapid across in X and Y together
+as <code>G1</code> at the machine&rsquo;s fastest cutting feed (the smaller of
+<code>max_feed</code> and <code>rapid_feed</code>), because the control&rsquo;s rapids move each
+axis at its own rate and so not in a straight line, and between two
+holes of a cycle across in X and Y the same <code>G1</code>, which ends the
+cycle, and the cycle again. Refused in words: mist coolant
+(&ldquo;Haas pre-NGC has no command for mist coolant; use flood coolant.&rdquo;)
+and air blast (&ldquo;Haas pre-NGC has no command for air blast.&rdquo;).</li>
+</ul>
+<h2 data-hextra-search-id="cam-post-process-of-some-of-a-setups-operations">CAM: Post Process of some of a setup&rsquo;s operations<span class="hx:absolute hx:-mt-20" id="cam-post-process-of-some-of-a-setups-operations"></span>
+    <a href="#cam-post-process-of-some-of-a-setups-operations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>cam_post</code> takes <code>operations</code>, ids of the setup&rsquo;s operations (GitHub
+mitcad/Mitcad#875: a lathe finish run again after measuring, one new
+operation proved out in a program that is otherwise known good). Left
+out, or naming every operation of the setup, it is the whole program as
+before.</p>
+<h2 data-hextra-search-id="cam-setups-operations-and-machines">CAM: setups, operations and machines<span class="hx:absolute hx:-mt-20" id="cam-setups-operations-and-machines"></span>
+    <a href="#cam-setups-operations-and-machines" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_setup_add</code></td>
+					<td><code>setup</code>: <code>{name, bodies, stock, wcs, work_offset (1-6: G54-G59), safe_height, machine, dialect, post, probe_work_zero, placement, visible}</code>, each optional (<code>Setup &lt;n&gt;</code>, the design&rsquo;s only machine, 15 mm above the stock, shown)</td>
+					<td><code>{&quot;setup&quot;: id}</code>; undo <code>Add CAM Setup</code>. Refused: an unknown machine, a body not at the marker, a reference or value that does not resolve, an occurrence that is gone or missing (a component placed twice)</td>
+			</tr>
+			<tr>
+					<td><code>cam_setup_edit</code></td>
+					<td><code>setup</code> (id or name), <code>changes</code> (the fields of <code>cam_setup_add</code>; <code>machine</code>, <code>dialect</code> and <code>placement</code> null to clear)</td>
+					<td><code>{}</code>; undo <code>Edit CAM Setup</code>; <code>{&quot;visible&quot;}</code> alone: undo <code>Hide &lt;setup&gt;</code> / <code>Show &lt;setup&gt;</code>, none when unchanged. Refused: a <code>dialect</code> set to one MitCad does not write for (&ldquo;MitCad does not write G-code for that controller.&rdquo;); one the design file had (another build&rsquo;s) stays through other changes and <code>cam_post</code> refuses it (mitcad#2531)</td>
+			</tr>
+			<tr>
+					<td><code>cam_setup_delete</code></td>
+					<td><code>setup</code></td>
+					<td><code>{}</code>; with its operations; undo <code>Delete CAM Setup</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_setup_move</code></td>
+					<td><code>setup</code>, <code>index</code></td>
+					<td><code>{}</code>; undo <code>Move CAM Setup</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_add</code></td>
+					<td><code>setup</code>, <code>operation</code> (<code>kind</code> and <code>tool</code> needed; the fields above), <code>index</code> (last when left out)</td>
+					<td><code>{&quot;operation&quot;: id}</code>; named <code>Pocket 2</code> and the like unless <code>name</code>; undo <code>Add CAM Operation</code>. Refused: a tool the setup&rsquo;s machine lacks, an input whose body or sketch is not at the marker, tabs on another than a contour, a ramp or helix on facing or drilling</td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_edit</code></td>
+					<td><code>operation</code>, <code>changes</code> (its fields; the optional values null to clear)</td>
+					<td><code>{}</code>; undo <code>Edit CAM Operation</code>. <code>{&quot;visible&quot;}</code> alone is the operation&rsquo;s eye (S4b; default true, the file writes it only when false): its toolpath drawn in the view, one undo step named as a body&rsquo;s eye (<code>Hide Adaptive 1</code>, <code>Show Adaptive 1</code>), nothing checked and no toolpath out of date; a hidden operation still posts and simulates; <code>cam_setups</code> reports it when false</td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_delete</code></td>
+					<td><code>operation</code></td>
+					<td><code>{}</code>; undo <code>Delete CAM Operation</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_move</code></td>
+					<td><code>operation</code>, <code>index</code>, <code>setup</code> (another setup to move it into)</td>
+					<td><code>{}</code>; undo <code>Move CAM Operation</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_operation_duplicate</code></td>
+					<td><code>operation</code></td>
+					<td><code>{&quot;operation&quot;: id}</code>: a copy right after it, named with the next free number, not generated yet; undo <code>Duplicate CAM Operation</code> (<a href="commands.md#cam-duplicate-an-operation-mitcad3019">its section</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>cam_machine_put</code></td>
+					<td><code>machine</code>: <code>{id, machine: {name, controller, travel, spindle, max_feed, rapid_feed, zones, tool_changer, park}, tools: {tools}}</code></td>
+					<td><code>{&quot;machine&quot;: id}</code>; replaces the machine of its id; undo <code>Set CAM Machine</code>. Refused: a controller MitCad does not write for (&ldquo;The machine Router has a controller MitCad does not write for.&rdquo;), a dialect of the other kind of machine (&ldquo;The machine Router is a milling machine; Fanuc (turning) writes for lathes.&rdquo;, &ldquo;The lathe Lathe needs a lathe controller; grbl writes for milling machines.&rdquo;, mitcad#2119), two tools of one number. A design file&rsquo;s machine whose controller MitCad does not write for (a design made in another build) is read and kept as it is: the design opens with its setups and toolpaths, and <code>cam_post</code> refuses in words (mitcad#2531)</td>
+			</tr>
+			<tr>
+					<td><code>cam_machine_delete</code></td>
+					<td><code>machine</code></td>
+					<td><code>{}</code>; refused while a setup uses it; undo <code>Delete CAM Machine</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_tool_put</code></td>
+					<td><code>machine</code>, <code>tool</code>: <code>{number (1-999), name, shape: {&quot;kind&quot;: &quot;flat&quot; | &quot;ball&quot; | &quot;bull&quot; (corner_radius) | &quot;drill&quot; (point_angle) | &quot;chamfer&quot; (angle, tip_diameter) | &quot;engraver&quot; (angle, tip_diameter) | &quot;spot_drill&quot; (point_angle) | &quot;countersink&quot; (angle, tip_diameter) | &quot;tapered&quot; (taper_angle, tip, tip_diameter) | &quot;face_mill&quot; (corner_radius) | &quot;slot_mill&quot; (corner_radius) | &quot;dovetail_mill&quot; (angle) | &quot;lollipop&quot; | &quot;tap&quot; (pitch, left_hand, forming, tap_drill) | &quot;thread_mill&quot; (angle, pitch) | &quot;reamer&quot; | &quot;counterbore&quot; (pilot_diameter, pilot_length) | &quot;boring_head&quot; (min_diameter, max_diameter) | &quot;probe&quot; (see docs/cam.md &quot;More milling kinds&quot;) | &quot;router&quot; (profile, radius, angle, quirk, bearing, points: see &quot;Router Edge and router bits&quot;)}, diameter, shank_diameter, flute_length (three diameters), length (stick-out: the flutes and 5 mm), flutes, holder, cutting: {spindle_rpm, feed, plunge_feed}, neck: {diameter, length}, tool_material (&quot;hss&quot; | &quot;cobalt&quot; | &quot;carbide&quot; | &quot;insert&quot;), catalog: {vendor, part_number, notes}}</code>, lengths as values with units</td>
+					<td><code>{&quot;tool&quot;}</code> as kept, in mm and degrees; replaces the tool of its number; undo <code>Set CAM Tool</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_tool_delete</code></td>
+					<td><code>machine</code>, <code>number</code></td>
+					<td><code>{}</code>; undo <code>Delete CAM Tool</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_generate</code></td>
+					<td><code>setup</code> (every setup when left out)</td>
+					<td><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, error}], findings, spatial_checks_skipped, error}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed</td>
+			</tr>
+			<tr>
+					<td><code>cam_generate</code></td>
+					<td><code>setup</code> (every setup when left out)</td>
+					<td><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, error}], findings (the machine check's; then per operation whose rapids cut the uncut stock when it runs on its own, LK0: </code>{kind: alone, message, operation (index in the program), move, at}<code>), error (the setup's own: its work frame, or no machine)}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed; an operation&rsquo;s failure stays in <code>cam_setups</code> until its inputs change (mitcad#2841)</td>
+			</tr>
+			<tr>
+					<td><code>cam_machine_from_library</code></td>
+					<td><code>library</code> (<code>user</code>, <code>project</code>), <code>id</code>, <code>project</code> (the project&rsquo;s folder), <code>as_id</code></td>
+					<td><code>{&quot;machine&quot;: id}</code>: the library&rsquo;s machine with its tools copied into the design, with its <code>origin</code>; undo <code>Set CAM Machine</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_machine_to_library</code></td>
+					<td><code>machine</code>, <code>library</code>, <code>project</code>, <code>as_id</code></td>
+					<td><code>{path, version}</code>: the design&rsquo;s machine written as the next version of its file; the copy names it as its <code>origin</code> (undo <code>Save CAM Machine</code>; the file stays)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-turning-on-a-lathe">CAM: turning on a lathe<span class="hx:absolute hx:-mt-20" id="cam-turning-on-a-lathe"></span>
+    <a href="#cam-turning-on-a-lathe" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_post</code>:</strong> the program in the lathe&rsquo;s dialect (Fanuc: <code>%</code>, the
+program number, X as a diameter, G99 feeds per revolution, G50/G96/G97,
+G71/G70 and the two-block G76 when <code>post.canned_cycles</code>, else G1, G2,
+G3 and G32), read back by the program check before it is given, with
+its <code>cycles</code> (<code>[[&quot;G71&quot;, line], ...]</code>). A program the check refuses is
+refused in words (&ldquo;The written program does not read back as meant:
+&hellip;&rdquo;).</li>
+</ul>
+<h2 data-hextra-search-id="cam-live-tools-on-a-lathes-c-axis">CAM: live tools on a lathe&rsquo;s C axis<span class="hx:absolute hx:-mt-20" id="cam-live-tools-on-a-lathes-c-axis"></span>
+    <a href="#cam-live-tools-on-a-lathes-c-axis" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_post</code>:</strong> before the first live operation the main spindle stops
+(M5), the C axis is switched on (<code>c_axis_on</code>), feeds go per minute
+(G98) and the live tool starts (<code>live_cw</code>); a drilling (cuts only
+along the tool) is written with the C axis indexed (<code>G0 X C</code> on the
+face, <code>G0 Z C</code> on the diameter, C in degrees) and clamped for each
+hole, or as <code>G83</code> (face) and <code>G87</code> (diameter) with <code>R</code> the retract&rsquo;s
+distance from the clearance and <code>Q</code> the peck in micrometres, ended by
+<code>G80</code>, when <code>post.canned_cycles</code>; any other path on the face in polar
+interpolation (<code>G17</code>, <code>G12.1</code> … <code>G13.1</code>, <code>G18</code>: X a diameter, C the
+length across, arcs with I and J), on the diameter in cylindrical
+interpolation (<code>G19</code>, <code>G7.1 C&lt;radius&gt;</code> … <code>G7.1 C0.</code>, <code>G18</code>: Z and C in
+degrees, arcs with R), their rapids as G1 at the machine&rsquo;s fastest
+feed (G0 is not taken there). Before the next turning operation and at
+the end: <code>live_stop</code>, <code>c_axis_off</code>, G99. The program check reads all
+of it back (<code>live_moves</code>: <code>{line, mode, motion, x, c, z, feed}</code>) and
+refuses a G0 or a tool change in interpolation, a cut at feeds per
+revolution while the main spindle stands (or per minute while it
+turns), a program that ends in interpolation.</li>
+</ul>
+<h2 data-hextra-search-id="cam-the-y-axis-the-b-head-and-the-sub-spindle">CAM: the Y axis, the B head and the sub-spindle<span class="hx:absolute hx:-mt-20" id="cam-the-y-axis-the-b-head-and-the-sub-spindle"></span>
+    <a href="#cam-the-y-axis-the-b-head-and-the-sub-spindle" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_post</code>:</strong> a plane: <code>G0 C</code> with <code>c_clamp</code>, then <code>G17</code> (B 0: X a
+diameter, Y, Z; arcs with I and J) or <code>G19</code> (B 90: Y, Z, X the depth
+as a diameter; arcs with J and K) with G0 to G3, <code>G18</code> after; a tilted
+plane: <code>b_unclamp</code>, <code>G68.2 X0. Y0. Z0. I90. J&lt;b&gt; K-90.</code>, <code>G53.1</code>,
+<code>b_clamp</code>, X, Y and Z in its frame, <code>G69</code>, <code>G18</code>; a tool in the head
+elsewhere first <code>G0 B</code> between the clamp codes. Drilling with
+<code>canned_cycles</code>: <code>G83 X Y Z R (Q) F</code> (<code>G87 Z Y X …</code> across). The
+hand-over: the turret at its change position, <code>G97 S&lt;rpm&gt; M3</code>,
+<code>sync_on</code>, <code>sub_chuck_open</code>, <code>G0 A&lt;grip + withdraw&gt;</code>, <code>G98</code>, <code>G1 A&lt;grip&gt; F</code>, <code>G99</code>, <code>sub_chuck_close</code>, the parting off, then
+(<code>main_chuck_open</code> without one) <code>G0 A&lt;grip + withdraw&gt;</code>, <code>sync_off</code>,
+<code>M5</code>, <code>sub_stop</code>, <code>G55</code>; the sub-spindle&rsquo;s operations start their
+spindle with <code>sub_cw</code> (<code>G96 S… M203</code>) and stop it with <code>sub_stop</code>. The
+program check reads them back (<code>live_moves</code> of <code>mode</code> <code>plane</code> with <code>y</code>,
+or <code>tilted</code>) and refuses a Y move while the main spindle turns, <code>G68.2</code>
+without its six words, <code>G53.1</code> without it, a tool change or the end in
+it, a cut from an unknown place, the sub-spindle&rsquo;s or the head&rsquo;s axis
+in a block with the tool&rsquo;s.</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Convert to Curve: one path of joined pieces (two or more joined lines, open or a closed loop of three or more, or a line and one arc, elliptical arc, open spline or conic joined to it, in any pick order) replaced by one smooth cubic spline that stays within the tolerance of every piece and joint. An open path keeps its two end points (what attaches to them keeps holding the spline); a closed loop becomes a closed spline, smooth at its join, that still bounds the profile. Constraints and driven dimensions among the pieces go with them. Refused in words, the sketch unchanged, for a fork, pieces that do not join, a fit that misses the tolerance, a projected, fixed, offset, patterned or block piece, another curve on a joint, a constraint tying the path to other geometry, a driving dimension on it, and a later feature that uses its curves, points or a profile it bounds. One undo step. Result: made (the spline), replaced (the pieces in path order), removed_points, dropped (constraint and dimension ids), closed, tolerance, deviation (mm, both ways), control_points. Its reference: model_reference {\"command\": \"sketch.convert_to_curve\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.convert_to_curve",
+      "curves": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch.convert_to_curve"
+    },
+    "curves": {
+      "description": "The pieces (c<n>), in any order",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "tolerance": {
+      "description": "How far the spline may be from the path, mm; default 5 % of the median piece length",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "curves"
+  ],
+  "title": "sketch.convert_to_curve",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

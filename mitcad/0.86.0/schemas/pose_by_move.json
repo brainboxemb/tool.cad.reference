@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Poses the occurrences a move_occurrence definition moves where it would put them, for this session, without adding the Move (Pose Component). Its preview is the Move's. Result: posed (uids), names. Its reference: model_reference {\"command\": \"pose_by_move\"}.",
+  "examples": [
+    {
+      "cmd": "pose_by_move",
+      "def": {
+        "occurrences": [
+          "O1"
+        ],
+        "transform": {
+          "type": "translate_xyz",
+          "x": 0,
+          "y": 40,
+          "z": 0
+        },
+        "type": "move_occurrence"
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "pose_by_move"
+    },
+    "component": {
+      "description": "The component the Move would be in (uid or name); the active one when left out",
+      "type": "string"
+    },
+    "def": {
+      "description": "A move_occurrence feature definition: occurrences and transform",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "def"
+  ],
+  "title": "pose_by_move",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

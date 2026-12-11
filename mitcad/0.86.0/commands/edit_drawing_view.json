@@ -1,0 +1,767 @@
+[
+  {
+    "brief": false,
+    "command": "edit_drawing_view",
+    "path": "Drawings in the design",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation); a view of a linked design's drawing is moved, scaled and hidden only (place, move, scale, hidden). Its reference: model_reference {\"command\": \"edit_drawing_view\"}.",
+      "examples": [
+        {
+          "cmd": "edit_drawing_view",
+          "drawing": "D1",
+          "scale": "1:1",
+          "style": {
+            "hidden_lines": true
+          },
+          "view": 2
+        },
+        {
+          "cmd": "edit_drawing_view",
+          "drawing": "D1",
+          "move": [
+            10,
+            0
+          ],
+          "view": 1
+        },
+        {
+          "cmd": "edit_drawing_view",
+          "drawing": "D1",
+          "frame": "assembly",
+          "view": 1
+        }
+      ],
+      "properties": {
+        "add_break": {
+          "additionalProperties": false,
+          "description": "A break: two sheet points whose coordinates along direction bound the band taken out",
+          "properties": {
+            "direction": {
+              "enum": [
+                "horizontal",
+                "vertical"
+              ],
+              "type": "string"
+            },
+            "from": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "gap": {
+              "description": "Paper left between the sides, mm (6)",
+              "type": "number"
+            },
+            "to": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "direction",
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        "add_local_section": {
+          "additionalProperties": false,
+          "description": "A local section of a base or projected view (an in-place cut): what lies inside the closed boundary and less than depth behind the front of what the view shows goes, the cut faces within the boundary hatched",
+          "properties": {
+            "boundary": {
+              "description": "The boundary's corners as sheet points (mm), the last not repeated, its sides not crossing; none with sketch_at",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "minItems": 3,
+              "type": "array"
+            },
+            "depth": {
+              "description": "Model mm from the front of what the view shows",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "depth_from": {
+              "additionalProperties": false,
+              "description": "The depth picked on another view of the sheet that comes from the same base view and looks square across this one: the cut goes through the picked edge across the view, edge point, hole center or axis, square to this view's direction, and follows model changes; depth is used when the pick is lost",
+              "properties": {
+                "at": {
+                  "description": "In place of pick: a sheet point on that view where the nearest pick is found",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "pick": {
+                  "description": "A pick of model topology seen in that view ({\"body\", \"occurrence\", \"edge\" or \"face\", \"point\": start|end|center}, as the drawing_pick query answers)",
+                  "type": "object"
+                },
+                "view": {
+                  "description": "The view the depth is picked on",
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "view"
+              ],
+              "type": "object"
+            },
+            "shape": {
+              "description": "How the boundary runs between its corners: straight (the default), a thin freehand line in gentle waves, a smooth spline through them; sketched with sketch_at or sketch",
+              "enum": [
+                "straight",
+                "freehand",
+                "spline",
+                "sketched"
+              ],
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The ids of the lines and arcs drawn in the view that the boundary runs along (a linked sketched boundary's sketch, as the drawing query lists it), in place of sketch_at: the closed loop of those",
+              "items": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "sketch_at": {
+              "description": "A sheet point on a line or arc drawn in the view: the boundary is the closed loop of the lines and arcs drawn there, linked to them (their later edits move it)",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "depth"
+          ],
+          "type": "object"
+        },
+        "aligned": {
+          "description": "Kept in line with its parent",
+          "type": "boolean"
+        },
+        "arrow_move": {
+          "additionalProperties": false,
+          "description": "A section's arrow moved along its end leg by `by` (sheet mm, away from the view positive), its letter following; the cut stays. End 0 the one at the line's start, 1 at its end; an arrow comes no nearer than the cut's end",
+          "properties": {
+            "by": {
+              "type": "number"
+            },
+            "end": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "end",
+            "by"
+          ],
+          "type": "object"
+        },
+        "arrow_reset": {
+          "description": "A section's arrow put back to its place: 0 the one at the line's start, 1 at its end",
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer"
+        },
+        "bend_notes": {
+          "description": "A Flat Pattern view's bend notes (direction, angle and inside radius beside each bend line) on or off",
+          "type": "boolean"
+        },
+        "bounded": {
+          "description": "A section limited to its line, or of the whole plane (one with its line on a parent)",
+          "type": "boolean"
+        },
+        "breaks": {
+          "description": "The breaks, all of them (an empty list removes them)",
+          "items": {
+            "additionalProperties": false,
+            "description": "A break: two sheet points whose coordinates along direction bound the band taken out",
+            "properties": {
+              "direction": {
+                "enum": [
+                  "horizontal",
+                  "vertical"
+                ],
+                "type": "string"
+              },
+              "from": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "gap": {
+                "description": "Paper left between the sides, mm (6)",
+                "type": "number"
+              },
+              "to": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [
+              "direction",
+              "from",
+              "to"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "camera": {
+          "additionalProperties": false,
+          "description": "A base view seen as the 3D view's camera sees it: toward the eye and up in the design's coordinates, turned into the view's frame (instead of direction)",
+          "properties": {
+            "toward_eye": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "up": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "toward_eye",
+            "up"
+          ],
+          "type": "object"
+        },
+        "center": {
+          "description": "A detail's circle: its centre: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "center_marks": {
+          "description": "Centre marks and centre lines worked out from the model",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "edit_drawing_view"
+        },
+        "cut": {
+          "description": "What path makes (the section's own kind when left out, else offset)",
+          "enum": [
+            "offset",
+            "angled"
+          ],
+          "type": "string"
+        },
+        "direction": {
+          "description": "A base view's direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\"toward_eye\": [x, y, z], \"x_axis\": [x, y, z]} or {\"toward_eye\", \"up\"} (a camera's); the front when left out",
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "edit_local_section": {
+          "additionalProperties": false,
+          "description": "A local section changed in place, by its index among the view's: its boundary drawn again (boundary with shape, sketch_at or sketch; its depth and pick kept), only its boundary's shape, its depth value, or its depth pick (null: back to the depth value)",
+          "properties": {
+            "boundary": {
+              "description": "The new boundary's corners as sheet points (mm)",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "minItems": 3,
+              "type": "array"
+            },
+            "depth": {
+              "description": "The new depth value, model mm from the front",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "depth_from": {
+              "description": "The depth picked on a view across it, or null to cut at the depth value again",
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "The depth picked on another view of the sheet that comes from the same base view and looks square across this one: the cut goes through the picked edge across the view, edge point, hole center or axis, square to this view's direction, and follows model changes; depth is used when the pick is lost",
+                  "properties": {
+                    "at": {
+                      "description": "In place of pick: a sheet point on that view where the nearest pick is found",
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "pick": {
+                      "description": "A pick of model topology seen in that view ({\"body\", \"occurrence\", \"edge\" or \"face\", \"point\": start|end|center}, as the drawing_pick query answers)",
+                      "type": "object"
+                    },
+                    "view": {
+                      "description": "The view the depth is picked on",
+                      "minimum": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "view"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "index": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "shape": {
+              "description": "How the boundary runs between its corners; alone it changes only that (not to or from sketched)",
+              "enum": [
+                "straight",
+                "freehand",
+                "spline",
+                "sketched"
+              ],
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The ids of the drawn lines and arcs the new boundary runs along",
+              "items": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "sketch_at": {
+              "description": "A sheet point on a line or arc drawn in the view: the new boundary the closed loop drawn there",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "index"
+          ],
+          "type": "object"
+        },
+        "explode": {
+          "description": "A base view's explode view by name; \"\" shows the design assembled",
+          "type": "string"
+        },
+        "flip": {
+          "default": false,
+          "description": "A section seen the other way",
+          "type": "boolean"
+        },
+        "frame": {
+          "description": "What a base view is oriented in: component (the shown occurrence's own origin and axes, so it keeps its orientation when the occurrence moves or turns; only for an occurrence subject) or assembly (the drawing's component's); the default is component for an occurrence subject and assembly otherwise. Its direction's axes are this frame's",
+          "enum": [
+            "component",
+            "assembly"
+          ],
+          "type": "string"
+        },
+        "hatch": {
+          "description": "A section's cut faces hatched",
+          "type": "boolean"
+        },
+        "hidden": {
+          "description": "Hidden on the sheet (kept with its annotations and links, not drawn, exported or printed), or shown again",
+          "type": "boolean"
+        },
+        "label": {
+          "description": "Its label; \"\" for the default",
+          "type": "string"
+        },
+        "label_move": {
+          "description": "Its label moved by this on the sheet (a drag): [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "label_offset": {
+          "description": "Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "letter": {
+          "description": "A section's or a detail's letter",
+          "type": "string"
+        },
+        "letter_move": {
+          "description": "A section's letter on its parent's cutting line moved on the sheet by `by` (mm): end 0 the one at the line's start, 1 at its end; the other letter stays",
+          "properties": {
+            "by": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "end": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "end",
+            "by"
+          ],
+          "type": "object"
+        },
+        "letter_reset": {
+          "description": "A section's letter put back behind its arrow: 0 the one at the line's start, 1 at its end",
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer"
+        },
+        "line": {
+          "description": "A section's cutting line drawn again on its parent: two sheet points [[x, y], [x, y]]; the section is then straight and keeps looking the way it looked",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "local_section_depth": {
+          "additionalProperties": false,
+          "description": "A local section's new depth (model mm), by its index among the view's; a depth pick it had is dropped",
+          "properties": {
+            "depth": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "index": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "index",
+            "depth"
+          ],
+          "type": "object"
+        },
+        "local_sections": {
+          "description": "A base or projected view's local sections, all of them (an empty list removes them)",
+          "items": {
+            "additionalProperties": false,
+            "description": "A local section of a base or projected view (an in-place cut): what lies inside the closed boundary and less than depth behind the front of what the view shows goes, the cut faces within the boundary hatched",
+            "properties": {
+              "boundary": {
+                "description": "The boundary's corners as sheet points (mm), the last not repeated, its sides not crossing; none with sketch_at",
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "minItems": 3,
+                "type": "array"
+              },
+              "depth": {
+                "description": "Model mm from the front of what the view shows",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "depth_from": {
+                "additionalProperties": false,
+                "description": "The depth picked on another view of the sheet that comes from the same base view and looks square across this one: the cut goes through the picked edge across the view, edge point, hole center or axis, square to this view's direction, and follows model changes; depth is used when the pick is lost",
+                "properties": {
+                  "at": {
+                    "description": "In place of pick: a sheet point on that view where the nearest pick is found",
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "pick": {
+                    "description": "A pick of model topology seen in that view ({\"body\", \"occurrence\", \"edge\" or \"face\", \"point\": start|end|center}, as the drawing_pick query answers)",
+                    "type": "object"
+                  },
+                  "view": {
+                    "description": "The view the depth is picked on",
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "view"
+                ],
+                "type": "object"
+              },
+              "shape": {
+                "description": "How the boundary runs between its corners: straight (the default), a thin freehand line in gentle waves, a smooth spline through them; sketched with sketch_at or sketch",
+                "enum": [
+                  "straight",
+                  "freehand",
+                  "spline",
+                  "sketched"
+                ],
+                "type": "string"
+              },
+              "sketch": {
+                "description": "The ids of the lines and arcs drawn in the view that the boundary runs along (a linked sketched boundary's sketch, as the drawing query lists it), in place of sketch_at: the closed loop of those",
+                "items": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "sketch_at": {
+                "description": "A sheet point on a line or arc drawn in the view: the boundary is the closed loop of the lines and arcs drawn there, linked to them (their later edits move it)",
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [
+              "depth"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "model_annotations": {
+          "description": "The model's annotations it sees square on",
+          "type": "boolean"
+        },
+        "move": {
+          "description": "Moved by this (a drag): [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "path": {
+          "description": "A section's cutting line of more than one leg on its parent, in place of line: its corners, sheet points [[x, y], [x, y], ...]; an offset section's are squared into legs along the line and jogs across it, an angled section's are three (start, bend, end)",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "minItems": 3,
+          "type": "array"
+        },
+        "place": {
+          "description": "Its anchor's new place: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "placement": {
+          "description": "A cross-section removed (a view of its own beside its parent) or revolved onto its line on the parent (one with its line on a parent; makes it a cross-section when section_type is left out)",
+          "enum": [
+            "removed",
+            "revolved"
+          ],
+          "type": "string"
+        },
+        "radius": {
+          "description": "A detail's circle: its radius on the sheet, mm",
+          "type": "number"
+        },
+        "remove_local_section": {
+          "description": "A local section taken out, by its index among the view's",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "retrieved_dimensions": {
+          "description": "The sketch dimensions it sees square on",
+          "type": "boolean"
+        },
+        "rotation": {
+          "description": "How far it is turned on the sheet, degrees counter-clockwise",
+          "type": "number"
+        },
+        "scale": {
+          "description": "\"1:2\", \"2:1\" or a positive number; \"parent\" for its parent's; \"fit\" for one that fits the sheet (a base view's)",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "section_type": {
+          "description": "A section view or a cross-section (only what lies in the plane); a section view is removed",
+          "enum": [
+            "view",
+            "cross_section"
+          ],
+          "type": "string"
+        },
+        "side": {
+          "description": "A projected view's side of its parent",
+          "enum": [
+            "right",
+            "left",
+            "above",
+            "below",
+            "above_right",
+            "above_left",
+            "below_right",
+            "below_left"
+          ],
+          "type": "string"
+        },
+        "style": {
+          "additionalProperties": false,
+          "description": "How the view is drawn",
+          "properties": {
+            "hidden_lines": {
+              "default": false,
+              "type": "boolean"
+            },
+            "polygonal": {
+              "default": false,
+              "description": "Projected from a triangulation (quicker on large bodies)",
+              "type": "boolean"
+            },
+            "shaded": {
+              "default": false,
+              "type": "boolean"
+            },
+            "tangent_edges": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "subject": {
+          "description": "What a base view shows: {\"type\": \"design\"} (the bodies shown now), {\"type\": \"occurrence\", \"occurrence\": \"O1/O4\"} or {\"type\": \"bodies\", \"bodies\": [{\"body\": \"F2.b0\", \"occurrence\": \"O1\"}]} or a sheet-metal body's Flat Pattern {\"type\": \"flat_pattern\", \"body\": \"F3.b0\", \"occurrence\": \"O1\", \"bend_notes\": false} (its developed blank seen square on with its bend lines; occurrence and bend_notes optional)",
+          "properties": {
+            "type": {
+              "enum": [
+                "design",
+                "occurrence",
+                "bodies",
+                "flat_pattern"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "view": {
+          "description": "The view by its id in the drawing (the drawing query lists them)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "warn_out_of_date": {
+          "description": "Warn When View Is Out of Date, of a base view placed with the whole component (others are refused): false keeps it off the sheet's marks and warnings; the drawing query still reports it",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "view"
+      ],
+      "title": "edit_drawing_view",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Drawings in the design",
+    "sections": [],
+    "text": "Drawings in the design\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_drawing_view` | `drawing`, `view`, and what changes (below) | undo step `Move view 3 of Drawing1` (a move alone) or `Edit view 3 of Drawing1` |\n\n## Exploded views\n\n**Drawings.** A base view of a drawing (`add_drawing_view`,\n`edit_drawing_view`: `explode`, a view's name; `\"\"` assembled again)\nshows its subject at the explode's places, every step done: each body\nmoved by its occurrence's offset, and the trail lines as thin phantom\nlines (ISO 128 type 05, narrow) cut by a detail's circle and breaks as\nthe edges are. Its projected, section and detail views show their base\nview's explode (giving one of them `explode` is refused). The explode\nview must be of the drawing's component. Balloons and the parts list work\non it as on an assembled view. The `drawing` query gives each view's\n`explode` (its base view's). An explode view that is gone draws the view\nassembled, with a warning.\n\n## Flat Pattern views\n\nA base view of a drawing can show a sheet-metal body's Flat Pattern, so\nthat the flat blank is dimensioned on a drawing sheet: `add_drawing_view`\n(and `edit_drawing_view`) with `\"subject\": {\"type\": \"flat_pattern\",\n\"body\": \"F3.b0\"}`, with the body's `occurrence` (a path from the drawing's\ncomponent, as a chosen body's; left out: wherever the design places it)\nand `\"bend_notes\": false` to leave its bend notes out (on when left out,\nnot written then). The blank is the body's Flat Pattern with its own\nsettings (fixed panel, x axis, Seen From side; a new item's when the body\nhas none), as the cut sheet's Flat Pattern parts and the DXF take it\n(`Document::developed_flat_pattern`).\n\n- **Its direction is the pattern's.** The view looks square onto the\n  developed solid along the pattern's frame where the body is placed:\n  the view's x is the frame's x and its y the frame's y (the direction to\n  the eye their cross product), so that it is the flat picture the cut\n  sheet and the DXF draw, mirrored when the pattern is seen from the back.\n  Whatever `direction` `add_drawing_view` is given is replaced by it (it\n  is written as a given `{\"toward_eye\", \"x_axis\"}`); whenever the sheet is\n  drawn it follows the pattern (a moved body, another fixed panel or\n  side), and the `drawing` query's `direction` is the one it is drawn\n  with. `edit_drawing_view` with a `direction` for it is refused (`a Flat\n  Pattern view looks square onto its blank: its orientation follows the\n  Flat Pattern`); its `scale`, `rotation`, `label`, breaks, style and line\n  styles work as on any base view.\n\n- **Its bend lines** are drawn on the blank as thin lines: an up bend\n  (its inside on the side the pattern is seen from) long dash dotted\n  (`chain`), a down bend long dash double dotted (`phantom`), each piece\n  of a bend's centre line (a bend cut across has one each side); a kerf\n  bend, whose slits stand for its line, has none (as the cut sheet draws\n  it). Each carries its note beside its middle, along it and read from\n  the left or from below: the direction, the angle without its sign and\n  the inside radius in the sheet's unit, the bend table's values (`UP 90°\n  R3`, mitcad#2241). `edit_drawing_view` with `\"bend_notes\": false` (or\n  `true`) turns the notes off (or on); on a view that is no Flat Pattern\n  view it is refused (`only a Flat Pattern view has bend notes`).\n\n## A section limited to its line\n\n`add_drawing_view` of a `section` takes `bounded` (false): limited to its\nline. Then only what lies on the normal's side **and** within the line's\nstretch goes (the prism of that stretch of the plane along the normal, as\ndeep as the part), and only that stretch of the plane is cut and hatched;\nthe rest of the part stays whole and is drawn as seen. A flange cut along\na radius from beyond its rim to near its middle shows the upper profile\nhatched and the lower half seen from outside, its holes hidden. The mark\non the parent runs along the line as drawn. `edit_drawing_view` takes\n`bounded` (true or false) for a section that has its line on a parent\n(`view 3 has no line on a parent view to limit its section to`\notherwise); any other view refuses it (`view 1 has no section line`).\nThe `drawing` query gives a section's `bounded`.\n\n## Hidden views and annotations, and the sheets' contents\n\n**Hidden, kept.** `edit_drawing_view` with `\"hidden\": true` hides a view\non its sheet, `false` shows it again; `edit_drawing_annotation` with\n`hidden` does the same for an annotation on a view (dimensions, centre\nmarks, notes, symbols, tables, balloons). Alone, the undo step is `Hide\nview 3 of Drawing1`, `Show view 3 of Drawing1`, `Hide dimension 4 of\nDrawing1`, `Show note 5 of Drawing1`; with other fields it is the edit's\n(`Edit view 3 of Drawing1`). Hiding or showing projects nothing and\nrecomputes nothing, and an annotation is hidden without its view being\nworked out (so one whose view cannot be drawn hides too). A text note on\nthe sheet and a line, an arc or a text drawn on the sheet or in a view\nare not hidden (`a text note has a text, a place and a height only`,\n`only an annotation on a view is hidden or shown again`). Nothing is\nremoved: the view keeps its place, scale, style, subject, breaks, label,\nannotations and the views from it; the annotation its picks and places.\nThe design file writes `\"hidden\": true` on them (left out when shown);\na MitCad from before reads no such field and refuses the file.\n\n## Section hatching per body\n\n**What a sheet draws by itself.** Each cut face of a section (and of its\ndetails and broken views, also a section limited to its line) knows its\nbody. Every body cut in a hatched view of the sheet gets one pattern for\nall the sheet's views: in the order the sheet shows the bodies, the first\nof 45° at 2.5 mm, 135° at 2.5 mm, 45° at 4 mm, 135° at 4 mm, 45° at\n1.5 mm, 135° at 1.5 mm (paper mm between the lines) that no body whose\ncut faces come within 0.5 mm of its own on the sheet has. A body that\ntouches none keeps the plain 45° at 2.5 mm, so a drawing without touching\nbodies is hatched as before. A view's **Hatching** switch (`hatch` of\n`edit_drawing_view`) still turns all of its hatching off; a view without\nhatching does not count for which bodies touch. `export_drawing` without\na stored drawing hatches its section the same way.\n\n## Drawing center line ends, section letters and Drawing settings\n\n**A section's letters.** A section view's two letters on its parent's\ncutting line move each on its own: `edit_drawing_view`'s `letter_move:\n{\"end\": 0|1, \"by\": [dx, dy]}` (0 the letter at the line's start, 1 at its\nend; sheet mm; drags add up) and `letter_reset: 0|1` (Reset Label\nPosition). Each is stored in the section view as `letter_offsets: [[x, y],\n[x, y]]`, its offset from where it stands behind its own arrow (left out\nwhile both are zero), so it follows the line when the parent moves or its\nscale changes; Look the Other Way (`flip`) swaps the two, so each stays\nwith its own arrow, which is then at the line's other end. The line, the\narrows and the other letter stay; the view's own caption (`label_offset`)\nis separate. The undo steps are `Move a letter of view <id> of <drawing>`\nand `Reset a letter of view <id> of <drawing>`. Anything but a section\nview is refused (\"only a section view has letters on a cutting line\").\nThe `drawing` query lists each section view's `letter_offsets` and, on\nthe sheet drawn, its `letter_boxes` (each letter's box on the sheet, the\nline's start's first) for a drag. Print and every export draw the same\ncomposed sheet (`compose::section_letters`).\n\nCode: `core/model/src/drawing/annotate_def.rs` (`CenterReach`,\n`ViewAnnotation::reach`, `pattern`, `with_drawing_defaults`),\n`core/model/src/drawing/def.rs` (`DrawingDefaults`,\n`DrawingView::letter_offsets`), `core/model-drawing/src/annotate.rs`\n(`center_mark_reaching`, `centerline_reaching`, `slot_arc_ends`,\n`centerline_ends_reaching`), `core/model-drawing/src/compose.rs`\n(`section_letters`, `SectionMark::letter_offsets`),\n`core/model-api/src/drawing_annotations.rs` (`ReachEdit`,\n`resolve_drawn`), `core/model-api/src/drawings.rs` (`edit_drawing`,\n`edit_drawing_view`), `core/model-api/src/drawing_spacing.rs`. Tests:\n`core/model-drawing/src/center_reach_tests.rs`,\n`core/model-tests/drawing/src/center_reach_tests.rs` (mock kernel: one\nend alone and linked, a cross's arms, refusals, pattern and color, undo,\nredo, save and reopen, the SVG, a dimension and a click on the edited\nlines, the drawing's settings),\n`core/model-tests/drawing-views/src/section_letter_tests.rs` (each letter\nalone, reset, the parent moved, flipped, saved and reopened, the letters'\ngap, a half section's mark, new sections along their line). The panel:\n[app/COMMANDS.md](../../../app/COMMANDS.md#drawing-center-line-ends-section-letters-and-drawing-settings-mitcad3466).\n\n## Local sections of drawing views\n\n`edit_drawing_view` takes:\n\n- `add_local_section: {\"boundary\": [[x, y], …], \"depth\": d}`: the\n  boundary's corners as sheet points (at least three, the last not\n  repeated, its sides not crossing, enclosing an area), `depth` model mm\n  above 0. Kept in the view's own coordinates, so it moves, scales and\n  turns with the view (a turn on the sheet turns it), and follows the\n  model.\n\n- `local_sections: [ … ]`: all of them, in the same form (an empty list\n  removes them).\n\n- `local_section_depth: {\"index\": k, \"depth\": d}`: the `k`-th one's depth.\n\n- `remove_local_section: k`: the `k`-th one taken out.\n\n## Out-of-date views\n\n- `edit_drawing_view` with `subject` `design` (Update from Model)\n  records the component again as the 3D view shows it, without what was\n  taken out on purpose: that stays out, and its warning setting stays.\n  When that leaves nothing, it is refused: \"view 1 leaves out everything\n  the 3D view shows: check what it is to show in its Shows\".\n\n- `edit_drawing_view` with a list of bodies (its Shows): a whole\n  component's view takes the placements cleared as taken out on purpose\n  (an occurrence none of whose placements is left in the view, one of\n  them cleared and the rest hidden, as the occurrence) and those checked\n  as back in (one checked in an occurrence taken out whole brings back\n  that one only). A view without a scope takes one now, its bodies\n  reviewed: what is not in it is out on purpose (known, when the 3D view\n  hides it), so nothing omitted is guessed. A view of chosen bodies stays\n  one.\n\n- `edit_drawing_view`'s `warn_out_of_date` (Warn When View Is Out of\n  Date, a whole component's view only; others are refused): `false` keeps\n  the view off the sheet's marks, its panel's warning and its tab's\n  summary; the query still reports it.\n\n### Drawing views oriented in their component, and linked drawing views > Orient In: a base view's frame\n\n`add_drawing_view` and `edit_drawing_view` take `frame`:\n`\"component\"` or `\"assembly\"`, a base view's only (another view's is its\nbase view's; \"only a base view is oriented in a frame of its own\").\n\nLeft out on `add_drawing_view`: `component` for a single occurrence,\n`assembly` for the whole design or chosen bodies. `component` with\nanother subject is refused: \"a view is oriented in its component only\nwhen it shows one occurrence: choose the occurrence to show, or orient it\nin the assembly\". `edit_drawing_view` that changes `subject` away from a\nsingle occurrence sets the frame back to `assembly`. A view saved without\nthe field (every view of a drawing before this change) opens as\n`assembly`, as it was, and can be switched; the file keeps the field only\nwhen it is `component`. Switching the frame of a base view maps its\nsection views' planes and its detail views' circle centres with it, so\nthat they still cut and enlarge the same place of the model.\n\n```json\n{\"cmd\": \"add_drawing_view\", \"drawing\": \"D1\", \"type\": \"base\", \"subject\": {\"type\": \"occurrence\", \"occurrence\": \"O2\"}, \"direction\": \"right\"}\n{\"cmd\": \"edit_drawing_view\", \"drawing\": \"D1\", \"view\": 1, \"frame\": \"assembly\"}\n{\"cmd\": \"edit_drawing_view\", \"drawing\": \"D1\", \"view\": 1, \"camera\": {\"toward_eye\": [1, -1, 1], \"up\": [0, 0, 1]}}\n```\n\nCode: `core/model/src/drawing/def.rs` (`ViewFrame`, `DrawingSheet::frame`),\n`core/model-api/src/drawings.rs` (`frame_back`, `camera_direction`,\n`evaluate_views`, `box_fitting_scale`). Tests:\n`core/model-tests/drawing-views/src/model_follow_tests.rs`\n(`a_moved_occurrence_takes_the_drawings_views_dimensions_and_balloons_along`:\nthe turned, moved and re-placed occurrence),\n`core/model-tests/drawing-views/src/view_frame_tests.rs`.\n\n### Drawing views oriented in their component, and linked drawing views > Linked drawing views\n\n`edit_drawing_view` of a linked view takes `place`, `move`, `scale`\n(`\"parent\"`: its own drawing's) and `hidden`; any other field is\nrefused (\"view N is a view of a linked design's drawing: it is moved,\nscaled, hidden or deleted here, and edited in its own drawing\").\n`delete_drawing_view` deletes it alone. Neither touches the linked design.\n\n```json\n{\"query\": \"linked_drawing_views\"}\n{\"cmd\": \"add_linked_drawing_view\", \"drawing\": \"D1\", \"source\": \"brace.mitcad\", \"source_drawing\": \"D1\", \"source_view\": 2, \"at\": [150, 120], \"scale\": \"1:2\"}\n{\"cmd\": \"edit_drawing_view\", \"drawing\": \"D1\", \"view\": 4, \"move\": [20, 0]}\n```\n\nCode: `core/model/src/drawing/def.rs` (`LinkedView`),\n`core/model/src/document/drawing_book.rs` (`linked_design_file`,\n`SourceView`), `core/model-drawing/src/lib.rs` (`LinkedDrawn`, the\ncache), `core/model-api/src/drawing_linked.rs`. Tests:\n`core/model-tests/drawing/src/linked_view_tests.rs`.\n\n## A local section's depth picked on a view across it\n\n`edit_drawing_view` also takes `edit_local_section: {\"index\": k, …}`: the\n`k`-th local section changed in place, what is left out kept:\n\n- `boundary` with `shape`, or `sketch_at`, or `sketch` (as\n  `add_local_section` takes them): its boundary drawn again; its depth\n  value and its depth's pick kept. `shape` alone: the same corners run\n  another way (not to or from `sketched`).\n\n- `depth`: its depth value.\n\n- `depth_from`: a new pick, as above; `null` gives the pick up (the\n  depth value cuts again).\n\n## Offset and angled sections, section lines drawn again, arrows moved\n\n- **`edit_drawing_view`** on a section:\n  - `line: [[x, y], [x, y]]` draws its line again straight (sheet points\n    on the parent), `path` (with `cut`, the section's own kind or\n    `offset` when left out) as one of more legs; an offset path is squared\n    along its line as it ran. The same view keeps its id, letter, label,\n    hatching, details and annotations (picks that are gone are broken as\n    always); it keeps looking the way it looked (its new normal on its old\n    normal's side), and its letters and arrows keep their offsets. Undo\n    label \"Edit the section line of view N of D\".\n  - `arrow_move: {\"end\": 0 | 1, \"by\": mm}` moves an arrow along its end\n    leg on the sheet (away from the view positive), its letter following;\n    not closer than the end of the cut (`-ARROW_REACH`). `arrow_reset: 0 |\n    1` puts it back. Kept in the view's `arrow_offsets` (sheet mm, the\n    line's start's first, left out when both are zero); nothing is\n    projected again. Undo labels \"Move an arrow of view N of D\", \"Reset an\n    arrow of view N of D\". Refused on other views (\"only a section view\n    has arrows on a cutting line\").\n  - `flip` on a section with a path keeps its corners, letters and arrows\n    at their own ends (a straight one swaps them, as before).\n\n## Cross-sections beside section views\n\n- `edit_drawing_view` takes the same two fields and changes the view in\n  place (one undo step): its letter, line, hatching and annotations stay.\n  `\"section_type\": \"view\"` makes a revolved section removed again;\n  `\"placement\": \"revolved\"` makes the section a cross-section. A removed\n  section made revolved goes onto its line; a revolved one made removed\n  goes beside its parent as a new section would; a revolved section whose\n  line is drawn again (`line`, mitcad#3954) is centred on it again.\n  Another kind of view refuses them (`view N has no section type`).\n\n## Cross-sections along offset and angled lines, revolved ones narrow\n\nA removed cross-section (mitcad#3892) may be cut along a line of more than\none leg (an offset or angled section, mitcad#3954): `add_drawing_view`\nwith `\"section_type\": \"cross_section\"` and a `path` makes one, and\n`edit_drawing_view` with `\"section_type\": \"cross_section\"` makes a section\nview along such a line one (one undo step). It draws each leg's cut faces\nwithin the leg's stretch of the line, hatched as a section view's, and\ntheir sides, nothing behind them: an offset section's legs each in its own\nplane parallel to the first, seen along the section's normal; an angled\nsection's second leg turned about the bend into the first leg's plane, as\nthe section view along the same line turns it. Where the line moves from\none leg to the next (an offset section's jogs, an angled section's bend)\nno line is drawn across the cut. A shape the section leaves whole\n(`uncut`, mitcad#3135) gives its outlines in the legs' planes, not\nhatched, and no line across its cut either where the line moves from one\nleg to the next (mitcad#4032).\n\n## Drawings in the design\n\n**Projected once, inside the command** (mitcad#1997). A view added or\nedited is projected at the scale it keeps inside its command:\n`add_drawing_view`, `edit_drawing_view` (all but a move or a label's\nmove) and `edit_drawing_sheet` (when its projection method turns views)\nwork their sheet out before they keep it, so the `drawing` query after\nthem takes every view from the cache, and the work is the command's job\nin the application (its progress after 400 ms, its Cancel). A base view's\nscale that fits the sheet (`\"fit\"`, left out, or `\"parent\"` on a base\nview) comes from the boxes of its bodies seen along it, not from a\nprojection: the view is projected once, at that scale (only a kernel\nwithout bodies' boxes projects it first to measure it). In a job the\nkernel's projection is given up on a Cancel (OCCT's hidden-line removal\nlooks at no progress, `core/ffi/src/kernel/abandon.rs`) and the command\nis refused (`the computation was canceled`), the drawing as it was; the\nkernel's time limit (300 s, `MITCAD_KERNEL_TIME_LIMIT`) gives a\nprojection up too, and the view is then not drawn (its `error`). For\ntests the job's delay (`RecomputeMonitor::set_test_delay`; the\napplication's `MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000`)\nholds each projection that long, ending early on a cancel.\n\n**A drawing keeps what was put into it** (mitcad#1293, GitHub #144).\nVisibility in the 3D view decides nothing a view draws: a view placed\nwith the whole component (`design`, the default) records the bodies\nshown at that moment, each with its occurrence (none for the\ncomponent's own bodies), so that hiding or showing in the 3D view later\ndoes not change it and a component added later does not appear in it;\nmore comes in only by editing the view (`edit_drawing_view` with\n`subject`: the application's Shows list). `edit_drawing_view` with\n`\"subject\": {\"type\": \"design\"}` records what the 3D view shows then\n(the application's Update from Model; undo step `Update view 1 of\nDrawing1` when nothing else changes); with nothing of the component\nshown it is refused (`nothing of the design is shown in the 3D view: …`)\nand the view keeps its subject. Its projected, section and detail views\nfollow, as they show their parent's subject. A recorded body or\noccurrence that is deleted from the design leaves the view drawing the\nrest with a warning naming it (`warnings` of the view, `the occurrence\nO3 is gone`, `the body F9.b0 is gone`, and the sheet's `view 1: …`);\nonly a view with nothing of its subject left is not drawn (`error`).\nA design file written before mitcad#1293 has no `subject` on such views\n(the whole component, as the 3D view showed it): the first recompute\nafter it is read pins each of them to the bodies shown then, no undo\nstep and no change to save (a save writes the list), and the `recompute`\ncommand's answer has one `info` notice per drawing pinned (`Drawing1 now\nkeeps what its views showed when the design was opened (2 bodies):\nhiding, showing or adding components no longer changes them`;\n`Document::take_drawing_notes`). The title block's material and mass are\nthose of the bodies the drawing's views show (its component's shown\nbodies while it has no view). File › Export Drawing's layout records\nits bodies where the 3D view shows them (wherever the design places\nthem when nowhere).\n\n`edit_drawing_view` takes `place` (the anchor's new place) or `move`\n(`[dx, dy]`, a drag), `scale` (`\"parent\"`: the parent's again; a base view, which has no\nparent, takes the one that fits the sheet, as `\"fit\"` does), `style`,\n`label` (`\"\"`: the default), a base view's `direction` and `subject`, a\nprojected view's `side`, a section's `letter`, `hatch` and `flip`, a\ndetail's `center` and `radius` (on the sheet) and `letter`, `breaks` (all\nof them, `[]` none) or `add_break`, and `aligned`. A view that moves\ntakes the views that come from it along. A projected or section view is\nkept in line with its parent (`aligned`, true): one beside its parent\nkeeps its parent's y, one above or below its x (a section the axis its\nview shares with the parent's; a view of a detail lines up with the\ndetail's centre); `\"aligned\": false` lets it go. A break:\n`{\"direction\": \"horizontal\" | \"vertical\", \"from\": [x, y], \"to\": [x, y],\n\"gap\": 6}`, two sheet points whose coordinates along the view's x\n(horizontal) or y (vertical) bound the band taken out; the two sides\nclose up to `gap` millimetres of paper with a break line at each. A\nbreak is its own view's: the views in line with it keep their length.\n\n## Annotations on drawing views\n\n**Views.** `add_drawing_view` and `edit_drawing_view` take\n`center_marks` (on when a view is added: a centre mark on each circle\nthe view sees end on that turns half way round at least, a half hole's\ntoo, concentric ones once, and a centreline on each round face it sees\nfrom the side whose ends do, the spans of round faces on one line\njoined into one centreline where they overlap, touch or lie so close\nthat their run-ons would meet, each drawn as `chain` lines piece by\npiece, long dashes of one length no longer than the pen's and a dot\nbetween each two, starting and ending on a long dash, mitcad#3526; inside a detail's circle, outside breaks\nand behind a section's plane only; a view without hidden lines marks only\nthe circles and round faces it draws, not the holes the part hides, such\nas a cross hole seen from the side through a bar, mitcad#1286) and\n`retrieved_dimensions` (off: the\ndimensions of the sketches that shape the bodies the view shows (those\nof the features that made or name them, and of their components'\nfeatures that neither make nor name a body), seen square on, where the\nview shows them (behind a section's plane, in a detail's circle, beside\nbreaks), written by #702's engine; the root's drawings; not on pictorial\nviews). A component's sketch dimensions are drawn where its occurrences\nput them: once for each placement of its bodies the view shows, through\nthat occurrence's transform (mitcad#744; a sketch of the drawing's own\ncomponent that made a body of another component where it is), and the\nsquare-on test and the section, detail and break filters take them\nthere; the sheet's `sketch_dimensions` place them the same way. A sketch\ndimension a view retrieves is not drawn again by the sheet's\n`sketch_dimensions`. A view's deletion takes its annotations along.\n\n## Drawing defaults, sketches, patterns and turned views\n\n**A view turned on the sheet.** `edit_drawing_view` takes `rotation`:\nhow far the view is turned on the sheet, degrees counter-clockwise\n(normalised to -180 to 180), about the middle of its box, which stays\nwhere it is (refused for a detail, which turns with its parent: `a\ndetail turns with its parent`). Its x axis turns the other way about\nits direction to the eye (`DrawingSheet::axes`); a view from it takes\nits parent's axes as turned, so a projected view looks from its side of\nthe turned view, and a projected view turned on its own no longer keeps\nin line with its parent. An isometric view stays pictorial however it\nis turned. The `drawing` query gives each view's `rotation`; files its\n`rotation` (left out when 0). The view's group keeps its direction's id\n(`view-front`).\n\n## Cut sheets\n\nThe generic drawing commands work on a cut sheet's parts as on views:\n`edit_drawing_view` with `place`, `move` or `rotation` (any other field\nis refused), `delete_drawing_view`, `edit_drawing` (its name),\n`delete_drawing`; `add_drawing_view` is refused. `export_drawing` with\nthe cut sheet as `drawing` writes it as `export_cut_sheet` does, without\nlabels.\n\n## The model's items in drawing views\n\n**A view's `model_annotations`** (`add_drawing_view`, `edit_drawing_view`;\noff when left out; the `drawing` query's views and the file list it,\nleft out when off): the model's shown annotations whose plane the view\nsees square on, each laid out by the drawing's engine (the same as the\ndrawing's own annotations: its paper text height, its defaults, the\ndrawing's decimals where the annotation has none) with the model's value,\nformat, tolerance, letter, frame and words, worked out whenever the sheet\nis drawn, so they follow the model:\n\n- a length (`distance`, `offset`, `axis_distance`, `center_distance`) a\n  linear dimension between its measured ends, horizontal or vertical\n  where they lie level or plumb in the view, else aligned; a radius and a\n  diameter of their circle (end on, or from the side for a diameter on a\n  leader); an angle between its rays;\n\n- a note, a material or process note and a hole callout a note on a\n  leader to the arrow's point with the model's lines; a datum label a\n  datum label of its letter; a feature control frame a frame (one that\n  stands under a dimension on a leader to that dimension's first point);\n\n- a hole callout (and a frame under it) where the view sees its hole end\n  on, whatever its own plane.\n\n## Curved outlines and extreme points on drawing views; labels moved\n\n**A view's label moved.** A section's label (`SECTION A-A`), a detail's\n(`DETAIL B (2:1)`) and any view's own `label` is drawn under the middle of\nthe view's box, moved by the view's `label_offset` (sheet mm), which\n`edit_drawing_view` sets: `label_move` (a drag: added to it) or\n`label_offset` (where it goes; `[0, 0]` puts it back under the view; undo\nstep `Move the label of view 2 of Drawing1` when nothing else changes).\nThe offset is from the label's own place, so it moves with the view. The\n`drawing` query lists each view's `label_offset` (null when it was not\nmoved) and, on the sheet asked for, its `label_box` (on the sheet, where\nthe application starts a drag). Files: a view's `label_offset`, left out\nwhen none.\n",
+    "truncated": false
+  }
+]

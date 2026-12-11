@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets a body's appearance (an appearance outside its material's list joins it). Its reference: model_reference {\"command\": \"set_body_appearance\"}.",
+  "examples": [
+    {
+      "appearance": "paint_black",
+      "cmd": "set_body_appearance",
+      "uid": "F2.b0"
+    }
+  ],
+  "properties": {
+    "appearance": {
+      "description": "An appearance of the library or the document by id; null or left out: the default look",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cmd": {
+      "const": "set_body_appearance"
+    },
+    "expression": {
+      "description": "Instead of appearance: an expression whose text names it, which it then follows (model_reference {\"section\": \"Bindings: values from expressions\"}); \"\" removes it",
+      "type": "string"
+    },
+    "uid": {
+      "description": "The body",
+      "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "uid"
+  ],
+  "title": "set_body_appearance",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

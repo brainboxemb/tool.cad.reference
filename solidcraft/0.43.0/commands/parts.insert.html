@@ -155,7 +155,7 @@ Referenced types
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.
 Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 Field Type Required here Description Constraints family string Yes The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw, countersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss. size string Yes The size, as `parts.library` lists it: `M6`, `608` for a bearing, `1/2-13 UNC` for an inch screw or nut, `1/2` for an inch washer. at Point3 | array of (Point3 ) | null No direction Point3 | null No With `point`: the direction the part’s &#43;Z turns to (default &#43;Z), a non-zero `[x, y, z]`. flip boolean | null No Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its &#43;Z against `direction` (default false). default: null length number | null No For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters). default: null; maximum: 2000; exclusiveMinimum: 0 name string | null No The component’s name (default: the part’s, such as `Socket Head Cap Screw M6x20`). default: null point Point3 | null No Without `at`: where the part’s origin goes, with no joint. Structure: at anyOf 1 — Point3 | array of (Point3 ): A point on a hole’s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole’s face with a rigid joint. anyOf 1 — Point3 anyOf 2 — array of (Point3 ): maxItems: 1000 Array item — Point3 Item 1 — array&lt;not specified&gt; &amp; Point3 allOf 1 — array&lt;not specified&gt; allOf 2 — Point3 anyOf 2 — null Structure: direction anyOf 1 — Point3 anyOf 2 — null Structure: point anyOf 1 — Point3 anyOf 2 — null Referenced types Input JSON Schema type Point3 array of (number) | object">
-	<meta itemprop="wordCount" content="1854">
+	<meta itemprop="wordCount" content="1859">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="parts.insert">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.
@@ -287,6 +287,8 @@ Field Type Required here Description Constraints family string Yes The family, a
       <a class="reference-category" href="/tool.cad.reference/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.61.0/">0.61.0</a>
       
         <a href="/tool.cad.reference/solidcraft/0.57.0/">0.57.0</a>
       
@@ -1051,6 +1053,12 @@ Field Type Required here Description Constraints family string Yes The family, a
 			</tr>
 	</thead>
 	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.61.0/commands/parts.insert.html">0.61.0</a>
+</td>
+					<td>metadata changed</td>
+					<td>input: modified</td>
+			</tr>
 			<tr>
 					<td><a href="/tool.cad.reference/solidcraft/0.57.0/commands/parts.insert.html">0.57.0</a>
 </td>

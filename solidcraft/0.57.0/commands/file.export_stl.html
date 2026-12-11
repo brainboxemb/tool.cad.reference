@@ -126,7 +126,7 @@ Referenced types
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export bodies as a binary STL file (`file.export_stl`), whatever the path’s extension.
 Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
 Field Type Required here Description Constraints path string Yes The file to write. ascii boolean | null No True writes ASCII STL instead of binary. Default: false. default: null bodies StringList | null No The bodies to export, by name. Default: every body. chord number | null No Instead of `quality`: one chord tolerance for every body, in mm, from 0.001 to 1000 (the farthest a facet may stand off a curved face; coarser gives fewer triangles). Refused with `quality`. Default: none, `quality` decides. default: null; minimum: 0.001; maximum: 1000.0 lay_on_print_faces boolean | null No True writes each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together. Default: false, every body as it lies in the design. default: null quality MeshQualityParam | null No How closely the mesh follows curved faces. Default: standard. solids SolidsParam | null No `body` (the default) writes one solid for the file; `face` writes one `solid &lt;name&gt;` block for each B-rep face, named by the face’s persistent name, for CFD meshers (docs/formats/stl-face-solids.md). `face` needs `ascii: true`. Structure: bodies anyOf 1 — StringList anyOf 2 — null Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Structure: solids anyOf 1 — SolidsParam anyOf 2 — null Referenced types Input JSON Schema type MeshQualityParam &#34;standard&#34; | &#34;fine&#34; | &#34;finest&#34;">
-	<meta itemprop="wordCount" content="2082">
+	<meta itemprop="wordCount" content="2088">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="file.export_stl">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export bodies as a binary STL file (`file.export_stl`), whatever the path’s extension.
@@ -258,6 +258,8 @@ Field Type Required here Description Constraints path string Yes The file to wri
       <a class="reference-category" href="/tool.cad.reference/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/solidcraft/0.61.0/">0.61.0</a>
       
         <a href="/tool.cad.reference/solidcraft/0.57.0/" aria-current="true">0.57.0</a>
       
@@ -1210,6 +1212,12 @@ Field Type Required here Description Constraints path string Yes The file to wri
 			</tr>
 	</thead>
 	<tbody>
+			<tr>
+					<td><a href="/tool.cad.reference/solidcraft/0.61.0/commands/file.export_stl.html">0.61.0</a>
+</td>
+					<td>unchanged</td>
+					<td>input: modified, output: modified</td>
+			</tr>
 			<tr>
 					<td>0.57.0 (current)</td>
 					<td>metadata changed</td>

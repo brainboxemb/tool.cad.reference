@@ -1,0 +1,162 @@
+# 0.57.0 → 0.61.0
+
+Registry comparison; not a runtime compatibility guarantee.
+
+## Added (54)
+
+- `annotation.begin`
+- `annotation.cancel`
+- `annotation.check`
+- `annotation.choices`
+- `annotation.datum.add`
+- `annotation.datum.delete`
+- `annotation.datum.edit`
+- `annotation.datum.inspect`
+- `annotation.finish`
+- `annotation.frame.add`
+- `annotation.frame.delete`
+- `annotation.frame.edit`
+- `annotation.frame.inspect`
+- `annotation.list`
+- `annotation.plane.add`
+- `annotation.plane.delete`
+- `annotation.plane.edit`
+- `annotation.plane.list`
+- `annotation.standard`
+- `assemble.begin`
+- `assemble.cancel`
+- `assemble.finish`
+- `bend_note.delete`
+- `bend_note.list`
+- `bend_note.place`
+- `body.triangle_edges`
+- `component.mirror`
+- `drawing.template.import`
+- `file.apps`
+- `file.send_to_app`
+- `form.prototype.make_symmetric`
+- `inspect.face_kernel_info`
+- `inspect.surface_types`
+- `markup.add`
+- `markup.delete`
+- `markup.edit`
+- `markup.image`
+- `markup.list`
+- `markup.reject`
+- `markup.reopen`
+- `markup.reply`
+- `markup.resolve`
+- `route.accept`
+- `route.body`
+- `sheet.bend_notes.add`
+- `sketch.dimension_tolerance`
+- `solid.wedge`
+- `view.review`
+- `weld.execution_class`
+- `weld.export`
+- `weld.import_points`
+- `weld.size_up_to`
+- `weld.status`
+- `weld.symbol.place`
+
+## Removed (0)
+
+None.
+
+## Changed (93)
+
+- `appearance.assign`: params
+- `appearance.list`: params
+- `assembly.mass_properties`: params
+- `browser.visibility`: params
+- `component.insert_design`: params
+- `component.properties`: params
+- `config.configure`: params
+- `config.row`: params
+- `construct.plane.along_path`: params
+- `construct.plane.at_angle`: params
+- `construct.plane.offset`: params
+- `construct.point.along_path`: params
+- `doc.open`: params
+- `document.close`: params
+- `drawing.auto_center_mark.exclude`: params
+- `drawing.auto_center_mark.set`: params
+- `drawing.balloon.edit`: params
+- `drawing.check`: params
+- `drawing.dimension.add`: params
+- `drawing.dimension.edit`: params
+- `drawing.dimension.from_model`: params
+- `drawing.export`: params
+- `drawing.revision.delete`: params
+- `drawing.scene`: params
+- `drawing.sheet.set`: params
+- `drawing.template.apply`: params
+- `drawing.view.break`: disabled_reason, params, planned
+- `drawing.view.edit`: params
+- `drawing.view.inspect`: params
+- `drawing.view.snapshot`: params
+- `drawing.view.standard`: params
+- `edit.restore_checkpoint`: params
+- `file.export`: params
+- `file.export_sdf`: params
+- `file.import_cache_clear`: params
+- `file.send_to_slicer`: params
+- `form.prototype.commit`: params
+- `form.prototype.finish_options`: params
+- `frame.end_plate`: params
+- `frame.member`: params
+- `inspect.section`: params
+- `motion.play`: params
+- `note.add`: params
+- `note.list`: params
+- `occurrence.drag`: params
+- `parts.fastener`: params
+- `parts.insert`: params
+- `render.library.preview`: label
+- `route.check`: params
+- `route.create`: params
+- `route.edit`: params
+- `route.list`: params
+- `scan.align`: params
+- `sheet.flange`: params
+- `sketch.blend_curve`: params
+- `sketch.break`: params
+- `sketch.circle.two_point`: params
+- `sketch.dimension`: params
+- `sketch.export_dxf`: params
+- `sketch.fillet`: params
+- `sketch.offset`: params
+- `sketch.polygon.circumscribed`: params
+- `sketch.polygon.inscribed`: params
+- `sketch.project_to_surface`: params
+- `sketch.slot.center_point`: params
+- `sketch.slot.center_to_center`: params
+- `sketch.slot.overall`: params
+- `solid.boundary_fill`: params
+- `solid.box`: params
+- `solid.coil`: params
+- `solid.cone`: params
+- `solid.cylinder`: params
+- `solid.extrude`: params
+- `solid.hole`: params
+- `solid.loft`: params
+- `solid.mirror`: params
+- `solid.pipe`: params
+- `solid.revolve`: params
+- `solid.rib`: params
+- `solid.sphere`: params
+- `solid.split_body`: params
+- `solid.sweep`: params
+- `solid.thread`: params
+- `solid.torus`: params
+- `solid.web`: params
+- `surface.extrude`: params
+- `surface.loft`: params
+- `surface.revolve`: params
+- `surface.stitch`: params
+- `surface.sweep`: params
+- `surface.thicken`: params
+- `view.pick`: params
+- `weld.create`: params
+
+Unchanged: 997. See JSON for exact before/after values.

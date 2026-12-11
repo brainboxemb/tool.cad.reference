@@ -1,0 +1,60 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.set_construction",
+    "path": "Sketch commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes curves construction curves or ordinary ones. Its reference: model_reference {\"command\": \"sketch.set_construction\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.set_construction",
+          "curves": [
+            "c3"
+          ],
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.set_construction"
+        },
+        "construction": {
+          "default": true,
+          "description": "Construction",
+          "type": "boolean"
+        },
+        "curves": {
+          "description": "The curves (c<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "curves"
+      ],
+      "title": "sketch.set_construction",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch commands",
+    "sections": [],
+    "text": "Sketch commands\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.set_construction` | `curves`, `construction` (default true) | |\n\n## Offset's Maintain Source Construction Mode\n\n- Made again (`sketch.edit_offset`, a source change that makes a result\n  vanish or come back, mitcad#1234): a result there before and after (the\n  same id) and a corner arc between the same results keep their flag, also\n  one `sketch.set_construction` changed; a result that comes back or is\n  new takes its sources' flag then. A source's flag changed later does not\n  change its results.\n\n## Offset's Constrain to Source and Geometry Type\n\n- The flag stays through a linked offset made again\n  (`build_again` in `core/sketch/src/offset.rs`: a source change of an\n  exact chain, `sketch.edit_offset`'s distance, `corners`, `flip` and\n  `direction`): a curve made again with its id keeps the flag it had, a\n  new one (a corner arc) gets it when every curve of the offset had it\n  (and otherwise what `keep_construction` gives it, when on).\n  The other side that `sketch.edit_offset` adds to an offset to one side\n  (mitcad#3374) is construction geometry when every curve of the first is,\n  and then leaves the outline's profiles as they were. This also keeps\n  the flag of results set with `sketch.set_construction` after the offset\n  was made. The record itself has no field of its own for it: the\n  entities' flags are saved as before.\n",
+    "truncated": false
+  }
+]

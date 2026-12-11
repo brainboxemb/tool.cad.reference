@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Symmetry Check",
+    "permitted": true,
+    "purpose": "Checks whether solid bodies are symmetric about a plane given by one plane, two parallel planar faces or two points: each face is symmetric, asymmetric or unique within a tolerance, with the class areas and shares per body and in total. Nothing changes.",
+    "query": "symmetry_check",
+    "section": "Symmetry Check",
+    "sections": [],
+    "text": "Symmetry Check\n\n| Query | Fields | Result |\n|---|---|---|\n| `symmetry_check` | `bodies` (every solid body at the marker when empty or left out), `mode`, `references`, `occurrences`, `tolerance` as above, `deviation` (mm; the 3MF export's 0.03 when left out), `triangles` (true; false: the faces and areas only) | `plane` {`origin`, `normal`}, `tolerance`, `bodies`: [{`body`, `name`, `faces`: [{`face` (its name, or null), `class`, `area`}], `area`, `symmetric_area`, `asymmetric_area`, `unique_area` (mm²), `symmetric_share`, `asymmetric_share`, `unique_share` (0 to 1), `symmetric` (every face `symmetric`), `triangles`: {`symmetric`, `asymmetric`, `unique`: [[x, y, z, x, y, z, x, y, z], …]}}], and `area`, the three areas and shares of all the bodies together (weighted by their areas) and `symmetric` (every body's) |\n\n## Symmetry Check\n\nIn the application: Inspect › Symmetry Check (app/COMMANDS.md \"Symmetry\nCheck\"). Code: `core/model/src/document/symmetry_analysis.rs`\n(`SymmetryAnalysis`, `Document::symmetry_plane`,\n`Document::symmetry_classes`), `core/model-api/src/print.rs`\n(`SymmetryOps`), `geometry/src/symmetry_check.cpp` (`symmetry_check`,\n`faces_centroid`), `core/cpp/bridge/symmetry_check.cpp`. Tests:\n`core/model-tests/analysis/src/symmetry_check_tests.rs` (the definition,\nthe three plane modes, refusals, the query's classes, areas and status on\nthe mock kernel's boxes, two bodies of different areas, lost and repaired\nreferences, a failed computation, the lifecycle, saved and read back) and\n`geometry.symmetry_check` (`geometry/tests/test_symmetry_check.cpp`, the\nreal kernel: a centered box about its middle and its face x = 10, the plane\nmoved 0.0025, 0.005 (exactly at the tolerance) and 0.01 mm, blind holes of\nradius 2 and 0.02 and a nearly flush bottom, a sphere centered and moved\n0.02 mm, a cylinder about its axis, a split face, boxes apart from the\nplane, coarse and fine meshes, refused tolerances).\n",
+    "truncated": false
+  }
+]

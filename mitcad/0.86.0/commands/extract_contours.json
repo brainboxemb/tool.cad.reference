@@ -1,0 +1,99 @@
+[
+  {
+    "brief": false,
+    "command": "extract_contours",
+    "path": "Survey point clouds",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes the contour lines of a point cloud's ground (design Z up) as sketches, one on a horizontal plane at each elevation of the interval between the ground's lowest and highest heights, from every point the cloud keeps collected into a height grid of the given cell. Its reference: model_reference {\"command\": \"extract_contours\"}.",
+      "examples": [
+        {
+          "cell": 250,
+          "cmd": "extract_contours",
+          "interval": 500,
+          "name": "PointCloud1"
+        }
+      ],
+      "properties": {
+        "base": {
+          "description": "An elevation the contours pass through, mm; 0 when left out",
+          "type": "number"
+        },
+        "boundary": {
+          "description": "A polygon of the design's XY plane, mm, inside which the ground is taken; the whole cloud when left out",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "cell": {
+          "description": "The height grid's cell, mm: the analysis' resolution",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "cmd": {
+          "const": "extract_contours"
+        },
+        "interval": {
+          "description": "Between neighbouring elevations, mm",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "name": {
+          "description": "The point cloud by its name (PointCloud1; point_clouds query)",
+          "minLength": 1,
+          "type": "string"
+        },
+        "profiles": {
+          "description": "Closed sketch profiles seen from above as the boundary instead of a polygon (a profile's holes are outside it), each {\"sketch\": \"F<n>\", \"region\": \"r{...}\"} as the profiles query gives them",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "region": {
+                "type": "string"
+              },
+              "sketch": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sketch",
+              "region"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "tolerance": {
+          "description": "How far a thinned line may stray from the contour, mm; a quarter of the cell when left out",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "cmd",
+        "name",
+        "interval",
+        "cell"
+      ],
+      "title": "extract_contours",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Survey point clouds",
+    "sections": [],
+    "text": "## Survey point clouds\n\nA survey scan of many gigabytes comes in whole or thinned without being\nread into memory, keeps every point on disk, and gives editable contours\nand terrain volumes from every point.\n\n**Streamed files.** `insert_point_cloud` with a `path` streams the file in\nbounded batches (`point_cloud_files::read_cloud_file`): a PLY once (its\nheader gives the count; the element and vertex counts are held to the\nfile's size as before), XYZ, PTS and CSV twice (counted, then read). The\n1 GiB limit stays for `data` given as base64 only. The progress goes to the\nmodel job's monitor, whose Cancel (or the memory guard) stops the read; a\ncancelled or refused insert changes nothing. With `max_points` (2000000 by\ndefault) the points are thinned while they are read, as before.\n\n**All Points.** `\"all_points\": true` (not with `max_points`: `give the\nmost points to keep or all points, not both`) keeps every valid point and\nits colour in a point data file (`point_cloud_store`): chunks of 65536\npoints, each from its own double-precision origin as f32 with its box, and\na display sample of at most `display_points` points (2000000 by default, 1\nto 5000000; only with `all_points`), every 2^k-th point. A refused or\ncancelled import removes the file it was writing. The answer's `stored`\nis true. Unsaved, the files are in MitCad's point data folder (the user's\ncache, `MITCAD_POINT_DATA_DIR`, or `point_cloud_store::set_data_dir`).\n\n**In the design file** the cloud has no `points` and `colors` but `data`:\n`{\"id\", \"count\", \"colored\", \"bytes\", \"low\", \"high\"}`. Saving puts each\nfile into `<design name>.points` beside the design file (a hard link or a\ncopy) before the design file is written; opening finds it there (else\nwhere it was last seen), so the design opens after the scan file has\ngone. A file found nowhere opens the cloud without its points and warns:\n`the points of point cloud <name> are missing: the folder <design\nname>.points is not beside the design file; …`; reading it is refused in\nthe same words. A build before this field refuses such a design.\n\n**Queries.** `point_clouds` gives a full import's `count` (every point),\n`\"stored\": true` and `\"missing\": true` while its file is not found.\n`point_cloud_points` gives a full import's display sample; `max_points`\nthins any cloud's points further (`step`); `count` is the points given,\n`cloud_count` the cloud's. Align Point Cloud, Point Cloud Deviation and\nReconstruct Mesh work on a full import's display sample within their own\nlimits. `filter_point_cloud` with only `crop_box` and/or `lasso` reads\nevery point a chunk at a time (with a kept-inside box only the chunks\nwhose box meets it) and makes a new full cloud; with outliers or\nsmoothing it works on an even sample of at most 20000000 points and makes\na cloud in the design (`sampled` gives the sample's size, 0 otherwise).\n\n**`extract_contours`** `{\"name\", \"interval\", \"cell\", \"base\"?, \"tolerance\"?,\n\"boundary\"?}` (mm; `boundary` a polygon of `[x, y]` in the design's XY\nplane, the whole cloud without it): every point the cloud keeps, taken\ninto the design at the marker (Z up), goes into a grid of `cell` (at most\n8000000 cells: `an analysis cell of … mm makes about … cells over the\narea, more than the 8000000 worked on: choose a larger cell`); a cell's\nheight is its points' mean, a cell without points with points in at least\nhalf its eight neighbours takes their mean (three rounds). For each level\n`base + k * interval` strictly between the lowest and highest heights (at\nmost 200), marching squares between the cells' middles give the contour,\nthinned within `tolerance` (a quarter of the cell by default), as a sketch\non a horizontal plane at that elevation in the root component, named\n`Contour <elevation> mm`, its lines the sketch's own. One undo step\n`Extract Contours` for all; a refusal or a cancel takes everything back.\nNo level crossing the ground: `no contour elevation falls between the\nground's lowest and highest heights: choose a smaller interval`. The\nanswer: `sketches` (`sketch`, `elevation_mm`), `lines`, `segments`,\n`low_mm`, `high_mm`, `points` (read in the grid), `cells`, `filled`.\n\n**`terrain_volume`** `{\"name\", \"cell\", \"datum\"?, \"boundary\"?}` (a query,\na model job for MCP): over the cells whose middle is inside the boundary\n(every cell with a height without one), `above_mm3` (cut: heights above\nthe datum times the cell's area), `below_mm3` (fill), `net_mm3`,\n`area_mm2`, `cells`, `empty_cells` (inside the boundary without a height,\nleft out), `filled_cells`, `low_mm`, `high_mm`, `points`. The grid keeps\nthe whole cloud's cells (from its box's lowest corner) whatever the\nboundary. Exact for a ground flat within each cell; the cell is the\nanalysis' resolution, independent of the display sample. Refusals: a cell\nthat is not more than zero, a boundary of fewer than three points or one\nthat misses the cloud (`the boundary does not meet the point cloud`, `no\ncell inside the boundary has points: …`).\n\nTests: `core/model/src/point_cloud_files.rs` (a file streamed from its\npath, thinned, its progress and cancel), `point_cloud_store.rs` (every\npoint and colour round trip far from the origin, the display sample, a\nsample, a region's chunks, an unfinished file removed, a damaged one\nrefused, placed beside a design and found there),\n`point_cloud_tools/terrain.rs` (grid, means and filling, volumes inside a\nboundary, levels, contours of a peak and a slope, thinning),\n`document/point_cloud_terrain.rs` (a survey fixture with a mound, a pit\nand a stockpile the display sample misses: Terrain Volume exact to 1e-6\nm³ per m³ over the whole cloud and a boundary; Extract Contours at\n0/500/1000/1500 mm, the 1500 mm contour the stockpile's, one undo step)\nand `core/model-tests/analysis/src/survey_point_cloud_tests.rs` (a full\nimport from a path, saved and reopened after the scan file is moved,\nvolume, contours and a crop on the reopened design; a sampled import in\nfeet; a damaged file and a cancel leaving the design and the data folder\nas they were; the refusals).\n\n\n## Survey point clouds: large files, boundaries and cleanup\n\n**Boundaries of sketch profiles.** `extract_contours` and\n`terrain_volume` take `\"profiles\": [{\"sketch\", \"region\"}]` (as Extrude's)\ninstead of a `boundary` polygon (`give the boundary as points or as\nsketch profiles, not both`):\n\n```json\n{\"query\":\"terrain_volume\",\"name\":\"Survey\",\"cell\":500,\n \"profiles\":[{\"sketch\":\"F4\",\"region\":\"r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}\"}]}\n```\n",
+    "truncated": false
+  }
+]

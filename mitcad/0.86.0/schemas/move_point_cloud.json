@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves a point cloud in its component, after its placement: turned (rotate), then moved (translate). Its reference: model_reference {\"command\": \"move_point_cloud\"}.",
+  "examples": [
+    {
+      "cmd": "move_point_cloud",
+      "name": "PointCloud1",
+      "rotate": {
+        "angle": 90,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      "translate": [
+        0,
+        0,
+        5
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "move_point_cloud"
+    },
+    "name": {
+      "description": "The point cloud by its name (PointCloud1; point_clouds query)",
+      "minLength": 1,
+      "type": "string"
+    },
+    "rotate": {
+      "additionalProperties": false,
+      "description": "A turn about an axis, counter-clockwise looking against it",
+      "properties": {
+        "angle": {
+          "description": "Degrees",
+          "type": "number"
+        },
+        "axis": {
+          "description": "The axis' direction",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "origin": {
+          "description": "A point of the axis, mm; the component's origin when left out",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "axis",
+        "angle"
+      ],
+      "type": "object"
+    },
+    "translate": {
+      "description": "The move along x, y and z, mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "move_point_cloud",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

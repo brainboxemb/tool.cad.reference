@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Records the program a setup was posted to a file as: the next cam_post compares with it before writing (model_reference {\"section\": \"CAM: posts of your own and the changed lines of a repeat post (mitcad#2838)\"}). Its reference: model_reference {\"command\": \"cam_post_record\"}.",
+  "examples": [
+    {
+      "cmd": "cam_post_record",
+      "record": {
+        "choices": "77a0",
+        "date": "2026-12-01",
+        "dialect": "grbl",
+        "program": "5d1c",
+        "text": "G21\nM30\n",
+        "units": "millimetres"
+      },
+      "setup": 1
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "cam_post_record"
+    },
+    "record": {
+      "additionalProperties": false,
+      "description": "cam_post's record (dialect, units, program, choices, mitcad) with the text written and the date (2026-12-01)",
+      "properties": {
+        "choices": {
+          "description": "cam_post's choices fingerprint",
+          "type": "string"
+        },
+        "date": {
+          "description": "The day it was written",
+          "type": "string"
+        },
+        "dialect": {
+          "description": "The dialect or post it was written in",
+          "type": "string"
+        },
+        "mitcad": {
+          "description": "The MitCad that wrote it",
+          "type": "string"
+        },
+        "program": {
+          "description": "cam_post's program fingerprint",
+          "type": "string"
+        },
+        "text": {
+          "description": "The program written",
+          "type": "string"
+        },
+        "units": {
+          "description": "Its units",
+          "enum": [
+            "millimetres",
+            "inches"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "dialect",
+        "units",
+        "program",
+        "choices",
+        "text"
+      ],
+      "type": "object"
+    },
+    "setup": {
+      "description": "The setup: its id (a number) or its name",
+      "type": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "setup",
+    "record"
+  ],
+  "title": "cam_post_record",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "It replaces the setup's earlier record; it does not write the file.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

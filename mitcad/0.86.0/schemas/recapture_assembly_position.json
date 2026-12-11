@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Captures a Position again where the design is now, keeping its id and name, so that the projections made in it follow. One undo step. Result: as capture_assembly_position. Its reference: model_reference {\"command\": \"recapture_assembly_position\"}.",
+  "examples": [
+    {
+      "cmd": "recapture_assembly_position",
+      "position": "Low"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "recapture_assembly_position"
+    },
+    "parameters": {
+      "description": "The parameters it keeps, by name; those it kept when left out",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "position": {
+      "description": "The saved Position: its name, or its id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "position"
+  ],
+  "title": "recapture_assembly_position",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

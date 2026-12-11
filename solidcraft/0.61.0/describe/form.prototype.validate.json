@@ -1,0 +1,312 @@
+[
+  {
+    "id": "form.prototype.validate",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "tolerance": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "title": "Validate",
+      "type": "object"
+    },
+    "label": "Check Form CAD",
+    "output": {
+      "$defs": {
+        "CheckResult": {
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "message": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "$ref": "#/$defs/CheckStatus"
+            }
+          },
+          "required": [
+            "status",
+            "message"
+          ],
+          "type": "object"
+        },
+        "CheckStage": {
+          "enum": [
+            "source",
+            "fitting",
+            "complete"
+          ],
+          "type": "string"
+        },
+        "CheckStatus": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_supported",
+            "not_run"
+          ],
+          "type": "string"
+        },
+        "CheckedShape": {
+          "enum": [
+            "solid",
+            "surface"
+          ],
+          "type": "string"
+        },
+        "FitBasis": {
+          "enum": [
+            "subdivision_samples",
+            "boundary_and_guide_samples"
+          ],
+          "type": "string"
+        },
+        "SampledFit": {
+          "properties": {
+            "basis": {
+              "$ref": "#/$defs/FitBasis"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "patches": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sampled_deviation_mm": {
+              "format": "double",
+              "type": "number"
+            },
+            "subdivision_level": {
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "sampled_deviation_mm",
+            "basis",
+            "patches",
+            "subdivision_level"
+          ],
+          "type": "object"
+        },
+        "SeamContinuity": {
+          "description": "How smoothly the fitted patches meet, measured by the kernel along every seam between two of\nthem at `stations` even steps, the ends included.",
+          "properties": {
+            "angle_threshold_deg": {
+              "description": "A seam whose normal angle passes this is flagged, degrees.",
+              "format": "double",
+              "type": "number"
+            },
+            "curvature_threshold_per_mm": {
+              "description": "A seam whose curvature jump passes this is flagged, 1/mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kinds": {
+              "description": "One row per kind of seam the Form has.",
+              "items": {
+                "$ref": "#/$defs/SeamRow"
+              },
+              "type": "array"
+            },
+            "message": {
+              "description": "Why the seams were not measured; then `kinds` is empty.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stations": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "stations",
+            "angle_threshold_deg",
+            "curvature_threshold_per_mm",
+            "kinds",
+            "message"
+          ],
+          "type": "object"
+        },
+        "SeamKind": {
+          "description": "Which kind of seam between two fitted patches. A star point is a cage point where other than\nfour edges meet (more than three on an open boundary).",
+          "oneOf": [
+            {
+              "const": "regular",
+              "description": "Neither patch touches a star point.",
+              "type": "string"
+            },
+            {
+              "const": "beside_star_point",
+              "description": "A patch of it touches a star point, but the seam does not end at one.",
+              "type": "string"
+            },
+            {
+              "const": "ending_at_star_point",
+              "description": "The seam ends at a star point.",
+              "type": "string"
+            },
+            {
+              "const": "crease",
+              "description": "Between two cage faces whose shared edges are all creased: sharp by design, never flagged.",
+              "type": "string"
+            }
+          ]
+        },
+        "SeamRow": {
+          "description": "One kind of seam: how many there are and how smoothly the patches meet across them.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kind": {
+              "$ref": "#/$defs/SeamKind"
+            },
+            "max_curvature_jump_per_mm": {
+              "description": "G2: the largest jump of the curvature across them, 1/mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "max_normal_angle_deg": {
+              "description": "G1: the largest angle between the two patches' normals across these seams, degrees.",
+              "format": "double",
+              "type": "number"
+            },
+            "over_threshold": {
+              "description": "Seams past either threshold of [`SeamContinuity`].",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "seams": {
+              "description": "Seams of this kind that measured.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unmeasured": {
+              "description": "Seams of this kind of which no station measured.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "seams",
+            "max_normal_angle_deg",
+            "max_curvature_jump_per_mm",
+            "over_threshold",
+            "unmeasured"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "conversion": {
+          "$ref": "#/$defs/CheckResult"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampledFit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/CheckResult"
+        },
+        "seams": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeamContinuity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The fitted patches' seams; `None` until the fit converted."
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckedShape"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "smlib": {
+          "$ref": "#/$defs/CheckResult"
+        },
+        "stage": {
+          "$ref": "#/$defs/CheckStage"
+        },
+        "staged_forms_not_checked": {
+          "description": "The active Form before any Finish boolean; staged Forms are outside this report.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tolerance_mm": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "tolerance_mm",
+        "staged_forms_not_checked",
+        "stage",
+        "shape",
+        "fit",
+        "conversion",
+        "record",
+        "smlib",
+        "seams"
+      ],
+      "title": "ValidationReply",
+      "type": "object"
+    },
+    "params": "tolerance?: active/saved Finish tolerance, 0.01 mm by default. Read-only checks of the active fitted Form before Finish booleans; staged Forms are counted but not checked. Reports sampled-fit metrics, conversion stage, shape kind, and separate record/SMLib passed, failed, not-supported or not-run coverage. Does not change Finish acceptance policy.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

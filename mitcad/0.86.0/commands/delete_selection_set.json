@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "delete_selection_set",
+    "path": "Selection sets",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes a selection set; its items stay. Its reference: model_reference {\"command\": \"delete_selection_set\"}.",
+      "examples": [
+        {
+          "cmd": "delete_selection_set",
+          "name": "Favourites"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "delete_selection_set"
+        },
+        "name": {
+          "description": "The set",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "name"
+      ],
+      "title": "delete_selection_set",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Selection sets",
+    "sections": [],
+    "text": "Selection sets\n\n| Command | Fields | Effect |\n|---|---|---|\n| `delete_selection_set` | `name` | the set alone, never its items; undo step `Delete Selection Set Favourites` |\n\n## Selection sets\n\nIn the application: the Browser's Selection Sets folder, Create Selection\nSet in the row and view menus (app/COMMANDS.md \"Selection Sets\"). Code:\n`core/model/src/document/selection_sets.rs` (`SelectionSet`,\n`SetMember`, `Document::add_selection_set`, `set_selection_set_members`,\n`rename_selection_set`, `delete_selection_set`,\n`DocState::prune_selection_sets`, called after every edit;\n`follow_set_members` and `follow_set_paths`, called by the moves),\n`core/model-api/src/selection_sets.rs`. Tests: `core.model.assembly`\n(`core/model-tests/assembly/src/selection_set_tests.rs`), `app.unit`\n(`browser_selection_sets.cpp`), the UI tests\n`tools/ui-selection-sets-test.sh`, `app.ui-windows-selection-sets` and\n`app.ui-macos-selection-sets`.\n",
+    "truncated": false
+  }
+]

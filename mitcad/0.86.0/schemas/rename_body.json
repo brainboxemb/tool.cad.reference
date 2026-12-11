@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Renames a body, by a name or by a text formula (one of the two). A name takes off the body's formula; a formula's value becomes the name and follows its parameters. Result: name. Its reference: model_reference {\"command\": \"rename_body\"}.",
+  "examples": [
+    {
+      "cmd": "rename_body",
+      "name": "Lid",
+      "uid": "F2.b0"
+    },
+    {
+      "cmd": "rename_body",
+      "formula": "'Lid ' & Width",
+      "uid": "F2.b0"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "rename_body"
+    },
+    "formula": {
+      "description": "A text formula giving the name, e.g. concat(Wood; ' top'): refused when it cannot be evaluated, gives an empty name or one another body of the component has; leave out with name",
+      "type": "string"
+    },
+    "name": {
+      "description": "Its new name (unique in its component); leave out with formula",
+      "minLength": 1,
+      "type": "string"
+    },
+    "uid": {
+      "description": "The body (its uid, F2.b0)",
+      "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "uid"
+  ],
+  "title": "rename_body",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

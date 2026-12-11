@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes a Position. The projections made in it keep their last geometry and say that it is gone. One undo step. Result: deleted (its id), users (the sketches that still name it). Its reference: model_reference {\"command\": \"delete_assembly_position\"}.",
+  "examples": [
+    {
+      "cmd": "delete_assembly_position",
+      "position": "Low"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "delete_assembly_position"
+    },
+    "position": {
+      "description": "The saved Position: its name, or its id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "position"
+  ],
+  "title": "delete_assembly_position",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

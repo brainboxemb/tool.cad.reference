@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>discard_history – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Discard History
+Native reference text Discard History A component’s bodies as its timeline leaves them become bodies of one new base feature and the features that made them are removed, in one undo step (Discard History of &lt;name&gt;).
+{&#34;cmd&#34;: &#34;discard_history&#34;, &#34;component&#34;: &#34;Part&#34;} {&#34;cmd&#34;: &#34;discard_history&#34;, &#34;flatten&#34;: true, &#34;one_body_per_component&#34;: true} {&#34;query&#34;: &#34;discard_history&#34;, &#34;component&#34;: &#34;C3&#34;, &#34;flatten&#34;: false} → {&#34;component&#34;: &#34;C3&#34;, &#34;name&#34;: &#34;Part&#34;, &#34;features&#34;: 4, &#34;sketches&#34;: 1, &#34;construction&#34;: 2, &#34;assembly_features&#34;: 0, &#34;suppressed&#34;: 0, &#34;after_marker&#34;: 0, &#34;new_bodies&#34;: 6, &#34;kept_bodies&#34;: 1, &#34;components&#34;: 0, &#34;occurrences&#34;: 0, &#34;sheet_bodies&#34;: 0, &#34;build_parts&#34;: 0, &#34;kept_components&#34;: 0, &#34;lost&#34;: &#34;Removed: features (4), sketches (1) and construction planes, axes and points (2). Bodies without history: made now (6), kept as they are (1).&#34;, &#34;left_alone&#34;: null, &#34;blocked&#34;: null} component: by uid or name; left out or empty: the root (the design). The command answers the plan it carried out (the query’s fields without blocked); the query changes nothing and answers blocked (why it cannot run, in words) instead of refusing. Bodies. Every body the component has at the timeline marker (solid, surface, mesh; hidden ones stay hidden) becomes a body of the new base feature, its id new (&lt;base&gt;.b&lt;n&gt;, not replaces), with its name, colour, appearance, material, visibility, per-face appearances (renamed to the base feature’s faces) and stored properties (set_property on the body, mitcad#3764: written as the new body’s, the old body’s entry removed; with Flatten every placement’s new body gets the placed body’s properties, and a compound body of several the first body’s value where they hold the same set and key). A body of a base feature that no later feature changed (body_last_features is that base feature) keeps its base feature as it is (kept_bodies): an imported mesh is not copied. The base feature goes where the component’s first removed feature was, before the marker. Removed: the component’s sketches, construction planes, axes and points and modelling features, those after the marker and suppressed ones too (counted in suppressed and after_marker: that work is lost). Its parameters stay as user parameters. A component made by another component’s new-component operation loses that feature; one made by Create Components from Bodies has it take its bodies out of the design (as Replace with a Link does); bodies its body transfers moved in from outside leave the design where they came from. Kept and re-pointed to the new bodies’ faces, edges and vertices: the component’s joints, as-built joints, joint origins, rigid groups, assembly constraints, motion links, patterns of components, Pattern at Points, Move/Copy and Capture Position of occurrences, with the sketches and construction geometry they stand on; other components’ features (joints, sketches and construction geometry on its faces, body links re-keyed), annotations, comments, selection sets, decals, print plate items, contact sets and drawing picks. Left alone: linked and library components (refused: a linked component is left alone: …), BUILD parts (a derived part, a bound length, an edge frame: build_parts) and sheet metal bodies (sheet_bodies), with every feature they need and every feature that sets them; left_alone says it in words. Refused for a component made by combining bodies outside it, when features of it made bodies other components hold now (Create Components from Bodies, a new-component operation or a body transfer; Flatten takes in those placed inside it), when features of other components change its bodies, and when there is no history to discard. flatten: the bodies of every visible occurrence inside the component (at its first placement in the design), placed as they are now (the evaluated placements; rigid moves by location, Kernel::move_shape), become bodies of the new base feature, each named &lt;occurrence&gt; &lt;body&gt; (Bolt:3 Body1). The occurrences placed in it go, and the components only they placed with their features (occurrences, components); its joints, rigid groups and patterns of components go (assembly_features). Linked, library and BUILD components and those with sheet metal bodies stay placed where they are, directly in the component (re-parented from deeper down, out of their patterns: kept_components). A body’s material that a component inside gave it is written as its own. References through a flattened placement follow that placement’s new body: an occurrence path and the body, face, edge and vertex names held with it (in one JSON object or list, or a link’s source) are read together; the path ends at the component’s occurrence. one_body_per_component: each placement’s bodies of one kind (solids, surfaces, meshes) become one compound body named after the placement. Code: core/model/src/document/discard_history.rs (Document::discard_history, Document::discard_history_plan, DiscardHistoryPlan), core/model-api/src/discard_history.rs; the re-pointing reuses Replace with a Link’s renames (save_component.rs: Renames, relink, edit_def) and DocState::follow. Tests: core/model-tests/assembly/src/discard_history_3720_tests.rs (a mesh cut by two planes and combined with a block, a joint and another component’s sketch on its face, undo; a linked component left alone and kept placed by Flatten; Flatten of two levels with a pattern of 3; a body’s properties after Discard History and Flatten, and after Undo)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.86.0/queries/discard_history.html" itemprop="url" />
+
+<meta property="og:title" content="discard_history">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Discard History
+Native reference text
+    Discard History
+    A component&rsquo;s bodies as its timeline leaves them become bodies of one new
+base feature and the features that made them are removed, in one undo
+step (Discard History of &lt;name&gt;).
+
+
+{&#34;cmd&#34;: &#34;discard_history&#34;, &#34;component&#34;: &#34;Part&#34;}
+{&#34;cmd&#34;: &#34;discard_history&#34;, &#34;flatten&#34;: true, &#34;one_body_per_component&#34;: true}
+{&#34;query&#34;: &#34;discard_history&#34;, &#34;component&#34;: &#34;C3&#34;, &#34;flatten&#34;: false}
+→ {&#34;component&#34;: &#34;C3&#34;, &#34;name&#34;: &#34;Part&#34;, &#34;features&#34;: 4, &#34;sketches&#34;: 1, &#34;construction&#34;: 2,
+   &#34;assembly_features&#34;: 0, &#34;suppressed&#34;: 0, &#34;after_marker&#34;: 0, &#34;new_bodies&#34;: 6,
+   &#34;kept_bodies&#34;: 1, &#34;components&#34;: 0, &#34;occurrences&#34;: 0, &#34;sheet_bodies&#34;: 0,
+   &#34;build_parts&#34;: 0, &#34;kept_components&#34;: 0,
+   &#34;lost&#34;: &#34;Removed: features (4), sketches (1) and construction planes, axes and points (2). Bodies without history: made now (6), kept as they are (1).&#34;,
+   &#34;left_alone&#34;: null, &#34;blocked&#34;: null}
+  
+    
+
+  
+
+
+
+component: by uid or name; left out or empty: the root (the design).
+The command answers the plan it carried out (the query&rsquo;s fields without
+blocked); the query changes nothing and answers blocked (why it
+cannot run, in words) instead of refusing.
+Bodies. Every body the component has at the timeline marker (solid,
+surface, mesh; hidden ones stay hidden) becomes a body of the new base
+feature, its id new (&lt;base&gt;.b&lt;n&gt;, not replaces), with its name,
+colour, appearance, material, visibility, per-face appearances
+(renamed to the base feature&rsquo;s faces) and stored properties
+(set_property on the body, mitcad#3764: written as the new body&rsquo;s,
+the old body&rsquo;s entry removed; with Flatten every placement&rsquo;s new body
+gets the placed body&rsquo;s properties, and a compound body of several the
+first body&rsquo;s value where they hold the same set and key). A body of a
+base feature that no
+later feature changed (body_last_features is that base feature) keeps
+its base feature as it is (kept_bodies): an imported mesh is not
+copied. The base feature goes where the component&rsquo;s first removed
+feature was, before the marker.
+Removed: the component&rsquo;s sketches, construction planes, axes and
+points and modelling features, those after the marker and suppressed ones
+too (counted in suppressed and after_marker: that work is lost). Its
+parameters stay as user parameters. A component made by another
+component&rsquo;s new-component operation loses that feature; one made by
+Create Components from Bodies has it take its bodies out of the design
+(as Replace with a Link does); bodies its body transfers moved in from
+outside leave the design where they came from.
+Kept and re-pointed to the new bodies&rsquo; faces, edges and vertices:
+the component&rsquo;s joints, as-built joints, joint origins, rigid groups,
+assembly constraints, motion links, patterns of components, Pattern at
+Points, Move/Copy and Capture Position of occurrences, with the sketches
+and construction geometry they stand on; other components&rsquo; features
+(joints, sketches and construction geometry on its faces, body links
+re-keyed), annotations, comments, selection sets, decals, print plate
+items, contact sets and drawing picks.
+Left alone: linked and library components (refused: a linked
+component is left alone: …), BUILD parts (a derived part, a bound
+length, an edge frame: build_parts) and sheet metal bodies
+(sheet_bodies), with every feature they need and every feature that
+sets them; left_alone says it in words.
+Refused for a component made by combining bodies outside it, when
+features of it made bodies other components hold now (Create Components
+from Bodies, a new-component operation or a body transfer; Flatten takes
+in those placed inside it), when features of other components change its
+bodies, and when there is no history to discard.
+flatten: the bodies of every visible occurrence inside the
+component (at its first placement in the design), placed as they are now
+(the evaluated placements; rigid moves by location, Kernel::move_shape),
+become bodies of the new base feature, each named &lt;occurrence&gt; &lt;body&gt;
+(Bolt:3 Body1). The occurrences placed in it go, and the components
+only they placed with their features (occurrences, components); its
+joints, rigid groups and patterns of components go
+(assembly_features). Linked, library and BUILD components and those
+with sheet metal bodies stay placed where they are, directly in the
+component (re-parented from deeper down, out of their patterns:
+kept_components). A body&rsquo;s material that a component inside gave it is
+written as its own. References through a flattened placement follow
+that placement&rsquo;s new body: an occurrence path and the body, face, edge
+and vertex names held with it (in one JSON object or list, or a link&rsquo;s
+source) are read together; the path ends at the component&rsquo;s
+occurrence. one_body_per_component: each placement&rsquo;s bodies of one kind
+(solids, surfaces, meshes) become one compound body named after the
+placement.
+
+Code: core/model/src/document/discard_history.rs
+(Document::discard_history, Document::discard_history_plan,
+DiscardHistoryPlan), core/model-api/src/discard_history.rs; the
+re-pointing reuses Replace with a Link&rsquo;s renames
+(save_component.rs: Renames, relink, edit_def) and
+DocState::follow. Tests:
+core/model-tests/assembly/src/discard_history_3720_tests.rs (a mesh
+cut by two planes and combined with a block, a joint and another
+component&rsquo;s sketch on its face, undo; a linked component left alone and
+kept placed by Flatten; Flatten of two levels with a pattern of 3; a
+body&rsquo;s properties after Discard History and Flatten, and after Undo).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.86.0/queries/discard_history.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="discard_history">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Discard History
+Native reference text Discard History A component’s bodies as its timeline leaves them become bodies of one new base feature and the features that made them are removed, in one undo step (Discard History of &lt;name&gt;).
+{&#34;cmd&#34;: &#34;discard_history&#34;, &#34;component&#34;: &#34;Part&#34;} {&#34;cmd&#34;: &#34;discard_history&#34;, &#34;flatten&#34;: true, &#34;one_body_per_component&#34;: true} {&#34;query&#34;: &#34;discard_history&#34;, &#34;component&#34;: &#34;C3&#34;, &#34;flatten&#34;: false} → {&#34;component&#34;: &#34;C3&#34;, &#34;name&#34;: &#34;Part&#34;, &#34;features&#34;: 4, &#34;sketches&#34;: 1, &#34;construction&#34;: 2, &#34;assembly_features&#34;: 0, &#34;suppressed&#34;: 0, &#34;after_marker&#34;: 0, &#34;new_bodies&#34;: 6, &#34;kept_bodies&#34;: 1, &#34;components&#34;: 0, &#34;occurrences&#34;: 0, &#34;sheet_bodies&#34;: 0, &#34;build_parts&#34;: 0, &#34;kept_components&#34;: 0, &#34;lost&#34;: &#34;Removed: features (4), sketches (1) and construction planes, axes and points (2). Bodies without history: made now (6), kept as they are (1).&#34;, &#34;left_alone&#34;: null, &#34;blocked&#34;: null} component: by uid or name; left out or empty: the root (the design). The command answers the plan it carried out (the query’s fields without blocked); the query changes nothing and answers blocked (why it cannot run, in words) instead of refusing. Bodies. Every body the component has at the timeline marker (solid, surface, mesh; hidden ones stay hidden) becomes a body of the new base feature, its id new (&lt;base&gt;.b&lt;n&gt;, not replaces), with its name, colour, appearance, material, visibility, per-face appearances (renamed to the base feature’s faces) and stored properties (set_property on the body, mitcad#3764: written as the new body’s, the old body’s entry removed; with Flatten every placement’s new body gets the placed body’s properties, and a compound body of several the first body’s value where they hold the same set and key). A body of a base feature that no later feature changed (body_last_features is that base feature) keeps its base feature as it is (kept_bodies): an imported mesh is not copied. The base feature goes where the component’s first removed feature was, before the marker. Removed: the component’s sketches, construction planes, axes and points and modelling features, those after the marker and suppressed ones too (counted in suppressed and after_marker: that work is lost). Its parameters stay as user parameters. A component made by another component’s new-component operation loses that feature; one made by Create Components from Bodies has it take its bodies out of the design (as Replace with a Link does); bodies its body transfers moved in from outside leave the design where they came from. Kept and re-pointed to the new bodies’ faces, edges and vertices: the component’s joints, as-built joints, joint origins, rigid groups, assembly constraints, motion links, patterns of components, Pattern at Points, Move/Copy and Capture Position of occurrences, with the sketches and construction geometry they stand on; other components’ features (joints, sketches and construction geometry on its faces, body links re-keyed), annotations, comments, selection sets, decals, print plate items, contact sets and drawing picks. Left alone: linked and library components (refused: a linked component is left alone: …), BUILD parts (a derived part, a bound length, an edge frame: build_parts) and sheet metal bodies (sheet_bodies), with every feature they need and every feature that sets them; left_alone says it in words. Refused for a component made by combining bodies outside it, when features of it made bodies other components hold now (Create Components from Bodies, a new-component operation or a body transfer; Flatten takes in those placed inside it), when features of other components change its bodies, and when there is no history to discard. flatten: the bodies of every visible occurrence inside the component (at its first placement in the design), placed as they are now (the evaluated placements; rigid moves by location, Kernel::move_shape), become bodies of the new base feature, each named &lt;occurrence&gt; &lt;body&gt; (Bolt:3 Body1). The occurrences placed in it go, and the components only they placed with their features (occurrences, components); its joints, rigid groups and patterns of components go (assembly_features). Linked, library and BUILD components and those with sheet metal bodies stay placed where they are, directly in the component (re-parented from deeper down, out of their patterns: kept_components). A body’s material that a component inside gave it is written as its own. References through a flattened placement follow that placement’s new body: an occurrence path and the body, face, edge and vertex names held with it (in one JSON object or list, or a link’s source) are read together; the path ends at the component’s occurrence. one_body_per_component: each placement’s bodies of one kind (solids, surfaces, meshes) become one compound body named after the placement. Code: core/model/src/document/discard_history.rs (Document::discard_history, Document::discard_history_plan, DiscardHistoryPlan), core/model-api/src/discard_history.rs; the re-pointing reuses Replace with a Link’s renames (save_component.rs: Renames, relink, edit_def) and DocState::follow. Tests: core/model-tests/assembly/src/discard_history_3720_tests.rs (a mesh cut by two planes and combined with a block, a joint and another component’s sketch on its face, undo; a linked component left alone and kept placed by Flatten; Flatten of two levels with a pattern of 3; a body’s properties after Discard History and Flatten, and after Undo).">
+	<meta itemprop="wordCount" content="802">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="discard_history">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Discard History
+Native reference text Discard History A component’s bodies as its timeline leaves them become bodies of one new base feature and the features that made them are removed, in one undo step (Discard History of &lt;name&gt;).
+{&#34;cmd&#34;: &#34;discard_history&#34;, &#34;component&#34;: &#34;Part&#34;} {&#34;cmd&#34;: &#34;discard_history&#34;, &#34;flatten&#34;: true, &#34;one_body_per_component&#34;: true} {&#34;query&#34;: &#34;discard_history&#34;, &#34;component&#34;: &#34;C3&#34;, &#34;flatten&#34;: false} → {&#34;component&#34;: &#34;C3&#34;, &#34;name&#34;: &#34;Part&#34;, &#34;features&#34;: 4, &#34;sketches&#34;: 1, &#34;construction&#34;: 2, &#34;assembly_features&#34;: 0, &#34;suppressed&#34;: 0, &#34;after_marker&#34;: 0, &#34;new_bodies&#34;: 6, &#34;kept_bodies&#34;: 1, &#34;components&#34;: 0, &#34;occurrences&#34;: 0, &#34;sheet_bodies&#34;: 0, &#34;build_parts&#34;: 0, &#34;kept_components&#34;: 0, &#34;lost&#34;: &#34;Removed: features (4), sketches (1) and construction planes, axes and points (2). Bodies without history: made now (6), kept as they are (1).&#34;, &#34;left_alone&#34;: null, &#34;blocked&#34;: null} component: by uid or name; left out or empty: the root (the design). The command answers the plan it carried out (the query’s fields without blocked); the query changes nothing and answers blocked (why it cannot run, in words) instead of refusing. Bodies. Every body the component has at the timeline marker (solid, surface, mesh; hidden ones stay hidden) becomes a body of the new base feature, its id new (&lt;base&gt;.b&lt;n&gt;, not replaces), with its name, colour, appearance, material, visibility, per-face appearances (renamed to the base feature’s faces) and stored properties (set_property on the body, mitcad#3764: written as the new body’s, the old body’s entry removed; with Flatten every placement’s new body gets the placed body’s properties, and a compound body of several the first body’s value where they hold the same set and key). A body of a base feature that no later feature changed (body_last_features is that base feature) keeps its base feature as it is (kept_bodies): an imported mesh is not copied. The base feature goes where the component’s first removed feature was, before the marker. Removed: the component’s sketches, construction planes, axes and points and modelling features, those after the marker and suppressed ones too (counted in suppressed and after_marker: that work is lost). Its parameters stay as user parameters. A component made by another component’s new-component operation loses that feature; one made by Create Components from Bodies has it take its bodies out of the design (as Replace with a Link does); bodies its body transfers moved in from outside leave the design where they came from. Kept and re-pointed to the new bodies’ faces, edges and vertices: the component’s joints, as-built joints, joint origins, rigid groups, assembly constraints, motion links, patterns of components, Pattern at Points, Move/Copy and Capture Position of occurrences, with the sketches and construction geometry they stand on; other components’ features (joints, sketches and construction geometry on its faces, body links re-keyed), annotations, comments, selection sets, decals, print plate items, contact sets and drawing picks. Left alone: linked and library components (refused: a linked component is left alone: …), BUILD parts (a derived part, a bound length, an edge frame: build_parts) and sheet metal bodies (sheet_bodies), with every feature they need and every feature that sets them; left_alone says it in words. Refused for a component made by combining bodies outside it, when features of it made bodies other components hold now (Create Components from Bodies, a new-component operation or a body transfer; Flatten takes in those placed inside it), when features of other components change its bodies, and when there is no history to discard. flatten: the bodies of every visible occurrence inside the component (at its first placement in the design), placed as they are now (the evaluated placements; rigid moves by location, Kernel::move_shape), become bodies of the new base feature, each named &lt;occurrence&gt; &lt;body&gt; (Bolt:3 Body1). The occurrences placed in it go, and the components only they placed with their features (occurrences, components); its joints, rigid groups and patterns of components go (assembly_features). Linked, library and BUILD components and those with sheet metal bodies stay placed where they are, directly in the component (re-parented from deeper down, out of their patterns: kept_components). A body’s material that a component inside gave it is written as its own. References through a flattened placement follow that placement’s new body: an occurrence path and the body, face, edge and vertex names held with it (in one JSON object or list, or a link’s source) are read together; the path ends at the component’s occurrence. one_body_per_component: each placement’s bodies of one kind (solids, surfaces, meshes) become one compound body named after the placement. Code: core/model/src/document/discard_history.rs (Document::discard_history, Document::discard_history_plan, DiscardHistoryPlan), core/model-api/src/discard_history.rs; the re-pointing reuses Replace with a Link’s renames (save_component.rs: Renames, relink, edit_def) and DocState::follow. Tests: core/model-tests/assembly/src/discard_history_3720_tests.rs (a mesh cut by two planes and combined with a block, a joint and another component’s sketch on its face, undo; a linked component left alone and kept placed by Flatten; Flatten of two levels with a pattern of 3; a body’s properties after Discard History and Flatten, and after Undo).">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.86.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.86.0/" aria-current="true">0.86.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.83.0/">0.83.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.82.0/">0.82.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.79.0/">0.79.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.77.0/">0.77.0</a>
+      
+        <a href="/tool.cad.reference/mitcad/0.70.0/">0.70.0</a>
+      
+      </div>
+      
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-commands"><span>commands</span><small>436</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-features"><span>features</span><small>152</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-queries" aria-current="true"><span>queries</span><small>252</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.86.0/#category-tools"><span>tools</span><small>11</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.86.0/">0.86.0</a></nav>
+  <h1>discard_history</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.86.0/queries/discard_history.json">Native JSON</a>
+</p>
+<p>Discard History</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="discard-history">Discard History<span class="hx:absolute hx:-mt-20" id="discard-history"></span>
+    <a href="#discard-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A component&rsquo;s bodies as its timeline leaves them become bodies of one new
+base feature and the features that made them are removed, in one undo
+step (<code>Discard History of &lt;name&gt;</code>).</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;discard_history&#34;</span>, <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;Part&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;discard_history&#34;</span>, <span style="color:#f92672">&#34;flatten&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;one_body_per_component&#34;</span>: <span style="color:#66d9ef">true</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;discard_history&#34;</span>, <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C3&#34;</span>, <span style="color:#f92672">&#34;flatten&#34;</span>: <span style="color:#66d9ef">false</span>}
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">→</span> {<span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C3&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Part&#34;</span>, <span style="color:#f92672">&#34;features&#34;</span>: <span style="color:#ae81ff">4</span>, <span style="color:#f92672">&#34;sketches&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;construction&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;assembly_features&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;suppressed&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;after_marker&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;new_bodies&#34;</span>: <span style="color:#ae81ff">6</span>,
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;kept_bodies&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;components&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;occurrences&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;sheet_bodies&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;build_parts&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;kept_components&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;lost&#34;</span>: <span style="color:#e6db74">&#34;Removed: features (4), sketches (1) and construction planes, axes and points (2). Bodies without history: made now (6), kept as they are (1).&#34;</span>,
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">&#34;left_alone&#34;</span>: <span style="color:#66d9ef">null</span>, <span style="color:#f92672">&#34;blocked&#34;</span>: <span style="color:#66d9ef">null</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>component</code>: by uid or name; left out or empty: the root (the design).
+The command answers the plan it carried out (the query&rsquo;s fields without
+<code>blocked</code>); the query changes nothing and answers <code>blocked</code> (why it
+cannot run, in words) instead of refusing.</li>
+<li><strong>Bodies.</strong> Every body the component has at the timeline marker (solid,
+surface, mesh; hidden ones stay hidden) becomes a body of the new base
+feature, its id new (<code>&lt;base&gt;.b&lt;n&gt;</code>, not <code>replaces</code>), with its name,
+colour, appearance, material, visibility, per-face appearances
+(renamed to the base feature&rsquo;s faces) and stored properties
+(<code>set_property</code> on the body, mitcad#3764: written as the new body&rsquo;s,
+the old body&rsquo;s entry removed; with Flatten every placement&rsquo;s new body
+gets the placed body&rsquo;s properties, and a compound body of several the
+first body&rsquo;s value where they hold the same set and key). A body of a
+base feature that no
+later feature changed (<code>body_last_features</code> is that base feature) keeps
+its base feature as it is (<code>kept_bodies</code>): an imported mesh is not
+copied. The base feature goes where the component&rsquo;s first removed
+feature was, before the marker.</li>
+<li><strong>Removed:</strong> the component&rsquo;s sketches, construction planes, axes and
+points and modelling features, those after the marker and suppressed ones
+too (counted in <code>suppressed</code> and <code>after_marker</code>: that work is lost). Its
+parameters stay as user parameters. A component made by another
+component&rsquo;s new-component operation loses that feature; one made by
+Create Components from Bodies has it take its bodies out of the design
+(as Replace with a Link does); bodies its body transfers moved in from
+outside leave the design where they came from.</li>
+<li><strong>Kept and re-pointed</strong> to the new bodies&rsquo; faces, edges and vertices:
+the component&rsquo;s joints, as-built joints, joint origins, rigid groups,
+assembly constraints, motion links, patterns of components, Pattern at
+Points, Move/Copy and Capture Position of occurrences, with the sketches
+and construction geometry they stand on; other components&rsquo; features
+(joints, sketches and construction geometry on its faces, body links
+re-keyed), annotations, comments, selection sets, decals, print plate
+items, contact sets and drawing picks.</li>
+<li><strong>Left alone:</strong> linked and library components (refused: <em>a linked
+component is left alone: …</em>), BUILD parts (a derived part, a bound
+length, an edge frame: <code>build_parts</code>) and sheet metal bodies
+(<code>sheet_bodies</code>), with every feature they need and every feature that
+sets them; <code>left_alone</code> says it in words.</li>
+<li><strong>Refused</strong> for a component made by combining bodies outside it, when
+features of it made bodies other components hold now (Create Components
+from Bodies, a new-component operation or a body transfer; Flatten takes
+in those placed inside it), when features of other components change its
+bodies, and when there is no history to discard.</li>
+<li><strong><code>flatten</code>:</strong> the bodies of every visible occurrence inside the
+component (at its first placement in the design), placed as they are now
+(the evaluated placements; rigid moves by location, <code>Kernel::move_shape</code>),
+become bodies of the new base feature, each named <code>&lt;occurrence&gt; &lt;body&gt;</code>
+(<code>Bolt:3 Body1</code>). The occurrences placed in it go, and the components
+only they placed with their features (<code>occurrences</code>, <code>components</code>); its
+joints, rigid groups and patterns of components go
+(<code>assembly_features</code>). Linked, library and BUILD components and those
+with sheet metal bodies stay placed where they are, directly in the
+component (re-parented from deeper down, out of their patterns:
+<code>kept_components</code>). A body&rsquo;s material that a component inside gave it is
+written as its own. References through a flattened placement follow
+that placement&rsquo;s new body: an occurrence path and the body, face, edge
+and vertex names held with it (in one JSON object or list, or a link&rsquo;s
+<code>source</code>) are read together; the path ends at the component&rsquo;s
+occurrence. <code>one_body_per_component</code>: each placement&rsquo;s bodies of one kind
+(solids, surfaces, meshes) become one compound body named after the
+placement.</li>
+</ul>
+<p>Code: <code>core/model/src/document/discard_history.rs</code>
+(<code>Document::discard_history</code>, <code>Document::discard_history_plan</code>,
+<code>DiscardHistoryPlan</code>), <code>core/model-api/src/discard_history.rs</code>; the
+re-pointing reuses Replace with a Link&rsquo;s renames
+(<code>save_component.rs</code>: <code>Renames</code>, <code>relink</code>, <code>edit_def</code>) and
+<code>DocState::follow</code>. Tests:
+<code>core/model-tests/assembly/src/discard_history_3720_tests.rs</code> (a mesh
+cut by two planes and combined with a block, a joint and another
+component&rsquo;s sketch on its face, undo; a linked component left alone and
+kept placed by Flatten; Flatten of two levels with a pattern of 3; a
+body&rsquo;s properties after Discard History and Flatten, and after Undo).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>
