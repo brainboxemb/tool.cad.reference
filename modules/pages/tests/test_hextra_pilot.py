@@ -48,6 +48,14 @@ class HextraPilotTests(unittest.TestCase):
             self.assertEqual(dev_shells[shell]["pilotAssetRoot"], "/ref/dev/_pilot/")
             self.assertEqual(dev_shells[shell]["pilotDocumentRoot"], "/ref/_documents/")
             self.assertEqual(dev_shells[shell]["pilotDocuments"], shells[shell]["pilotDocuments"])
+            fallback = "https://github.com/example/reference/blob/" + "f" * 40
+            _, _, packed_shells = prepare_hextra_scope(
+                source, root / "packed-stage", root / "objects",
+                asset_root="/ref/", scope_root="/ref/dev/", packed=True, fallback_base=fallback)
+            packed_stub = json.loads((root / "packed-stage/content/solidcraft/0.61.0/commands/solid.box.md").read_text())
+            self.assertEqual(packed_stub["pilotObject"], stub["pilotObject"].rsplit("/", 1)[-1][:-3])
+            self.assertEqual(packed_shells[shell]["pilotDocumentRoot"], "/ref/_packs/")
+            self.assertEqual(packed_stub["pilotFallback"], fallback + "/dev/content/solidcraft/0.61.0/commands/solid.box.md")
 
     def test_unsafe_shell_context_rejected(self):
         with self.assertRaises(ValueError):

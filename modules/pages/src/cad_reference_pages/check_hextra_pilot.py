@@ -53,9 +53,14 @@ def verify(site, out):
                         page.locator('.command:visible a[href$="/commands/solid.box.html"]').click()
                         page.locator('[data-pilot-shell][data-enhanced="true"]').wait_for()
                         assert page.url == command, page.url
-                        if page.locator("[data-pilot-shell]").get_attribute("data-pilot-packed") == "true":
-                            assert any("/_packs/" in url and url.endswith(".json") for url in requests)
-                            assert any("/_packs/" in url and url.endswith(".txt") for url in requests)
+                        packed = page.locator("[data-pilot-shell]").get_attribute("data-pilot-packed") == "true"
+                        pack_bytes = 0
+                        if packed:
+                            pack_requests = [url for url in requests if "/_packs/" in url]
+                            assert sum(url.endswith(".json") for url in pack_requests) == 1
+                            assert sum(url.endswith(".txt") for url in pack_requests) == 1
+                            pack_bytes = sum((site / "_packs" / url.rsplit("/", 1)[-1]).stat().st_size
+                                             for url in pack_requests)
                         assert page.locator(".reference-body h1").inner_text() == "solid.box"
                         assert page.locator("#input .field-table").count() > 0
                         assert page.locator("#history").count() == 1
@@ -95,7 +100,8 @@ def verify(site, out):
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
                         assert not errors, errors
                         page.screenshot(path=str(out / f"hextra-{label}-{width}-mitcad.png"))
-                        results.append({"lane": label, "width": width, "pages": 2})
+                        results.append({"lane": label, "width": width, "pages": 2,
+                                        "first_command_pack_bytes": pack_bytes})
                         page.close()
                 # A shell URL cannot select arbitrary objects from the shared store.
                 page = browser.new_page()
@@ -118,6 +124,16 @@ def verify(site, out):
                 page.locator('[data-viewer-pending="error"]').wait_for()
                 assert "not part of this lane" in page.locator('[data-pilot-shell] [role="status"]').inner_text()
                 page.close()
+                # A corrupt response must never reach the Markdown renderer.
+                if (site / "_packs").is_dir():
+                    page = browser.new_page()
+                    page.route("**/_packs/*.txt", lambda route: route.fulfill(
+                        status=200, content_type="text/plain", body="corrupt pack"))
+                    page.goto(base + "solidcraft/0.50.0/commands/solid.box.html")
+                    page.locator('[data-viewer-pending="error"]').wait_for()
+                    assert "pack range" in page.locator('[data-pilot-shell] [role="status"]').inner_text()
+                    assert page.locator(".reference-markdown").inner_text() == ""
+                    page.close()
                 browser.close()
         finally:
             server.shutdown()
