@@ -2,7 +2,7 @@
 {{ $scoped := .Params.referenceVersion }}
 <div class="reference-shell{{ if $scoped }} reference-shell--scoped{{ end }}">
   {{ if $scoped }}{{ partial "reference/navigation.html" . }}{{ end }}
-<main id="content" class="reference-body hx:py-8" data-kind="{{ .Params.referenceKind }}" data-backend="{{ .Params.referenceBackend }}"{{ if .Params.pilotShell }} data-pilot-shell="true" data-pilot-packed="{{ .Params.pilotPacked }}" data-viewer-pending="true" data-version="{{ .Params.referenceVersion }}" data-scope="{{ site.Home.RelPermalink }}" data-document-root="{{ .Params.pilotDocumentRoot }}" data-pilot-allowed="{{ delimit .Params.pilotDocuments " " }}"{{ end }}>
+<main id="content" class="reference-body hx:py-8" data-kind="{{ .Params.referenceKind }}" data-backend="{{ .Params.referenceBackend }}"{{ if .Params.pilotShell }} data-pilot-shell="true" data-pilot-packed="{{ .Params.pilotPacked }}"{{ with .Params.pilotNativeRoot }} data-native-root="{{ . }}"{{ end }} data-viewer-pending="true" data-version="{{ .Params.referenceVersion }}" data-scope="{{ site.Home.RelPermalink }}" data-document-root="{{ .Params.pilotDocumentRoot }}" data-pilot-allowed="{{ delimit .Params.pilotDocuments " " }}"{{ end }}>
   {{ if $scoped }}<nav class="api-eyebrow"><a href="{{ site.Home.RelPermalink }}">Reference</a> / <a href="{{ relURL (printf "%s/" .Params.referenceBackend) }}">{{ .Params.referenceBackend }}</a> / <a href="{{ relURL (printf "%s/%s/" .Params.referenceBackend .Params.referenceVersion) }}">{{ .Params.referenceVersion }}</a></nav>{{ end }}
   <h1>{{ .Title }}</h1>
   {{ if .IsHome }}

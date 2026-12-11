@@ -5,8 +5,16 @@
     {{- if isset site.Data.reference_routes $resolved -}}
       {{- $dest = relURL (index site.Data.reference_routes $resolved) -}}
     {{- end -}}
-  {{- else if and (not (hasPrefix $resolved "../")) (fileExists (printf "static/%s" $resolved)) -}}
-    {{- $dest = relURL $resolved -}}
+  {{- else if not (hasPrefix $resolved "../") -}}
+    {{- $mapped := "" -}}
+    {{- with site.Data.native_routes -}}
+      {{- if isset . $resolved -}}{{- $mapped = index . $resolved -}}{{- end -}}
+    {{- end -}}
+    {{- if $mapped -}}
+      {{- $dest = $mapped -}}
+    {{- else if fileExists (printf "static/%s" $resolved) -}}
+      {{- $dest = relURL $resolved -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 <a href="{{ $dest }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

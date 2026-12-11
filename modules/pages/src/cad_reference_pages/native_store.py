@@ -103,6 +103,18 @@ def build_native_store(build, out, *, candidate=None):
     return result
 
 
+def native_routes(lane_out):
+    """Return logical lane paths and shared object paths from verified manifests."""
+    index = json.loads((lane_out / "_native-index.json").read_text(encoding="utf-8"))
+    routes = {}
+    for backend, versions in index["versions"].items():
+        for version, name in versions.items():
+            manifest = json.loads((lane_out / name).read_text(encoding="utf-8"))
+            for path, record in manifest["files"].items():
+                routes[f"{backend}/{version}/{path}"] = record["object"]
+    return routes
+
+
 def verify_native_store(scope, root, lane_out):
     """Check all manifest paths resolve byte-for-byte, with no missing or extra records."""
     index = json.loads((lane_out / "_native-index.json").read_text(encoding="utf-8"))

@@ -24,16 +24,16 @@ def conventional_url(relative):
     return "/" + document.with_suffix(".html").as_posix()
 
 
-def prepare_static(source, stage):
+def prepare_static(source, stage, *, skip=()):
     """Copy existing native evidence unchanged; content and Hugo data are separate."""
     read_format(source)
     source_sha(source)
     static = stage / "static"
     static.mkdir(parents=True)
     for path in source.iterdir():
-        if path.name in {"content", "data"}:
+        if path.name in {"content", "data"} or path.name in skip:
             continue
-        if path.name in {"_pilot", "_documents", "_viewer", "dev"}:
+        if path.name in {"_pilot", "_documents", "_viewer", "_packs", "_native", "_native-manifests", "_native-index.json", "dev"}:
             raise ValueError(f"Reserved pilot path: {path.name}")
         target = static / path.name
         if path.is_dir():
