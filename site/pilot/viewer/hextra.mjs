@@ -33,7 +33,7 @@ async function render() {
   target.hash = location.hash;
   root.querySelector('h1').textContent = front.title;
   document.title = front.title + ' | CAD Reference';
-  renderDocument(body, markdown, 'content/' + route.slice(0, -5) + '.md', scope, {hextra: true});
+  renderDocument(body, markdown, 'content/' + route.slice(0, -5) + '.md', scope, {hextra: true, nativeBlocks: front.pilotNativeBlocks || []});
   history.replaceState(null, '', target.href);
   status.remove();
   root.dataset.viewerPending = 'false';

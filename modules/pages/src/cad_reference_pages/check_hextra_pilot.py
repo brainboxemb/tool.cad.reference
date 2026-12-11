@@ -29,8 +29,9 @@ def verify(site, out):
                 for lane in ("", "dev/"):
                     for width in (1440, 390):
                         page = browser.new_page(viewport={"width": width, "height": 900})
-                        errors = []
+                        errors, requests = [], []
                         page.on("pageerror", lambda error: errors.append(str(error)))
+                        page.on("request", lambda request: requests.append(request.url))
                         scope = base + lane
                         catalog = scope + "solidcraft/0.50.0/"
                         command = catalog + "commands/solid.box.html"
@@ -49,8 +50,14 @@ def verify(site, out):
                         assert raw.evaluate("(e) => e.href") == catalog + "describe/solid.box.json"
                         assert page.request.get(raw.evaluate("(e) => e.href")).ok
                         exact = page.locator("#input .raw-schema")
+                        deferred = exact.locator("[data-native-block]").count() > 0
+                        if deferred:
+                            assert raw.evaluate("(e) => e.href") not in requests
                         exact.locator("summary").click()
-                        assert exact.locator("pre code").is_visible()
+                        exact.locator("pre code").wait_for(state="visible")
+                        if deferred:
+                            assert raw.evaluate("(e) => e.href") in requests
+                            assert exact.locator('[data-loaded="true"]').count() == 1
                         assert "$defs" in exact.locator("pre code").inner_text()
                         target = page.locator('#input a[href^="#input-json-schema-type-"]').first
                         anchor = target.get_attribute("href")

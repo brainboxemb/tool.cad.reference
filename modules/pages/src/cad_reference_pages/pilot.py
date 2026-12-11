@@ -44,8 +44,7 @@ def prepare_static(source, stage):
     return static
 
 
-def store_document(path, objects):
-    raw = path.read_bytes()
+def store_bytes(raw, objects):
     digest = hashlib.sha256(raw).hexdigest()
     objects.mkdir(parents=True, exist_ok=True)
     obj = objects / (digest + ".md")
@@ -54,6 +53,10 @@ def store_document(path, objects):
     elif obj.read_bytes() != raw:
         raise ValueError(f"Content address collision: {digest}")
     return obj
+
+
+def store_document(path, objects):
+    return store_bytes(path.read_bytes(), objects)
 
 
 def prepare_scope(source, stage, objects, *, asset_root):
@@ -98,7 +101,7 @@ def build_pilot(build, out, *, template, parser, license_file, base_url):
             expected = prepare_scope(source, stage, objects, asset_root=root)
             if lane == "main":
                 assets = stage / "static/_pilot"
-                for name in ("viewer.mjs", "viewer.css", "markdown.mjs"):
+                for name in ("viewer.mjs", "viewer.css", "markdown.mjs", "native.mjs"):
                     shutil.copyfile(template / "viewer" / name, assets / name)
                 shutil.copyfile(parser, assets / "markdown-it.mjs")
                 shutil.copyfile(license_file, assets / "markdown-it.LICENSE")

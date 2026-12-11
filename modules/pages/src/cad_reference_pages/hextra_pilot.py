@@ -11,7 +11,8 @@ from urllib.parse import urlsplit
 
 from .assemble import source_sha
 from .payload import report_payload
-from .pilot import conventional_url, prepare_static, store_document
+from .pilot import conventional_url, prepare_static, store_bytes
+from .native_blocks import compact_document
 from .theme import read_format, routes
 
 
@@ -33,7 +34,7 @@ def write_metadata(path, front):
     path.write_text(json.dumps(front, ensure_ascii=False) + "\n\n", encoding="utf-8")
 
 
-def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root):
+def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defer_native=False):
     """Keep overview/catalog/research pages static; share command/detail shells."""
     prepare_static(source, stage)
     shutil.copytree(source / "data", stage / "data")
@@ -53,7 +54,8 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root):
             shutil.copyfile(path, target)
             continue
         dynamic.add(route)
-        obj = store_document(path, objects)
+        raw, compact = compact_document(path, source) if defer_native else (path.read_bytes(), False)
+        obj = store_bytes(raw, objects)
         shell = shell_route(front)
         if shell not in shells:
             metadata = {key: value for key, value in front.items()
@@ -63,6 +65,7 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root):
             shells[shell] = metadata
         shells[shell]["pilotDocuments"].append(obj.stem)
         front.update(type="pilot-entry", pilotObject=asset_root + "_documents/" + obj.name,
+                     pilotCompact=compact,
                      pilotShellUrl=scope_root + shell + "?object=" + obj.stem,
                      pilotAssetRoot=asset_root + "_pilot/")
         write_metadata(target, front)
@@ -73,7 +76,7 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root):
     return expected, dynamic, shells
 
 
-def build_hextra_pilot(build, out, *, template, parser, license_file, base_url):
+def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, defer_native=False):
     """Build a disposable comparison site. Never update Git refs or production."""
     if out.exists() and any(out.iterdir()):
         raise ValueError("Pilot output must be empty")
@@ -96,10 +99,11 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url):
             shutil.copytree(template, stage)
             scope_suffix = "dev/" if lane == "dev" else ""
             expected, dynamic, shells = prepare_hextra_scope(
-                build / lane, stage, objects, asset_root=root, scope_root=root + scope_suffix)
+                build / lane, stage, objects, asset_root=root, scope_root=root + scope_suffix,
+                defer_native=defer_native)
             if lane == "main":
                 assets = stage / "static/_pilot"
-                for name in ("markdown.mjs", "entry.mjs", "hextra.mjs"):
+                for name in ("markdown.mjs", "entry.mjs", "hextra.mjs", "native.mjs"):
                     shutil.copyfile(template / "pilot/viewer" / name, assets / name)
                 shutil.copyfile(parser, assets / "markdown-it.mjs")
                 shutil.copyfile(license_file, assets / "markdown-it.LICENSE")
@@ -141,9 +145,10 @@ def main():
     parser.add_argument("--parser", type=Path, required=True)
     parser.add_argument("--license", type=Path, required=True)
     parser.add_argument("--base-url", required=True)
+    parser.add_argument("--defer-native", action="store_true", help="Load verified native JSON ranges on demand")
     args = parser.parse_args()
     build_hextra_pilot(args.build, args.out, template=args.template, parser=args.parser,
-                       license_file=args.license, base_url=args.base_url)
+                       license_file=args.license, base_url=args.base_url, defer_native=args.defer_native)
 
 
 if __name__ == "__main__":

@@ -74,7 +74,7 @@ jobs:
         run: python -m cad_reference_pages.compare_experiments --original generated-site --compact compact-site --pilot pilot-site --out pilot-evidence/payload-comparison.json
       - name: Build shared Hextra viewer comparison (no publication)
         if: steps.inputs.outputs.changed == 'true'
-        run: python -m cad_reference_pages.hextra_pilot --build prepared-build --out hextra-pilot-site --template site --parser "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/LICENSE" --base-url "https://brainboxemb.github.io/tool.cad.reference/"
+        run: python -m cad_reference_pages.hextra_pilot --defer-native --build prepared-build --out hextra-pilot-site --template site --parser "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs" --license "$RUNNER_TEMP/reference-pilot/node_modules/markdown-it/LICENSE" --base-url "https://brainboxemb.github.io/tool.cad.reference/"
       - name: Exercise shared Hextra viewer
         if: steps.inputs.outputs.changed == 'true'
         run: python -m cad_reference_pages.check_hextra_pilot --site hextra-pilot-site --out pilot-evidence

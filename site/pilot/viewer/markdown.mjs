@@ -1,4 +1,5 @@
 import MarkdownIt from './markdown-it.mjs';
+import {installNativeBlocks} from './native.mjs';
 
 const parser = new MarkdownIt({html: false, linkify: false, typographer: false});
 parser.disable('image');
@@ -44,7 +45,7 @@ function headingIds(body) {
   }
 }
 
-export function renderDocument(body, markdown, sourcePath, scope, {hextra = false} = {}) {
+export function renderDocument(body, markdown, sourcePath, scope, {hextra = false, nativeBlocks = []} = {}) {
   // The parser rejects unsafe link protocols and treats raw HTML as text.
   body.innerHTML = parser.render(markdown);
   for (const a of body.querySelectorAll('a[href]')) {
@@ -59,5 +60,6 @@ export function renderDocument(body, markdown, sourcePath, scope, {hextra = fals
       pre.before(wrapper);
       wrapper.append(pre);
     }
-  }
+    }
+  installNativeBlocks(body, nativeBlocks, scope);
 }
