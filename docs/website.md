@@ -23,3 +23,7 @@ python -m cad_reference_pages.assemble --build prepared-build --out generated-si
 ```
 
 The publication mode resolves both site templates automatically from recorded source commits. Exact public JSON URLs and source bytes are verified, as are all generated page routes. Chromium qualification tests the catalog and command pages at desktop/mobile sizes. Schema summaries are not runtime behavior verification.
+
+## Latest-release publication scope
+
+Production builds use `python -m cad_reference build --latest-only --out build/reference`. Both MAIN and DEV publish only the newest captured reference per backend and its changes against the preceding capture, including exact JSON diffs. Historical per-command status remains text; there are no historical HTML catalogs, command pages or previous command links. The original source snapshots and research remain in `reference/`; a full local archival build without the flag is still supported. Historical native Pages URLs are intentionally retired with this scope change. The normal static Hugo/Hextra renderer is retained. The `PAGES_SCOPE.txt` marker prevents a mixed-scope deployment, and the 1 GB guard rejects oversized output before publication.

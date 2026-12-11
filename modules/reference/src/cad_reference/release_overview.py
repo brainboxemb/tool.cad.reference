@@ -15,7 +15,7 @@ def solidcraft_comparison(item, prefix, *, typed, baseline):
                 f"{prefix}{item['version']}/changes.md")
 
 
-def release_overview(backend, versions, categories, *, prefix=""):
+def release_overview(backend, versions, categories, *, prefix="", latest_only=False):
     """Build the same compact overview for home and backend-relative routes."""
     rows = []
     first = next((item["version"] for item in versions
@@ -50,7 +50,7 @@ def release_overview(backend, versions, categories, *, prefix=""):
             if old:
                 totals = {key: sum(delta[key] for delta in item["native_changes"].values())
                           for key in ("added", "removed", "changed")}
-                comparison = link(f"{old}: {comparison_label(totals)}", f"{prefix}{version}/_index.md")
+                comparison = link(f"{old}: {comparison_label(totals)}", f"{prefix}{version}/" + ("changes.md" if latest_only else "_index.md"))
             else:
                 comparison = "Baseline" if version == first else "Not compared"
             rows.append((
