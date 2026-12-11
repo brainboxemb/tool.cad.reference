@@ -12,7 +12,7 @@ async function render() {
   if (!root.dataset.pilotAllowed.split(' ').includes(digest)) {
     throw new Error('Document is not part of this lane and navigation context');
   }
-  const url = new URL('../_documents/' + digest + '.md', new URL(root.dataset.assetRoot, location.origin));
+  const url = new URL(digest + '.md', new URL(root.dataset.documentRoot, location.origin));
   const {front, markdown} = parseDocument(await loadMarkdown(url));
   if (front.referenceBackend !== root.dataset.backend ||
       front.referenceVersion !== root.dataset.version ||

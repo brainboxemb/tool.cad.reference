@@ -81,7 +81,7 @@ def build_native_store(build, out, *, candidate=None):
                 if (candidate_scope / relative).read_bytes() != raw:
                     raise ValueError(f"Candidate native bytes changed: {lane}/{relative}")
         index = {"format": 1, "source_commit": source_sha(scope),
-                 "object_root": "/" if lane == "main" else "../", "versions": {}}
+                 "object_root": "./" if lane == "main" else "../", "versions": {}}
         for (backend, version), manifest in sorted(manifests.items()):
             name = f"_native-manifests/{backend}/{version}.json"
             write_json(lane_out / name, {"format": 1, "backend": backend,

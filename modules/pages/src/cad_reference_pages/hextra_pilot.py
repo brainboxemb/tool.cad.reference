@@ -61,13 +61,14 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defe
             metadata = {key: value for key, value in front.items()
                         if key in {"referenceBackend", "referenceVersion", "referenceKind"}}
             metadata.update(title="CAD Reference", type="reference", url="/" + shell,
-                            pilotShell=True, pilotAssetRoot=asset_root + "_pilot/", pilotDocuments=[])
+                            pilotShell=True, pilotAssetRoot=scope_root + "_pilot/",
+                            pilotDocumentRoot=asset_root + "_documents/", pilotDocuments=[])
             shells[shell] = metadata
         shells[shell]["pilotDocuments"].append(obj.stem)
         front.update(type="pilot-entry", pilotObject=asset_root + "_documents/" + obj.name,
                      pilotCompact=compact,
                      pilotShellUrl=scope_root + shell + "?object=" + obj.stem,
-                     pilotAssetRoot=asset_root + "_pilot/")
+                     pilotAssetRoot=scope_root + "_pilot/")
         write_metadata(target, front)
     for route, metadata in shells.items():
         # Content lookup names are separate from public shell URLs.
@@ -76,13 +77,16 @@ def prepare_hextra_scope(source, stage, objects, *, asset_root, scope_root, defe
     return expected, dynamic, shells
 
 
-def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, defer_native=False):
+def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, defer_native=False,
+                       dev_template=None):
     """Build a disposable comparison site. Never update Git refs or production."""
     if out.exists() and any(out.iterdir()):
         raise ValueError("Pilot output must be empty")
     if out.resolve().is_relative_to(build.resolve()) or build.resolve().is_relative_to(out.resolve()):
         raise ValueError("Pilot output and build must be separate")
+    dev_template = dev_template or template
     read_format(template)
+    read_format(dev_template)
     root = urlsplit(base_url).path.rstrip("/") + "/"
     if not root.startswith("/") or root.startswith("//"):
         raise ValueError("Expected an absolute site path")
@@ -96,17 +100,18 @@ def build_hextra_pilot(build, out, *, template, parser, license_file, base_url, 
         work = Path(directory)
         for lane in ("main", "dev"):
             stage, rendered = work / lane, work / (lane + "-public")
-            shutil.copytree(template, stage)
+            lane_template = template if lane == "main" else dev_template
+            shutil.copytree(lane_template, stage)
             scope_suffix = "dev/" if lane == "dev" else ""
             expected, dynamic, shells = prepare_hextra_scope(
                 build / lane, stage, objects, asset_root=root, scope_root=root + scope_suffix,
                 defer_native=defer_native)
-            if lane == "main":
-                assets = stage / "static/_pilot"
-                for name in ("markdown.mjs", "entry.mjs", "hextra.mjs", "native.mjs"):
-                    shutil.copyfile(template / "pilot/viewer" / name, assets / name)
-                shutil.copyfile(parser, assets / "markdown-it.mjs")
-                shutil.copyfile(license_file, assets / "markdown-it.LICENSE")
+            # Keep each lane's renderer pinned to its own source template.
+            assets = stage / "static/_pilot"
+            for name in ("markdown.mjs", "entry.mjs", "hextra.mjs", "native.mjs"):
+                shutil.copyfile(lane_template / "pilot/viewer" / name, assets / name)
+            shutil.copyfile(parser, assets / "markdown-it.mjs")
+            shutil.copyfile(license_file, assets / "markdown-it.LICENSE")
             url = base_url.rstrip("/") + "/" + scope_suffix
             subprocess.run(["hugo", "--source", str(stage), "--destination", str(rendered),
                             "--baseURL", url, "--minify"], check=True)
@@ -142,13 +147,15 @@ def main():
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--template", type=Path, required=True)
+    parser.add_argument("--dev-template", type=Path)
     parser.add_argument("--parser", type=Path, required=True)
     parser.add_argument("--license", type=Path, required=True)
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--defer-native", action="store_true", help="Load verified native JSON ranges on demand")
     args = parser.parse_args()
     build_hextra_pilot(args.build, args.out, template=args.template, parser=args.parser,
-                       license_file=args.license, base_url=args.base_url, defer_native=args.defer_native)
+                       license_file=args.license, base_url=args.base_url, defer_native=args.defer_native,
+                       dev_template=args.dev_template)
 
 
 if __name__ == "__main__":

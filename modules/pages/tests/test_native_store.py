@@ -24,6 +24,8 @@ class NativeStoreTests(unittest.TestCase):
             result = build_native_store(build, out)
             self.assertEqual(result["original_native_files"], 4)
             self.assertEqual(result["unique_objects"], 2)
+            self.assertEqual(json.loads((out / "_native-index.json").read_text())["object_root"], "./")
+            self.assertEqual(json.loads((out / "dev/_native-index.json").read_text())["object_root"], "../")
             main = json.loads((out / "_native-manifests/solidcraft/1.1.0.json").read_text())
             dev = json.loads((out / "dev/_native-manifests/solidcraft/1.1.0.json").read_text())
             self.assertNotEqual(main["files"]["commands/solid.box.json"], dev["files"]["commands/solid.box.json"])

@@ -42,6 +42,12 @@ class HextraPilotTests(unittest.TestCase):
             self.assertEqual(stub["type"], "pilot-entry")
             self.assertEqual(len(shells[shell]["pilotDocuments"]), 2)
             self.assertIn(stub["pilotObject"].rsplit("/", 1)[-1][:-3], shells[shell]["pilotDocuments"])
+            self.assertEqual(shells[shell]["pilotDocumentRoot"], "/ref/_documents/")
+            _, _, dev_shells = prepare_hextra_scope(source, root / "dev-stage", root / "objects",
+                                                   asset_root="/ref/", scope_root="/ref/dev/")
+            self.assertEqual(dev_shells[shell]["pilotAssetRoot"], "/ref/dev/_pilot/")
+            self.assertEqual(dev_shells[shell]["pilotDocumentRoot"], "/ref/_documents/")
+            self.assertEqual(dev_shells[shell]["pilotDocuments"], shells[shell]["pilotDocuments"])
 
     def test_unsafe_shell_context_rejected(self):
         with self.assertRaises(ValueError):
