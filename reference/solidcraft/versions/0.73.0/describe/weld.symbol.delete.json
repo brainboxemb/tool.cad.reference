@@ -1,0 +1,72 @@
+[
+  {
+    "id": "weld.symbol.delete",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Delete welds' symbols from the model, or bring them back (W87): the beads stay.",
+      "properties": {
+        "ids": {
+          "description": "Weld identities returned by weld.create.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "restore": {
+          "description": "True: the symbols come back instead.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "title": "WeldSymbolDeleteParams",
+      "type": "object"
+    },
+    "label": "Delete Weld Symbol",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "The welds whose symbols are now deleted or back.",
+      "properties": {
+        "deleted": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "ids": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ids",
+        "deleted"
+      ],
+      "title": "WeldSymbolDeleted",
+      "type": "object"
+    },
+    "params": "ids: weld graphic identities; restore?: bool, the symbols come back \u2192 ids, deleted; the beads stay",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

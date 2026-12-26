@@ -1,0 +1,57 @@
+[
+  {
+    "id": "engine.script_types",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Which commands' TypeScript declarations to write.",
+      "properties": {
+        "commands": {
+          "default": null,
+          "description": "Command ids or families (`solid.box`, `sketch`); the declarations of these only, with the\nruntime's own. Left out: every command a script can call (large: over a megabyte).",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "title": "ScriptTypesParams",
+      "type": "object"
+    },
+    "label": "Script Types",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `engine.script_types` returns.",
+      "properties": {
+        "commands": {
+          "description": "How many commands it declares.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "declarations": {
+          "description": "The `.d.ts` text: the globals of a TypeScript code-mode script.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "declarations",
+        "commands"
+      ],
+      "title": "ScriptTypesResult",
+      "type": "object"
+    },
+    "params": "commands?: [ids or families, e.g. \"solid.box\", \"sketch\"]. Returns {declarations, commands}: the TypeScript declarations (.d.ts) of what a run_script script can call, generated from the command registry: each command as a function taking its parameters as one object (its input schema as the type) and returning its result (its output schema), plus check, expect and cmd. Left out, every command (over a megabyte); give the families you use. Read-only.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
