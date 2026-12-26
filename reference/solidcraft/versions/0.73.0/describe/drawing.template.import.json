@@ -1,0 +1,206 @@
+[
+  {
+    "id": "drawing.template.import",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Make a drawing template from another program's sheet format, saved as SVG.",
+      "properties": {
+        "dry_run": {
+          "default": false,
+          "description": "Answer what the template would hold without writing it.",
+          "type": "boolean"
+        },
+        "file": {
+          "description": "The SVG file to read, at most 4096 bytes long.",
+          "type": "string"
+        },
+        "path": {
+          "default": null,
+          "description": "The .scdwg template file to write (none with `dry_run`). A .json name, as templates had,\ngets the .scdwg file beside it with the same name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "title": "ImportParams",
+      "type": "object"
+    },
+    "label": "Import Drawing Template",
+    "output": {
+      "$defs": {
+        "ImportedField": {
+          "description": "A text the file marks as a field.",
+          "properties": {
+            "cell": {
+              "description": "The built-in title block cell it reads the same as; none when it reads a property or keeps its text.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "property": {
+              "description": "The drawing property it reads, which starts as `text`; none when it reads as a cell does\nor keeps its text.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "text": {
+              "description": "The text the file shows for it.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "text"
+          ],
+          "type": "object"
+        },
+        "ImportedSheet": {
+          "description": "The paper an imported sheet takes.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "orientation": {
+              "description": "`landscape` or `portrait`.",
+              "type": "string"
+            },
+            "size_mm": {
+              "description": "Its width and height as it lies, in millimetres.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "standard": {
+              "description": "The standard size it matches within 2 mm, such as `a3`; none for a size of its own.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "size_mm",
+            "orientation"
+          ],
+          "type": "object"
+        },
+        "SkippedCount": {
+          "description": "A kind of thing and how many there were.",
+          "properties": {
+            "count": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "count"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `drawing.template.import` returns.",
+      "properties": {
+        "curves": {
+          "description": "How many curves the sketch of its sheet format has.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
+        "fields": {
+          "description": "The texts the file marks as fields, and what each one reads.",
+          "items": {
+            "$ref": "#/$defs/ImportedField"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The file written; none for a dry run.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "renamed_from": {
+          "description": "The .json path asked for, when the .scdwg file went beside it instead.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sheet": {
+          "$ref": "#/$defs/ImportedSheet",
+          "description": "The paper the template's sheet takes."
+        },
+        "skipped": {
+          "description": "What the file holds that the template leaves out, by kind and count.",
+          "items": {
+            "$ref": "#/$defs/SkippedCount"
+          },
+          "type": "array"
+        },
+        "texts": {
+          "description": "How many notes its sheet format has, its fields among them.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sheet",
+        "curves",
+        "texts",
+        "fields",
+        "dry_run"
+      ],
+      "title": "ImportResult",
+      "type": "object"
+    },
+    "params": "file: an .svg file, another program's sheet format; path?: the .scdwg template to write (needed unless dry_run; a .json name gets the .scdwg file beside it, with the same name); dry_run?: true to answer without writing \u2192 {path?, renamed_from?, sheet: {size_mm, standard?, orientation}, curves, texts, fields: [{name, text, cell? | property?}], skipped?: [{kind, count}], dry_run}. The file's page becomes the template's one sheet (a standard size when within 2 mm, else its own), with no SolidCraft border or title block: its line work is one sheet sketch with everything fixed, and each text a sheet note, both the sheet's format: read-only, and replaced by drawing.template.apply. A text marked as a field (data-field, or freecad:editable) fills in where it stands: named as a built-in title block cell (title, scale, drawing_number, \u2026) it reads what the cell does, named project, description or license that drawing property (drawing.properties.set changes it), and any other keeps its text, listed with neither cell nor property. Turned text is skipped. drawing.create and drawing.template.apply take the file written. Changes nothing in the design.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

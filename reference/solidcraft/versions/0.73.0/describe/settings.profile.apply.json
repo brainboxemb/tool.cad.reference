@@ -1,0 +1,59 @@
+[
+  {
+    "id": "settings.profile.apply",
+    "input": {
+      "$defs": {
+        "ProfileName": {
+          "description": "A settings profile's name: 1 to 64 characters, without control characters. Surrounding whitespace is trimmed away, so the name that is kept can be shorter.",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`settings.profile.apply`: switch to a profile, changing every setting it holds at once.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/ProfileName",
+          "description": "The profile to apply."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ProfileApplyParams",
+      "type": "object"
+    },
+    "label": "Apply Settings Profile",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `settings.profile.apply` returns: the echo. The app answers with `applied` and `skipped`\ntoo, as its `params` text says.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The profile's name, with surrounding whitespace trimmed away.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ProfileApplyResult",
+      "type": "object"
+    },
+    "params": "name \u2192 name, applied, skipped: [preference]; switches every setting the profile holds at once",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
