@@ -1,0 +1,79 @@
+[
+  {
+    "id": "frame.end_plate.split",
+    "input": {
+      "$defs": {
+        "FeatureRef": {
+          "description": "A feature by id (a whole number) or by name.",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "ends": {
+          "description": "The numbers of the ends to move to the new type.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "type": "array"
+        },
+        "feature": {
+          "$ref": "#/$defs/FeatureRef"
+        }
+      },
+      "required": [
+        "feature",
+        "ends"
+      ],
+      "title": "SplitParams",
+      "type": "object"
+    },
+    "label": "Split Endplate Connector",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `frame.end_plate.split` returns: the new Endplate Connector and its mark.",
+      "properties": {
+        "feature": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "mark": {
+          "type": "string"
+        },
+        "would_fail": {
+          "description": "The features that fail now because they used a moved plate's old name.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "feature",
+        "mark",
+        "would_fail"
+      ],
+      "title": "SplitResult",
+      "type": "object"
+    },
+    "params": "feature: id|name of an Endplate Connector, ends: [number] (1\u2013256; some of its ends, not all) \u2192 feature, mark, would_fail: [feature names] (those the moved plates' old names broke): a new Endplate Connector with the next free mark, a copy of the type and those ends, which leave the original; their plates take the new mark",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
