@@ -1,0 +1,39 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceKind": "change-detail",
+  "referenceVersion": "0.73.0",
+  "title": "form.prototype.topology — registry changes",
+  "type": "reference",
+  "url": "/solidcraft/0.73.0/changes/registry-form.prototype.topology.html"
+}
+
+**Changed** · 0.61.0 → 0.73.0
+
+[Back to version changes](../changes.md)
+
+Previous command: 0.61.0 (historical snapshot; not published as HTML).
+
+[Current command](../commands/form.prototype.topology.md)
+
+## Registry fields
+
+| Field or JSON Pointer | 0.61.0 | 0.73.0 |
+| --- | --- | --- |
+| ` params ` | See value pair 1 | See value pair 1 |
+| ` ribbon ` | **Not present** | ` [] ` |
+
+#### Value pair 1: ` params `
+
+**0.61.0**
+
+```json
+"tool: extrude_faces|extrude_edges|delete_faces|dissolve|erase_and_fill|fill_hole|bridge|weld|unweld|thicken|subdivide|crease|uncrease; faces?, edges?, vertices?, displacement?, distance?. Crease uses distance as sharpness 0..10. Refined Fill accepts fill_mode: automatic|single|new_cap. Delete a derived cap by its sole face ID. Refined Fill, Erase and Fill and cap deletion accept tolerance? in mm. Atomic validated topology edit."
+```
+
+**0.73.0**
+
+```json
+"tool: extrude_faces|extrude_edges|delete_faces|delete_edges|add_face|dissolve|erase_and_fill|fill_hole|bridge|weld|unweld|thicken|subdivide|crease|uncrease; faces?, edges?, vertices?, displacement?, distance?. Crease uses distance as sharpness 0..10. Delete Edges takes edges and vertices on a base cage without local refinement or dissolved seams: the faces beside each deleted edge merge, the edges between selected vertices go too, and a point left with two edges is removed; every changed face must end with four sides. Add Face takes vertices only: 3 or 4 existing points in order around the new face, on a base cage. The face must share an edge with the Form and runs the way its neighbours do; it may not have its points on one line, give an edge a third face, lie on or fold back over an existing face, or touch the Form only at a point. With symmetry its mirror image or turned copies are added too. Bridge takes free edges of two openings, or one vertex on each, segments?: 1..64 rows of faces (1), offset?: whole points by which the pairing is turned (0) and blend?: 0..1, how far the rings between the rows follow the faces' direction at both openings (1; 0 is straight); the openings may differ in point count when both counts are even or both odd. Refined Fill accepts fill_mode: automatic|single|new_cap. Delete a derived cap by its sole face ID. Refined Fill, Erase and Fill and cap deletion accept tolerance? in mm. Atomic validated topology edit."
+```
+
+Native metadata comparison only; runtime compatibility is not verified.
