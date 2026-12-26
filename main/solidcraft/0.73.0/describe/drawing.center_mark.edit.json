@@ -1,0 +1,88 @@
+[
+  {
+    "id": "drawing.center_mark.edit",
+    "input": {
+      "$defs": {
+        "DrawingCentreMarkArm": {
+          "description": "A centre mark's arm, out from its centre along the sheet's axes",
+          "enum": [
+            "+x",
+            "+y",
+            "-x",
+            "-y"
+          ],
+          "type": "string"
+        },
+        "DrawingCentreMarkId": {
+          "description": "Centre mark id, in lowercase Crockford base32",
+          "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DrawingCentreMarkArm"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The one arm to set, as a drag on its end does; with none, every arm."
+        },
+        "mark": {
+          "$ref": "#/$defs/DrawingCentreMarkId"
+        },
+        "overshoot_mm": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mark",
+        "overshoot_mm"
+      ],
+      "title": "EditParams",
+      "type": "object"
+    },
+    "label": "Edit Center Mark",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "changed": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "mark": {
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "mark",
+        "changed"
+      ],
+      "title": "ChangeResult",
+      "type": "object"
+    },
+    "params": "mark: id; overshoot_mm: extension on paper at each end; end?: one arm only, +x, +y, -x or -y along the sheet, as a drag on its end sets it. One undo step if changed.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

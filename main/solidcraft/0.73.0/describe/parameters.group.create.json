@@ -1,0 +1,103 @@
+[
+  {
+    "id": "parameters.group.create",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The name for a new group.",
+      "properties": {
+        "id": {
+          "default": null,
+          "description": "Optional explicit group ID for script replay; omitted for normal creation.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "namespace": {
+          "description": "Explicitly create a root namespace for qualified user names.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "parent": {
+          "description": "Parent group ID. Children inherit the parent's kind.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ParamGroupCreate",
+      "type": "object"
+    },
+    "label": "New Parameter Group",
+    "output": {
+      "$defs": {
+        "ParameterGroup": {
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "namespace": {
+              "type": "boolean"
+            },
+            "parent": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "group": {
+          "$ref": "#/$defs/ParameterGroup"
+        }
+      },
+      "required": [
+        "group"
+      ],
+      "title": "ParamGroupSaved",
+      "type": "object"
+    },
+    "params": "name, optional parent group id, namespace: true for a new root namespace",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceKind": "change-detail",
+  "referenceVersion": "0.73.0",
+  "title": "construct.plane.perpendicular — registry changes",
+  "type": "reference",
+  "url": "/solidcraft/0.73.0/changes/registry-construct.plane.perpendicular.html"
+}
+
+**Changed** · 0.61.0 → 0.73.0
+
+[Back to version changes](../changes.md)
+
+Previous command: 0.61.0 (historical snapshot; not published as HTML).
+
+[Current command](../commands/construct.plane.perpendicular.md)
+
+## Registry fields
+
+| Field or JSON Pointer | 0.61.0 | 0.73.0 |
+| --- | --- | --- |
+| ` params ` | ` "plane: plane or planar face ref; line: straight edge, sketch line or axis ref; name? The plane holds the line and is square to the plane" ` | ` "plane: plane or planar face ref; line: straight edge, sketch line or axis ref; reverse?: bool (Reverse normal: the plane faces the other way, in the same place; default false); name? The plane holds the line and is square to the plane" ` |
+| ` ribbon ` | **Not present** | ` [{"group": "Construct", "in_menu": true, "label": "Perpendicular Plane", "tab": "Model"}] ` |
+
+Native metadata comparison only; runtime compatibility is not verified.
