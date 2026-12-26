@@ -1,0 +1,100 @@
+[
+  {
+    "id": "library.entry.picks",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "List the user's starred material entries and the entries copied into a design most recently,\neach with whether the session's libraries can use it now. Reads no files.",
+      "title": "LibraryEntryPicksParams",
+      "type": "object"
+    },
+    "label": "List Starred and Recent Library Entries",
+    "output": {
+      "$defs": {
+        "LibraryPick": {
+          "description": "One kept pick. One that can't be used now is listed with why, never left out.",
+          "properties": {
+            "entry": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "kind": {
+              "description": "`material` or `appearance`, when the entry can be used.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "state": {
+              "description": "`usable`, `entry_missing`, `library_unavailable` or `library_not_listed`, as\n`library.entry.status` words them.",
+              "type": "string"
+            },
+            "why": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "entry",
+            "kind",
+            "name",
+            "state",
+            "why"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `library.entry.picks` returns.",
+      "properties": {
+        "favorites": {
+          "description": "The starred material entries, by id.",
+          "items": {
+            "$ref": "#/$defs/LibraryPick"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "recent": {
+          "description": "The entries copied into a design (`material.assign`, `appearance.assign` with `entry`),\nnewest first.",
+          "items": {
+            "$ref": "#/$defs/LibraryPick"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "favorites",
+        "recent"
+      ],
+      "title": "LibraryPicksListed",
+      "type": "object"
+    },
+    "params": "\u2192 favorites: [{entry, kind, name, state, why}] (starred material entries), recent: [...] (entries copied into a design, newest first); state usable | entry_missing | library_unavailable | library_not_listed; none is left out; reads no files",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "drawing.open",
+    "input": {
+      "$defs": {
+        "DrawingReplyKind": {
+          "description": "How creating or opening a drawing replies.",
+          "oneOf": [
+            {
+              "const": "full",
+              "description": "The whole drawing inspection.",
+              "type": "string"
+            },
+            {
+              "const": "short",
+              "description": "The drawing and sheet identities, with view counts.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Open one of the design's drawings.",
+      "properties": {
+        "drawing": {
+          "description": "Its id (`drawing.list`), or a name only one drawing has.",
+          "type": "string"
+        },
+        "reply": {
+          "$ref": "#/$defs/DrawingReplyKind",
+          "description": "What to return: `full`, as `drawing.inspect`, or `short`, the drawing's id and name and\neach sheet's id, name and view count. Default: full."
+        }
+      },
+      "required": [
+        "drawing"
+      ],
+      "title": "DrawingOpenParams",
+      "type": "object"
+    },
+    "label": "Open Drawing",
+    "output": null,
+    "params": "drawing: id (from drawing.list) or name (one only one drawing has); reply?: full (default, as drawing.inspect) or short ({id, name, sheets: [{id, name, views (count)}]}). The drawing commands then change it; the model's wait until drawing.close",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

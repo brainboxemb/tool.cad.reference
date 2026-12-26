@@ -1,0 +1,43 @@
+[
+  {
+    "id": "design_notes.clear",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Delete every entry of the design's notes. No parameters.",
+      "title": "DesignNotesClearParams",
+      "type": "object"
+    },
+    "label": "Delete Saved Notes",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `design_notes.clear` deleted, and whether the design still records notes.",
+      "properties": {
+        "deleted": {
+          "description": "How many entries were deleted.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "on": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "deleted",
+        "on"
+      ],
+      "title": "DesignNotesCleared",
+      "type": "object"
+    },
+    "params": "no parameters: deletes every entry of the design's notes as one undo step (none when there are none); recording stays on or off as it was \u2192 deleted: how many, on. The design's file keeps them until it is saved",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
