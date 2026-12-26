@@ -1,0 +1,164 @@
+[
+  {
+    "id": "material.properties.validate",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Check an engineering material card: its numbers' consistency, the isotropic moduli they\nimply, and the conditions and sources still to review. Read-only: nothing is assigned or\nsaved, and there is no analysis solver.",
+      "properties": {
+        "card": {
+          "description": "A schema_version 1, 2, 3 or 4 engineering material card in SI units (see docs/physical-material-cards.md). Version 2 adds a basis, a direction and a test method per property, and more property kinds. Version 3 adds grain directions across the rolling direction, compressive yield and bearing strength, compression modulus, and a product form and thickness range per property. Version 4 adds diameter, cross-section area and temperature ranges, a casting class and location, transverse and diagonal directions, reduction of area, Poisson's ratio alone and a secondary modulus, and lets a value repeat for another thickness or test method.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "card"
+      ],
+      "title": "ValidateCardParams",
+      "type": "object"
+    },
+    "label": "Validate Physical Material Data",
+    "output": {
+      "$defs": {
+        "CardModuli": {
+          "description": "The isotropic moduli a card's numbers imply.",
+          "properties": {
+            "bulk_pa": {
+              "format": "double",
+              "type": "number"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "shear_pa": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "shear_pa",
+            "bulk_pa"
+          ],
+          "type": "object"
+        },
+        "CardValidation": {
+          "description": "What checking a card found.",
+          "properties": {
+            "analysis_solver_available": {
+              "description": "Always false: there is no analysis solver.",
+              "type": "boolean"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "isotropic_moduli": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CardModuli"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The shear and bulk moduli an isotropic card's numbers imply."
+            },
+            "missing_condition_fields": {
+              "additionalProperties": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "description": "Per property label: the condition fields it lacks. A label is the property's kind, then\nwhat tells its repeats apart (`tensile_strength:z`, `hardness:shore_a`).",
+              "type": "object"
+            },
+            "property_kinds": {
+              "description": "The kinds of property the card gives.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "rendering_properties_available": {
+              "description": "Always false: a card holds no rendering properties.",
+              "type": "boolean"
+            },
+            "schema_version": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_review_required": {
+              "description": "The sources the card's properties cite, which still need review.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "unspecified_basis": {
+              "description": "The labels of the properties that don't say their basis (minimum, typical, ...).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "unspecified_conditions": {
+              "description": "The labels of the properties given without every condition they hold at (temperature,\nstate, moisture for wood, strain rate for polymers, a heat deflection value's load).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "schema_version",
+            "property_kinds",
+            "isotropic_moduli",
+            "unspecified_conditions",
+            "missing_condition_fields",
+            "unspecified_basis",
+            "source_review_required",
+            "analysis_solver_available",
+            "rendering_properties_available"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `material.properties.validate` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "valid": {
+          "description": "Always true: a card that isn't valid is refused.",
+          "type": "boolean"
+        },
+        "validation": {
+          "$ref": "#/$defs/CardValidation"
+        }
+      },
+      "required": [
+        "valid",
+        "validation"
+      ],
+      "title": "CardValidated",
+      "type": "object"
+    },
+    "params": "card: schema_version 1, 2, 3 or 4 engineering material card in SI units. Returns numerical consistency, derived isotropic moduli, missing conditions, properties without a basis and sources needing review. Read-only; does not assign/save properties or provide an analysis solver. See docs/physical-material-cards.md",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

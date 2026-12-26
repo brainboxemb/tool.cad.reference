@@ -1,0 +1,70 @@
+[
+  {
+    "id": "edit.checkpoint",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`edit.checkpoint`: remembers the design, the active sketch and the undo history, to go back\nto with `edit.restore_checkpoint`. Ordinary user checkpoints keep the last 16 (oldest dropped\nfirst); `internal: true` takes a temporary internal checkpoint that does not count toward or\nevict the 16 user slots.",
+      "properties": {
+        "internal": {
+          "default": null,
+          "description": "True to take an internal temporary checkpoint that does not count toward or evict the\nuser's 16 milestone slots. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "title": "CheckpointParams",
+      "type": "object"
+    },
+    "label": "Checkpoint",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `edit.checkpoint` and `edit.restore_checkpoint` return.",
+      "properties": {
+        "checkpoint": {
+          "description": "The checkpoint's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "form_restored": {
+          "description": "True when restoring reattaches or removes a transient Form editor.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "restored": {
+          "description": "`edit.restore_checkpoint` only: true when the design went back to it, false when it was\ndropped (`forget`).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "checkpoint"
+      ],
+      "title": "CheckpointResult",
+      "type": "object"
+    },
+    "params": "internal?: bool (true = temporary internal checkpoint that does not count toward or evict the 16 user slots) \u2192 {checkpoint: id}: remember the design, active editors and undo history (restore with edit.restore_checkpoint; the last 16 user checkpoints are kept, the oldest dropped first)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

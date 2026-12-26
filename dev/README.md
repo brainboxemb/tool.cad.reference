@@ -6,8 +6,8 @@
 
 ## solidcraft
 
-- 0.61.0: [command index](solidcraft/0.61.0/index.json), [source](solidcraft/0.61.0/SOURCE.md), [catalog](solidcraft/0.61.0/commands.md)
-  - [Changes from 0.57.0](solidcraft/0.61.0/changes-from-0.57.0.md)
+- 0.73.0: [command index](solidcraft/0.73.0/index.json), [source](solidcraft/0.73.0/SOURCE.md), [catalog](solidcraft/0.73.0/commands.md)
+  - [Changes from 0.61.0](solidcraft/0.73.0/changes-from-0.61.0.md)
 
 ## Developer documentation
 
