@@ -1,0 +1,120 @@
+[
+  {
+    "id": "storage.get",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Read a plugin's data in the open design. A plugin reads its own and leaves `plugin` out.",
+      "properties": {
+        "plugin": {
+          "default": null,
+          "description": "The plugin id. Required outside a plugin's run; inside one, only the plugin's own id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "StorageGetParams",
+      "type": "object"
+    },
+    "label": "Read Plugin Data",
+    "output": {
+      "$defs": {
+        "BlobInfo": {
+          "description": "One of a plugin's files in the design.",
+          "properties": {
+            "bytes": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cache": {
+              "description": "A file the plugin can make again, which a save may drop.",
+              "type": "boolean"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "cache",
+            "bytes"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "A plugin's data in the open design.",
+      "properties": {
+        "blobs": {
+          "items": {
+            "$ref": "#/$defs/BlobInfo"
+          },
+          "type": "array"
+        },
+        "document": {
+          "description": "The main document; `null` when there is none."
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "format": {
+          "description": "The data's format number as saved; `null` when the design has none of this plugin's data.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The plugin's name as its data records it (\"\" when unknown).",
+          "type": "string"
+        },
+        "plugin": {
+          "type": "string"
+        },
+        "plugin_format": {
+          "description": "The format the running plugin writes, inside a plugin's run. A saved `format` lower than\nthis is data to migrate (the plugin's next `storage.set` saves it in this format); higher\nis data from a newer version of the plugin, which this one only reads.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "plugin_version": {
+          "description": "The version of the plugin that last wrote the data (\"\" when unknown).",
+          "type": "string"
+        },
+        "read_only": {
+          "description": "Whether the data can't be changed from here: written by a newer version of the plugin.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "plugin",
+        "name",
+        "plugin_version",
+        "format",
+        "read_only",
+        "document",
+        "blobs"
+      ],
+      "title": "StorageData",
+      "type": "object"
+    },
+    "params": "plugin?: plugin id (required outside a plugin's run; a plugin reads only its own) \u2192 name, plugin_version, format (null: none), plugin_format, read_only, document (main JSON or null), blobs: [{name, cache, bytes}]. A plugin reads a document larger than its 1 MiB result, and its files' bytes, through the storage interface (get-document, get-blob), as bytes",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

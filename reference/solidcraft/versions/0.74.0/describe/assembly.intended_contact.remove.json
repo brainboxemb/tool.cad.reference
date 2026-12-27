@@ -1,0 +1,139 @@
+[
+  {
+    "id": "assembly.intended_contact.remove",
+    "input": {
+      "$defs": {
+        "PartRef": {
+          "description": "An occurrence's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Remove a saved pair: the two sides as they were saved, in either order. One undo step.",
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/PartRef",
+          "description": "One side: a body's name, or an occurrence's id or name."
+        },
+        "b": {
+          "$ref": "#/$defs/PartRef",
+          "description": "The other side."
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ],
+      "title": "IntendedContactRemoveParams",
+      "type": "object"
+    },
+    "label": "Remove Intended Contact",
+    "output": {
+      "$defs": {
+        "ContactSideInfo": {
+          "description": "One side of a saved pair.",
+          "properties": {
+            "body": {
+              "description": "The body, by its name in the design, when the side is a body.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "found": {
+              "description": "Whether the design still has it. A pair with a side it no longer has matches nothing.",
+              "type": "boolean"
+            },
+            "name": {
+              "description": "The body's or the occurrence's name as the design shows it now.",
+              "type": "string"
+            },
+            "occurrence": {
+              "description": "The occurrence's id, when the side is an occurrence (every body under it).",
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "found"
+          ],
+          "type": "object"
+        },
+        "IntendedContactInfo": {
+          "description": "A saved pair.",
+          "properties": {
+            "a": {
+              "$ref": "#/$defs/ContactSideInfo"
+            },
+            "b": {
+              "$ref": "#/$defs/ContactSideInfo"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why the two are meant to meet.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "a",
+            "b",
+            "reason"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `assembly.intended_contact.remove` returns.",
+      "properties": {
+        "count": {
+          "description": "How many pairs the design saves now.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removed": {
+          "$ref": "#/$defs/IntendedContactInfo",
+          "description": "The pair removed."
+        }
+      },
+      "required": [
+        "removed",
+        "count"
+      ],
+      "title": "IntendedContactRemoved",
+      "type": "object"
+    },
+    "params": "a, b: the pair as saved, in either order: a body by the name saved, an occurrence by its id or its name (each side is read first as add reads it, a body's name before an occurrence's; a side the design no longer has is named by what was saved, so a broken contact can be removed) \u2192 removed {a, b, reason}, count. One undo step",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
