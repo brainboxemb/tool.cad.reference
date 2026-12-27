@@ -1,0 +1,84 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "occurrence",
+  "referenceKind": "command",
+  "referenceVersion": "0.74.0",
+  "title": "occurrence.reparent",
+  "type": "reference",
+  "url": "/solidcraft/0.74.0/commands/occurrence.reparent.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.74.0/commands/occurrence.reparent.json) · [Exact engine.describe JSON](../../../../solidcraft/0.74.0/describe/occurrence.reparent.json)
+
+Move to Component
+
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (65d831b4)](https://github.com/tangency-labs/solidcraft/tree/65d831b41fe8661bf5683c80266a86f9333499a2)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+| Group | Native parameter declaration |
+| --- | --- |
+| 1 | occurrence; |
+| 2 | path?: exact placement; |
+| 3 | parent: component id or name (0 or "root" for the design); |
+| 4 | parent\_path?: the parent's placement to place it by (default: its only one, else the active one; every instance of the parent gets it). The placement keeps its world position; a move that would break a feature is refused |
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+occurrence; path?: exact placement; parent: component id or name (0 or "root" for the design); parent_path?: the parent's placement to place it by (default: its only one, else the active one; every instance of the parent gets it). The placement keeps its world position; a move that would break a feature is refused
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "move",
+  "id": "occurrence.reparent",
+  "label": "Move to Component",
+  "panel": "",
+  "params": "occurrence; path?: exact placement; parent: component id or name (0 or \"root\" for the design); parent_path?: the parent's placement to place it by (default: its only one, else the active one; every instance of the parent gets it). The placement keeps its world position; a move that would break a feature is refused",
+  "ribbon": [],
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.74.0 (current) | unchanged | unchanged |
+| 0.73.0 | metadata changed | unchanged |
+| 0.61.0 | unchanged | unchanged |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | unchanged | unchanged |
+| 0.45.0 | unchanged | unchanged |
+| 0.43.0 | unchanged | unchanged |
+| 0.42.0 | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.
