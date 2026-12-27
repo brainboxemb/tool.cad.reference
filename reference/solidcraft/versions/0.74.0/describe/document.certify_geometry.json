@@ -1,0 +1,53 @@
+[
+  {
+    "id": "document.certify_geometry",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Turn \"Certify geometry\" on or off for the design (Document Settings). On, the design's\nblends, corner patches and offset sheets are built with their bounds proved; off (the default\nfor new designs) they are built by sampling their exact definitions, several times faster,\nand the blend faces so built are written to exports as built and proved only when a check\nasks for the proof (`diagnostics.validation` with `prove`); with the setting on, an exact\nexport (STEP) also proves any unchecked face first. The design is evaluated again under the\nnew setting. One undo step; the same setting again\nchanges nothing.",
+      "properties": {
+        "on": {
+          "description": "Whether the design proves its geometry's bounds.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "title": "DocumentCertifyGeometryParams",
+      "type": "object"
+    },
+    "label": "Certify Geometry",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `document.certify_geometry` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "on": {
+          "description": "The design's setting now.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "title": "DocumentCertifyGeometryResult",
+      "type": "object"
+    },
+    "params": "on: bool (the design's blends, corner patches and offset sheets built with their bounds proved; off, the default, samples them, several times faster)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

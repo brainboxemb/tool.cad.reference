@@ -1,0 +1,54 @@
+[
+  {
+    "id": "parameters.delete",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Delete a user parameter. It's refused while an expression, a feature input or a dimension\nuses it; the message lists them. One undo step.",
+      "properties": {
+        "name": {
+          "description": "The parameter, by name.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ParamNameParams",
+      "type": "object"
+    },
+    "label": "Delete Parameter",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `parameters.delete` returns.",
+      "properties": {
+        "deleted": {
+          "description": "The deleted parameter's name.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "deleted"
+      ],
+      "title": "ParamDeleted",
+      "type": "object"
+    },
+    "params": "name (refused while something uses it; the error lists the users)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
