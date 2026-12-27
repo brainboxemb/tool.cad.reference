@@ -1,0 +1,66 @@
+name: SolidCraft 0.74 unreleased candidate reference
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - '.github/workflows/preview-v0316-reference.yml'
+permissions:
+  contents: read
+  packages: read
+jobs:
+  capture:
+    if: github.event.pull_request.head.ref == 'issue/130-preview-capture' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ./modules/solidcraft -e ./modules/mitcad -e ./modules/comparison -e ./modules/reference
+      - name: Capture exact digest without accepting a released snapshot
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          from cad_reference_solidcraft.capture import capture_runtime, verify_snapshot, write_describe_snapshot, render_commands
+          from cad_reference_solidcraft.describe import capture as capture_describe
+          from cad_reference_comparison.registry import load_registry
+          from cad_reference_comparison.schema import load_complete
+          image = "ghcr.io/brainboxemb/cad-solidcraft@sha256:PENDING_VERIFIED_CANDIDATE_DIGEST"
+          version = "0.74.0"
+          out = pathlib.Path("build/preview-candidate")
+          out.mkdir(parents=True, exist_ok=False)
+          cli, registry = capture_runtime(image)
+          assert cli == "solidcraft-cli " + version, cli
+          write_describe_snapshot(out / "commands.json", registry)
+          (out / "commands.md").write_text(render_commands(registry), encoding="utf-8")
+          verify_snapshot(image=image, version=version, snapshot=out / "commands.json")
+          capture_describe(out, image, version)
+          rows = load_registry(out / "commands.json")
+          load_complete(out, rows)
+          old = json.loads(pathlib.Path("reference/solidcraft/versions/0.73.0/commands.json").read_text())
+          old_by_id = {row["id"]: row for row in old}
+          new_by_id = {row["id"]: row for row in registry}
+          added = sorted(new_by_id.keys() - old_by_id.keys())
+          removed = sorted(old_by_id.keys() - new_by_id.keys())
+          changed = sorted(key for key in old_by_id.keys() & new_by_id.keys() if old_by_id[key] != new_by_id[key])
+          manifest = {
+              "status": "unreleased runtime candidate; not accepted evidence",
+              "version": version,
+              "runtime_image": image,
+              "runtime_commit": "313f2d69834b94cd628f23e4674d139e7aaccaff",
+              "upstream_commit": "65d831b41fe8661bf5683c80266a86f9333499a2",
+              "previous_version": "0.73.0",
+              "command_count": len(registry),
+              "added": added, "removed": removed, "changed": changed,
+          }
+          write_describe_snapshot(out / "CANDIDATE.json", manifest)
+          print(json.dumps({**manifest, "added": len(added), "removed": len(removed), "changed": len(changed)}, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: solidcraft-074-unreleased-reference
+          path: build/preview-candidate
+          if-no-files-found: error
