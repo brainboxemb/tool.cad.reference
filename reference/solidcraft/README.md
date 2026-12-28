@@ -18,6 +18,7 @@ Imported byte-for-byte from [Forge main at 11d876a](https://github.com/brainboxe
 | [0.61.0](versions/0.61.0/SOURCE.md) | Complete registry + full describe |
 | [0.73.0](versions/0.73.0/SOURCE.md) | Complete registry + full describe |
 | [0.74.0](versions/0.74.0/SOURCE.md) | Complete registry + full describe |
+| [0.75.0](versions/0.75.0/SOURCE.md) | Complete registry + full describe |
 
 The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. Registry diffs use exact JSON registry fields; the historic 0.42.0 Markdown is never used as a registry. The 0.42.0 canonical capture has its own SOURCE.md. Describe snapshots are retained separately and automatically compared across adjacent fully captured versions.
 
@@ -45,6 +46,7 @@ Both missing registries were captured and independently re-read for equality in 
 | 0.61.0 | 1144 | 1080 | 1078 |
 | 0.73.0 | 1247 | 1189 | 1186 |
 | 0.74.0 | 1253 | 1195 | 1192 |
+| 0.75.0 | 1264 | 1206 | 1203 |
 
 0.52.0 was captured from released runtime v0.3.9 with two matching native reads; see [registry provenance](versions/0.52.0/SOURCE.md), [describe provenance](versions/0.52.0/DESCRIBE_SOURCE.json) and [capture run 46390623687](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46390623687). Reproduce into a fresh output directory using the [candidate procedure](../../docs/capture.md) with `--backend solidcraft --version 0.52.0 --runtime-release v0.3.9 --upstream-commit 4ae1032cb75d15c45d07621107834ada04294aa7`.
 
@@ -63,3 +65,5 @@ Generated schema differences are available as schema-changes-from-<version>.json
 0.73.0 was captured from immutable runtime v0.3.15 with independently matching native reads; see [registry provenance](versions/0.73.0/SOURCE.md), [describe provenance](versions/0.73.0/DESCRIBE_SOURCE.json) and [capture run 51953604469](https://github.com/brainboxemb/tool.cad.reference/actions/runs/51953604469). Relative to 0.61.0, the registry adds 103 command IDs and removes none. All 1144 retained registry records differ in at least one field; this is metadata comparison, not a count of breaking changes.
 
 0.74.0 was captured from immutable runtime v0.3.16 with independently matching native reads; see [registry provenance](versions/0.74.0/SOURCE.md), [describe provenance](versions/0.74.0/DESCRIBE_SOURCE.json) and [capture run 52065360800](https://github.com/brainboxemb/tool.cad.reference/actions/runs/52065360800). Relative to 0.73.0, six command IDs are added, none removed, 55 retained registry records and 120 retained typed describe records changed. Metadata differences are not geometry compatibility evidence.
+
+0.75.0 was captured from immutable runtime v0.3.17 with independently matching native reads; see [registry provenance](versions/0.75.0/SOURCE.md), [describe provenance](versions/0.75.0/DESCRIBE_SOURCE.json) and [capture run 52283944197](https://github.com/brainboxemb/tool.cad.reference/actions/runs/52283944197). Relative to 0.74.0, eleven command IDs are added, none removed, 58 retained registry records and 159 retained typed describe records changed. Metadata differences are not geometry compatibility evidence.

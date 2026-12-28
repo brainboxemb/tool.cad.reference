@@ -1,0 +1,115 @@
+[
+  {
+    "id": "contact.check",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "No parameters: `contact.enable_all` (every occurrence takes part in contact, as one set),\n`contact.disable_all` (contact off), `contact.list` and `contact.check` (read only).",
+      "title": "ContactNoParams",
+      "type": "object"
+    },
+    "label": "Check Contact",
+    "output": {
+      "$defs": {
+        "ContactCollision": {
+          "description": "Two occurrences whose bodies pass through each other.",
+          "properties": {
+            "a": {
+              "description": "The occurrences' names.",
+              "type": "string"
+            },
+            "b": {
+              "type": "string"
+            },
+            "depth_mm": {
+              "description": "The witnessed depth in millimetres. If the maximum could not be bounded to the contact\ntolerance, the bodies also appear in `unchecked` and this depth is a lower bound: 0 for a\npair decided by the volume the bodies share (a body with no depth bound, such as an offset\nface, or a depth search that ran out of work).",
+              "format": "double",
+              "type": "number"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "a",
+            "b",
+            "depth_mm"
+          ],
+          "type": "object"
+        },
+        "ContactUnchecked": {
+          "description": "A body `contact.check` could not check.",
+          "properties": {
+            "body": {
+              "description": "The body's name.",
+              "type": "string"
+            },
+            "code": {
+              "description": "Why, as a stable code: `mesh` (a mesh body), `placement` (its placement could not be\napplied), `overlap` (the kernel could not measure the pair to the contact tolerance), or\n`not_in_component` (Enable All Contact checks the bodies of components; this one is in none).",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "occurrence": {
+              "description": "The contact set member (occurrence) the body is in; empty for a body in no component.",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why it was not checked, in English.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "occurrence",
+            "body",
+            "code",
+            "reason"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `contact.check` returns.",
+      "properties": {
+        "collisions": {
+          "description": "The pairs of occurrences in one contact set whose bodies pass through each other now;\nnone while contact is off.",
+          "items": {
+            "$ref": "#/$defs/ContactCollision"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unchecked": {
+          "description": "Bodies of an active contact set without a complete measurement. These include mesh bodies,\nbodies whose placement failed, and bodies in pairs the kernel could not measure to the\ncontact tolerance. Enable All Contact also lists bodies in no component.",
+          "items": {
+            "$ref": "#/$defs/ContactUnchecked"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "collisions"
+      ],
+      "title": "ContactCheck",
+      "type": "object"
+    },
+    "params": "\u2192 collisions: [{a, b, depth_mm}], one for each pair of bodies whose boundary penetrates the other body beyond the contact tolerance, in two occurrences of one unsuppressed contact set (under Enable All Contact, in any two occurrences). Coincident boundaries have zero penetration. A pair the depth search gives no bound for (a body with an offset or other procedural face, or the command's depth work ran out) is decided by the volume the bodies share: any shared volume, coincident copies included, is a collision. Each set lists its own pairs. a and b name the occurrences. depth_mm is the measured depth or its lower bound if the pair could not be measured completely (0 for a pair decided by shared volume). unchecked?: [{occurrence, body, code, reason}], bodies checked only partly or skipped. The code is mesh (a mesh body), placement (invalid placement), overlap (incomplete overlap measurement) or not_in_component (a body in no component under Enable All Contact; occurrence is empty). reason explains the code in English. While contact is off, collisions is empty and unchecked is absent.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
