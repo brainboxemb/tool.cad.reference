@@ -1,0 +1,122 @@
+[
+  {
+    "id": "material.contact",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Set how a material, built-in or this design's, touches others in a simulation: its friction\nand restitution, or clear them. The OpenUSD physics export writes them as a physics material on\nthe colliders of the bodies made of it. One undo step.",
+      "properties": {
+        "clear": {
+          "default": null,
+          "description": "True clears the material's contact properties. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "dynamic_friction": {
+          "default": null,
+          "description": "The friction coefficient while sliding, 0 to 100.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "material": {
+          "description": "The material, built-in or this design's.",
+          "type": "string"
+        },
+        "restitution": {
+          "default": null,
+          "description": "The share of the approach speed a bounce keeps, 0 to 1. Default: 0.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "static_friction": {
+          "default": null,
+          "description": "The friction coefficient before sliding starts, 0 to 100.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "material"
+      ],
+      "title": "MaterialContactParams",
+      "type": "object"
+    },
+    "label": "Material Contact",
+    "output": {
+      "$defs": {
+        "MaterialContact": {
+          "description": "A material's contact properties as `material.contact` and `material.inspect` return them.",
+          "properties": {
+            "dynamic_friction": {
+              "format": "double",
+              "type": "number"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "restitution": {
+              "format": "double",
+              "type": "number"
+            },
+            "static_friction": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "static_friction",
+            "dynamic_friction",
+            "restitution"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `material.contact` returns.",
+      "properties": {
+        "contact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialContact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its contact properties now; null when cleared."
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "material": {
+          "description": "The material's name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "material",
+        "contact"
+      ],
+      "title": "MaterialContactResult",
+      "type": "object"
+    },
+    "params": "material: built-in or design-owned name; static_friction, dynamic_friction: 0\u2013100; restitution? (0\u20131, default 0); or clear: true. How the material touches others in a simulation: the OpenUSD physics export writes it as a physics material on the colliders of the bodies made of it",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
