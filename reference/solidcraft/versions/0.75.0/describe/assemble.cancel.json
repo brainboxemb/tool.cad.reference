@@ -1,0 +1,44 @@
+[
+  {
+    "id": "assemble.cancel",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "No parameters: an empty object, as the handlers take it.",
+      "title": "NoParams",
+      "type": "object"
+    },
+    "label": "Cancel Assemble",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `assemble.begin`, `assemble.finish` and `assemble.cancel` return.",
+      "properties": {
+        "assembling": {
+          "description": "Whether Assemble mode is open now.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "steps": {
+          "description": "How many changes were made in the mode: kept as one undo step by Finish, dropped by\nCancel; 0 from Begin.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "assembling",
+        "steps"
+      ],
+      "title": "ModeResult",
+      "type": "object"
+    },
+    "params": "Leaves Assemble mode without keeping what changed in it: every part goes back to where it was when the mode began, as one step that Undo brings back. Refused when the undo history no longer leads back there (use Undo instead).",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

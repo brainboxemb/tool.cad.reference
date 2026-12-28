@@ -1,0 +1,64 @@
+[
+  {
+    "id": "weld.execution_class",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Set, clear or read the design's execution class to EN 1090-2 (#24180 W43).",
+      "properties": {
+        "class": {
+          "default": null,
+          "description": "EXC1, EXC2, EXC3 or EXC4: the class to set.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clear": {
+          "default": null,
+          "description": "True: remove the class. Without class or clear the class is only read.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "title": "WeldExecutionClassParams",
+      "type": "object"
+    },
+    "label": "Execution Class",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "The design's execution class after the command.",
+      "properties": {
+        "execution_class": {
+          "description": "EXC1 to EXC4, or null when the design has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "execution_class"
+      ],
+      "title": "WeldExecutionClass",
+      "type": "object"
+    },
+    "params": "class?: EXC1|EXC2|EXC3|EXC4, sets the design's execution class to EN 1090-2; clear?: true removes it; neither: reads it \u2192 execution_class (null when none). The class is saved as given; nothing is derived from it",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

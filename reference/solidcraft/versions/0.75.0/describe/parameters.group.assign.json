@@ -1,0 +1,61 @@
+[
+  {
+    "id": "parameters.group.assign",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Move a parameter into a group. An explicit null removes its assignment.",
+      "properties": {
+        "group": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "group"
+      ],
+      "title": "ParamGroupAssign",
+      "type": "object"
+    },
+    "label": "Assign Parameter to Group",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "group": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "group"
+      ],
+      "title": "ParamGroupAssigned",
+      "type": "object"
+    },
+    "params": "name: a user parameter, group: id or null to unassign",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

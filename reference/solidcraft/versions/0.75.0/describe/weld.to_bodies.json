@@ -1,0 +1,123 @@
+[
+  {
+    "id": "weld.to_bodies",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Convert welds to bodies (W78): each bead copied into a body of its own, as any other.",
+      "properties": {
+        "ids": {
+          "default": [],
+          "description": "Weld identities returned by weld.create; none: every weld.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "title": "WeldToBodiesParams",
+      "type": "object"
+    },
+    "label": "Convert Welds to Bodies",
+    "output": {
+      "$defs": {
+        "WeldBodyMade": {
+          "description": "A bead that is a body now.",
+          "properties": {
+            "body": {
+              "description": "The body's name.",
+              "type": "string"
+            },
+            "feature": {
+              "description": "The base feature that holds the body.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "weld": {
+              "description": "The weld's identity.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "weld",
+            "feature",
+            "body"
+          ],
+          "type": "object"
+        },
+        "WeldNotConverted": {
+          "description": "A weld left as it is.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "why": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "why"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "The welds converted to bodies, and those that could not be.",
+      "properties": {
+        "converted": {
+          "items": {
+            "$ref": "#/$defs/WeldBodyMade"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "skipped": {
+          "items": {
+            "$ref": "#/$defs/WeldNotConverted"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "converted",
+        "skipped"
+      ],
+      "title": "WeldsToBodies",
+      "type": "object"
+    },
+    "params": "ids?: weld identities (else every weld) \u2192 converted: [{weld, feature, body}], a base feature per bead holding a copy of it, an ordinary body that does not follow the weld or its parts; skipped: [{id, name, why}]. The welds stay, their own beads not drawn while the bodies are there. One undo step; refused when none can be converted",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
