@@ -68,7 +68,8 @@ jobs:
           path: build/staged-mitcad
       - name: Stage new snapshots on review branch only
         env:
-          EXPECTED_DIGEST: 630e287452ee28ad2284b47911404391522157cf899bf9fbde220abf7a092e98
+          EXPECTED_DIGEST: PENDING_VERIFIED_RELEASE_DIGEST
+          EXPECTED_MITCAD_DIGEST: PENDING_VERIFIED_MITCAD_RELEASE_DIGEST
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = "issue/140-release-snapshot"
