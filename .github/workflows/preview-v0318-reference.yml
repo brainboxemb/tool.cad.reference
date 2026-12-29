@@ -1,0 +1,103 @@
+name: SolidCraft 0.76 unreleased candidate reference
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - '.github/workflows/preview-v0318-reference.yml'
+permissions:
+  contents: read
+  packages: read
+jobs:
+  capture:
+    if: github.event.pull_request.head.ref == 'issue/140-preview-capture' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ./modules/solidcraft -e ./modules/mitcad -e ./modules/comparison -e ./modules/reference
+      - name: Capture exact digest without accepting a released snapshot
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          from cad_reference_solidcraft.capture import capture_runtime, verify_snapshot, write_describe_snapshot, render_commands
+          from cad_reference_solidcraft.describe import capture as capture_describe
+          from cad_reference_comparison.registry import load_registry
+          from cad_reference_comparison.schema import load_complete
+          image = "ghcr.io/brainboxemb/cad-solidcraft@sha256:PENDING_VERIFIED_SOLIDCRAFT_DIGEST"
+          version = "0.76.0"
+          out = pathlib.Path("build/preview-candidate")
+          out.mkdir(parents=True, exist_ok=False)
+          cli, registry = capture_runtime(image)
+          assert cli == "solidcraft-cli " + version, cli
+          write_describe_snapshot(out / "commands.json", registry)
+          (out / "commands.md").write_text(render_commands(registry), encoding="utf-8")
+          verify_snapshot(image=image, version=version, snapshot=out / "commands.json")
+          capture_describe(out, image, version)
+          rows = load_registry(out / "commands.json")
+          load_complete(out, rows)
+          old = json.loads(pathlib.Path("reference/solidcraft/versions/0.75.0/commands.json").read_text())
+          old_by_id = {row["id"]: row for row in old}
+          new_by_id = {row["id"]: row for row in registry}
+          added = sorted(new_by_id.keys() - old_by_id.keys())
+          removed = sorted(old_by_id.keys() - new_by_id.keys())
+          changed = sorted(key for key in old_by_id.keys() & new_by_id.keys() if old_by_id[key] != new_by_id[key])
+          manifest = {
+              "status": "unreleased runtime candidate; not accepted evidence",
+              "version": version,
+              "runtime_image": image,
+              "runtime_commit": "PENDING_VERIFIED_RUNTIME_COMMIT",
+              "upstream_commit": "3aa20ac35a1bfc89460ce4aa8a596d3f2159d798",
+              "previous_version": "0.75.0",
+              "command_count": len(registry),
+              "added": added, "removed": removed, "changed": changed,
+          }
+          write_describe_snapshot(out / "CANDIDATE.json", manifest)
+          print(json.dumps({**manifest, "added": len(added), "removed": len(removed), "changed": len(changed)}, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: solidcraft-076-unreleased-reference
+          path: build/preview-candidate
+          if-no-files-found: error
+  mitcad-capture:
+    if: github.event.pull_request.head.ref == 'issue/140-preview-capture' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ./modules/mitcad
+      - name: Capture and compare Mitcad native reference without acceptance
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          from cad_reference_mitcad.capture import capture
+          from cad_reference_mitcad.snapshot import validate_snapshot
+          out = pathlib.Path("build/preview-mitcad")
+          image = "ghcr.io/brainboxemb/cad-mitcad@sha256:PENDING_VERIFIED_MITCAD_DIGEST"
+          capture(image, "0.98.0", "f6dbc104d5589b6311d7512d4da0dd6f158f0dd5", out)
+          validate_snapshot(out)
+          old = pathlib.Path("reference/mitcad/versions/0.86.0")
+          before = json.loads((old / "vocabulary.json").read_text())
+          after = json.loads((out / "vocabulary.json").read_text())
+          comparison = {}
+          for kind in ("commands", "queries", "features"):
+              a, b = set(before[kind]), set(after[kind])
+              comparison[kind] = {"added": sorted(b-a), "removed": sorted(a-b), "changed": sorted(k for k in a & b if (old/kind/(k+".json")).read_bytes() != (out/kind/(k+".json")).read_bytes())}
+          (out / "PREVIEW_COMPARISON.json").write_text(json.dumps(comparison, indent=2)+"\n")
+          print(json.dumps({k: {n: len(v) for n,v in d.items()} for k,d in comparison.items()}, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mitcad-098-unreleased-reference
+          path: build/preview-mitcad
+          if-no-files-found: error
