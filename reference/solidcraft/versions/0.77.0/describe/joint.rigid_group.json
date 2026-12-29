@@ -1,0 +1,76 @@
+[
+  {
+    "id": "joint.rigid_group",
+    "input": {
+      "$defs": {
+        "OccurrenceKey": {
+          "description": "An occurrence by id or name (0 or `root`: the root), or the name of a component: its first occurrence.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "OccurrenceList": {
+          "description": "2 to 1000 occurrences, each by id or name.",
+          "items": {
+            "$ref": "#/$defs/OccurrenceKey"
+          },
+          "maxItems": 1000,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Join occurrences so that they move together, as they are: a rigid joint, made as built, from\nthe first occurrence to each of the others. One undo step for each joint.",
+      "properties": {
+        "occurrences": {
+          "$ref": "#/$defs/OccurrenceList",
+          "description": "The occurrences, each by id or name: 2 to 1000. The first is the one the others are joined\nto."
+        }
+      },
+      "required": [
+        "occurrences"
+      ],
+      "title": "RigidGroupParams",
+      "type": "object"
+    },
+    "label": "Rigid Group",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `joint.rigid_group` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "joints": {
+          "description": "The rigid joints made, by id: one for each occurrence after the first.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "joints"
+      ],
+      "title": "RigidGroupResult",
+      "type": "object"
+    },
+    "params": "occurrences: [ids or names] (move together, as they are)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
