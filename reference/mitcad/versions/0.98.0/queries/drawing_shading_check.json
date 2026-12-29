@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Shaded drawing views > The nearest face in front",
+    "permitted": true,
+    "purpose": "Checks that the shaded views of a drawing sheet show the nearest face at each point: for each shaded view, its triangles, the polygons it paints and the sample points where a face behind another one shows.",
+    "query": "drawing_shading_check",
+    "section": "The nearest face in front",
+    "sections": [],
+    "text": "Shaded drawing views > The nearest face in front\n\n| Query | Fields | Result |\n|---|---|---|\n| `drawing_shading_check` | `drawing`, `sheet` (0), `view` (every shaded view of the sheet when left out), `samples` (1 to 4000, 400: sample points along the longer side of each view's faces) | `views` (each `view`, `triangles`, `polygons`, `samples`, `hidden_shown`, `unpainted`, `worst`), `errors` (by view: why a view chosen could not be drawn) |\n\n### Shaded drawing views > The nearest face in front\n\n`drawing_shading_check` tells whether a sheet's shaded views show the\nnearest face, for tests and for a report on a view that looks wrong. Each\nshaded view is drawn as the sheet draws it and its triangles are sampled\non that grid: at each point inside a triangle, whether the polygon painted\nlast there is of the nearest triangle. Points on a triangle's edge are\nleft out.\n\n```json\n{\"query\": \"drawing_shading_check\", \"drawing\": \"Drawing1\", \"view\": 5, \"samples\": 400}\n```\n",
+    "truncated": false
+  }
+]

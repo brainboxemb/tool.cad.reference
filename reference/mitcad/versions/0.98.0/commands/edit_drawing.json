@@ -1,0 +1,228 @@
+[
+  {
+    "brief": false,
+    "command": "edit_drawing",
+    "path": "Drawings in the design",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Renames a drawing and sets the defaults of its dimensions and annotations. Result: drawing. Its reference: model_reference {\"command\": \"edit_drawing\"}.",
+      "examples": [
+        {
+          "cmd": "edit_drawing",
+          "decimals": 1,
+          "drawing": "D1",
+          "name": "Bracket"
+        },
+        {
+          "cmd": "edit_drawing",
+          "drawing": "D1",
+          "standard": "asme"
+        }
+      ],
+      "properties": {
+        "center_dimension_text": {
+          "description": "Center Dimension Text: while Snap to Grid is on, a linear dimension placed, dragged or re-attached on the grid keeps its text in the middle between its extension lines, the middle of its line on the grid",
+          "type": "boolean"
+        },
+        "center_pattern": {
+          "description": "The pattern of its center marks and centerlines added by hand without their own; null: long dash dotted (a small circle's cross continuous)",
+          "enum": [
+            "continuous",
+            "dashed",
+            "chain",
+            "phantom",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "center_reach": {
+          "description": "How much further every end of its center marks and centerlines added by hand reaches, paper mm, -100 to 100, added to each one's own; null: 0; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cmd": {
+          "const": "edit_drawing"
+        },
+        "decimal_separator": {
+          "description": "Decimal Separator: the numbers the drawing writes (dimensions, tolerances, computed table cells, filled values) with a point (12.5) or a comma (12,5)",
+          "enum": [
+            "point",
+            "comma"
+          ],
+          "type": "string"
+        },
+        "decimals": {
+          "description": "The decimals of its dimensions and annotations without their own; null sets it back to its default",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "dimension_color": {
+          "description": "New Dimension Color: the color a dimension (linear, angle, radius, diameter, ordinate) added from now on without its own takes; dimensions there keep theirs, other annotations stay Auto; null: none, new dimensions are Auto",
+          "enum": [
+            "red",
+            "yellow",
+            "green",
+            "cyan",
+            "blue",
+            "magenta",
+            "gray",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drag_box": {
+          "description": "Show Dimension Drag Box: a dimension dragged in the app shows its whole box as well as itself",
+          "type": "boolean"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "extension_gap": {
+          "description": "Extension Line Gap: how far every extension line of its dimensions, edge extensions and datum labels stands off what it starts from (past the tip of a center mark's arm it runs along), paper mm, 0 to 10; null: 1; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "extra_thick_width": {
+          "description": "Custom Line Widths' Extra Thick Line Width, paper mm, 0.05 to 2; null: 0.7; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fraction_precision": {
+          "description": "Fraction Precision: the denominator its fractions are rounded to (1/2 to 1/64 inch); null: 64",
+          "enum": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            null
+          ],
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "grid": {
+          "description": "Its grid's step, paper mm, 0.1 to 100; null: 5; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "label_height": {
+          "description": "View Label Height: the letters' height of every view's label (SECTION A-A, DETAIL B) and of its section lines' and detail circles' letters, paper mm, 1.8 to 20; null: 5; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "length_display": {
+          "description": "Length Display: the lengths its dimensions, hole callouts and tables write on its inch and foot sheets, as decimals (the default), fractional inches (122 1/2\") or feet and fractional inches (10' 2 1/2\"); metric sheets stay decimal",
+          "enum": [
+            "decimal",
+            "fractional_inches",
+            "feet_inches"
+          ],
+          "type": "string"
+        },
+        "letter_gap": {
+          "description": "How far its sections' letters stand behind their arrows on the cutting line, paper mm, 0 to 100; null: 1.5; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "line_widths": {
+          "description": "Line Widths: the widths of every narrow, wide and extra wide line of the drawing (views, annotations, sheet, print and every export): iso_128 0.18/0.35/0.7 mm (the default), asme_y14_2 0.3/0.6/1.2 mm (ASME Y14.2 gives the thin 0.3 and thick 0.6 mm; it has no extra-thick width, so 1.2 mm is MitCad's own, twice the thick line), custom its thin_width, thick_width and extra_thick_width; hatching and the frame keep theirs; Standard does not change it",
+          "enum": [
+            "iso_128",
+            "asme_y14_2",
+            "custom"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Its new name",
+          "type": "string"
+        },
+        "paper_units": {
+          "description": "Paper Units: the length unit (mm, cm, m, in, ft, um, mil) the application shows and takes its Drawing settings' paper lengths in on every sheet; they stay stored in paper mm and nothing drawn, printed or exported changes; null: the shown sheet's Units; null sets it back to its default",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sections_along_line": {
+          "description": "New section views cut only along their line (bounded) unless the command says otherwise",
+          "type": "boolean"
+        },
+        "snap_grid": {
+          "description": "Snap to Grid: views placed or dragged snap their place to the sheet's grid, annotations on a view to their view's grid (drawing_snap tells where)",
+          "type": "boolean"
+        },
+        "standard": {
+          "description": "The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); every dimension of the drawing follows",
+          "enum": [
+            "iso",
+            "asme"
+          ],
+          "type": "string"
+        },
+        "text_height": {
+          "description": "The letters' height of its annotations without their own, mm; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "thick_width": {
+          "description": "Custom Line Widths' Thick Line Width, paper mm, 0.05 to 2; null: 0.35; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "thin_width": {
+          "description": "Custom Line Widths' Thin Line Width, paper mm, 0.05 to 2; null: 0.18; null sets it back to its default",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "edit_drawing",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Drawings in the design",
+    "sections": [],
+    "text": "Drawings in the design\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_drawing` | `drawing`, `name`, and the drawing's settings ([Drawing settings](#drawing-settings)): `decimals`, `text_height`, `standard`, `center_pattern`, `center_reach`, `letter_gap`, `sections_along_line`, `drag_box`, `extension_gap`, `decimal_separator`, `grid`, `snap_grid`, `label_height`, `paper_units`, `line_widths` with `thin_width`, `thick_width` and `extra_thick_width`, `length_display`, `fraction_precision`, `dimension_color`; a cut sheet takes its `name` only | `drawing`; undo step `Rename Drawing1` (a name alone) or `Edit Drawing1` |\n\n## Drawings in the design\n\nOn a cut sheet ([Cut sheets](manufacturing.md#cut-sheets)) the generic\ncommands work on its parts as on views: `edit_drawing_view` with `place`,\n`move` or `rotation` (any other field is refused), `delete_drawing_view`,\n`edit_drawing` (its name) and `delete_drawing`; `add_drawing_view` is\nrefused. `export_drawing` with the cut sheet as `drawing` writes it as\n`export_cut_sheet` does, without labels.\n\n## Drawing settings\n\n`edit_drawing` sets the drawing's settings (Drawing settings in the\napplication; `add_drawing` takes `decimals`, `text_height`, `standard` and\n`dimension_color`). They are kept in the drawing's `defaults` in the file, each\nleft out while unset, so that a drawing without them draws as their\ndefaults say; the `drawing` query gives each under its name (null while\nunset, where a default is named). Every change is one undo step\n(`Edit Drawing1`).\n\n```json\n{\"cmd\": \"edit_drawing\", \"drawing\": \"D1\", \"decimals\": 1, \"text_height\": 2.5}\n{\"cmd\": \"edit_drawing\", \"drawing\": \"D1\", \"decimal_separator\": \"comma\"}\n{\"cmd\": \"edit_drawing\", \"drawing\": \"D1\", \"paper_units\": \"in\"}\n{\"cmd\": \"edit_drawing\", \"drawing\": \"D1\", \"paper_units\": null}\n{\"cmd\": \"edit_drawing\", \"drawing\": \"D1\", \"dimension_color\": \"blue\"}\n```\n\nA value out of its range or not one of its values is refused in words.\n`add_drawing_annotation` and `edit_drawing_annotation` take `height` for\nevery annotation (`null`: the drawing's again). File: the drawing's\n`defaults` (`decimals`, `text_height`, `standard`, …) and an annotation's\n`height`, each left out when none.\n\nCode: `core/model/src/drawing/def.rs` (`DrawingDefaults`),\n`core/model-api/src/drawings.rs` (`edit_drawing`).\n\n### Drawing settings > The dimensioning standard\n\nA drawing's dimensions are written to ISO 129-1 (`iso`, the default) or\nASME Y14.5 (`asme`); the model's 3D annotations keep ISO 129-1.\n`add_drawing` takes `standard`; left out, the template's (the built-in\nANSI template's is `asme`, ISO's `iso`; [Drawing templates and revisions](#drawing-templates-and-revisions)),\nelse `iso`. `edit_drawing` takes `standard`: every dimension of the\ndrawing follows. The `drawing` query gives `standard`; the file the\ndrawing's `defaults.standard`, left out for `iso`, so a file without it\nopens as ISO. A template's optional `standard` is what a drawing made\nwith it starts with, as its `projection`; `save_drawing_template` keeps\nthe drawing's.\n\n### Drawing settings > Labels and letters of views\n\nCode: `DrawingDefaults::label_height` and `DrawingView::letter_offsets`\nin `core/model/src/drawing/def.rs`; `PlacedView::label_group`,\n`section_letters`, `section_letters_at`, `section_letter_box`,\n`SectionMark::letter_offsets` and `detail_circle` in\n`core/model-drawing/src/compose.rs`; `edit_drawing` and\n`edit_drawing_view` in `core/model-api/src/drawings.rs`;\n`core/model-api/src/drawing_spacing.rs`. Tests:\n`core/model-tests/drawing-views/src/label_height_tests.rs` (5 mm while\nunset; 3.5 mm for a section's label and letters and a detail's label and\nletter, saved, undone and redone; a 12 mm label 16 mm under its view and\nits letters moved behind their arrows; dragged labels keeping their\noffsets; heights out of range refused),\n`core/model-tests/drawing-views/src/section_letter_tests.rs` (each letter\nalone, reset, the parent moved, flipped, saved and reopened, the letters'\ngap, a half section's mark, new sections along their line). The panel:\n[app/COMMANDS.md](../../../../app/COMMANDS-3.md#drawing-center-line-ends-section-letters-and-drawing-settings-mitcad3466-github-1169).\n\n### Lines of a view > Pens\n\nLines follow ISO 128's 0.35 series, from one table (`Pen::width` in\n`core/model-drawing/src/sheet.rs`) for the PDF and SVG writers and the\napplication's sheet: visible edges 0.35 mm; dimensions, leaders, tangent\nedges and a thread's roots 0.18 mm; hidden edges 0.18 mm dashed, as ISO\n128 draws hidden outlines narrow; hatching 0.13 mm; the frame 0.5 mm; the\ncutting plane 0.18 mm long dash dotted with its arrows and letter. A\ndrawing's Line Widths (`edit_drawing`'s `line_widths`,\n[Drawing settings](#drawing-settings)) set other widths for the width\nclasses. The `drawing` query's `pens` give the writers' widths and dashes\nin sheet millimetres; the application draws the sheet with them.\n\n## Snap to Grid\n\nA drawing keeps a grid and a switch with its Drawing settings\n(`DrawingDefaults`, saved with it): `edit_drawing` takes `grid` (the step,\npaper mm, 0.1 to 100; `null`: 5 mm) and `snap_grid` (true or false).\nRefused in words: `a drawing's grid step is 0.1 to 100 mm`. The `drawing`\nquery answers both, `grid` as the step in use (5 when the drawing has\nnone of its own).\n\n### Snap to Grid > Labels and letters moved\n\nCode: `core/model-drawing/src/grid.rs` (the grid's arithmetic and the\nsnaps), `annotate::placing_point`, `core/model-api/src/drawing_spacing.rs`\n(`drawing_snap`, `snap_point`, `snap_new`), `core/model-api/src/drawings.rs`\n(`edit_drawing`, `add_drawing_view`'s `on_grid`, `edit_drawing_view`'s\nletters, `label_move`, `label_offset`, the sheet's `label_at` and\n`letter_at`), `mitcad_model_drawing::compose` (`PlacedView::label_group`,\n`PlacedView::label_at`, `detail_letter_at`, `detail_letter_box`,\n`DetailMark::letter_offset`). Tests:\n`core/model-tests/drawing-views/src/grid_snap_tests.rs` (the mock kernel:\nthe grid and the switch kept, refused out of range, saved and read back,\nundone; a view dragged lands its place on a 5 mm point, free and off as\ndragged; a projected view snaps along its parent only and stays in line;\na new view placed `on_grid` takes a grid point, its projected view along\nit; a dimension's line and text, and a note's text, land on the view's\ngrid (through its place, not the sheet's origin) and stay on it when the\nview is dragged onto the sheet's grid; a text on the sheet snaps to the\nsheet's grid), `core/model-tests/drawing-views/src/grid_picks_tests.rs`\n(points, labels, letters, Line, Arc, Break and Detail View),\n`core/model-tests/drawing-views/src/silhouette_tests.rs` (a section's and\na detail's labels dragged, moved with their views, put back and kept in\nthe file), the unit tests of `grid.rs`; the Linux UI test\n`tools/ui-drawing-snap-grid-test.sh`.\n\n#### Annotations on drawing views > Dimensions > Linear and ordinate dimensions\n\n**Extension lines.** Every extension line of a drawing stands off what it\nstarts from by the drawing's Extension Line Gap (`edit_drawing`'s\n`extension_gap`, paper mm, 0 to 10, 1 when unset: [Drawing settings that\nannotations follow](#drawing-settings-that-annotations-follow)): linear\nand aligned dimensions (also a radius or a diameter across a round face\nseen from the side), ordinate dimensions, angular dimensions' rays, edge\nextensions (one edge run on, or two to their corner), the run-on lines of\ndatum labels, feature control frames, surface finish and weld symbols,\nand the dimensions a view retrieves from sketches. The overall dimensions\nan export without a stored drawing adds (`compose::compose` by\n`DrawingOptions::dimensions`) keep 1 mm. When an end of a linear, aligned\nor ordinate dimension is a circle's centre (a circle picked, its centre\nor a point there) that a centre mark of the view marks (its automatic\ncentre marks while they are on, or a shown `center_mark` annotation on\nthe circle seen end on) and its extension line runs along one of the\nmark's arms within a degree, the line starts at that arm's tip plus the\ngap: the rim, 2.5 mm, the arm's own reach and the drawing's\n`center_reach` (`annotate::center_mark_arms`). Otherwise (across the\narms, no mark, a mark hidden) it starts at the centre plus the gap. The\nmeasured value stays the centre's. Where the dimension line's foot lies\nwithin the arm and its gap, no extension line is drawn. A pick of an\narm's outer end is a point of its own and starts the gap off that end.\nThe sheet's groups carry the lines, so picks on them, a dimension's drag\npreview, print and every export show the same lines (`Frame::extension_gap`,\n`Frame::marks`, `MarkTips`, `extension_start` in `annotate.rs`;\n`ViewAt::extension_gap`, `ViewAt::mark_tips`, `marks_drawn` in\n`drawing_annotations.rs`; tests `core/model-drawing/src/extension_gap_4359_tests.rs`,\n`core/model-tests/drawing-views/src/extension_gap_tests.rs`).\n\n## Weld symbols on drawing views\n\nA drawing annotation of the type `weld` on a view, drawn by the drawing's\nstandard (`edit_drawing`'s `standard`, a template's default): **ISO 2553**\nunder `iso`, **AWS A2.4** under `asme`. [`propose_drawing_welds`](#propose_drawing_welds)\nproposes them for BUILD's joints or the model's welds.\n\n## Drawing settings that annotations follow\n\nSettings of a drawing and of its views that decide how annotations and\nlines are written and drawn. The commands that set them,\n`edit_drawing`, `add_drawing_view` and `edit_drawing_view`, are described\nin [Drawing views](drawing-views.md); the [`drawing`](#drawing) query\nanswers each setting under its name.\n\n**Line Widths.** `edit_drawing` takes `line_widths`: `iso_128` (0.18,\n0.35, 0.7 mm; the default, left out of the file), `asme_y14_2` (0.3, 0.6,\n1.2 mm: ASME Y14.2 gives the thin and the thick width, 0.3 and 0.6 mm; it\nhas no extra-thick width, so the 1.2 mm is MitCad's own, twice the thick\nline, the step ISO 128's series takes) or `custom`, with\n`thin_width`, `thick_width` and `extra_thick_width` (paper mm, 0.05 to 2,\nrefused in words outside; `null` ISO 128's; kept while another set is\nchosen). One undo step (`Edit <drawing>`). The `drawing` query answers\n`line_widths`, the three Custom widths and `widths` (the three it draws\nwith). Every pen of a width class takes its width (`Pen::width_in` with\n`LineWidths`, from `DrawingDefaults::line_widths`): Thin, Hidden, Chain,\nPhantom; Thick and Extra Thick with their dashed, long dash dotted and long\ndash double dotted forms. Hatch (0.13) and Frame (0.5) keep theirs. The\nsheet carries them (`Sheet::widths`, set by `SheetSetup::widths`): the\ndrawing query's `pens`, the SVG (and so print), the PDF, the DXF's layer\nline weights (the nearest standard weight) and the DWG, and the details\nsmaller than the pen and the short edges measured by it\n(`convention::simplified_with`). The drawing's `standard` does not change\nthem. A File › Export Drawing laid out without a stored drawing and a cut\nsheet draw ISO 128's. A thread's crests and its end line take the body's\nor the component's Edit Line pen, and an edge's (This Edge) where they lie\non it (the crest circle on a hole's mouth seen end on); the roots stay\nthin. Code: `core/model-drawing/src/convention.rs` (`detail_size_with`,\n`simplified_with`, `ThreadInput::pen_source`),\n`core/model-drawing/src/sheet.rs` (`LineWidths`, `Pen::width_in`,\n`Sheet::widths`), `svg.rs`, `pdf.rs`, `dxf.rs`, `compose.rs`;\n`core/model/src/drawing/def.rs` (`LineWidthSet`,\n`DrawingDefaults::line_widths`); `core/model-api/src/drawings.rs`\n(`edit_drawing`, `pens_json`). Tests: `core/model-drawing/src/convention_tests.rs`\n(the body's and the edge's pens on a fitting bore's crests, the widths of\nevery pen by set, the details measured by them, the SVG, PDF and DXF\nwriters; `a_threads_crests_and_end_take_its_bodys_pen_and_its_roots_stay_thin`,\n`a_threads_crest_circle_end_on_takes_its_bodys_pen`);\n`core/model-tests/drawing-views` (`line_widths_4683_tests`: ISO 128 by\ndefault and under ASME dimensions, ASME Y14.2 and Custom on every pen,\nundo, refusals, the file, the SVG, PDF, DXF and DWG exports).\n\n**Extension Line Gap.** `edit_drawing` takes `extension_gap`: how far\nevery extension line stands off what it starts from, paper mm, 0 to 10\n(`null`: 1; outside the range refused with `an extension line's gap is 0\nto 10 mm`). It is stored in the drawing's `defaults` (left out while\nunset) and listed by the `drawing` query as `extension_gap` (`null` while\nunset). One undo step, as the other Drawing settings. Where it applies:\n[Linear and ordinate dimensions](#linear-and-ordinate-dimensions)\n(`DrawingDefaults::extension_gap`, `EXTENSION_GAP`, `MAX_EXTENSION_GAP`).\n\n**Fractional lengths.** `edit_drawing` takes `length_display`: `decimal`\n(the default, left out of the file), `fractional_inches` (`122 1/2\"`) or\n`feet_inches` (`10' 2 1/2\"`), for every sheet whose Units are `in` or `ft`\n(`drawing::Units::for_drawing`; a metric sheet stays decimal), and\n`fraction_precision`: 2, 4, 8, 16, 32 or 64; `null` (and left out) is 64,\nas the design's display (another number refused: `a fraction precision is\n1/2, 1/4, 1/8, 1/16, 1/32 or 1/64 inch`). The `drawing` query answers both\n(`fraction_precision` always a number); one undo step `Edit <drawing>`.\nThe formatter `mitcad_model::fractional_length_text(millimetres, display,\nprecision)` (`core/model/src/document/length_display.rs`) rounds to\n1/`precision` inch (`FRACTION_PRECISIONS`) with the rules of the\napplication's `fractionalLengthText`: the fraction in lowest terms, feet\nfrom a whole foot up (`1' 0\"` for 11.999 in), the sign in front, `0\"` for\nwhat rounds to nothing; None for `decimal`. Every drawing text that writes\na length uses it: dimension values (linear, radius, diameter, ordinate,\narc length), Limits sizes, hole callouts and hole tables\n(`drawing::Units::length`), and through them the sheet, print and every\nexport. A dimension's own display and alternate units: [A dimension's\nvalue](#a-dimensions-value). Tests: the model's `length_display` unit\ntests (the application's `fractionalTests` cases at 1/64, each precision,\nsigns, zero, the carry over an inch and a foot);\n`core/model-tests/drawing/src/fractional_inches_5022_tests.rs` (the\nsettings saved and undone, the sheet and the PDF, DXF and DWG, a\ndimension's own unit and alternate units, the scales chosen and typed).\n\n## Dimension text kept in the middle on the grid\n\n`edit_drawing` takes `center_dimension_text` (a boolean, false when a\ndrawing has none; the `drawing` query answers it): the drawing's Center\nDimension Text. It acts only while `snap_grid` is on too, on `linear`\ndimensions, whatever their direction, on a view (its view's grid) or of\nwhat is drawn on the sheet (the sheet's grid):\n\n- the text stays in the middle between the extension lines (no\n  `text_offset`);\n\n- the middle of the dimension line goes to where the way it moves out\n  along (square to the dimension, through the middle of its picks) crosses\n  the grid's line nearest the click or the drop: a horizontal dimension's\n  line lies on a grid row, a vertical one's on a column, a slanted one's\n  middle on a row when it runs nearer horizontal, else on a column.\n  Dimensions over the same middle, one outside the other, are then evenly\n  spaced. Along its line the middle is the picks' own, so that it is a grid\n  point only where that way passes through one.\n\n```json\n{\"cmd\": \"edit_drawing\", \"drawing\": \"D1\", \"snap_grid\": true, \"center_dimension_text\": true}\n{\"cmd\": \"edit_drawing_annotation\", \"drawing\": \"D1\", \"annotation\": 3, \"center_text\": true}\n```\n\nFiles: the drawing's `center_dimension_text`, left out when false.\n\n### Cut sheets > Cut sheet parts\n\nThe generic drawing commands work on a cut sheet's parts as on views:\n`edit_drawing_view` with `place`, `move` or `rotation` (any other field\nis refused), `delete_drawing_view`, `edit_drawing` (its name),\n`delete_drawing`; `add_drawing_view` is refused. `export_drawing` with\nthe cut sheet as `drawing` writes it as `export_cut_sheet` does, without\nlabels.\n\n### 2D drafting > `drafting_snap`\n\n- `sheet_snaps` (default false; the application sends it on a sheet):\n  the point also snaps to what the sheet's views show of the model, as\n  the sheet's Line does (`drawing_pick` with `\"want\": \"snap\"` and\n  `\"quadrants\": true`), within the aperture: an edge's end (`endpoint`),\n  a straight edge's middle (`midpoint`), a circle's or an arc's `center`\n  and its `quadrant`s, whichever snaps run, while the object snaps are\n  on; with an override the nearest of its kind, though a point of\n  another kind is nearer. The nearer of such a point and the space's own object\n  snap holds; the answer's `view` is the view it is of. Where no object\n  snap holds and the drawing's Snap to Grid is on (`snap_grid`, `grid` of\n  `edit_drawing`), the point lands on the sheet's grid (`guide` `grid`),\n  before polar tracking and tracking; with ortho it slides along its\n  axis onto the grid.\n",
+    "truncated": false
+  }
+]

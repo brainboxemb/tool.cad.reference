@@ -1,0 +1,42 @@
+[
+  {
+    "brief": false,
+    "command": "finish_sketch_block",
+    "path": "Sketch commands > Texts in exported files",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Finish Block: the open block's geometry becomes the block and every instance follows (constraints on removed geometry are reported in warnings), or with cancel the block stays as it was. A sketch made for the edit goes. Its reference: model_reference {\"command\": \"finish_sketch_block\"}.",
+      "examples": [
+        {
+          "cmd": "finish_sketch_block"
+        }
+      ],
+      "properties": {
+        "cancel": {
+          "default": false,
+          "description": "Leave the block as it was",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "finish_sketch_block"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "finish_sketch_block",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Texts in exported files",
+    "sections": [],
+    "text": "Sketch commands > Texts in exported files\n\n| Command | Fields | Notes |\n|---|---|---|\n| `finish_sketch_block` | `cancel` (default false) | Finish Block: the open block taken (every instance follows; `warnings` count lost constraints) or left as it was |\n\n### Sketch commands > Sketch blocks\n\nA sketch block is sketch geometry saved as a named block of the design;\ninstances of it go into any sketch of the design, each a rigid copy\nplaced and turned by the sketch's constraints and dimensions, and an\nedit of the block remakes every instance. The commands (`add_sketch_block`,\n`rename_sketch_block`, `remove_sketch_block`, `edit_sketch_block`,\n`finish_sketch_block`, `sketch.insert_block`, `sketch.explode_block`) and\nthe `sketch_blocks` query: their rows above and in [Sketch\nqueries](#sketch-queries); each command is one undo step.\n\n- **Edit Block** (`edit_sketch_block`) opens the block: in place\n  (`sketch` and `instance`), its geometry free, the block's constraints\n  and dimensions in the sketch (a turned instance has the block's\n  horizontals and verticals parallel and perpendicular to its direction\n  line; its horizontal and vertical alignments and distances are left\n  out, said in a warning), or, without them, in a sketch made for the\n  edit (\"Block Slot\", on XY, the base point at the origin). Everything\n  drawn while it is open joins the block (its numbers are never below the\n  open instance's `since`, also after the sketch's newest curve or text was\n  deleted meanwhile); `finish_sketch_block` takes the\n  open geometry, with the constraints and dimensions between it, as the\n  block (instances of other blocks among it nest), and every instance\n  follows (a text among it is refused: \"a text cannot go into a block:\n  delete it, or finish the block without it\"; so is an airfoil drawn while\n  the block is open: \"an airfoil cannot go into a block: delete it, or make\n  it ordinary geometry first (Convert to Unlinked Sketch Geometry)\", which\n  is `sketch.convert_projected` with one of its curves; the block stays\n  open, and an airfoil that the sketch had before stays the sketch's);\n  `cancel` leaves the block as it was. A sketch made for the edit goes when\n  it ends. One block is open at a time.\n\n- **A curve on a point outside the open block:** a curve drawn while the\n  block is open may use a point that the sketch has outside it (`\"p3\"` as\n  an end; also the sketch's origin, a projected point or a point of\n  another instance). `finish_sketch_block` gives the block a point of its\n  own at that place, so every instance has the whole curve. The sketch's\n  own geometry keeps its point, and a new `coincident` constraint holds\n  the instance's point to it (left out where the sketch's other\n  constraints hold the two together already). The constraints and\n  dimensions between that point and the block's geometry go into the\n  block, as those of a selection's points do in Create Block. A curve on\n  the instance's base point takes the base point itself into the block.\n\n- **Cancel Block** (`finish_sketch_block` with `cancel`) also removes what\n  was drawn while the block was open, an airfoil too. An\n  [airfoil](#airfoils-in-a-sketch) that the sketch had before stays whole\n  with the values it has now, also when `sketch.edit_airfoil` changed it\n  while the block was open.\n\n- **What `finish_sketch_block` with `cancel` leaves beside the block:**\n  points, curves and texts numbered from the opening on go, a text with the\n  values made for it. A curve that the sketch had before and that is not the\n  block's stays as it is now, with the points it uses: a line trimmed\n  meanwhile (`sketch.trim`) keeps its new end, and both pieces of a line\n  trimmed in its middle or broken (`sketch.break`) stay, and so does the arc\n  or line of a fillet or chamfer between two such curves\n  (`sketch.fillet`, `sketch.chamfer`). A pattern made while\n  the block was open goes with its copies; what it copied stays. A constraint\n  or dimension between such a new point and the block's geometry stays only\n  where the block's geometry did not change, so that the curve is not pulled\n  after the block that was put back.\n\n- **What `finish_sketch_block` leaves beside the block:** the pieces that a\n  trim or a break made of a curve that is not the block's, the arc or line of\n  a fillet or chamfer between two such curves with the corner point it keeps,\n  the copies that an older pattern got meanwhile, the curves that an older\n  offset was made again with, and the new points of such curves. They stay\n  ordinary geometry of the sketch and do not go into the block. A point that\n  a curve drawn in the block uses too goes into the block with that curve.\n  The `sketch` query lists them while the block is open: `beside` of the open\n  instance in `blocks` (`[\"p12\", \"c14\"]`; null for a closed one). The open\n  instance's record keeps `constraints_since` (the constraints and patterns\n  numbered from it on were made meanwhile) and `beside` (the pieces, the\n  fillets and chamfers, and what a freed older pattern or offset had made)\n  beside `since`.\n\n- **Patterns and offsets when `finish_sketch_block` closes the block:** none\n  of the sketch computes geometry that went into the block. A pattern made\n  while the block was open goes, with its parameters, and its copies are\n  plain curves of the block. An older pattern leaves out only the copy that\n  shares a point with the block's geometry (its `skipped`). An offset made\n  meanwhile goes too: when its source went into the block with it, its\n  distance stays there as dimensions of the block, also when the source uses\n  a point that the sketch has outside the block (a circle about the end of a\n  line beside it; the block gets a point of its own there, as above). A\n  derived one (of a spline or an ellipse) has no such dimensions: its curves\n  are plain curves of the block. When the source is beside\n  the block, its curves are plain curves of the block, no longer tied to the\n  source. An older offset goes as well when a curve of the block shares an\n  end with one of its curves. The answer's `notes` say of each pattern that\n  went, and of each offset untied from its source, that it is plain geometry\n  now.\n\n- **`add_sketch_block` while another block is open in place:** when any of\n  `items` is geometry of the sketch beside the open block, the new instance\n  is the sketch's, whole: its base point, direction line and tip, and what\n  `items` has from the edit, are in the open instance's `beside`, and\n  `finish_sketch_block` leaves the instance as it is, with `cancel` or\n  without. An instance made only of what was drawn in the open block goes\n  into that block, and goes with `cancel`. A curve of the open block that\n  uses a point of an instance that stays the sketch's gets a point of its\n  own there when the block is finished, with a Coincident between the two.\n",
+    "truncated": false
+  }
+]

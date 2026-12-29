@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "Queries > contour_roll_join",
+    "permitted": true,
+    "purpose": "Gives the sheet-metal body a Contour Roll would join when its profile is the given sketch curves: one line along a free straight edge of a flat face of that sheet, from one end of the edge to the other. Nothing changes.",
+    "query": "contour_roll_join",
+    "section": "contour_roll_join",
+    "sections": [
+      "contour_roll_join"
+    ],
+    "text": "### contour_roll_join\n\n```json\n{\"query\": \"contour_roll_join\", \"sketch\": \"F5\", \"curves\": [\"c6\"]}\n```\n\nWhich sheet body a [sheet_contour_roll](#sheet_contour_roll) with this\nprofile (`sketch`, `curves`) would join: `{\"body\": \"F3.b0\"}`, or `{\"body\":\nnull}` when the profile is not one line or lies along no free straight edge\nof a flat face of a valid sheet, on the edge's end face from one end of the\nedge to the other (a sheet of a contour roll or a lofted flange is not\noffered). The Contour Roll panel asks it when the profile is picked and gives\nthe roll that `body`.\n\nCode: `core/model/src/document/flat_patterns.rs` (the query),\n`core/model/src/sheet/folded/roll.rs` (the edge). Tests: the query in\n`tools/cli/tests/sheet_contour_roll_join.json` (ctest\n`cli.sheet_contour_roll_join`).\n\n",
+    "truncated": false
+  }
+]

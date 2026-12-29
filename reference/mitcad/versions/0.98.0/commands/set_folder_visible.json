@@ -1,0 +1,61 @@
+[
+  {
+    "brief": false,
+    "command": "set_folder_visible",
+    "path": "Visibility and display > The eyes of a component's folders",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The eye of a component's Bodies, Sketches or Construction folder, of its origin and joint origins (origins), or of the root's Annotations folder: a hidden folder hides all it holds. The Joints folder (joints) is hidden until shown: shown, it draws the frames of every joint of the component. Its reference: model_reference {\"command\": \"set_folder_visible\"}.",
+      "examples": [
+        {
+          "cmd": "set_folder_visible",
+          "folder": "sketches",
+          "visible": false
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_folder_visible"
+        },
+        "component": {
+          "description": "The component by uid or name; the root's when left out (the only one with annotations)",
+          "type": "string"
+        },
+        "folder": {
+          "description": "The folder",
+          "enum": [
+            "bodies",
+            "sketches",
+            "construction",
+            "annotations",
+            "origins",
+            "joints"
+          ],
+          "type": "string"
+        },
+        "visible": {
+          "description": "Shown or hidden",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "folder",
+        "visible"
+      ],
+      "title": "set_folder_visible",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "The eyes of a component's folders",
+    "sections": [],
+    "text": "Visibility and display > The eyes of a component's folders\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_folder_visible` | `component` (an id such as `C1` or a component's name; left out: the root, `C0`), `folder` (`bodies`, `sketches`, `construction`, `origins`, `joints`, or the root's `annotations`), `visible` | undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins` / `Hide Origins` / `Show Joints` / `Hide Joints`; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`) |\n\n### Joints > Joints drawn in the view\n\n```json\n{\"cmd\": \"set_joint_shown\", \"joint\": \"F7\", \"shown\": true}\n{\"cmd\": \"set_folder_visible\", \"component\": \"C1\", \"folder\": \"joints\", \"visible\": true}\n```\n\n- `set_folder_visible` takes `joints`: the component's Joints folder,\n  `Show Joints`, `Hide Joints`. Unlike the other folders it is hidden\n  until its eye shows it, so a design file without the folder's state\n  draws no joint.\n\n## An occurrence's origin drawn by its eye\n\n- **What else decides.** The model keeps the eye only; the application\n  draws the origin while View › Show › Origins shows origins (in the whole\n  design and in the occurrences on the path, `set_view_show`), the root's\n  Origin folder is shown (`set_origin_visible`), the component's own\n  origins are shown (`set_folder_visible`, folder `origins`), the\n  occurrence and those above it are shown and Isolate keeps it. While the\n  component is the active one its origin is drawn as before, at the\n  occurrence where its sketches are shown, whatever its eyes say.\n\n### Mount frames > Origins of inserted components\n\nA component's origin and joint origins can be hidden for it alone: the\ndisplay's folder `origins` (`set_folder_visible` with `\"folder\":\n\"origins\"`, labelled `Show Origins` / `Hide Origins`, an undo step that\nrecomputes nothing; the `document` query's\n`display.folders.<component>.origins`, saved with the design).\n`insert_component` takes `show_origins`: left out, a library component's\nare hidden and a design file's shown; `false` hides a file's too, `true`\nshows a library component's. The setting is part of the insert's own undo\nstep and applies to the components the insert makes (not to another\noccurrence of one the design had). Hidden, they are not drawn or picked in\nthe view; placing by them, Joint and the queries work as when shown. A\ndesign without the setting shows every component's origins.\n`mount_preview` takes `show_origins` and does not use it.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_set_visibility_state",
+    "path": "2D drafting > `drafting_set_visibility_state`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets the visibility state a dynamic block's reference shows (mitcad#4755), one undo step: the reference then shows a new anonymous block of the dynamic block's entities that the state shows; the state's name is written into the reference's own record, or MitCad's extended data when it has none. Its other dynamic values (distances, flips, mitcad#5191) are kept. The states: drafting_dynamic_blocks. Result: drawing, reference, state, representation (the anonymous block), record, reset. Its reference: model_reference {\"command\": \"drafting_set_visibility_state\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_set_visibility_state",
+          "drawing": "D1",
+          "reference": "2A0",
+          "state": "Open"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_set_visibility_state"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "reference": {
+          "description": "The dynamic block's reference, by its handle",
+          "type": "string"
+        },
+        "sheet": {
+          "description": "A sheet (from 0): the reference is in its paper space; left out, in the model space",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "state": {
+          "description": "The visibility state, by its name (any case)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "reference",
+        "state"
+      ],
+      "title": "drafting_set_visibility_state",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_set_visibility_state`",
+    "sections": [
+      "`drafting_set_visibility_state`"
+    ],
+    "text": "### `drafting_set_visibility_state`\n\n```json\n{\"cmd\": \"drafting_set_visibility_state\", \"drawing\": \"D1\", \"reference\": \"2A0\",\n \"state\": \"Open\"}\n```\n\nSets the visibility state a dynamic block's reference (in the model\nspace, or `sheet`'s paper space) shows, one undo step: the reference\nthen shows a new anonymous block (`*U…`, tagged `AcDbBlockRepBTag`) of\nthe dynamic block's entities that the visibility parameter does not\ngovern or the state shows. The state's name is written into the\nreference's `ACAD_ENHANCEDBLOCKDATA` record that named its former state;\na reference without one gets MitCad's extended data\n`MITCAD_VISIBILITY_STATE` (1000, the name). Its other dynamic values (a\nstretched length, a flip) are kept, built again with the\nnew state. Answer: `drawing`, `reference`, `state`, `representation`,\n`record` (the drawing's own record written), `reset` (a value MitCad\ncannot build gave way to the block's own). Refused in words for another\nentity, a block without visibility states MitCad reads, and a name the\nblock has no state of.\n\n**On the command line** (`drafting_command_line`): **Attach External\nReference** (`xattach`, `XA`), **External References** (`xref`, `XR`:\nAttach, Reload, Bind, Detach) and **Visibility State**\n(`visibility_state`), steps in `app/COMMANDS.md` (\"2D drafting: external\nreferences and visibility states\"). The external reference commands read\nfiles only when the input carries `base`, the design's folder (empty:\nnone, absolute paths only); `drafting_command_line` with `base` is file\nIO, which the app gives and MCP refuses.\n\nCode: `core/drafting/src/xref.rs`, `core/drafting/src/dynamic.rs`,\n`core/drafting/src/dxf/write.rs` and `write/tables.rs` (no entities of\nan external reference, the dependent flags), `core/drafting/src/dxf/read.rs`\n(the overlay flag), `core/model-api/src/drafting_xref.rs`,\n`core/mcp/src/schemas/drafting_xref.rs`, `core/drafting/src/dynamic/state.rs`,\n`core/drafting/src/command/xref_cmds.rs`. Tests:\n`core/drafting/src/xref/tests.rs`, `core/drafting/src/dynamic/tests.rs`\n(with `MITCAD_DWG_SAMPLES` the sample drawings' visibility parameters),\n`core/model-tests/api/src/drafting_xref_4755_tests.rs`, the UI test\n`tools/ui-scripts/drafting-xref.mitcad-ui`.\n\n",
+    "truncated": false
+  }
+]

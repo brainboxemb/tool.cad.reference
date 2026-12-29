@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "Mesh tools for reverse engineering > Mesh queries: mesh_stats, mesh_triangles",
+    "permitted": true,
+    "purpose": "Gives the counts of a mesh body (vertices, triangles, open and non-manifold edges and holes), its area and whether it is closed.",
+    "query": "mesh_stats",
+    "section": "Mesh queries: mesh_stats, mesh_triangles",
+    "sections": [
+      "Mesh queries: mesh_stats, mesh_triangles"
+    ],
+    "text": "Mesh tools for reverse engineering > Mesh queries: mesh_stats, mesh_triangles\n\n| Query | Fields | Result |\n|---|---|---|\n| `mesh_stats` | `body`: a mesh body | its counts after its corners are joined: `vertices`, `triangles`, `open_edges` (edges of one triangle), `non_manifold_edges` (of more than two), `holes` (loops of open edges), `area` (mm²), `closed` (no open and no non-manifold edge); for a closed mesh also `volume` (mm³, the volume it encloses). Refused for a body that is no mesh body |\n\n### Mesh tools for reverse engineering > Decimate: mesh_decimate\n\nFewer triangles, to `triangles` (a whole number, at least 4) or within\n`tolerance` (mm, more than 0 and at most 100), whichever comes first; one\nof them is needed. Instead of `triangles`, `keep` gives the share of the\nmesh's triangles to keep, in percent (unitless, more than 0 and at most\n100): the count is worked out of the mesh as the feature finds it (its\ntriangles with shared corners joined, as `mesh_stats` counts them),\nrounded, at least 4, so the feature keeps the share as it was entered\n(Decimate Mesh's Keep (%)). `keep` and `triangles` together are refused\n(\"Decimate takes a triangle count or a share of the triangles to keep,\nnot both\"). Edges are collapsed one at a time, the cheapest first: a\nvertex moves onto a neighbour (every vertex left is one of the mesh's),\nthe triangles on the edge go. The cost is the squared distance of the new\nplace from the planes of the triangles the vertex has carried (the\nquadric error), so a collapse within the tolerance leaves every merged\ntriangle's plane within it.\n\n### Mesh tools for reverse engineering > Mesh queries: mesh_stats, mesh_triangles\n\n```json\n{\"query\": \"mesh_stats\", \"body\": \"F2.b0\"}\n```\n\nTests: `core/model-api/src/mesh_tools.rs` (the query `mesh_stats`;\n`mesh_triangles_by_a_point_and_by_numbers`, mock kernel: a point on a\nface, a point off the mesh, numbers, the refusals) and\n`core/model-leaves/src/mesh_tools/tests.rs`\n(`a_click_names_its_triangle_and_picked_triangles_go_by_number`).\n",
+    "truncated": false
+  }
+]

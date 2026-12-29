@@ -1,0 +1,51 @@
+[
+  {
+    "id": "document.revision",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The design's id and the revision its contents were last seen under (`document.revision`):\nthe command reads no keys.",
+      "title": "DocumentRevisionParams",
+      "type": "object"
+    },
+    "label": "Design Revision",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `document.revision` returns.",
+      "properties": {
+        "document_id": {
+          "description": "The design's persistent identity, kept through saving and reopening.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "revision": {
+          "description": "What the design was last seen under: a new number whenever the design, what is hidden or a\ncomponent's uncaptured position changes, never on a selection or a view; from one counter\nfor the whole run, so it never repeats.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_id",
+        "revision"
+      ],
+      "title": "RevisionResult",
+      "type": "object"
+    },
+    "params": "\u2192 document_id (the open design's identity, new on opening or starting a design), revision (moves whenever the design, what is hidden or a component's uncaptured position changes, never on a selection or a view; from one counter for the whole run, so it never repeats). Read-only",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Appearances that follow a feature's faces",
+    "permitted": true,
+    "purpose": "Lists the faces a feature makes or changes on the bodies at the timeline marker, by body, as the Timeline's hover highlights them and an appearance that follows the feature paints them.",
+    "query": "feature_faces",
+    "section": "Appearances that follow a feature's faces",
+    "sections": [],
+    "text": "Appearances that follow a feature's faces\n\n| Query | Fields | Result |\n|---|---|---|\n| `feature_faces` | `uid` (a feature) | `uid`, `name`, `bodies`: `[{\"body\", \"faces\" (indices in the body's face order), \"names\" (a name of each face: the feature's own where it has one)}]`, empty when the feature has no faces at the marker; `appearance` when one follows its faces |\n\n## Appearances that follow a feature's faces\n\n```json\n{\"cmd\": \"set_feature_appearance\", \"features\": [\"F4\"], \"appearance\": \"paint_red\"}\n{\"query\": \"feature_faces\", \"uid\": \"F4\"}\n{\"cmd\": \"set_feature_appearance\", \"features\": [\"F4\"], \"appearance\": null}\n```\n\n- Only a body the linked feature or a later one set has its face names\n  read for a link (a body's shape at the marker is its last setter's):\n  the `bodies` query and `feature_faces` leave the other bodies' faces\n  unread.\n",
+    "truncated": false
+  }
+]

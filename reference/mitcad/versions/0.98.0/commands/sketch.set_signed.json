@@ -1,0 +1,92 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.set_signed",
+    "path": "Sketch commands > Texts in exported files",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Kept for older scripts: every horizontal and vertical distance keeps its direction, so this leaves the dimension and its point as they are; another dimension type is refused. Its reference: model_reference {\"command\": \"sketch.set_signed\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.set_signed",
+          "dimension": "k3",
+          "sketch": "F1"
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "sketch"
+          ]
+        },
+        {
+          "required": [
+            "drawing_sketch"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.set_signed"
+        },
+        "dimension": {
+          "description": "The dimension (k<n>)",
+          "type": "string"
+        },
+        "drawing_sketch": {
+          "additionalProperties": false,
+          "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+          "properties": {
+            "drawing": {
+              "description": "The drawing by uid or name",
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "view": {
+              "description": "The view's number on the drawing",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "drawing",
+            "view",
+            "sketch"
+          ],
+          "type": "object"
+        },
+        "signed": {
+          "default": true,
+          "description": "Signed",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "dimension"
+      ],
+      "title": "sketch.set_signed",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Texts in exported files",
+    "sections": [],
+    "text": "Sketch commands > Texts in exported files\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.set_signed` | `dimension` (a `horizontal_distance` or `vertical_distance`), `signed` (default true) | kept for older scripts: every horizontal and vertical distance keeps its stored direction, so the dimension, its value and its point stay as they are; another dimension type is refused (see [Signed point dimensions](sketch-constraints.md#signed-point-dimensions)) |\n\n# Sketch constraints and dimensions\n\nThe commands that add, change and remove constraints and dimensions\n(`sketch.add_constraint`, `sketch.add_dimension`, `sketch.set_dimension`,\n`sketch.set_driven`, `sketch.set_signed`, `sketch.set_diameter`,\n`sketch.set_active`, `sketch.remove`) and the `sketch` query that reports\nthe degrees of freedom have their entries in\n[sketch-geometry.md](sketch-geometry.md). This file has the rules those\ncommands follow, the kinds of constraints and dimensions with more to say\nthan a line of the definition, and the entries of Equal Spacing, Auto\nConstrain and Show Dimensions.\n\n### Kinds of sketch dimensions > Signed point dimensions\n\n`sketch.set_signed` is kept for older scripts: there is\nno signed or unsigned to switch between, so it leaves a horizontal or\nvertical distance, its value and its point as they are; other dimension\ntypes are refused (`dimension k3 is not a horizontal or vertical\ndistance`).\n\n```json\n{\"cmd\": \"sketch.set_signed\", \"sketch\": \"F1\", \"dimension\": \"k4\", \"signed\": true}\n```\n\nTests: `core/model-tests/sketch/src/sketch_tests.rs` (`a_signed_point_dimension_*`,\n`a_point_dimension_added_without_a_sign_*`, `point_dimensions_round_trip_*`,\n`set_signed_leaves_a_distance_*`, `unsigned_point_dimensions_switched_*`),\n`core/model-tests/sketch/src/sketch_directions_5804_tests.rs` (every quadrant,\na typed negative number, older designs' signed and unsigned distances,\nhalf and quarter turns, Mirror), `core/sketch/src/directions_5804_tests.rs`,\n`core/solver/tests/planar/constraints.rs`\n(`signed_distances_follow_through_all_quadrants`) and\n`tools/ui-sketch-signed-test.sh`.\n",
+    "truncated": false
+  }
+]

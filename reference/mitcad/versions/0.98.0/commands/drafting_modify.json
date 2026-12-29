@@ -1,0 +1,76 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_modify",
+    "path": "2D drafting > `drafting_modify`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Replaces entities of a drawing's model space, or with sheet of that sheet's paper space, in one undo step: each whole, named by its handle, its layer kept when left out. Refused for a handle the space lacks. Result: drawing, handles. Its reference: model_reference {\"command\": \"drafting_modify\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_modify",
+          "drawing": "D1",
+          "entities": [
+            {
+              "end": [
+                50,
+                0
+              ],
+              "handle": "2A",
+              "start": [
+                0,
+                0
+              ],
+              "type": "LINE"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_modify"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "entities": {
+          "description": "The entities, each with its handle",
+          "items": {
+            "required": [
+              "handle"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sheet": {
+          "description": "A sheet (from 0): its paper space; left out, the drawing's model space",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "entities"
+      ],
+      "title": "drafting_modify",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_modify`",
+    "sections": [
+      "`drafting_modify`"
+    ],
+    "text": "### `drafting_modify`\n\n```json\n{\"cmd\": \"drafting_modify\", \"drawing\": \"D1\",\n \"entities\": [{\"handle\": \"2A\", \"type\": \"LINE\", \"start\": [0, 0], \"end\": [50, 0]}]}\n```\n\n- Each entity replaces the one with its `handle` whole (its layer kept\n  when left out), in its place in the draw order. One undo step; refused,\n  with nothing changed, for a handle the space lacks.\n- Answer: `drawing`, `handles`.\n\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "drawing.manual_weld.inspect",
+    "input": {
+      "$defs": {
+        "DrawingManualWeldAnnotationId": {
+          "description": "weld annotation id, in lowercase Crockford base32",
+          "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "weld": {
+          "$ref": "#/$defs/DrawingManualWeldAnnotationId"
+        }
+      },
+      "required": [
+        "weld"
+      ],
+      "title": "ManualWeldParams",
+      "type": "object"
+    },
+    "label": "Inspect Manual Weld Symbol",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "attention": {
+          "description": "Why it needs attention, each in a sentence: its reference or a refused symbol.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "drawn_to": {
+          "description": "The convention the sheet draws it in now, from the drawing's drafting profile:\n`iso2553_2019_a`, `iso2553_2019_b` or `aws_a2_4_2020`.",
+          "type": "string"
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "record": true,
+        "status": {
+          "description": "Its reference's status: ok, lost, ambiguous, suppressed or failed.",
+          "type": "string"
+        },
+        "text": {
+          "description": "Semantic summary of the weld symbol, when valid.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "view": {
+          "type": "string"
+        },
+        "weld": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "weld",
+        "view",
+        "record",
+        "drawn_to",
+        "status"
+      ],
+      "title": "ManualWeldResult",
+      "type": "object"
+    },
+    "params": "weld: id \u2192 {weld, view, record, drawn_to: the convention the drawing's profile draws it in now, text?, status, attention, dry_run}. Read-only.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

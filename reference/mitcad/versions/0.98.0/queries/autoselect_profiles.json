@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Profiles > Autoselect profile groups",
+    "permitted": true,
+    "purpose": "Gives the groups of profiles that Autoselect in Solid mode offers for the sketch being worked on: its drawn regions and those of projected geometry.",
+    "query": "autoselect_profiles",
+    "section": "Autoselect profile groups",
+    "sections": [],
+    "text": "Profiles > Autoselect profile groups\n\n| Query | Fields | Answer |\n|---|---|---|\n| `autoselect_profiles` | none | the current profile groups for Solid mode's Autoselect box: `eligible`, `sketch`, `component`, and the region keys `projected`, `drawn`, `hybrid` and `all` (below) |\n\n### Profiles > Autoselect profile groups\n\n```json\n{\"query\": \"autoselect_profiles\"}\n{\"eligible\": true, \"sketch\": \"F3\", \"component\": \"C0\",\n \"projected\": [], \"drawn\": [\"r{c9}\", \"r{c11}\", \"r{c13}\"],\n \"hybrid\": [\"r{c1[c7,c3],c3[c1,c5],c5[c3,c7],c7[c5,c1]}\"],\n \"all\": [\"r{c1[c7,c3],c3[c1,c5],c5[c3,c7],c7[c5,c1]}\", \"r{c9}\", \"r{c11}\", \"r{c13}\"]}\n```\n\nOnly the final item of the whole history can qualify: an evaluated,\nunsuppressed sketch with closed regions, no feature using the sketch and\nthe timeline marker at the end. A consumer of any of its profiles, curves\nor points makes the whole sketch used; suppressed consumers and consumers\nbeyond the marker count too. The query never searches older sketches.\nOtherwise it returns `eligible: false`, null `sketch` and `component`, and\nempty group lists. The application controls Solid-mode visibility and maps\nthe component to its displayed occurrence.\n",
+    "truncated": false
+  }
+]

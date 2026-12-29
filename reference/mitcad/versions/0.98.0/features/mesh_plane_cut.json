@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"mesh_plane_cut\", \"body\": \"F2.b0\", \"plane\": \"F8\", \"keep\": \"both\", \"cap\": true}",
+    "feature": "mesh_plane_cut",
+    "path": "Mesh tools for reverse engineering > Plane Cut: mesh_plane_cut",
+    "permitted": true,
+    "section": "Plane Cut: mesh_plane_cut",
+    "text": "### Plane Cut: mesh_plane_cut\n\n```json\n{\"type\": \"mesh_plane_cut\", \"body\": \"F2.b0\", \"plane\": \"F8\", \"keep\": \"both\", \"cap\": true}\n```\n\nThe mesh cut by `plane` (an origin plane, a construction plane, a planar\nface) into the piece above it (on the side its normal points to,\n`<feature>.b0`, face `<feature>:import(0)`) and the piece below\n(`.b1`, `import(1)`); `keep`: `both` (the default), `above` or `below`\n(that piece only, `.b0`).\n\n- A vertex within a billionth of the mesh's size of the plane lies in it\n  and belongs to both pieces; a triangle across the plane is clipped, the\n  point where an edge crosses the plane shared by the triangles of that\n  edge; a triangle in the plane belongs to neither.\n- `cap` (default true, written only when false): each piece's rims in the\n  plane are closed by triangles in the plane, the rims nested as the\n  section is (an outline with holes, islands in holes): each hole joined\n  to its outline by a bridge from its rightmost corner, then ears\n  clipped. A closed mesh gives closed pieces whose volumes add up to its\n  own. A cut that runs across an opening of an open mesh cannot be capped\n  and is refused with the holes painted (`… or cut without a cap`).\n- Refused: a plane that does not cut the mesh (`the plane does not cut the\n  mesh: the whole mesh lies above it`), a piece wanted with no triangle.\n- Information, a whole message for each side: `Cut the mesh, the cut\n  capped: kept the pieces above (6000 mm³) and below (2000 mm³)`, `Cut\n  the mesh, the cut left open: kept the piece below`. Default name\n  `PlaneCut<n>`.\n\nTests: `core/model-leaves/src/mesh_tools/shape_tests.rs` (a sphere and a torus\ncut by planes, through vertices and not, give closed pieces whose volumes\nadd up to the mesh's); `cli.mesh_shape_tools` (cut by a plane into 6000\nand 2000 mm³).\n",
+    "truncated": false
+  }
+]

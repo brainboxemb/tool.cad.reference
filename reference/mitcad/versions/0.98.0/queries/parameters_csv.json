@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Parameter commands and queries > Parameters as CSV",
+    "permitted": true,
+    "purpose": "Gives the parameters as a CSV table: all of them, or only those of the kinds asked for, such as the user parameters.",
+    "query": "parameters_csv",
+    "section": "Parameters as CSV",
+    "sections": [],
+    "text": "Parameter commands and queries > Parameters as CSV\n\n| Query | Fields | Result |\n|---|---|---|\n| `parameters_csv` | `kinds` (optional: a list of `user`, `model`, `reference` and `linked`; only the parameters of these kinds, all when left out) | `csv`: MitCad's table of the parameters, `parameters`: the number of rows written; with `kinds` also `use_left_out`: how many of the written parameters use, in their expression or limits, a parameter the table leaves out |\n\n### Parameter commands and queries > Parameters as CSV\n\nTo take the shared values of one design to another without the parameters\nof its features, export the user parameters alone:\n\n```json\n{\"query\": \"parameters_csv\", \"kinds\": [\"user\"]}\n```\n\nThe header, the columns and the rows are those of the whole table, so the\nimport reads the text as any other. A parameter counted in `use_left_out`\nuses a name the other design may lack (the import then takes its `value`)\nor have as its own parameter (the import then uses that one).\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"match_surface\", \"body\": \"F5.b0\", \"face\": \"F5:side(c1)\", \"target\": \"F7.b0\",\n \"edges\": [\"E{F7:bottom|F7:side2}\"], \"target_face\": \"F7:side2\", \"continuity\": \"g2\"}",
+    "feature": "match_surface",
+    "path": "Feature definitions > match_surface",
+    "permitted": true,
+    "section": "match_surface",
+    "text": "### match_surface\n\n```json\n{\"type\": \"match_surface\", \"body\": \"F5.b0\", \"face\": \"F5:side(c1)\", \"target\": \"F7.b0\",\n \"edges\": [\"E{F7:bottom|F7:side2}\"], \"target_face\": \"F7:side2\", \"continuity\": \"g2\"}\n```\n\nA face of a surface body (`face`; left out: the body's only face) rebuilt\nagainst a chain of `target`'s edges (another body; [Chains of\nedges](#chains-of-edges), `target_face` the face beside the chain): the\nside of the face nearest the chain moves onto it, meeting the face beside\nthe chain through it (`g0`), tangent (`g1`) or also curved as it (`g2`, the\ndefault), while the opposite side stays where it was. The face is resampled\nwith the changes fading across it (quintic blends, no change at the\nopposite side) and fitted again, its slopes across held at both sides. The\nface must be bounded by its surface's parameter range alone (four sides, no\nholes; `unsupported: …` otherwise); a closed chain is not supported. The\nbody keeps its id and the face its name; its faces are sewn again within\n0.001 mm (neighbours along the moved sides come apart). Refused: the body\nas its own target (`body … cannot be matched to itself`), a solid (`body …\nis a solid; Match Surface rebuilds a face of a surface body`). Inputs, code\nand tests: [Surface modelling](#surface-modelling).\n",
+    "truncated": false
+  }
+]

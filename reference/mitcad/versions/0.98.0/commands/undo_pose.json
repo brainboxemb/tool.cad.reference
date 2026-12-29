@@ -1,0 +1,42 @@
+[
+  {
+    "brief": false,
+    "command": "undo_pose",
+    "path": "The history of drag poses",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Takes the newest pose_occurrences back, unless a step of the design came after it (undo takes that one): each occurrence posed as it was before, or not posed. An occurrence posed otherwise since, or held by a joint now, is left as it is. Result: label, step, occurrences (uids); label and step null when there was nothing to take back. Its reference: model_reference {\"command\": \"undo_pose\"}.",
+      "examples": [
+        {
+          "cmd": "undo_pose"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "undo_pose"
+        },
+        "step": {
+          "description": "The step to take back, also when it is not the newest; it is then not kept for redo_pose. The newest when left out",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "undo_pose",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "The history of drag poses",
+    "sections": [],
+    "text": "The history of drag poses\n\n| Command | Fields | Result |\n|---|---|---|\n| `undo_pose` | optional `step` (a step's number) | `label` (`Pose Arm:1, Cover:1`), `step`, `occurrences` (uids): each posed as it was before the drag, or not posed and its Assembly Pose off; all null and empty when there is nothing to take back. With `step` that one, also out of turn: it is then not kept for `redo_pose` |\n\n## Movement levels of components\n\nA component placed by the step just before (an insertion or a paste\nfollowed by its placement) is still being placed: its Move or placement\nis kept. The poses (`pose_occurrence`, `set_assembly_pose`,\n`reset_assembly_pose`, `pose_by_move`, `pose_occurrences`, `undo_pose`,\n`redo_pose`) change no design and are never\nrefused by the movement; the application refuses posing at the `joints`\nlevel itself. Let It Hang writes no placement and is not limited.\n\n## The history of drag poses\n\n`pose_occurrences` poses several components by one motion, a drag's release,\nand records it: `undo_pose` and `redo_pose` take such drags back and make\nthem again one by one, as many as there were. The application's Undo and\nRedo run them in the order the drags were made in among the design's steps.\nIt is no step of the design's undo: `undo`, `redo`, `undo_depth`, `modified`\nand the timeline do not see it, no file keeps it, and each document has its\nown.\n\n```json\n{\"cmd\": \"pose_occurrences\", \"occurrences\": [\"Arm:1\", \"Cover:1\"], \"by\": {\"translation\": [0, 40, 0]}}\n{\"cmd\": \"undo_pose\"}\n{\"cmd\": \"redo_pose\"}\n```\n\n- **Which comes next.** The `document` query has `pose_undo`, the number of\n  the drag that comes before the step `undo` would take, only while there is\n  one, and `pose_redo` for Redo. While it has it, `undo_pose` is next, else\n  `undo`; `undo_pose` does nothing while a step of the design is newer.\n",
+    "truncated": false
+  }
+]

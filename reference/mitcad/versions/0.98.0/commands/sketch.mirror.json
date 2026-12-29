@@ -1,0 +1,99 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.mirror",
+    "path": "Sketch commands > Texts in exported files",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Mirrored copies with symmetric constraints. Its reference: model_reference {\"command\": \"sketch.mirror\"}.",
+      "examples": [
+        {
+          "axis": "y",
+          "cmd": "sketch.mirror",
+          "entities": [
+            "c1",
+            "c2"
+          ],
+          "sketch": "F1"
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "sketch"
+          ]
+        },
+        {
+          "required": [
+            "drawing_sketch"
+          ]
+        }
+      ],
+      "properties": {
+        "axis": {
+          "description": "A line (c<n>), or the sketch's own axis \"x\" or \"y\"",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "sketch.mirror"
+        },
+        "drawing_sketch": {
+          "additionalProperties": false,
+          "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+          "properties": {
+            "drawing": {
+              "description": "The drawing by uid or name",
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "view": {
+              "description": "The view's number on the drawing",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "drawing",
+            "view",
+            "sketch"
+          ],
+          "type": "object"
+        },
+        "entities": {
+          "description": "The points and curves (p<n>, c<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "entities",
+        "axis"
+      ],
+      "title": "sketch.mirror",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Texts in exported files",
+    "sections": [],
+    "text": "Sketch commands > Texts in exported files\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.mirror` | `entities`, `axis` (a line `c4`, or the sketch's own axis `\"x\"` or `\"y\"`, made in the same undo step when the sketch has none, see [The sketch's axes and origin as entities](#the-sketchs-axes-and-origin-as-entities)) | copies tied to their originals by symmetric constraints, each point of the copies held once (see [Mirror holds each point once](#mirror-holds-each-point-once)); an ellipse copy also keeps an equal minor radius, a conic copy its original's Rho; points on the axis are not copied and are held on it; the axis line among `entities` is left out (refused only when nothing else is left), and a point whose curve is mirrored too (a circle's centre picked with the circle) gets no symmetry of its own |\n\n### Sketch-wide behaviour > The sketch's axes and origin as entities\n\nConstraints and dimensions refer to the sketch's own x and y axes and its\norigin through entities that stand for them, made on demand the first\ntime something refers to them (`sketch.axis`):\n\n- **Mirror about an axis:** `sketch.mirror` takes `\"axis\": \"x\"` or `\"y\"`\n  as well as a line; the axis is made (as `sketch.axis` makes it) in the\n  mirror's own undo step `Mirror in Sketch1`, and the copies are\n  symmetric about it. Its made line's `c` id works as any line.\n\n### Sketch commands > Mirror holds each point once\n\n`sketch.mirror` ties each copy of a line, circle or arc to its original\nso that every point of the copies is held once, also where the mirrored\ncurves share points (a slot's sides and end arcs, an offset, a chain of\nlines and arcs, a mirror of an earlier mirror's copies). The copies\nfollow the originals and keep no freedom of their own; the sketch's\n`redundant` lists none of the mirror's constraints.\n\n**Auto Fix** ([Auto Fix](core.md#auto-fix), `auto_fix` of the sketch,\n`Auto Fix Sketch1`) offers and fixes it: the timeline's `auto_fix` counts\nit. It rewrites each such mirror's Symmetries as `sketch.mirror` chooses\nthem (`mirror_holds::hold_once`): a Symmetry kept as it is keeps its id,\nthe others go, the new constraints come after the sketch's others. It is\ntaken only when the sketch solves with the document's values to the same\nplaces and radii with the same degrees of freedom, no conflict and fewer\nredundant constraints (`held_once` in\n`core/model-commands/src/document/auto_fix.rs`); else the warning stays and Auto\nFix says `holding each point once would change the sketch's shape or\nfreedom, or leave the repeats`. It never removes a dimension, a fixed\npoint, projected geometry or a constraint other than such a mirror's\nSymmetries, and has no command or button of its own.\n\n## Sketch Fillet on a mirrored arc\n\n`sketch.fillet` at a corner of a circular arc that a `symmetric` of the\nwhole curve ties to another arc (as `sketch.mirror` ties a copied arc, or\nsuch a constraint added directly, also one of the ends only) rounds only\nthe picked corner:\n\n- Before the arc's end moves to the fillet, the symmetry moves to a new\n  construction arc along the arc's old extent (its **full side**: the\n  same centre and the old ends), as `sketch.trim` and `sketch.extend` do\n  ([`whole_full_side`](../../../sketch/src/modify.rs)). The symmetry keeps\n  its strength (`radii`, `centres`). So the other arc keeps its ends where\n  they were, joined to its neighbours, and its own corners can be rounded\n  in turn, by curves or by corner points, one after another in either\n  order or all at once.\n\n- Either arc of the pair, and either arc of a line–arc or arc–arc corner,\n  is handled; a line's symmetry already moved to the line's full side\n  ([Sketch Chamfer and Fillet keep midpoints and equal\n  lengths](#sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths)).\n\n- The old corner stays as a point on the arc's circle. While the arc and\n  its full side still share the arc's other end, the full side holds the\n  corner there; the point-on-curve that a fillet of an arc otherwise adds\n  is left out, as it would repeat that. A fillet at the arc's other end\n  adds it, which ties the arc to the full side's circle.\n\n- The sketch solves with no new conflict or repeat and the freedom it had;\n  a later dimension change still moves both arcs together. Each fillet is\n  one undo step.\n",
+    "truncated": false
+  }
+]

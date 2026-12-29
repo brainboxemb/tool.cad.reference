@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "find_simulation_contacts",
+    "path": "Simulation studies: contacts between bodies",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Finds a simulation study's bonded contacts again (mitcad#3283): the faces of different bodies within the contact tolerance of each other, one row per pair of bodies that touch; rows added by hand are kept. One undo step (none when nothing changes). Result: contacts. Its reference: model_reference {\"command\": \"find_simulation_contacts\"}.",
+      "examples": [
+        {
+          "cmd": "find_simulation_contacts",
+          "name": "Bracket"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "find_simulation_contacts"
+        },
+        "name": {
+          "description": "The study",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "name"
+      ],
+      "title": "find_simulation_contacts",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Simulation studies: contacts between bodies",
+    "sections": [],
+    "text": "Simulation studies: contacts between bodies\n\n| Command | Fields | Result |\n|---|---|---|\n| `find_simulation_contacts` | `name` (the study) | `contacts`: the rows after the detection; undo step `Edit Bracket` (none when nothing changes) |\n\n## Simulation studies: contacts between bodies\n\n- **Found automatically** (`auto_contacts`, true when left out): when a\n  study of two or more bodies is added, and when an edit changes its\n  bodies or its `contact_tolerance`, the bodies' faces are triangulated\n  (within a quarter of the tolerance, between 0.001 and 0.05 mm) and the\n  faces of different bodies that lie within the tolerance of each other,\n  straight across and facing each other, are found: one row per pair of\n  bodies that touch, its sides the faces of each. Bodies that meet only\n  along an edge or at a point are not in contact. A fresh detection keeps\n  the rows added by hand; a pair that shares faces with an automatic row\n  keeps that row's name, suppression and tolerance with the faces found\n  now; a new pair gets a new row (`Contact<n>`); an automatic row found no\n  more is dropped. `find_simulation_contacts` finds them again after the\n  design changed.\n\n## Simulation studies: contacts that open and slide, bolt preload\n\n- **Contact types** (`type` of a contact row): `bonded` (the sides move\n  together, as before), `separating` (the sides may open; while touching\n  they do not slide), `frictionless` (they may open and slide freely),\n  `friction` (they may open; while touching they stick until the\n  tangential traction reaches `friction` times the pressure, Coulomb,\n  then slide). A friction contact needs `friction` (not negative); the\n  other types keep it unused. The detection (`find_simulation_contacts`,\n  `auto_contacts`) finds the touching faces as before; new rows are\n  bonded and a row found again keeps its type and coefficient. The\n  contact's `tolerance` (the study's `contact_tolerance` when left out) is\n  how far apart its faces may lie at the start and still come into\n  contact. A contact that opens and slides belongs to a static, thermal\n  stress or nonlinear study (`simulation_check` of another kind: `contact\n  Seat: a contact that opens and slides belongs to a static, thermal stress\n  or nonlinear study; make it bonded or suppress it`); a nonlinear study's\n  are described in [Rubber in nonlinear\n  studies](#rubber-in-nonlinear-studies).\n\n## Simulation studies: bolts found on the design\n\nBolts found on the design (the finding in\n`core/model/src/document/simulation_bolt_finder.rs`, the sizes, the\nproposed preload, the section's place and the merging in\n`core/model/src/simulation/bolt_finder.rs`). `find_simulation_bolts`\nproposes a bolt body for each study body that is a bolt and passes through\ntwo of the study's other bodies; the user keeps, edits or suppresses each\nas a contact found by `find_simulation_contacts`.\n\n## Simulation studies: bodies where their occurrences place them\n\nA study takes each body\nwhere the design places it, not in its component's own coordinates: the\nbody's shape is moved by its occurrence's placement (nested placements and\na flexible occurrence's joints included, `Document::path_transform`)\nbefore it is meshed, searched for contacts (`find_simulation_contacts`,\nautomatic contacts) and for bolts (`find_simulation_bolts`, a body bolt's\nsection found on its shank), so every study input and result is in the\ndesign's coordinates: loads' and supports' axes, remote load points,\nbolt sections, probes (`simulation_results` `at`, `simulation_report`\n`probes`) and the results views (`simulation_field`, `simulation_mesh`).\n\n- **Refusal.** A body the kernel cannot move is refused in words (`body\n  Bolt cannot be meshed: it cannot be placed where its component is: …`;\n  `find_simulation_contacts` and `find_simulation_bolts`: `… body Bolt\n  cannot be placed where its component is: …`).\n\n## Simulation studies: a component placed more than once\n\n- **Names.** A body the study has in more than one placement is named\n  with its placement wherever the study names it in words: the\n  `simulation_studies` query's `body_names` (`Body1 in Screw:2`), the\n  check's problems, the results' bodies (the probe's `body`, the mesh's\n  bodies), the report, and the refusals of a solve, `find_simulation_contacts`\n  and `find_simulation_bolts`.\n\n- **Faces, edges and vertices.** They have the same names in every\n  placement of a body, so a support, a load or a thermal condition naming\n  them applies in each placement (a total force, moment or remote load is\n  shared among them; a pressure acts on each). A bolt connector on such a\n  body is refused (`bolt Bolt1 names faces of body Bracket, which the study\n  has in more than one placement: a connector is one bolt, so model the\n  bolts as bodies there`).\n  The `simulation_check` query says so in its new `notes`, which do not\n  keep the study from being solved: `support Head names faces of body\n  Body1, which the study has in 2 placements: it applies in each of\n  them` (a load other than a pressure adds `, its total shared among\n  them`). It says the same of a name that two of the study's bodies have, as\n  the two pieces of a split body both have the cut face's: `load Force1\n  names faces that the bodies Body1 and Body2 both have, as pieces of one\n  body do: it applies on both of them, its total shared among them`.\n  Contacts need no note: a contact ties only the faces that come\n  within its tolerance of each other, so each placement's faces are tied\n  where they touch (`find_simulation_contacts` finds a row per pair of\n  study bodies, each placement on its own). A local mesh size applies in\n  each placement too.\n",
+    "truncated": false
+  }
+]
