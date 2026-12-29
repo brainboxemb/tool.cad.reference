@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "A sheet after Undo or Redo",
+    "permitted": true,
+    "purpose": "Tells, before undo or redo runs, whether that step would take a drawing or one of its sheets away, and otherwise which place the sheet would have among the drawing's sheets; nothing is changed.",
+    "query": "drawing_sheet_after",
+    "section": "A sheet after Undo or Redo",
+    "sections": [],
+    "text": "A sheet after Undo or Redo\n\n| Query | Fields | Result |\n|---|---|---|\n| `drawing_sheet_after` | `drawing`, `sheet` (from 0), `step`: `\"undo\"` or `\"redo\"` | `drawing`, `drawing_stays` (whether the design still has the drawing), `sheet` (the sheet's place after the step, `null` when it is gone) |\n\n## A sheet after Undo or Redo\n\nUndo and Redo may take a sheet or its whole drawing away, or give the sheet\nanother place. An editor with work on the sheet that is not in the design\nyet asks before the step runs:\n\n```json\n{\"query\": \"drawing_sheet_after\", \"drawing\": \"D1\", \"sheet\": 3, \"step\": \"undo\"}\n→ {\"drawing\": \"D1\", \"drawing_stays\": true, \"sheet\": null}\n```\n\nNothing is changed or computed. Without a step to take, or with one that\nwould be refused (while the design is edited in place, by the project's\ndesign policy), the sheet stays where it is. A drawing or a sheet the design\ndoes not have is refused. A sheet that differs in nothing between the two\nstates is found wherever it is; one the step itself changes is found at its\nplace, or by its name when the step also changes how many sheets the drawing\nhas. One renamed in a step that also adds or deletes sheets counts as gone.\nA sheet linked to another by its views (a view on another sheet than its\nparent) also changes with the order of the sheets, and is found by its name\nand its views first.\n",
+    "truncated": false
+  }
+]

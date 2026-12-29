@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "2D drafting: the model space on a sheet > `drafting_extents` query",
+    "permitted": true,
+    "purpose": "Gives the extents of a drawing's model space, or of a sheet's paper space: two corners round what its entities take, null for an empty space.",
+    "query": "drafting_extents",
+    "section": "`drafting_extents` query",
+    "sections": [],
+    "text": "### `drafting_extents` query\n\n```json\n{\"query\": \"drafting_extents\", \"drawing\": \"D1\"}\n{\"query\": \"drafting_extents\", \"drawing\": \"D1\", \"sheet\": 0}\n```\n\n`extents`: two corners round what the model space's entities take (the\ndrawing's unit), or with `sheet` (from 0) its paper space's (sheet\nmillimetres); `null` for an empty space (or one of only infinite lines).\nFor Plot to Sheet's Extents and a Model Space View centred on the model.\n\nCode: `core/model-api/src/drafting_viewports.rs`,\n`core/model-api/src/drafting_dxf.rs` (`model_space_view`,\n`write_options`), `core/drafting/src/dxf/viewports.rs`,\n`core/model/src/drawing/model_space_look.rs` (the map between the model\nspace and the sheet), `core/mcp/src/schemas/drafting_viewports.rs`. Tests:\n`core/model-tests/api/src/drafting_viewport_5584_tests.rs`,\n`core/model-tests/drawing/src/turned_model_space_view_6837_tests.rs`,\n`tools/cli/tests/drafting_viewport_5584.json`.\n\n",
+    "truncated": false
+  }
+]

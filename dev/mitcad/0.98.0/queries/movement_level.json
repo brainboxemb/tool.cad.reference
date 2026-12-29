@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Movement levels of components",
+    "permitted": true,
+    "purpose": "Gives the window's movement level (play, joints or full), the root's design-policy movement and the highest level that policy allows. Nothing changes.",
+    "query": "movement_level",
+    "section": "Movement levels of components",
+    "sections": [],
+    "text": "Movement levels of components\n\n| Query | Fields | Result |\n|---|---|---|\n| `movement_level` | none | `level` (the window's: `play`, `joints` or `full`; `full` in a new document), `movement` (the root's policy setting), `highest` (the highest level that setting allows) |\n\n## Movement levels of components\n\n**The window's level.** The application gives it with an Internal\ncommand, which an external client cannot send; the query reads it:\n\n```json\n{\"cmd\": \"set_movement_level\", \"level\": \"joints\"}\n{\"query\": \"movement_level\"}\n→ {\"level\": \"joints\", \"movement\": \"free\", \"highest\": \"full\"}\n```\n\nThe application keeps the level at or below `highest` and a read-only\nwindow at `play`; the model checks only what it is given.\n",
+    "truncated": false
+  }
+]

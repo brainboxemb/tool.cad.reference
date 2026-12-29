@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Sketch queries",
+    "permitted": true,
+    "purpose": "Lists the sketch blocks with their instances, the blocks they hold and an outline for a preview.",
+    "query": "sketch_blocks",
+    "section": "Sketch queries",
+    "sections": [],
+    "text": "Sketch queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `sketch_blocks` | | `blocks`: `id`, `name`, `instances` (in sketches and blocks), `holds` (the blocks it holds), `entities`, `outline` (its curves as polylines in its frame, for a preview), `bounds` [x0, y0, x1, y1]; `open`: `sketch`, `instance`, `block` while a block is being edited; see [Sketch blocks](#sketch-blocks) |\n\n### Sketch commands > Sketch blocks\n\nA sketch block is sketch geometry saved as a named block of the design;\ninstances of it go into any sketch of the design, each a rigid copy\nplaced and turned by the sketch's constraints and dimensions, and an\nedit of the block remakes every instance. The commands (`add_sketch_block`,\n`rename_sketch_block`, `remove_sketch_block`, `edit_sketch_block`,\n`finish_sketch_block`, `sketch.insert_block`, `sketch.explode_block`) and\nthe `sketch_blocks` query: their rows above and in [Sketch\nqueries](#sketch-queries); each command is one undo step.\n\n- **The block** (the design file's `sketch_blocks`): its `name` (unique),\n  and its `content`, a copied fragment ([Copy and paste of sketch\n  geometry](#copy-and-paste-of-sketch-geometry)) in the block's own\n  frame: the base point at the origin, the base direction along +x; its\n  points and curves, the constraints and dimensions between them (a\n  dimension keeps its value and, where it uses other parameters, its\n  expression). Its `instances` are instances of other blocks inside it\n  (nested blocks), in the content's ids; a block holding itself, directly\n  or through others, is refused. Projected and intersected geometry,\n  texts and [airfoils](#airfoils-in-a-sketch) cannot go into a block\n  (refused in words); the sketch's origin and axes are not taken.\n",
+    "truncated": false
+  }
+]

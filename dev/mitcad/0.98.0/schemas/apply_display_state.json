@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Brings a Display State back in one undo step: the display as saved and the saved light bulbs of the items still there; items added after it keep theirs. Its reference: model_reference {\"command\": \"apply_display_state\"}.",
+  "examples": [
+    {
+      "cmd": "apply_display_state",
+      "name": "Review"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "apply_display_state"
+    },
+    "name": {
+      "description": "The Display State by its name",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "apply_display_state",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

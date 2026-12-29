@@ -1,0 +1,1028 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "features",
+  "referenceKind": "command",
+  "referenceVersion": "0.98.0",
+  "title": "fillet",
+  "type": "reference",
+  "url": "/mitcad/0.98.0/features/fillet.html"
+}
+
+Features · headless MCP
+
+[Native JSON](../../../../mitcad/0.98.0/features/fillet.json)
+
+Feature definitions \> fillet
+
+## Native reference text
+
+### fillet
+
+```json
+{"type": "fillet", "body": "F2.b0", "edges": ["E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}"], "radius": 2}
+```
+
+The short form is one set of edges with a constant radius. The general
+form lists edge sets:
+
+```json
+{"type": "fillet", "body": "F2.b0", "sets": [
+  {"edges": ["E{…}"], "size": {"type": "constant", "radius": 5}, "tangent_chain": false},
+  {"faces": ["F2:end(r{…})"], "size": {"type": "chord_length", "length": 3}},
+  {"edges": ["E{…}"], "size": {"type": "variable", "start": 2, "end": 4, "start_vertex": "V{…}",
+   "mid": [{"position": 0.25, "radius": 3}]}, "continuity": "tangent"},
+  {"edges": ["E{…}"], "size": {"type": "constant", "radius": 2}, "continuity": "curvature",
+   "tangency_weight": 1.5},
+  {"edges": ["E{…}"], "size": {"type": "asymmetric", "distance1": 2, "distance2": 4, "flip": false},
+   "reference_face": "F2:side(c1[c4,c2])"}],
+ "rolling_ball_corners": true}
+```
+
+What both dressups share (where a rounding ends, how chains continue, the
+ways round a failure and the refusals in words) is under [What roundings
+and bevels share](#what-roundings-and-bevels-share); the fillet's own
+behaviour is below and in the subsections of this entry.
+
+- A set rounds its `edges` and every edge of its `faces`; an edge may be
+  in one set only. Any number of fillets per body. Edges in
+  `optional_edges` are rounded only where the body has them
+  ([below](#edges-a-fillet-rounds-only-where-the-body-has-them)).
+- `all_edges` (default false): the set rounds every edge of the body as
+  it is when the fillet is computed (the FreeCAD import's "use all
+  edges"), so that the edges an edit upstream adds are rounded too and
+  those it takes away are no error. Such a set lists no `edges` or
+  `faces`, has no `start_vertex` and is the fillet's only set:
+  `{"type": "fillet", "body": "F2.b0", "sets": [{"all_edges": true,
+  "size": {"type": "constant", "radius": 1}}]}`. Patterns that copy
+  fillets onto their copies leave such a set out.
+- `size`: `constant` (`radius`), `chord_length` (`length`, the width
+  across the rounding; the faces must meet at a constant angle along the
+  chain), `variable`, `asymmetric`, `spline` or `full_round`.
+- `full_round`: `{"edges": ["E{…}", "E{…}"], "size": {"type":
+  "full_round"}}`, no values and no slots. The set's edges are the two
+  edges (or tangent chains) of one face, the middle face: the face every
+  picked edge borders; each chain's other face is a side face. On every
+  rebuild the geometry kernel works out the radius of the circle that
+  touches both side faces and the middle face in the section across the
+  edges (inside the material at convex edges, outside it at concave ones;
+  with a side face at an angle it is not half the face's width) and
+  rounds both chains with it as a constant set: the two roundings meet on
+  the middle face, which is gone; its names go onto the rounding's faces,
+  so that what referred to it finds the rounding. An edit upstream (a
+  chamfer's size, a cut's angle) changes the radius with it. The radius
+  is found at stations along every edge of both chains that borders the
+  middle face (each face's tangent plane taken again where the circle
+  touches it, at once for planes), and must be the same at all of them
+  within 0.000001 mm; the circle must touch the middle face inside it at
+  the middle of each edge. Refused in words, the edges and faces its
+  places: a face in `faces` or `all_edges` (`a full round takes the two
+  edges of the face it rounds away, not the face: pick the face's two
+  edges`), one edge alone, curvature continuity, edges that share no face
+  (`the edges of a full round share no face: …`) or lie between the same
+  two faces, edges that meet at a corner of the face or lie on more than
+  two sides of it, edges not both convex or both concave, no such circle
+  touching the middle face between its edges (`no circle that touches
+  both side faces touches the face between its edges: the face cannot be
+  rounded away`), and a radius that would change along the edges (`the
+  radius of a full round would change along the edges (from … mm to …
+  mm): the face between them narrows, or the faces beside it taper or
+  twist`). A full round whose radius varies is not built. Tests:
+  `geometry.fillet_full_round` (a block's top between a vertical side and
+  a bevel, the bevel's size changed, the refusals),
+  `features::f2_tests::fillet_full_round_reads_writes_and_rebuilds` (the
+  mock kernel), `cli.fillet_exact_reported` (a reported design's rounding
+  as a Full Round) and the UI tests `ui-fillet-full-round`.
+- `variable`: `start` at `start_vertex` (an end of the chain, or the
+  kernel's start when left out) to `end` at the chain's other end,
+  through the `mid` radii at their positions along the chain (0 to 1 from
+  the start, increasing). `law` chooses how the radius runs between them
+  ([The natural law of a variable radius](#the-natural-law-of-a-variable-radius)):
+  `level` (the default) is the geometry kernel's smooth interpolation of
+  all the radii, level at both ends, along the whole tangent chain;
+  `natural` the natural cubic spline of the radii by arc length. Around a
+  closed chain `start` and `end` meet at the start (the `start_vertex`,
+  any vertex of the chain, or the kernel's start) and must be equal with
+  `mid` radii or a `start_vertex` (`around a closed chain the start and
+  end radii meet at the same point and must be equal`); the positions run
+  from the start in the kernel's direction round the chain, and the
+  radius is a periodic smooth interpolation through the start radius and
+  the mid radii, C1 all round
+  (`geometry/tests/test_fillet_closed_variable.cpp`). Without either,
+  unequal radii keep the kernel's law from its start round to it. `start`
+  or `end` may be 0: [A variable radius that tapers to zero at its
+  ends](#a-variable-radius-that-tapers-to-zero-at-its-ends).
+- `spline`: `{"type": "spline", "knots": [0, 0, 0, 0, 1, 1, 1, 1],
+  "radii": [2, 6, 3, 4], "start_vertex": "V{…}"}`, the radius a clamped
+  B-spline of the position along the chain (0 at `start_vertex`, an end
+  of the chain or the kernel's start when left out, 1 at the other end;
+  by arc length): `radii` its control radii (2 to 100, each greater than
+  zero) and `knots` its full knot vector, as many as the radii and the
+  degree and one more (degree 1 to 3), from 0 to 1, each end repeated
+  degree + 1 times and an inner knot at most degree times. The radius
+  keeps within its control radii, passes through the first and the last,
+  and runs exactly as the spline does (the law goes to OCCT's fillet as
+  it is, port patch 0920; `geometry/tests/test_dressup.cpp`,
+  `test_fillet_spline_radius`). Slots `radii[k]`. Not around a closed
+  chain and not with curvature continuity (unsupported); the kernel's
+  chain, as for `variable`.
+- `asymmetric`: `distance1` from the edge along the set's
+  `reference_face` (or along the first face of each edge's name), and
+  `distance2` along the other face; `flip` swaps the faces. The
+  cross-section is a conic, the affine image of the circular arc, tangent
+  to both faces (MitCad's own convention).
+- `tangent_chain` (default true): the edges that continue an edge
+  smoothly are rounded too ([Tangent chains of the
+  dressups](#tangent-chains-of-the-dressups)); without it only the
+  selected edges are rounded ([The selected edges alone](#the-selected-edges-alone)).
+- `continuity`: `tangent` (G1, default) or `curvature` (G2). A G2 set
+  touches the faces where the G1 rounding of its radius would (the
+  asymmetric one at its distances) and its quintic cross-section follows
+  the faces' curvature there; `tangency_weight` (0.1 to 2, default 1)
+  pulls it closer to the edge's corner (larger) or to the chord (smaller).
+  MitCad's own shape; variable radius G2 sets are unsupported. A tangent
+  set of constant radius or chord length takes a `tangency_weight` too
+  ([Tangency weight of a tangent set](#tangency-weight-of-a-tangent-set)).
+- `section` (G2 only): `quintic` (default, the shape above, left out when
+  written) or `two_span`, the cross-section of the G2 roundings stored in
+  `.f3d` designs ([The two-span G2 cross-section](#the-two-span-g2-cross-section)).
+  Without curvature continuity a `section` is refused (`a fillet's
+  cross-section shape is taken only with curvature continuity`).
+- Asymmetric and G2 sets are built from a chamfer at their contact
+  distances whose bevels are replaced by blend surfaces (along circles
+  between faces of revolution about their axis the cross-section turned
+  about it, elsewhere Gordon surfaces through cross-sections and the
+  chamfer's contact lines; the faces a chain ends on take the end
+  cross-sections). Their chains must end on planar faces, close on
+  themselves or meet other rounded edges at a G2 corner (below); a
+  non-planar end face is unsupported. Rolling ball sets of the same
+  fillet are built first.
+- G2 corners (MitCad's own shape): where a G2 chain meets other rounded
+  edges at a vertex, every edge there rounded (by G2 sets or by constant
+  radius or chord length G1 sets), the roundings stop at planes across
+  their edges a setback from the vertex: the corner is cut back to those
+  planes first (filled at an inside corner), each rounding ends in its
+  plane, and the notch left is closed by a patch of one B-spline face per
+  face at the vertex, all named `corner(<vertex>)`, between seams from
+  the middles of the roundings' end sections (each end section two edges)
+  to a middle point. Each patch face takes on the position, the tangent
+  plane and the curvature across its boundary of the faces and roundings
+  around it and of the patch's other faces (exactly, up to the fit of the
+  surfaces, 1e-6 mm): curvature continuous all round; where a G1 rounding
+  meets the corner, tangent continuous to its arc, and the feature's
+  details say so (`where a tangent continuous rounding meets a curvature
+  continuous corner, the corner is tangent continuous (G1) to it,
+  curvature continuous (G2) elsewhere`). A G2 corner is never a ball:
+  Rolling Ball corners set the roundings back 1.5 times the farthest
+  their contact lines meet on a face (the radius where the faces meet
+  square), shortened to 0.9 of the shortest edge there, and shared
+  between the corners at both ends of an edge; Setback corners by 1.5
+  times the largest radius, as for G1. Unsupported in words
+  (`unsupported: curvature continuous fillets that meet … at a corner
+  where …`, the vertex painted): a face there not planar, an edge not
+  straight, convex and concave edges together, a face whose corner is a
+  half turn or wider, a setback the roundings reach past (Setback) or an
+  edge shorter than it, other faces of the body within the corner's
+  setback, fewer than three edges, a variable radius G1 set at the
+  corner. Asymmetric chains that meet other rounded edges at a vertex
+  where every edge is rounded are unsupported (`unsupported: asymmetric
+  fillets that meet other rounded edges at a corner`). A corner's own
+  distance can be set per corner ([Setback distances per
+  corner](#setback-distances-per-corner)).
+- G2 mitres: where a G2 chain meets other rounded edges at a vertex where
+  an edge is not rounded (a box's two top edges at a corner whose upright
+  edge stays sharp), no patch can close the corner: it would have to be
+  tangent to both faces of the sharp edge where that edge ends, and they
+  meet at an angle. The chains that meet there are rounded apart (groups
+  no two of whose chains meet so), each running on to the face beyond and
+  ending in its plane, and the results intersected (inside edges: their
+  added material joined), so that the roundings meet in a crease that
+  carries on the sharp edge, as the kernel's own G1 roundings meet there;
+  each stays curvature continuous to its faces. Convex and concave edges
+  in one mitre, and chains that meet both at a G2 corner and in a mitre,
+  are unsupported in words. Tests: `geometry.fillet_g2_corners` (a box's
+  corner of three 4 mm G2 edges and all twelve edges within 0.01 degree
+  and 1 % of curvature along the patch's boundary, G2 meeting G1, a thin
+  box, the two-edge mitre, the refusals).
+- `rolling_ball_corners` (default true): false asks for setback corners
+  where three or more rounded edges meet: the roundings stop 1.5 times
+  the largest radius there from the vertex and an N-sided patch tangent
+  to them and to the faces (OCCT's plate surface) closes the corner,
+  named `corner(<vertex>)` (MitCad's own convention). An edge shorter
+  than the setback is unsupported. G2 corners are the patch above with
+  either value. `setbacks` sets the distance per corner ([Setback
+  distances per corner](#setback-distances-per-corner)). With rolling ball
+  corners, where an edge between two flat faces goes on over a concave
+  crease as an edge between two others (turning by at most 30 degrees) and
+  both are rounded with one constant radius, the two cylinders run on to
+  each other and meet where they cross, with no corner face between them
+  (`geometry.fillet_crease_mitre`).
+- Slots: `radius`, `chord_length`, `start_radius`, `end_radius`,
+  `mid[k].radius`, `distance1`, `distance2`, `tangency_weight` (unitless),
+  `radii[k]` for the first set, `sets[i].radius`, … for the others;
+  `setbacks[i].distance`.
+- New faces: `<fillet>:fillet(<edge>)` along every rounded edge (also the
+  ones a tangent chain adds) and `<fillet>:corner(<vertex>)` where rounded
+  edges meet.
+- An edge whose faces come tangent inside it, the edge turning from
+  convex to concave there (the rim between a loft's side and a cylinder
+  pulled from its end, where the side flares out beyond the cylinder in
+  one direction and draws in within it in another): a rolling ball cannot
+  run across such a point, and the kernel takes a contour as convex or
+  concave all along, so its walk stops there ("stops part of the way
+  where it rolls on an edge of a neighboring face"). Constant roundings
+  (not G2) split such edges where the faces' normals pass through
+  parallel (`geometry/src/vanishing_split.cpp`; more than 1e-3 mm from
+  the edge's ends, between stretches where the faces meet at more than
+  1e-3 rad), round that body, and the rounding of each piece vanishes in
+  a point at its ends, as at a vertex where a convex edge runs on into a
+  concave one. With `tangent_chain`, the chain runs on over edges that
+  meet end to end and are both convex or both concave at the vertex they
+  share, and every piece of those edges is rounded. The pieces' faces are
+  `<fillet>:fillet(<edge>)#k`, k the piece's place along the edge (from
+  0, along its curve), so the edge's name finds all of them; errors name
+  the input's edges. The split is made on the body whose faces that are
+  pieces of one surface are joined (a loft's side with Tangent Edges
+  Keep), as the fillet rounds it: that join also joins edges between the
+  same two faces that meet at vertices of no other edge, so it comes
+  before the split, which it would otherwise undo. The joined faces are
+  split again after the rounding, as any fillet along them does. Such
+  pieces that go round a whole period of a periodic surface (Keep: the
+  loft side's faces, each on a copy of one periodic surface, and the
+  cylinder's) are joined into one face whose seam is the edge where they
+  come round: the kernel's roundings across the lines between the pieces
+  fail there, while Merge's one side face rounds.
+  `geometry.fillet_loft_rim`.
+- Edges in groups that round apart: the kernel's contours (the edges'
+  tangent chains) joined where they share a vertex, or a face on which
+  they come within twice the rounding's reach of each other (its size or
+  the farthest its contact lies from its edge); the copies of a pattern's
+  rounding standing far apart on one floor face are groups of their own.
+  Where there are several such groups and they do not build at their
+  exact size together, each group is built on its own, one after another,
+  with all the ways round a failure (the narrow faces continued, the
+  0.1 % smaller retry, the cut-outs cleared); only where a group fails
+  are all the edges built together with those ways. (Those ways on all
+  the groups at once took 90 s on a pattern's seven copies where the
+  copies one by one took 5 s.) The 0.1 % smaller retry does not take
+  groups that build at their exact size with the one that does not.
+- Groups of edges whose roundings cannot meet: where neither the build of
+  all the edges at once nor the path past narrow faces builds the fillet
+  at its exact size, the selected edges are parted into groups: edges
+  that share a vertex, or that run side by side (a point inside one with
+  its foot inside the other) within twice the rounding's contact of each
+  other, so that their roundings meet on the face between them or take it
+  away together, are one group. These groups are finer than those of the
+  item above, which join edges on a shared face within that reach
+  anywhere: edges that come that near only end to end (the vertical edges
+  of a step's upper and lower face on the end face they share) are apart.
+  Two to six groups are built one after the other at the exact size (each
+  as the fillet builds its edges alone, the path past narrow faces
+  included), each on the result of the ones before, in the order the sets
+  list their edges: as a feature for each group builds them. The result
+  stands only where it is the body the build of all at once would be: the
+  volume the body loses in all equals the sum of what each group alone
+  takes from the body (within 1e-6 of the body's volume); else the same
+  is tried once more with edges exactly twice the contact apart in groups
+  of their own: their roundings only touch, along one line of the face
+  between them (the end of a slot 4 wide rounded with 2 from both its
+  corners becomes one round face, `geometry.fillet_slot_end_full_width`),
+  this time without the path past narrow faces for a group that had one
+  beside it before the fillet, as all the edges at once ran it past that
+  face; else the 0.1 % smaller retry follows. The vertical edges of a step's
+  upper and lower face rounded with 5 as one feature, each pair taking its 10 wide face
+  away and the upper pair the end faces' upper parts too, the ledge
+  between narrowing to a point at each end of the upper rounding: the
+  pairs one after the other, no warning, as the same edges in two
+  features (`geometry.fillet_stacked_step`). A reported stepped block (10
+  wide, each half 5 deep, its four upright edges rounded with 5 as one
+  feature, made from the reporter's design and kept beside its archives)
+  and the reporter's two-feature design are both checked by
+  `cli.fillet_exact_reported` against the same exact body (volume
+  250 + 125 pi, area 250 + 75 pi, its centre of mass, each planar face's
+  area, plane and box within 0.000001, the two cylinders of radius 5, no
+  warning or information).
+- Overlapping roundings of opposite kinds: where the roundings of a
+  convex and a concave edge overlap on the face between them (a step
+  narrower than the two are wide) and OCCT's fillet fails on that, the
+  convex roundings are built first and the concave ones on that result
+  (found by their edges' names): the concave ball rolls on the convex
+  rounding, an S-shaped section without the step's face, as the `.ipt`
+  files keep such steps rounded.
+- A rolling ball rounding of constant radius whose chain ends at a small
+  notch in the rim it rounds (edges not rounded, each within the
+  rounding's contact on the face the notch breaks and within the ball's
+  diameter of the chain's end) carries on across the notch onto the next
+  edge of the rim, when that edge lies on the same line or circle between
+  faces of the same two surfaces, whether or not the set selects it or
+  follows tangent chains (OCCT port patch 0260): the rounding is one
+  surface over both edges, cut by the notch's faces, as in the `.f3d`
+  files' roundings. A wider notch ends the rounding, and so does a rib
+  that stands out past the rim, its end flush with the face beside it
+  (OCCT port patch 6282): the edge beyond the rib stays sharp unless it is
+  selected.
+- A rounding whose contact passes over a hole in its face (a hole or a
+  counterbore whose rim comes closer to the edge than the rounding is
+  wide) runs on over the hole at its section, and the hole's wall cuts
+  it: the edge's rounding is the same on both sides of the hole and the
+  hole's rim beside the edge is cut back (OCCT's fillet as patched in the
+  port, 0055). So too where the hole's wall has its seam under the
+  rounding (port patch 2365): the rounding is not walked from the other
+  face over to the wall there, so mirror-image edges past such holes give
+  mirror-image roundings (`cli.fillet_counterbore_seam_reported`).
+- Edges that bend more tightly than the rounding is wide: a ball of
+  radius r touches each face r tan(a / 2) from the edge (a the angle
+  between the faces' normals); where the edge bends towards a face with a
+  smaller radius than that (the crests of a wave-shaped wall, seen from
+  the top face), the contact line on the face folds over itself in a
+  swallowtail and the walk across it runs that contact backwards (a
+  twisted piece). The kernel (OCCT port patch 2228) steps across such
+  cusps, and for a constant radius along an open chain walks each such
+  stretch as a piece of its own between untwisted pieces, split a tenth
+  of the stretch's length before and after it, and fills the twisted
+  piece between its neighbours, cut where their contact lines cross (the
+  swallowtail cut away at its crossing): the rounding's faces are the
+  walked pieces and a filling across each crest, all named
+  `<feature>:fillet(<edge>)`, with seams where they meet. A stretch within
+  its margin of the chain's ends has no neighbour there and is not split
+  off (the fillet fails). A reported wave-shaped band 24 wide and 10
+  high, its walls bending with 2.77 mm at the crests, builds at 2.5, 3, 5
+  and 8.5 mm (`geometry.port.2228`, `geometry.fillet_wave_crests`,
+  `cli.wavy_fillet_reported`). Where such a fillet fails anyway, it is
+  refused as too tight ([Across a jog where a chain
+  breaks](#across-a-jog-where-a-chain-breaks), "Too tight").
+- Whole circular rims rounded with a radius that closes a cap to a point
+  or takes every face away: a cylinder's end rim rounded with the
+  cylinder's own radius is a hemisphere tangent to the rest of the
+  cylinder, the end face gone; the other end's rim (or its face) rounded
+  with it too, a ball; an annulus whose four rims are rounded with half
+  its wall in one set, where the wall is as high as it is thick, a torus
+  with no planar or cylindrical face left. OCCT port patch 2582 builds
+  them at their size, one valid solid without a note: the cap's rounding
+  is the sphere of the rim's whole circle, a face between such a sphere
+  and an earlier rounding goes, a rounding whose two contacts are both
+  lines of other roundings keeps its orientation, and the roundings alone
+  bound the solid where no face of it is left (`geometry.port.2582`,
+  `cli.fillet_whole_rims`). A whole rim
+  between a cylinder and a sphere about its axis (a boss under a
+  spherical cap, a dish cut into a boss's top, a bore's spherical bottom)
+  rounded with the cylinder's radius, so that the ball's centre is on the
+  axis and it touches the sphere at its point on the axis only, is the
+  ball's sphere tangent to the cylinder, the sphere's face gone (the same
+  patch). The same with a cone in place of the cylinder is not covered:
+  it is built 0.1 % smaller with the sliver warning (`cli.p9_warnings`).
+- The end of a groove: an edge that is an arc of a tube's circle between
+  a flat end cap across the tube and its floor (a cylinder whose axis runs
+  through the circle's centre, or a torus with the circle's centre on its
+  spine: a circle swept along a line or an arc), the body's material
+  outside the tube, the end cap all inside the circle and cut across by
+  planar faces beyond it, the circle's centre outside the body (a shallow
+  groove; not a pocket floor's concave corner arc, whose floor reaches
+  outside the circle, nor a blind hole's bottom, a whole disc: those stay
+  the kernel's). A rounding of radius r wider than the end cap is high (a
+  shallow groove) takes the end cap away by the rule of [Narrow faces
+  taken away](#narrow-faces-taken-away), built on the body with the end
+  cap continued to the whole disc and the floor to the whole tube, so
+  that the rounding closes round the circle (OCCT's fillet there, below
+  the circle's radius Rc: a torus piece for a straight groove); what it
+  adds is cut by the planar faces beyond the end cap and joined to the
+  body (where OCCT's rounding of the edge itself fails: its corners at
+  the edge's ends meet the same edge twice). At r = Rc (within 1e-6 mm)
+  the ball does not move along the edge, which no rolling ball builds:
+  the end is the sphere of radius Rc centred on the tube's axis (spine)
+  Rc from the end cap's plane, the tube's piece up to its centre less the
+  sphere, cut by the faces beyond; the sets' other edges are rounded on
+  that body. Its faces are named `<feature>:fillet(<edge>)`. Above Rc it
+  is refused before the kernel is asked, no 0.1 % smaller retry: `fillet
+  failed; the fillet is wider than the groove it ends: no ball of that
+  radius fits in the groove`, the edge as its place, the radii and the
+  floor's name in the `detail`. `geometry.dressup_groove_end`.
+- Where the rounded corners at both ends of a selected straight edge meet
+  in its middle (three selected edges of one constant radius square to
+  each other at each end, the edge 2r long within 2e-4 r: a cube of 10
+  rounded by 5 on all its edges, every face taken away), OCCT's fillet
+  does not return and a cancel does not reach it; such a fillet is never
+  given to the kernel. It is built exactly as the body's core swept by
+  the ball where the body is a prism of planar faces (two parallel ends
+  at least 2r apart, every other face a plane along the prism from end to
+  end), every selected edge has one constant radius r, every outer edge
+  between two faces that have a selected edge is selected, and the faces
+  with no selected edge are sides on the body's outside: the core is the
+  section with every rounded side moved inward by r (its corners mitred,
+  as the kernel's roundings meet at an inner corner of a face), between
+  the ends moved inward by r, and the result every point within r of it,
+  cut by the sides left alone. A cube of 10 rounded by 5 is the ball of 5
+  (one face holding the names of all its roundings and corners), a block
+  of 10 x 10 x 20 the capsule, a reported stepped block rounded by 5 on
+  its sides' and steps' edges a quarter ball at each end of a bent half
+  cylinder, (625 pi - 500) / 3. Where an inner edge between two rounded
+  sides is selected too, the ball rolls between those sides' roundings:
+  the core's inner corner is closed by a disc of 2r touching both core
+  edges beside it or their far ends, and the inner edge's rounding is the
+  ball swept along that arc (the stepped block so: (625 pi - 500) / 3 +
+  21.2368). Two more cases build so (a plate of 4 with a wall along one
+  side, rounded by 2 on its bottom rim, its top rim away from the wall
+  and its free side's corner edges, as a reported `.f3d` cover's first
+  rounding): a rounded side whose edges on the ends are not rounded (the
+  wall's outer face, rounded at its foot) has the roundings of its
+  corners run straight to the end faces, cut by them, meeting the
+  roundings along the ends in a mitre, as two roundings of one radius
+  meet at a vertex whose third edge is sharp; a side left alone that the
+  section reaches past (the wall's inner face, concave in the section) is
+  not cut by its plane: the result ends on it as the body does, the
+  roundings along the ends running into it
+  (`geometry.fillet_cored_l_prism`). Elsewhere (no such disc, curved
+  faces, several radii) it is refused in words, with no 0.1 % smaller
+  retry: `the roundings of the corners at both ends of an edge meet,
+  leaving none of the edge to round between them, and an inner corner's
+  edge is rounded with them, which cannot be built there: a radius of
+  4.999 mm or less leaves some of the edge to round` (or `..., which is
+  built exactly only on a block of flat faces whose outer edges between
+  the faces it rounds are all rounded by one radius: ...`), the edge and
+  the inner edges as its places; the radius said is the edge's length
+  less corners_meet's margin, halved, in thousandths of a mm. This comes
+  before the 0.1 % smaller retry.
+- Rings and second tries: the kernel's own rounding is tried again on the
+  body with merged edge pieces and with tighter tolerances, and whole
+  circles that run over a neighbouring face are built as rings ([The
+  kernel's second tries](#the-kernels-second-tries), [Rings](#rings)).
+- A suspect result is a warning, never a refusal ([Checks of the
+  result](#checks-of-the-result)).
+
+#### Tangency weight of a tangent set
+
+A fillet set without curvature continuity (`continuity` left out or
+`tangent`) whose size is `constant` or `chord_length` takes a
+`tangency_weight` (0.1 to 2, unitless, a parameter slot as for G2 sets)
+too:
+
+```json
+{"cmd": "add_feature", "def": {"type": "fillet", "body": "F2.b0", "sets": [
+  {"edges": ["E{…}"], "size": {"type": "constant", "radius": 2},
+   "tangency_weight": 2}]}}
+```
+
+At 1 (or left out) the set is the rolling ball's circular rounding.
+Otherwise its cross-section, in every plane across the edge, is the conic
+from the rolling ball's contact point on one face to that on the other,
+tangent to both faces: the rational quadratic whose poles are the two
+contact points and the corner where the faces' tangents meet, its middle
+weight the weight times sin(phi / 2), phi the angle at that corner
+(sin(phi / 2) alone is the circular arc). Above 1 it bulges towards the
+corner (on a right angle edge of radius r, weight 2 crosses the bisector
+0.293 r from the edge's corner, the circle 0.414 r), below 1 towards the
+chord. The contact lines are the circular rounding's. It is the
+cross-section of the weighted tangent roundings stored in `.f3d` designs,
+which the import gives this way (a design's three blends of weight 2:
+each section the degree-raised conic to 1e-5).
+
+Such a set is built as asymmetric and G2 sets are: a chamfer at the
+contact distance whose bevels are replaced by surfaces through the
+cross-sections (`geometry/src/blend.cpp`, `section_curve`); where that
+fails, from the rolling ball ([The passes of a weighted
+fillet](#the-passes-of-a-weighted-fillet)). Refused in words: with a
+variable or spline radius (`unsupported: a tangency weight other than 1
+on a fillet of variable radius`), where its chain meets other rounded
+edges at a corner where every edge is rounded (`unsupported: fillets with
+a tangency weight other than 1 that meet other rounded edges at a
+corner`), a weight outside 0.1 to 2, and without Tangent Chain where a
+selected edge runs smoothly into one not selected. An asymmetric set and
+a full round take no weight (an asymmetric set's conic is that of weight
+1 whatever it says).
+
+Code: `geometry/src/dressup.cpp` (`weighted`, `shaped`,
+`round_and_blend`), `geometry/src/blend.cpp` (`section_curve`),
+`core/model/src/features/fillet.rs` (`FilletSetDef::tangency_weight`),
+`core/import-replay/src/features.rs` (`weighted_tangent`, the fillet's
+sets), `app/commands/FilletCommands.cpp` (`weightedTangentSize`). Tests:
+`geometry.fillet_weighted_tangent` (a block's edge rounded 3 at weights
+1, 2 and 0.5: the volume the conic leaves and where it crosses the
+bisector), `core.model` `fillet_sets_and_unsupported_options` (the
+weight reaches the kernel), `core.import`
+`fillet_and_chamfer_options_come_in_as_their_definitions` (weight 2
+comes in as `tangency_weight`, weight 1 as the plain rounding).
+
+#### The passes of a weighted fillet
+
+A fillet whose sets are all weighted tangent ones (`tangency_weight`
+other than 1, constant radius or chord length) runs in three passes
+(`weighted_fillet`, `geometry/src/dressup.cpp`):
+
+1. The edges at their exact size alone (`t_exact_size_pass`): the conics
+   on the bevels of a chamfer at the contact distance, else the kernel's
+   rolling ball re-cut with them ([Weighted tangent roundings that meet
+   one another](#weighted-tangent-roundings-that-meet-one-another)), or
+   the valleys of tube nodes re-cut ([Weighted tangent roundings of the
+   valleys where tubes meet](#weighted-tangent-roundings-of-the-valleys-where-tubes-meet)).
+   None of the ways round a failure (rings, the 0.1 % smaller retry, the
+   ways past narrow faces, over the cut-outs, the rounding carried past
+   end faces) runs here.
+2. The rolling ball fillet of the same edges (weight 1) with every way
+   the circular rounding has, among them the ball rolled off a narrow face
+   onto a face further on ([The ball rolling past a narrow strip onto a
+   face further on](#the-ball-rolling-past-a-narrow-strip-onto-a-face-further-on)),
+   then re-cut with the conics (`reweight_blends`,
+   `geometry/src/blend.cpp`). The conic's contact lines are the rolling
+   ball's, so where the rolling ball builds, the weighted rounding is the
+   same rounding with the file's cross-section. Edges a tangent chain
+   brings in take the conic all sets share. The rolling ball built for
+   the re-cut keeps its walked faces (`t_walked_kept`,
+   `geometry/src/dressup.cpp`), so that the re-cut can read each blend's
+   walk from the B-spline surface the kernel walked; every other fillet's
+   result has its walked faces put on their analytic surfaces (a ball
+   rolled off a narrow strip round a ring onto the hole's wall comes back
+   as a torus, which the re-cut refuses as no walked blend).
+3. The weighted fillet with every way of its own; its error stands where
+   nothing builds. A refusal in words of the first pass stands at once
+   after the second.
+
+The second pass lets the rolling ball's ways that take circular roundings
+alone (`rolled_over`, `rolled_on_far_edges`) serve weighted roundings: an
+imported design's suppressed weighted rounding, wider than the narrow
+face beside its edge, builds through its rolling ball in about 2 s
+instead of failing after about 12 s of the weighted fillet's own tries.
+
+The re-cut (`reweight_blends`) also takes:
+
+- a contact line on a face other than the rounded edge's own two: where
+  no face of the edge's own runs along one side of the walked blend, the
+  face that does (an edge of the blend within 0.001 mm of that side
+  along its whole length) is the contact face there;
+- a closed blend round a closed edge: its seam takes the conic, and the
+  new surface runs from the seam round to it (a period of the walked
+  surface, or its whole walk where the seam is at its end);
+- the check that the ball touches each contact face tangentially (the
+  normals within 0.6 degrees at the middle of the contact line): where
+  the kernel's ball rests on a narrow face's far edge instead, no conic
+  is tangent to both faces, and the re-cut fails, so that the other
+  passes run.
+
+A blend one of whose sides is cut by a face along its length (the narrow
+face continued and the face beyond grown to meet it) is not re-cut.
+Tests: `geometry.fillet_weighted_rolled_past` (the ring of
+`geometry.fillet_rolled_past_strip` rounded 2 at weights 1.5 and 0.5: the
+volume of the conic resting on the hole's wall to 1e-5),
+`geometry.fillet_weighted_meeting`, `geometry.fillet_weighted_tangent`,
+and the `.f3d` design row whose suppressed weighted rounding this is
+(`tools/cli/f3d-designs/`).
+
+#### Weighted tangent roundings that meet one another
+
+A weighted tangent set is built on the bevel path: a chamfer at the
+contact distance whose bevels are replaced by surfaces through the
+conics. Bevels that run into one another cannot be built so: three
+roundings of a frame's corner that meet past a tip they consume (port
+patch 4821) end in two cut edges meeting at one point, which neither the
+chamfer nor `blend_bevels` takes.
+
+Where every blended set of the fillet is weighted and tangent and no
+corner is patched, and the bevel path fails, the rolling ball fillet of
+the same edges is built (port patch 4821 cuts its blends by one another)
+and re-cut with the conics (`reweight_blends`), as the conic's contact
+lines are the rolling ball's:
+
+- each blend face is a walked blend (a B-spline whose u runs across from
+  one contact line to the other, v along the walk). Its new surface is
+  the Gordon surface through conics across the whole walk, each from the
+  walk's contact point on one face to that on the other in the plane of
+  the walk's section, and the walk's contact lines. An edge of the blend
+  whose ends lie one on each contact line (found by projecting its
+  vertices onto them) ends the blend: on a planar face it becomes the
+  conic in that face's plane, which the face takes as its edge; where two
+  blends of one chain join, the conic across the walk there;
+- every other edge of a blend cuts it: an edge with another blend, or
+  with a face that runs across the walk (a planar end the contact lines
+  never reach, such as the tip of a rod the roundings consume, or a face
+  that is not planar);
+- a cut's end off the contact lines (where three blends meet, or two
+  blends and a face, or a blend and two faces) moves to the point common
+  to the three faces' surfaces, the blends' new ones (Newton's steps over
+  their tangent planes from the old point). Edges of the other faces
+  through it keep their curves and run to it. A cut's end on a contact
+  line (where the contact lines cross, or reach a face) stays: the new
+  surfaces pass through it;
+- a cut becomes the intersection of the two faces' surfaces from its
+  (moved) ends: points in planes across its chord, found from the old
+  edge, through which a curve is laid (32 points, 96 where the curve
+  strays more than 0.01 µm from the surfaces, its tolerance what it
+  strays);
+- every edge the re-cut makes has its tolerance set from its curves on
+  all its faces, and each rebuilt edge's curve on the planes it bounds is
+  stored before that is measured (the kernel stores no curve of an edge
+  on a plane and projects the edge's curve whenever asked, so an end's
+  conic, laid through the walk's points within a micrometre of the end's
+  plane, could otherwise stray past its tolerance there).
+
+Refused in words: a blend that is not a walked blend, a rounding split
+into several faces that meet other than across the walk, a blend with
+more than two ends, a cut ending at a corner of other than three faces.
+
+A rolling ball blend the kernel built as several faces along its walk is
+re-cut piece by piece. This happens where three blends meet past a tip
+they consume: the piece towards the corner lies on a walked surface of
+its own that goes on from the blend's. The pieces are:
+
+- faces named `<feature>:fillet(<edge>)#k`, as the naming numbers the
+  pieces of a split face;
+- a face without a name on a walked surface whose shared edge with a
+  blend's face runs from one side of both walks to the other.
+
+The edge between two pieces is a joint, like that of two blends of one
+chain: it takes the conic across the walk.
+
+Which error the fillet gives when the re-cut fails too: the re-cut's,
+when the rolling ball fillet was built (the bevel path's error said only
+that the distances may be too large); the bevel path's when the rolling
+ball fillet could not be built either, or when the bevel path's error is
+itself a refusal in words. Where the surfaces do not meet (`fillet blends
+do not meet where they are cut by one another`), the error's detail names
+the corner or cut (its faces: a blend by the edge it rounds) and how far
+the steps moved from the rolling ball's point. For each surface it gives
+how far the point the steps ended at (the error's place) is from it, and
+whether its nearest point lies at the end of the surface's parameters (a
+surface that ends short of where they meet).
+
+Past an open end of the walk (where the blend is cut, not ended by a
+conic) the conic surface goes on as the rolling ball rolls on. The conic
+lies nearer the edge than the ball's arc, so a face that crosses the
+blend at a shallow angle cuts it further along than it cut the rolling
+ball's blend, past the walk's end. The ball rolls on by four times its
+radius. Each place is exact: the centre at the ball's distance from both
+faces, in the plane across the centre's path. It stops early where a
+face's surface ends, the contacts close up or the path turns back. The
+conic sections there join the walk's, and the rails go on through the
+rolled-on contacts, tangent to the walk's rails where they join, alike
+before the walk's start and after its end
+(`geometry.fillet_weighted_past_walk`). The walk's own sections and rails
+stay as they were. Where the longer surface cannot be made, the walk's
+alone is.
+
+Where both contacts leave their faces at an open end, the kernel ends the
+walk with a straight piece, 0.03 of its guide's length, which on a curved
+edge leaves the ball's contacts (by some hundredths of a millimetre on a
+rim of radius 20). There the conic surface leaves the walk where the
+contacts end, at the knot the piece begins at, and the ball rolls on from
+there: past the piece's length and then by four times its radius. The
+walk is used to the piece's tip, as at other open ends, where
+
+- the edge is straight there, so that the tip is a contact too;
+- the blend's outline runs along the piece, so that the faces beside it
+  end on it;
+- the ball does not roll as far as the tip, as where a face's surface
+  ends.
+
+The re-cut body is checked as the rolling ball fillet's own result is. A
+fault that lies only in faces the re-cut left as they were in the rolled
+body is that body's own (a stored body's face whose outline crosses
+itself or whose wires are not oriented), and the re-cut takes the body
+with it. A fault in a face the re-cut made or rebuilt, in an edge beside
+one, or in the shell or solid as a whole still refuses the re-cut. A
+re-cut body the checker finds valid is marked as checked, as a
+rounding's result found valid is: a boolean on it then checks only the
+faces it changes, not the whole body. A body taken with inherited faults
+is not marked. A vertex of the re-cut whose tolerance is wider than its
+faces is cut down to what its edges need, as on a rounding's valid
+result, also on a body taken with inherited faults: on a copy, taken
+where no face at a tightened vertex gains a fault.
+
+The surface goes through the conics as they are wherever it can. With
+rational sections the construction's surface has three times the
+curves' degrees, within its limit of 25 only for rails of degree 8 or
+less. The kernel's walked blends come at degree 12 along the walk. Such
+rails are given as polynomial curves within 1e-7 mm, at the degree from
+3 to 8 whose surface has the fewest poles along the walk, and the conics
+go in exactly: degree 6 and 7 poles across. Only where that fails do all
+the curves go in as polynomial curves of degree 5. That way the conics
+too take many knots, and a frame corner's blends came out at degree
+15 x 15 with 237 x 800 poles.
+
+With `MITCAD_DRESSUP_TRACE` the re-cut prints, after the
+`dressup-trace: conic re-cut:` prefix:
+
+- for each blend: the faces it runs along, its walk, where its conic
+  surface ends, how many sections it goes on past each end, and its
+  surface's poles and degrees; where its walk ends in a straight piece off
+  the ball's contacts, how long that is and whether it was left out;
+- for each blend surface: its sections and rails (how many, their
+  degrees, how many are rational, their most knots and poles, the first
+  one's knots), why the curves as they are were refused, the degree its
+  rails were lowered to with the surface's size, and the polynomial forms
+  where those were taken;
+- for each cut: its faces (index, surface kind, name, neighbours),
+  whether its ends were moved, and how far its ends and the rolling
+  ball's middle lie from both surfaces;
+- where the re-cut body comes out invalid, for a face the checker refuses:
+  each wire it refuses there, with the check that failed, the rolled
+  body's face on the same surface, and the two edges where the wire
+  crosses itself. For each edge of that wire, the trace prints its part
+  and what the re-cut changed on it compared with the rolled body: its
+  curve or range, its curve on the face, its tolerance and its vertices'
+  tolerances. It also prints the gap on the face to the next edge,
+  against their vertex's tolerance. A face the checker calls
+  unorientable was refused for one of its wires. Each refused face is
+  also looked up by its names in the rounding's input: whether the
+  checker refuses it there too (the stored body's fault) or not (the
+  rolling ball's), and the widest tolerance of its vertices and its
+  number of edges there and in the result. A last line says
+  whether the faults were all the rolled body's own (taken) or not
+  (refused);
+- the vertices wider than their faces: each one's tolerance before and
+  after, and whether they were tightened or kept (with the fault a face
+  would gain).
+
+Code: `geometry/src/blend.cpp` (`reweight_blends`, `roll_on`, `meet_curve`,
+`common_point`), `geometry/src/dressup.cpp` (`round_and_blend`,
+`bevelled_and_blended`). Test: `geometry.fillet_weighted_meeting` (port
+patch 4821's frame corner, its three edges between two tubes rounded 2 at
+weight 2: valid, one solid, three blend faces for the tip's face, the
+volume added, each blend surface through the conics as they are: degree
+6 or less and at most 7 poles across, at most degree 24 along, at most
+20000 poles).
+
+#### Weighted tangent roundings of the valleys where tubes meet
+
+Where tubes of one radius meet at a node whose facet is narrower than the
+rounding, the kernel's rolling ball fails at the facet's vertices; the
+circular rounding of such valleys is built as the valleys' roundings run
+on through the nodes and joined to the body (`node_fillet`,
+`node_dressup.hpp`), tried at the exact size after the kernel
+(`or_mitred`). A weighted tangent set of the same edges (constant radius)
+cannot take the facets with its chamfer at the contact distance ("the
+distances may be too large for the edges"), and the kernel's rolling ball
+of the weighted edges fails there too.
+
+There the re-cut builds the valleys' roundings through the nodes as the
+circular rounding does (at the exact size, rolling ball corners), each
+valley's rounding re-cut with its conic before it is joined: OCCT's
+rolling ball of the valley edge of the two tubes alone (solid rods cut
+where the rounding ends) goes through `reweight_blends` (the rods'
+cylinders named after their tubes, the rounding after the rods' edge, the
+planes that cut the rods as its ends), so each cross-section is the conic
+through the ball's contact points with the set's weight, ending in those
+planes; the rods are then taken away and the fills joined. The contact
+lines are the rolling ball's, so the valleys' roundings meet at the nodes
+as the circular ones do. The edges of one valley (a valley the booleans
+split) must share one weight. Where a valley's conic cannot be built the
+node roundings are not made and the earlier error stands. This runs in
+the weighted fillet's first pass (the exact size alone; [The passes of a
+weighted fillet](#the-passes-of-a-weighted-fillet)): the re-cut is the
+chamfer's way there, so that an imported design's suppressed weighted
+rounding of three tube valleys meeting at a node narrower than its radius
+comes in at once with its weight. The construction takes the whole of
+each weighted chain as the kernel's chamfer runs it
+(`round_and_blend`'s `chain_owner`), not the selected edges alone: a
+valley's chain the booleans split between its two tubes would otherwise
+stop there ("a valley ends where 0 other faces meet"), as weighted sets
+do not take MitCad's own tangent chains (`follows_own_chain`).
+
+The weighted case of `geometry.fillet_tube_node` builds. Its surfaces
+show that the frame's rounding is the rolling ball's re-cut on the whole
+body (the weighted fillet's second pass), not this construction; the test
+runs with the trace, which names the step that refuses it. On the
+reported design the construction first refused the rounding ("a valley's
+fill is 4 solids, not one", after minutes of tries); it now builds
+there, in under 5 s.
+
+A third tube narrower than the rounding's run past the node (three radii
+past its facet) cuts through a valley's fill, and the piece beyond it lies
+past where the valley's edge ends, between the two rods' continuations.
+The fill is the one piece along the valley's edge (through its middle);
+the pieces the third tubes cut off are not part of it. A fill already in
+pieces before the third tubes cut it is still refused. The
+construction's steps through the nodes are in the trace (among them "a
+valley's fill cut by the third tubes into N solids"); the design's
+rounding is checked by its row of `f3d.corpus_designs`.
+
+Its first run (bundle-dev-1136) showed a different split: on the body
+with the suppressed items, the cut of a weighted valley's rounding by its
+two rods (the material the rounding adds) came out with no solid at all.
+The rounding's faces touch the rods tangentially along its contact lines;
+on the body without those items the same valley's cut went on, so the
+kernel's cut of the tangent faces is what the bodies' micrometre
+differences tip. A weighted valley's rounding is therefore always cut by
+its rods with the kernel's fuzzy value of 1e-5 mm, and the fills join the
+body with that value too: what the exact cut makes depends on the
+last digits of its operands, 85.51 mm3 at one valley of
+`geometry.fillet_tube_node` and 87.26 mm3 at its mirror image, each with a
+wrong second solid, where the fuzzy one makes 83.33 mm3 at both. Where
+that cut, or the rolling ball's exact one, does not make one solid, it is
+made with the next of the kernel's fuzzy values of 1e-5, 1e-4 and 1e-3 mm, all far
+within the import's geometric tolerance. The trace writes each of
+these cuts, the rounding's validity, the cut's warnings and the rolling
+ball's own cut before the conic, and the construction's time at each step
+and the step an exception (the item's time) left it at: in that run the
+retry built its three fills and then ran out of the item's time.
+
+In the next run (bundle-dev-1139) the plain cut's warnings were the
+kernel's self-intersections it acquired and faces and edges it left
+unused; the rolling ball's own cut made one solid of 59.55 mm3, and the
+cut with the fuzzy value of 1e-5 mm one of 36.36 mm3. The rounding then
+came in parametric, suppressed in the file with its weight, in its first
+try: 39.6 s in the debug build, of which the three fills took 14.6 s,
+joining them 13.4 s and joining them to the body 10.9 s. The design
+is checked in `f3d.corpus_designs`.
+
+Tracing: with `MITCAD_DRESSUP_TRACE`, the construction through the nodes
+writes a `dressup-trace: tube node:` line for weighted roundings tried
+there and for the step that refuses them (a valley's conic re-cut and its
+error, the fills, their join, faces of the fills left over, the result's
+validity); it also writes each valley's radius, weight and ends, and the
+solids (volume and box) of the rods' rounding, of its conic re-cut and of
+a fill that comes out in pieces. A re-cut that comes out invalid writes a `dressup-trace:
+conic re-cut:` line for each face and edge the checker refuses: the
+face's kind, the edge's part (an end's conic, a cut, one kept as the
+rolling ball's) and how far its curve on the face strays against its
+tolerance. With `MITCAD_DRESSUP_DUMP`, a weighted fillet's rolling ball
+result is also written before its re-cut (`fillet-rolled-*.brep`).
+
+Code: `geometry/src/node_dressup.cpp` (`conic_rounding`,
+`rounding_less_rods`, `fill_of`, `node_fillet`),
+`geometry/src/dressup.cpp` (`round_and_blend`, `node_roundings`). Test: `geometry.fillet_tube_node`
+(`test_weighted_valleys_rounded_through_the_nodes`: a frame of tubes at
+weight 2: valid, one solid, one face for each valley off the ball's pipe,
+less volume added than the rolling ball's;
+`test_a_valleys_conic_over_its_walks_knots`: the re-cut of one valley's two
+rods, its surface 3 poles across and tangent to both tubes, and the
+material it adds to them, one solid of one volume however the valley is
+turned).
+
+#### The two-span G2 cross-section
+
+- A fillet set with `"continuity": "curvature"` takes `"section"`:
+  `quintic` (default, MitCad's own shape, left out when written) or
+  `two_span`, the cross-section of the G2 roundings stored in `.f3d`
+  designs: a B-spline of degree 4 with the knots 0, 0.5 and 1 (two quartic
+  spans, C3 where they meet) whose inner poles at each end lie on the
+  face's tangent at `f` = weight × turn / 8 and at 1/4 + 5/3 `f` (at most
+  0.95) of the way from the contact point to the corner the tangents meet
+  in, turn the angle the faces' tangents turn through (a quarter turn at
+  a right angle edge), the second moved off the tangent so that the curve
+  takes on the face's curvature. At weight 1 on a right angle edge
+  between planes it removes 0.1682 r² of the cross-section where the
+  quintic removes 0.1365 r² and a circle 0.2146 r² (the stored roundings'
+  poles to 1e-15 at weights 1 and 2; other angles and curved faces follow
+  the same rule, not measured against stored roundings). A `section`
+  without curvature continuity is refused in words. The Fillet panel has
+  no input for it and keeps the one a set was loaded with.
+- Kernel: `FilletSet::two_span` (`core/model-base/src/kernel.rs`), through
+  the bridge to `geometry::FilletSet::two_span` and the bevel's
+  `BlendSection` (`two_span_section` in `geometry/src/blend.cpp`). A G2
+  corner patch where such a rounding meets others takes its end section by
+  its two spans, each half of the patch's boundary there exactly one of
+  them (`two_spans` and `SectionCurve` in `geometry/src/g2_corner.cpp`); one
+  polynomial of degree 13 would miss the section by up to 3e-4 mm, over
+  the patch's 1e-7 mm check.
+- The `.f3d` import gives every G2 set but an asymmetric one `two_span`
+  (an asymmetric set's stored surface is another blend), holds such sets to
+  the plain tolerance (not the looser conventions one), and counts a
+  constant G2 set's inputs as read when its tangency weight is decoded.
+- Tests: `geometry.fillet_g2_two_span` (a 60 x 40 x 20 block's top front
+  edge 3 mm at weights 1 and 2: the stored bodies' volumes within 1e-7 and
+  the rule's area; the quintic differs), `geometry.fillet_g2_corners`
+  (`test_two_span_corner`: a box's corner of three two-span roundings with
+  both corner types, as smooth as the quintic's), `core.model`
+  `a_curvature_section_round_trips_and_is_left_out_when_quintic` and
+  `fillet_sets_and_unsupported_options`, `core.import`
+  `fillet_and_chamfer_options_come_in_as_their_definitions`, and the
+  reference models `fil_g2` and `fil_g2_weight2` in `f3d.models_loft`.
+
+#### The natural law of a variable radius
+
+A `variable` fillet size takes a `law`: `level` (the default, left out
+when written) or `natural`.
+
+```json
+{"type": "variable", "start": 5, "end": 10, "start_vertex": "V{…}",
+ "mid": [{"position": 0.25, "radius": 6}], "law": "natural"}
+```
+
+- `level`: the smooth law through the start, mid and end radii that the
+  geometry kernel interpolates, level at both ends of the chain.
+- `natural`: the natural cubic spline of the radii by arc length along
+  the chain: C2, with no bend at the first and the last radius, straight
+  from the start to the end radius where there are no mid radii. The
+  geometry kernel gets it as one law of the whole chain.
+- Around a closed chain the law is the periodic one whichever is chosen.
+
+The `.f3d` import gives every variable set `"law": "natural"`: the
+variable roundings stored in the files run through their radii that way
+(a test design, a block's edge rounded 5 mm, 6 mm a quarter along and
+10 mm: the stored rounding's edges lie within 2 µm of the natural spline,
+where the level law's rounding is up to 0.195 mm off, its volume
+47239.9 mm³ against the stored 47287.7; its sibling without the mid
+radius, 5 mm to 10 mm, is straight in the file, where the level law of
+two radii along one edge removes 757.7 mm³ against the stored 749.4).
+Sets with mid radii are matched against the history within the plain
+0.1 %, not as MitCad's own convention. Where a set is one edge without a
+tangent chain, the import also gives its `start_vertex`: the vertex at
+the start point of the file's edge, where the file's start radius is;
+the set's inputs then count as read. The Fillet panel has no input for
+the law; editing a fillet keeps the law it was loaded with.
+
+Code: `VariableLaw` (`core/model/src/features/fillet.rs`),
+`FilletSize::Variable::natural` (`core/model-base/src/kernel.rs`),
+`natural_radius_law` and `add_variable` (`geometry/src/dressup.cpp`),
+`Importer::fillet`, `Importer::variable_start_vertex` and
+`read_variable_fillet_inputs` (`core/import-replay/src/features.rs`). Tests:
+`core.model` (`a_variable_law_round_trips_and_is_left_out_when_level`),
+`core.import` (`fillet_and_chamfer_options_come_in_as_their_definitions`),
+`geometry.fillet_natural_variable`, `f3d.models_loft` (the test design).
+
+#### A variable radius that tapers to zero at its ends
+
+A `variable` fillet set may have `start` or `end` 0 (for example 0 at the
+start, 1 mm half way, 0 at the end of an oval's curved edge). The
+rounding then narrows to a point on the original edge there and vanishes.
+
+- Checks (`check_values` and the evaluation in
+  `core/model/src/features/fillet.rs`, `check_fillet_set` in
+  `geometry/src/dressup.cpp`): `start` and `end` must not be negative
+  (`a variable fillet's start radius must not be negative, got -1`); with
+  both 0 the set needs a `mid` radius (`a variable fillet with a start and
+  end radius of zero needs a mid radius above zero`); `mid` radii stay
+  greater than zero. Other sizes keep their limits.
+- Around a closed chain `start` and `end` meet at one point and must be
+  equal, so a zero there is one shared zero (`around a closed chain the
+  start and end radii meet at the same point and must be equal`, also
+  without `mid` radii or a `start_vertex` when one of them is 0).
+- The law with a zero end is the smooth law level at both ends, given to
+  the kernel at sixteenths of each edge besides the radii, so that its
+  own interpolation keeps to it; round a closed chain the law runs from
+  the start round to it level on both sides of the zero (a periodic law
+  through a zero would drop below it on one side). A law that would still
+  drop below zero between the radii given is refused (`the variable
+  radius would drop below zero between the radii given: move the mid
+  radii away from the zero end or make them more alike`).
+- Where the zero is at a vertex at which the chain runs on smoothly, the
+  kernel's contour stops there (port patch 3798,
+  `StopChainsAtVanishingEnds`): with Tangent Chain off at the selected
+  edges' ends where the radius is zero (both ends of a set zero at both;
+  with one zero, the `start_vertex` names which), and round a closed chain
+  of several edges at its start, the contour then open from that vertex
+  round to it instead of closed (its walk cannot pass the point of zero
+  radius to come round to its start).
+- A set with `"tangent_chain": false`, only `start` or only `end` 0 and
+  no `start_vertex`: the 0 is at the geometry kernel's start (a zero
+  `start`) or end (a zero `end`) of the selected edges' chain. Where the
+  kernel's contour of those edges runs on past their ends (the next edge
+  continues them smoothly), `add_variable` in `geometry/src/dressup.cpp`
+  makes the contour of the selected edges alone (stopped at both their
+  ends, `StopChainsAtVanishingEnds`, port patch 3798) to see which end
+  that is (`zero_end_of_chain`), removes it, and adds the set again
+  stopped at that end, as a `start_vertex` there would. A chain whose
+  contour ends at its own ends anyway (corners at both ends) is added as
+  it is.
+- Where the selected edges run on smoothly into an edge no set selects
+  and the variable rounding cannot end there (its radius there is not
+  0), the refusal says what to do: `unsupported: where a selected edge
+  continues smoothly into an edge not selected, a variable fillet can end
+  only with a radius of 0: give that end a radius of 0 (Radius at the
+  Start Vertex, End Radius at the other end) or turn Tangent Chain on`;
+  with both ends 0 that the kernel cannot end there: `unsupported: the
+  variable fillet could not narrow to a point where a selected edge
+  continues smoothly into an edge not selected: turn Tangent Chain on`.
+  Other sizes keep their refusal.
+- Should the contour run the other way once stopped (not seen), the set
+  is refused: `the variable rounding's edges run the other way once it
+  stops where its radius is 0: pick a Start Vertex to say which end the
+  Radius is at`.
+- Where the kernel cannot build such a rounding, the error says so in
+  words at the contour's edges: `the variable rounding along an edge
+  could not narrow to a point where its radius is zero: give that end a
+  radius above zero`.
+- Tests: `core/model/src/features/f2_tests.rs`
+  (`variable_fillet_tapers_to_zero_at_its_ends`: 0 → 1 → 0 reaches the
+  kernel, is saved and read back, an edit of the end radius recomputes,
+  and the refusals), `geometry/tests/test_fillet_variable_zero_end.cpp`
+  (`geometry.fillet_variable_zero_end`: a block's edge, a cylinder's rim,
+  an oval boss's half circle alone and its whole rim, the refusals;
+  `test_one_zero_end_without_start_vertex`: a boss with a half circle at
+  one end and a square end, its straight top edge 0 → 1 and 1 → 0 with
+  Tangent Chain off: the one whose 0 lies where the edge runs on smoothly
+  builds, vanishing there; the other ends against the half circle or is
+  refused in words; an oval's half circle alone 0 → 1 is refused in
+  words) and the port test `geometry/tests/port/p3798-…`
+  (`geometry.port.3798`).
+- A reported case rebuilt from its screenshot:
+  `tools/cli/tests/fillet_variable_zero_lens.json` (ctest
+  `cli.fillet_variable_zero_lens`): a 24 x 24 x 5 plate with a pointed
+  oval on its top (two arcs from (-10, -10) to (10, 10), each 33.9296 mm,
+  made with Sketch2, SplitFace1 and Extrude2, 2 high), Fillet1 0 → 1
+  (Position 0.5) → 0 mm on one arc's top edge, previewed with Tangent
+  Chain on and off and added, an End Radius edit and back. The saved
+  design is kept in
+  the test files under `mitcad-reported/cloud-1383/`.
+- The reporter's own design, in the same folder (never committed): a
+  plate 10 thick on a four-sided outline with a pointed oval pocket 3.8
+  deep (two cubic splines meeting at 60-degree tips; SplitFace1 splits
+  the face along them and Extrude2 cuts the split face) and a surface body
+  over it. On each of the pocket's two rim edges the same fillet, with Tangent Chain off and on,
+  is
+  one valid solid that narrows to the tips (the other rim edge keeps its
+  length) and takes between half and twice (1 - π/4) L / 3 of volume, the
+  same with the chain on (the tips are sharp). Each spline of the design's Sketch2
+  starts at a corner of a closed outline in the same sketch, tangent to
+  its line; the sketch's profile regions keep the spline whole there (a
+  curve touching another tangentially at a shared end, in the sketch
+  projections' reference), so each rim edge is the spline whole (a piece of
+  0.0177 mm at each end, which the chain would take in, fails the
+  rounding).

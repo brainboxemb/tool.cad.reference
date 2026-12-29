@@ -1,0 +1,89 @@
+[
+  {
+    "brief": false,
+    "command": "cam_operations_paste",
+    "path": "CAM: Copies of operations and setups",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Puts copies of CAM operations into a setup, as one undo step: this design's (operations) with their picks (a points profile only within its setup), or another design's (copied) without what names something of that design (picks but the stock, holding tabs at picked positions, a points profile; an operation that cuts a Router Edge is left out). Copies made together follow each other (a rest machining its chosen operation, a V-Carve Clearance its V-Carve); beside its original a copy keeps following the same operation, else it follows none. Give operations or copied. Result: setup, operations (the copies' ids), and by name follows_none (choose the operation to follow), needs_picks, needs_tabs, left_out, patterns_left_out (a pasted setup's) (model_reference {\"section\": \"CAM: setups, operations and machines\"}) Its reference: model_reference {\"command\": \"cam_operations_paste\"}.",
+      "examples": [
+        {
+          "cmd": "cam_operations_paste",
+          "operations": [
+            3,
+            4
+          ],
+          "setup": 2
+        },
+        {
+          "cmd": "cam_operations_paste",
+          "copied": [
+            {
+              "id": 3,
+              "kind": {
+                "type": "pocket"
+              },
+              "name": "Pocket 1",
+              "tool": 1
+            }
+          ],
+          "index": 0,
+          "setup": 1
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "cam_operations_paste"
+        },
+        "copied": {
+          "description": "Operations of another design, each whole as that design's cam_operations gives it (its id is only for what follows it); its tool is a number on this setup's machine",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "index": {
+          "description": "The first copy's place in the setup's order, from 0; last when left out",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "machine": {
+          "description": "A machine with its tools put into the design first, as cam_machine_put puts it: the one the pasted operations cut on",
+          "type": "object"
+        },
+        "operations": {
+          "description": "Operations of this design by their ids; pasted in their setups' order",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "setup": {
+          "description": "The setup the copies go into: its id (a number) or its name",
+          "type": [
+            "integer",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "setup"
+      ],
+      "title": "cam_operations_paste",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "CAM: Copies of operations and setups",
+    "sections": [],
+    "text": "CAM: Copies of operations and setups\n\n| Command | Fields | Result |\n|---|---|---|\n| `cam_operations_paste` | `setup` (the setup the copies go into), `operations` (ids of this design's operations) or `copied` (another design's operations, each whole as that design's `cam_operations` gives it), `index` (the first copy's place; last when left out), `machine` (put into the design first, as `cam_machine_put` puts it) | `{setup, operations, follows_none, needs_picks, needs_tabs, left_out, patterns_left_out}`; undo `Paste CAM Operations` |\n\n### CAM: setups, operations and machines > Duplicating an operation\n\n`cam_operation_duplicate` puts a copy of an operation right after it in\nits setup (or in another setup), to change and use again:\n\n- A rest machining that follows a chosen operation, and a V-Carve\n  Clearance, follow the same operation as the original; in another\n  `setup` the copy follows none, and the user chooses one there. Several\n  operations that follow each other are copied together by\n  [`cam_operations_paste`](#cam-copies-of-operations-and-setups).\n\n### CAM: points profiles for turning > Operations that follow a points profile\n\nTurn Roughing and Turn Finishing take `turning.profile` (a profile's id;\nthe model's section when left out). The operation follows the profile on\nits side (`outside` or `inside`) with the setup's stock and its own\nlimits, allowances and plunge, as it follows the model:\n\n- **In another setup** the operation follows no profile: the ids are each\n  setup's own, and another profile may have the same one there.\n  `cam_operation_move`, `cam_operations_paste` and\n  `cam_operation_duplicate` into another setup leave `turning.profile`\n  out, and the first two name the operation in `needs_picks`, to choose\n  its geometry; until then it follows the model. Its other values stay. A\n  setup pasted whole (`cam_setup_paste`) brings its profiles, and its\n  operations keep following them.\n\n## CAM: Copies of operations and setups\n\n```json\n{\"cmd\": \"cam_operations_paste\", \"setup\": 2, \"operations\": [3, 4]}\n{\"cmd\": \"cam_setup_paste\", \"setup\": 1, \"name\": \"Setup 1 (copy)\"}\n```\n\nCode: `core/model/src/cam/copied.rs` (`NewIds`, the one mapping of ids),\n`core/model-cam/src/document/cam/paste.rs`. Tests:\n`core/model-tests/cam/src/paste_6618_tests.rs`,\n`tools/ui-cam-paste-test.sh`.\n",
+    "truncated": false
+  }
+]

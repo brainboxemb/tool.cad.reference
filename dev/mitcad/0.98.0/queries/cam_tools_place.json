@@ -1,0 +1,40 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "machine": {
+        "id": "router",
+        "machine": {
+          "controller": "grbl",
+          "name": "Router"
+        },
+        "tools": {
+          "tools": []
+        }
+      },
+      "query": "cam_tools_place",
+      "reserved": [
+        2
+      ],
+      "tools": [
+        {
+          "diameter": "6 mm",
+          "flutes": 2,
+          "name": "6 mm flat end mill",
+          "number": 1,
+          "shape": {
+            "kind": "flat"
+          }
+        }
+      ]
+    },
+    "path": "CAM: posts, machines and tool libraries",
+    "permitted": true,
+    "purpose": "Gives a CAM machine with tools added as they would be, each keeping its number when free or taking the next free one, and the tools the machine cannot take with the reasons, without changing the design.",
+    "query": "cam_tools_place",
+    "section": "CAM: posts, machines and tool libraries",
+    "sections": [],
+    "text": "CAM: posts, machines and tool libraries\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_tools_place` | `machine` (whole, as it is now), `tools` (as the machines keep them), `reserved` (numbers not to give) | `{machine, placed: [{from, to, name}], left_out: [{number, name, reason}]}`: the tools added as they would be: a tool keeps its number when it is free, within the machine's slots (a lathe's turret stations, else 1 to 999) and not `reserved`, else takes the next free one above it; a lathe tool is left out on a milling machine (\"it is a lathe tool and this machine takes milling tools only\"), a milling tool on a lathe without live tools; a live tool's `mount` is dropped on a milling machine. Nothing is kept |\n\n### CAM: posts, machines and tool libraries > CAM: machine and tool libraries\n\nThe CNC Libraries window edits the user's machine library and the project's in\nplace (`cam_library_put`, `cam_library_delete`, `cam_library_tool_put`,\n`cam_library_tool_delete`), and its tool table copies, moves, renumbers and\nedits several tools at once, between machines of a design and of the\nlibraries (`cam_machines_put`, `cam_tools_place`, `cam_tool_uses`), and to\nand from files (`cam_tools_read`, `cam_tools_export`). The standard tool\nlibraries (`cam_tool_libraries`, `cam_tool_library_put` and the rest) hold\ntools by id; a machine's crib holds numbered entries, each naming its\nlibrary tool as its `source` and keeping some fields as its own\n(`cam_crib_add`, `cam_crib_changes`, `cam_crib_update`,\n`cam_crib_back_to_library`, `cam_default_tools`, `cam_crib_groups`,\n`cam_tool_library_from_cribs`); a design's machine follows the crib it came\nfrom (`cam_design_tool_changes`, `cam_design_tool_update`). The other\nfiles of the user's CAM library: posts of your own (`cam/posts/<id>.json`),\nholders (`cam/holders/<id>.json`), fixtures (`cam/fixtures/<name>.mitcad`)\nand the shop's cutting data (`cam/cutting-data.json`, `cam_cutting_data`,\n`cam_cutting_data_put`, read by `cam_cutting_calculate`). The project's\nlibrary has them too: [CNC library items](#cnc-library-items-and-their-places).\n",
+    "truncated": false
+  }
+]

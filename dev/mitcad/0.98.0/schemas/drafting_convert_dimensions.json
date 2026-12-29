@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Converts associative dimensions of a drawing's 2D drafting into annotational dimensional constraints of their values, styles and text places (mitcad#4753), one undo step; the dimensions go. Refused for one not tied to what it measures. Result: drawing, constraints. Its reference: model_reference {\"command\": \"drafting_convert_dimensions\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_convert_dimensions",
+      "dimensions": [
+        "3C"
+      ],
+      "drawing": "D1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_convert_dimensions"
+    },
+    "dimensions": {
+      "description": "The dimensions, by handle",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): its paper space; left out, the model space",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "dimensions"
+  ],
+  "title": "drafting_convert_dimensions",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

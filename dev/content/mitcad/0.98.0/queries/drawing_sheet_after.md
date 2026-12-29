@@ -1,0 +1,45 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "queries",
+  "referenceKind": "command",
+  "referenceVersion": "0.98.0",
+  "title": "drawing_sheet_after",
+  "type": "reference",
+  "url": "/mitcad/0.98.0/queries/drawing_sheet_after.html"
+}
+
+Queries · headless MCP
+
+[Native JSON](../../../../mitcad/0.98.0/queries/drawing_sheet_after.json)
+
+A sheet after Undo or Redo
+
+## Native reference text
+
+A sheet after Undo or Redo
+
+| Query | Fields | Result |
+|---|---|---|
+| `drawing_sheet_after` | `drawing`, `sheet` (from 0), `step`: `"undo"` or `"redo"` | `drawing`, `drawing_stays` (whether the design still has the drawing), `sheet` (the sheet's place after the step, `null` when it is gone) |
+
+## A sheet after Undo or Redo
+
+Undo and Redo may take a sheet or its whole drawing away, or give the sheet
+another place. An editor with work on the sheet that is not in the design
+yet asks before the step runs:
+
+```json
+{"query": "drawing_sheet_after", "drawing": "D1", "sheet": 3, "step": "undo"}
+→ {"drawing": "D1", "drawing_stays": true, "sheet": null}
+```
+
+Nothing is changed or computed. Without a step to take, or with one that
+would be refused (while the design is edited in place, by the project's
+design policy), the sheet stays where it is. A drawing or a sheet the design
+does not have is refused. A sheet that differs in nothing between the two
+states is found wherever it is; one the step itself changes is found at its
+place, or by its name when the step also changes how many sheets the drawing
+has. One renamed in a step that also adds or deletes sheets counts as gone.
+A sheet linked to another by its views (a view on another sheet than its
+parent) also changes with the order of the sheets, and is found by its name
+and its views first.

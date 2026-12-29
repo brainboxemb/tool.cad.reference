@@ -1,0 +1,118 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_units",
+    "path": "2D drafting > `drafting_units`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets a drawing's 2D drafting unit and formats (mitcad#4900) in one undo step: the unit its model space's lengths are in, which the drafting commands and queries take and give (a sheet's paper space stays in millimeters), and how lengths and angles are typed and shown. The values stay as they are. Fields left out keep theirs. Result: drawing, units. Its reference: model_reference {\"command\": \"drafting_units\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_units",
+          "drawing": "D1",
+          "length_format": "architectural",
+          "length_precision": 4,
+          "unit": "inches"
+        }
+      ],
+      "properties": {
+        "angle_base": {
+          "description": "The direction of angle 0, radians",
+          "type": "number"
+        },
+        "angle_clockwise": {
+          "description": "Angles grow clockwise",
+          "type": "boolean"
+        },
+        "angle_format": {
+          "enum": [
+            "degrees",
+            "degrees_minutes_seconds",
+            "gradians",
+            "radians",
+            "surveyor"
+          ],
+          "type": "string"
+        },
+        "angle_precision": {
+          "maximum": 8,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cmd": {
+          "const": "drafting_units"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "length_format": {
+          "enum": [
+            "scientific",
+            "decimal",
+            "engineering",
+            "architectural",
+            "fractional"
+          ],
+          "type": "string"
+        },
+        "length_precision": {
+          "description": "Decimal places, or the fraction's denominator as a power of 2",
+          "maximum": 8,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unit": {
+          "description": "The unit",
+          "enum": [
+            "unitless",
+            "inches",
+            "feet",
+            "miles",
+            "millimeters",
+            "centimeters",
+            "meters",
+            "kilometers",
+            "microinches",
+            "mils",
+            "yards",
+            "angstroms",
+            "nanometers",
+            "microns",
+            "decimeters",
+            "decameters",
+            "hectometers",
+            "gigameters",
+            "astronomical_units",
+            "light_years",
+            "parsecs",
+            "us_survey_feet",
+            "us_survey_inches",
+            "us_survey_yards",
+            "us_survey_miles"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "drafting_units",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_units`",
+    "sections": [
+      "`drafting_units`"
+    ],
+    "text": "### `drafting_units`\n\n```json\n{\"cmd\": \"drafting_units\", \"drawing\": \"D1\", \"unit\": \"inches\",\n \"length_format\": \"architectural\", \"length_precision\": 4}\n```\n\n- Sets the fields given of the drawing's unit and formats (above); the\n  values stay as they are. A new unit sets the measurement too (metric\n  for a metric unit or none), whose line type set new line types come\n  from. One undo step, `Change the drafting units of Drawing1`; refused\n  for a unit or format that is none and a precision over 8.\n- Answer: `drawing`, `units`.\n\n**The header** (`mitcad_drafting::header::Header`) is saved with the\ndrawing (the saved form's `header`, version 3: versions 1 and 2 load as\nmillimeter drawings, their `CHAIN` line type named `CENTER`) and read\nfrom a DXF file's `HEADER` section: the unit and formats above,\n`measurement` (`$MEASUREMENT`: `metric` or `imperial`; a file without\none follows its unit), `ltscale`, `psltscale`, `msltscale`, `celtscale`\n(`$LTSCALE`, `$PSLTSCALE`, `$MSLTSCALE`, `$CELTSCALE`), `cannoscale`\n(`$CANNOSCALE`, `\"1:1\"`), `pdmode`, `pdsize`, `lwdisplay`; every other\nvariable kept in `others` as the file has it (`{\"name\": \"$ACADVER\",\n\"groups\": [[1, \"AC1027\"]]}`), `$HANDSEED` in the seed. Fields at their\ndefaults are left out. `Header::to_dxf` gives the variables back for the\nwriter; `Header::dash_scale` (line type scales, a\nviewport's scale with `psltscale`, the annotation scale with\n`msltscale`) and `Header::point_size` (`pdsize`) are the renderer's and\nthe plot's. A new entity drawn by a command\ntakes `celtscale` as its `linetype_scale`.\n\n**Line types follow the measurement:** a metric (or unitless) drawing's\ncome from the ISO set (millimeters: `CENTER`, `HIDDEN`, `DASHED`,\n`PHANTOM` and ISO 128's `ACAD_ISO02W100` to `ACAD_ISO15W100`), an\nimperial one's from the imperial set (inches: `CENTER`, `HIDDEN`,\n`DASHED`, `PHANTOM`, `DOT`, `DASHDOT`, `DIVIDE`, `BORDER`). A new\ndrawing has `Continuous`, `DASHED`, `CENTER` and `PHANTOM` of its set;\n`Tables::load_linetype` adds another of the set by name. A DXF file's\nown line types are kept as they are.\n\n**Line weights** are the 24 standard ones and the three special values\nonly; a DXF file's other weight is read as the nearest standard one.\n\nCode: `core/drafting/src/units.rs`, `header.rs`, `tables.rs`\n(`ISO_LINETYPES`, `IMPERIAL_LINETYPES`), `entity.rs`\n(`STANDARD_LINEWEIGHTS`), `dxf/read.rs`, `save.rs`,\n`core/model-api/src/drafting.rs` (`drafting_units`). Tests:\n`core/drafting/src/units/tests.rs`, `header/tests.rs`,\n`dxf/tests.rs` (`lengths_keep_the_file_unit`: an inch, a meter and a\nunitless file read, saved and read again unchanged),\n`save_tests.rs`, `entity_tests.rs`,\n`core/model-tests/api/src/drafting_units_4900_tests.rs` and\n`core/model/src/drawing/drafting_def.rs` (an inch viewport).\n\n\n### 2D drafting > Measure, inquiry and the clipboard\n\nThe drafting command line's measures and List report without changing\nthe drawing (no undo step); its CopyClip, CopyBase and PasteClip copy\nentities with what they need of their drawing to a clip that any drawing\nof any design pastes. Every value is shown in the drawing's units and\nformats (`drafting_units`: decimal, engineering, architectural,\nfractional or scientific lengths; degrees, gradians, radians, surveyor's\nunits or degrees, minutes and seconds), a sheet's paper space in its\nmillimeters.\n\n### 2D drafting > 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables\n\n**Units** (`units`, `UN`; transparent): *Length format* (*Scientific*,\n*Decimal*, *Engineering*, *Architectural*, *Fractional*), *Length\nprecision (decimal places)* (0 to 8), *Angle format* (*Decimal Degrees*,\n*Deg/Min/Sec*, *Grads*, *Radians*, *Surveyor's Units*), *Angle precision\n(decimal places)*, *Direction of angle 0* (an angle counter-clockwise\nfrom the x axis), *Angles measured* (*Counterclockwise*, *Clockwise*) and\n*Insertion unit* (a unit's name as `drafting_units` takes it; the\ndrawing's measurement follows it), each with the drawing's own as its\ndefault and applied at once, as `drafting_units` sets them.\n",
+    "truncated": false
+  }
+]

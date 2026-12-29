@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Match Properties (mitcad#4743, mitcad#5324): copies a source entity's properties onto entities of the same space, in one undo step: the general ones (layer, color, linetype, lineweight, linetype_scale, transparency, plot_style), or those named, the special ones too, each only between entities of the kinds that have it: text (a text's or multiline text's style and height; a text's width factor and oblique angle from a text), dimension (its style and overrides, laid out again), hatch (pattern, angle, scale and spacing, or the fill; its boundary stays), polyline (its width), viewport (its scale and frozen layers), table (its style), multileader (its style, leader type, arrow, landing, dogleg and gap). Entities on a locked layer are refused. Result: drawing, handles, and not_copied: the named special properties no entity took (the source or every entity of another kind). Its reference: model_reference {\"command\": \"drafting_match_properties\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_match_properties",
+      "drawing": "D1",
+      "handles": [
+        "2B"
+      ],
+      "properties": [
+        "layer",
+        "color"
+      ],
+      "source": "2A"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_match_properties"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "handles": {
+      "description": "Entities' handles (hexadecimal digits)",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "properties": {
+      "description": "Which properties; left out, the general ones (layer to plot_style)",
+      "items": {
+        "enum": [
+          "layer",
+          "color",
+          "linetype",
+          "lineweight",
+          "linetype_scale",
+          "transparency",
+          "plot_style",
+          "text",
+          "dimension",
+          "hatch",
+          "polyline",
+          "viewport",
+          "table",
+          "multileader"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): the entities of its paper space; left out, of the drawing's model space",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "source": {
+      "description": "An entity's handle (hexadecimal digits)",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "source",
+    "handles"
+  ],
+  "title": "drafting_match_properties",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

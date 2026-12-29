@@ -1,0 +1,87 @@
+[
+  {
+    "brief": false,
+    "command": "set_drawing_book",
+    "path": "The drawing book",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets the design's drawing book: existing drawings of the design and of the designs it links, in the book's order, printed as one job with an optional cover page. Each field given replaces the book's. The drawings are references, checked by the drawing_book query (a drawing that is gone, a design no longer linked). One undo step that recomputes nothing. Result: changed, drawings (the count). Its reference: model_reference {\"command\": \"set_drawing_book\"}.",
+      "examples": [
+        {
+          "cmd": "set_drawing_book",
+          "cover": true,
+          "drawings": [
+            {
+              "drawing": "D1"
+            },
+            {
+              "drawing": "D2",
+              "name": "Drawing1",
+              "source": "part.mitcad"
+            }
+          ],
+          "title": "Project"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_drawing_book"
+        },
+        "cover": {
+          "default": false,
+          "description": "A cover page with the title before the first sheet",
+          "type": "boolean"
+        },
+        "drawings": {
+          "description": "The book's drawings in its order; a drawing once",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "drawing": {
+                "description": "The drawing's id in that design (D3)",
+                "pattern": "^D[0-9]+$",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name, to name it if it is gone; the design's own drawing's when left out",
+                "type": "string"
+              },
+              "source": {
+                "description": "The linked design's file as its link saves it (the drawing_book query's sources' source); left out or null for the design's own drawing",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "drawing"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "The book's title, on its cover page",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "set_drawing_book",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "The drawing book",
+    "sections": [],
+    "text": "The drawing book\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `set_drawing_book` | `title` (on the cover page), `cover` (false: a cover page with the title before the first sheet), `drawings` (`[{source, drawing, name}]`, all of them in the book's order); each field given replaces the book's | `changed`, `drawings` (the count); undo step `Edit Drawing Book` |\n\n## The drawing book\n\n```json\n{\"cmd\": \"set_drawing_book\", \"title\": \"Project\", \"cover\": true,\n \"drawings\": [{\"source\": \"b.mitcad\", \"drawing\": \"D1\", \"name\": \"Drawing1\"},\n              {\"source\": \"a.mitcad\", \"drawing\": \"D1\", \"name\": \"Drawing1\"},\n              {\"drawing\": \"D1\"}]}\n```\n\nA design's own drawing without `name` takes its name. The undo step\nrecomputes nothing; a book as it was is no step. A drawing listed twice,\nor a `source` that is empty, is refused. The drawings are not looked up by\nthe command (a linked file may be unreadable for the moment); the\n`drawing_book` query checks them.\n",
+    "truncated": false
+  }
+]

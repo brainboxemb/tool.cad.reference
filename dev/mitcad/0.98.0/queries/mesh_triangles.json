@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "Mesh tools for reverse engineering > Mesh queries: mesh_stats, mesh_triangles",
+    "permitted": true,
+    "purpose": "Gives triangles of a mesh body with their corners: those with the numbers asked for, or the one nearest a point and how far the point lies from it, numbered as Remove Region takes them.",
+    "query": "mesh_triangles",
+    "section": "Mesh queries: mesh_stats, mesh_triangles",
+    "sections": [
+      "Mesh queries: mesh_stats, mesh_triangles"
+    ],
+    "text": "Mesh tools for reverse engineering > Mesh queries: mesh_stats, mesh_triangles\n\n| Query | Fields | Result |\n|---|---|---|\n| `mesh_triangles` | `body`: a mesh body; `point` [x, y, z] (in the coordinates of the body's component, where a click hit the mesh) or `triangles` (numbers), one of the two, not both | `body`, `count` (the mesh's triangles), `triangles`: [{`triangle` (its number), `corners` (its three corners, [x, y, z] each, in the body's coordinates), `distance` (mm from `point`, with `point` only)}]; empty for a mesh without triangles. Refused for a body that is no mesh body |\n\n### Mesh tools for reverse engineering > Mesh queries: mesh_stats, mesh_triangles\n\n```json\n{\"query\": \"mesh_triangles\", \"body\": \"F2.b0\", \"point\": [8, 2, 10]}\n```\n\n```json\n{\"query\": \"mesh_triangles\", \"body\": \"F2.b0\", \"triangles\": [17, 18]}\n```\n\n`mesh_triangles` numbers a mesh body's triangles as `mesh_remove`'s\n`triangles` takes them (the mesh after its corners are joined: the stored\norder, triangles without three corners left out). With `point` it gives\nthe triangle nearest to the point, with its `distance`; with `triangles`\nthose numbers, a number past the mesh's triangles left out. The Remove\nRegion panel's **Select With** **Triangles** asks it for each click on\nthe mesh and sends the triangles picked as `mesh_remove`'s `triangles`\n(app/COMMANDS.md, \"Remove Region's Triangles\"). Code:\n`core/model-api/src/mesh_tools.rs`, the nearest triangle\n`mitcad_model::mesh_tools::region::triangle_at`.\n",
+    "truncated": false
+  }
+]

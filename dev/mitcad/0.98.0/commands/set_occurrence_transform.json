@@ -1,0 +1,121 @@
+[
+  {
+    "brief": false,
+    "command": "set_occurrence_transform",
+    "path": "Components and occurrences > Component commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Places an occurrence. Result: feature (the position captured on the timeline, or null). Its reference: model_reference {\"command\": \"set_occurrence_transform\"}.",
+      "examples": [
+        {
+          "cmd": "set_occurrence_transform",
+          "occurrence": "O1",
+          "transform": {
+            "rotation": {
+              "angle": 1.5,
+              "axis": [
+                0,
+                0,
+                1
+              ]
+            },
+            "translation": [
+              0,
+              0,
+              20
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "capture": {
+          "default": false,
+          "description": "Capture the position as a feature on the timeline",
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "set_occurrence_transform"
+        },
+        "occurrence": {
+          "description": "The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)",
+          "type": "string"
+        },
+        "transform": {
+          "description": "Its placement: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\"translation\": [x, y, z] (mm, default 0), \"rotation\": {\"axis\": [x, y, z], \"angle\": a number in radians or a text with an angle unit (\"90 deg\"), right-handed}} (the rotation about an axis through the origin, applied first)",
+          "oneOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "maxItems": 4,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "rotation": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "angle": {
+                      "description": "Radians, or a text with an angle unit (\"90 deg\", \"1.5 rad\"), read once",
+                      "type": [
+                        "number",
+                        "string"
+                      ]
+                    },
+                    "axis": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "axis",
+                    "angle"
+                  ],
+                  "type": "object"
+                },
+                "translation": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence",
+        "transform"
+      ],
+      "title": "set_occurrence_transform",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Component commands and queries",
+    "sections": [],
+    "text": "Components and occurrences > Component commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_occurrence_transform` | `occurrence`, `transform`, `capture` (default false: its own placement; true: a `capture_position` feature at the marker) | `feature`: the capture, or null |\n\n## Components and occurrences\n\n- **Placements.** An occurrence's transform is rigid (rows of a rotation\n  and a translation, `[[r00, r01, r02, tx], …]`, in its parent's\n  coordinates). Timeline features place occurrences of their own\n  component: `move_occurrence` moves them, `capture_position` puts them\n  at captured placements ([Component features](#component-features-component_from_bodies-capture_position)).\n  `set_occurrence_transform` sets an occurrence's own placement while no\n  feature before the marker places it, or with `\"capture\": true` adds a\n  `capture_position` feature. A grounded occurrence does not move: the\n  command is refused and a feature that would move it fails (`Plate:2 is\n  grounded`), except a `move_occurrence` that lists it itself (the\n  application's Move/Copy of a grounded BUILD part): it moves there and\n  stays grounded at the new place, fixed for the joints after it. The\n  occurrences jointed to it before the move stay where those joints put\n  them, as with any `move_occurrence`; a grounded member a rigid group\n  would take along still fails the move.\n\n### Components and occurrences > Component features: component_from_bodies, capture_position\n\n- `capture_position`: `positions`, each `occurrence` (an occurrence of the\n  feature's component) and `transform` (3 or 4 rows of 4 numbers, in the\n  occurrence's parent's coordinates). It puts each occurrence at its\n  captured placement and is named `Position<n>`; `set_occurrence_transform`\n  with `\"capture\": true` adds one at the marker.\n\n#### Components and occurrences > Component commands and queries > Occurrences and placements in commands\n\n- A `transform` is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with `[0,\n  0, 0, 1]`), or `{\"translation\": [x, y, z], \"rotation\": {\"axis\": [x, y,\n  z], \"angle\": a}}` (both optional; the rotation about the origin comes\n  first). The same in `create_component`, `set_occurrence_transform`,\n  `copy_occurrence`, `paste_new`, `insert_component`, `insert_board` and\n  `pose_occurrence`'s `by`.\n\n- **Placing by `set_occurrence_transform`.** Without `capture` it sets the\n  occurrence's own placement, one undo step (`Move Plate:1`); the\n  occurrences a rigid group holds with it move along by the same motion.\n  Refused: a grounded occurrence (`Plate:2 is grounded`), one a timeline\n  feature before the marker places (`Plate:2 is placed by Move1 in the\n  timeline; capture the position instead, or edit that feature`), one\n  held in a rigid group with a grounded one (`Plate:2 is in a rigid group\n  with Base:1, which is grounded`) and a part of a linked design. With\n  `capture` a grounded occurrence and a part of a linked design are\n  refused too.\n\n## Rigid groups\n\nA rigid group joins its members into one unit for the joints after it:\na **unit** is a top-level occurrence of the joint's component with those\nits rigid groups join to it, and it moves as one rigid body; a unit with\na grounded member is fixed ([What recompute does](#what-recompute-does)).\nThe group records where its members are and holds them there wherever it\nis in the timeline, also when joints before it place its members.\nMembers are occurrences placed in its component, parts of Flexible\nplacements in it, or both (a group across levels). Code:\n`core/model/src/features/joint.rs` (`RigidGroupDef`: `occurrences`,\n`relative`, `within`, `placed`, `own`, `levels`, `across_levels`,\n`joined_in_component`, `of_members`), `core/model/src/joints.rs`\n(`apply`, `hold_group`, `hold_group_flexed`, `hold_levels`,\n`check_still`, `rigid_group_members`, `with_groups`, `carry_levels`,\n`flex_unit`, `group_within`, `joined_in`), `core/model/src/document/joints.rs`\n(`with_group_placements`), `core/model/src/document.rs`,\n`document/insert.rs` and `document/feature_edits.rs` (where the record is\nmade), `core/model/src/document/components.rs` (`held_group_mates`,\n`set_occurrence_transform`), `core/model/src/reorient.rs`,\n`core/model/src/document/reparent.rs`, `build/follow.rs`,\n`document/joint_holder_reach.rs`.\n\n### Rigid groups > How rigid groups hold\n\n- **Moved together.** `set_occurrence_transform` of a member moves the\n  other members of the groups before the marker that hold it (and of the\n  groups that share members with those) by the same motion; a grounded\n  one refuses the move (`Arm:1 is in a rigid group with Base:1, which is\n  grounded`). Patterned members stay where their pattern puts them.\n\n### Flexible subassemblies > Placements kept rigid\n\nAn occurrence's own placement is always a rotation and a translation,\nalso after many drags:\n\n- Every other command that stores occurrence placements does the same\n  for the placements it changes, keeping one off by at most 1e-9 as it\n  is (`Arm:1 would be placed by a transform that is not a rotation and a\n  translation` refuses it). Commands that take a transform\n  (`set_occurrence_transform` and the rest) refuse one that is not a\n  rotation and a translation within 1e-6.\n\n## Movement levels of components\n\n**What is refused** (a model check, not a policy violation, so\n`new_violations` does not list it):\n\n- with `joints` or `play`: a new Move/Copy (`MoveOccurrence`) or Capture\n  Position of a component that was placed before the step, an edit of an\n  existing one (its definition or the values of its parameters),\n  `set_occurrence_transform` of such a component (one at a time in\n  `set_occurrence_transforms`), and a `drag_occurrence` that would write\n  the placement of a component that no joint, assembly constraint or\n  rigid group holds;\n\nCode: `core/model/src/policy.rs` (`Movement`, `movement_violations`),\n`core/model/src/project_policy.rs` (`movement_beyond`, `within`),\n`core/model/src/document/movement.rs`, the checks in `check_policy`,\n`set_occurrence_transform`, `drive_joint` and `drag_occurrence_toward`;\n`core/model-api/src/movement_levels.rs`. Tests:\n`movement_levels_5279_tests` (`core/model-tests/joints`, the mock\nkernel).\n\n## Asking before moving components off assembly constraints\n\n**Which changes.** Every change that is computed and kept goes through\nthe same check after the movement level and the design policies\n([Movement levels of components](#movement-levels-of-components)), which\nrefuse first: a new or edited Move of occurrences, a parameter edit a\nMove's value follows, Capture Position, `set_occurrence_transform`,\nmoves of nested occurrences (a row of the root on parts of a\nsubassembly) and the members a rigid group takes along. A row is asked\nabout when it holds before the change at the marker, does not hold after\nit, a later placement moved it off (its `moved_off_by`), and its set's\ndefinition is the same in both. Never asked: a move along a direction the\nrow leaves free or of both sides together (the row still holds), a row\nthat did not hold before (moved off already, failed) or one the change\nputs back, a set the change adds or edits, a placement kept before that\nthe change only brings back (the marker rolled forward past it, the\nfeature no longer suppressed), a copy, a pose, a preview, `drive_joint`\n(motion along a joint), undo, redo and reopening.\n\n## A whole design linked with its components\n\n`insert_component` linked (the default) of a whole design that has\ncomponents (no `parts`, not a library part; with `parameters` or `config`\ntoo, [Options](#options-of-a-linked-tree)) keeps the design's structure,\nread only, so that its occurrence can be made Flexible\n([Flexible subassemblies](assemblies.md#flexible-subassemblies))\nand moves as a flexible copy does:\n\n- **Read only.** Every one of these components is refused as the linked\n  component is (\"Key is part of Slider, which is linked from\n  slider.mitcad; it changes only with that file\"): activating it, adding\n  or editing its features, `drive_joint` of their joints,\n  `set_occurrence_transform`, `set_occurrence_grounded`, deleting an\n  occurrence in it, and making an occurrence in it flexible. A drag moves\n  a part of it only inside a flexible occurrence of the linked component,\n  for that occurrence alone; otherwise it is refused. Shown and\n  see-through stay this design's own. A sub-assembly of it is edited in\n  place through its design ([Edit in Place](#edit-in-place)).\n\n### Import and export > Design files of other formats as components\n\nAn `.ipt` part, an `.iam` assembly, an `.f3d`/`.f3z` design or a FreeCAD\ndocument is imported with its history by the application's import\nprocess into a design of its own (`import_ipt`, `import_f3d`,\n`import_fcstd`, ...). Brought into the open design instead of opening as\na new one (the app's **Where to Import**, `app/COMMANDS.md`), that design\nbecomes a component through existing commands, with no command of its\nown:\n\n- Several files at once: each after the first moved along X with\n  `set_occurrence_transform` so that its placed bodies' boxes (the\n  `instances` query's `bbox`) start 10 mm past those of the files placed\n  earlier.\n",
+    "truncated": false
+  }
+]

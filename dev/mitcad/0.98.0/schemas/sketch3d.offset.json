@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Copies a chain that lies in one plane aside in that plane, as plain curves; a chain in no one plane is refused. Result: made, normal (the plane's). Its reference: model_reference {\"command\": \"sketch3d.offset\"}.",
+  "examples": [
+    {
+      "cmd": "sketch3d.offset",
+      "curves": [
+        "c1",
+        "c2"
+      ],
+      "distance": 5,
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch3d.offset"
+    },
+    "corners": {
+      "default": "sharp",
+      "description": "The outer corners",
+      "enum": [
+        "sharp",
+        "round"
+      ],
+      "type": "string"
+    },
+    "curves": {
+      "description": "c<n>: curves joined end to end, or one closed curve",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "distance": {
+      "description": "Above zero to the right of the chain seen against the plane's normal, out of a circle or an ellipse, or to the side of toward; read once: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "preview": {
+      "default": false,
+      "description": "Only the curves it would make, as paths of points; nothing changes",
+      "type": "boolean"
+    },
+    "sketch": {
+      "description": "The 3D sketch (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "toward": {
+      "description": "A place on the side the copy goes to with a distance above zero, whichever way the chain runs: [x, y, z] in the sketch's frame (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "curves",
+    "distance"
+  ],
+  "title": "sketch3d.offset",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
