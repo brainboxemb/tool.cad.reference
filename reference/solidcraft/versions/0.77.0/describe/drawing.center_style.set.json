@@ -1,0 +1,115 @@
+[
+  {
+    "id": "drawing.center_style.set",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The drawing's centre style: each length on paper, in millimetres, and where centre marks and lines\nbreak. One left out keeps its value.",
+      "properties": {
+        "break_at_text": {
+          "default": null,
+          "description": "Whether every other annotation that carries text breaks a centre mark or line too, as a\ndimension's text does: notes, balloons, GD&T, view labels, detail and section letters, symbols'\ntext and revision tags.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "break_mm": {
+          "default": null,
+          "description": "The break each side of a dimension's line or text that a centre mark or line crosses.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "breaks": {
+          "description": "What of a dimension breaks a centre mark or line: `text_and_lines` (the default) or `text`.",
+          "enum": [
+            "text_and_lines",
+            "text"
+          ],
+          "type": "string"
+        },
+        "extension_mm": {
+          "default": null,
+          "description": "How far automatic centre marks and lines run past their circle or ends, and where the Center\nMark and Center Line tools start.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gap_mm": {
+          "default": null,
+          "description": "The gap between a centre mark's small cross and its arms; 0 for one stroke each way.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mark_mm": {
+          "default": null,
+          "description": "The small cross's size, end to end, drawn once a mark has a gap.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pitch_text": {
+          "description": "The text a new pitch circle dimension starts with, `{value}` standing for its measured\ndiameter or radius; `null` for the default, `{value} PCD`. Placed dimensions keep their own.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "StyleParams",
+      "type": "object"
+    },
+    "label": "Set Center Mark Style",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "changed": {
+          "description": "The lengths, breaks, and `pitch_text`, this call changed.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "own": {
+          "description": "Whether the drawing keeps a style of its own; false: the default, saved as nothing.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "style": {
+          "description": "The style the drawing's centre marks and lines are drawn in now, each length in millimetres,\n`breaks` and `break_at_text`, and `pitch_text`, the text a new pitch circle dimension starts\nwith."
+        }
+      },
+      "required": [
+        "style",
+        "own",
+        "changed"
+      ],
+      "title": "StyleResult",
+      "type": "object"
+    },
+    "params": "extension_mm?: how far automatic centre marks and lines run past their circle or ends, on paper, and where the Center Mark and Center Line tools start; gap_mm?: the gap between a centre mark's small cross and its arms (0: one stroke each way through the centre); mark_mm?: the small cross's size end to end, drawn once there is a gap; break_mm?: the break each side of a dimension's line or text that a centre mark or line crosses. Each 0 to 5000 mm; one left out keeps its value. breaks?: text_and_lines (the default) or text, where a centre mark or line runs on through a dimension's lines; break_at_text?: true to break them at every other annotation that carries text too: notes, balloons, GD&T frames and datum boxes, view labels, detail and section letters, placed symbols' text and revision tags, not tables (default false). pitch_text?: the text a new pitch circle dimension starts with, {value} being its number (null: the default, {value} PCD); placed ones keep their own \u2192 {style: {extension_mm, gap_mm, mark_mm, break_mm, breaks, break_at_text, pitch_text}, own: whether the drawing keeps a style of its own (false: the default, saved as nothing), changed: [lengths, breaks, break_at_text and pitch_text]}. A manual mark or line keeps its own overshoot. With nothing given it changes nothing and answers the style. One undo step if changed.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

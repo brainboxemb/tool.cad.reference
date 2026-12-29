@@ -1,0 +1,65 @@
+[
+  {
+    "id": "library.places.refresh",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Scan library places again: one place, or every place.",
+      "properties": {
+        "changed_only": {
+          "default": false,
+          "description": "Scan only the places whose files changed since their last scan, judged by each file's\nlength and time (opening the window, and its focus). Default: scan in full (the Refresh\nbutton), which also reads an edit that kept a file's length and time.",
+          "type": "boolean"
+        },
+        "path": {
+          "description": "The place's folder, as listed. Default: every place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "LibraryPlacesRefreshParams",
+      "type": "object"
+    },
+    "label": "Rescan Library Places",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `library.places.refresh` returns: which places the app scans again.",
+      "properties": {
+        "changed_only": {
+          "description": "Only the places whose files changed.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The place's folder; none for every place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "LibraryPlacesRefreshed",
+      "type": "object"
+    },
+    "params": "path?: a listed place (default: every place); changed_only? false: only places whose files changed, by each file's length and time; the app scans it again",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

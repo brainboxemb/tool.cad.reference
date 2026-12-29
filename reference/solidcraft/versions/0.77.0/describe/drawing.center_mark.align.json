@@ -1,0 +1,98 @@
+[
+  {
+    "id": "drawing.center_mark.align",
+    "input": {
+      "$defs": {
+        "DrawingCentreMarkId": {
+          "description": "Centre mark id, in lowercase Crockford base32",
+          "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+          "type": "string"
+        },
+        "DrawingDimensionEdge": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "object"
+            }
+          ],
+          "description": "An edge: a point on it [x, y, z] in the design's frame, or {point} or {body, index} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Centre marks of one view turned to lie along a straight edge, or put back on the sheet's axes.",
+      "properties": {
+        "edge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DrawingDimensionEdge"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The straight edge they lie along, drawn in their view; left out or null puts them back on\nthe sheet's axes."
+        },
+        "marks": {
+          "description": "The marks, each once, all on one view.",
+          "items": {
+            "$ref": "#/$defs/DrawingCentreMarkId"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "marks"
+      ],
+      "title": "AlignParams",
+      "type": "object"
+    },
+    "label": "Align Center Marks to Edge",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "The marks an alignment named, and those whose alignment it changed.",
+      "properties": {
+        "changed": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "marks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "marks",
+        "changed"
+      ],
+      "title": "AlignResult",
+      "type": "object"
+    },
+    "params": "marks: [id], 1 to 10000, each once, all on one view; edge?: a straight edge pick drawn in their view (left out or null: back on the sheet's axes) \u2192 {marks, changed: the marks whose alignment changed}. Each mark turns to lie along the edge as its view shows it, its +x arm along the edge's way nearest the sheet's +x, and turns with the edge as the model changes; an edge later lost, curved or seen end on leaves it on the sheet's axes, with a warning in its inspect reply. Refused when the edge isn't straight or is seen end on in the view. One undo step if changed.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]
