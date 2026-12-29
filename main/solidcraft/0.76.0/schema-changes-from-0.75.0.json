@@ -1,0 +1,5049 @@
+{
+  "added": {
+    "assembly.clash_review.list": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "No parameters: `assembly.clash_review.list` lists every decision.",
+        "title": "ClashReviewListParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "ClashDecisionInfo": {
+            "description": "A saved decision.",
+            "properties": {
+              "a": {
+                "$ref": "#/$defs/ContactSideInfo"
+              },
+              "b": {
+                "$ref": "#/$defs/ContactSideInfo"
+              },
+              "finished_sketch": {
+                "description": "Name of the sketch finished before this edit started.",
+                "type": "string"
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "state": {
+                "$ref": "#/$defs/ClashDecisionState"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "state"
+            ],
+            "type": "object"
+          },
+          "ClashDecisionState": {
+            "description": "What a person decided about a pair.",
+            "oneOf": [
+              {
+                "const": "accepted",
+                "description": "They are meant to meet. The same as an intended contact (`assembly.intended_contact.add`).",
+                "type": "string"
+              },
+              {
+                "const": "to_fix",
+                "description": "A clash to be fixed.",
+                "type": "string"
+              },
+              {
+                "const": "open",
+                "description": "Not settled yet.",
+                "type": "string"
+              }
+            ]
+          },
+          "ContactSideInfo": {
+            "description": "One side of a saved pair.",
+            "properties": {
+              "body": {
+                "description": "The body, by its name in the design, when the side is a body.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "finished_sketch": {
+                "description": "Name of the sketch finished before this edit started.",
+                "type": "string"
+              },
+              "found": {
+                "description": "Whether the design still has it. A pair with a side it no longer has matches nothing.",
+                "type": "boolean"
+              },
+              "name": {
+                "description": "The body's or the occurrence's name as the design shows it now.",
+                "type": "string"
+              },
+              "occurrence": {
+                "description": "The occurrence's id, when the side is an occurrence (every body under it).",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "found"
+            ],
+            "type": "object"
+          },
+          "SavedCheck": {
+            "description": "The saved check: its settings, as `inspect.clearance` takes them, and how much it found.",
+            "properties": {
+              "clearance": {
+                "format": "double",
+                "type": "number"
+              },
+              "configuration": {
+                "description": "The configuration that was active. Absent for none.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "envelopes": {
+                "type": "boolean"
+              },
+              "findings": {
+                "description": "How many findings are saved to compare with.",
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "finished_sketch": {
+                "description": "Name of the sketch finished before this edit started.",
+                "type": "string"
+              },
+              "ignore_thread_engagement": {
+                "type": "boolean"
+              },
+              "min_volume": {
+                "format": "double",
+                "type": "number"
+              },
+              "skip_within": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tolerance": {
+                "format": "double",
+                "type": "number"
+              }
+            },
+            "required": [
+              "clearance",
+              "min_volume",
+              "tolerance",
+              "findings"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What `assembly.clash_review.list` returns.",
+        "properties": {
+          "check": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SavedCheck"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The last saved check. Absent when there is none."
+          },
+          "decisions": {
+            "description": "Every decision: the intended contacts as accepted ones, then those to fix and open, each in\nthe order saved.",
+            "items": {
+              "$ref": "#/$defs/ClashDecisionInfo"
+            },
+            "type": "array"
+          },
+          "finished_sketch": {
+            "description": "Name of the sketch finished before this edit started.",
+            "type": "string"
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "decisions"
+        ],
+        "title": "ClashReviewList",
+        "type": "object"
+      }
+    },
+    "assembly.clash_review.save_check": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "Check the whole design and save what it finds as the check to compare later ones with. A\ndecided pair keeps the values it was decided on, so a changed one stays changed until it is\ndecided again; a finding that could not be checked is kept as it was. One undo step.",
+        "properties": {
+          "clearance": {
+            "default": null,
+            "description": "Pairs closer than this are findings, in mm: 0 to 1 000 000. As every setting here, it is\nthe last saved check's when left out, else the default of `inspect.clearance` (0).",
+            "exclusiveMaximum": 1000000000.0,
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "envelopes": {
+            "default": null,
+            "description": "True checks each component envelope instead of the bodies inside it (false).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "ignore_thread_engagement": {
+            "default": null,
+            "description": "True leaves out a threaded part in a tapped hole of its own thread (false).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "min_volume": {
+            "default": null,
+            "description": "Smaller overlaps count as contact, in mm³ (0.01).",
+            "exclusiveMaximum": 1000000000.0,
+            "maximum": 1000000000.0,
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "skip_within": {
+            "description": "Pairs not to check: of bodies of one occurrence (`occurrence`), or inside one placed component, its subcomponents included (`component`). null checks every pair.",
+            "enum": [
+              "occurrence",
+              "component",
+              null
+            ]
+          },
+          "tolerance": {
+            "default": null,
+            "description": "A gap below this is contact, in mm: 0 to 1 (1e-6).",
+            "exclusiveMaximum": 1000000000.0,
+            "maximum": 1.0,
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "title": "ClashReviewSaveCheckParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "ReviewCounts": {
+            "description": "How many pairs are in each state.",
+            "properties": {
+              "accepted": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "changed": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "finished_sketch": {
+                "description": "Name of the sketch finished before this edit started.",
+                "type": "string"
+              },
+              "fixed": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "new": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "not_checked": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "open": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "to_fix": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "new",
+              "changed",
+              "open",
+              "to_fix",
+              "accepted",
+              "fixed",
+              "not_checked"
+            ],
+            "type": "object"
+          },
+          "SavedCheck": {
+            "description": "The saved check: its settings, as `inspect.clearance` takes them, and how much it found.",
+            "properties": {
+              "clearance": {
+                "format": "double",
+                "type": "number"
+              },
+              "configuration": {
+                "description": "The configuration that was active. Absent for none.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "envelopes": {
+                "type": "boolean"
+              },
+              "findings": {
+                "description": "How many findings are saved to compare with.",
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "finished_sketch": {
+                "description": "Name of the sketch finished before this edit started.",
+                "type": "string"
+              },
+              "ignore_thread_engagement": {
+                "type": "boolean"
+              },
+              "min_volume": {
+                "format": "double",
+                "type": "number"
+              },
+              "skip_within": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tolerance": {
+                "format": "double",
+                "type": "number"
+              }
+            },
+            "required": [
+              "clearance",
+              "min_volume",
+              "tolerance",
+              "findings"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What `assembly.clash_review.save_check` returns.",
+        "properties": {
+          "check": {
+            "$ref": "#/$defs/SavedCheck",
+            "description": "The check as saved."
+          },
+          "counts": {
+            "$ref": "#/$defs/ReviewCounts",
+            "description": "How the design compared with the check saved before."
+          },
+          "finished_sketch": {
+            "description": "Name of the sketch finished before this edit started.",
+            "type": "string"
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "check",
+          "counts"
+        ],
+        "title": "ClashReviewSaved",
+        "type": "object"
+      }
+    },
+    "assembly.clash_review.set": {
+      "input": {
+        "$defs": {
+          "ClashDecisionState": {
+            "description": "What a person decided about a pair.",
+            "oneOf": [
+              {
+                "const": "accepted",
+                "description": "They are meant to meet. The same as an intended contact (`assembly.intended_contact.add`).",
+                "type": "string"
+              },
+              {
+                "const": "to_fix",
+                "description": "A clash to be fixed.",
+                "type": "string"
+              },
+              {
+                "const": "open",
+                "description": "Not settled yet.",
+                "type": "string"
+              }
+            ]
+          },
+          "PartRef": {
+            "description": "An occurrence's id (a number) or its name.",
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "Save what was decided about a pair of parts that clash or come too close: accepted (they are\nmeant to meet), to fix, or open (not settled). The overlap or gap the pair has now is saved with\nit, so a later check says when it is another one. A pair decided again takes the new decision\nand the new values. One undo step.",
+        "properties": {
+          "a": {
+            "$ref": "#/$defs/PartRef",
+            "description": "One side: a body's name, or an occurrence's id or name, which means every body under it."
+          },
+          "b": {
+            "$ref": "#/$defs/PartRef",
+            "description": "The other side, in the same forms."
+          },
+          "clearance": {
+            "default": null,
+            "description": "Gaps below this are saved with the decision, in mm: 0 to 1 000 000 (default: the last saved\ncheck's, else 0).",
+            "exclusiveMaximum": 1000000000.0,
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "reason": {
+            "default": null,
+            "description": "Why, such as \"press fit\". Needed to accept a pair; left out, a pair decided the same way\nbefore keeps its reason.",
+            "maxLength": 500,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "$ref": "#/$defs/ClashDecisionState"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "state"
+        ],
+        "title": "ClashReviewSetParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "ClashDecisionInfo": {
+            "description": "A saved decision.",
+            "properties": {
+              "a": {
+                "$ref": "#/$defs/ContactSideInfo"
+              },
+              "b": {
+                "$ref": "#/$defs/ContactSideInfo"
+              },
+              "finished_sketch": {
+                "description": "Name of the sketch finished before this edit started.",
+                "type": "string"
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "state": {
+                "$ref": "#/$defs/ClashDecisionState"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "state"
+            ],
+            "type": "object"
+          },
+          "ClashDecisionState": {
+            "description": "What a person decided about a pair.",
+            "oneOf": [
+              {
+                "const": "accepted",
+                "description": "They are meant to meet. The same as an intended contact (`assembly.intended_contact.add`).",
+                "type": "string"
+              },
+              {
+                "const": "to_fix",
+                "description": "A clash to be fixed.",
+                "type": "string"
+              },
+              {
+                "const": "open",
+                "description": "Not settled yet.",
+                "type": "string"
+              }
+            ]
+          },
+          "ContactSideInfo": {
+            "description": "One side of a saved pair.",
+            "properties": {
+              "body": {
+                "description": "The body, by its name in the design, when the side is a body.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "finished_sketch": {
+                "description": "Name of the sketch finished before this edit started.",
+                "type": "string"
+              },
+              "found": {
+                "description": "Whether the design still has it. A pair with a side it no longer has matches nothing.",
+                "type": "boolean"
+              },
+              "name": {
+                "description": "The body's or the occurrence's name as the design shows it now.",
+                "type": "string"
+              },
+              "occurrence": {
+                "description": "The occurrence's id, when the side is an occurrence (every body under it).",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "found"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What `assembly.clash_review.set` returns.",
+        "properties": {
+          "count": {
+            "description": "How many decisions the design saves now, the intended contacts among them.",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "decision": {
+            "$ref": "#/$defs/ClashDecisionInfo",
+            "description": "The decision as saved."
+          },
+          "findings": {
+            "description": "How many overlaps and gaps the two sides have now.",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "finished_sketch": {
+            "description": "Name of the sketch finished before this edit started.",
+            "type": "string"
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "removed": {
+            "description": "Whether the decision was taken out: a pair whose part is gone, set to open.",
+            "type": "boolean"
+          },
+          "replaced": {
+            "description": "Whether the pair had a decision before.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "decision",
+          "replaced",
+          "findings",
+          "count"
+        ],
+        "title": "ClashReviewSet",
+        "type": "object"
+      }
+    },
+    "sketch.line.segment_kind": {
+      "input": {
+        "$defs": {
+          "SegmentKind": {
+            "description": "What the Line tool draws with each click.",
+            "oneOf": [
+              {
+                "const": "line",
+                "description": "A straight line.",
+                "type": "string"
+              },
+              {
+                "const": "arc",
+                "description": "An arc, by the way the pointer leaves the chain's last point.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "Switch the window's Line tool between lines and arcs, until switched again, while its chain\nis being drawn and its option for arcs by pointer direction is on. Changes nothing in the\ndesign; to draw such an arc in a call, use `sketch.arc.tangent` with `direction`.",
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SegmentKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What to draw from here on. Default: the other of the two."
+          }
+        },
+        "title": "SegmentKindParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "SegmentKind": {
+            "description": "What the Line tool draws with each click.",
+            "oneOf": [
+              {
+                "const": "line",
+                "description": "A straight line.",
+                "type": "string"
+              },
+              {
+                "const": "arc",
+                "description": "An arc, by the way the pointer leaves the chain's last point.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What `sketch.line.segment_kind` returns. The window switches its Line tool; the design is not\nchanged and nothing is added to undo.",
+        "properties": {
+          "created": {
+            "description": "What the command added to its sketch: the ids the sketch has now and did not before.",
+            "properties": {
+              "constraints": {
+                "description": "Constraint ids, dimensions not among them.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "curves": {
+                "description": "Curve ids.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "dimensions": {
+                "description": "Dimension ids.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "points": {
+                "description": "Point ids.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "wires": {
+                "description": "The ids of 3D curves, when the command made any.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "points",
+              "curves",
+              "constraints",
+              "dimensions"
+            ],
+            "type": "object"
+          },
+          "finished_sketch": {
+            "description": "Name of the sketch finished before this edit started.",
+            "type": "string"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SegmentKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What was asked for; left out when the call asked for the other of the two."
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "switched": {
+            "description": "Whether the window's Line tool switched; left out where there is no window. False when the\ntool draws that already, or when there is nothing to switch (the status line says why).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "title": "SegmentKindResult",
+        "type": "object"
+      }
+    }
+  },
+  "changed": {
+    "doc.open": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A STEP file that gives several shapes of a part, naming all but one as alternatives: every\nshape of each such part, and which one its bodies come from.",
+                "items": {
+                  "$ref": "#/$defs/StepRepresentation"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/OpenedFile/properties/representations"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "What a shape of a STEP file is made of.",
+                "oneOf": [
+                  {
+                    "const": "exact",
+                    "description": "Exact solids or surfaces.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "tessellated",
+                    "description": "Triangles only.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/RepresentationKind"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Whether a shape of a STEP file came in.",
+                "oneOf": [
+                  {
+                    "const": "used",
+                    "description": "The part's bodies were made of it.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "left_out",
+                    "description": "It shows the same part once more, and is not in the design.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/RepresentationStatus"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "One shape of a part a STEP file gives several shapes of.",
+                "properties": {
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "$ref": "#/$defs/RepresentationKind",
+                    "description": "What the shape is made of."
+                  },
+                  "name": {
+                    "description": "The shape's own name in the file (`LOD_1`); left out when it has none.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "part": {
+                    "description": "The part's name in the file.",
+                    "type": "string"
+                  },
+                  "status": {
+                    "$ref": "#/$defs/RepresentationStatus",
+                    "description": "Whether it came in."
+                  }
+                },
+                "required": [
+                  "part",
+                  "kind",
+                  "status"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/StepRepresentation"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "doc.recover": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The id the design has from now on: the recovered design took the place of the active one.",
+                "type": "string"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/document_id"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": [
+                "id",
+                "document_id",
+                "path",
+                "name",
+                "features",
+                "errors"
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                "id",
+                "path",
+                "name",
+                "features",
+                "errors"
+              ]
+            },
+            "path": "/required"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "drawing.check": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "const": "lost",
+                  "description": "A dimension, balloon, note or placed symbol whose reference isn't found.",
+                  "type": "string"
+                },
+                {
+                  "const": "ambiguous",
+                  "description": "One whose reference is found more than once.",
+                  "type": "string"
+                },
+                {
+                  "const": "unmeasurable",
+                  "description": "A dimension whose references are found but can't be measured.",
+                  "type": "string"
+                },
+                {
+                  "const": "suppressed",
+                  "description": "One whose reference is on a suppressed feature.",
+                  "type": "string"
+                },
+                {
+                  "const": "failed",
+                  "description": "A dimension, centre annotation or view that can't be worked out, a flat pattern view that leaves its\nperforations' holes out, a table the sheet doesn't draw, or a refused sheet note.",
+                  "type": "string"
+                },
+                {
+                  "const": "overridden",
+                  "description": "A dimension whose text hides its value, or a title block cell whose typed text hides one.",
+                  "type": "string"
+                },
+                {
+                  "const": "out_of_date",
+                  "description": "A view or dimension the sheet shows as it last was.",
+                  "type": "string"
+                },
+                {
+                  "const": "nothing_shown",
+                  "description": "A view with nothing to measure.",
+                  "type": "string"
+                },
+                {
+                  "const": "empty_field",
+                  "description": "A title block's field with no value, or a placed symbol's.",
+                  "type": "string"
+                },
+                {
+                  "const": "text_too_long",
+                  "description": "A title block cell whose text is too long for it, even in the smallest letters: it prints smaller than\nthose, or cut in a drawing an older release saved.",
+                  "type": "string"
+                },
+                {
+                  "const": "not_ballooned",
+                  "description": "A parts list row no balloon points at.",
+                  "type": "string"
+                },
+                {
+                  "const": "outside_sheet",
+                  "description": "A view outside its sheet's drawing space or over its title block, or another object off the\npaper.",
+                  "type": "string"
+                },
+                {
+                  "const": "overlapping_tables",
+                  "description": "A balloon, note or placed symbol drawn over a parts list.",
+                  "type": "string"
+                },
+                {
+                  "const": "overlapping_views",
+                  "description": "A view whose boundary shares paper area with another view on its sheet, or a dimension, note,\nplaced symbol or parts list drawn over a view.",
+                  "type": "string"
+                },
+                {
+                  "const": "missing_datum",
+                  "description": "A feature control frame naming a datum letter no datum feature on the drawing has.",
+                  "type": "string"
+                },
+                {
+                  "const": "invalid_frame",
+                  "description": "A feature control frame whose grammar the drawing's standard or its pick refuses.",
+                  "type": "string"
+                },
+                {
+                  "const": "duplicate_datum",
+                  "description": "A datum feature whose letters another datum feature has too.",
+                  "type": "string"
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "const": "lost",
+                  "description": "A dimension, balloon, note or placed symbol whose reference isn't found.",
+                  "type": "string"
+                },
+                {
+                  "const": "ambiguous",
+                  "description": "One whose reference is found more than once.",
+                  "type": "string"
+                },
+                {
+                  "const": "unmeasurable",
+                  "description": "A dimension whose references are found but can't be measured.",
+                  "type": "string"
+                },
+                {
+                  "const": "suppressed",
+                  "description": "One whose reference is on a suppressed feature.",
+                  "type": "string"
+                },
+                {
+                  "const": "failed",
+                  "description": "A dimension, centre annotation or view that can't be worked out, a flat pattern view that leaves its\nperforations' holes out, a table the sheet doesn't draw, or a refused sheet note.",
+                  "type": "string"
+                },
+                {
+                  "const": "overridden",
+                  "description": "A dimension whose text hides its value, or a title block cell whose typed text hides one.",
+                  "type": "string"
+                },
+                {
+                  "const": "out_of_date",
+                  "description": "A view or dimension the sheet shows as it last was.",
+                  "type": "string"
+                },
+                {
+                  "const": "nothing_shown",
+                  "description": "A view with nothing to measure.",
+                  "type": "string"
+                },
+                {
+                  "const": "empty_field",
+                  "description": "A title block's field with no value, or a placed symbol's.",
+                  "type": "string"
+                },
+                {
+                  "const": "text_too_long",
+                  "description": "A title block cell whose text is too long for it, even in the smallest letters: it prints smaller than\nthose, or cut in a drawing an older release saved.",
+                  "type": "string"
+                },
+                {
+                  "const": "not_ballooned",
+                  "description": "A parts list row no balloon points at.",
+                  "type": "string"
+                },
+                {
+                  "const": "outside_sheet",
+                  "description": "A view outside its sheet's drawing space or over its title block, or another object off the\npaper.",
+                  "type": "string"
+                },
+                {
+                  "const": "overlapping_views",
+                  "description": "A view whose boundary shares paper area with another view on its sheet, or a dimension, note or\nparts list drawn over a view.",
+                  "type": "string"
+                },
+                {
+                  "const": "missing_datum",
+                  "description": "A feature control frame naming a datum letter no datum feature on the drawing has.",
+                  "type": "string"
+                },
+                {
+                  "const": "invalid_frame",
+                  "description": "A feature control frame whose grammar the drawing's standard or its pick refuses.",
+                  "type": "string"
+                },
+                {
+                  "const": "duplicate_datum",
+                  "description": "A datum feature whose letters another datum feature has too.",
+                  "type": "string"
+                }
+              ]
+            },
+            "path": "/$defs/FindingKind/oneOf"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "drawing.export": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "const": "lost",
+                  "description": "A dimension, balloon, note or placed symbol whose reference isn't found.",
+                  "type": "string"
+                },
+                {
+                  "const": "ambiguous",
+                  "description": "One whose reference is found more than once.",
+                  "type": "string"
+                },
+                {
+                  "const": "unmeasurable",
+                  "description": "A dimension whose references are found but can't be measured.",
+                  "type": "string"
+                },
+                {
+                  "const": "suppressed",
+                  "description": "One whose reference is on a suppressed feature.",
+                  "type": "string"
+                },
+                {
+                  "const": "failed",
+                  "description": "A dimension, centre annotation or view that can't be worked out, a flat pattern view that leaves its\nperforations' holes out, a table the sheet doesn't draw, or a refused sheet note.",
+                  "type": "string"
+                },
+                {
+                  "const": "overridden",
+                  "description": "A dimension whose text hides its value, or a title block cell whose typed text hides one.",
+                  "type": "string"
+                },
+                {
+                  "const": "out_of_date",
+                  "description": "A view or dimension the sheet shows as it last was.",
+                  "type": "string"
+                },
+                {
+                  "const": "nothing_shown",
+                  "description": "A view with nothing to measure.",
+                  "type": "string"
+                },
+                {
+                  "const": "empty_field",
+                  "description": "A title block's field with no value, or a placed symbol's.",
+                  "type": "string"
+                },
+                {
+                  "const": "text_too_long",
+                  "description": "A title block cell whose text is too long for it, even in the smallest letters: it prints smaller than\nthose, or cut in a drawing an older release saved.",
+                  "type": "string"
+                },
+                {
+                  "const": "not_ballooned",
+                  "description": "A parts list row no balloon points at.",
+                  "type": "string"
+                },
+                {
+                  "const": "outside_sheet",
+                  "description": "A view outside its sheet's drawing space or over its title block, or another object off the\npaper.",
+                  "type": "string"
+                },
+                {
+                  "const": "overlapping_tables",
+                  "description": "A balloon, note or placed symbol drawn over a parts list.",
+                  "type": "string"
+                },
+                {
+                  "const": "overlapping_views",
+                  "description": "A view whose boundary shares paper area with another view on its sheet, or a dimension, note,\nplaced symbol or parts list drawn over a view.",
+                  "type": "string"
+                },
+                {
+                  "const": "missing_datum",
+                  "description": "A feature control frame naming a datum letter no datum feature on the drawing has.",
+                  "type": "string"
+                },
+                {
+                  "const": "invalid_frame",
+                  "description": "A feature control frame whose grammar the drawing's standard or its pick refuses.",
+                  "type": "string"
+                },
+                {
+                  "const": "duplicate_datum",
+                  "description": "A datum feature whose letters another datum feature has too.",
+                  "type": "string"
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "const": "lost",
+                  "description": "A dimension, balloon, note or placed symbol whose reference isn't found.",
+                  "type": "string"
+                },
+                {
+                  "const": "ambiguous",
+                  "description": "One whose reference is found more than once.",
+                  "type": "string"
+                },
+                {
+                  "const": "unmeasurable",
+                  "description": "A dimension whose references are found but can't be measured.",
+                  "type": "string"
+                },
+                {
+                  "const": "suppressed",
+                  "description": "One whose reference is on a suppressed feature.",
+                  "type": "string"
+                },
+                {
+                  "const": "failed",
+                  "description": "A dimension, centre annotation or view that can't be worked out, a flat pattern view that leaves its\nperforations' holes out, a table the sheet doesn't draw, or a refused sheet note.",
+                  "type": "string"
+                },
+                {
+                  "const": "overridden",
+                  "description": "A dimension whose text hides its value, or a title block cell whose typed text hides one.",
+                  "type": "string"
+                },
+                {
+                  "const": "out_of_date",
+                  "description": "A view or dimension the sheet shows as it last was.",
+                  "type": "string"
+                },
+                {
+                  "const": "nothing_shown",
+                  "description": "A view with nothing to measure.",
+                  "type": "string"
+                },
+                {
+                  "const": "empty_field",
+                  "description": "A title block's field with no value, or a placed symbol's.",
+                  "type": "string"
+                },
+                {
+                  "const": "text_too_long",
+                  "description": "A title block cell whose text is too long for it, even in the smallest letters: it prints smaller than\nthose, or cut in a drawing an older release saved.",
+                  "type": "string"
+                },
+                {
+                  "const": "not_ballooned",
+                  "description": "A parts list row no balloon points at.",
+                  "type": "string"
+                },
+                {
+                  "const": "outside_sheet",
+                  "description": "A view outside its sheet's drawing space or over its title block, or another object off the\npaper.",
+                  "type": "string"
+                },
+                {
+                  "const": "overlapping_views",
+                  "description": "A view whose boundary shares paper area with another view on its sheet, or a dimension, note or\nparts list drawn over a view.",
+                  "type": "string"
+                },
+                {
+                  "const": "missing_datum",
+                  "description": "A feature control frame naming a datum letter no datum feature on the drawing has.",
+                  "type": "string"
+                },
+                {
+                  "const": "invalid_frame",
+                  "description": "A feature control frame whose grammar the drawing's standard or its pick refuses.",
+                  "type": "string"
+                },
+                {
+                  "const": "duplicate_datum",
+                  "description": "A datum feature whose letters another datum feature has too.",
+                  "type": "string"
+                }
+              ]
+            },
+            "path": "/$defs/FindingKind/oneOf"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "drawing.print": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "const": "lost",
+                  "description": "A dimension, balloon, note or placed symbol whose reference isn't found.",
+                  "type": "string"
+                },
+                {
+                  "const": "ambiguous",
+                  "description": "One whose reference is found more than once.",
+                  "type": "string"
+                },
+                {
+                  "const": "unmeasurable",
+                  "description": "A dimension whose references are found but can't be measured.",
+                  "type": "string"
+                },
+                {
+                  "const": "suppressed",
+                  "description": "One whose reference is on a suppressed feature.",
+                  "type": "string"
+                },
+                {
+                  "const": "failed",
+                  "description": "A dimension, centre annotation or view that can't be worked out, a flat pattern view that leaves its\nperforations' holes out, a table the sheet doesn't draw, or a refused sheet note.",
+                  "type": "string"
+                },
+                {
+                  "const": "overridden",
+                  "description": "A dimension whose text hides its value, or a title block cell whose typed text hides one.",
+                  "type": "string"
+                },
+                {
+                  "const": "out_of_date",
+                  "description": "A view or dimension the sheet shows as it last was.",
+                  "type": "string"
+                },
+                {
+                  "const": "nothing_shown",
+                  "description": "A view with nothing to measure.",
+                  "type": "string"
+                },
+                {
+                  "const": "empty_field",
+                  "description": "A title block's field with no value, or a placed symbol's.",
+                  "type": "string"
+                },
+                {
+                  "const": "text_too_long",
+                  "description": "A title block cell whose text is too long for it, even in the smallest letters: it prints smaller than\nthose, or cut in a drawing an older release saved.",
+                  "type": "string"
+                },
+                {
+                  "const": "not_ballooned",
+                  "description": "A parts list row no balloon points at.",
+                  "type": "string"
+                },
+                {
+                  "const": "outside_sheet",
+                  "description": "A view outside its sheet's drawing space or over its title block, or another object off the\npaper.",
+                  "type": "string"
+                },
+                {
+                  "const": "overlapping_tables",
+                  "description": "A balloon, note or placed symbol drawn over a parts list.",
+                  "type": "string"
+                },
+                {
+                  "const": "overlapping_views",
+                  "description": "A view whose boundary shares paper area with another view on its sheet, or a dimension, note,\nplaced symbol or parts list drawn over a view.",
+                  "type": "string"
+                },
+                {
+                  "const": "missing_datum",
+                  "description": "A feature control frame naming a datum letter no datum feature on the drawing has.",
+                  "type": "string"
+                },
+                {
+                  "const": "invalid_frame",
+                  "description": "A feature control frame whose grammar the drawing's standard or its pick refuses.",
+                  "type": "string"
+                },
+                {
+                  "const": "duplicate_datum",
+                  "description": "A datum feature whose letters another datum feature has too.",
+                  "type": "string"
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "const": "lost",
+                  "description": "A dimension, balloon, note or placed symbol whose reference isn't found.",
+                  "type": "string"
+                },
+                {
+                  "const": "ambiguous",
+                  "description": "One whose reference is found more than once.",
+                  "type": "string"
+                },
+                {
+                  "const": "unmeasurable",
+                  "description": "A dimension whose references are found but can't be measured.",
+                  "type": "string"
+                },
+                {
+                  "const": "suppressed",
+                  "description": "One whose reference is on a suppressed feature.",
+                  "type": "string"
+                },
+                {
+                  "const": "failed",
+                  "description": "A dimension, centre annotation or view that can't be worked out, a flat pattern view that leaves its\nperforations' holes out, a table the sheet doesn't draw, or a refused sheet note.",
+                  "type": "string"
+                },
+                {
+                  "const": "overridden",
+                  "description": "A dimension whose text hides its value, or a title block cell whose typed text hides one.",
+                  "type": "string"
+                },
+                {
+                  "const": "out_of_date",
+                  "description": "A view or dimension the sheet shows as it last was.",
+                  "type": "string"
+                },
+                {
+                  "const": "nothing_shown",
+                  "description": "A view with nothing to measure.",
+                  "type": "string"
+                },
+                {
+                  "const": "empty_field",
+                  "description": "A title block's field with no value, or a placed symbol's.",
+                  "type": "string"
+                },
+                {
+                  "const": "text_too_long",
+                  "description": "A title block cell whose text is too long for it, even in the smallest letters: it prints smaller than\nthose, or cut in a drawing an older release saved.",
+                  "type": "string"
+                },
+                {
+                  "const": "not_ballooned",
+                  "description": "A parts list row no balloon points at.",
+                  "type": "string"
+                },
+                {
+                  "const": "outside_sheet",
+                  "description": "A view outside its sheet's drawing space or over its title block, or another object off the\npaper.",
+                  "type": "string"
+                },
+                {
+                  "const": "overlapping_views",
+                  "description": "A view whose boundary shares paper area with another view on its sheet, or a dimension, note or\nparts list drawn over a view.",
+                  "type": "string"
+                },
+                {
+                  "const": "missing_datum",
+                  "description": "A feature control frame naming a datum letter no datum feature on the drawing has.",
+                  "type": "string"
+                },
+                {
+                  "const": "invalid_frame",
+                  "description": "A feature control frame whose grammar the drawing's standard or its pick refuses.",
+                  "type": "string"
+                },
+                {
+                  "const": "duplicate_datum",
+                  "description": "A datum feature whose letters another datum feature has too.",
+                  "type": "string"
+                }
+              ]
+            },
+            "path": "/$defs/FindingKind/oneOf"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "drawing.sketch.create": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Parameters its expressions name that the design doesn't have. The dimensions and points\nthat use them keep their last sizes; give those another expression, or add the parameters\nagain. Left out when there are none.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/missing_parameters"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "drawing.sketch.edit": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Parameters its expressions name that the design doesn't have. The dimensions and points\nthat use them keep their last sizes; give those another expression, or add the parameters\nagain. Left out when there are none.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/missing_parameters"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "drawing.sketch.inspect": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Parameters its expressions name that the design doesn't have. The dimensions and points\nthat use them keep their last sizes; give those another expression, or add the parameters\nagain. Left out when there are none.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/missing_parameters"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "drawing.view.inspect": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Where a section that shows its cut faces alone puts them: turned into its parent view at the cutting line, or at a place of its own.",
+                "enum": [
+                  "revolved",
+                  "removed"
+                ],
+                "type": "string"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/CutOnly"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "How far the display mesh may lie inside a curved face: the largest display tolerance. For cut\nfaces, how far a free-form edge may lie outside the box."
+            },
+            "before": {
+              "present": true,
+              "value": "How far the display mesh may lie inside a curved face: the largest display tolerance."
+            },
+            "path": "/$defs/ExtentsResult/properties/error_mm/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "`display_mesh`, `flat_pattern` or `cut_faces`; with a placeholder, why: `past_walk_limit`,\n`no_bodies`, `not_placed`, `nothing_chosen`, `no_flat`, `cut_away`, `not_cut` or `no_cut_faces`."
+            },
+            "before": {
+              "present": true,
+              "value": "`display_mesh` or `flat_pattern`; with a placeholder, why: `past_walk_limit`, `no_bodies`,\n`not_placed`, `nothing_chosen` or `no_flat`."
+            },
+            "path": "/$defs/ExtentsResult/properties/provenance/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "`approximate`: measured on the display mesh, or on cut faces with a free-form edge; `exact`: a\nflat pattern view's flat, or cut faces; `placeholder`: nothing to measure, so the box is the\nplaceholder's."
+            },
+            "before": {
+              "present": true,
+              "value": "`approximate`: measured on the display mesh; `exact`: a flat pattern view's flat; `placeholder`:\nnothing to measure, so the box is the placeholder's."
+            },
+            "path": "/$defs/ExtentsResult/properties/status/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/CutOnly"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "For a section view that shows only its cut faces, where it puts them: `revolved` or `removed`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/cut_only"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "drawing.view.section": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Where a section that shows its cut faces alone puts them: turned into its parent view at the cutting line, or at a place of its own.",
+                "enum": [
+                  "revolved",
+                  "removed"
+                ],
+                "type": "string"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/CutOnly"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$ref": "#/$defs/CutOnly",
+                "description": "Show only the hatched cut faces, with nothing of what lies behind them, for a line of kind\n`full` (when not given, the whole part behind the cut). `revolved` turns them into the parent\nview at the cutting line, and takes no `place`; `removed` puts them at `place`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/cut_only"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "drawing.view.snapshot": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "How far the display mesh may lie inside a curved face: the largest display tolerance. For cut\nfaces, how far a free-form edge may lie outside the box."
+            },
+            "before": {
+              "present": true,
+              "value": "How far the display mesh may lie inside a curved face: the largest display tolerance."
+            },
+            "path": "/$defs/ExtentsResult/properties/error_mm/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "`display_mesh`, `flat_pattern` or `cut_faces`; with a placeholder, why: `past_walk_limit`,\n`no_bodies`, `not_placed`, `nothing_chosen`, `no_flat`, `cut_away`, `not_cut` or `no_cut_faces`."
+            },
+            "before": {
+              "present": true,
+              "value": "`display_mesh` or `flat_pattern`; with a placeholder, why: `past_walk_limit`, `no_bodies`,\n`not_placed`, `nothing_chosen` or `no_flat`."
+            },
+            "path": "/$defs/ExtentsResult/properties/provenance/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "`approximate`: measured on the display mesh, or on cut faces with a free-form edge; `exact`: a\nflat pattern view's flat, or cut faces; `placeholder`: nothing to measure, so the box is the\nplaceholder's."
+            },
+            "before": {
+              "present": true,
+              "value": "`approximate`: measured on the display mesh; `exact`: a flat pattern view's flat; `placeholder`:\nnothing to measure, so the box is the placeholder's."
+            },
+            "path": "/$defs/ExtentsResult/properties/status/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "file.export": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      ]
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  }
+                ],
+                "description": "True for the sketches the view shows, the name of one sketch, or a list of names and ids. In the list a number is an id; a string is an exact name, then an id."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/SketchCurvesParam"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SketchCurvesParam"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "STEP and IGES (SolidCraft's own writers) only: the curves of sketches to write beside the\nbodies, as `file.export_step` has it: true for every sketch the view shows, or the sketches\nby name or id. In IGES each sketch is one named group, where the design shows it. Default:\nfalse, no curves; refused for the other formats."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/sketch_curves"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "default": null,
+                "description": "With `sketch_curves`: true writes the curves alone, without a body. Refused with a non-empty\n`bodies` and with `visible_only`. Default: false, the bodies too.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/sketch_curves_only"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "file.export_step": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      ]
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  }
+                ],
+                "description": "True for the sketches the view shows, the name of one sketch, or a list of names and ids. In the list a number is an id; a string is an exact name, then an id."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/SketchCurvesParam"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SketchCurvesParam"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The curves of sketches to write beside the bodies: true for every sketch the view shows, or\nthe sketches by name or id, hidden ones too. Each sketch is one named set of curves at its\nplace in the assembly; lines, arcs, circles, ellipses and splines are exact, and the reply's\n`warnings` name each curve that is not. Construction curves and points are left out. A\ndesign without bodies exports with it. Default: false, no curves."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/sketch_curves"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "file.insert_step": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The file to insert: `.step`, `.stp`, `.stpz` or `.step.gz` (a packed STEP file), `.stpx`\n(STEP XML), `.igs`, `.iges`, `.fcstd` or `.3dm` (any case), not blank and fewer than 4096\nUTF-8 bytes; also accepts files an installed importer reads."
+            },
+            "before": {
+              "present": true,
+              "value": "The file to insert: `.step`, `.stp`, `.stpz` or `.step.gz` (a packed STEP file), `.igs`,\n`.iges`, `.fcstd` or `.3dm` (any case), not blank and fewer than 4096 UTF-8 bytes; also\naccepts files an installed importer reads."
+            },
+            "path": "/properties/path/description"
+          }
+        ],
+        "state": "modified"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "What a shape of a STEP file is made of.",
+                "oneOf": [
+                  {
+                    "const": "exact",
+                    "description": "Exact solids or surfaces.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "tessellated",
+                    "description": "Triangles only.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/RepresentationKind"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Whether a shape of a STEP file came in.",
+                "oneOf": [
+                  {
+                    "const": "used",
+                    "description": "The part's bodies were made of it.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "left_out",
+                    "description": "It shows the same part once more, and is not in the design.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/RepresentationStatus"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "FreeCAD, with `history: features` or `sketches`: the ids of the features the rebuild added\n(with `sketches`, the sketches). STEP XML with more than one part file: every Import feature."
+            },
+            "before": {
+              "present": true,
+              "value": "FreeCAD only, with `history: features` or `sketches`: the ids of the features the rebuild\nadded (with `sketches`, the sketches)."
+            },
+            "path": "/$defs/StepInserted/properties/features_added/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "For each part the file gives several shapes of, naming all but one as alternatives (a mesh\n`LOD_1` beside the exact solid): every shape, and which one the part's bodies come from.\nOnly for a STEP file that names alternatives.",
+                "items": {
+                  "$ref": "#/$defs/StepRepresentation"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/StepInserted/properties/representations"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "One shape of a part a STEP file gives several shapes of.",
+                "properties": {
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "$ref": "#/$defs/RepresentationKind",
+                    "description": "What the shape is made of."
+                  },
+                  "name": {
+                    "description": "The shape's own name in the file (`LOD_1`); left out when it has none.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "part": {
+                    "description": "The part's name in the file.",
+                    "type": "string"
+                  },
+                  "status": {
+                    "$ref": "#/$defs/RepresentationStatus",
+                    "description": "Whether it came in."
+                  }
+                },
+                "required": [
+                  "part",
+                  "kind",
+                  "status"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/StepRepresentation"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "file.revert_saved": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A STEP file that gives several shapes of a part, naming all but one as alternatives: every\nshape of each such part, and which one its bodies come from.",
+                "items": {
+                  "$ref": "#/$defs/StepRepresentation"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/OpenedFile/properties/representations"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "What a shape of a STEP file is made of.",
+                "oneOf": [
+                  {
+                    "const": "exact",
+                    "description": "Exact solids or surfaces.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "tessellated",
+                    "description": "Triangles only.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/RepresentationKind"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Whether a shape of a STEP file came in.",
+                "oneOf": [
+                  {
+                    "const": "used",
+                    "description": "The part's bodies were made of it.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "left_out",
+                    "description": "It shows the same part once more, and is not in the design.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/RepresentationStatus"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "One shape of a part a STEP file gives several shapes of.",
+                "properties": {
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "$ref": "#/$defs/RepresentationKind",
+                    "description": "What the shape is made of."
+                  },
+                  "name": {
+                    "description": "The shape's own name in the file (`LOD_1`); left out when it has none.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "part": {
+                    "description": "The part's name in the file.",
+                    "type": "string"
+                  },
+                  "status": {
+                    "$ref": "#/$defs/RepresentationStatus",
+                    "description": "Whether it came in."
+                  }
+                },
+                "required": [
+                  "part",
+                  "kind",
+                  "status"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/StepRepresentation"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "What `file.revert_saved` replies: what `doc.open` says of the file, and the design's new id."
+            },
+            "before": {
+              "present": true,
+              "value": "What `doc.open` returns: the shape depends on the kind of file opened."
+            },
+            "path": "/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "document_id": {
+                  "description": "The id the design has from now on. The one it had before the revert names no open design.",
+                  "type": "string"
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                }
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": [
+                "document_id"
+              ]
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/required"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "RevertedDesign"
+            },
+            "before": {
+              "present": true,
+              "value": "OpenResult"
+            },
+            "path": "/title"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "object"
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/type"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "inspect.clearance": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "default": null,
+                "description": "True says of each pair found what became of it since the last saved check\n(`assembly.clash_review.save_check`): new, changed, open, to fix or accepted, and lists the\nsaved findings that are fixed or could not be checked. `clearance`, `min_volume`,\n`tolerance`, `skip_within`, `envelopes` and `ignore_thread_engagement` are then the saved\ncheck's where they are left out. Only reads. Default false.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/review"
+          }
+        ],
+        "state": "modified"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "What changed about a pair.",
+                "oneOf": [
+                  {
+                    "const": "moved",
+                    "description": "The overlap is at another place of one of the bodies, also round a centre that stayed, or\nthe bodies moved against each other, by more than 0.1 mm (`moved_mm`). The overlap or gap\nmay be another one as well.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "value",
+                    "description": "The shared volume or the gap differs by more than 1 % and by more than the check's\n`min_volume` or `tolerance`.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ClashChange"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "What a person decided about a pair.",
+                "oneOf": [
+                  {
+                    "const": "accepted",
+                    "description": "They are meant to meet. The same as an intended contact (`assembly.intended_contact.add`).",
+                    "type": "string"
+                  },
+                  {
+                    "const": "to_fix",
+                    "description": "A clash to be fixed.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "open",
+                    "description": "Not settled yet.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ClashDecisionState"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A pair's state, seen from the last saved check.",
+                "oneOf": [
+                  {
+                    "const": "new",
+                    "description": "Not in the last saved check, and nothing decided.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "changed",
+                    "description": "The overlap, the gap or the place is another one than the one decided on, or than the one\nin the last saved check when nothing was decided.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "open",
+                    "description": "As it was, and not settled.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "to_fix",
+                    "description": "As it was, to be fixed.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "accepted",
+                    "description": "As it was, accepted.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "fixed",
+                    "description": "In the last saved check, and measured clear now.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "not_checked",
+                    "description": "In the last saved check, or decided, and not measured by this check. Never read as fixed.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ClashState"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "What a check compares a pair with: the overlap or the gap it had.",
+                "properties": {
+                  "center": {
+                    "description": "Where that volume had its centre.",
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "distance_mm": {
+                    "description": "How far apart they were, when they did not overlap (mm).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "volume_mm3": {
+                    "description": "The volume the two shared, when they overlapped (mm³).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ClashValue"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A saved finding that is gone.",
+                "properties": {
+                  "a": {
+                    "type": "string"
+                  },
+                  "b": {
+                    "type": "string"
+                  },
+                  "decision": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ClashDecisionState"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "gone": {
+                    "description": "Which of the two the design no longer has, by the name it had. Absent when it has both.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "reason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "was": {
+                    "$ref": "#/$defs/ClashValue",
+                    "description": "The overlap or gap it had."
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "was"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/FixedPair"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": {
+                "description": "A pair that overlaps or is too close, declared intended.",
+                "properties": {
+                  "a": {
+                    "type": "string"
+                  },
+                  "b": {
+                    "type": "string"
+                  },
+                  "distance_mm": {
+                    "description": "How far apart they are, when they do not overlap (mm; 0 in contact).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "reason": {
+                    "description": "Why the two are meant to meet, as declared.",
+                    "type": "string"
+                  },
+                  "saved": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/SavedContactSides"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The saved intended contact that covers the pair, its two sides as saved. To remove it,\npass each side's value to `assembly.intended_contact.remove` as `a` and `b` (a body's\nname from `body` or `gone_body`, an occurrence's id from `occurrence`), not the object\nthat holds it. Absent when the pair was declared for this session only\n(`inspect.interference`'s `exclude_pairs` with a reason), which is not saved; present\nbeside `session` when the pair is both saved and declared for the session."
+                  },
+                  "session": {
+                    "description": "True when the pair is declared for this session (`inspect.interference`'s\n`exclude_pairs` with a reason): that reason is the one shown, and removing the saved\ncontact leaves the pair intended until the session ends. Absent otherwise.",
+                    "type": "boolean"
+                  },
+                  "volume_mm3": {
+                    "description": "The volume they share, when they overlap (mm³).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "reason"
+                ],
+                "type": "object"
+              }
+            },
+            "path": "/$defs/IntendedPair"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": {
+                "description": "Two bodies closer than `clearance`.",
+                "properties": {
+                  "a": {
+                    "type": "string"
+                  },
+                  "b": {
+                    "type": "string"
+                  },
+                  "distance_mm": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "exact": {
+                    "description": "`false` when measured on the meshes; absent when measured on the exact faces and edges.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "from": {
+                    "description": "The nearest point on `a`.",
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "overlap_mm3": {
+                    "description": "For a contact: the volume they share, below `min_volume` (mm³).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "to": {
+                    "description": "The nearest point on `b`.",
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "distance_mm",
+                  "from",
+                  "to"
+                ],
+                "type": "object"
+              }
+            },
+            "path": "/$defs/NearPair"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A pair that was not checked.",
+                "properties": {
+                  "a": {
+                    "type": "string"
+                  },
+                  "b": {
+                    "type": "string"
+                  },
+                  "decision": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ClashDecisionState"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "was": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ClashValue"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The overlap or gap saved of it; absent for a pair the last saved check did not find."
+                  },
+                  "why": {
+                    "description": "Why it was not.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "why"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/NotCheckedPair"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": {
+                "description": "Two bodies that overlap.",
+                "properties": {
+                  "a": {
+                    "type": "string"
+                  },
+                  "area_mm2": {
+                    "description": "The area of the shared volume's surface (mm²).",
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "b": {
+                    "type": "string"
+                  },
+                  "bbox": {
+                    "$ref": "#/$defs/OverlapBounds"
+                  },
+                  "center": {
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "volume_mm3": {
+                    "description": "The volume they share (mm³).",
+                    "format": "double",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "volume_mm3",
+                  "area_mm2",
+                  "bbox",
+                  "center"
+                ],
+                "type": "object"
+              }
+            },
+            "path": "/$defs/Overlap"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "What became of a pair since the last saved check.",
+                "properties": {
+                  "change": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ClashChange"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "For a changed pair: what changed."
+                  },
+                  "decision": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ClashDecisionState"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "What was decided about the pair; absent when nobody did."
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "moved_mm": {
+                    "description": "For a pair that moved: how far (mm).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "reason": {
+                    "description": "The reason saved with the decision.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "state": {
+                    "$ref": "#/$defs/ClashState"
+                  },
+                  "was": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ClashValue"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "For a changed pair: the overlap or gap it is compared with."
+                  }
+                },
+                "required": [
+                  "state"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/PairReview"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "How many pairs are in each state.",
+                "properties": {
+                  "accepted": {
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "changed": {
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "fixed": {
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "new": {
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "not_checked": {
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "open": {
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "to_fix": {
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "new",
+                  "changed",
+                  "open",
+                  "to_fix",
+                  "accepted",
+                  "fixed",
+                  "not_checked"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ReviewCounts"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "How a check compares with the last saved one.",
+                "properties": {
+                  "compared_with": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/SavedCheck"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The last saved check; absent when the design has none, and every pair nobody decided about\nis new."
+                  },
+                  "counts": {
+                    "$ref": "#/$defs/ReviewCounts"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "fixed": {
+                    "description": "The saved findings that are gone: their bodies were measured clear of each other, or one of\nthem is not in the design any more (`gone`).",
+                    "items": {
+                      "$ref": "#/$defs/FixedPair"
+                    },
+                    "type": "array"
+                  },
+                  "not_checked": {
+                    "description": "The saved findings this check does not answer, and the pairs of `unchecked`, with why.",
+                    "items": {
+                      "$ref": "#/$defs/NotCheckedPair"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "counts",
+                  "fixed",
+                  "not_checked"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ReviewSummary"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A pair found, and with `review` what became of it since the last saved check.",
+                "properties": {
+                  "a": {
+                    "type": "string"
+                  },
+                  "area_mm2": {
+                    "description": "The area of the shared volume's surface (mm²).",
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "b": {
+                    "type": "string"
+                  },
+                  "bbox": {
+                    "$ref": "#/$defs/OverlapBounds"
+                  },
+                  "center": {
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "review": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/PairReview"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "With `review`: the pair's state. Absent without it."
+                  },
+                  "volume_mm3": {
+                    "description": "The volume they share (mm³).",
+                    "format": "double",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "volume_mm3",
+                  "area_mm2",
+                  "bbox",
+                  "center"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Reviewed"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A pair found, and with `review` what became of it since the last saved check.",
+                "properties": {
+                  "a": {
+                    "type": "string"
+                  },
+                  "b": {
+                    "type": "string"
+                  },
+                  "distance_mm": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "exact": {
+                    "description": "`false` when measured on the meshes; absent when measured on the exact faces and edges.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "from": {
+                    "description": "The nearest point on `a`.",
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "overlap_mm3": {
+                    "description": "For a contact: the volume they share, below `min_volume` (mm³).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "review": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/PairReview"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "With `review`: the pair's state. Absent without it."
+                  },
+                  "to": {
+                    "description": "The nearest point on `b`.",
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "distance_mm",
+                  "from",
+                  "to"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Reviewed2"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A pair found, and with `review` what became of it since the last saved check.",
+                "properties": {
+                  "a": {
+                    "type": "string"
+                  },
+                  "b": {
+                    "type": "string"
+                  },
+                  "distance_mm": {
+                    "description": "How far apart they are, when they do not overlap (mm; 0 in contact).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "reason": {
+                    "description": "Why the two are meant to meet, as declared.",
+                    "type": "string"
+                  },
+                  "review": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/PairReview"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "With `review`: the pair's state. Absent without it."
+                  },
+                  "saved": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/SavedContactSides"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The saved intended contact that covers the pair, its two sides as saved. To remove it,\npass each side's value to `assembly.intended_contact.remove` as `a` and `b` (a body's\nname from `body` or `gone_body`, an occurrence's id from `occurrence`), not the object\nthat holds it. Absent when the pair was declared for this session only\n(`inspect.interference`'s `exclude_pairs` with a reason), which is not saved; present\nbeside `session` when the pair is both saved and declared for the session."
+                  },
+                  "session": {
+                    "description": "True when the pair is declared for this session (`inspect.interference`'s\n`exclude_pairs` with a reason): that reason is the one shown, and removing the saved\ncontact leaves the pair intended until the session ends. Absent otherwise.",
+                    "type": "boolean"
+                  },
+                  "volume_mm3": {
+                    "description": "The volume they share, when they overlap (mm³).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "reason"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Reviewed3"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The saved check: its settings, as `inspect.clearance` takes them, and how much it found.",
+                "properties": {
+                  "clearance": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "configuration": {
+                    "description": "The configuration that was active. Absent for none.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "envelopes": {
+                    "type": "boolean"
+                  },
+                  "findings": {
+                    "description": "How many findings are saved to compare with.",
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "ignore_thread_engagement": {
+                    "type": "boolean"
+                  },
+                  "min_volume": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "skip_within": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tolerance": {
+                    "format": "double",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "clearance",
+                  "min_volume",
+                  "tolerance",
+                  "findings"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/SavedCheck"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/Reviewed3"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/IntendedPair"
+            },
+            "path": "/properties/intended/items/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/Reviewed2"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/NearPair"
+            },
+            "path": "/properties/near/items/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/Reviewed"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/Overlap"
+            },
+            "path": "/properties/overlaps/items/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ReviewSummary"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "With `review`: how the check compares with the last saved one. Absent without it."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/review"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "inspect.holes": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The print allowance the hole's feature drills it with, in mm (#36051): `diameter` has it\nalready, and so has a counterbore or countersink sized to the screw's head.",
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Hole/properties/allowance"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/HoleBolt"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The bolt a clearance hole's feature was made for (#36051), its standard as the hole keeps it."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Hole/properties/clearance"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The bolt a clearance hole was made for (#36051), as its feature records it, while the hole is\nISO 273's for it.",
+                "properties": {
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "fit": {
+                    "description": "The ISO 273 fit: `close`, `normal` or `loose`.",
+                    "type": "string"
+                  },
+                  "size": {
+                    "description": "The bolt size (`M4`); one given as a text parameter, the size it comes to now.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "size",
+                  "fit"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/HoleBolt"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "inspect.measure": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "Two items: `false` when the closest distance is approximate: between edges, faces,\nvertices or whole bodies of a solid or surface body, measured on the display mesh because\nthe kernel's exact solve gave no answer for them, or between two edges, on their exact\ncurves but not proved the closest (`closest_note` says why, and how much less it could be).\nAbsent where it is exact, and for mesh bodies, whose triangles are their geometry."
+            },
+            "before": {
+              "present": true,
+              "value": "Two items: `false` when the closest distance between edges, faces, vertices or whole\nbodies of a solid or surface body is approximate, measured on the display mesh because\nthe kernel's exact solve gave no answer for them (`closest_note` says why). Absent where\nit is exact, and for mesh bodies, whose triangles are their geometry."
+            },
+            "path": "/$defs/MeasuredItems/properties/closest_exact/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "parts.fastener": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw,\ncountersunk_socket_screw, pan_head_screw, hex_bolt, hex_nut, hex_nut_thin (ISO 4035; also taken\nas iso_4035), hex_nut_flange (ISO 4161; also taken as iso_4161 or flange_nut),\nwasher, set_screw, dowel_pin, parallel_pin_unhardened (ISO 2338; also taken as iso_2338),\nbearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost,\nhex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch,\nhex_nut_inch, washer_sae, washer_uss or washer_narrow (ISO 7092 / DIN 433; also taken as\niso_7092, din_433 or narrow_washer), wood_screw or tee_nut."
+            },
+            "before": {
+              "present": true,
+              "value": "The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw,\ncountersunk_socket_screw, pan_head_screw, hex_bolt, hex_nut, hex_nut_thin (ISO 4035; also taken\nas iso_4035),\nwasher, set_screw, dowel_pin, parallel_pin_unhardened (ISO 2338; also taken as iso_2338),\nbearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost,\nhex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch,\nhex_nut_inch, washer_sae, washer_uss or washer_narrow (ISO 7092 / DIN 433; also taken as\niso_7092, din_433 or narrow_washer), wood_screw or tee_nut."
+            },
+            "path": "/properties/family/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "parts.insert": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw,\ncountersunk_socket_screw, pan_head_screw, hex_bolt, hex_nut, hex_nut_thin (ISO 4035; also taken\nas iso_4035), hex_nut_flange (ISO 4161; also taken as iso_4161 or flange_nut),\nwasher, set_screw, dowel_pin, parallel_pin_unhardened (ISO 2338; also taken as iso_2338),\nbearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost,\nhex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch,\nhex_nut_inch, washer_sae, washer_uss or washer_narrow (ISO 7092 / DIN 433; also taken as\niso_7092, din_433 or narrow_washer), wood_screw or tee_nut."
+            },
+            "before": {
+              "present": true,
+              "value": "The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw,\ncountersunk_socket_screw, pan_head_screw, hex_bolt, hex_nut, hex_nut_thin (ISO 4035; also taken\nas iso_4035),\nwasher, set_screw, dowel_pin, parallel_pin_unhardened (ISO 2338; also taken as iso_2338),\nbearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost,\nhex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch,\nhex_nut_inch, washer_sae, washer_uss or washer_narrow (ISO 7092 / DIN 433; also taken as\niso_7092, din_433 or narrow_washer), wood_screw or tee_nut."
+            },
+            "path": "/properties/family/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "pointcloud.deviation": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "required": [
+                    "cloud"
+                  ]
+                },
+                {
+                  "properties": {
+                    "shown_only": {
+                      "enum": [
+                        false,
+                        null
+                      ]
+                    }
+                  },
+                  "required": [
+                    "mesh"
+                  ]
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "required": [
+                    "cloud"
+                  ]
+                },
+                {
+                  "required": [
+                    "mesh"
+                  ]
+                }
+              ]
+            },
+            "path": "/anyOf"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "default": null,
+                "description": "For a point cloud, apply visibility and up to four point filters before sampling. Default false.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/shown_only"
+          }
+        ],
+        "state": "modified"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "With shown_only, points excluded before sampling, regardless of max_samples.",
+                "format": "uint",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/left_out"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "With shown_only, active point filter names or visibility if the cloud or its folder is hidden.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/left_out_by"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Source point indices in distances order with shown_only and per_point.",
+                "items": {
+                  "format": "uint",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/sample_indices"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.arc.tangent": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "How `sketch.arc.tangent`'s arc leaves the curve it starts on.",
+                "oneOf": [
+                  {
+                    "const": "tangent",
+                    "description": "Straight on, held by a tangent constraint.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "left",
+                    "description": "Square to the line, a quarter turn to its left, held by a perpendicular constraint.",
+                    "type": "string"
+                  },
+                  {
+                    "const": "right",
+                    "description": "Square to the line, a quarter turn to its right, held by a perpendicular constraint.",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ArcDirection"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "Draw an arc that leaves the end of a line, arc or spline tangent to it, and ends at `end`,\nheld by a tangent constraint; or, from a line, square to it, held by a perpendicular one."
+            },
+            "before": {
+              "present": true,
+              "value": "Draw an arc that leaves the end of a line, arc or spline tangent to it, and ends at `end`,\nheld by a tangent constraint."
+            },
+            "path": "/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The curve to be tangent (or square) to. Default: the first drawn curve that ends at `start`."
+            },
+            "before": {
+              "present": true,
+              "value": "The curve to be tangent to. Default: the first drawn curve that ends at `start`."
+            },
+            "path": "/properties/curve/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ArcDirection"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "How the arc leaves that curve, as the curve runs into `start`: `tangent`, straight on, or\n`left` or `right`, square to it (from a line only). Default: tangent."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/direction"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.arc3d": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "An id for the new geometry, such as \"base\". It may not hold `|`, `,`, `~`, `#` or `]`, which a face name made from it would read as its own.",
+                "type": "string"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/DrawId"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$ref": "#/$defs/DrawId",
+                "description": "Optional name for the arc, unique within this sketch. The same 512-byte limit and\ncharacter restrictions apply as for `sketch.line3d`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/id"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.break": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The ids of the sketch patterns the cut released: their copies are ordinary geometry now, and\nno longer follow the pattern's quantity or spacing. Left out when there is none.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/released_patterns"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.finish": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The features whose warning the edit gave, changed or ended since the sketch was opened,\nsuch as a joined wall left floating. The entries that are a text are about the design: a\nbody kept as it was saved, or the pieces of a body to check. Absent when there is nothing\nto say, and for a sketch just created.",
+                "items": {
+                  "$ref": "#/$defs/ReplyWarning"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/FinishResult/properties/warnings"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Parameters its expressions name that the design doesn't have. The dimensions and points\nthat use them keep their last sizes; give those another expression, or add the parameters\nagain. Left out when there are none.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Reading/properties/missing_parameters"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/WarnedFeature",
+                    "description": "A feature whose warning is another one now, or ended. One that is not built now\n(suppressed, or after the history marker) is not listed."
+                  },
+                  {
+                    "description": "A text about the design.",
+                    "type": "string"
+                  }
+                ],
+                "description": "An entry of a reply's `warnings`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ReplyWarning"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A feature whose warning a change changed: its name and its warning now.",
+                "properties": {
+                  "feature": {
+                    "description": "The feature's name.",
+                    "type": "string"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "warning": {
+                    "description": "Its warning after the change; `null` when the change ended the warning it had.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "feature",
+                  "warning"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/WarnedFeature"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.group.close": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The ids of the curves drawn while it was open that cannot be members (projected curves,\noffset outputs, patterns spanning outside the group, text on a path outside the group,\ncurves of another group): they stay outside it."
+            },
+            "before": {
+              "present": true,
+              "value": "The ids of the curves drawn while it was open that cannot be members (projected curves,\noffset outputs, pattern geometry, text on a path outside the group, curves of another\ngroup): they stay outside it."
+            },
+            "path": "/properties/left_out/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.group.make": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The curves of the group, by id; a member spline brings its guide lines, and any curve of a\ntext or sketch pattern brings the whole text or pattern. Refused: curves already in a\ngroup, projected curves, text on a path without its path and offset outputs."
+            },
+            "before": {
+              "present": true,
+              "value": "The curves of the group, by id; a member spline brings its guide lines, and any curve of a\ntext brings the whole text. Refused: curves already in a group, projected curves, text on\na path without its path, offset outputs and pattern geometry."
+            },
+            "path": "/properties/curves/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.inspect": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "One trimmed boundary piece of a profile loop, in the loop's direction of travel.",
+                "properties": {
+                  "curve": {
+                    "description": "The sketch curve this piece lies on.",
+                    "type": "string"
+                  },
+                  "end": {
+                    "description": "End point `[x, y]` in the sketch's plane (mm).",
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "params": {
+                    "description": "Normalized parameter range `[t_start, t_end]` on the curve:\nlines, arcs and conics run in `[0.0, 1.0]` along the curve's stored direction; circles start\nat angle `0` (`center + [radius, 0]`) and run counter-clockwise to `1.0`; ellipses and\nmulti-span splines use `(segment + u) / segment_count`; free-form curves without exact spans\nuse arc-length fraction in `[0.0, 1.0]`. A piece crossing the seam of a closed curve continues\npast `1.0`; `t_start > t_end` means the loop traverses the curve backwards.",
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "start": {
+                    "description": "Start point `[x, y]` in the sketch's plane (mm).",
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "curve",
+                  "start",
+                  "end",
+                  "params"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ProfilePiece"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The trimmed boundary pieces of each hole's loop, in clockwise loop order (aligned with `holes`).",
+                "items": {
+                  "items": {
+                    "$ref": "#/$defs/ProfilePiece"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/SketchProfile/properties/hole_pieces"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The trimmed boundary pieces of its outer loop, in counter-clockwise loop order.",
+                "items": {
+                  "$ref": "#/$defs/ProfilePiece"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/SketchProfile/properties/outer_pieces"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": [
+                "index",
+                "area_mm2",
+                "centroid_sketch",
+                "curves",
+                "holes",
+                "outer_pieces",
+                "hole_pieces"
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                "index",
+                "area_mm2",
+                "centroid_sketch",
+                "curves",
+                "holes"
+              ]
+            },
+            "path": "/$defs/SketchProfile/required"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.line3d": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  }
+                ],
+                "description": "Ids for the lines, in order: the first for the first segment and so on. One id is a list of one. Segments past the end of the list get an id of the sketch's own. An id may not hold `|`, `,`, `~`, `#` or `]`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/DrawIds"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/DrawIds"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "One name or a list in segment order, at most one per segment. The sketch names the rest.\nEach name must be unique in the sketch and fit in 512 UTF-8 bytes. As well as the 2D\nrestrictions, 3D names exclude whitespace and the reference separators `.`, `:` and `@`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/ids"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.pattern.circular": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The curves, points or closed sketch groups to copy, by id (one id is taken as a list of\none). Left out only with `pattern`."
+            },
+            "before": {
+              "present": true,
+              "value": "The curves and points to copy, by id (one id is taken as a list of one). Left out only\nwith `pattern`."
+            },
+            "path": "/properties/entities/description"
+          }
+        ],
+        "state": "modified"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The copy sketch groups created when patterning closed sketch groups. Left out when none.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/groups"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.pattern.rectangular": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The curves, points or closed sketch groups to copy, by id (one id is taken as a list of\none). Left out only with `pattern`."
+            },
+            "before": {
+              "present": true,
+              "value": "The curves and points to copy, by id (one id is taken as a list of one). Left out only\nwith `pattern`."
+            },
+            "path": "/properties/entities/description"
+          }
+        ],
+        "state": "modified"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The copy sketch groups created when patterning closed sketch groups. Left out when none.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/groups"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.point": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "$ref": "#/$defs/Point2"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/LengthExpr"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                {
+                  "pattern": "^(mid:|on:|x:|vertex:|sketch:)",
+                  "type": "string"
+                },
+                {
+                  "properties": {
+                    "vertex": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "vertex"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "on_edge": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "on_edge"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "$ref": "#/$defs/Point2"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/LengthExpr"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                {
+                  "pattern": "^(mid:|on:|x:|vertex:)",
+                  "type": "string"
+                },
+                {
+                  "properties": {
+                    "vertex": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "vertex"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "on_edge": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "on_edge"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "path": "/$defs/PointOrSnap/anyOf"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.rectangle.center": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "$ref": "#/$defs/Point2"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/LengthExpr"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                {
+                  "pattern": "^(mid:|on:|x:|vertex:|sketch:)",
+                  "type": "string"
+                },
+                {
+                  "properties": {
+                    "vertex": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "vertex"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "on_edge": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "on_edge"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "$ref": "#/$defs/Point2"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/LengthExpr"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                {
+                  "pattern": "^(mid:|on:|x:|vertex:)",
+                  "type": "string"
+                },
+                {
+                  "properties": {
+                    "vertex": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "vertex"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "on_edge": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "on_edge"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "path": "/$defs/CornerOrSnap/anyOf"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.rectangle.two_point": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "$ref": "#/$defs/Point2"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/LengthExpr"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                {
+                  "pattern": "^(mid:|on:|x:|vertex:|sketch:)",
+                  "type": "string"
+                },
+                {
+                  "properties": {
+                    "vertex": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "vertex"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "on_edge": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "on_edge"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "$ref": "#/$defs/Point2"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/LengthExpr"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                {
+                  "pattern": "^(mid:|on:|x:|vertex:)",
+                  "type": "string"
+                },
+                {
+                  "properties": {
+                    "vertex": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "vertex"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "on_edge": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "on_edge"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "path": "/$defs/CornerOrSnap/anyOf"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.trim": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The ids of the sketch patterns the cut released: their copies are ordinary geometry now, and\nno longer follow the pattern's quantity or spacing. Left out when there is none.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/released_patterns"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.trim.path": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The ids of the sketch patterns the trims released (in a `dry_run`, would release): their copies are ordinary geometry now, and\nno longer follow the pattern's quantity or spacing. Left out when there is none.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/released_patterns"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "solid.hole": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/LengthExpr"
+                  },
+                  {
+                    "pattern": "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "A print allowance added to the diameter the hole has without it (`diameter`, the\n`clearance` bolt's ISO 273 size or the `thread`'s drill), negative to drill smaller; kept as\ngiven, so the hole follows its parameters while it keeps its standard. A recess `head` sizes\ngrows by it too; one given keeps its size. Not with `modeled`. Blank text is the same as\nleft out. Default: none."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/allowance"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "A clearance hole for a metric bolt size, `M1.6` to `M64` (or with its pitch, `M4x0.7`), its\ndiameter from ISO 273 for `fit`; or a text parameter or words expression that comes to one,\nwhich the hole follows. Ignored for the size when `diameter` is given."
+            },
+            "before": {
+              "present": true,
+              "value": "A clearance hole for a metric bolt size, `M1.6` to `M64` (or with its pitch, `M4x0.7`), its\ndiameter from ISO 273 for `fit`. Ignored for the size when `diameter` is given."
+            },
+            "path": "/properties/clearance/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "solid.loft": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "default": null,
+                "description": "Start each full circle where it was drawn from, so circles drawn from different angles\ntwist the walls. By default a circle on a parallel plane starts in line with the one before.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/keep_circle_starts"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "solid.split_body": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The world point on or inside exactly one piece. That piece keeps the original body's name.\nWithout it the largest piece keeps the name, or, where a whole solid cuts, the part inside\nthe solid. Use it when keeping all pieces."
+            },
+            "before": {
+              "present": true,
+              "value": "The world point on or inside exactly one piece. That piece keeps the original body's name.\nOmit this point to use the usual piece order. Use it when keeping all pieces."
+            },
+            "path": "/properties/keep_name_at/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "surface.midsurface": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "default": null,
+                "description": "Default true: two sheets that run on into each other across a seam a third ends on are joined\nthere, so they face the same way whatever the order they come in. False: sewn in that order,\nas features saved before it keep.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/faces_one_way"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "surface.stitch": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "default": null,
+                "description": "Default true: two sheets that run on into each other across a seam a third ends on are joined\nthere, so they face the same way whatever the order they come in. False: sewn in that order,\nas features saved before it keep.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/faces_one_way"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "surface.thicken": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "exclusiveMaximum": 1000000000.0,
+                      "exclusiveMinimum": -1000000000.0,
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  {
+                    "properties": {
+                      "x": {
+                        "exclusiveMaximum": 1000000000.0,
+                        "exclusiveMinimum": -1000000000.0,
+                        "type": "number"
+                      },
+                      "y": {
+                        "exclusiveMaximum": 1000000000.0,
+                        "exclusiveMinimum": -1000000000.0,
+                        "type": "number"
+                      },
+                      "z": {
+                        "exclusiveMaximum": 1000000000.0,
+                        "exclusiveMinimum": -1000000000.0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "z"
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Point3"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/LengthExpr"
+            },
+            "path": "/properties/thickness/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "$ref": "#/$defs/LengthExpr"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "A thickness that varies across the sheet: a size at each of two different places (world coordinates, in mm), changing evenly along the line through them and on at that rate past them. The places are put on the first sheet and stay on that sheet: they move with it when its part moves, and not with another sheet's part. Giving `bodies` another first sheet puts them on that one, where they are shown. The thickness must stay on one side of zero over the whole sheet. Flat sheets only for now.",
+                  "properties": {
+                    "frame": {
+                      "default": "world",
+                      "description": "What the places are in: `world`, where the sheet is shown, or `component`, where it is modelled, as `timeline.inspect` has a saved feature's.",
+                      "enum": [
+                        "world",
+                        "component",
+                        null
+                      ]
+                    },
+                    "sizes": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "at": {
+                            "$ref": "#/$defs/Point3"
+                          },
+                          "size": {
+                            "$ref": "#/$defs/LengthExpr"
+                          }
+                        },
+                        "required": [
+                          "at",
+                          "size"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "sizes"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/thickness/anyOf"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "How thick, along each surface's normal; negative: against it. One length, or one that varies across the sheet."
+            },
+            "before": {
+              "present": true,
+              "value": "How thick, along each surface's normal; negative: against it."
+            },
+            "path": "/properties/thickness/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "surface.trim": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "Mutual trim only (with `with`), default false: the kept pieces are sewn into `body`, and\n`with` is then gone, the body a Stitch of the kept pieces makes: an edge joins two faces, so\nwhere a piece ends on the middle or a seam of another the faces are not all joined there, and\nthe warning says so. Refused where they meet along no edge."
+            },
+            "before": {
+              "present": true,
+              "value": "Mutual trim only (with `with`), default false: the kept pieces are sewn into `body`, and\n`with` is then gone; refused where they share no edge."
+            },
+            "path": "/properties/stitch/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "timeline.delete": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/WarnedFeature",
+                    "description": "A feature whose warning is another one now, or ended. One that is not built now\n(suppressed, or after the history marker) is not listed."
+                  },
+                  {
+                    "description": "A text about the design.",
+                    "type": "string"
+                  }
+                ],
+                "description": "An entry of a reply's `warnings`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ReplyWarning"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A feature whose warning a change changed: its name and its warning now.",
+                "properties": {
+                  "feature": {
+                    "description": "The feature's name.",
+                    "type": "string"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "warning": {
+                    "description": "Its warning after the change; `null` when the change ended the warning it had.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "feature",
+                  "warning"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/WarnedFeature"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The features whose warning the delete gave, changed or ended, such as a joined wall left\nfloating. The entries that are a text are about the design: a body kept as it was saved, or the\npieces of a body to check. Absent when there is nothing to say.",
+                "items": {
+                  "$ref": "#/$defs/ReplyWarning"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/warnings"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "timeline.move_many": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/WarnedFeature",
+                    "description": "A feature whose warning is another one now, or ended. One that is not built now\n(suppressed, or after the history marker) is not listed."
+                  },
+                  {
+                    "description": "A text about the design.",
+                    "type": "string"
+                  }
+                ],
+                "description": "An entry of a reply's `warnings`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ReplyWarning"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A feature whose warning a change changed: its name and its warning now.",
+                "properties": {
+                  "feature": {
+                    "description": "The feature's name.",
+                    "type": "string"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "warning": {
+                    "description": "Its warning after the change; `null` when the change ended the warning it had.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "feature",
+                  "warning"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/WarnedFeature"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The features whose warning the move gave, changed or ended, such as a joined wall left\nfloating. The entries that are a text are about the design: a body kept as it was saved, or the\npieces of a body to check. Absent when there is nothing to say.",
+                "items": {
+                  "$ref": "#/$defs/ReplyWarning"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/warnings"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "timeline.reorder": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/WarnedFeature",
+                    "description": "A feature whose warning is another one now, or ended. One that is not built now\n(suppressed, or after the history marker) is not listed."
+                  },
+                  {
+                    "description": "A text about the design.",
+                    "type": "string"
+                  }
+                ],
+                "description": "An entry of a reply's `warnings`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ReplyWarning"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A feature whose warning a change changed: its name and its warning now.",
+                "properties": {
+                  "feature": {
+                    "description": "The feature's name.",
+                    "type": "string"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "warning": {
+                    "description": "Its warning after the change; `null` when the change ended the warning it had.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "feature",
+                  "warning"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/WarnedFeature"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The features whose warning the move gave, changed or ended, such as a joined wall left\nfloating. The entries that are a text are about the design: a body kept as it was saved, or the\npieces of a body to check. Absent when there is nothing to say.",
+                "items": {
+                  "$ref": "#/$defs/ReplyWarning"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/warnings"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "timeline.reorder_many": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/WarnedFeature",
+                    "description": "A feature whose warning is another one now, or ended. One that is not built now\n(suppressed, or after the history marker) is not listed."
+                  },
+                  {
+                    "description": "A text about the design.",
+                    "type": "string"
+                  }
+                ],
+                "description": "An entry of a reply's `warnings`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ReplyWarning"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A feature whose warning a change changed: its name and its warning now.",
+                "properties": {
+                  "feature": {
+                    "description": "The feature's name.",
+                    "type": "string"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "warning": {
+                    "description": "Its warning after the change; `null` when the change ended the warning it had.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "feature",
+                  "warning"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/WarnedFeature"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The features whose warning the move gave, changed or ended, such as a joined wall left\nfloating. The entries that are a text are about the design: a body kept as it was saved, or the\npieces of a body to check. Absent when there is nothing to say.",
+                "items": {
+                  "$ref": "#/$defs/ReplyWarning"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/warnings"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "timeline.suppress": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/WarnedFeature",
+                    "description": "A feature whose warning is another one now, or ended. One that is not built now\n(suppressed, or after the history marker) is not listed."
+                  },
+                  {
+                    "description": "A text about the design.",
+                    "type": "string"
+                  }
+                ],
+                "description": "An entry of a reply's `warnings`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/ReplyWarning"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "A feature whose warning a change changed: its name and its warning now.",
+                "properties": {
+                  "feature": {
+                    "description": "The feature's name.",
+                    "type": "string"
+                  },
+                  "finished_sketch": {
+                    "description": "Name of the sketch finished before this edit started.",
+                    "type": "string"
+                  },
+                  "warning": {
+                    "description": "Its warning after the change; `null` when the change ended the warning it had.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "feature",
+                  "warning"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/WarnedFeature"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "The features whose warning the change gave, changed or ended, such as a joined wall left\nfloating. The entries that are a text are about the design: a body kept as it was saved, or the\npieces of a body to check. Absent when there is nothing to say.",
+                "items": {
+                  "$ref": "#/$defs/ReplyWarning"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/warnings"
+          }
+        ],
+        "state": "modified"
+      }
+    }
+  },
+  "removed": {},
+  "unchanged": 1216
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Overrides the mass properties of a body, a placed component's definition or one occurrence with measured values: the mass, and optionally the center of mass and the moments of inertia, independent of the geometry, the density and the material. Physical Properties, the Center of Mass marker, Property Sets, bills of materials, drawings and URDF links count them; a component's or an occurrence's stands once for all it holds (an occurrence's own before its definition's), a body's for the body. Refused for a mass that is not greater than zero, a value that is not finite and moments no object has. One undo step that recomputes nothing. Result: target (with name), stored, changed. Its reference: model_reference {\"command\": \"override_mass_properties\"}.",
+  "examples": [
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "cmd": "override_mass_properties",
+      "component": "Battery",
+      "mass": 250,
+      "unit": "g"
+    },
+    {
+      "cmd": "override_mass_properties",
+      "inertia": {
+        "ixx": 120,
+        "iyy": 120,
+        "izz": 80
+      },
+      "mass": 0.75,
+      "occurrence": "Motor:2"
+    }
+  ],
+  "properties": {
+    "body": {
+      "description": "A body (F2.b0): its override counts wherever it is placed, or only at `occurrence` when that is given",
+      "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "center": {
+      "description": "The center of mass, mm, in the target's own coordinates (the body's component's, or the component's); left out: the calculated center",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "override_mass_properties"
+    },
+    "component": {
+      "description": "A placed component by uid (C2) or name: its definition's override, for every occurrence of it with all it holds",
+      "type": "string"
+    },
+    "inertia": {
+      "additionalProperties": false,
+      "description": "Moments of inertia about the center of mass along the target's own axes, kg mm², as the tensor's entries (products as -∫xy dm, the properties query's inertia); left out: the calculated inertia scaled with the mass",
+      "properties": {
+        "ixx": {
+          "type": "number"
+        },
+        "ixy": {
+          "default": 0,
+          "type": "number"
+        },
+        "ixz": {
+          "default": 0,
+          "type": "number"
+        },
+        "iyy": {
+          "type": "number"
+        },
+        "iyz": {
+          "default": 0,
+          "type": "number"
+        },
+        "izz": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "ixx",
+        "iyy",
+        "izz"
+      ],
+      "type": "object"
+    },
+    "mass": {
+      "description": "The measured mass, in `unit`",
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "occurrence": {
+      "description": "An occurrence path by uids (O1/O4) or names (Arm:1): that occurrence's own override, or with `body` the body's at that placement",
+      "type": "string"
+    },
+    "unit": {
+      "default": "kg",
+      "description": "The mass's unit",
+      "enum": [
+        "kg",
+        "g"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "mass"
+  ],
+  "title": "override_mass_properties",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

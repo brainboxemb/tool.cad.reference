@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Finds a simulation study's bonded contacts again (mitcad#3283): the faces of different bodies within the contact tolerance of each other, one row per pair of bodies that touch; rows added by hand are kept. One undo step (none when nothing changes). Result: contacts. Its reference: model_reference {\"command\": \"find_simulation_contacts\"}.",
+  "examples": [
+    {
+      "cmd": "find_simulation_contacts",
+      "name": "Bracket"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "find_simulation_contacts"
+    },
+    "name": {
+      "description": "The study",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "find_simulation_contacts",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

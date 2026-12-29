@@ -1,0 +1,17 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "spatial_profiles",
+      "sketch": "F2"
+    },
+    "path": "Profiles out of the sketch plane",
+    "permitted": true,
+    "purpose": "Lists the closed flat loops that a 3D sketch's curves make in planes other than its sketch plane, each with its plane, its area and the profile of curves that Extrude, Revolve, Sweep and Loft take it by.",
+    "query": "spatial_profiles",
+    "section": "Profiles out of the sketch plane",
+    "sections": [],
+    "text": "Profiles out of the sketch plane\n\n| Query | Fields | Result |\n|---|---|---|\n| `spatial_profiles` | `sketch` (optional: a 3D sketch's uid; another feature is refused, `Sketch1 is not a 3D sketch`); or `profile_curves` (optional: a feature's, whose loops are listed) | `[{\"sketch\", \"sketch_name\", \"component\", \"region\", \"profile_curves\", \"frame\", \"area\", \"hash\"}]`, a sketch's together, in timeline order |\n\n#### Feature definitions > spatial_sketch > Profile regions of a 3D sketch\n\nA solved 3D sketch's closed loops in its sketch plane (`|z|` at most 1e-6\nmm: its On Sketch Plane geometry and any loop drawn there) bound profile\nregions as a planar sketch's curves do, with the supporting face's edges,\nits texts and derived offsets, and under the keys a planar sketch's same\ncurves have (`r{c1[c4,c2],...}`). Extrude, Revolve, Sweep and Loft profiles\nand every other profile user take them as `{\"sketch\": \"F3\", \"region\":\n\"r{...}\"}`; the `profiles` query lists them, and the `sketch3d` query's\n`regions` names them. Loops out of the plane bound none of these regions;\na loop in one other plane is taken as a profile of curves (next), and the\n`spatial_profiles` query lists those ([Profiles out of the sketch\nplane](#profiles-out-of-the-sketch-plane)).\n\n## Profiles out of the sketch plane\n\n```json\n{\"query\": \"spatial_profiles\", \"sketch\": \"F3\"}\n{\"query\": \"spatial_profiles\", \"profile_curves\": [{\"sketch\": \"F3\", \"curves\": [\"c13\", \"c14\", \"c15\"]}]}\n```\n",
+    "truncated": false
+  }
+]

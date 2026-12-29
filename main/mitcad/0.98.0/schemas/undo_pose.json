@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Takes the newest pose_occurrences back, unless a step of the design came after it (undo takes that one): each occurrence posed as it was before, or not posed. An occurrence posed otherwise since, or held by a joint now, is left as it is. Result: label, step, occurrences (uids); label and step null when there was nothing to take back. Its reference: model_reference {\"command\": \"undo_pose\"}.",
+  "examples": [
+    {
+      "cmd": "undo_pose"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "undo_pose"
+    },
+    "step": {
+      "description": "The step to take back, also when it is not the newest; it is then not kept for redo_pose. The newest when left out",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "undo_pose",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

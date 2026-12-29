@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "release_pattern_copy",
+    "path": "Datums and patterns of components in an assembly > Release a copy from its pattern",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Releases one copy made by a Rectangular, Circular or Path Pattern, a Mirror or a Pattern at Points of components: it becomes an ordinary occurrence at its current placement, which can be moved, jointed, deleted or made unique, and the pattern no longer makes it, also after its quantities change. One undo step; undo gives the copy back to the pattern. Result: occurrence, name, pattern. Its reference: model_reference {\"command\": \"release_pattern_copy\"}.",
+      "examples": [
+        {
+          "cmd": "release_pattern_copy",
+          "occurrence": "O7"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "release_pattern_copy"
+        },
+        "occurrence": {
+          "description": "The copy: an occurrence uid (O7), name (Bolt:3) or path from the root (O1/O7)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence"
+      ],
+      "title": "release_pattern_copy",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Release a copy from its pattern",
+    "sections": [],
+    "text": "Datums and patterns of components in an assembly > Release a copy from its pattern\n\n| Command | Fields | Result |\n|---|---|---|\n| `release_pattern_copy` | `occurrence` (uid, name such as `Bolt:3`, or path from the root `O1/O7`): a copy a pattern made | `occurrence`, `name`, `pattern` (the feature it was released from) |\n\n### Splits > Mirrored components of asymmetric components\n\nA mirrored component goes with its mirror: deleting the mirror (its undo\nstep deletes the component, the components only it holds and their\nfeatures), an edit that no longer mirrors its source or `mirror_images:\nfalse` drops the entry, and the copy is an occurrence of the source again.\nA released copy (`release_pattern_copy`) keeps its component as an\nordinary one. An edit of the mirror that leaves `mirrored` out (the panel)\nkeeps the entries of the sources it still mirrors.\n\n### Datums and patterns of components in an assembly > Release a copy from its pattern\n\n```json\n{\"cmd\": \"release_pattern_copy\", \"occurrence\": \"O7\"}\n```\n",
+    "truncated": false
+  }
+]

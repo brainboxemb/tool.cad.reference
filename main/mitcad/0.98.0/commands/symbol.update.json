@@ -1,0 +1,60 @@
+[
+  {
+    "brief": false,
+    "command": "symbol.update",
+    "path": "The Symbol Library",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Update from Library: brings a placed symbol up to the form its library has now, for every reference of its block in the drawing, or every instance in the design's sketches. Placed symbols never change without it. One undo step. Result: updated (false when it was up to date), symbol; in a sketch also lost (constraints and dimensions on geometry that is gone) and left_out. Its reference: model_reference {\"command\": \"symbol.update\"}.",
+      "examples": [
+        {
+          "cmd": "symbol.update",
+          "drawing": "D1",
+          "handle": "2C"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "symbol.update"
+        },
+        "drawing": {
+          "description": "A drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "handle": {
+          "description": "An entity's handle, hexadecimal",
+          "type": "string"
+        },
+        "instance": {
+          "description": "The sketch's block instance (k3)",
+          "type": "string"
+        },
+        "sheet": {
+          "description": "A sheet of the drawing (from 0): its paper space; left out, the model space",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sketch": {
+          "description": "A 2D sketch's feature id (F1)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "symbol.update",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "The Symbol Library",
+    "sections": [],
+    "text": "The Symbol Library\n\n| Command | Fields | Does |\n|---|---|---|\n| `symbol.update` | `sketch` and `instance`, or `drawing`, `sheet` and `handle` | Update from Library: every reference of the block in the drawing, or every instance in the design's sketches |\n\n## The Symbol Library\n\n**Placed symbols never change by themselves.** A library's symbol replaced,\nrenamed or deleted leaves every drawing and sketch as it is; `symbol.update`\nbrings the placed ones up to the library's present form on request.\n\n```json\n{\"cmd\": \"symbol.add\", \"name\": \"Pump\", \"group\": \"Hydraulic\", \"size\": \"paper\",\n \"drawing\": \"D1\", \"handles\": [\"2A\", \"2B\"], \"base\": [0, 0]}\n{\"cmd\": \"symbol.place\", \"symbol\": \"mitcad:Lamp\", \"drawing\": \"D1\",\n \"at\": [50, 40], \"values\": {\"TAG\": \"H1\"}}\n{\"cmd\": \"symbol.place\", \"symbol\": \"Pump\", \"sketch\": \"F1\", \"at\": [20, 0]}\n{\"cmd\": \"symbol.update\", \"drawing\": \"D1\", \"handle\": \"2C\"}\n```\n\nResults: `symbol.add` gives `library`, `id`, `version`, `name`, `group`,\n`words`, `size`, `base`, `replaced` and `left_out`; `symbol.place` in a\ndrawing `drawing`, `handle`, `block`, `view_scale` (the scale of the view\nbeside it on a sheet, at which a True Size symbol is drawn) and `symbol`, in\na sketch the sketch edit's with `block`, `instance`, `left_out` and\n`symbol`; `symbol.update` `updated` (false when it was up to date) and\n`symbol`, in a sketch also `lost` (constraints and dimensions on geometry\nthe new form no longer has) and `left_out`; `symbol.edit` `symbols`;\n`symbol.delete` `deleted`; `symbol.copy` and `symbol.import` `added`,\n`replaced` and `skipped`; `symbol.export` `exported` and `path`.\n",
+    "truncated": false
+  }
+]

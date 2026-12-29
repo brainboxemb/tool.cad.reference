@@ -1,0 +1,166 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.offset",
+    "path": "Sketch commands > Texts in exported files",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Offsets a chain of joined curves, or a closed curve, to its right (a closed curve: positive is out). Its reference: model_reference {\"command\": \"sketch.offset\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.offset",
+          "curves": [
+            "c1",
+            "c2",
+            "c3",
+            "c4"
+          ],
+          "distance": 2,
+          "sketch": "F1"
+        },
+        {
+          "cmd": "sketch.offset",
+          "curves": [
+            "c1"
+          ],
+          "direction": "two_sides",
+          "distance": 3,
+          "distance2": 5,
+          "sketch": "F1"
+        },
+        {
+          "cmd": "sketch.offset",
+          "constrained": false,
+          "construction": true,
+          "curves": [
+            "c1",
+            "c2"
+          ],
+          "distance": 2,
+          "sketch": "F1"
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "sketch"
+          ]
+        },
+        {
+          "required": [
+            "drawing_sketch"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.offset"
+        },
+        "constrained": {
+          "default": true,
+          "description": "Constrain to Source: the curves stay an offset of the source; false: the same curves as plain, freely editable sketch geometry, without the offset's record, dimensions, helpers or tangents (mitcad#3860); with drawing_sketch give false, the only value taken there",
+          "type": "boolean"
+        },
+        "construction": {
+          "default": false,
+          "description": "Geometry Type: the curves made are construction geometry, which bounds no profile (mitcad#3860)",
+          "type": "boolean"
+        },
+        "corners": {
+          "default": "sharp",
+          "description": "The outer corners",
+          "enum": [
+            "sharp",
+            "round"
+          ],
+          "type": "string"
+        },
+        "curves": {
+          "description": "The chain (c<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "direction": {
+          "default": "one_side",
+          "description": "two_sides: a second offset on the other side by distance2; symmetric: by the same distance (mitcad#3215)",
+          "enum": [
+            "one_side",
+            "two_sides",
+            "symmetric"
+          ],
+          "type": "string"
+        },
+        "distance": {
+          "description": "The distance: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "distance2": {
+          "description": "two_sides: the other side's distance, above zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "drawing_sketch": {
+          "additionalProperties": false,
+          "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+          "properties": {
+            "drawing": {
+              "description": "The drawing by uid or name",
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "view": {
+              "description": "The view's number on the drawing",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "drawing",
+            "view",
+            "sketch"
+          ],
+          "type": "object"
+        },
+        "keep_construction": {
+          "default": false,
+          "description": "Maintain Source Construction Mode (mitcad#3835): each copy takes its source curve's construction flag; off: every copy is an ordinary curve",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "curves",
+        "distance"
+      ],
+      "title": "sketch.offset",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Texts in exported files",
+    "sections": [],
+    "text": "Sketch commands > Texts in exported files\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.offset` | `curves` (a chain of joined curves, or one closed curve), `distance` (value, not zero; its sign picks the side), `corners` (`\"sharp\"`, default, or `\"round\"`), `direction` (`\"one_side\"`, default, `\"two_sides\"` or `\"symmetric\"`), `distance2` (with `two_sides` only, and required there: the other side's distance, above zero), `keep_construction` (default `false`), `constrained` (default `true`), `construction` (default `false`) | offsets the chain to the right of its direction (a closed curve: a positive distance is out), held to the source by constraints on one parameter for the distance, as an `offsets` record of the sketch (derived, computed after every solve, when the chain has an ellipse, an elliptical arc or a spline); result `made` (the curves, the first side's then the second's), `constraints` [the offset's id; both sides' with `direction`], `warnings` and `notes`; a curve the same as another counts once; curves that vanish at the distance are left out and their neighbours trimmed to meet, named in the record's `dropped` and the result's `notes`; lines on one line across them are one result (`merged`), and a closed chain may fall into several outlines in one record (`outlines`); curves that are no chain are refused with the reason and its places; `constrained: false` makes the same curves as plain sketch geometry, `construction: true` makes them construction curves; `sketch.trim`, `sketch.extend`, `sketch.fillet`, `sketch.chamfer` or `sketch.convert_projected` on one of its curves, or `sketch.remove` of the offset, frees its curves from the source as plain sketch geometry; one undo step; see [Sketch offsets](#sketch-offsets) |\n\n### Sketch commands > Sketch offsets\n\n`sketch.offset` copies a chain of joined curves, or one closed curve, at a\ndistance, and `sketch.edit_offset` changes such a copy. The copy is an\noffset record of the sketch (`offsets` in [the sketch's\ndefinition](#sketch), which gives its stored form): the source chain, the\ndistance on a parameter of its own, the side and the curves made. A chain\nof lines and arcs, or a circle, is offset exactly, by constraints that\nhold the results to the source; a chain with an ellipse, an elliptical arc\nor a spline is derived: its curves are computed from the solved source\nafter every solve. Either way the results follow the source and the\ndistance. The offset runs to the right of the chain's direction for a\npositive distance (a closed curve: out); a distance of zero is refused\n(\"the offset distance must not be zero\").\n\n```json\n{\"cmd\": \"sketch.offset\", \"sketch\": \"F1\", \"curves\": [\"c1\", \"c2\", \"c3\", \"c4\"], \"distance\": 2}\n{\"cmd\": \"sketch.offset\", \"sketch\": \"F1\", \"curves\": [\"c1\"], \"distance\": 3, \"direction\": \"two_sides\", \"distance2\": 5}\n{\"cmd\": \"sketch.offset\", \"sketch\": \"F1\", \"curves\": [\"c1\", \"c2\"], \"distance\": 2, \"constrained\": false, \"construction\": true}\n{\"cmd\": \"sketch.edit_offset\", \"sketch\": \"F1\", \"offset\": \"k8\", \"distance\": 3}\n{\"cmd\": \"sketch.edit_offset\", \"sketch\": \"F1\", \"offset\": \"k8\", \"direction\": \"two_sides\", \"distance2\": 5}\n```\n\nCode: `core/sketch/src/offset.rs`, `SketchEdit::offset_cornered_as`,\n`offset_both_sides_as` and `offset_with` in `core/sketch/src/modify.rs`;\nthe command in `core/model-api/src/sketch.rs`.\n\n#### Sketch commands > Sketch offsets > Offset chains\n\n- **Ends joined by a Coincident.** A Coincident between two curve ends\n  merges them into one point ([Points that become\n  one](#points-that-become-one)), except where a point may not be merged:\n  a linked projection's end, a pattern's or a block instance's point, one\n  a derived offset computes, or two fixed points. There the constraint\n  stays and each curve keeps its point. The sketch's evaluation adds to\n  `offset_point_aliases` the joins of its active `coincident` constraints\n  between a point and a point that end different curves\n  (`offset_joins::with_coincident_joins` in `core/sketch`), merged with\n  the linked projections' joins: every point of a joined group names its\n  lowest id. The points and the projection keep their ids; the link keeps\n  following. `sketch.offset` (explicit curves in either order), Chain\n  Selection in the application (`chainOf`, which reads the same map), the\n  offset's solve after a change of the source and `sketch.edit_offset` all\n  use that map, so a line drawn to a projected arc's end and held there\n  by a Coincident offsets with the arc as one chain, and their copies\n  meet at the corner. One undo removes the offset. Double-click selection\n  uses shared points only.\n\n#### Sketch commands > Sketch offsets > Rounded corners of offsets\n\nCorners: Round (`sketch.offset` and `sketch.edit_offset` with `\"corners\":\n\"round\"`, the record's `round`): at each corner where two curves of the\nchain meet at an angle (two lines, a line and an arc, or two arcs) and\nthe chain turns away from the offset (it turns left there for an offset\nto its right, a positive distance; the ends of the two results lie apart\nby more than 1e-7 of the chain's size, as a derived offset's outer\ncorners are judged), the two results do not meet; an arc about the\nsource's corner point (its centre is that point, so it follows the\nsource) joins their ends, counter-clockwise, and is listed in the\nrecord's `corners` (`{\"join\": 0, \"arc\": \"c12\"}`, `join` the result before\nit). Its radius is the distance: a line's result lies at the distance\nfrom the corner, an arc's result ends at the distance from it along the\narc's radius, so that the corner arc touches both.\n\n#### Sketch commands > Sketch offsets > Edit Offset between One Side and a pair\n\n`sketch.edit_offset`'s `direction` changes an offset between one side and\na pair of both sides, each change one command and one undo step\n(`SketchEdit::edit_offset_sides`):\n\n- An offset to one side with `\"two_sides\"` and `distance2` (required:\n  `two_sides needs distance2, the other side's distance`), or with\n  `\"symmetric\"` (no `distance2`: `a symmetric offset has one distance for\n  both sides; leave out the second`): `distance` and `flip` edit it as for\n  an offset to one side, then its other side is made as `sketch.offset`\n  makes it (`SketchEdit::add_other_side`, which `offset_both_sides_as`\n  uses too): the same chain (the record's `curves`) on the other side of\n  the source, the same `corners`, by `distance2` (above zero) or,\n  Symmetric, by the offset's own parameter. The two records name each\n  other in `pair`. A second side that cannot be made fails the command\n  and nothing changes: `the second side cannot be offset: <why>` (an\n  error of the edited side's own edit is `the first side cannot be\n  offset: <why>`).\n\n#### Sketch commands > Sketch offsets > Offset's Maintain Source Construction Mode\n\n```json\n{\"cmd\": \"sketch.offset\", \"sketch\": \"F1\", \"curves\": [\"c2\"], \"distance\": 0.5,\n \"keep_construction\": true}\n```\n\n#### Sketch commands > Sketch offsets > An outward offset of the automatic face outline bounds a band\n\n`sketch.offset` of a whole closed loop of the face's outline that the\nsketch got when it was made (every curve of the chain a curve of a\nprojection the `sketch` query marks `automatic`, the chain closed) to its\noutside also makes that loop's curves bound profiles, as\n`sketch.set_profile_boundary` with them would ([Profile\nBoundary](sketch-projections.md#profile-boundary)): they are\nadded to the projection's `boundaries` in the same command (one undo\nstep). The band between the loop and its offset is then a profile of its\nown, with the loop as its hole, and an Extrude of it is a wall around the\nface, open in the middle; the face inside the loop is a profile too. The\nloop's curves stay the linked outline: the band's inner boundary follows\nthe face, and the choice is saved with the design. (Without the choice,\nthe automatic outline does not split an area the sketch's own curves\nclose, so an offset outward around it gives one profile.)\n\n- Not chosen: an offset inward, an offset of part of the loop, a chain\n  with a curve the user drew or projected, an offset made again by an\n  edit (`sketch.edit_offset`), and an offset whose curves are all\n  construction curves (`keep_construction`, `construction`). The other\n  side that `sketch.edit_offset` adds to an offset is chosen as\n  `sketch.offset` chooses it (`add_other_side`).\n\n### Projections > Projected outlines and their offsets\n\nProjected geometry is joined so that an outline stays one chain, for\n`sketch.offset` and Chain Selection:\n\n- `sketch.project` joins the new entities to the projected geometry\n  already in the sketch (`sketch/project.rs`, `join_existing`): a curve the\n  same as one there is not added again (the result's `warnings` name it),\n  and ends and loose points where an end or a loose point is are that\n  point.\n  - A linked projection joins only the entities of linked projections of\n    the same body and link, an unlinked one only projected entities in no\n    projection, so a static curve never ends on a point that follows a\n    source.\n  - Points of arcs are never shared between linked projections (a line\n    takes either place when two sources part, an arc would not fit its\n    centre then); an arc the same as one there is left out only when no\n    other new curve ends on it.\n  - A join that would make three non-construction curves end at one point\n    is not made: a face projected beside one it shares an edge with keeps\n    its own line on that edge, so that each outline stays a chain (Chain\n    Selection stops where three curves meet). The curves the same as one in\n    the sketch are weighed together: a face's outline projected again is\n    left out whole, each curve with a warning that it is in the sketch\n    already, since its neighbours that are left out too do not count as\n    curves that would make three end at one point. A twin whose neighbours\n    stay keeps its own line (a face beside a face projected before).\n  - A projection that adds nothing gets no record. Within one projection,\n    ends closer than half of 1e-7 of its size share a point (a model's\n    edges meet within its tolerance), as following allows.\n  - With `construction` ([Projected curves as construction\n    geometry](#projected-curves-as-construction-geometry)) a new curve is\n    left out as the same as one there only when both are of the same kind.\n\n- `sketch.offset` counts curves that are the same (within 1e-7 of the\n  sketch's size, a line or a spline either way round) once: of such a pair,\n  picked or not, it takes the one that shares its ends with more of the\n  other listed curves, the listed one when that is as good, and `warnings`\n  says so (\"c3 lies on c9 (the same curve twice): c9 is offset\"). Curves\n  that are no chain are refused with the reason: where they branch, or the\n  curve that does not join and how far its nearest end is from theirs (two\n  ends within 0.01 mm that are two points: a Coincident constraint joins\n  them; held by an inactive one: turn it on). An open chain whose free end\n  lies within 0.01 mm of another curve's end on a point of its own (of the\n  same construction kind) warns. The exact offset's refusal at a corner\n  names the two curves.\n\n- A sweep's or a pipe's sketch path (`path.rs`) takes a curve the same as\n  an earlier one once, chained or listed.\n\n- Chain Selection in the application (Offset) starts from the curve a\n  picked one lies on when the picked one joins nothing and that one does.\n\n## Trim, Extend, Break and Offset in a 3D sketch\n\n`sketch3d.trim`, `sketch3d.extend`, `sketch3d.break` and `sketch3d.offset`\nedit the lines, arcs, circles, ellipses, elliptical arcs and splines of a 3D\nsketch as `sketch.trim`, `sketch.extend`, `sketch.break` and `sketch.offset`\nedit a planar one's. Each is one undo step. A refusal says why in words and\nchanges nothing. Coordinates are the sketch's own, in millimetres.\n",
+    "truncated": false
+  }
+]

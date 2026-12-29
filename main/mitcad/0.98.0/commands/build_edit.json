@@ -1,0 +1,682 @@
+[
+  {
+    "brief": false,
+    "command": "build_edit",
+    "next_offset": 65487,
+    "note": "cut at 64 kB: call again with the same arguments and offset 65487 for the rest",
+    "path": "BUILD: profile assemblies > Commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Edits a placed part. Result: changed (offset, from, rotate, flip, slot, fasteners, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along, part, frame, corners; a frame along sketch lines edited with set: frame with its members, and warnings for the joints its corners could not make as asked; warnings and clashes when a connector's fasteners touch after flip, slot, fasteners or a fastener's new size). model_reference {\"section\": \"BUILD: profile assemblies\"} (its Commands and Placement). Its reference: model_reference {\"command\": \"build_edit\"}.",
+      "examples": [
+        {
+          "at": {
+            "from": "a",
+            "offset": 100
+          },
+          "cmd": "build_edit",
+          "component": "C2"
+        },
+        {
+          "cmd": "build_edit",
+          "component": "C2",
+          "ends": {
+            "a": null
+          },
+          "length": 600
+        },
+        {
+          "cmd": "build_edit",
+          "component": "C2",
+          "config": "60x40x3",
+          "part": {
+            "source": "S2"
+          },
+          "set": true
+        }
+      ],
+      "properties": {
+        "along": {
+          "description": "A member along an edge: its edge, face and offsets; along a sketch line also its align",
+          "type": "object"
+        },
+        "at": {
+          "additionalProperties": false,
+          "description": "Its place again: offset, from (a, b, middle, gap), point (a member by two points: its start), across (in parallel: middle, slot)",
+          "properties": {
+            "across": {
+              "enum": [
+                "middle",
+                "slot"
+              ],
+              "type": "string"
+            },
+            "from": {
+              "enum": [
+                "a",
+                "b",
+                "middle",
+                "gap"
+              ],
+              "type": "string"
+            },
+            "offset": {
+              "description": "The offset: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "point": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "cmd": {
+          "const": "build_edit"
+        },
+        "component": {
+          "description": "The part's component (uid or name)",
+          "type": "string"
+        },
+        "config": {
+          "description": "Its configuration row",
+          "type": "string"
+        },
+        "corners": {
+          "description": "With set (or the frame's own component): every joint of the frame along sketch lines treated anew as a placing with these corners treats it, alone or with part or config (mitcad#5893)",
+          "enum": [
+            "mitre",
+            "butt",
+            "none"
+          ],
+          "type": "string"
+        },
+        "cuts": {
+          "description": "refit: its joinery cut anew from where the members are",
+          "enum": [
+            "refit"
+          ],
+          "type": "string"
+        },
+        "edge_banding": {
+          "additionalProperties": false,
+          "description": "A panel's edge banding: its banded edges (width_1, width_2 along its width; height_1, height_2 along its height) and the band's thickness in mm (default 1, at most 10); null or no edges: none (mitcad#2604)",
+          "properties": {
+            "edges": {
+              "items": {
+                "enum": [
+                  "width_1",
+                  "width_2",
+                  "height_1",
+                  "height_2"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "thickness": {
+              "exclusiveMinimum": 0,
+              "maximum": 10,
+              "type": "number"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "ends": {
+          "description": "Its end cuts: {\"a\": {\"angle\", \"tilt\"}, \"b\": ...}; null squares an end, left out keeps it",
+          "type": "object"
+        },
+        "fasteners": {
+          "description": "A connector's, on its own: false takes its nuts and screws off, true puts them into it anew where it stands (read from its library, which MCP refuses)",
+          "type": "boolean"
+        },
+        "flip": {
+          "description": "Which end meets; a slot connector: its legs swapped between the two profiles from where the default puts them (its side wall on the other edge)",
+          "type": "boolean"
+        },
+        "frame": {
+          "description": "The timber frame it is in, laid out again with these fields",
+          "type": "object"
+        },
+        "grade": {
+          "description": "Its own grade; null clears it",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "grain": {
+          "description": "A panel's grain: along its width or height; null: along its longer side (mitcad#2604)",
+          "enum": [
+            "width",
+            "height",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "joint": {
+          "additionalProperties": false,
+          "description": "On its own: the condition of the joint an end of a profile along a sketch line is in, kept with the joint (the build_end_meets query reports it); the reference's Joint conditions",
+          "properties": {
+            "condition": {
+              "description": "An L: \"mitre\", \"butt\" or \"square\"; a T: \"near_side\", \"far_side\" or \"square\"",
+              "enum": [
+                "mitre",
+                "butt",
+                "square",
+                "near_side",
+                "far_side"
+              ],
+              "type": "string"
+            },
+            "end": {
+              "enum": [
+                "a",
+                "b"
+              ],
+              "type": "string"
+            },
+            "through": {
+              "description": "A butt: the profile that runs through (this one or the other); left out, the one that does now, else the one placed first",
+              "type": "string"
+            }
+          },
+          "required": [
+            "end",
+            "condition"
+          ],
+          "type": "object"
+        },
+        "length": {
+          "description": "Its length: a value detaches, a bind binds: a value, or {\"bind\": {\"occurrence\", \"geometry\"}, \"mode\": \"face\"/\"centre\"/\"through\", \"add\"}, or to a picked face {\"mode\": \"to_face\", \"face\": {\"occurrence\", \"geometry\"}, \"offset\"}, or in parallel the target's {\"match\": \"target\"}",
+          "type": [
+            "number",
+            "string",
+            "object"
+          ]
+        },
+        "lie": {
+          "description": "A member by two points: its lie again",
+          "type": "object"
+        },
+        "limits": {
+          "additionalProperties": false,
+          "description": "A part that slides on another (a carriage on its rail): its travel limits again, both sent (each null for its default)",
+          "properties": {
+            "max": {
+              "description": "Max: the farthest, from end A; null or left out: flush with end B, following the rail's length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "min": {
+              "description": "Min: where its frame may slide to nearest the rail's end A, from end A; null or left out: flush with end A: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "machining": {
+          "description": "The part's own end machining, replacing the whole list ([] takes it away): [{\"end\": \"a\"/\"b\", \"hole\": {\"diameter\", \"depth\", \"thread\"}}]",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "parameters": {
+          "description": "Other source parameters by name: values or expressions",
+          "type": "object"
+        },
+        "part": {
+          "additionalProperties": false,
+          "description": "Another part for a member along a sketch line or an edge, its row config (mitcad#5579): {\"source\": \"S<n>\", \"config\"} reuses a source of the design (a library part is {\"library\", \"url\", \"rev\", \"component\", \"config\"}, which MCP refuses)",
+          "properties": {
+            "component": {
+              "description": "A library's component",
+              "type": "string"
+            },
+            "config": {
+              "description": "Its configuration row (a size); left out: the source's default",
+              "type": "string"
+            },
+            "library": {
+              "description": "A library",
+              "type": "string"
+            },
+            "parameters": {
+              "description": "Values of its options by name (expressions of the design's parameters); the command's own parameters win",
+              "type": "object"
+            },
+            "rev": {
+              "description": "The library's version",
+              "type": "string"
+            },
+            "source": {
+              "description": "A source of the design",
+              "pattern": "^S[0-9]+$",
+              "type": "string"
+            },
+            "url": {
+              "description": "The library's address",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "rotate": {
+          "description": "Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "set": {
+          "description": "Every member of the frame along sketch lines the part is in, edited together: their part, config and parameters (mitcad#5579); the frame's own component as component does the same",
+          "type": "boolean"
+        },
+        "shared_mitre": {
+          "description": "On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint's condition \"mitre\"",
+          "enum": [
+            "a",
+            "b"
+          ],
+          "type": "string"
+        },
+        "slot": {
+          "description": "A slot connector on a side with two or more slots: the slot it goes on, counted from 1 by the slot frames' numbers",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "spacing": {
+          "description": "The spacing set it is in: its fields changed",
+          "type": "object"
+        },
+        "tilt": {
+          "description": "A part on a side: its tilt again; 0 squares it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "to": {
+          "description": "A member by two points: its end again",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "component"
+      ],
+      "title": "build_edit",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "MCP refuses the forms that read a library: with frame (a timber frame laid out again), with spacing.fastener, with fasteners true, or with a part read from a library (give part.source).",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Commands",
+    "sections": [],
+    "text": "BUILD: profile assemblies > Commands\n\n| Command | Fields | Result |\n|---|---|---|\n| `build_edit` | `component`, and any of `at.offset`, `at.from` (on a side or a rail: `a`, `b` or `middle`, on a side `gap`; an offset alone is from the part's reference, a `from` alone keeps the part where it is and recomputes its offset; on a plane or a face `at.offset` is off it along its normal as `build_place` takes it, a bound length's ray moving with it, and a `from` is refused), `at.across` (in parallel, [Profiles in parallel](#profiles-in-parallel)), `rotate` (quarter turns on a side or an end, any angle on a plane or a face), `flip` (true or false: which end meets; a slot connector: its legs swapped, [A connector's side and slot: Flip and Slot](#a-connectors-side-and-slot-flip-and-slot)), `slot` (a slot connector's slot, on its own with `flip`), `fasteners` (a connector's, on its own: [A connector's fasteners taken off and put in again](#a-connectors-fasteners-taken-off-and-put-in-again)), `length` (a value detaches, a `bind` binds, `{\"match\": \"target\"}` in parallel), `ends` (`{\"a\": {\"angle\", \"tilt\"}, \"b\": ...}`; null squares an end; the length stays the long point), `tilt` (a part on a side: its tilt again, its ends recut; 0 squares it), `config`, `parameters` (an option of a closed table chooses its row as `config` does: the part's own values that go with the row it leaves are the new row's), `machining` (`[{\"end\": \"a\"/\"b\", \"hole\": {\"diameter\", \"depth\", \"thread\"}}]`: the part's own end machining, not a connector's; it replaces the whole list, an empty list takes it away), `shared_mitre` (`a` or `b`, on its own: the shared miter with the end this end meets, *Ends that meet* below), `limits` (a part that slides on another: its travel limits again, as `build_place` takes them, each left out or null for its default; an offset outside the limits is refused), `joint` (`{\"end\", \"condition\", \"through\"}`, on its own: the condition of the joint an end of a profile along a sketch line is in, [Joint conditions](#joint-conditions)), `to`, `at.point` and `lie` (a member by two points, placed anew from them, [Members by two points](#members-by-two-points)), `along` and `lie` (a member along an edge or a sketch line, [Members along an edge](#members-along-an-edge), [Along sketch lines](#along-sketch-lines)), `spacing` (a whole set laid out anew, [Spacing sets](#spacing-sets)), `frame` (a whole timber frame laid out anew, [BUILD: timber frames](#build-timber-frames)), `set`, `part` and `corners` (every member of a frame along sketch lines at once, `corners` every joint of it treated anew; another part for a member along a sketch line or an edge, [A frame along sketch lines](#a-frame-along-sketch-lines)), `cuts` (`\"refit\"`: its joinery cut anew, [Joinery](#joinery)), `grade` (text; null clears), `grain` (a panel's: `width`, `height` or null, [Panels in the cut list and wood grain](#panels-in-the-cut-list-and-wood-grain)), `edge_banding` (a panel's, [A panel's grain in the view and edge banding](#a-panels-grain-in-the-view-and-edge-banding)) | `changed` (`offset`, `from`, `rotate`, `flip`, `slot`, `fasteners`, `detached`, `length`, `bound`, `tilt`, `ends`, `config`, `parameters`, `machining`, `limits`, `grain`, `along`, `lie`, `across`, `spacing`, `frame`; a shared miter: `ends`, `length`, `moved`; a joint's condition: `joint`, `along`, `ends`); a set's edit adds `set` and `count`, a frame's answers as `build_frame`, a frame along sketch lines' adds `frame` and, when its `corners` could not make a joint as asked, `warnings` ([A frame along sketch lines](#a-frame-along-sketch-lines)); undo step `Edit <name>`, a shared miter's `Shared miter of <name> and <name>`, a joint's `Joint of <name> and <name>: <condition>`; a part's automatic name follows its new designation in the same step ([A part's automatic name](#a-parts-automatic-name)) |\n\n## Options of inserted components\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_component_parameters` | `component` (an inserted component with options), or `occurrence` (uid, name or path; `component` may then be left out); `parameters` ({option: expression or number, or `true`/`false` for 1/0; null removes the component's own value, so that the row's holds, and is no error when there is none}); `config` (another row to start from; not for a BUILD part, whose row is `build_edit`'s); `modeled_threads` (a library component's threads modeled or not, [Modeled Threads](linked-designs.md#modeled-threads-of-a-library-component); left out: as they are) | `component`, `name`, `part`, `moves`, `refused` and the component's options as `library_parts` gives them; with `occurrence` also `occurrence`, `reused`, `removed`. Undo step `Change Options of Shelf board` |\n| `set_occurrence_parameters` | `occurrence`, `parameters` (only the source's `per_occurrence` user parameters; null: the row's value) | as `set_component_parameters` with `occurrence`: the occurrence moves to the variant of those values |\n\n**The `configure` query of a component.** With `component` (an inserted\ncomponent, a BUILD part or a design linked with its components and\noptions) and optional `parameters` (values to try, by option, as\n`set_component_parameters` takes them) and `config` (a row to try instead\nof its own; an unknown row is refused with the rows), the `configure`\nquery answers as for the design ([Commands and\nqueries](#commands-and-queries): `options`, `row`, `rows_by_options`,\n`designation_values`, `moves`, `refused`, `problems`, `warnings`) for that\ncomponent's source with its values, and `designation`, `parameters` (its\nvalues as written) and `error` (as `library_parts` gives them); its bound\noptions are `driven` and have `bound` true and `parameter` (the\nexpression). The tried constants may move; nothing changes. For the edit\npanel it also gives the rows a derived part may take: `rows` (the\nsource's configuration rows' names, in the table's order; empty for a\nsource without rows), `config` (the part's own row, null when it takes\nthe source's default), `default_row` (that default, null without rows),\n`closed` (whether the source's table is closed, so that the panel offers\nan open table's options beside its rows, a part cut to length's L beside\nits stock rows, and a closed table's by its rows only) and `open` (a\nclosed table's open options, which the panel offers beside the rows).\nWith `rows_by_options` true Edit Options offers no row chooser beside the\noptions. A BUILD part changes its row with `build_edit`'s `config`,\nanother component with `set_component_parameters`' `config`.\n\nTests: `core/model-tests/links/src/component_options_tests.rs` (library\nparts bound and constant, the cascade's moves, a bound value that breaks\na rule, two components of one source, the parts list's designation, the\n`configure` query, a linked design with options),\n`core/model-tests/links/src/insert_row_options_6281_tests.rs` (a closed\ntable's row by its name and by its option: the same box, volume and\ndesignation, inserted and changed; the refusals; a bound option),\n`core/model-tests/build-frames/src/options_tests.rs` (a BUILD part's cut\nlength through `parameters`) and\n`core/model-tests/build-frames/src/row_options_6281_tests.rs` (the same\nfor `build_place`, `build_edit` and a member by two points).\n\n## Convert to Features\n\n**What is lost.** The component no longer follows its library: its BUILD\nrecord, its library record and its link (of a part linked with options)\ngo, so library updates and configuration rows no longer change it, and the\nBUILD tools that need a member (spacing, fitting fasteners by section,\nTimber Frame membership, `build_edit`) no longer treat it as one; it is\nlisted with the other parts. What its lists showed is kept as properties\nof the component in the `Library` set (source `library`): `Designation`,\n`Supplier`, `Part number`, `Material`, `Grade` (a member's), `Section`\n(`45 x 95 mm`) and `Length`; the parts list reads a stored `Designation`\nand `Supplier` for a component that is no library part. The cut list\nkeeps its row as it was listed (the component's `listed`, saved with it:\nits row for itself, the section's area and its source's stock), counted\nwith the part's quantity, and cuts its stock as before the conversion. A\ncopy of the component made with `paste_new` keeps the row and the stock too,\nalso when a body was moved into it and it is copied as its bodies. The\ncomponent keeps the source's purchased items as the part's values gave\nthem ([Purchased items of a design](#purchased-items-of-a-design)). A\nsource no derived part uses any more goes with the last one.\n\n### Mount Component > Mounting\n\n`build_mount` (the query `build_mount_preview` takes the same fields and\nchanges nothing):\n\n- The joint: a slider between the component's face frame and the side's\n  frame, flipped (face to face), its slide bound to `from` as Build's\n  side placements are (`build_edit` edits it; the assembly tools too),\n  `angle` the turn, `x_offset`/`y_offset` the offset across; on rivet\n  nuts `offset` the head's height.\n\n### Mount Component > Editing and keeping a mount up to date\n\n- `build_edit` of a mounted component (`at.offset`, `at.from`, `rotate`,\n  `flip`) mounts it again: its joint, points and holes edited in place\n  (the same uids), its hardware made anew. `build_mount_edit` does so for\n  all of its fields, the fields left out kept; null for `side`, `across`,\n  `rotate`, `face`, `holes` and `hardware` clears what the record keeps\n  (`side` is found from `at`'s pick again, no screws). The application's\n  Mount Component panel sends `hardware: null` when Screws is turned off\n  and `side: null` with a new side pick, and opens on any feature a mount\n  made, loading it from `mount`. A mount done again (`build_mount_edit`,\n  Replace's step) first moves its joint, points and holes after the\n  component's own features when some of those come later (its setup given\n  afterwards), in the same undo step.\n\n### BUILD: profile assemblies > Sources\n\n`update_library_parts` takes `{\"source\": \"S1\", \"rev\": \"...\"}` in its\n`changes`. The source takes the other version's design and `build`, and\nevery derived part made from it recomputes, in one undo step (`Update\nProfile 30x30 B8 to v1.1.0`). A change names a source or a component, not\nboth; one command changes sources or components, not both; a source's\nrows are its parts' own (`build_edit`'s `config`). The `library_parts`\nquery lists each source as an entry of its own ([Library\nparts](linked-designs.md#library-parts)).\n\nThe parts list (`parts_list`) has `supplier`, `part_number` and\n`supplier_url` in every row: a BUILD part's from its source (the row's\nown `part_number` first) and its designation with its values. Its\n`supplier_parts` are the articles of the row its values match, whether the\nrow was chosen by `config` or by an option in `parameters`, also after\n`build_edit`; none when they match no row (a length that is no row's). An\ninserted library part's are as the library gave them when it was inserted\n(a component's `library` record keeps them). A configuration row may\nhave its own `part_number` and `supplier_url`.\n\n### BUILD: profile assemblies > bound_length\n\n- **Detaching** (`build_edit` with a length value) replaces the reference\n  with a dimension parameter of the same name, keeps its last value, and\n  deletes the feature; the value given is then the length.\n\n### BUILD: profile assemblies > Placement\n\nThe component records what BUILD made, in the design file too:\n\n- `adds` lists the components and features a connector added (`\"C5\"`,\n  `\"F12\"`): its fasteners, and the holes it machined into the profiles; a\n  panel's clamps; a part's own end machining (`build_edit`'s\n  `machining`).\n\n- **A profile on another profile's side** gets a `slider` joint along the\n  slot (`slide_axis` `x`, the slot's direction). The joint is between the\n  new profile's `end_a` frame (`end_b` with `flip`) and the slot frame,\n  flipped:\n  - its `position.tx` is the distance of the new part's frame (its\n    centre line, for a profile standing on the slot) from the target's\n    end A along the slot, bound to the placement's reference `from`\n    (kept in the component's record, *Side placements*\n    below), so that the part keeps its place from it when the target's\n    length changes:\n    - from end A the offset is to the new part's **near face**:\n      `tx` is the offset plus the part's reach behind its\n      frame (half the section for a profile: offset 0 is flush with end\n      A), a number (or the typed expression, shifted);\n    - from end B the offset is to its far face (far from end A: its face\n      nearer end B): `tx` is `L - offset - reach`, an expression of the\n      target's length\n      parameter (`d12 - 65` for offset 50 of a 30 profile);\n    - from the middle the offset is of the new part's middle from the\n      target's, positive towards end B: `tx` is `L / 2 + offset - middle`\n      (`d12 / 2 + 15` for offset 30 of a 30 profile, `middle` the part's\n      middle from its frame);\n  - without an offset the click places it, and its reference and offset\n    are stored as if typed (see *Side placements* below);\n  - its `angle` is the rotation about the axis: 0, 90, 180 or 270°;\n  - a drag does not move it: its slide changes only through Placement\n    (`build_edit`), so a frame stays put ([Drags and travel\n    limits](#drags-and-travel-limits)).\n  - A part that is not a profile (a rail, a plate) mounts with its first\n    frame of kind `slot`, `face` or `hole` the same way.\n\n- **The first part,** on a plane, a point or a face, gets a `rigid` joint\n  to that geometry, flipped, with a `frame_override` origin at `point`\n  (anywhere on the plane, far from its origin too; without `point` at the\n  geometry's own origin: the app's Enter on a chosen plane before the\n  click that says where);\n  without `at.geometry` it has no joint and is grounded at `at.point`\n  (the origin when left out; the app's Enter without a pick), along the\n  host's +Z. `at.direction` (the app's X, Y and Z buttons)\n  turns it: grounded, its axis runs along it; on a plane or face the\n  joint's `frame_override` turns the frame's z to it (its first axis that\n  is not along it keeps the roll), so the part lies on an XY pick along\n  X or Y from the click. The picked geometry may be the host's own (its\n  origin planes, construction planes and faces) or any occurrence's\n  under it, resolved through the occurrence path as joints resolve it.\n  The override's origin and axes (the point, `at.direction`, the face's\n  edge alignment and a lying part's lift) are kept in the plane's or the\n  face's own frame (`frame_override.relative`), so that the\n  part moves and turns with an origin plane, a construction plane or a\n  planar face when it moves or turns at a recompute (an offset plane's\n  distance edited, a body's height changed); on a planar face they are\n  measured from the point of its plane nearest to the component's origin,\n  so a face that grows in its plane leaves the part where it is, and only\n  the face's movement along its normal (and a turn of its normal) moves\n  it. On other geometry (a cylindrical face, an edge, a point) the\n  override stays in the host's coordinates. On a plane or a planar face, an\n  override in the host's coordinates (`frame_override.origin`, as a\n  design may hold it) is read as it is\n  and kept until the part's next placement edit\n  (`build_edit`'s `at.offset`, `rotate` or `flip`), which writes the\n  relative form at the same place; `build_preview`, `build_edit` and\n  `build_parts`' `offset` read both.\n\n### BUILD: profile assemblies > Commands\n\n- `build_edit`'s `at.offset` and `at.from` are measured the same way: an\n  offset alone is from the part's reference; a `from` alone keeps the part\n  where it is and recomputes the offset from the new reference (its\n  `changed` has `offset` and `from`).\n\nA part on the side can be centred in a free stretch and stay centred there:\n\n- `build_edit`'s `at.from` `gap` keeps the part in place, centred in the\n  free stretch it stands in between the other profiles on its side (its\n  offset the distance from that stretch's middle); a profile whose place\n  follows the part's (one centred against it, one it carries) is left out,\n  so no cycle is made. An offset alone on a part from `gap` is from the\n  middle of the stretch it stands in. A wall's `from` (*timber frames*) is\n  never `gap` (refused).\n\n- A design saved before the profiles that only touch a side counted opens\n  with its parts where they were: `build_parts`' `offset` is then how far\n  such a part is from the middle of its free stretch as it is now (-25.4\n  for one centred from end A instead of from a 50.8 member across it), and\n  `build_edit` with `at.offset` 0 centres it.\n\n- `tilt` and `build_edit`'s `at.offset`, `at.from` and `tilt` work on it\n  as on a slot.\n\n**Tilt.** A profile on a side can lean along its host: a\nbrace. `tilt` (an angle, `build_place`, `build_preview`, `build_edit`;\n0 or left out: square) leans it in the plane of the host's axis and the\nside's normal, positive towards the host's end B, negative towards end A,\nnever across the slot. It is from -80° up to 80°; more is refused (`the\ntilt is 85 degrees; it is from -80 up to 80`). Only a part on a side\ntilts (a profile standing on the slot with an end); on an end its\ndirection turns it, and a tilted part takes no `mitre`.\n\n- The cuts are ordinary end cuts (`ends`): the cut list shows them and\n  `build_edit`'s `ends` changes them. `build_edit`'s `tilt` sets the tilt\n  again and cuts both ends anew (0: square, square ends); a turn, a flip\n  or a new length of a tilted part keeps its tilt and recuts its ends.\n\n- The cut's `tilt` comes from the two axes at the moment of placing and\n  is stored in each part's `ends`: the target's end leans towards the new\n  part's axis, the new part's end towards the target's. On a side the new\n  part's end leans along the slot. Later rotations do not change it;\n  `build_edit` does.\n\n- Every cut (`new`, `existing`, `shared`, the Ends command's and\n  `build_edit`'s `ends`) keeps the part's length as its long point\n  (*Ends* of the derived part): a mitred part never reaches past its\n  length, and `build_cut_list`'s `length` is the length the body has on\n  its long side.\n\n**Ends that meet**. Two profiles placed apart (one on the\nother's side near its end, a square corner on an end face, two parts\nplaced on planes) meet in a corner when an end of each touches,\noverlaps or comes within 5 mm (`near`) of the other's section, their\naxes at an angle and less than 0.5 mm apart across the corner's plane\n(`build_end_meets`). `build_edit`'s `shared_mitre` (`a` or `b`) makes\nthere the shared miter a corner placement makes: both ends cut on the\nbisector, each by half the angle between the axes and leaning towards the\nother part, and each end moved to the outer corner, its length the long\npoint:\n\n- a part's free end moves by its length;\n\n- the end it is placed by moves by its joint's frame on the other side\n  (`frame_override.shift`, along that frame's axes) and its length, so\n  that its other end stays: a part on a side runs through to the other\n  part's outer side;\n\n- a grounded part's end A moves its occurrence and its length;\n\n- a member along an edge or a sketch line (*Members along an edge*,\n  *Along sketch lines*) moves its end by its edge frame's\n  `start` (end A) or `end` (end B) offset, so that it still follows the\n  edge or the line (`changed` lists `along`); two members along sketch\n  lines of one component get the condition `mitre` kept with their joint\n  instead (*Joint conditions*), their ends following the\n  lines.\n\n### BUILD: profile assemblies > Queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `build_preview` | `build_place`'s, `build_panel`'s or `build_connect`'s fields; a frame's with `frame` | what the command would do, without changing anything. A placing: `frame` (the new part's own axes at its end A, z running from A to B), `place` (`side`, `end`, `frame`, `geometry`, `grounded`, `points`, `edge`, `lines` or `parallel`, as `auto` decided), `length` (`value`: the length given, else what the part's ray gives in `mode`, else the source's default; `default`; `target`: what the ray meets first, `{occurrence, geometry}` with a frame of another BUILD part facing it, or the `bind` given, null when nothing; and `mode`), `ends` (`a`, `b`: `{angle, tilt}` or null; `target`: the target's end cut), `tilt` (radians), `snaps` (on a side: `{kind, offset, point}` for each place a click snaps to: `kind` `end_a`, `end_b`, `middle`, `gap`, `grid`, `inline` or `flush_face` (with `with`: `{component, occurrence, name}`, the profile it lines up with), `offset` the new part's near face from end A, `point` where its middle then stands on the slot, in the design), `side` (on a side: `{kind, from, offset, point, width, gap, with, across}`: the snap the click took (`end_a`, `end_b`, `middle`, `gap`, `grid`, `inline`, `flush_face`; `with` the profile of a line-up, else null), null between snaps, or `clamped` when the placement was kept within the target; the reference and the offset from it the click resolved to, or the typed ones, as `at.from` and `at.offset` take them; where the part stands; its width along the slot; `across`, how it stands across a side with several slots (`middle`, `slot`; null on a side with one slot); `foot`, where the part's frame meets the slot, a tilted part's foot long point, in the design; null elsewhere), `end` (on an end: `{zone, direction, turns, offset, mitre}`: `zone` `straight` or `edge` (what the click chose) or `given` (`at.direction`); `direction` the new part's axis in the host's coordinates; `turns` the four unit vectors square to the target in the host's coordinates, +x, +y, -x, -y of its end frame; `offset` a corner's offset, null when straight; `mitre` `{cut, angle}` the placement will use, the default resolved (`cut` `none`, `new`, `existing` or `shared`, `angle` in radians or null); null elsewhere), `closing` ([Frames of members](#frames-of-members)), `points` ([Members by two points](#members-by-two-points)), `spacing` ([Spacing sets](#spacing-sets)), `lines` ([Along sketch lines](#along-sketch-lines)), `parallel` ([Profiles in parallel](#profiles-in-parallel)), `host` (as `build_host` answers), `designation`, `warnings`. A panel: `frame`, `fits`, `reason`, `width`, `height`, `bound`. A connector: `frame`, `junction`, `fasteners` (`{frame, at}`), `fastener_parts`, `machining` (`{component, at, point, diameter, depth, thread}`), and a slot connector's `flip`, `flipped`, `flips`, `slot`, `slots`, `slot_frame`, `leans` and `frames` ([A connector's side and slot: Flip and Slot](#a-connectors-side-and-slot-flip-and-slot)); wood fasteners' `size` ([Wood fasteners](#wood-fasteners)); joinery's `cuts` ([Joinery](#joinery)). A frame: [BUILD: timber frames](#build-timber-frames), *Preview*. All: `body` (`\"see analysis_shape\"`) and `problems` (the refusal the command would give, then nothing else) |\n| `build_parts` | | `parts`: for each BUILD component, `component`, `name`, `role`, `source`, `part`, `joint`, `designation`, `supplier`, `part_number`, `config`, `length`, `ends`, `bound` (`{feature, parameter, to: {occurrence, geometry}, mode, add}`, `add` the value in mm, a length to a face's offset; or null), `flip`, `rotate`, `tilt` (radians, 0 square), `machining` (its own, as `build_edit` takes it), `added_by`, `adds`, `junction`, `from` (a part on a side or a rail: `a`, `b`, `middle` or `gap`, else null), `gap` (from `gap`: the two profiles it is centred between, `[a, b]`, null for an end; else null), `offset` (a part on a side or a rail: its offset from `from` in mm, as `build_edit`'s `at.offset` takes it; a part that slides with no `from` recorded, a bearing on a shaft: from end A; a part on a plane or a face: its offset along the normal; else null), `from_ends` (a part whose `from` is set: `{a, b}`, where the axis of the part it is on meets its end A and its end B, in the design, `b` null when that has no length; else null), `ground` (true for a part on a plane or a face), `slides` (true for a part that slides on another by its joint, a carriage on its rail), `limits` (such a part on a part cut to length: `{min, max, default_min, default_max}` in mm from the target's end A to the part's frame, `min` and `max` the joint's, null when its joint has none; else null); and by what the part is: `along` ([Members along an edge](#members-along-an-edge), [Along sketch lines](#along-sketch-lines)), `parallel` ([Profiles in parallel](#profiles-in-parallel)), `kind`, `grade`, `set`, `spacing`, `cuts` and `board` ([Lists](#lists)), `seating` ([Wood fasteners](#wood-fasteners)), `frame`, `member`, `framing` and `frame_component` ([BUILD: timber frames](#build-timber-frames)), `frame_name` and `frame_kind` ([A frame along sketch lines](#a-frame-along-sketch-lines)), `end_cap`, `end_caps`, `cut_back` and `slotted` ([End caps](#end-caps)), `grain` ([Panels in the cut list and wood grain](#panels-in-the-cut-list-and-wood-grain)), `edge_banding` ([A panel's grain in the view and edge banding](#a-panels-grain-in-the-view-and-edge-banding)), `section` (`{sketch, region}` for a profile whose section is a sketch's region, else null, [A sketch's region as a profile's section](#a-sketchs-region-as-a-profiles-section)) |\n| `build_junctions` | `components` (optional: only the junctions of these) | `junctions`: `id` (`<a's component>:<a's at>\\|<b's component>:<b's at>`, stable while the two parts and their meeting stay), `kind` (`L`, `T`, `cross`, `inline`), `a` and `b` (`component`, `occurrence`, `at` (`end_a`, `end_b`, the slot frame, or `side` on a closed side), `frame` (the part's own axes at its end A), `at_frame` (the `at` frame)), `angle` (between the axes), `systems` (`B8/30`), `space` (the free room in the inner corner: `{\"x\", \"y\", \"z\"}`: along a, along b to its farther end, across), `connectors` (components already there), `wood` (two timber members, [Lists](#lists)); *How junctions are found* below |\n| `build_end_meets` | `component` (optional: the ends it meets of this part only), `meets` (false: where the ends are only, none met; default true) | `ends`: each end of a profile cut to length: `component`, `occurrence`, `end` (`a`, `b`), `point` (where its axis ends), `out` (its axis out of the part), `leans` (`x`, `-x`, `y`, `-y`: where each tilt leans the cut's outward normal), `meets` (null, or the end it meets in a corner: `component`, `occurrence`, `end`, `angle` (each end's cut, half the corner), `lengthen` and `other_lengthen` (how far each end moves out for the outer corners to meet, negative in), `tilt` and `other_tilt` (the shared miter's, each leaning towards the other part), `away`, `across` (this end's other tilts: away from the other part, across the corner one way and the other), `problem` (why `shared_mitre` would be refused, in words, else null)), `why` (why it meets none, in words), `joint` (null, or the joint it is in: `kind` (`L` or `T`), `component` (the other profile), `end` (an L's other end, a T's null), `condition` (`mitre`, `butt`, `square`, `near_side`, `far_side`), `through` (a butt's profile that runs through, else null), `problem` (why the condition cannot be kept and changed, in words, else null), `warning` (stored member sections that are out of date, in words, else null); *Joint conditions*); `near` (the gap still taken, mm). *Ends that meet* |\n| `build_cut_list` | `kerf` (optional, default 3 mm), `allowance`, `prices` and `welds` ([The cut list](#the-cut-list)) | `rows`, one per group of identical results (source, row, length, ends, machining and own features the same): `source`, `designation`, `supplier`, `part_number`, `config`, `length` (the part's length, its long point: the body's length on the long side of its angled ends), `ends` (`a`, `b`: `{angle, tilt}` or null), `machining` (`{at, diameter, depth, thread, connector}`: holes from connectors, and the part's own, `connector` null), `features` (how many own features the part has: holes, cuts), `quantity`, `mass` (each, kg; a section of a typed size: the value of its build block's `area_parameter`, the source's parameter of its area in the part's combination, times the density and the length), `components`, and for a section of a typed size, or a part of a source with text options ([Text options of a placed part](#text-options-of-a-placed-part)), `size` (its options' values but the length, `B 76.2, T 4.8`: its rows and stock apart from its source's other sizes). `stock`: per source and row (and typed size, whose `designation` is the source's name with its `size` in parentheses), cut from its longest stock length, `{\"source\", \"designation\", \"stock_length\", \"pieces\": [lengths in cutting order], \"bars\" (where each stock piece's cuts end in `pieces`), \"needed\", \"offcut\", \"too_long\"}`, longest pieces first into the first stock piece they fit (a kerf after each). `kerf`. `sheets` and `sheet_totals` (the panels), `plates` (end caps' plates), and with timber, profiled boards, `allowance`, `prices` or `welds` the fields of [The cut list](#the-cut-list). `other`: the parts list's rows of everything not in `rows`, `sheets` or `plates` |\n| `build_host` | | the BUILD host (*Where parts go*): `component` (its uid), `name`, `path` (its first occurrence path from the root, uids joined by `/`, `\"\"` for the root) and `active` (the active component); the app gives paths from it and points in its coordinates |\n\n### BUILD: profile assemblies > Classes\n\n- `build_edit` is class `model`; with `frame` (a timber frame laid out\n  again drives its fasteners from a library), with a `spacing.fastener` or\n  with `fasteners` true it is class `remote`.\n\n### BUILD: profile assemblies > Length to a face\n\n- `build_edit` takes the same `length` (an offset left out is 0); the\n  `build_parts` query names the mode `to_face` with the offset as `add`,\n  and `build_preview`'s `length.target` is the face given.\n\n### BUILD: profile assemblies > Along sketch lines\n\n- **Corners** (`corners`: `mitre`, the default, `butt` or `none`; `true`\n  and `false` read as `mitre` and `none`), in the same undo\n  step, each joint's condition kept with it (*Joint conditions*, below):\n  where two ends meet alone at a point, not in line (an L), `mitre` gives\n  both the shared miter (*Ends that meet*: cut on the bisector, to the\n  outer corner) and `butt` runs the member of the line picked first on to\n  the outer corner and stops the other at its side (lines `chain` adds\n  come after the picked ones, in the chain's order); where an end lies on\n  another member's line between its ends (a T), it stops at that\n  member's near side. Where three or more ends meet at one point, the\n  member of the line picked first runs on to the outer corner (unless\n  another end there continues its line) and the others stop at its side\n  (one in line with it stays square); two of them that would still\n  overlap are left square, named in `warnings`. `none` leaves every end\n  square. Each joint changes afterwards with `build_edit`'s `joint`; an\n  end to a face is Length's `to_face` (*Length to a face*). A corner that\n  cannot be treated is left as it is, said in `warnings`.\n\n- `build_parts` gives a member along a sketch line `along.line`:\n  `{\"align\", \"rotate\", \"flip\"}`. `build_edit` takes `along.align`,\n  `rotate` and `flip` for it (with `along`'s offsets and `config`), the\n  joint's turn and shift worked out again; `lie` is refused for it. The\n  joints it is in keep its section anew in the same undo step.\n\n### BUILD: profile assemblies > Joint conditions\n\nHow profiles along sketch lines meet (code\n`core/model-build/src/conditions.rs`), kept with each joint and changed\nafterwards in one undo step for both members:\n\n```json\n{\"cmd\": \"build_edit\", \"component\": \"C3\", \"joint\": {\"end\": \"b\", \"condition\": \"butt\", \"through\": \"C4\"}}\n```\n\n- **Kept**: each end's condition is its edge frame's `start_meets` or\n  `end_meets` (*edge_frame*, below): the other member's sketch line and\n  both sections across their lines. The edge frame works the end out\n  from the lines at every recompute, so an end follows when the member\n  it meets moves with its line, and each member keeps following its own\n  line (its edge frame's offset, not a detached length). A member edited\n  with `build_edit` (any edit but `joint` and `shared_mitre`: `along`,\n  `rotate`, `flip`, and a size swap by `config` or `parameters` among\n  them) gets its sections kept anew in the joints it is in, the others'\n  included, in the edit's undo step: a T's stem at the\n  near side of a member swapped to a wider size stops at its new near\n  side, and one undo takes both back. Editing the derived part with\n  `edit_feature` also refreshes the stored sections in the same undo\n  step, and so does an edit of the sketch a member's section is a region\n  of (*A sketch's region as a profile's section*). If an edit elsewhere\n  leaves a stored section out of date, `build_end_meets` describes it in\n  `joint.warning`.\n\n- **A miter follows its corner**: the edge\n  frame measures `start_angle` or `end_angle` from both lines at every\n  recompute. The derived part uses that angle and leans the cut towards\n  the other member, including when it moves to the opposite side. Both\n  ends cut on the new bisector and meet at the outer corner. Undo brings\n  the old cuts back. An end cut set by hand in `build_edit`'s `ends`\n  keeps its angle and tilt, and so does a miter whose cut is a stored\n  angle rather than the edge frame's (as a design may hold it) until its\n  condition is set again.\n\n### BUILD: profile assemblies > Profiles in parallel\n\n**Editing.** `build_edit` of such a part takes `at.offset`, `at.from` (a\nnew From alone keeps it where it is), `at.across` (`middle`, `slot`),\n`rotate` (quarter turns), `length` (a value, or `{\"match\": \"target\"}`),\n`config` and `parameters`: the part is placed anew on the same side with\nwhat changed (its joint and its derived part edited), in one undo step\n(`Edit <name>`; `changed` lists `offset`, `from`, `across`, `rotate`,\n`length`, `config`, `parameters`). `flip`, `tilt`, `to`, `lie`,\n`at.point` and a bound length are refused; `ends`, `machining`, `cuts`,\n`grade` and `limits` go in a `build_edit` of their own (as for any part).\n`at.across` and `{\"match\": \"target\"}` on a part that is not placed in\nparallel are refused.\n\nCode: `core/model-build/src/parallel.rs` (`plan_parallel`,\n`contact_override`, `parallel_of`, `ParallelCrateOps::edit_parallel`),\n`place.rs` (`PlaceKind::Parallel`, `LengthInput::Match`), the record's\n`parallel` in `core/model/src/build/mod.rs`, `core/model-api/src/build.rs`\n(the preview's `parallel`, `build_parts`' `parallel`). Tests:\n`core/model-tests/build-frames/src/parallel_tests.rs` (a 20 x 40 on a\n400 mm 20 x 20 crossmember: matched and typed lengths, the three\nreferences, above, below and beside, Rotate, a side with two slots\ncentred and on a slot, the target moved, turned and longer, a reopened\nfile, `build_edit`, refusals, side and end placements beside them). The\napplication: app/COMMANDS.md, BUILD, *Parallel*.\n\n### BUILD: profile assemblies > Drags and travel limits\n\n**Drags leave placed parts at their Offset.** The joint BUILD places a\npart with (on a side, an end, a plane or a face; a connector's and its\nfasteners') keeps its driven values under a drag: its Offset, From and\nRotate change only through Placement (`build_edit`).\n\n**Travel limits for a carriage.** A part placed by its `linear.mate` (a\ncarriage on its rail, a slider in a slot) whose joint slides along a part\ncut to length gets `limits` on its slide (`limits.tx`). A part whose slide\nis along its target frame's z (a bearing on a shaft: a slider along z, or\na cylindrical joint) gets them the same way on that slide (`limits.tz`,\nfrom the shaft's end A along the shaft):\n\n- `build_place`'s and `build_edit`'s `limits` (`{\"min\", \"max\"}`, lengths\n  from end A to the part's frame, each left out or null for its default)\n  set them; `limits` for a part that does not slide on another is refused\n  (`… does not slide along another part: it has no travel limits`), Min\n  greater than Max too;\n\n- a placement offset outside them is refused in words (`the offset puts\n  Carriage beyond its travel on Rail: it goes between Min and Max of its\n  travel limits`); a click past them puts the part at the nearer one; a\n  `build_edit` of the limits that leaves the part outside them is refused;\n\n- a turn (`build_edit`'s `rotate`) takes the new reach's default for each\n  limit that was its default.\n\n### BUILD: profile assemblies > Carriages that move together\n\n- **Stored offset.** The follower's offset (its joint's `position`,\n  BUILD's Placement Offset) is rewritten from where it is after each\n  command (in that command's undo step), so `build_parts` and Placement\n  show where it is: a Rigid joint at offset 0 that moves it onto the\n  other carriage gives it that carriage's offset. A bearing on a shaft\n  (its slide along the shaft frame's z) has no `from` recorded; its\n  offset is from end A, in `build_parts` as in `build_edit`; it has\n  travel limits along the shaft as a carriage has along its rail\n  ([Drags and travel limits](#drags-and-travel-limits)).\n\n- **Moves.** An edit that changes the offset of one carriage of such a\n  set (`build_edit`'s `at`, a drag, `drive_joint`, a parameter) moves the\n  others with it: their offsets become where the joints put them with\n  that carriage at its new offset, solved from where the occurrences\n  are. An offset that would take another carriage beyond its travel\n  limits is refused: `the offset puts Carriage 15:2 beyond its travel:\n  it moves with Carriage 15:1`. A drag of either carriage moves both and\n  stops both where the first of them reaches a limit. An edit that\n  changes the offsets of two carriages of one set is taken as it is.\n\n### BUILD: profile assemblies > A part's automatic name\n\nA placed BUILD part is named after its designation (`Profile 30x30 B8\nL=1000`, the library's pattern with the part's values; a second part of\nthe same designation `… L=1000 (1)`, as a free component name). The name\nfollows the designation while it is automatic:\n\n- **When:** every command whose step changes what a part's designation is\n  made of: a typed length (`build_edit`'s `length`, Derived Component's\n  Length, Press Pull's Edit Instead on its free end), a bound length that\n  follows its face (the face's part edited), an along-edge member's edge or\n  offsets (or the face it lies on moving), a length formula's parameters\n  (`set_parameter`), a row or the options (`build_edit`'s `config`,\n  `parameters`). The part takes the new designation, made unique among the\n  components (when two parts trade designations in one step, each takes\n  the plain name the other leaves).\n\n**Press Pull on a part's end.** The `face_run` query (*Press Pull\ncontinued*) gives a cut-to-length BUILD part's free end a `feature_end`:\n`{\"uid\": <its derived_part>, \"name\": <the component's name>, \"type\":\n\"derived_part\", \"input\": \"length\"}`. The free end is the one its length\nmoves: not the end it is placed from (its joint's own frame, `end_b` for a\nflipped part, else `end_a`), and neither end while its length is bound (to\na face, or along an edge). Press Pull then offers **Edit <part> Instead**,\nwhich opens Derived Component at its Length; OK sends `build_edit` with\n`length`, so the cut length, the cut list and the name follow.\n\n### BUILD: profile assemblies > A connector's side and slot: Flip and Slot\n\n`build_edit` of a placed slot connector takes `flip` (bool) and `slot` (a\nnumber, 1 up) on their own (other fields refuse: \"a connector's Flip and\nSlot are edited on their own: send the other fields in another\nbuild_edit\"): the connector is planned again at its junction with them, a\nfield left out keeping the record's, its joint moved to the new slot and\nmate, its holes placed again where it has them, and the fasteners it\nbrought placed anew in its holes over slots where it then stands (as\n`build_connect` places them). One undo step; the answer's `changed` names `flip` and `slot`.\n`slot` on a part that is no connector refuses (\"… is no connector: Slot is\na connector's\"), on a connector not placed at a junction too.\n\nThe record keeps them (`connector_flip`, written only when true;\n`connector_slot`, the number chosen, written only when one was), so a save\nand reopen and `build_upgrade` leave the connector where it is.\n`build_parts` gives a connector's `flip` from its record (another part's:\nits `end_b` first), so `build_edit` with the opposite turns it and turns it\nback.\n\n`build_preview` of a connector (the `build_connect` fields with\n`\"query\": \"build_preview\"`) answers, beside a connector's other fields:\n\n```json\n{\"cmd\": \"build_connect\", \"junction\": \"J3\", \"part\": {\"library\": \"…\", \"component\": \"bracket20x40-i5\"}, \"slot\": 2, \"flip\": true}\n{\"cmd\": \"build_edit\", \"component\": \"C12\", \"flip\": false}\n```\n\nCode: `core/model-build/src/connect.rs` (`SlotChoice`, `plan_connects`,\n`plan_connect_by`, `edit_connector`, `make_connector`),\n`core/model-build/src/place.rs` (`EditInput::slot`),\n`core/model/src/build/mod.rs` (`BuildRecord::connector_flip`,\n`connector_slot`), `core/model-api/src/build.rs` (the preview's fields).\nTest: `core/model-tests/build-frames/src/connector_side_slot_tests.rs`\n(a bracket with a side wall at an L of coincident ends and at a butt in\nboth orders; Flip, Flip again and undo, and `build_parts`' `flip` with\neach; Slot 1, Slot 2 and Each on a side of two slots; eleven slots by\nnumber; an edited connector through a save, a reopen and `build_upgrade`;\na nut that stays on its connector's frame when it flips; a bracket's nuts\nand screws in its holes over the slots, placed anew when Flip and Slot\nmove it, and back with an undo).\n\n### BUILD: profile assemblies > End caps\n\n**Refusals, in words.** A part that is no profile cut to length; an end\nthat is mitered (an end cap goes on a square end: square it with Ends\nfirst; `build_edit`'s `ends` and `shared_mitre` refuse to miter an end\nthat has a cap); an end another BUILD part is placed on (a library cap,\na profile on its end); an inset that leaves nothing of the section, or\nthat splits a closed section's outline into parts; a chamfer less than\nthe corners' round, or one that leaves nothing of a straight or curved\nside; a chamfer of a section without corners (round, oval, elliptical);\nan inward cap as long as the member.\n\n### BUILD: timber construction > Face sides\n\nA `face` frame of a member (`role: \"profile\"`) is a side as a slot frame\nis: `build_place` (and `build_preview`, `build_edit`, `build_junctions`,\nbound lengths) treat it as one, with these differences:\n\n- `at.geometry` may be a face frame (`{\"mount\": \"F7:mount(face_yp)\"}`) or\n  a side face of the member with `at.point`: the face frame of that side\n  (the one on the face's plane when the kernel tells it, else the nearest\n  to `at.point`). A side with a slot frame takes the slot; a\n  face frame is taken only where a side has no slot frame.\n\n- The new part sits anywhere along the side: no grid snaps (a member has\n  no system); the end and middle snaps, `at.offset` and `at.from` (`a`,\n  `b`, `middle`), keeping within the length, `rotate`, `flip`, `tilt`,\n  `mitre` (`new`), bound lengths (`face`, `centre`, `through`), corners\n  and shared mitres on an end work as for profiles.\n\n- Across the side the new part stands centred on the side's centre line.\n\n- No systems are checked between members (a part without `systems` fits\n  any); a slot connector or nut is refused on a member (`a member has no\n  slots`).\n\n- A bound length's ray meets a member's face frames as it meets a\n  profile's slot frames.\n\n### BUILD: timber construction > Members by two points\n\n`build_place` takes `to` and `lie`:\n\n- `build_edit` of a member by two points takes `to` (`{\"point\"}`), `at`\n  (`{\"point\"}`) and `lie` again: it is placed anew from them (the same\n  component, derived part and junctions).\n\n- **Between members**: without `length` (and without\n  `spacing`), an end whose point is inside another member cut to length\n  (a timber member or a profile; its box), while the other point is not\n  on that member, is cut back to where the member's axis meets that\n  member's face: a square butt there, so that a member clicked between two\n  studs (on their centre lines, as the app's snaps give them) fits between\n  them, not into them. A free member (no `at.geometry`: its axis through\n  the points) is cut so too where its point is on a member's face and its\n  axis runs through that member (a click on its far side); on the near\n  face it ends there already. A member lying on a plane has its axis off\n  the points: only a point inside a member counts (members lapped on a\n  plane stay so). The far end so cut that meets a member end to end closes\n  the corner (*Frames of members*: a square butt, `closing`). Ends that\n  would meet leave nothing between them: refused (`nothing is left between\n  them`). The member keeps the points given (`build_edit` places it anew\n  from them, cut again). `build_preview` answers `points`: `{\"start\":\n  {\"on\", \"name\", \"cut\"}, \"end\": {...}, \"lies\": \"plane\" | \"free\"}`, the\n  member each point is on or in (its component and name, or null), whether\n  that end was cut back, and whether the member lies on `at.geometry` or\n  is free; its `length.value` is the length after the cuts.\n\n### BUILD: timber construction > Members along an edge\n\n`build_place` takes `along`: a member laid along a straight edge, lying\non a face beside it (a batten along a plate's edge, flush with it):\n\n- **Editing** (`build_edit`): `along` (`{\"occurrence\", \"edge\", \"face\",\n  \"inset\", \"start\", \"end\", \"lift\"}`, each left out kept) changes the edge\n  frame; `lie` turns the member; `config` changes its row. With any of\n  them the joint's turn and the shift that keeps the member flush and on\n  the face are worked out again for the lie and the row's section, and\n  `parameters` and `ends` may come along; one undo step (`Edit <name>`),\n  `changed` lists `along`, `lie`, `config`, `parameters`, `ends`. The\n  edge, the face and the offsets are checked as when placing. `length`,\n  `rotate`, `flip`, `at`, `tilt`, `machining`, `cuts`, `to` and `grade`\n  are refused with them (edit them apart); `along` on a member not placed\n  along an edge is refused.\n\n### BUILD: timber construction > Spacing sets\n\n`spacing` is `{\"mode\", \"distance\", \"count\", \"from\", \"to\", \"along\",\n\"length\", \"fit\"}`:\n\n- The span is from the first member's near face to the last one's far\n  face. With `w` the member's width along the set (its box along it):\n  - `centre`: the members at 0, d, 2d, ... and the last at `span - w`;\n    the count is `ceil((span - w) / d) + 1` (the last space is at most\n    `d`);\n  - `gap`: the step is `w + gap`; with `fit` `cut` (the default) the count\n    is `ceil(span / (w + gap))` and the last board is ripped to\n    what is left (a `rip` cut, *Joinery*, when less than `w`); with `fit`\n    `spread` the count is `floor((span + gap) / (w + gap))` and the gaps\n    are widened so that the last board ends at the span. Profiled boards\n    that join are laid edge to edge instead (*Profiled boards* below).\n  - `count` (optional) fixes the count instead: `centre` spreads the\n    members evenly over the span, `gap` spreads the gaps; `0` (in\n    `build_edit`) goes back to the count from the span.\n\n- **Editing the set**: `build_edit` with `spacing` (any of its fields; `{}`\n  lays the set out again from where the members are, after the host or\n  the span changed) and optionally `config` acts on the whole set, through\n  any of its members: the members are laid out anew in one undo step. The\n  first `min(old, new)` members keep their components (their joints,\n  bound lengths and lengths are made anew; connectors and junctions on\n  them stay), new ones are added after them, extra ones removed as by\n  `build_remove`. `changed` has `spacing` (and `config`); the answer adds\n  `set` and `count`.\n\n### BUILD: timber construction > Joinery\n\nThe cuts are kept in the members' derived parts, in `cuts` (beside\n`ends`):\n\n- **Bound to the members.** The coordinate along the member is an\n  expression: of the other member's slide when it slides on this one\n  (`d20 + 24`), else of this member's length when the cut is nearer end B\n  (`d12 - 148`), else a number. So a cut follows a joist moved along its\n  beam and a member's end when its length changes. `build_edit` with\n  `\"cuts\": \"refit\"` cuts the member's joinery anew from where the members\n  are at that moment.\n\n### BUILD: timber construction > Lists\n\nTimber adds to the other answers (the cut list's timber rows: [The cut list](#the-cut-list)):\n\n- `build_place`, `build_edit` take `grade` (text; null clears): the\n  part's own grade, else its row's `material.grade`.\n\n### BUILD: timber construction > Resting, lying as the host, typed corners\n\nFour more rules (code `build/place.rs`, `build/spacing.rs`; tests\n`build/close_tests.rs`, `build/timber_tests.rs`):\n\n- **A member lying on a plane rests on it.** A part placed on the ground\n  (`place` `grounded`: on the host's XY plane; `geometry`: on a picked\n  plane or planar face) with `at.direction` along the plane is lifted\n  along the plane's normal until its box's lowest point is on the plane:\n  it lies on the normal's side (+Z on XY, +Y on XZ, +X on YZ, a face's\n  outward side), not centred on the plane, timber and slot profiles\n  alike, as `lie`, `rotate` and `flip` turn it. On a picked plane or face\n  the lift is in the joint's override's origin (its `relative` one, or\n  `frame_override.origin` where a design holds that), and a bound\n  length's ray starts from the lifted axis; `build_edit`'s `rotate` and\n  `flip` lift it anew, so it keeps resting. A part standing along the\n  normal (or without `at.direction`) stands on its end. An\n  `at.offset` lifts it further, as the override's `shift`\n  apart from the rest.\n\n## BUILD: timber frames\n\n- **A wall** (`kind: wall`): `start` and `end`, its centre line at its\n  base (made level with the start); `height` (default 2400 mm, the\n  underside of the bottom plate to the top of the top plate); `spacing`\n  (the studs' centre distance, default 600); `plates` `{bottom, top}`\n  (1 or 2 each, default 1); `plate` and `header` (parts, default `part`);\n  `openings` `[{offset, width, height, sill}]` (`offset` from the start\n  along the wall to the rough opening's near side, `sill` its underside's\n  height above the base; 0 or left out: a door); `joins` `{start, end,\n  start_on}`: the wall frames (any member of each) its ends butt against,\n  `start_on: end` when instead that wall's end face butts\n  against this wall's side at its start (left out: `side`); `corner`:\n  how they meet those walls, `butt`, `lapped` or `straight` (a start on\n  an end face continues in line, its ends otherwise butting); left out:\n  `lapped`. It is kept in the definition and changed with `build_edit`.\n  - The plates lie flat, the studs stand with the larger section size\n    across the wall: the wall's depth is the stud's larger size. The end\n    studs stand flush with its ends; the others at `k × spacing` from its\n    start (centres), one that would touch the end stud left out.\n  - **Spliced plates**: a bottom or top plate longer than the\n    plate's timber's longest (its `length.max`, else its longest stock\n    length) is made of pieces butted end to end, from end A each as long as\n    the longest stock length allows (at most its longest), the last one the\n    remainder; each piece at least the timber's least length (and two stud\n    thicknesses). Each joint lies over the centre of a stud that bears on\n    the plate (one reaching the top plates for a top plate, one standing\n    on the bottom plates for a bottom plate: studs, king studs, junction\n    studs, trimmer and cripple studs), the farthest that keeps the piece\n    within the stock length; where no stud is in reach a **backing stud**\n    goes in (full height, `stud.splice.<n>`, as far along as the piece may\n    run, beside the openings' framing and the other studs). The joints of\n    a second plate (`plates.top: 2` or `plates.bottom: 2`) are at least a\n    stud spacing from the first's (else a warning, `Wall 1: the joints of\n    its top plates are less than a stud spacing apart`). A bottom plate is\n    cut at its doors first, each run spliced alone. A plate's first piece\n    keeps its place (`plate.top.0`, so a top plate leads the frame),\n    the others `plate.top.0.1`, `plate.top.0.2`, ...; a bottom plate's\n    pieces are `plate.bottom.0.0`, `plate.bottom.0.1`, ... as at its doors.\n    The pieces are ordinary members: the cut list lists each, cut from the\n    stock. A frame's `fastener` goes at the junction of each piece with\n    the stud under the joint (each piece's end over half the stud); the\n    pieces' own butt joint is an `inline` junction, which takes no wood\n    fastener (`an inline joint takes a plate`), so it gets none. The wall is\n    refused only when a piece cannot be made at all (no stud and no room\n    for a backing stud within reach: `Wall 1: its top plate from 0 to\n    7819 mm is longer than its timber's longest, 6000 mm, and no stud can\n    take a joint between ...`) or another member is longer than its\n    timber (a stud taller than the stock: `Wall 1: the stud stud.start:\n    the length 6904 mm is longer than the part's longest, 6000 mm`).\n    A plate no longer than the timber's longest stays one piece.\n    Tests: `core/model-tests/build-timber/src/wall_splice_tests.rs`.\n  - An opening: king studs (full height) and trimmer studs (the bottom\n    plate to the header) on each side; a header on edge between the king\n    studs on the trimmers, of as many plies as the wall's depth takes\n    (`floor(depth / thickness)`, two 48 mm plies in a 98 wall); a window's\n    sill flat between the trimmers; cripple studs at the stud places in\n    the opening, above the header and below the sill. A door cuts the\n    bottom plates. The studs at the opening's place give way. Refused:\n    an opening that does not fit between the end studs, openings whose\n    studs overlap, a header above the top plate, a sill below the bottom\n    plate.\n  - **Load-bearing or not** (`load_bearing`; kept in the\n    definition and changed with `build_edit`): `true` or left out\n    frames the openings as above; `false` (a\n    partition, the app's default for a new wall) leaves the trimmer studs\n    out: the king studs stand at the opening's sides (`opening.<n>.king.a`\n    from `offset - thickness`, `.king.b` from `offset + width`), and one\n    header lies flat between them, its wide face down as a plate\n    (`opening.<n>.header`, role `flat header`, the `header` part, from\n    `offset` to `offset + width`); the cripple studs above start at its\n    top, the sill and the cripple studs below are as above. The opening's\n    framing is a stud narrower on each side, so an opening fits nearer the\n    end studs. The preview's `roles` and the cut list follow it.\n  - **Butting** (`corner: butt`): a wall's end in `joins`\n    stops at the face of the wall it names (on the side the wall is on),\n    its end stud and plates square against it, neither lapped nor notched.\n    That wall is neither run on, lapped nor notched; it gets a backing\n    stud on each side of the joining wall (its keys as at a T,\n    `junction.<wall>.<end>.a` and `.b`), one that would take its end\n    stud's place left out, so the sheathing of both walls has a stud\n    behind its edges at the junction. With `joins.start_on: end` that\n    wall's end face butts against this wall's side: that wall is not\n    changed at all, this one runs from its own start and gets the backing\n    studs on each side of that wall's centre line where they fit\n    (`junction.<that wall>.0.a`, `.b`). Either way the walls stay joined:\n    editing one lays the other out again.\n  - **Corners and T-junctions** (`corner: lapped`, left out): a wall's end\n    in `joins` stops at the face of the wall it names (on the side the\n    wall is on); that wall gets a stud for each wall that joins it: where\n    the joining wall's centre line\n    meets it within that wall's depth of its end, a corner (it runs on to\n    the joining wall's outer face, the stud just inside the corner), else\n    a T (a stud on each side of the joining wall). A wall that joins\n    another one lays that one out again with it. At a corner the plates\n    lap: where each wall has one plate (at the top, and at\n    the bottom), both run to the corner's outer faces and are half-lapped\n    over the other wall's depth (a `half_lap` cut each, no `junction`,\n    `with` the other wall's lead), the joining wall's half outside (the\n    upper half of a top plate, the lower half of a bottom plate); with two,\n    the joining wall's outer plate (the upper top plate, the lower bottom\n    plate) runs over the corner to the other wall's outer face and the other\n    wall's stops at the joining wall's inner face, the inner plates as at a\n    butt. At a T the plates butt.\n  - **A wall started on another wall's side**: with `square:\n    true` and `joins.start`, `start` is a point on that wall's side (a\n    click; within its depth of its ends) and the wall starts square to it,\n    at its base, towards the side the point is on (the end's side when the\n    point is on its centre line, else its left). With `corner: butt`:\n    - **from the side** (`side`): its centre line starts at the point's\n      place along the wall (snapped, or From and Offset, below), but at\n      least half its own depth from the wall's end faces (it never hangs\n      past an end: its outer face at most flush with the end face); it\n      butts against that wall's side, which gets the backing studs;\n    - **from an end** (`end`): a point on one of the wall's end faces\n      (within 0.5 mm of the face and inside its depth, or beyond the end;\n      the faces where its plates end) starts it beyond that end, its\n      side against the end face: its centre line half its own depth past\n      the face, its start flush with the wall's side away from the side it\n      runs to (the end's side first here, then the point's). It stays\n      joined to the wall (`joins.start_on: end`): that wall is not changed,\n      the new wall gets the backing studs where it meets it.\n\n**A frame is a component of its own**. `build_frame` makes\na component named after the frame (`Wall 1`, `Floor 1`, `Roof 1`; `Wall 1\n(1)` when a component has that name) in the BUILD host, placed at the\nhost's origin, and makes the frame's members, their fasteners and the\nfasteners' joints inside it: the host gets one component per frame, not\nits members, and a frame's Joints are only its own. Joints between frames\n(a fastener connected by hand at a junction of two frames' members) stay\nin the host, the common parent. Everything that works on a frame takes\nits component as well as any member: `build_edit` with `frame` (laid out\nagain inside the same component, renamed with the frame), `build_preview`\nwith `frame` and `component`, `build_remove` with `set` (the members,\ntheir fasteners and the component when nothing else is left in it; the\nanswer's `components` lists the parts, not the component),\n`joins` and a roof's `walls`. The definition's points (`start`, `end`,\n`outline`, `direction`) are in the component's coordinates, the host's\nuntil the component is moved: a frame moved as one (its occurrence\nmoved) is laid out again where it is, and the frames around it read it\nthere; a frame edit's points are in the component's coordinates too.\n`build_parts` gives each member `frame_component`; the lead's record keeps\nit with the definition (`framing.component`). **A frame without its\nown component** (a lead whose `framing` has no `component`) keeps its\nmembers flat in their host: laid out again (MODIFY Timber Frame, or as a\nframe another one depends on) they stay in the host, their fasteners\nthere too; nothing is re-parented, so paths other parts' joints and\nbound lengths name stay valid. `build_frame` always makes a frame's\ncomponent. **The cut list** goes by frame: a frame's members are grouped\nonly with members of the same frame, each row names its frame (`frame`,\nnull for parts in no frame), the rows of parts in no frame first, then\neach frame's by name; the stock is worked out over all of them. Tests:\n`core/model-tests/build-frames/src/frame_component_tests.rs`.\n\n**Editing a frame.** `build_edit` with `frame` (any of the fields above;\n`{}` lays it out again as it is) and optionally `config` (the members'\nrow) through any member: the frame laid out again with these fields over\nits definition, in one undo step `Edit Wall 1`. A wall's `length` moves\nits end along it. The members whose place stays keep their components\n(placed anew, their length, row and cuts; connectors on them stay), new\nplaces are made, the others removed as by `build_remove`; the frame's\nfasteners are taken away and driven anew. The frames that depend on it\nare laid out again too: the walls it joins and those that join it\n(before and after the edit), and the roofs on any of these walls; one\nthat cannot be laid out stays as it was, with a warning. The\nanswer as `build_frame`'s, with `changed` (`frame`, `config`).\nMembers of a frame are otherwise ordinary parts: a member edited alone\n(its length, ends) keeps its change until the frame is laid out again.\n\n## BUILD: choosing and swapping fasteners\n\n**A frame's fastener.** `build_frame` (and a frame's `build_edit`) takes\n`fastener` (a wood screw or nail, *Wood fasteners*) and `fastener_count`\n(how many at each junction, default 2). With a row in `fastener.config`\nevery junction gets that size (a nail `3.1x90`); without one each\njunction's are sized from its members, as `build_connect` sizes them. The\ndefinition keeps both: a frame laid out again drives the same fastener,\nsize and count. The warnings are `build_connect`'s (the first ten). The\nfasteners of all the junctions are placed together and the design is\ncomputed once for them; a frame, or a spacing set, that is cancelled while\nthey are computed is not placed at all.\n\n**A spacing set's fasteners.** `build_place` with `spacing` takes\n`spacing.fastener` and `spacing.fastener_count` (as a frame's; none: no\nfasteners, the default). Each member is then fastened to its hosts: at\nevery junction of a member with a part outside the set that has no\nconnector (a joist on the beams it stands on and reaches, a deck board on\neach joist it crosses), `fastener_count` of them as `build_connect` drives\nthem, in the same undo step as the set. The answer adds `fasteners`, the\njunctions fastened, and its `warnings` the fasteners'. The set keeps them\nin its definition: `build_edit` with `spacing` (which may change\n`fastener` and `fastener_count`) takes the set's fasteners away and\ndrives them anew with the members, in its one undo step, and answers\n`fasteners` too; `build_remove` with `\"set\": true` removes them with the\nset. A set's fasteners are the wood fasteners at junctions of exactly one\nof its members with another part; one connected there by hand is taken\naway with them when the set is laid out again.\n\n## Panels in the cut list and wood grain\n\n| Field of a `sheets` row | Value |\n| --- | --- |\n| `source`, `designation`, `supplier`, `part_number`, `config` | as a cut row's |\n| `width`, `height`, `thickness` | mm: the panel's box along its design's x, y and z, so its size as cut, the parts in its joints included (a panel grown into a dado or with a tongue, [Panel joints](#panel-joints)) |\n| `grain` | `width` or `height`: which way the grain runs; the part's own (`build_edit`'s `grain`), else along its longer side (its width on a tie) |\n| `grain_set` | whether the grain is the part's own |\n| `material` | `{species, product}` of its source's material |\n| `machining` | its joinery as the cut rows' machining: `{kind, size, with, depth}` of the dados, rabbets and grooves cut into it and a tongue's shoulders (`tongue`) |\n| `quantity`, `components` | as a cut row's |\n| `area` | m², width × height over the quantity |\n| `volume` | m³, width × height × thickness over the quantity |\n| `board_feet` | the volume in board feet (144 cubic inches each, 423.776 per m³) |\n| `mass` | each, kg: the material's density × its volume; null without a density |\n\n**Grain.** `build_edit` takes `grain` for a panel: `\"width\"` (along its\ndesign's x) or `\"height\"` (y), kept in its component's BUILD record;\n`null` (or an empty text) takes it back to along its longer side. Another\ndirection is refused (\"the grain runs along the panel's width or\nheight\"), and so is a part that is no panel (\"only a panel has a grain\nto set\"). `build_parts` gives each part `grain`: `{along, set}` for a\npanel, null for other parts. A timber member's grain runs along its\nlength.\n\n### Panels in the cut list and wood grain > A panel's grain in the view and edge banding\n\n**A panel's grain in the view.** The `bodies` query gives a body of a\nBUILD panel whose grain is set (`build_edit`'s `grain`) `grain`: the way\nthe grain runs as a unit vector in the body's coordinates, its design's\nx `[1, 0, 0]` for `width`, y `[0, 1, 0]` for `height`\n(`Document::body_grain`, `core/model/src/build/part_info.rs`). Other\nbodies, and a panel whose grain runs along its longer side, have none,\nunless the body has a grain direction of its own, which comes first\n([A body's grain direction](#a-bodys-grain-direction)).\n",
+    "truncated": true
+  },
+  {
+    "brief": false,
+    "command": "build_edit",
+    "path": "BUILD: profile assemblies > Commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Edits a placed part. Result: changed (offset, from, rotate, flip, slot, fasteners, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along, part, frame, corners; a frame along sketch lines edited with set: frame with its members, and warnings for the joints its corners could not make as asked; warnings and clashes when a connector's fasteners touch after flip, slot, fasteners or a fastener's new size). model_reference {\"section\": \"BUILD: profile assemblies\"} (its Commands and Placement). Its reference: model_reference {\"command\": \"build_edit\"}.",
+      "examples": [
+        {
+          "at": {
+            "from": "a",
+            "offset": 100
+          },
+          "cmd": "build_edit",
+          "component": "C2"
+        },
+        {
+          "cmd": "build_edit",
+          "component": "C2",
+          "ends": {
+            "a": null
+          },
+          "length": 600
+        },
+        {
+          "cmd": "build_edit",
+          "component": "C2",
+          "config": "60x40x3",
+          "part": {
+            "source": "S2"
+          },
+          "set": true
+        }
+      ],
+      "properties": {
+        "along": {
+          "description": "A member along an edge: its edge, face and offsets; along a sketch line also its align",
+          "type": "object"
+        },
+        "at": {
+          "additionalProperties": false,
+          "description": "Its place again: offset, from (a, b, middle, gap), point (a member by two points: its start), across (in parallel: middle, slot)",
+          "properties": {
+            "across": {
+              "enum": [
+                "middle",
+                "slot"
+              ],
+              "type": "string"
+            },
+            "from": {
+              "enum": [
+                "a",
+                "b",
+                "middle",
+                "gap"
+              ],
+              "type": "string"
+            },
+            "offset": {
+              "description": "The offset: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "point": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "cmd": {
+          "const": "build_edit"
+        },
+        "component": {
+          "description": "The part's component (uid or name)",
+          "type": "string"
+        },
+        "config": {
+          "description": "Its configuration row",
+          "type": "string"
+        },
+        "corners": {
+          "description": "With set (or the frame's own component): every joint of the frame along sketch lines treated anew as a placing with these corners treats it, alone or with part or config (mitcad#5893)",
+          "enum": [
+            "mitre",
+            "butt",
+            "none"
+          ],
+          "type": "string"
+        },
+        "cuts": {
+          "description": "refit: its joinery cut anew from where the members are",
+          "enum": [
+            "refit"
+          ],
+          "type": "string"
+        },
+        "edge_banding": {
+          "additionalProperties": false,
+          "description": "A panel's edge banding: its banded edges (width_1, width_2 along its width; height_1, height_2 along its height) and the band's thickness in mm (default 1, at most 10); null or no edges: none (mitcad#2604)",
+          "properties": {
+            "edges": {
+              "items": {
+                "enum": [
+                  "width_1",
+                  "width_2",
+                  "height_1",
+                  "height_2"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "thickness": {
+              "exclusiveMinimum": 0,
+              "maximum": 10,
+              "type": "number"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "ends": {
+          "description": "Its end cuts: {\"a\": {\"angle\", \"tilt\"}, \"b\": ...}; null squares an end, left out keeps it",
+          "type": "object"
+        },
+        "fasteners": {
+          "description": "A connector's, on its own: false takes its nuts and screws off, true puts them into it anew where it stands (read from its library, which MCP refuses)",
+          "type": "boolean"
+        },
+        "flip": {
+          "description": "Which end meets; a slot connector: its legs swapped between the two profiles from where the default puts them (its side wall on the other edge)",
+          "type": "boolean"
+        },
+        "frame": {
+          "description": "The timber frame it is in, laid out again with these fields",
+          "type": "object"
+        },
+        "grade": {
+          "description": "Its own grade; null clears it",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "grain": {
+          "description": "A panel's grain: along its width or height; null: along its longer side (mitcad#2604)",
+          "enum": [
+            "width",
+            "height",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "joint": {
+          "additionalProperties": false,
+          "description": "On its own: the condition of the joint an end of a profile along a sketch line is in, kept with the joint (the build_end_meets query reports it); the reference's Joint conditions",
+          "properties": {
+            "condition": {
+              "description": "An L: \"mitre\", \"butt\" or \"square\"; a T: \"near_side\", \"far_side\" or \"square\"",
+              "enum": [
+                "mitre",
+                "butt",
+                "square",
+                "near_side",
+                "far_side"
+              ],
+              "type": "string"
+            },
+            "end": {
+              "enum": [
+                "a",
+                "b"
+              ],
+              "type": "string"
+            },
+            "through": {
+              "description": "A butt: the profile that runs through (this one or the other); left out, the one that does now, else the one placed first",
+              "type": "string"
+            }
+          },
+          "required": [
+            "end",
+            "condition"
+          ],
+          "type": "object"
+        },
+        "length": {
+          "description": "Its length: a value detaches, a bind binds: a value, or {\"bind\": {\"occurrence\", \"geometry\"}, \"mode\": \"face\"/\"centre\"/\"through\", \"add\"}, or to a picked face {\"mode\": \"to_face\", \"face\": {\"occurrence\", \"geometry\"}, \"offset\"}, or in parallel the target's {\"match\": \"target\"}",
+          "type": [
+            "number",
+            "string",
+            "object"
+          ]
+        },
+        "lie": {
+          "description": "A member by two points: its lie again",
+          "type": "object"
+        },
+        "limits": {
+          "additionalProperties": false,
+          "description": "A part that slides on another (a carriage on its rail): its travel limits again, both sent (each null for its default)",
+          "properties": {
+            "max": {
+              "description": "Max: the farthest, from end A; null or left out: flush with end B, following the rail's length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "min": {
+              "description": "Min: where its frame may slide to nearest the rail's end A, from end A; null or left out: flush with end A: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "machining": {
+          "description": "The part's own end machining, replacing the whole list ([] takes it away): [{\"end\": \"a\"/\"b\", \"hole\": {\"diameter\", \"depth\", \"thread\"}}]",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "parameters": {
+          "description": "Other source parameters by name: values or expressions",
+          "type": "object"
+        },
+        "part": {
+          "additionalProperties": false,
+          "description": "Another part for a member along a sketch line or an edge, its row config (mitcad#5579): {\"source\": \"S<n>\", \"config\"} reuses a source of the design (a library part is {\"library\", \"url\", \"rev\", \"component\", \"config\"}, which MCP refuses)",
+          "properties": {
+            "component": {
+              "description": "A library's component",
+              "type": "string"
+            },
+            "config": {
+              "description": "Its configuration row (a size); left out: the source's default",
+              "type": "string"
+            },
+            "library": {
+              "description": "A library",
+              "type": "string"
+            },
+            "parameters": {
+              "description": "Values of its options by name (expressions of the design's parameters); the command's own parameters win",
+              "type": "object"
+            },
+            "rev": {
+              "description": "The library's version",
+              "type": "string"
+            },
+            "source": {
+              "description": "A source of the design",
+              "pattern": "^S[0-9]+$",
+              "type": "string"
+            },
+            "url": {
+              "description": "The library's address",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "rotate": {
+          "description": "Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "set": {
+          "description": "Every member of the frame along sketch lines the part is in, edited together: their part, config and parameters (mitcad#5579); the frame's own component as component does the same",
+          "type": "boolean"
+        },
+        "shared_mitre": {
+          "description": "On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint's condition \"mitre\"",
+          "enum": [
+            "a",
+            "b"
+          ],
+          "type": "string"
+        },
+        "slot": {
+          "description": "A slot connector on a side with two or more slots: the slot it goes on, counted from 1 by the slot frames' numbers",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "spacing": {
+          "description": "The spacing set it is in: its fields changed",
+          "type": "object"
+        },
+        "tilt": {
+          "description": "A part on a side: its tilt again; 0 squares it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "to": {
+          "description": "A member by two points: its end again",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "component"
+      ],
+      "title": "build_edit",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "MCP refuses the forms that read a library: with frame (a timber frame laid out again), with spacing.fastener, with fasteners true, or with a part read from a library (give part.source).",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Commands",
+    "sections": [],
+    "text": "Textures laid along the grain (`projection` `grain`, [Built-in wood and\npanel textures](app-and-agents.md#built-in-wood-and-panel-textures)) follow it by a\nseventh rule (`appearance::grain_axes_along`,\n`core/model-base/src/appearance/grain.rs`): on a face of such a body, u\nand v come from the six rules, then where the body's direction seen in\nthe plane of u and v keeps at least 0.5 of its length (`GRAIN_ALONG`:\nwithin 60° of the plane), u is that direction seen in the plane and v =\n(u × v) × u, so the face is not mirrored. The faces across it (a panel's\nend grain) keep u and v. A panel's big faces and the edges along the\ngrain then show it the way it is set, whatever their longest side. The\napplication follows the rule exactly (`app/render/GrainProjection.hpp`)\nin the shaded view, the rendered view, Render Image, `mitcad-cli render`\nand the web page's glTF; the USDZ export reads `body_grain` itself.\n\n**Edge banding.** `build_edit` takes `edge_banding` for a panel:\n\n```json\n{\"cmd\": \"build_edit\", \"component\": \"C5\",\n \"edge_banding\": {\"edges\": [\"width_2\", \"height_1\", \"height_2\"], \"thickness\": 2}}\n```\n\n| Field | Value |\n| --- | --- |\n| `edges` | the banded edges: `width_1` and `width_2` along the panel's width (its design's x) at its lower and upper y, `height_1` and `height_2` along its height (y) at its lower and upper x; kept each once in this order |\n| `thickness` | the band's thickness, mm, more than 0 and at most 10; 1 when left out |\n\n## A frame along sketch lines\n\n```json\n{\"cmd\": \"build_place\", \"part\": {\"source\": \"S1\"}, \"lines\": {\"curves\": [{\"sketch\": \"F1\"}]}}\n{\"cmd\": \"build_edit\", \"component\": \"C3\", \"set\": true, \"config\": \"50x50x4\"}\n{\"cmd\": \"build_edit\", \"component\": \"C1\", \"part\": {\"source\": \"S2\"}, \"config\": \"60x40x3\"}\n{\"cmd\": \"build_remove\", \"component\": \"C3\", \"set\": true}\n```\n\n- **One edit.** `build_edit` with `set: true` on any member, or on the\n  frame's own component (no `set` needed), gives every member `config`\n  (another row), `part` (another part: `{source}` or a library reference\n  as `build_place`'s, its row `config`) or `parameters`, in one undo step\n  `Edit <frame>`. Each member is edited as one member's `part` or\n  `config` edits it, below: it stays along its line with its alignment,\n  turn and direction, its bound length and its joint's conditions\n  (`start_meets`, `end_meets`, a shared miter's angles); once all of them\n  changed, the joints keep their sections anew (a miter's outer corners\n  meet at the new size, a T's stem stops at the new near side). A source\n  no part uses any more goes in the same step, so no component, parts\n  list row or source is left over. The answer: `changed` (`frame`, then\n  `part`, `config`, `parameters`, `corners` as given) and `frame` (`name`,\n  `lead`, `component`, `members`, `count`, `corners`). Refused in words,\n  nothing changed: another field (edited on one member), no `part`,\n  `config`, `parameters` or `corners`, a part that is no profile cut to\n  length, a row a member's source does not have; `set` on a part in no\n  such frame; a timber frame's `frame` on it.\n\n- **Another part for one member.** `build_edit` with `part` on a member\n  along a sketch line or an edge, alone, gives it that part: the derived\n  part's source, row (`config`, else the one `part` names, else the\n  source's default) and option values (the new part's defaults, then\n  `parameters`), its length the bound length's under the new part's own\n  name for it, its section's alignment and turn worked out anew; its\n  automatic name follows the new designation. A part that is no profile\n  cut to length is refused; another part is refused for a part not\n  placed along a line or an edge. Derived Component's Row still changes\n  one member's row.\n\n## A sketch's region as a profile's section\n\n```json\n{\"cmd\": \"build_place\", \"part\": {\"section\": {\"sketch\": \"F1\", \"region\": \"r{c3,c4,c5,c6,c7,c8}\"}},\n \"at\": {\"point\": [0, 0, 0]}, \"length\": \"1000 mm\"}\n{\"cmd\": \"build_place\", \"part\": {\"section\": {\"sketch\": \"F1\", \"region\": \"r{c3,c4,c5,c6,c7,c8}\"}},\n \"lines\": {\"curves\": [{\"sketch\": \"F9\", \"curve\": \"c3\"}, {\"sketch\": \"F9\", \"curve\": \"c4\"}]}}\n{\"cmd\": \"build_edit\", \"component\": \"C3\", \"part\": {\"section\": {\"sketch\": \"F1\", \"region\": \"r{c3,c4}\"}}}\n```\n\n- **Everything else as for a profile.** Preview (`build_preview`) and\n  `build_place` use the same section and placement; Along sketch lines\n  puts it on each line; `build_edit` changes its Length, Placement and\n  Ends, and `part` with `section` gives a member along a line or an edge,\n  or every member of a frame along sketch lines (`set`), that section\n  (a sketch drawn after the member moves to just before it in the\n  timeline, before the member's timeline group, with the later sketches\n  and construction geometry it lies on, in the same undo step; refused,\n  in words, when it needs anything else made after the member or follows\n  a later change of a body);\n  the cut list groups members by section, length and ends. A copy of a\n  member brought from another design (Insert Component as a copy) keeps\n  the shape its section had there, no longer following a sketch.\n\n### A sketch's region as a profile's section > A connector's fasteners keep clear of each other\n\nWhich commands check, and what:\n\n- a connector's fasteners placed anew: `build_edit` with its `flip`,\n  `slot` or `fasteners` true;\n\n- all fasteners of the connector when one of them gets another size:\n  `build_edit` of the fastener with `config` or `parameters`, and\n  `build_swap_fasteners`;\n\nEach moves them as below and answers `clashes` for those no move clears.\nA new size works the places of all the connector's fasteners out anew from\ntheir holes' centres, so they stand as if placed in that size (back in the\nmiddle when a smaller head needs no move), in the command's own undo step.\nWhen a later step of `build_edit` or `build_swap_fasteners` fails or is\ncancelled (these moves, or the joints of a member along a sketch line kept\nanew), the design, Undo and Redo are as before the command.\n\n### A sketch's region as a profile's section > A connector's fasteners taken off and put in again\n\n`build_edit` of a placed connector with `fasteners`, on its own (other\nfields refuse), one undo step `Edit <name>`; `changed` names `fasteners`:\n\n- `true`: the fasteners its library lists are put into it, planned as\n  `build_connect` plans them at its junction with the Flip and Slot of its\n  record; those it has now are replaced. The connector stays as it is and\n  where it is: its component, name, source, joint and holes (holes it needs\n  are cut when it has none). `warnings` and `clashes` as `build_connect`\n  gives them. When no fastener can be read, or the connector lists none, it\n  refuses and nothing changes; a post base, which stands at no junction,\n  refuses too.\n\n- `false`: its fasteners are removed; none: nothing changes, `changed` is\n  empty.\n\n```json\n{\"cmd\": \"build_edit\", \"component\": \"C12\", \"fasteners\": true}\n```\n\nCode: `core/model-build/src/connect.rs` (`refasten`, `plan_refit`,\n`make_fasteners`). Tests: `connector_clearance_tests.rs` (a slot\nconnector's, flipped, alone of its source) and `timber_tests.rs` (a\nhanger's screws).\n\n## Text options of a placed part\n\nA library part can have text options (Size `HEB 200`, Material\n`Steel S355J2`; [parameters.md](parameters.md)). `build_place` takes them\nin `part.parameters`, `build_edit` in `parameters`; everything that\ndepends on them follows, as in a component inserted with options\n([Options of inserted\ncomponents](parameters.md#options-of-inserted-components)).\n\n```json\n{\"cmd\": \"build_place\", \"part\": {\"library\": \"beams\", \"url\": \"https://example.org/beams.git\", \"rev\": \"v1.0.0\",\n  \"component\": \"heb\", \"parameters\": {\"Size\": \"'HEB 200'\", \"Material\": \"'Steel S355J2'\"}},\n \"at\": {\"point\": [0, 0, 0]}, \"length\": 500}\n{\"cmd\": \"build_edit\", \"component\": \"C2\", \"parameters\": {\"Material\": \"'Steel S235JR'\"}}\n```\n\n- **Materials and appearances.** When the library's design binds a\n  body's material or appearance, or a face's appearance, to its\n  parameters (`material_expr`, `appearance_expr`), each body of the part\n  has what its source's body has in the part's options. Else the part's\n  material is its bodies' in the library's design, or that of the `build`\n  block for the row the options choose. They follow every change of the\n  row and options, in its undo step: `build_edit`,\n  `set_component_parameters`, another version of the source, and an edit\n  of the design's parameter that an option is bound to. A material or an\n  appearance set on a body by hand, or bound in this design, stays.\n",
+    "truncated": false
+  }
+]

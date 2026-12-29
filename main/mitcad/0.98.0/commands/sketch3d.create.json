@@ -1,0 +1,53 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.create",
+    "path": "3D sketch commands > Drawing in a 3D sketch",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a 3D sketch at the timeline marker. Result: uid, name. Its reference: model_reference {\"command\": \"sketch3d.create\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.create"
+        },
+        {
+          "cmd": "sketch3d.create",
+          "name": "Route",
+          "support": "xz"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch3d.create"
+        },
+        "name": {
+          "description": "Its name; default the next 3DSketch<n>",
+          "type": "string"
+        },
+        "support": {
+          "description": "What its frame follows: xy (the default), xz, yz, a construction plane \"F5\" or a planar face {\"face\", \"body\"}",
+          "type": [
+            "string",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "sketch3d.create",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Drawing in a 3D sketch",
+    "sections": [],
+    "text": "3D sketch commands > Drawing in a 3D sketch\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.create` | `support` (default `xy`; `xz`, `yz`, a construction plane `\"F5\"` or a planar face `{\"face\", \"body\"}`: the face's frame is stored in it as `placed`, [Support, frame and values of a 3D sketch](#support-frame-and-values-of-a-3d-sketch)), `name` (optional) | `uid`, `name` (`3DSketch1`) |\n\n#### Feature definitions > spatial_sketch > Support, frame and values of a 3D sketch\n\n- `support`: `xy` (default), `xz`, `yz`, a construction plane (`\"F5\"`) or a\n  planar face `{\"face\", \"body\"}` of the active component. The edit that\n  places the sketch on a face (`sketch3d.create` with a face `support`, an\n  edit of its definition whose `support` is another face, a 3D sketch\n  added or pasted on a face) stores the face's frame in the support,\n  `\"support\": {\"face\": …, \"body\": …, \"placed\": {…}}`, in the same undo\n  step, and later evaluations carry it onto the face as a planar face\n  sketch's plane is carried ([A face sketch keeps its place when the face\n  tilts](core.md#a-face-sketch-keeps-its-place-when-the-face-tilts)), so\n  its points and curves stay on the same side of a face whose tilt changes\n  side. The frame stored is the support's, before the 3D sketch's own\n  frame and its placement on the support, which apply on the carried\n  frame. A support without `placed` keeps the default rule, opened or\n  edited, so nothing moves in it. Reorient Design turns the placed frame as\n  a planar sketch's. A planar face sketch converted to 3D keeps its plane\n  as the support, with its placed frame or without one, and converted back\n  keeps it the same way.\n\n## 3D sketch commands\n\nEvery `sketch3d.*` command but `sketch3d.create` names its sketch\n(`\"sketch\": \"F2\"`) and is one edit of the model: a segment or arc with its\nnew points, attachments, axis or normal alignment, tangency and dimensions\nis solved with the support and the sources where they are now and taken\nwhole, as one undo step named `<what> in <sketch>` (`Add Line in\n3DSketch1`; the rows below name each). One that does not solve, or whose\ninput is invalid, is refused with nothing changed (definition, parameters,\nids, history). The refusal says why in plain words for a person and, in\nits detail for agents, names the relations involved (`docs/ui-conventions.md`\n\"What a message says\": shown `3DSketch1: relations of the sketch\ncontradict each other`, detail `3DSketch1: the relations k2, k7 contradict\neach other`, carried as the refusal's `[placed: ...]` tail). Refused\ninput: a coordinate that is not finite, a segment, radius or spacing of an\narc's ends or of a spline's successive points at most 1e-6 mm, three\nThree-Point points on one line, a sense without an axis, a field of\nanother mode, a driving spline length. Consistent redundant relations are\nkept with one warning (`a relation is redundant: ...`, its detail `k7 is\nredundant: ...`) and take no freedom; the query marks them `redundant`.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Gives a component of the design its mount setup for Mount Component: the flat face it lies on and its mount holes, picked on its bodies, stored as mount:<name> joint origins of the component (a face frame, and hole frames with their diameters). One undo step. Result: component, face (feature, name), holes (feature, name, diameter). Refusals in words: no bodies or only meshes, a face that is not flat, a hole not square to the face, a hole picked twice, a face name in use. The build_mount_holes query lists the face's holes. model_reference {\"section\": \"Mount Component\"}. Its reference: model_reference {\"command\": \"build_mount_setup\"}.",
+  "examples": [
+    {
+      "cmd": "build_mount_setup",
+      "component": "Bracket",
+      "face": {
+        "body": "F2.b0",
+        "face": "F2:bottom"
+      },
+      "holes": [
+        {
+          "body": "F2.b0",
+          "face": "F3:side1"
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "build_mount_setup"
+    },
+    "component": {
+      "description": "The component (uid or name)",
+      "type": "string"
+    },
+    "face": {
+      "description": "The flat face it lies on: {\"body\", \"face\"} of one of its bodies",
+      "type": "object"
+    },
+    "holes": {
+      "description": "Its mount holes on that face: each a round edge (its rim, {\"body\", \"edge\"}) or a hole's face ({\"body\", \"face\"})",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "name": {
+      "description": "The face frame's name; left out: base (the holes are hole_1, hole_2, ...)",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "component",
+    "face",
+    "holes"
+  ],
+  "title": "build_mount_setup",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

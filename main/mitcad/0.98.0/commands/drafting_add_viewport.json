@@ -1,0 +1,171 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_add_viewport",
+    "path": "2D drafting: the model space on a sheet > `drafting_add_viewport`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Puts a window of a drawing's 2D model space on a sheet as a model space viewport (mitcad#5584), one undo step (Add Model Space View): the window at a scale (sheet millimeters per model millimeter, 0.1 is 1:10) with its frame's middle at place (the sheet's middle when left out), or fitted into a frame on the sheet (fit: the largest scale at which it fits, in the frame's middle); give scale or fit. Its frame is a paper space VIEWPORT on layer (the current layer when left out), written to DXF and DWG as a file's own viewport. Result: drawing, sheet, view, handle (the frame's VIEWPORT), window, scale, place, frame (two corners, sheet millimeters), locked, sheet_scale (whether it follows the sheet's scale). Its reference: model_reference {\"command\": \"drafting_add_viewport\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_add_viewport",
+          "drawing": "D1",
+          "place": [
+            210,
+            148.5
+          ],
+          "scale": 0.1,
+          "sheet": 0,
+          "window": [
+            [
+              0,
+              0
+            ],
+            [
+              200,
+              100
+            ]
+          ]
+        },
+        {
+          "cmd": "drafting_add_viewport",
+          "drawing": "D1",
+          "fit": [
+            [
+              20,
+              20
+            ],
+            [
+              400,
+              277
+            ]
+          ],
+          "sheet": 0,
+          "window": [
+            [
+              0,
+              0
+            ],
+            [
+              200,
+              100
+            ]
+          ]
+        }
+      ],
+      "properties": {
+        "anchor": {
+          "additionalProperties": false,
+          "description": "Instead of place (mitcad#5816): the view placed so that a point of the model space lies on a sheet point, at the scale given or fitted",
+          "properties": {
+            "at": {
+              "description": "Where it goes on the sheet, millimeters",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "model": {
+              "description": "The point of the model space, in the drawing's unit",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "model",
+            "at"
+          ],
+          "type": "object"
+        },
+        "cmd": {
+          "const": "drafting_add_viewport"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "fit": {
+          "description": "Instead of scale: two opposite corners of a frame on the sheet, millimeters, into which the window is fitted",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "layer": {
+          "description": "The paper space layer of its frame, by name (any case) or handle",
+          "type": "string"
+        },
+        "place": {
+          "description": "The frame's middle on the sheet, millimeters, with scale; the sheet's middle when left out",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "scale": {
+          "description": "Sheet millimeters per model millimeter: 0.1 is 1:10, 2 is 2:1; or \"sheet\": the sheet's scale, its first base view's, which the view then follows (mitcad#6965)",
+          "exclusiveMinimum": 0,
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "sheet": {
+          "description": "The sheet (from 0) the view goes on",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "window": {
+          "description": "Two opposite corners of the window of the model space it shows, in the drawing's unit",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "sheet",
+        "window"
+      ],
+      "title": "drafting_add_viewport",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_add_viewport`",
+    "sections": [
+      "`drafting_add_viewport`"
+    ],
+    "text": "### `drafting_add_viewport`\n\n```json\n{\"cmd\": \"drafting_add_viewport\", \"drawing\": \"D1\", \"sheet\": 0,\n \"window\": [[0, 0], [200, 100]], \"place\": [210, 148.5], \"scale\": 0.1}\n{\"cmd\": \"drafting_add_viewport\", \"drawing\": \"D1\", \"sheet\": 0,\n \"window\": [[0, 0], [200, 100]], \"fit\": [[20, 20], [400, 277]]}\n```\n\n- `sheet` (from 0), `window`: two opposite corners of the model space\n  (the drawing's unit), in any order.\n- `scale` (a positive number) with `place` (the sheet's middle when left\n  out), or `fit`: two opposite corners of a frame on the sheet; the\n  window takes the largest scale at which it fits the frame, its place\n  the frame's middle (the frame made is the window's shape, inside the\n  one given). One of `scale` and `fit`; `place` only with `scale`.\n  `\"scale\": \"sheet\"` is the sheet's scale, which the view then follows\n  ([Views at the sheet's scale](drawing-views.md#views-at-the-sheets-scale));\n  refused on a sheet without a base view.\n- `layer`: the frame's `VIEWPORT`'s layer, by name or handle; the current\n  layer (`CLAYER`) when left out. It takes the other properties new\n  entities take.\n- `anchor` (instead of `place`): `{\"model\": [x, y], \"at\": [x, y]}`, a\n  point of the model space (a symbol's connection point) and the sheet\n  point it goes on (a centerline's point): the view is placed by that\n  point, at the scale given or fitted, rather than by its middle. It\n  places once; the view moves freely afterwards.\n- One undo step, `Add Model Space View`. Answer: `drawing`, `sheet`,\n  `view` (the view's id), `handle` (its `VIEWPORT`'s), `window` (two\n  corners, the least first), `scale`, `place`, `frame` (two corners, sheet\n  millimetres), `locked` (Display Locked), `show_frame` (Show Frame,\n  below) and `sheet_scale` (whether it follows the sheet's scale).\n- Refused in words: a window or frame of no width or height, a number\n  that is not finite, a scale or a fit that is not positive, both or\n  neither of `scale` and `fit`, `place` with `fit`, a sheet the drawing\n  lacks, a layer it lacks, a drawing without 2D drafting (nothing drawn\n  in it yet) or whose 2D drafting is not read (its files missing).\n\n\n## Views at the sheet's scale\n\nThe sheet's scale is its first base view's (on a sheet without one, its\nfirst view's that is not a linked drawing's): what the title block's\n`{scale}` gives (`DrawingSheet::title_scale_view`). A view can follow it:\n\n- **Which views.** Base views (a Flat Pattern's too), projected, section,\n  auxiliary and detail views, and model space views\n  (`drafting_add_viewport` and `drafting_edit_viewport` take\n  `\"scale\": \"sheet\"`: [2D drafting](drafting.md#drafting_add_viewport)).\n  Refused in words for the view whose scale is the sheet's, for a revolved\n  cross-section (at its parent's) and for a linked drawing's view.\n\n### Leaders and offsets between a sheet's views > `drafting_viewport_snap` query\n\nA model space view is placed by one of its points too: `anchor`\n(`{\"model\": [x, y], \"at\": [x, y]}`) of `drafting_add_viewport` and\n`drafting_edit_viewport` puts that point of the model space on that\nsheet point, instead of the view's middle on `place` ([the model space\non a sheet](drafting.md#2d-drafting-the-model-space-on-a-sheet)). It\nplaces once: the view can be moved freely afterwards, unless an offset\nholds it.\n\n### 2D drafting > `drafting_view`\n\n- Answer: `drawing`, `units` (the drawing's `DrawingUnits`), `style` (a\n  key of the header and tables the tiles were drawn with: when it\n  changes, every tile is to be asked for again), `chunks` (the tokens of\n  the chunks the window meets, in draw order), `tiles` (those not in\n  `known`: `token`, `position`, `entities` drawn, `groups` by pen:\n  `color` `#rrggbb` or none for the view's ink, `weight` in millimeters\n  with `$LWDISPLAY`, `alpha`, `lines` as flat `[x0, y0, x1, y1, …]`\n  polylines, `fills` as lists of rings (even-odd), `bands`, the areas\n  polylines' widths cover, as lists of overlapping rings (filled by the\n  nonzero rule), `dots`, `texts` with `at`,\n  `height`, `rotation`, `width`, `text`, and `wipeouts`), `shown`,\n  `culled`, `extents` of the whole space; for a viewport `viewport`:\n  `window`, `middle`, `place` on the sheet, `scale` (sheet\n  millimeters per unit) and `rotation` (the view's turn, degrees\n  counter-clockwise): a model point p lies on the sheet at\n  `place + (p - middle) * scale`, turned by `rotation` about `place`;\n  the tiles are the model space's, not turned; `locked`: whether the\n  view's frame `VIEWPORT` has Display Locked, as `drafting_add_viewport`\n  and `drafting_edit_viewport` answer it.\n\n### 2D drafting: the model space on a sheet > `drafting_edit_viewport`\n\n- The view's `VIEWPORT` follows (its middle, width, height, view middle\n  and view height; a file's own view target stays, the `view_center`\n  measured from it); a view without one (a sheet whose `VIEWPORT`s were\n  erased) gets one, as `drafting_add_viewport` makes it.\n\n- One undo step, `Edit Model Space View`. Answer as\n  `drafting_add_viewport`'s. Refused in words as it is, and for a view\n  that is not a model space viewport, nothing to change, a hidden view.\n\n### 2D drafting: the model space on a sheet > `drafting_viewport_fit` query\n\nThe scale and place a window takes fitted into the frame, as\n`drafting_add_viewport`'s `fit` makes it, for a preview of Fit: `scale`,\n`place` and `frame` (the frame made, two corners). Refused as the command\nis for a window or frame of no size.\n\n## 2D drafting: Sketch Mode's Dimension on the Model tab\n\nThe constraint it adds is a dimensional constraint as Dimensional\nConstraint's (`dimensional_constraint`, `DCON`), named `d1`, `ang1`,\n`rad1`, `dia1` as those are, but always **annotational** (`\"form\":\n\"annotational\"` in `drafting_constraints`), the one exception to the\ndynamic form `DCON` and `drafting_add_constraint` give by default: it is\ndrawn as a dimension of the current dimension style, its label\n*name=value* (an expression as typed, `d1=2*6`), in the annotational\nconstraints' tile (`constraints-<n>`) that the Model tab, the sheets'\nmodel space views (`drafting_add_viewport`, a `model_space` view of\n`add_drawing_view`), Print and the exported PDF draw, once per view and\nat the view's scale, with the true value measured in the model space. A\nmodel space view never draws the constraints' marks (geometric symbols,\ndynamic constraints). `drafting_edit_constraint` changes its value, expression, name, form,\nstyle or label place; undo, redo, save and\nopen keep it as any constraint.\n",
+    "truncated": false
+  }
+]

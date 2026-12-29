@@ -1,0 +1,42 @@
+[
+  {
+    "brief": false,
+    "command": "remove_flow_data",
+    "path": "Flow data of components",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Removes the flow data of a component, with the sources no other block names. One undo step that recomputes nothing. Result: component. Its reference: model_reference {\"command\": \"remove_flow_data\"}.",
+      "examples": [
+        {
+          "cmd": "remove_flow_data",
+          "component": "C2"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "remove_flow_data"
+        },
+        "component": {
+          "description": "The component, by uid or name; the design's root when left out",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "remove_flow_data",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Flow data of components",
+    "sections": [],
+    "text": "Flow data of components\n\n| Command | Fields | Effect |\n|---|---|---|\n| `remove_flow_data` | `component` | removes the block with the sources that no other block names; undo step `Remove Flow Data of Pump`; result `component` |",
+    "truncated": false
+  }
+]

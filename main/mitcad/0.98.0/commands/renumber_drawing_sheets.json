@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "renumber_drawing_sheets",
+    "path": "Sheets",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Renames each sheet named Sheet and digits to Sheet and its place in the drawing, from 1; other names stay and their places count. One undo step; none when every default name already matches. Result: drawing, renamed (how many names changed). Its reference: model_reference {\"command\": \"renumber_drawing_sheets\"}.",
+      "examples": [
+        {
+          "cmd": "renumber_drawing_sheets",
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "renumber_drawing_sheets"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "renumber_drawing_sheets",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sheets",
+    "sections": [],
+    "text": "Sheets\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `renumber_drawing_sheets` | `drawing` | `drawing`, `renamed` (how many names changed); undo step `Renumber Sheets of Drawing1` |\n\n## Sheets\n\nA drawing's sheets are in an order of the user's, numbered from 0. The\norder is the one the sheet tabs, the Drawings card's sheet rows, the\n`drawing` and `drawings` queries, the title blocks' sheet numbers (`1/3`)\nand `export_drawing` of all the sheets (the PDF's pages, the numbered SVG\nand DXF files) follow. A sheet is added with `add_drawing_sheet`, changed\nwith `edit_drawing_sheet` and deleted with `delete_drawing_sheet`\n([Drawings in the design](#drawings-in-the-design)); these commands move,\nrename and copy whole sheets:\n\n```json\n{\"cmd\": \"move_drawing_sheet\", \"drawing\": \"D1\", \"sheet\": 2, \"to\": 0}\n{\"cmd\": \"renumber_drawing_sheets\", \"drawing\": \"D1\"}\n{\"cmd\": \"duplicate_drawing_sheet\", \"drawing\": \"D1\", \"sheet\": 0}\n```\n\nA cut sheet is neither duplicated, copied from nor pasted onto\n([Copying and pasting drawing items](#copying-and-pasting-drawing-items)).\n\n### Sheets > Renumbering sheets\n\nA default sheet name is `Sheet` followed by digits only (`Sheet3`,\n`Sheet12`); after sheets are moved such names may not follow the order\n(`Sheet3`, `Sheet1`, `Sheet2`). `renumber_drawing_sheets` renames each\nsheet with a default name `Sheet<n>`, `n` its place in the drawing from\n1; a sheet with any other name keeps it, and its place still counts\n(`Sheet4`, `Assembly`, `Sheet1` become `Sheet1`, `Assembly`, `Sheet3`).\nOnly names change: the order, the views, annotations, notes, templates\nand title blocks stay, and the title blocks' sheet numbers, which follow\nthe places, are the same. One undo step; when every default name already\nmatches, `renamed` is 0 and there is no change and no undo step. A\ndrawing that is not there is refused. In the drawing editor:\napp/COMMANDS.md, \"Renumber Sheets\".\n",
+    "truncated": false
+  }
+]

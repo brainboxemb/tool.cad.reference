@@ -1,0 +1,19 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "bodies": [
+        "F2.b0"
+      ],
+      "query": "print_estimate"
+    },
+    "path": "Print analysis",
+    "permitted": true,
+    "purpose": "Estimates what printing bodies takes: volumes, filament length and mass, and cost.",
+    "query": "print_estimate",
+    "section": "Print analysis",
+    "sections": [],
+    "text": "Print analysis\n\n| Query | Fields | Result |\n|---|---|---|\n| `print_estimate` | `bodies`, the `estimate` fields (`enabled` taken and ignored) | `volume`, `area` (mm³, mm²), `shell_volume`, `infill_volume`, `filament_volume` (mm³), `mass` (g), `length` (m of filament), `cost` (or `null` without a price), `material` (its name; the names of several, comma-separated), `material_id` (`null` for several), `density` (g/cm³; of several, the filament's mean), and `bodies`: the same per body with `body` and `name` |\n\n## Infill Zones: infill_zones\n\n**Which zones count.** The body's last Infill Zones feature that is built,\nnot suppressed and before the timeline marker. Outside its zones the\nbody's own `fill_density` stays. The zones go with the body and its plate;\nthey stay where they were made when a later feature changes the body.\n`print_settings` of the body gives them as `infill_zones`\n(`{feature, name, zones: [{density, share}], mean}`), and `print_estimate`\ncounts them and gives the same per body.\n\n### Materials > What a body is made of\n\n- **The material:** its own material, else the default material of the\n  nearest component up the occurrence path that places it (its own\n  component first), else the root's, else steel. Without a path (a body's\n  mass in `properties`, `print_estimate`, the computed `Material`\n  property) the body's own component and the root count.\n\n## Simulation studies: print strength\n\nThe `simulation_print` query gives each value as `{value, from, body}`,\n`from` `study`, `body`, `orientation`, `default` or `missing`, `body` the\nvalue without the study's own; also `shear_strength_z`, the `materials`,\nwhat is `missing` in words and the print's `estimate` with these values\n(`mass` g, `filament_length` m, `filament_volume` and `volume` mm³, as\n`print_estimate`'s, and `print_time` s). The print time is the extrusion's:\none wall loop at `external_perimeter_speed`, the others at\n`perimeter_speed`, the infill at `infill_speed` (at 100 % at\n`solid_infill_speed`), each held down by `filament_max_volumetric_speed`;\ntravel, acceleration, cooling, supports and heating are not in it, so a\nprint takes longer. It is null while a speed it needs is not given:\n\n```json\n{\"query\": \"simulation_print\", \"study\": \"PrintStrength1\"}\n→ {\"study\": \"PrintStrength1\",\n   \"values\": {\"layer_height\": {\"value\": 0.2, \"from\": \"body\", \"body\": 0.2}, …,\n              \"build_direction\": {\"value\": [0, 0, 1], \"from\": \"default\", \"body\": [0, 0, 1]}},\n   \"shear_strength_z\": {\"value\": 17.64, \"from\": \"material\", \"body\": 17.64},\n   \"materials\": [{\"id\": \"3dprinting/petg/default\", \"name\": \"PETG\"}],\n   \"missing\": [], \"estimate\": {\"mass\": 12.4, \"filament_length\": 4.1, \"print_time\": 2650, …}}\n```\n",
+    "truncated": false
+  }
+]

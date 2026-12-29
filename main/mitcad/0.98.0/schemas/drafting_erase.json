@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Erases entities of a drawing's model space, or with sheet of that sheet's paper space, by their handles, in one undo step. Refused for a handle the space lacks. Result: drawing, erased. Its reference: model_reference {\"command\": \"drafting_erase\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_erase",
+      "drawing": "D1",
+      "handles": [
+        "2A"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_erase"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "handles": {
+      "description": "The entities' handles (hexadecimal digits)",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): its paper space; left out, the drawing's model space",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "handles"
+  ],
+  "title": "drafting_erase",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

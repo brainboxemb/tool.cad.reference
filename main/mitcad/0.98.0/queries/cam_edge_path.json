@@ -1,0 +1,22 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "body": "F2.b0",
+      "picked": [
+        "E{F2:end_b|F2:side(c1)}"
+      ],
+      "query": "cam_edge_path",
+      "setup": 1,
+      "to": "E{F2:end_b|F2:side(c3)}"
+    },
+    "path": "CAM: setups, operations and machines > CAM setup and operation queries",
+    "permitted": true,
+    "purpose": "Gives the edges of a body between the ones picked for a CAM operation: the shortest way along its edges to one more edge, or the ways that close the picked ones into an outline.",
+    "query": "cam_edge_path",
+    "section": "CAM setup and operation queries",
+    "sections": [],
+    "text": "CAM: setups, operations and machines > CAM setup and operation queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_edge_path` | `setup`, `body`, `picked` (edge names), `brought` (none; those of them nobody clicked), `to` (an edge name; left out: close them), `small` (false), `occurrence`, `any_height` as for `cam_edge_chain` | `{edges, closed, across}`: the edges between the picked ones ([Select Chain](#select-chain-the-outline-of-an-edge)) |\n\n### CAM: an operation's fields > Select Chain: the outline of an edge\n\n`cam_edge_path` gives the edges between picked ones, the shortest way\nalong the body's edges (an edge beside none of the picks' faces counts\ntwice), `closed` whether the picks and these close:\n\n- with `to`: from the picks to this edge, whatever the length; refused\n  when no edges lead there;\n\n- with `to` and `small`: what a click on `to` brings, the edges shorter\n  than the longest pick beside the gap and together no longer than the\n  two, and a last small gap that closes them, its edges each shorter than\n  every edge clicked and together no longer than half of the picks. So the\n  third side of a rectangle does not bring the fourth, as long as the one\n  across from it, and the fourth brings the last corners. `brought` names\n  the picks that earlier answers gave; one not named counts as clicked.\n  Picks that close by a shorter way than the one to other picks are\n  an area of their own, and the two are not joined. Without `any_height` a\n  way to other picks with another about as long (up to half as long again)\n  is taken only when the two together close the area: the two ends of a\n  slot, its long sides picked. None is no refusal;\n\n- with `small` alone: none, only `closed`;\n\n- else every gap, the shortest first; refused when they do not close.\n\nCode: `core/model-cam/src/document/cam/chain.rs` (`cam_edge_chain_json`),\n`core/model-api/src/cam.rs` (`EdgeChainQuery`); the application's\n`MainWindow::selectCamEdgeChain` (`app/cam/MainWindowCam.cpp`). Tests:\n`core/model-tests/cam/src/edge_chain_3013_tests.rs` (mock kernel: the\nloop in order however listed, the outside and a hole left out, the\nrefusals, an occurrence turned a quarter), `boundary_edges_tests.rs`\n(`any_height`, and `cam_edge_path` round one area and two),\n`tools/ui-cam-select-chain-test.sh` (the query on the geometry kernel and\nthe Contour panel's context menu).\n",
+    "truncated": false
+  }
+]

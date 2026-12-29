@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Renames a cut sheet and changes its material, its kerf and its cutting settings. The parts stay where they are: a sheet nested before says that it is out of date until it is nested again. Its reference: model_reference {\"command\": \"edit_cut_sheet\"}.",
+  "examples": [
+    {
+      "cmd": "edit_cut_sheet",
+      "drawing": "D1",
+      "width": 1220
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "edit_cut_sheet"
+    },
+    "cutting": {
+      "additionalProperties": false,
+      "description": "The plasma torch's settings of the cut sheet's grbl program; add_cut_sheet: each left out takes its default, edit_cut_sheet: each left out stays as it is",
+      "properties": {
+        "cut_height": {
+          "description": "The torch's height while it cuts, mm (1.5)",
+          "type": "number"
+        },
+        "feed": {
+          "description": "The cut feed, mm/min (2000)",
+          "type": "number"
+        },
+        "lead_in": {
+          "description": "The longest lead-in, mm (4)",
+          "type": "number"
+        },
+        "line_numbers": {
+          "default": false,
+          "description": "N words on every line",
+          "type": "boolean"
+        },
+        "pierce_delay": {
+          "description": "How long it waits after it fires, s (0.5)",
+          "type": "number"
+        },
+        "pierce_height": {
+          "description": "The torch's height while it pierces, mm (3.8)",
+          "type": "number"
+        },
+        "travel_height": {
+          "description": "The height it moves across at, mm (10)",
+          "type": "number"
+        },
+        "units": {
+          "description": "The program's units",
+          "enum": [
+            "millimetres",
+            "inches"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "drawing": {
+      "description": "The cut sheet: its id (D1) or name",
+      "type": "string"
+    },
+    "grain": {
+      "description": "Which way the material's grain runs; along the width by default",
+      "enum": [
+        "width",
+        "height"
+      ],
+      "type": "string"
+    },
+    "height": {
+      "description": "The material's height; mm or an expression",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "kerf": {
+      "description": "The width the cut takes away, mm (0 to 10; 0: none) or an expression, for every part; null: From Rules, each part's own Sheet Rules' kerf. Outer outlines are cut half of it outside, holes half of it inside",
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Its new name",
+      "type": "string"
+    },
+    "offcut": {
+      "additionalProperties": false,
+      "description": "The offcut the first sheet is cut from: a closed sketch profile without holes; null for a whole sheet; further sheets are width by height",
+      "properties": {
+        "region": {
+          "description": "The profile's region key in the sketch",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch (F7)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sketch",
+        "region"
+      ],
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "width": {
+      "description": "The material's width; mm or an expression",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "edit_cut_sheet",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

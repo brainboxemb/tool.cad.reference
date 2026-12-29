@@ -1,0 +1,59 @@
+[
+  {
+    "brief": false,
+    "command": "set_occurrence_parameters",
+    "path": "Options of inserted components",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets the values an occurrence of an inserted component keeps of its own: its source's user parameters marked per_occurrence (a label's text). The occurrence moves to the variant of its component in those values (one the design has, else a new one named after them); a component left without occurrences goes. Result: as set_component_parameters' with occurrence. Its reference: model_reference {\"command\": \"set_occurrence_parameters\"}.",
+      "examples": [
+        {
+          "cmd": "set_occurrence_parameters",
+          "occurrence": "Cable box:2",
+          "parameters": {
+            "Label": "'Shelf A'"
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_occurrence_parameters"
+        },
+        "occurrence": {
+          "description": "The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null"
+            ]
+          },
+          "description": "{per-occurrence option: an expression of this design's parameters or a number (a text as 'Shelf A'); true or false for a boolean}; null gives it the component's row's value",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence",
+        "parameters"
+      ],
+      "title": "set_occurrence_parameters",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Options of inserted components",
+    "sections": [],
+    "text": "Options of inserted components\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_occurrence_parameters` | `occurrence`, `parameters` (only the source's `per_occurrence` user parameters; null: the row's value) | as `set_component_parameters` with `occurrence`: the occurrence moves to the variant of those values |\n\n## Options of inserted components\n\n- **Options belong to the component.** All of its occurrences share them;\n  a second configuration is a second component (both use one source).\n  `set_component_parameters` with `occurrence` moves that occurrence to\n  the component of the new values (one the design has, else a new one),\n  and a component left without occurrences goes; without it, the\n  component's variants change too. A source that keeps values per\n  occurrence (`per_occurrence` user parameters) takes them with\n  `set_occurrence_parameters`.\n\n### A whole design linked with its components > Options of a linked tree\n\n- **Cut to length.** A library design whose components are joined by\n  joints (a piano hinge, a rail with its carriage) and that the manifest\n  cuts to length (`build.length`) has its length as an option even when\n  the design at its version has none, with the manifest's `min` and `max`\n  as its limits, as a single part has ([Parts cut to\n  length](#parts-cut-to-length)): for `insert_component` with `library`\n  and `parameters`, `set_component_parameters` (Edit Options),\n  `update_library_parts` (another version or row), an edit of a parameter\n  the options are bound to, `set_occurrence_parameters`, the component's\n  options (`component_options`) and the `configure` query, and Show as\n  Envelope in its options. So a hinge inserted with `L` = 360 mm is named\n  and designated by its length (`Piano hinge L=360`), its options offer `L`\n  from the shortest to the longest, and another option changed keeps the\n  length. A design with the option, a design not cut to length and a\n  design file linked with options (which has no manifest) are read as they\n  are. The parts library has no design with components up to 2.13.0; a\n  library of one's own may have one. Code:\n  `core/model/src/document/link_tree_options.rs`,\n  `core/model/src/document/component_options.rs` (`insert_library_read`),\n  `core/model/src/document/component_reuse.rs`. Test:\n  `core/model-tests/links/src/cut_length_trees_5168_tests.rs`.\n",
+    "truncated": false
+  }
+]

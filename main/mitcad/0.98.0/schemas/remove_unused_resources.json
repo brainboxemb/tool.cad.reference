@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Removes items the design keeps that nothing in it uses, as the unused_resources query lists them, in one undo step (Optimize Design) that recomputes nothing. Each item is checked again: one in use (other than by the items removed with it), an unknown kind or id, or no item at all is refused and nothing is removed. A material takes its hand-set purge volumes with it. Result: removed (kind, id) and bytes, what they added to the design file. Its reference: model_reference {\"command\": \"remove_unused_resources\"}.",
+  "examples": [
+    {
+      "cmd": "remove_unused_resources",
+      "items": [
+        {
+          "id": "oak_copy",
+          "kind": "material"
+        },
+        {
+          "id": "wood_walnut",
+          "kind": "library_texture"
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "remove_unused_resources"
+    },
+    "items": {
+      "description": "The items to remove",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The item's id as unused_resources lists it (a parameter's or a table's name, a sketch block's number)",
+            "type": "string"
+          },
+          "kind": {
+            "description": "The item's kind",
+            "enum": [
+              "library_texture",
+              "appearance",
+              "material",
+              "print_profile",
+              "sketch_block",
+              "property_type",
+              "cam_machine",
+              "cam_post",
+              "cam_holder",
+              "table",
+              "parameter"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "items"
+  ],
+  "title": "remove_unused_resources",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

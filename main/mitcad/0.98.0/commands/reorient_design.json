@@ -1,0 +1,74 @@
+[
+  {
+    "brief": false,
+    "command": "reorient_design",
+    "path": "Commands > reorient_design",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Reorient Design: turns the whole design about an origin axis, or so that an origin plane's frame becomes XY's. Result: turn, matrix, features, moves, occurrences, views, analyses, lights. Its reference: model_reference {\"command\": \"reorient_design\"}.",
+      "examples": [
+        {
+          "axis": "x",
+          "cmd": "reorient_design",
+          "degrees": 90
+        },
+        {
+          "cmd": "reorient_design",
+          "plane": "xz"
+        }
+      ],
+      "properties": {
+        "axis": {
+          "description": "The axis, with degrees",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "string"
+        },
+        "cmd": {
+          "const": "reorient_design"
+        },
+        "degrees": {
+          "description": "Counter-clockwise looking against the axis (-90 is 270)",
+          "enum": [
+            90,
+            180,
+            270,
+            -90
+          ],
+          "type": "integer"
+        },
+        "plane": {
+          "description": "Instead of an axis: the origin plane whose frame becomes XY's",
+          "enum": [
+            "xz",
+            "yz",
+            "xy"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "reorient_design",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "axis with degrees, or plane alone.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "reorient_design",
+    "sections": [
+      "reorient_design"
+    ],
+    "text": "### reorient_design\n\nReorient Design turns the whole design by 90, 180 or 270 degrees about\nthe origin's X, Y or Z axis, for a design started on the wrong origin\nplane. One undo step, `Reorient Design`:\n\n```json\n{\"cmd\": \"reorient_design\", \"axis\": \"x\", \"degrees\": 90}\n{\"cmd\": \"reorient_design\", \"plane\": \"xz\"}\n→ {\"turn\": \"90 degrees about X\", \"matrix\": [[1, 0, 0], [0, 0, -1], [0, 1, 0]],\n   \"features\": [\"Sketch1\", \"Plane1\", \"Sketch3\"], \"moves\": [\"Move1\"],\n   \"occurrences\": [], \"views\": 1, \"analyses\": 0, \"lights\": 0}\n```\n\n- `axis` (`x`, `y`, `z`) with `degrees` (90, 180, 270; -90 is 270),\n  counter-clockwise looking against the axis; or `plane` (`xz`, `yz`):\n  the turn that takes that origin plane's frame onto XY's (XZ: 90 about\n  X, YZ: 270 about Y). `xy` and other turns of nothing are refused.\n- The result: `turn` (in words), `matrix` (the rotation's rows), the\n  `features` whose definitions it rewrote, the `moves` it added,\n  `occurrences` whose placements it turned, and the counts of turned\n  named `views` (with the Render workspace's shots), section `analyses`\n  and `lights`.\n\n#### What Reorient Design rewrites\n\nThe turn is a rewrite of the definitions, not a move. Every component\nthat is not linked from another file turns in its own coordinates, so\nthat its origin planes are where the turned design wants them:\n\n- References to the origin's planes and axes become their turned\n  counterparts: the origin datum the turn takes them onto, frame and\n  sense included (XZ turned 90 about X is XY), else the fixed plane or\n  axis there (XY turned 90 about X faces -Y: `{\"origin\": [0, 0, 0],\n  \"normal\": [0, -1, 0], \"x_axis\": [1, 0, 0]}`; the Z axis runs along\n  -Y). Fixed planes, axes, points and paths turn, and so do the positions\n  and directions definitions keep (a hole's points, a split's direction,\n  picks of surface features, a Move's and a Move Face's matrix,\n  construction geometry given by coordinates, joint frame overrides, an\n  Isoparametric Curve's At Point point).\n- A Move's or a Move Component's x, y and z go with their axes; a value\n  of an axis the turn reverses is negated (its own dimension parameter;\n  one that other values or features use refuses the command). A free\n  move by values keeps its values and gets turned `axes` and pivot\n  ([Free move by values and its\n  pivot](#free-move-by-values-and-its-pivot)).\n- An Emboss's Along Axis and Around count along its face's axis made to\n  point towards +Z of the component (else +Y, else +X): where the turn\n  takes that direction to the other sense (a rod along +Z turned to lie\n  along -Y counts along +Y), both are negated as a Move's values are.\n- A sketch on an origin plane goes onto the origin plane the turn takes\n  its plane onto, with its own frame (`frame`) set so that its geometry\n  turns with the design, not mirrored. A sketch on a face or a\n  construction plane keeps its plane; where the plane's frame follows the\n  model axes (a face's x axis is the model's X projected) its own frame is\n  set from the turned design's evaluation so that it stays turned with the\n  design. A sketch that only solves in its turned frame (a projected line\n  that a constraint keeps vertical lies horizontal while its plane's frame\n  is not yet corrected) gives no frame to correct by; its frame is then\n  read from the turned design up to it with its constraints and\n  dimensions left out.\n- A 3D sketch turns as a planar sketch does: on an origin plane it goes\n  onto the plane the turn takes that one onto, with the own `frame` that\n  turns its points (they keep their places in the sketch, `at`, and turn\n  in the design, `position`); on another plane its own frame is corrected\n  from the turned design. Its mirrors' and patterns' references\n  (`{\"reference\": …}`) are rewritten as the body features' are (an origin\n  plane or axis becomes the one the turn takes it onto, `\"x\"` turned 90\n  degrees about Z is `\"y\"`, or the fixed plane or axis there with its\n  sense; the sketch's own frame axes, `{\"frame\": …}`, turn with it), so\n  each copy stays with its original.\n- An imported body (a base feature) gets a Move right after it that turns\n  its bodies about the origin, named by their own ids (a body kept after\n  Find Repeated Parts took copies out keeps its number, `F1.b2` in the\n  second place). A base feature that joins, cuts or intersects is\n  refused; one without bodies, which only removes the bodies it replaces,\n  gets no Move. A body the kernel's checker finds invalid (an imported\n  shell that is not connected) turns as it is.\n- The pieces of split faces (`F2:side(c1[c4,c2])#1`) and the edges\n  numbered between the same two faces (`E{…}#1`) are numbered by the\n  kernel in a geometric order, which the turn changes: references to them\n  (also inside other names, `F5:fillet(E{…#1…})`) are renamed after the\n  turned design's numbers, each piece to the one where the turn takes it\n  (its box; an edge's middle), feature by feature.\n- Occurrences' placements turn in both coordinates they join\n  (`R · T · R⁻¹`; an occurrence of a linked component `R · T`), so a\n  component placed at the identity stays there; joints, constraints and\n  links between components follow from them.\n- Named views, section analyses' planes and the lights placed in the\n  design (not those that follow the camera) turn; what split features\n  remember of their pieces turns with them. Image references' planes\n  turn as section analyses' do, and comments' free points (`at`, in\n  their components' coordinates) and last known places turn with the\n  design; comments on faces, edges and bodies follow their targets by\n  name. Other topics' entries say how the turn treats their own objects.\n- Faces, edges and bodies keep their names; nothing else is renamed.\n\n#### Reorient Design's check and refusals\n\nThe command computes the turned design and refuses it, naming them,\nwhen a feature that built would fail (a Move it adds too), or a body\n(its bounding box and centre of mass) or an occurrence would not be\nwhere the turn takes it; the document is then as it was. Rules of the\nmodel axes that a definition cannot carry (a cylinder's axis pointing\nalong its largest component, a joint frame's default x axis) can make a\ndesign refuse a turn so. The refusal says where:\n\n- a feature with its component and error: `Reorient Design cannot turn\n  the design: Fillet3 (in Part) would fail: …`, an added Move after the\n  base feature it turns: `Move1 (after Base1, in leg) would fail: …`;\n- a body with its component, the first feature after which it is not its\n  old self turned (a Move added after a base feature counts with it) and\n  how far: `Reorient Design cannot turn the design exactly: Body17 of leg\n  (made by Base1) departs from the turn after Extrude2: its centre is\n  412.000 mm and its box up to 500.000 mm from where the turn takes it`.\n\nThe application previews it on a command checkpoint (`begin_command`,\n`restore_command` for each choice, `discard_command` on OK) and logs the\nbodies' boxes afterwards\n([Reorient Design in the app](../../../../app/COMMANDS-2.md#reorient-design)).\n\n\n### 3D sketch commands > Mirrors and patterns in a 3D sketch\n\n- **Reorient Design** (`reorient_design`) turns a 3D sketch, its mirrors\n  and patterns with the design, each copy staying with its original:\n  [What Reorient Design rewrites](solid-features.md#what-reorient-design-rewrites).\n",
+    "truncated": false
+  }
+]

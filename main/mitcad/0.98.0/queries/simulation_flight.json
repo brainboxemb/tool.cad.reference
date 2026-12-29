@@ -1,0 +1,33 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "controls": [
+        {
+          "elevator": 0,
+          "t": 0
+        },
+        {
+          "elevator": 0.3,
+          "t": 2
+        },
+        {
+          "elevator": 0,
+          "t": 3
+        }
+      ],
+      "every": 0.5,
+      "query": "simulation_flight",
+      "seconds": 20,
+      "study": "Aircraft1"
+    },
+    "path": "Simulation studies: test flight",
+    "permitted": true,
+    "purpose": "Flies the aircraft of an aircraft study by control inputs over time (elevator, ailerons, rudder, throttle) and gives its states (place, attitude, speed, height, angle of attack), the stalls and the touch of the ground, and why the flight ended. The design is not changed.",
+    "query": "simulation_flight",
+    "section": "Simulation studies: test flight",
+    "sections": [],
+    "text": "Simulation studies: test flight\n\n| Query | Fields | Result |\n|---|---|---|\n| `simulation_flight` | `study`, `seconds` (at most 600), `controls` (rows `{t, elevator, ailerons, rudder, throttle}` with growing `t`, straight between two rows; none: hands off), `every` (seconds between the states given, 0.1; at most 20,000 states), `start` (a `flight` object in place of the study's) | `trim` (null when the aircraft cannot be balanced, then `no_trim` says why), `states`, `events` (`stall`, `stall_end`, `ground` with its `speed`; each with its `time`), `end` (`reason`: `time`, `ground` or `broken`; `text`), `notes` |\n\n## Simulation studies: test flight\n\nA study keeps how its flight starts in `flight`, given to\n`add_simulation_study` and `edit_simulation_study` (the whole object\nreplaces the study's; changing it keeps the results current; a study of\nanother kind refuses it: `Bracket: only an aircraft study takes flight\nsettings`):\n\n```json\n{\"query\": \"simulation_flight\", \"study\": \"Aircraft1\", \"seconds\": 20, \"every\": 0.5,\n \"controls\": [{\"t\": 0}, {\"t\": 2, \"elevator\": 0.3}, {\"t\": 3}],\n \"start\": {\"height\": 50, \"wind_speed\": 3}}\n```\n\nLimits, also in `notes`: rigid fixed-wing models at low speed; stall is\nquasi-steady, so stall and spin are indicative only and spins are not\nvalidated; the downwash is good to about 15 to 20 degrees of angle of attack;\nthe air that moves with the wing is left out (told when it is above 10 % of\nthe aircraft's mass); the air is the study's at every height (at 1000 m its\nspeeds are about 5 % too low, by the standard atmosphere of ISO 2533); no ground effect, take-off, landing roll, propeller\nwash, gusts or thermals. The method and what it is held against are in\n`core/flight/README.md`.\n\n## Simulation studies: experimental\n\n- **Answers with results** have `experimental` (`true`) and\n  `experimental_notice`, the text for the user: \"MitCad Simulate is\n  experimental: its results can be wrong. Do not size a real part, wing or\n  machine by them alone. Check them by hand or with another program.\" They are\n  the answers of `solve_simulation_study` and `solve_simulation_range`, and of\n  the queries `simulation_results`, `simulation_report`,\n  `simulation_comparison`, `simulation_range`, `simulation_air_forces`,\n  `simulation_flight` and `simulation_flight_modes`. An answer with `solved`\n  false has no numbers and neither field.\n",
+    "truncated": false
+  }
+]

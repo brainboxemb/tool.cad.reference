@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Queries",
+    "permitted": true,
+    "purpose": "Lists the groups of user parameters with their parameters, a parent before its subgroups.",
+    "query": "parameter_groups",
+    "section": "Queries",
+    "sections": [],
+    "text": "Queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `parameter_groups` | | `groups`: every group of user parameters, a parent before its subgroups, in the order they were made: `path`, `name` (its own), `parent` (`\"\"` at the top), `parameters` (the names in it, not in its subgroups), its form fields ([Parameter groups](parameters.md#parameter-groups)); `order`: the top level's |\n\n# Parameters, configurations and properties\n\nThe commands that add, change, rename and delete parameters and their\ngroups (`add_parameter`, `set_parameter`, `add_parameter_group`, …) and\nthe `parameters`, `parameter_groups`, `form` and `evaluate` queries are in\n[Timeline and parameters](core.md#timeline-and-parameters) and\n[Values](core.md#values); this file describes what their fields mean\n(limits, allowed values, text parameters, groups) and the commands and\nqueries of tables, configurations, component options and properties.\n\n### Parameters > Parameter groups\n\nUser parameters can be put in groups, so that a design with many of them\nlists them by what they belong to (`Table`, `Cabinet`, `Material`). A\ngroup is organization only, like a comment: no value, expression or\nfeature changes with it, and no group command recomputes. The commands\n(`add_parameter_group`, `rename_parameter_group`,\n`delete_parameter_group`, `set_parameter_group`) and the\n`parameter_groups` query are in [Timeline and\nparameters](core.md#timeline-and-parameters).\n\n- **Queries.** The `parameters` query gives a grouped parameter's `group`\n  (none for an ungrouped one); the `parameter_groups` query lists every\n  group with its `path`, its own `name`, its `parent` and the `parameters`\n  in it, a parent before its subgroups, in the order the groups were made.\n\n- **The design file.** A grouped user parameter is saved with\n  `\"group\": \"Cabinet/Doors\"`, and the top-level `parameter_groups` lists\n  every group's path (also of a group that holds no parameter) in order. A\n  file without them opens with every parameter ungrouped. Comparing two\n  designs reports a parameter whose group changed (`group`).\n\n## The user parameters of a linked skeleton\n\n- **`group`** is the linked component's name, with the group the parameter\n  has in its design below it. It is shown, not one of the design's own\n  groups: `parameter_groups` does not list it.\n",
+    "truncated": false
+  }
+]

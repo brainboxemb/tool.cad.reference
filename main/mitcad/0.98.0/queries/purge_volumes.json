@@ -1,0 +1,20 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "bodies": [
+        "F2.b0",
+        "F5.b0"
+      ],
+      "query": "purge_volumes"
+    },
+    "path": "Purge volumes",
+    "permitted": true,
+    "purpose": "Gives the purge volumes between the materials of bodies printed together, with the values each material uses.",
+    "query": "purge_volumes",
+    "section": "Purge volumes",
+    "sections": [],
+    "text": "Purge volumes\n\n| Query | Fields | Result |\n|---|---|---|\n| `purge_volumes` | `bodies` (uids of the bodies printed, in order; the design's but a [reference wing](solid-features.md#wing-structure-ribs-and-spars-made-to-a-wing) when left out) | `multiplier`; `slots`: `{material, name, color, appearance, purge_into, purge_out, bodies}` (the export's slots, above; the values used: the material's own or its colour's); `volumes[from][to]`: `{computed, volume, edited}` (`volume` the one used, `edited` set by hand) |\n\n## A filament's colour is its appearance\n\n- **What prints.** The appearance a body prints with is its own, else\n  that of the component whose default material it is made of, else the\n  material's default; `print_settings`' `filament` gives it as\n  `appearance`, and its colour is the filament's `filament_colour`.\n  The [export](#export-to-a-slicer) makes a filament slot per material and\n  appearance in the order of first use: two bodies of one material in two\n  colours are two slots with the same values (the material's and its\n  variant's) and different colours, as the slicer's colour map and an\n  automatic material system take them. The `purge_volumes` query makes\n  the same slots ([Purge volumes](#purge-volumes)). The warning for more\n  filaments than the printer has slots counts these slots.\n",
+    "truncated": false
+  }
+]

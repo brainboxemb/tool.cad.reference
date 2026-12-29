@@ -1,0 +1,108 @@
+[
+  {
+    "brief": false,
+    "command": "pose_occurrence",
+    "path": "Assembly poses and positions > Assembly Pose",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Moves an occurrence that no joint, constraint or rigid group holds from where it is shown, for this session only: its pose. Its Assembly Pose turns on. Not saved, no undo step, no timeline feature; refused for a joined, grounded, patterned or linked occurrence. Result: occurrence, assembly_pose {on, posed, joined}. Its reference: model_reference {\"command\": \"pose_occurrence\"}.",
+      "examples": [
+        {
+          "by": {
+            "translation": [
+              0,
+              40,
+              0
+            ]
+          },
+          "cmd": "pose_occurrence",
+          "occurrence": "Arm:1"
+        }
+      ],
+      "properties": {
+        "by": {
+          "description": "The motion in the design's coordinates: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\"translation\": [x, y, z] (mm, default 0), \"rotation\": {\"axis\": [x, y, z], \"angle\": a number in radians or a text with an angle unit (\"90 deg\"), right-handed}} (the rotation about an axis through the origin, applied first)",
+          "oneOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "maxItems": 4,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "rotation": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "angle": {
+                      "description": "Radians, or a text with an angle unit (\"90 deg\", \"1.5 rad\"), read once",
+                      "type": [
+                        "number",
+                        "string"
+                      ]
+                    },
+                    "axis": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "axis",
+                    "angle"
+                  ],
+                  "type": "object"
+                },
+                "translation": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        },
+        "cmd": {
+          "const": "pose_occurrence"
+        },
+        "occurrence": {
+          "description": "The occurrence: a path from the root (\"O1/O3\", \"Hinge:1/Arm:1\") or a uid or name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence",
+        "by"
+      ],
+      "title": "pose_occurrence",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Assembly Pose",
+    "sections": [],
+    "text": "Assembly poses and positions > Assembly Pose\n\n| Command | Fields | Result |\n|---|---|---|\n| `pose_occurrence` | `occurrence` (as above), `by` (a transform in the design's coordinates, rows or `{translation, rotation}` as `create_component`'s, an angle with its unit too; a rotation and a translation only) (both required) | `occurrence`, `assembly_pose`; an unjoined occurrence moved by `by` from where it is shown: its pose, its Assembly Pose on |\n\n#### Components and occurrences > Component commands and queries > Occurrences and placements in commands\n\n- A `transform` is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with `[0,\n  0, 0, 1]`), or `{\"translation\": [x, y, z], \"rotation\": {\"axis\": [x, y,\n  z], \"angle\": a}}` (both optional; the rotation about the origin comes\n  first). The same in `create_component`, `set_occurrence_transform`,\n  `copy_occurrence`, `paste_new`, `insert_component`, `insert_board` and\n  `pose_occurrence`'s `by`.\n\n- **A placement that cannot be read is refused naming its field** and\n  the form it takes, in a command array after its `commands[N]:`:\n  `transform: 3 or 4 rows of 4 numbers` (rows of another count or\n  length), `transform.translation: 3 numbers in millimeters`,\n  `transform.rotation: an object with axis and angle`,\n  `transform.rotation.axis: 3 numbers, not all zero`,\n  `transform.rotation.angle: a number in radians or an angle with its unit\n  (\"90 deg\")` (after what is wrong with a text: no angle unit, not an\n  angle, an unknown name), an unknown field by its name (``transform:\n  unknown field `scale`; …``); `pose_occurrence`'s names `by`.\n\n### Assembly poses and positions > Assembly Pose\n\n```json\n{\"cmd\": \"pose_occurrence\", \"occurrence\": \"Arm:1\", \"by\": {\"translation\": [0, 40, 0]}}\n{\"cmd\": \"set_assembly_pose\", \"occurrence\": \"Arm:1\", \"on\": true}\n{\"cmd\": \"reset_assembly_pose\", \"occurrence\": \"Arm:1\"}\n{\"cmd\": \"pose_by_move\", \"def\": {\"type\": \"move_occurrence\", \"occurrences\": [\"O1\"], \"transform\": {\"type\": \"translate_xyz\", \"x\": 0, \"y\": 40, \"z\": 0}}}\n```\n\n- **Refusals.** `pose_occurrence` and `pose_by_move` refuse a joined\n  occurrence (`a component that joints or constraints hold is not posed:\n  drag it to move it along them`), a grounded one (`a grounded component\n  is not posed: unground it to pose it`), one of a linked design, and a\n  `by` that is not a rotation and a translation (`a pose is a rotation\n  and a translation`). Every command of this section refuses an\n  occurrence a pattern places (`a component that a pattern places moves\n  only with its pattern`). `pose_by_move` refuses a definition that is\n  not a `move_occurrence` (`Pose Component moves components: pick a\n  component, not a body`).\n\n## Movement levels of components\n\nA component placed by the step just before (an insertion or a paste\nfollowed by its placement) is still being placed: its Move or placement\nis kept. The poses (`pose_occurrence`, `set_assembly_pose`,\n`reset_assembly_pose`, `pose_by_move`, `pose_occurrences`, `undo_pose`,\n`redo_pose`) change no design and are never\nrefused by the movement; the application refuses posing at the `joints`\nlevel itself. Let It Hang writes no placement and is not limited.\n\n## The history of drag poses\n\n| Command | Fields | Result |\n|---|---|---|\n| `pose_occurrences` | `occurrences` (at least one, each as `pose_occurrence`'s), `by` (as `pose_occurrence`'s) (both required) | `step` (the step's number), `occurrences` (each with `occurrence` and `assembly_pose`); each posed as `pose_occurrence` poses it, one recompute, all or none (its refusals). One inside another of them moves with that one. A `by` that moves nothing (under 0.1 µm, 1e-7 in the rotation) poses nothing: `step` null |\n| `undo_pose` | optional `step` (a step's number) | `label` (`Pose Arm:1, Cover:1`), `step`, `occurrences` (uids): each posed as it was before the drag, or not posed and its Assembly Pose off; all null and empty when there is nothing to take back. With `step` that one, also out of turn: it is then not kept for `redo_pose` |\n| `redo_pose` | none | as `undo_pose`: the drag taken back last made again |\n\n- **Only drags.** `pose_occurrence`, `pose_by_move`, `set_assembly_pose` and\n  `reset_assembly_pose` record nothing. What they posed otherwise since, and\n  what a joint, a grounding or a pattern holds now, a step leaves as it is;\n  a step with nothing left to move is passed over.\n",
+    "truncated": false
+  }
+]

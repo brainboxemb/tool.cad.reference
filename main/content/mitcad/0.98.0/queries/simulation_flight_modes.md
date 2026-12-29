@@ -1,0 +1,44 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "queries",
+  "referenceKind": "command",
+  "referenceVersion": "0.98.0",
+  "title": "simulation_flight_modes",
+  "type": "reference",
+  "url": "/mitcad/0.98.0/queries/simulation_flight_modes.html"
+}
+
+Queries · headless MCP
+
+[Native JSON](../../../../mitcad/0.98.0/queries/simulation_flight_modes.json)
+
+Simulation studies: test flight
+
+## Upstream example (not replay-verified)
+
+```json
+{
+  "query": "simulation_flight_modes",
+  "study": "Aircraft1"
+}
+```
+
+## Native reference text
+
+Simulation studies: test flight
+
+| Query | Fields | Result |
+|---|---|---|
+| `simulation_flight_modes` | `study`, `start` | `trim`, `modes`, `stable`, `notes` |
+
+## Simulation studies: experimental
+
+- **Answers with results** have `experimental` (`true`) and
+  `experimental_notice`, the text for the user: "MitCad Simulate is
+  experimental: its results can be wrong. Do not size a real part, wing or
+  machine by them alone. Check them by hand or with another program." They are
+  the answers of `solve_simulation_study` and `solve_simulation_range`, and of
+  the queries `simulation_results`, `simulation_report`,
+  `simulation_comparison`, `simulation_range`, `simulation_air_forces`,
+  `simulation_flight` and `simulation_flight_modes`. An answer with `solved`
+  false has no numbers and neither field.

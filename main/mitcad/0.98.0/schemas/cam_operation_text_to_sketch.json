@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Edit as Sketch of a V-Carve's typed text: makes the operation's typed text a sketch of its own in the design's root, on the work plane at the text's height (a text along an edge or curve along a fixed construction copy of it), and replaces the typed text by that sketch's whole text, so the V-Carve carves the same and follows edits of the sketch. One undo step. Result: sketch, text. Its reference: model_reference {\"command\": \"cam_operation_text_to_sketch\"}.",
+  "examples": [
+    {
+      "cmd": "cam_operation_text_to_sketch",
+      "operation": 4
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "cam_operation_text_to_sketch"
+    },
+    "operation": {
+      "description": "The V-Carve operation's id; it must have a typed text",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "operation"
+  ],
+  "title": "cam_operation_text_to_sketch",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

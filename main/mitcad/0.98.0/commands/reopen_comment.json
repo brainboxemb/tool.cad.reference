@@ -1,0 +1,53 @@
+[
+  {
+    "brief": false,
+    "command": "reopen_comment",
+    "path": "Comments",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Opens a comment again, with an optional reply saying why. Its reference: model_reference {\"command\": \"reopen_comment\"}.",
+      "examples": [
+        {
+          "cmd": "reopen_comment",
+          "id": "C1",
+          "text": "The wall is still 2 mm"
+        }
+      ],
+      "properties": {
+        "author": {
+          "description": "Set by MCP to the client's name; a value given is replaced",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "reopen_comment"
+        },
+        "id": {
+          "description": "The comment (C3)",
+          "minLength": 1,
+          "type": "string"
+        },
+        "text": {
+          "description": "A reply saying why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "id"
+      ],
+      "title": "reopen_comment",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Comments",
+    "sections": [],
+    "text": "Comments\n\n| Command | Fields | Result |\n|---|---|---|\n| `reopen_comment` | `id`, optional `text` (a reply saying why) and `author` | status `open`; undo step `Reopen C1`. An open comment without a `text` changes nothing; with one it gets the reply |\n\n## Comments\n\n**Editing.** A comment or one of its replies is edited after it was\nwritten, whoever wrote it (the user or an agent): its text changed,\nsingle images removed and new ones attached, in one command and one undo\nstep. Everything is checked before anything changes: a refusal leaves the\ncomment as it was, makes no undo step and uses no image id. The\nrefusals: `C1 has no reply 3 (replies are numbered from 1)`, `a comment\nneeds a text`, `a reply needs a text`, `C1 has no image A2`, `reply 1 of\nC1 has no image A1`, `image A2 is removed more than once`, and without\nany change asked `an edit gives a new text, images to attach or images to\nremove`. Replacing an image is removing it and attaching another in the\nsame edit. What stays: the author and the time of the comment or reply,\nits target and place, its other replies, the status and the resolution\n(an addressed comment stays addressed after its text changes; opening it\nagain is `reopen_comment`'s), and the images kept, with their ids and\nbytes. MCP passes the command as given (an edit names no author), and an\neffective edit grows the `comments` revision, so a subscriber of\n`mitcad://comments` hears of it.\n",
+    "truncated": false
+  }
+]

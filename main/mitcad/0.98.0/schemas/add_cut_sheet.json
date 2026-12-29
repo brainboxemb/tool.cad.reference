@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a cut sheet to a component's Drawings folder (the root's when left out): its material's size and the parts it starts with, laid out. Result: drawing, name, component, parts (their ids), sheets (each cut sheet made with its drawing, name, how many parts it has and how much of it they cover), warnings. Its reference: model_reference {\"command\": \"add_cut_sheet\"}.",
+  "examples": [
+    {
+      "cmd": "add_cut_sheet",
+      "height": 1220,
+      "name": "Plywood 12",
+      "width": 2440
+    },
+    {
+      "bodies": [
+        "Side",
+        {
+          "body": "Shelf",
+          "occurrence": "O2"
+        }
+      ],
+      "cmd": "add_cut_sheet",
+      "count": 2
+    }
+  ],
+  "properties": {
+    "bodies": {
+      "description": "The bodies it starts with as parts: each a body's uid or name, or {\"body\", \"occurrence\", \"count\", \"grain\"} with the occurrence path that places it, how many of it (the command's count when left out) and its grain (length, width or free; a BUILD panel's own, else free, when left out)",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      },
+      "type": "array"
+    },
+    "cmd": {
+      "const": "add_cut_sheet"
+    },
+    "component": {
+      "description": "The component (uid or name)",
+      "type": "string"
+    },
+    "count": {
+      "description": "How many of each",
+      "maximum": 1000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "cutting": {
+      "additionalProperties": false,
+      "description": "The plasma torch's settings of the cut sheet's grbl program; add_cut_sheet: each left out takes its default, edit_cut_sheet: each left out stays as it is",
+      "properties": {
+        "cut_height": {
+          "description": "The torch's height while it cuts, mm (1.5)",
+          "type": "number"
+        },
+        "feed": {
+          "description": "The cut feed, mm/min (2000)",
+          "type": "number"
+        },
+        "lead_in": {
+          "description": "The longest lead-in, mm (4)",
+          "type": "number"
+        },
+        "line_numbers": {
+          "default": false,
+          "description": "N words on every line",
+          "type": "boolean"
+        },
+        "pierce_delay": {
+          "description": "How long it waits after it fires, s (0.5)",
+          "type": "number"
+        },
+        "pierce_height": {
+          "description": "The torch's height while it pierces, mm (3.8)",
+          "type": "number"
+        },
+        "travel_height": {
+          "description": "The height it moves across at, mm (10)",
+          "type": "number"
+        },
+        "units": {
+          "description": "The program's units",
+          "enum": [
+            "millimetres",
+            "inches"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "edge": {
+      "description": "The room from the sheet's edges when it is not gap; mm or an expression",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "flat": {
+      "default": false,
+      "description": "Each body's Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face's outline; a sheet-metal body only, and no face",
+      "type": "boolean"
+    },
+    "gap": {
+      "description": "The room between two cuts and from the edges; as nested last when left out, else 5 mm; mm or an expression",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "grain": {
+      "description": "Which way the material's grain runs; along the width by default",
+      "enum": [
+        "width",
+        "height"
+      ],
+      "type": "string"
+    },
+    "height": {
+      "description": "The material's height (default 300); mm or an expression",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "kerf": {
+      "description": "The width the cut takes away, mm (0 to 10; 0: none) or an expression, for every part; null: From Rules, each part's own Sheet Rules' kerf. Outer outlines are cut half of it outside, holes half of it inside",
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Its name; default the next free one",
+      "type": "string"
+    },
+    "nest": {
+      "default": false,
+      "description": "The parts nested by their outlines; those that do not fit go on to further cut sheets of the same size",
+      "type": "boolean"
+    },
+    "offcut": {
+      "additionalProperties": false,
+      "description": "The offcut the first sheet is cut from: a closed sketch profile without holes; further sheets are width by height",
+      "properties": {
+        "region": {
+          "description": "The profile's region key in the sketch",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch (F7)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sketch",
+        "region"
+      ],
+      "type": "object"
+    },
+    "sheets": {
+      "description": "The most sheets the parts may take (an offcut not counted); as many as needed when left out",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "width": {
+      "description": "The material's width (default 600); mm or an expression",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "add_cut_sheet",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
