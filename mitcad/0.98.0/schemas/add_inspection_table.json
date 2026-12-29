@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Inspection Table (mitcad#6963): one row per inspection balloon of the drawing, on whatever sheet: its item, name, dimension, tolerance, fiducials, and blank cells to fill in by hand (fields of the exported PDF's form), with a final sign-off row. Starts with the format its sheet's template keeps. One undo step. Result: drawing, annotation. Its reference: model_reference {\"command\": \"add_inspection_table\"}.",
+  "examples": [
+    {
+      "at": [
+        20,
+        280
+      ],
+      "cmd": "add_inspection_table",
+      "drawing": "D1",
+      "own_columns": [
+        "Gauge"
+      ],
+      "sheet": 1
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "Its upper left corner: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "add_inspection_table"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "own_columns": {
+      "description": "The names of its own columns",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sheet": {
+      "default": 0,
+      "description": "The sheet by its index",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sign_off": {
+      "default": true,
+      "description": "The final sign-off row: Serial Number, Purchase Order, Company Name, Signatory, Date-Time, Signature",
+      "type": "boolean"
+    },
+    "table": {
+      "description": "Its settings: columns (item, name, dimension, tolerance, fiducial, inspected_value, inspection_date, inspector, own:<name>), sort, descending, title, column_formats, row_height, header_row, header_style, split_rows, dock (model_reference {\"section\": \"Inspection balloons, fiducials and inspection tables\"})",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "at"
+  ],
+  "title": "add_inspection_table",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

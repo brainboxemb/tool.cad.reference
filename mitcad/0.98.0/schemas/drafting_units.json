@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets a drawing's 2D drafting unit and formats (mitcad#4900) in one undo step: the unit its model space's lengths are in, which the drafting commands and queries take and give (a sheet's paper space stays in millimeters), and how lengths and angles are typed and shown. The values stay as they are. Fields left out keep theirs. Result: drawing, units. Its reference: model_reference {\"command\": \"drafting_units\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_units",
+      "drawing": "D1",
+      "length_format": "architectural",
+      "length_precision": 4,
+      "unit": "inches"
+    }
+  ],
+  "properties": {
+    "angle_base": {
+      "description": "The direction of angle 0, radians",
+      "type": "number"
+    },
+    "angle_clockwise": {
+      "description": "Angles grow clockwise",
+      "type": "boolean"
+    },
+    "angle_format": {
+      "enum": [
+        "degrees",
+        "degrees_minutes_seconds",
+        "gradians",
+        "radians",
+        "surveyor"
+      ],
+      "type": "string"
+    },
+    "angle_precision": {
+      "maximum": 8,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "cmd": {
+      "const": "drafting_units"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "length_format": {
+      "enum": [
+        "scientific",
+        "decimal",
+        "engineering",
+        "architectural",
+        "fractional"
+      ],
+      "type": "string"
+    },
+    "length_precision": {
+      "description": "Decimal places, or the fraction's denominator as a power of 2",
+      "maximum": 8,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "unit": {
+      "description": "The unit",
+      "enum": [
+        "unitless",
+        "inches",
+        "feet",
+        "miles",
+        "millimeters",
+        "centimeters",
+        "meters",
+        "kilometers",
+        "microinches",
+        "mils",
+        "yards",
+        "angstroms",
+        "nanometers",
+        "microns",
+        "decimeters",
+        "decameters",
+        "hectometers",
+        "gigameters",
+        "astronomical_units",
+        "light_years",
+        "parsecs",
+        "us_survey_feet",
+        "us_survey_inches",
+        "us_survey_yards",
+        "us_survey_miles"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "drafting_units",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

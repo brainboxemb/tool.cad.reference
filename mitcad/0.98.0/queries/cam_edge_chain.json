@@ -1,0 +1,19 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "body": "F2.b0",
+      "edge": "E{F2:end_b|F2:side(c1)}",
+      "query": "cam_edge_chain",
+      "setup": 1
+    },
+    "path": "CAM: setups, operations and machines > CAM setup and operation queries",
+    "permitted": true,
+    "purpose": "Gives the loop of edges round the face beside an edge that is level with a CAM setup's work plane, in order from the edge: the whole outline one picked edge stands for.",
+    "query": "cam_edge_chain",
+    "section": "CAM setup and operation queries",
+    "sections": [],
+    "text": "CAM: setups, operations and machines > CAM setup and operation queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_edge_chain` | `setup` (id or name), `body`, `edge` (its name), `occurrence` (the path it was picked in, as an operation's input; left out: the body's only placement), `any_height` (true for the Boundary of a 3-axis operation; false) | `{face, edges}`: the level face's name and the loop's edge names in order ([Select Chain](#select-chain-the-outline-of-an-edge)) |\n\n### CAM: an operation's fields > Select Chain: the outline of an edge\n\n`cam_edge_chain` gives the whole outline one picked edge stands for, so\nthat a contour round a slot, a hole or a part's outside needs one click:\nthe face beside the edge that is level with the setup's work plane (its\nplane, placed by the occurrence the edge was picked in, across the work\nZ), and the edges of that face's boundary loop that holds the edge,\nstarting at the edge and going round the loop counterclockwise seen from\nabove the work plane, however the geometry kernel lists or turns them.\nThe face's other loops (the outside of a slot's face, its holes) stay\nout; the loop is followed corner to corner, not along tangency only, so a\nrectangular slot gives its four edges. The application's **Select Chain**\n(app/COMMANDS.md, the Contour panel's Outlines, 2D Chamfer's Edges, the\nAreas of Pocket and Adaptive Clearing) adds them.\n",
+    "truncated": false
+  }
+]

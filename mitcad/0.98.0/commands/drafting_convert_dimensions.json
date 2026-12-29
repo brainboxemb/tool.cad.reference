@@ -1,0 +1,61 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_convert_dimensions",
+    "path": "2D drafting > `drafting_convert_dimensions`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Converts associative dimensions of a drawing's 2D drafting into annotational dimensional constraints of their values, styles and text places (mitcad#4753), one undo step; the dimensions go. Refused for one not tied to what it measures. Result: drawing, constraints. Its reference: model_reference {\"command\": \"drafting_convert_dimensions\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_convert_dimensions",
+          "dimensions": [
+            "3C"
+          ],
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_convert_dimensions"
+        },
+        "dimensions": {
+          "description": "The dimensions, by handle",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "sheet": {
+          "description": "A sheet (from 0): its paper space; left out, the model space",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "dimensions"
+      ],
+      "title": "drafting_convert_dimensions",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_convert_dimensions`",
+    "sections": [
+      "`drafting_convert_dimensions`"
+    ],
+    "text": "### `drafting_convert_dimensions`\n\n```json\n{\"cmd\": \"drafting_convert_dimensions\", \"drawing\": \"D1\", \"dimensions\": [\"3C\"]}\n```\n\n- Each associative dimension tied to what it measures\n  (aligned, a horizontal or vertical linear, radius, diameter, a\n  two-line angular) becomes an annotational dimensional constraint of\n  its value, style and text place; the dimension goes. Answer:\n  `constraints`.\n\n\n### 2D drafting: a long multiline text panned > 2D drafting: Radius, Diameter and Arc Length on a polyline's arc segment\n\nThe dimension follows the polyline moved, stretched or edited by its\ngrips: a vertex moved with the bulge kept changes the arc's center and\nradius, and the dimension measures it again. A tie whose segment is no\nlonger an arc (its bulge made 0) or no longer there is let go. A point\nsnapped to an arc segment's center ties to it too. A radius or diameter\non an arc segment converts into a dimensional constraint on that segment\n(`drafting_convert_dimensions`: a Radius or Diameter constraint on the\npolyline's `segment`).\n",
+    "truncated": false
+  }
+]

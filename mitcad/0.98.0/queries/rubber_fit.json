@@ -1,0 +1,37 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "rubber_fit",
+      "rubber": {
+        "curve": [
+          [
+            1,
+            0
+          ],
+          [
+            1.2,
+            0.5
+          ],
+          [
+            1.6,
+            1.1
+          ],
+          [
+            2,
+            1.5
+          ]
+        ],
+        "law": "mooney_rivlin"
+      }
+    },
+    "path": "Rubber in nonlinear studies",
+    "permitted": true,
+    "purpose": "Gives a rubber's constants for a nonlinear study, of a material or of values to try: fitted to a tensile test's curve, with the law drawn over the measured points, the stretches it holds for and how the other laws fit, or estimated from a Shore A hardness.",
+    "query": "rubber_fit",
+    "section": "Rubber in nonlinear studies",
+    "sections": [],
+    "text": "Rubber in nonlinear studies\n\n| Query | Fields | Result |\n|---|---|---|\n| `rubber_fit` | `material` (an id of the design) or `rubber` (the object above, to try before a material has it; `poissons_ratio`), `units` (`metric`, the default: MPa; `imperial`: psi) | `law`, `title`, `source` (`constants`, `curve`, `shore_a`), `estimate` and `estimate_source`, `constants`, `shear_modulus`, `youngs_modulus`, `poissons_ratio`, `bulk_modulus`, `range` (the curve's lowest and highest stretch) and `holds_to` (null when not known), `deviation` (the largest from a point, a share of its stress), `measured` and `fitted` (`[stretch, stress]` points to draw), `unit`, and with a curve `laws`: each law's `deviation` or `problem` |\n\n## Rubber in nonlinear studies\n\nA material's `rubber` gives the law a nonlinear study calculates a body of\nrubber or TPU by; with it, or without, a nonlinear study with large\ndisplacements takes contacts that open and slide:\n\n```json\n{\"query\": \"rubber_fit\", \"material\": \"strip\", \"units\": \"metric\"}\n```\n\nValues that give no usable law are refused in the words of `edit_material`.\nThe Materials window's Rubber group tries what is typed with this query.\n",
+    "truncated": false
+  }
+]

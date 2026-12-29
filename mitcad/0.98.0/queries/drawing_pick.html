@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>drawing_pick – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Drawing annotations’ commands and queries &gt; `drawing_pick`
+Native reference text Drawing annotations’ commands and queries &gt; drawing_pick
+Query Fields Result drawing_pick drawing, sheet (0), view (the smallest drawn view there when left out), at (a sheet point), type (an annotation type: what it picks) or want (any, point, line, circle, snap, datum, edge, dimension, round, straight; neither given: dimension, the Dimension tool’s Auto), outline, from, from_edge, tangent, choices, quadrants, break, pick, prepare view, pick, seen, at, items, and what the pick is (below); &#34;pick&#34;: null where the click picks nothing Views &gt; Auxiliary views add_drawing_view with &#34;type&#34;: &#34;auxiliary&#34;, parent (a base, projected, section, detail or auxiliary view) and edge: a model edge as drawing_pick answers it ({&#34;body&#34;, &#34;edge&#34;}, with occurrence), or a sheet point [x, y] where the parent’s straight edge nearest it is found (want: line). It must be a whole straight edge the parent draws as a line of some length: an edge seen as a point, a curved edge, a point of an edge or a face is refused with “an auxiliary view is taken square to a straight edge of its parent: what was picked is no straight line there”. edge on another type is refused. A parent that is a Flat Pattern view, or a detail of one, is refused with the drawing’s own refusal, “a Flat Pattern view has no projected, auxiliary or section views”, before the edge is looked for on the parent (the ViewType Auxiliary arm of add_view_command, core/model-api/src/drawings.rs). Views &gt; Hidden views What a hidden view takes with it. A hidden view is still worked out with its sheet (the views from it follow its scale, place and turn), but nothing of it is drawn: its lines, label, centre marks, retrieved dimensions and the model’s annotations it would bring in (left to the other views), its annotations (whatever their own hidden), the lines, arcs and texts drawn in it, and what the views from it draw on it (a section’s line, a detail’s circle). Its projected, section and detail views stay drawn, as they show their own projections; a section’s line and a detail’s circle are drawn while both the view and its parent are shown, so a hidden section or detail takes its mark off its parent too. A laid out section without a parent is marked on the first view drawn that sees its plane edge on. The drawing query lists a hidden view (hidden: true) without a box, group or label_box, so that the application neither draws nor picks it; drawing_pick without a view does not find one. An annotation not drawn is listed among the sheet’s annotations with shown: false (hidden: its own flag), broken false and no box or label, and is not laid out (no warning about it); a drawn one has shown: true, hidden: false. The export (export_drawing, mitcad-cli export-drawing) and File › Print draw the sheet as the query does, so they leave hidden items out; reopened, the design draws them hidden as it was saved. The title block’s bodies, material and mass still count a hidden view’s bodies: the view is part of the drawing." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.98.0/queries/drawing_pick.html" itemprop="url" />
+
+<meta property="og:title" content="drawing_pick">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Drawing annotations&rsquo; commands and queries &gt; `drawing_pick`
+Native reference text
+    Drawing annotations&rsquo; commands and queries &gt; drawing_pick
+
+	
+			
+					Query
+					Fields
+					Result
+			
+	
+	
+			
+					drawing_pick
+					drawing, sheet (0), view (the smallest drawn view there when left out), at (a sheet point), type (an annotation type: what it picks) or want (any, point, line, circle, snap, datum, edge, dimension, round, straight; neither given: dimension, the Dimension tool&rsquo;s Auto), outline, from, from_edge, tangent, choices, quadrants, break, pick, prepare
+					view, pick, seen, at, items, and what the pick is (below); &quot;pick&quot;: null where the click picks nothing
+			
+	
+
+Views &gt; Auxiliary views
+    
+add_drawing_view with &quot;type&quot;: &quot;auxiliary&quot;, parent (a base,
+projected, section, detail or auxiliary view) and edge: a model edge
+as drawing_pick answers it ({&quot;body&quot;, &quot;edge&quot;}, with occurrence), or
+a sheet point [x, y] where the parent&rsquo;s straight edge nearest it is
+found (want: line). It must be a whole straight edge the parent draws
+as a line of some length: an edge seen as a point, a curved edge, a
+point of an edge or a face is refused with &ldquo;an auxiliary view is taken
+square to a straight edge of its parent: what was picked is no straight
+line there&rdquo;. edge on another type is refused. A parent that is a Flat
+Pattern view, or a detail of one, is refused with the drawing&rsquo;s own
+refusal, &ldquo;a Flat Pattern view has no projected, auxiliary or section
+views&rdquo;, before the edge is looked for on the parent (the ViewType
+Auxiliary arm of add_view_command, core/model-api/src/drawings.rs).
+
+Views &gt; Hidden views
+    What a hidden view takes with it. A hidden view is still worked out
+with its sheet (the views from it follow its scale, place and turn), but
+nothing of it is drawn: its lines, label, centre marks, retrieved
+dimensions and the model&rsquo;s annotations it would bring in (left to the
+other views), its annotations (whatever their own hidden), the lines,
+arcs and texts drawn in it, and what the views from it draw on it (a
+section&rsquo;s line, a detail&rsquo;s circle). Its projected, section and detail
+views stay drawn, as they show their own projections; a section&rsquo;s line
+and a detail&rsquo;s circle are drawn while both the view and its parent are
+shown, so a hidden section or detail takes its mark off its parent too.
+A laid out section without a parent is marked on the first view drawn
+that sees its plane edge on. The drawing query lists a hidden view
+(hidden: true) without a box, group or label_box, so that the
+application neither draws nor picks it; drawing_pick without a view
+does not find one. An annotation not drawn is listed among the sheet&rsquo;s
+annotations with shown: false (hidden: its own flag), broken
+false and no box or label, and is not laid out (no warning about
+it); a drawn one has shown: true, hidden: false. The export
+(export_drawing, mitcad-cli export-drawing) and File › Print draw the
+sheet as the query does, so they leave hidden items out; reopened, the
+design draws them hidden as it was saved. The title block&rsquo;s bodies,
+material and mass still count a hidden view&rsquo;s bodies: the view is part
+of the drawing.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.98.0/queries/drawing_pick.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="drawing_pick">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Drawing annotations’ commands and queries &gt; `drawing_pick`
+Native reference text Drawing annotations’ commands and queries &gt; drawing_pick
+Query Fields Result drawing_pick drawing, sheet (0), view (the smallest drawn view there when left out), at (a sheet point), type (an annotation type: what it picks) or want (any, point, line, circle, snap, datum, edge, dimension, round, straight; neither given: dimension, the Dimension tool’s Auto), outline, from, from_edge, tangent, choices, quadrants, break, pick, prepare view, pick, seen, at, items, and what the pick is (below); &#34;pick&#34;: null where the click picks nothing Views &gt; Auxiliary views add_drawing_view with &#34;type&#34;: &#34;auxiliary&#34;, parent (a base, projected, section, detail or auxiliary view) and edge: a model edge as drawing_pick answers it ({&#34;body&#34;, &#34;edge&#34;}, with occurrence), or a sheet point [x, y] where the parent’s straight edge nearest it is found (want: line). It must be a whole straight edge the parent draws as a line of some length: an edge seen as a point, a curved edge, a point of an edge or a face is refused with “an auxiliary view is taken square to a straight edge of its parent: what was picked is no straight line there”. edge on another type is refused. A parent that is a Flat Pattern view, or a detail of one, is refused with the drawing’s own refusal, “a Flat Pattern view has no projected, auxiliary or section views”, before the edge is looked for on the parent (the ViewType Auxiliary arm of add_view_command, core/model-api/src/drawings.rs). Views &gt; Hidden views What a hidden view takes with it. A hidden view is still worked out with its sheet (the views from it follow its scale, place and turn), but nothing of it is drawn: its lines, label, centre marks, retrieved dimensions and the model’s annotations it would bring in (left to the other views), its annotations (whatever their own hidden), the lines, arcs and texts drawn in it, and what the views from it draw on it (a section’s line, a detail’s circle). Its projected, section and detail views stay drawn, as they show their own projections; a section’s line and a detail’s circle are drawn while both the view and its parent are shown, so a hidden section or detail takes its mark off its parent too. A laid out section without a parent is marked on the first view drawn that sees its plane edge on. The drawing query lists a hidden view (hidden: true) without a box, group or label_box, so that the application neither draws nor picks it; drawing_pick without a view does not find one. An annotation not drawn is listed among the sheet’s annotations with shown: false (hidden: its own flag), broken false and no box or label, and is not laid out (no warning about it); a drawn one has shown: true, hidden: false. The export (export_drawing, mitcad-cli export-drawing) and File › Print draw the sheet as the query does, so they leave hidden items out; reopened, the design draws them hidden as it was saved. The title block’s bodies, material and mass still count a hidden view’s bodies: the view is part of the drawing.">
+	<meta itemprop="wordCount" content="8711">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="drawing_pick">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Drawing annotations’ commands and queries &gt; `drawing_pick`
+Native reference text Drawing annotations’ commands and queries &gt; drawing_pick
+Query Fields Result drawing_pick drawing, sheet (0), view (the smallest drawn view there when left out), at (a sheet point), type (an annotation type: what it picks) or want (any, point, line, circle, snap, datum, edge, dimension, round, straight; neither given: dimension, the Dimension tool’s Auto), outline, from, from_edge, tangent, choices, quadrants, break, pick, prepare view, pick, seen, at, items, and what the pick is (below); &#34;pick&#34;: null where the click picks nothing Views &gt; Auxiliary views add_drawing_view with &#34;type&#34;: &#34;auxiliary&#34;, parent (a base, projected, section, detail or auxiliary view) and edge: a model edge as drawing_pick answers it ({&#34;body&#34;, &#34;edge&#34;}, with occurrence), or a sheet point [x, y] where the parent’s straight edge nearest it is found (want: line). It must be a whole straight edge the parent draws as a line of some length: an edge seen as a point, a curved edge, a point of an edge or a face is refused with “an auxiliary view is taken square to a straight edge of its parent: what was picked is no straight line there”. edge on another type is refused. A parent that is a Flat Pattern view, or a detail of one, is refused with the drawing’s own refusal, “a Flat Pattern view has no projected, auxiliary or section views”, before the edge is looked for on the parent (the ViewType Auxiliary arm of add_view_command, core/model-api/src/drawings.rs). Views &gt; Hidden views What a hidden view takes with it. A hidden view is still worked out with its sheet (the views from it follow its scale, place and turn), but nothing of it is drawn: its lines, label, centre marks, retrieved dimensions and the model’s annotations it would bring in (left to the other views), its annotations (whatever their own hidden), the lines, arcs and texts drawn in it, and what the views from it draw on it (a section’s line, a detail’s circle). Its projected, section and detail views stay drawn, as they show their own projections; a section’s line and a detail’s circle are drawn while both the view and its parent are shown, so a hidden section or detail takes its mark off its parent too. A laid out section without a parent is marked on the first view drawn that sees its plane edge on. The drawing query lists a hidden view (hidden: true) without a box, group or label_box, so that the application neither draws nor picks it; drawing_pick without a view does not find one. An annotation not drawn is listed among the sheet’s annotations with shown: false (hidden: its own flag), broken false and no box or label, and is not laid out (no warning about it); a drawn one has shown: true, hidden: false. The export (export_drawing, mitcad-cli export-drawing) and File › Print draw the sheet as the query does, so they leave hidden items out; reopened, the design draws them hidden as it was saved. The title block’s bodies, material and mass still count a hidden view’s bodies: the view is part of the drawing.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.98.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.98.0/" aria-current="true">0.98.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-commands"><span>commands</span><small>623</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-features"><span>features</span><small>173</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-queries" aria-current="true"><span>queries</span><small>374</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.98.0/">0.98.0</a></nav>
+  <h1>drawing_pick</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.98.0/queries/drawing_pick.json">Native JSON</a>
+</p>
+<p>Drawing annotations&rsquo; commands and queries &gt; `drawing_pick`</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Drawing annotations&rsquo; commands and queries &gt; <code>drawing_pick</code></p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>drawing_pick</code></td>
+					<td><code>drawing</code>, <code>sheet</code> (0), <code>view</code> (the smallest drawn view there when left out), <code>at</code> (a sheet point), <code>type</code> (an annotation type: what it picks) or <code>want</code> (<code>any</code>, <code>point</code>, <code>line</code>, <code>circle</code>, <code>snap</code>, <code>datum</code>, <code>edge</code>, <code>dimension</code>, <code>round</code>, <code>straight</code>; neither given: <code>dimension</code>, the Dimension tool&rsquo;s Auto), <code>outline</code>, <code>from</code>, <code>from_edge</code>, <code>tangent</code>, <code>choices</code>, <code>quadrants</code>, <code>break</code>, <code>pick</code>, <code>prepare</code></td>
+					<td><code>view</code>, <code>pick</code>, <code>seen</code>, <code>at</code>, <code>items</code>, and what the pick is (below); <code>&quot;pick&quot;: null</code> where the click picks nothing</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="views--auxiliary-views">Views &gt; Auxiliary views<span class="hx:absolute hx:-mt-20" id="views--auxiliary-views"></span>
+    <a href="#views--auxiliary-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>add_drawing_view</code> with <code>&quot;type&quot;: &quot;auxiliary&quot;</code>, <code>parent</code> (a base,
+projected, section, detail or auxiliary view) and <code>edge</code>: a model edge
+as <code>drawing_pick</code> answers it (<code>{&quot;body&quot;, &quot;edge&quot;}</code>, with <code>occurrence</code>), or
+a sheet point <code>[x, y]</code> where the parent&rsquo;s straight edge nearest it is
+found (<code>want: line</code>). It must be a whole straight edge the parent draws
+as a line of some length: an edge seen as a point, a curved edge, a
+point of an edge or a face is refused with &ldquo;an auxiliary view is taken
+square to a straight edge of its parent: what was picked is no straight
+line there&rdquo;. <code>edge</code> on another type is refused. A parent that is a Flat
+Pattern view, or a detail of one, is refused with the drawing&rsquo;s own
+refusal, &ldquo;a Flat Pattern view has no projected, auxiliary or section
+views&rdquo;, before the <code>edge</code> is looked for on the parent (the ViewType
+Auxiliary arm of <code>add_view_command</code>, <code>core/model-api/src/drawings.rs</code>).</li>
+</ul>
+<h3 data-hextra-search-id="views--hidden-views">Views &gt; Hidden views<span class="hx:absolute hx:-mt-20" id="views--hidden-views"></span>
+    <a href="#views--hidden-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>What a hidden view takes with it.</strong> A hidden view is still worked out
+with its sheet (the views from it follow its scale, place and turn), but
+nothing of it is drawn: its lines, label, centre marks, retrieved
+dimensions and the model&rsquo;s annotations it would bring in (left to the
+other views), its annotations (whatever their own <code>hidden</code>), the lines,
+arcs and texts drawn in it, and what the views from it draw on it (a
+section&rsquo;s line, a detail&rsquo;s circle). Its projected, section and detail
+views stay drawn, as they show their own projections; a section&rsquo;s line
+and a detail&rsquo;s circle are drawn while both the view and its parent are
+shown, so a hidden section or detail takes its mark off its parent too.
+A laid out section without a parent is marked on the first view drawn
+that sees its plane edge on. The <code>drawing</code> query lists a hidden view
+(<code>hidden: true</code>) without a <code>box</code>, <code>group</code> or <code>label_box</code>, so that the
+application neither draws nor picks it; <code>drawing_pick</code> without a <code>view</code>
+does not find one. An annotation not drawn is listed among the sheet&rsquo;s
+<code>annotations</code> with <code>shown: false</code> (<code>hidden</code>: its own flag), <code>broken</code>
+false and no <code>box</code> or <code>label</code>, and is not laid out (no warning about
+it); a drawn one has <code>shown: true</code>, <code>hidden: false</code>. The export
+(<code>export_drawing</code>, <code>mitcad-cli export-drawing</code>) and File › Print draw the
+sheet as the query does, so they leave hidden items out; reopened, the
+design draws them hidden as it was saved. The title block&rsquo;s bodies,
+material and mass still count a hidden view&rsquo;s bodies: the view is part
+of the drawing.</p>
+<h3 data-hextra-search-id="section-views--a-fillets-cut-in-a-section-through-its-axis">Section views &gt; A fillet&rsquo;s cut in a section through its axis<span class="hx:absolute hx:-mt-20" id="section-views--a-fillets-cut-in-a-section-through-its-axis"></span>
+    <a href="#section-views--a-fillets-cut-in-a-section-through-its-axis" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A section whose plane runs through a torus face&rsquo;s axis (a fillet round a
+turned part, between a bore and a shoulder; within 0.001 mm of the axis,
+the planar cut lines&rsquo; tolerance) cuts the face along a circle of its
+tube&rsquo;s radius on each side of the axis; a section cuts a sphere face along
+a circle (the sphere&rsquo;s radius through its centre, smaller off it). Where
+the cut faces&rsquo; outlines run along such a circle, its pieces are picks of
+the section view (<code>drawing_pick</code>, a dimension&rsquo;s clicks), as a planar
+face&rsquo;s cut line pieces are:</p>
+<ul>
+<li>
+<p><code>{&quot;body&quot;, &quot;face&quot;, &quot;on_cut&quot;: [a, b]}</code>: the piece whole, seen end on as an
+arc of the circle (a whole circle where nothing breaks it). <code>on_cut</code> is
+the piece&rsquo;s middle in the face&rsquo;s own coordinates: on a torus the angle
+round its axis (radians, from the first of <code>face_axes(axis)</code> towards the
+second) and the tube&rsquo;s angle there (0 out from the axis, a quarter turn
+along it); on a sphere its longitude and latitude about the body&rsquo;s z
+axis. Each draw finds the piece that point lies on again, so a dimension
+on it follows the model (the fillet&rsquo;s radius changed).</p>
+</li>
+<li>
+<p>With <code>&quot;point&quot;: &quot;start&quot;</code> or <code>&quot;end&quot;</code>: an arc&rsquo;s ends, which a click takes
+where no edge&rsquo;s end is seen there; <code>&quot;center&quot;</code>: its centre.</p>
+</li>
+<li>
+<p><strong>Radius</strong> on a piece is the fillet&rsquo;s radius, <strong>Diameter</strong> twice it;
+<code>dimension</code> (Auto) makes a radius of an arc, a diameter of a whole
+circle. <code>drawing_pick</code> answers <code>&quot;seen&quot;: &quot;circle&quot;</code>, and <code>alone: true</code>.</p>
+</li>
+<li>
+<p>Where the view&rsquo;s torus outline arc seen from the side (<code>side</code>) lies on
+such a piece, the piece stands for it in the section&rsquo;s picks; a saved
+<code>side</code> pick still resolves. Views that are no sections, the straight
+cut lines of planar faces and of cylinders cut along their axis keep
+their own picks. A torus cut off its axis leaves curves that are no
+circles, and offers no such pick. A piece has no extreme points of its
+own (its ends stand for them).</p>
+</li>
+<li>
+<p>A pick that does not lie on a piece: <code>the point picked on the cut of the rounded face lies on no piece of it</code>; a section whose plane does not cut
+the face in a circle: <code>the section's plane no longer cuts the rounded face in a circle</code>.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="local-sections--a-local-sections-depth-picked-on-a-view-across-it">Local sections &gt; A local section&rsquo;s depth picked on a view across it<span class="hx:absolute hx:-mt-20" id="local-sections--a-local-sections-depth-picked-on-a-view-across-it"></span>
+    <a href="#local-sections--a-local-sections-depth-picked-on-a-view-across-it" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>add_local_section</code>, each entry of <code>local_sections</code> and
+<code>edit_local_section</code> take <code>depth_from: {&quot;view&quot;: v, &quot;pick&quot;: {…}}</code> or
+<code>depth_from: {&quot;view&quot;: v, &quot;at&quot;: [x, y]}</code>: the view <code>v</code> it is picked on, and
+the pick there as the <code>drawing_pick</code> query lists one (<code>body</code>,
+<code>occurrence</code>, <code>edge</code> or <code>face</code>, <code>point</code>), or a sheet point on <code>v</code> where
+the nearest pick is found as a dimension&rsquo;s click finds it (<code>want</code> <code>any</code>).
+<code>depth</code> is still given: the value kept for when the reference is given
+up, and cut while it is lost. <code>local_section_depth</code> and
+<code>edit_local_section</code>&rsquo;s <code>depth_from: null</code> give a pick up.</p>
+<h3 data-hextra-search-id="detail-views--edges-a-details-circle-cuts">Detail views &gt; Edges a detail&rsquo;s circle cuts<span class="hx:absolute hx:-mt-20" id="detail-views--edges-a-details-circle-cuts"></span>
+    <a href="#detail-views--edges-a-details-circle-cuts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Where the circle cuts an edge is a point.</strong> A pick <code>{&quot;body&quot;, &quot;edge&quot;, &quot;point&quot;: &quot;detail_start&quot;}</code> is where a straight edge, an arc or a circle
+first enters the detail&rsquo;s circle along it from its start;
+<code>&quot;detail_end&quot;</code> where it last leaves it before its end. Each is found
+again on every draw from the edge and the circle, so it follows the
+model and a moved or resized circle. Where the circle does not cut the
+edge on that side because that end lies inside it (a circle grown past
+it), the pick is that end, as <code>start</code> or <code>end</code>, and its annotation is
+not broken; only an edge with no piece inside the circle is refused
+(<code>the edge lies outside the detail's circle</code>). A click is offered only
+real cuts. <code>drawing_pick</code> offers them to a click as the ends of edges are
+(a point wins over an edge near it), the pick list names them <em>Detail
+boundary point of Body1</em>, and <code>drawing_corners</code> lists them with the
+ends. Off a detail (<code>only a detail view's circle cuts an edge</code>) and on
+anything but an edge picked alone (<code>where a detail's circle cuts an edge is picked by the edge alone</code>) they are refused. A free-form edge has
+none: its pick is its chord.</li>
+</ul>
+<h2 data-hextra-search-id="line-styles-in-drawing-views">Line styles in drawing views<span class="hx:absolute hx:-mt-20" id="line-styles-in-drawing-views"></span>
+    <a href="#line-styles-in-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>edit_drawing_line</code></td>
+					<td><code>drawing</code>, <code>view</code>; what: <code>body</code>, <code>occurrence</code>, <code>edge</code> (as a pick names them: an edge of a body by its topological name, a body alone, or an <code>occurrence</code> alone: every body it and its occurrences place), or <code>at</code> (a sheet point on the view: the edge a click there picks, <code>drawing_pick</code>&rsquo;s <code>&quot;want&quot;: &quot;edge&quot;</code>) with <code>of</code> (<code>edge</code> (default), <code>body</code>, <code>component</code>: the occurrence that places the picked body); <code>width</code> (<code>thin</code>, <code>thick</code>, <code>extra_thick</code>) and <code>pattern</code> (<code>continuous</code>, <code>dashed</code>, <code>chain</code>, <code>phantom</code>), <code>shown</code> (false: its lines left out of the view) and <code>color</code> (<code>auto</code>, <code>red</code>, <code>yellow</code>, <code>green</code>, <code>cyan</code>, <code>blue</code>, <code>magenta</code>, <code>gray</code>), one or more (a new choice starts as its lines are drawn: as its body&rsquo;s or occurrence&rsquo;s choice, else wide, continuous, the sheet&rsquo;s ink and shown; an existing one keeps what is not given); or <code>reset: true</code> (of a body or an occurrence it also draws again the lines of its edges left out); instead of <code>at</code> or the names, <code>edges</code>: several edges, each <code>{&quot;body&quot;, &quot;occurrence&quot;, &quot;edge&quot;}</code>, given the same choice</td>
+					<td><code>drawing</code>, <code>view</code>, <code>line</code> (the choice as kept, null after a reset), with <code>edges</code> <code>lines</code> (each one&rsquo;s); one undo step <code>Edit line in view 1 of Drawing1</code> or <code>Reset line in view 1 of Drawing1</code> (<code>Edit lines …</code>, <code>Reset lines …</code> with <code>edges</code>; <code>Hide edge …</code>, <code>Show edge …</code> when edges are given <code>shown</code> alone: <a href="#hide-one-edge-of-a-view">Hide one edge of a view</a>
+); a reset of what has no choice changes nothing</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>The query, files and exports.</strong> The <code>drawing</code> query&rsquo;s view gives
+<code>lines</code>, its choices in their file form (<code>body</code>, <code>occurrence</code>, <code>edge</code>,
+<code>width</code>, <code>pattern</code>); <code>drawing_pick</code> takes <code>&quot;want&quot;: &quot;edge&quot;</code> (an edge,
+whole, whatever its curve; one the view sees as no line, no circle and no
+arc is picked along the curve drawn, <code>seen</code> <code>curve</code>, its <code>items</code>
+<code>polyline</code>s with <code>closed</code>). Files: a view&rsquo;s <code>lines</code>, left out when empty;
+a component&rsquo;s copied drawing maps their bodies, occurrences and edges,
+and an occurrence moved to another parent takes their paths along, as
+annotations&rsquo; picks. The sheet, the PDF and SVG files and print draw a
+chosen line with its width&rsquo;s line width and its pattern&rsquo;s dashes. A DXF
+file&rsquo;s pen layers carry their line types and weights: <code>DASHED</code>, <code>CHAIN</code>
+and <code>PHANTOM</code> defined in the <code>LTYPE</code> table with their dashes (scaled with
+an inch file) on the dashed, long dash dotted and long dash double dotted
+layers (<code>PHANTOM</code>, <code>PHANTOM_THICK</code>, <code>PHANTOM_EXTRA_THICK</code> for the phantom
+pens), <code>CONTINUOUS</code> on the others, and each layer&rsquo;s weight the pen&rsquo;s width
+in hundredths of a millimetre (group 370: 13, 18, 35, 50, 70);
+<code>mitcad_dxf</code> writes and reads <code>Linetype</code> and <code>Layer::lineweight</code>. A DWG
+file&rsquo;s layers carry the same: each layer&rsquo;s weight (the flags&rsquo; line weight
+index, the default only for a layer without one), the drawing&rsquo;s own line
+types with their dashes in the <code>LTYPE</code> table and each layer pointing at
+its line type. Both files turn line weight display on (<code>$LWDISPLAY</code> 1 in
+an R2000 DXF, the header flag in the DWG), so the weights show when the
+file is opened.</p>
+<h3 data-hextra-search-id="lines-arcs-texts-centre-patterns-and-edge-extensions--centre-patterns-and-edge-extensions">Lines, arcs, texts, centre patterns and edge extensions &gt; Centre patterns and edge extensions<span class="hx:absolute hx:-mt-20" id="lines-arcs-texts-centre-patterns-and-edge-extensions--centre-patterns-and-edge-extensions"></span>
+    <a href="#lines-arcs-texts-centre-patterns-and-edge-extensions--centre-patterns-and-edge-extensions" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A centre pattern and an edge extension are refused when they cannot be
+drawn when added (a straight edge for a pattern, parallel edges), and
+broken when their picks are gone or do not draw them any more. Undo steps
+<code>Add centre pattern 7 to Drawing1</code>, <code>Add edge extension 8 to Drawing1</code>. The <code>drawing_pick</code> query&rsquo;s <code>type</code> picks circles for the
+first, straight edges for the second. A centre pattern&rsquo;s bolt circle and
+lines as picks: <a href="#picks-on-drawing-views">Picks on drawing views</a>
+.</p>
+<h2 data-hextra-search-id="picks-on-drawing-views">Picks on drawing views<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views"></span>
+    <a href="#picks-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A click on a sheet is picked by one picker: the <code>drawing_pick</code> query (its
+entry is in <a href="drawing-annotations.md">drawing-annotations.md</a>
+) and the
+picks of <code>add_drawing_annotation</code> and the other commands given as sheet
+points. A point (an edge&rsquo;s end, a circle&rsquo;s centre, a curve&rsquo;s extreme
+point) is within reach 2 mm of paper from the click, an edge, a circle, a
+round face or a piece of a cut line 3 mm; picks within 0.25 mm of paper
+of one another are as near. Every pick names model topology (a body, its
+occurrence, an edge or a face by its name), so an annotation measures the
+model geometry, not the lines the view draws, and follows a model edit
+that keeps the picked item&rsquo;s name. Picks already stored (an annotation&rsquo;s
+<code>pick</code> objects) resolve whatever the view draws; the rules of this
+section choose what a new click takes.</p>
+<h3 data-hextra-search-id="picks-on-drawing-views--what-a-click-takes">Picks on drawing views &gt; What a click takes<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--what-a-click-takes"></span>
+    <a href="#picks-on-drawing-views--what-a-click-takes" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>drawing_pick</code> and a command&rsquo;s picks given as sheet points take only what
+the view draws, for every <code>type</code> and <code>want</code> but <code>snap</code> (<code>snap</code> takes any
+point):</p>
+<ul>
+<li>
+<p><strong>Seams</strong>: a seam (an edge between a face and itself) and its ends are
+left out, unless the seam lies on a visible line of the view where the
+click is nearest it (a revolved body&rsquo;s outer outline).</p>
+</li>
+<li>
+<p><strong>Edges seen end on</strong>: an edge the view sees as a point, and its ends,
+are left out; a corner there is still the drawn edges&rsquo; ends that meet
+there.</p>
+</li>
+<li>
+<p><strong>Rim points</strong>: an extreme point of a whole circle or of a round face
+seen end on (a hole&rsquo;s) is left out of a plain click, which takes the
+circle instead; an arc&rsquo;s, a silhouette&rsquo;s and the extreme points of a
+round face seen from the side stay, as they stand for a drawn line (the
+top of a bend&rsquo;s outline). <code>choices</code> lists them, and so does <code>tangent</code>
+(<a href="#tangent-near-and-tangent-far">Tangent Near and Tangent Far</a>
+).</p>
+</li>
+<li>
+<p><strong>Centres</strong>: a centre (<code>&quot;point&quot;: &quot;center&quot;</code>) is taken only where a centre
+mark or a centre line the view draws (its automatic ones, its
+<code>center_mark</code>, <code>center_pattern</code> and <code>centerline</code> annotations) passes
+within 0.05 mm of paper of it; else a circle within reach is taken, and
+a dimension to it measures to its centre. <code>want: point</code> takes a circle&rsquo;s
+centre through its circle. Where no centre lies within the click&rsquo;s
+reach, a click on a centre mark&rsquo;s line takes the centre
+(<a href="#centre-lines-and-centre-pattern-circles">Centre lines and centre pattern circles</a>
+).</p>
+</li>
+<li>
+<p><strong>Hidden and tangent lines</strong>: an edge, its end (<code>start</code>, <code>end</code>) or its
+extreme point that lies, where the click is nearest it, on a hidden line
+of a view whose style has no <code>hidden_lines</code> (or that draws none: a
+section view and a detail of one), or on a tangent
+line of a view whose style has no <code>tangent_edges</code>, is left out. Where
+the view draws the line (hidden lines dashed, tangent edges thin) the
+click takes it. What lies on a line the view draws (a visible line, a
+cut face&rsquo;s outline, a hidden line it shows) is always taken. To tell a
+hidden or a tangent line from one the view leaves out for another reason
+(a thread&rsquo;s convention), the bodies near the click are projected again
+with every line (kept in the drawing cache, <a href="#picks-kept-between-picks">Picks kept between
+picks</a>
+); an edge on no line of that
+projection, or on a visible line of it, is taken. A drawing drawn only
+from the cache takes the edge.</p>
+</li>
+<li>
+<p><strong>Round faces seen from the side</strong> (<code>seen</code> <code>axis</code>): left out of a plain
+click when neither of its two outlines (its radius either side of its
+axis; half of four points along each within a tenth of its radius, as
+the automatic centrelines judge a drawn face) lies on a line the view
+draws while one lies on a hidden or a tangent line of the projection
+with every line. A face on no line of that projection is taken.</p>
+</li>
+<li>
+<p><strong>A straight edge drawn along a round face&rsquo;s axis</strong> (both its ends on
+the axis&rsquo;s line, within 0.05 mm of paper): a click on the axis (within
+half the radius) for <code>any</code>, <code>dimension</code> or <code>datum</code> takes that edge
+rather than the face, whichever is nearer the eye; <code>round</code> and <code>circle</code>
+take the face.</p>
+</li>
+<li>
+<p><strong>A line the view draws is its straight edge&rsquo;s</strong>: a click for anything
+(<code>want</code> <code>any</code>, <code>dimension</code> or <code>datum</code>, the Dimension tool&rsquo;s Auto, a
+linear dimension, a note) that finds a round face seen from the side on
+its outline, nearer the outline than half its radius from its axis,
+takes the straight edge drawn along that outline within 3 mm of paper,
+parallel to the axis: where a rounded tube&rsquo;s corner meets its flat side
+the edge lies on the tube&rsquo;s long line, which is also the round face&rsquo;s
+outline, and alone it gives the tube&rsquo;s length. A click on the face&rsquo;s
+axis keeps the face, and the <code>radius</code>, <code>diameter</code> and centre mark types
+(<code>want</code> <code>circle</code>) pick the face on its outline too.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="picks-on-drawing-views--edges-and-faces-stored-as-splines">Picks on drawing views &gt; Edges and faces stored as splines<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--edges-and-faces-stored-as-splines"></span>
+    <a href="#picks-on-drawing-views--edges-and-faces-stored-as-splines" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A drawing reads the edges and faces of the bodies its views show
+(<code>DrawingAnnotationsOps::geometry_kept</code>, the body geometry <code>drawing_pick</code>,
+the Dimension tool and <code>add_drawing_annotation</code> pick from) as the <code>edges</code>
+and <code>faces</code> queries do (<a href="core.md#faces-and-edges-with-geometry">Faces and edges with
+geometry</a>
+): an edge stored as a
+B-spline or Bezier curve within 1e-6 mm of a line or a circle is that line
+or circle, and a face stored as a B-spline, Bezier, revolution or
+extrusion surface within 1e-6 mm of a plane or a cylinder is that one
+(<code>face_lists::recognise_listed_edges</code> and <code>recognise_listed_faces</code>, which
+ask <code>Kernel::recognised_edge_geometries</code> and
+<code>Kernel::recognised_face_geometries</code> about the stored ones only). A body
+folded by <code>sheet_fold</code> or a sheet feature stores its flanges&rsquo; planes, its
+bends&rsquo; cylinders and its holes&rsquo; rims as splines, and so does the developed
+blank of a Flat Pattern view. In such views:</p>
+<ul>
+<li>
+<p>a hole&rsquo;s rim seen end on, or its wall, gives its diameter, a rounded
+slot&rsquo;s end and a bend&rsquo;s arc seen end on their true radius, and a hole&rsquo;s
+wall seen from the side its diameter, to the Diameter and Radius types
+and to the Dimension tool&rsquo;s Auto;</p>
+</li>
+<li>
+<p>two straight flange edges give the angle between them as the view sees
+it, to the Angle type and to Auto;</p>
+</li>
+<li>
+<p>linear dimensions are picked on the edges&rsquo; true lines.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="picks-on-drawing-views--silhouettes-and-extreme-points">Picks on drawing views &gt; Silhouettes and extreme points<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--silhouettes-and-extreme-points"></span>
+    <a href="#picks-on-drawing-views--silhouettes-and-extreme-points" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Silhouettes.</strong> <code>drawing_pick</code> (and a command&rsquo;s picks given as sheet
+points) finds, beside each body&rsquo;s edges and faces, the silhouettes of its
+curved faces other than cylinders (cones, spheres, tori, free-form faces)
+seen along the view&rsquo;s direction, as the geometry kernel works them out
+(<code>Kernel::face_silhouettes</code>, kept per body version and direction). A
+torus seen from the side keeps its tube&rsquo;s arcs either side of its axis
+(<code>side</code>); a silhouette on an edge&rsquo;s line is that edge. A silhouette that
+is a line, or a circle or an arc seen end on (a torus&rsquo;s outer and inner
+outlines seen along its axis and a sphere&rsquo;s outline are their circles,
+taken from the surface), is picked whole: its pick is the face with
+<code>outline</code>, a point of it in its body&rsquo;s coordinates, and the answer&rsquo;s
+<code>seen</code> is <code>line</code> or <code>circle</code>. Alone it makes what an edge of its kind
+makes: an arc a <code>radius</code>, a circle a <code>diameter</code>, a line its length
+(between its extreme points along it). A silhouette of another curve is
+picked by its extreme points only. Each time the view is drawn the outline
+is found again: of the face&rsquo;s silhouettes seen along the view&rsquo;s direction,
+the one nearest that point, so it follows the model; when the face has
+none there the annotation is broken, its <code>error</code> <code>the outline of a curved face it was picked on is gone: the view no longer sees the face turn away there</code>.</p>
+<p><strong>Extreme points.</strong> A pick&rsquo;s <code>extreme</code> (a direction in its body&rsquo;s
+coordinates) makes it the point of what the rest of it names (an edge, a
+round face seen from the side or end on, a torus face&rsquo;s side, an outline)
+that lies furthest that way as the view sees it: a circle&rsquo;s point facing
+that way (an arc&rsquo;s, or its end furthest that way), a line&rsquo;s end (its
+middle when it runs square to the direction), a round face&rsquo;s outline on
+that side. <code>drawing_pick</code> with <code>want</code> <code>any</code>, <code>point</code>, <code>snap</code> or neither
+(<code>dimension</code>) offers as points the extreme points of each silhouette
+along the view&rsquo;s x and y, and takes <code>from</code>, a sheet point (the Dimension
+tool sends its first pick&rsquo;s): then also those of circles seen end on and
+round faces seen from the side along the view&rsquo;s x and y, and of each of
+these and the silhouettes along the line from <code>from</code> (its farthest and
+its nearest point), for an aligned dimension. One where a pick&rsquo;s point
+already is (an edge&rsquo;s end) is that pick. Its <code>seen</code> is <code>point</code>; alone it
+waits for a second pick (<code>&quot;alone&quot;: false</code>). A linear dimension from an
+edge to an extreme point measures to that point, so a vertical one from a
+bend&rsquo;s straight bottom edge to the top of its outline reads its overall
+height; the pick follows the model as the rest of it does. <code>extreme</code>
+takes no <code>point</code>, <code>on_face</code>, <code>on_cut</code> or <code>drawn</code>; <code>outline</code> is a pick of a
+curved face alone (with <code>point</code> <code>center</code>: a circle outline&rsquo;s centre).
+Refused picks: <code>an outline is a pick of a curved face alone</code>, <code>an extreme point is of an edge, a round face or an outline picked whole</code>.</p>
+<h3 data-hextra-search-id="picks-on-drawing-views--tangent-near-and-tangent-far">Picks on drawing views &gt; Tangent Near and Tangent Far<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--tangent-near-and-tangent-far"></span>
+    <a href="#picks-on-drawing-views--tangent-near-and-tangent-far" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>From an edge.</strong> <code>drawing_pick</code> takes <code>from_edge</code>, the first pick&rsquo;s
+straight edge on the sheet (its two ends, sheet mm; the Dimension tool
+sends it with <code>from</code> when its first pick is a straight edge). Its second
+pick (<code>want</code> <code>any</code>, <code>point</code>, <code>snap</code> or neither) then also finds the
+extreme points along the edge&rsquo;s normal, both ways, of circles and arcs
+seen end on, round faces seen from the side and silhouettes: centre ±
+radius square to the edge. An arc that does not reach that point gives
+its end nearest it (<code>Seen::extreme</code>); one where a pick&rsquo;s point already is
+(an edge&rsquo;s end) is that pick. A whole circle&rsquo;s such points are rim points:
+a plain click takes the circle, a press held still lists them (<code>choices</code>)
+and the right-click menu takes them (<code>tangent</code>, below); an arc&rsquo;s, a round
+face&rsquo;s and a silhouette&rsquo;s are taken by a click. They are picks with
+<code>extreme</code> (a direction in the body&rsquo;s coordinates), so the dimension
+follows the model (its radius, its place). Without <code>from_edge</code> the
+extreme points are those along the view&rsquo;s x and y and along the line
+from <code>from</code>.</p>
+<p><strong>Named near and far.</strong> A <code>drawing_pick</code> answer whose pick is an extreme
+point of a circle, an arc or a round face along the far direction from
+the first pick, one way or the other, carries <code>&quot;tangent&quot;: &quot;far&quot;</code> or
+<code>&quot;near&quot;</code>: from a straight edge (<code>from_edge</code>) along its normal, the far way
+toward the round&rsquo;s centre; from a point (<code>from</code>) along the line from it
+through the centre (square to a round face&rsquo;s axis seen from the side).
+The application names it so (&ldquo;Tangent far point of Fillet1&rdquo;) in the hover
+and the pick list.</p>
+<p><strong>The right-click menu&rsquo;s choice.</strong> <code>drawing_pick</code> with <code>tangent</code>
+(<code>center</code>, <code>near</code> or <code>far</code>) answers for the circle, the arc or the round
+face a click at <code>at</code> finds (as <code>want</code> <code>circle</code>): <code>center</code> its centre (a
+pick with <code>point</code> <code>center</code>, as <code>want</code> <code>point</code> takes it); <code>near</code> and <code>far</code>
+its tangent point nearest or furthest from the other pick, <code>from_edge</code>
+else <code>from</code> as above. Refused: <code>Tangent Near and Tangent Far are taken against another pick: pick a straight edge or a point first</code> (neither
+given), <code>the other pick lies at the center: the circle has no near or far side from it</code>, and <code>tangent</code> with <code>choices</code> (<code>a pick's tangent side is asked of one pick, not of a list</code>). No round there: <code>&quot;pick&quot;: null</code>.</p>
+<h3 data-hextra-search-id="picks-on-drawing-views--centre-lines-and-centre-pattern-circles">Picks on drawing views &gt; Centre lines and centre pattern circles<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--centre-lines-and-centre-pattern-circles"></span>
+    <a href="#picks-on-drawing-views--centre-lines-and-centre-pattern-circles" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>A corner to a centre line.</strong> A click on a line of a centre mark that a
+view draws (its automatic centre marks while <code>center_marks</code> is on, a
+<code>center_mark</code> annotation&rsquo;s mark, or a <code>center_pattern</code>&rsquo;s radial line
+through one of its circles), within 3 mm of paper and with no edge or
+point within reach, picks the centre of that mark&rsquo;s circle or arc
+(<code>&quot;point&quot;: &quot;center&quot;</code> of its edge), for <code>drawing_pick</code> (<code>want</code> <code>any</code> or
+<code>point</code>, and the Dimension tool&rsquo;s Auto) and for a command&rsquo;s picks given as
+sheet points. <code>drawing_pick</code> then answers <code>&quot;seen&quot;: &quot;point&quot;</code>,
+<code>&quot;center_line&quot;: true</code> and <code>items</code> with the mark&rsquo;s line first, then the
+centre (<code>{&quot;point&quot;}</code>). A corner and such a centre make a <code>linear</code>
+dimension (<a href="drawing-annotations.md">Dimensions chosen by their
+picks</a>
+),
+in either order: placed above or below them <code>horizontal</code>, beside them
+<code>vertical</code>, so that it measures from the corner to the mark&rsquo;s vertical or
+horizontal line. A click away from a drawn mark picks nothing there (a
+circle without a mark has its rim and centre picks only); a round face
+seen from the side is picked on its axis, its centreline. A centre
+pattern draws radial lines through its circles, not their centre marks: a
+click on a line through a pattern&rsquo;s circle that the pattern does not draw
+picks nothing there.</p>
+<p><strong>Clicks.</strong> <code>drawing_pick</code> and a command&rsquo;s picks given as sheet points:</p>
+<ul>
+<li>
+<p>With no <code>type</code> (the Dimension tool&rsquo;s Auto, <code>want</code> <code>dimension</code>), and with
+<code>type</code> <code>radius</code> or <code>diameter</code> (<code>want</code> <code>round</code>), a click within 3 mm of
+paper of a centre pattern&rsquo;s circle or arc picks it, unless a model edge
+or face is as near (a point within 2 mm comes first for Auto).
+<code>drawing_pick</code> answers <code>&quot;seen&quot;: &quot;circle&quot;</code>, <code>&quot;pattern_circle&quot;: true</code>, its
+circle or arc in <code>items</code>.</p>
+</li>
+<li>
+<p>With <code>type</code> <code>angle</code> (<code>want</code> <code>straight</code>), a click within 3 mm of a centre
+line the view draws (a centre mark&rsquo;s line, a pattern&rsquo;s radial line where
+it is drawn, a centreline) picks that line, unless a straight edge is as
+near. <code>drawing_pick</code> answers <code>&quot;seen&quot;: &quot;line&quot;</code>, <code>&quot;center_line&quot;: true</code>,
+the drawn line first in <code>items</code>. An edge extension (<code>want</code> <code>line</code>) and
+a centre mark or pattern (<code>want</code> <code>circle</code>) pick model edges only.</p>
+</li>
+<li>
+<p>With Auto, a click on a centre mark&rsquo;s line or a pattern&rsquo;s radial line
+picks the circle&rsquo;s centre (a corner to a centre line, above).</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="picks-on-drawing-views--the-choices-of-a-press-held-still">Picks on drawing views &gt; The choices of a press held still<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--the-choices-of-a-press-held-still"></span>
+    <a href="#picks-on-drawing-views--the-choices-of-a-press-held-still" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Where projected edges and corners of several bodies lie on or close to
+one another, a click takes the top-ranked one; the application&rsquo;s pick
+list (<a href="../../../../app/COMMANDS-3.md#the-dimension-tools-pick-list-mitcad3190">app/COMMANDS.md</a>
+)
+lets the user take another. <code>drawing_pick</code> with <code>&quot;choices&quot;: true</code> answers
+as without it, and adds <code>choices</code>: every distinct reference within the
+click&rsquo;s reach there that the <code>type</code> or <code>want</code> takes, each as the answer
+gives the click&rsquo;s pick (<code>view</code>, <code>pick</code>, <code>seen</code>, <code>at</code>, <code>items</code>; <code>alone</code> and
+<code>next</code> when neither <code>type</code> nor <code>want</code> is given; <code>outline</code> when asked;
+<code>center_line</code>, <code>pattern_circle</code>, <code>seam</code>, <code>rim</code>, <code>feature</code>, <code>undrawn</code> as
+the click&rsquo;s would), with <code>name</code>, the body&rsquo;s name as the view shows it (its
+occurrence&rsquo;s where it has one). The click&rsquo;s own pick is the first;
+<code>&quot;pick&quot;: null</code> has none. With <code>choices</code> the answer has <code>choices</code> also when
+the click itself takes nothing but something the view leaves out lies
+within reach; with nothing there, neither.</p>
+<h3 data-hextra-search-id="picks-on-drawing-views--the-hovered-bodys-outline">Picks on drawing views &gt; The hovered body&rsquo;s outline<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--the-hovered-bodys-outline"></span>
+    <a href="#picks-on-drawing-views--the-hovered-bodys-outline" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>drawing_pick</code> takes <code>&quot;outline&quot;: true</code>: its answer then has <code>outline</code>,
+<code>{&quot;body&quot;: &lt;the body's name&gt;, &quot;lines&quot;: [[[x, y], …], …]}</code>, the visible
+lines the view draws of the picked body (each a list of sheet points; an
+arc in steps of at most 10 degrees), so that the application shows which
+of bodies that meet at a corner the pick is on. <code>lines</code> is empty when the
+kernel does not say which body a line is of. Code:
+<code>core/model-api/src/drawing_annotations.rs</code> (<code>body_outline</code>). Test:
+<code>tools/ui-drawing-hover-body-test.sh</code>.</p>
+<h3 data-hextra-search-id="picks-on-drawing-views--pick-marks-as-wide-as-their-lines">Picks on drawing views &gt; Pick marks as wide as their lines<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--pick-marks-as-wide-as-their-lines"></span>
+    <a href="#picks-on-drawing-views--pick-marks-as-wide-as-their-lines" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The <code>drawing_pick</code> query&rsquo;s <code>items</code> of a line, a circle or an arc carry the
+<code>pen</code> (a name of the <code>drawing</code> query&rsquo;s <code>pens</code> table) of the lines the view
+draws there: of the projected lines that lie on it, the widest one&rsquo;s, with
+the view&rsquo;s chosen line styles (<a href="#line-styles-in-drawing-views">Line styles in drawing
+views</a>
+); a line along a centre mark
+(<code>center_line</code>) is <code>chain</code> unless it lies on a line of the view. An item
+the view draws no line under has no <code>pen</code>; a <code>point</code> never has one. The
+application draws a hover&rsquo;s or a pick&rsquo;s mark that wide at the zoom (at
+least a pixel) and 2 pixels more on each side, never narrower than 2
+pixels (the hover) or 2.5 (a pick), and see-through so that the line shows
+under it; a point keeps its own size. Tests: <code>line_style_tests.rs</code>
+(<code>a_picks_mark_carries_the_pen_of_the_lines_it_lies_on</code>) and
+<code>app/tests/drawing_sheet_view.cpp</code> (the mark&rsquo;s width at two zooms and its
+pixels beside the line); pictures of a hovered and a picked edge, fitted
+and zoomed in: <code>tools/ui-drawing-mark-width-look.sh &lt;dir&gt;</code>.</p>
+<h3 data-hextra-search-id="picks-on-drawing-views--the-corners-a-sheet-shows">Picks on drawing views &gt; The corners a sheet shows<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--the-corners-a-sheet-shows"></span>
+    <a href="#picks-on-drawing-views--the-corners-a-sheet-shows" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>drawing_corners</code></td>
+					<td><code>drawing</code>, <code>sheet</code> (0)</td>
+					<td><code>views</code>: for each drawn view of the sheet its <code>view</code> and <code>points</code> (sheet mm), the ends of its edges that a click picks (<code>&quot;point&quot;: &quot;start&quot;</code> or <code>&quot;end&quot;</code>, the same candidates as <code>drawing_pick</code>&rsquo;s; on a section the ends of its cut lines&rsquo; pieces too) that lie on a line the view draws as visible and that the view sees (inside a detail&rsquo;s circle, outside a break), each place once; a view the model could not draw is left out</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="picks-on-drawing-views--where-a-breaks-clicks-snap">Picks on drawing views &gt; Where a Break&rsquo;s clicks snap<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--where-a-breaks-clicks-snap"></span>
+    <a href="#picks-on-drawing-views--where-a-breaks-clicks-snap" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The <code>drawing_pick</code> query takes <code>break</code> (<code>&quot;horizontal&quot;</code> or <code>&quot;vertical&quot;</code>,
+the Break&rsquo;s direction) with <code>want: &quot;snap&quot;</code> (<code>drawing_break_snap.rs</code>); its
+answer is, in this order:</p>
+<ol>
+<li>
+<p>On a view in line with its parent along that axis (<a href="#breaks">Breaks</a>
+),
+a side of a band the parent takes out within <code>PICK_REACH</code> (3 mm of
+paper) of where this view shows that coordinate, or of the parent&rsquo;s
+break line for it (the line is drawn where the band closes, not where
+it lies): the nearest one. The answer&rsquo;s <code>at</code> is where this view shows
+the band&rsquo;s own side; <code>seen</code> is <code>&quot;break_side&quot;</code>, <code>pick</code> <code>{&quot;break_side&quot;: {&quot;view&quot;, &quot;at&quot;, &quot;side&quot;: &quot;start&quot; | &quot;end&quot;}}</code>.</p>
+</li>
+<li>
+<p>Else the view&rsquo;s points, as any line&rsquo;s click.</p>
+</li>
+<li>
+<p>Else, while the drawing&rsquo;s Snap to Grid is on, the click&rsquo;s coordinate
+along the direction on the sheet&rsquo;s grid (as <code>drawing_snap</code>&rsquo;s <code>along</code>
+puts a break&rsquo;s side, <a href="#snap-to-grid">Snap to Grid</a>
+): <code>seen</code> <code>&quot;grid&quot;</code>,
+<code>pick</code> <code>{&quot;grid&quot;: true}</code>.</p>
+</li>
+</ol>
+<p>The application&rsquo;s Break tool asks with its Direction. While Snap to Grid
+is on it asks <code>drawing_pick</code> first and takes a band side of the parent
+(<code>seen</code> <code>&quot;break_side&quot;</code>); else it snaps the click to the sheet&rsquo;s grid along
+its Direction, ahead of the view&rsquo;s points (<code>DrawingWorkspace::gridClick</code>).
+Shift or Alt asks nothing: the click stays where it is.</p>
+<h3 data-hextra-search-id="picks-on-drawing-views--picks-kept-between-picks">Picks on drawing views &gt; Picks kept between picks<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--picks-kept-between-picks"></span>
+    <a href="#picks-on-drawing-views--picks-kept-between-picks" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>What a pick works out from a view alone is kept, so that a hover asked
+again near the same place projects nothing and measures little:</p>
+<ul>
+<li><strong>The view&rsquo;s candidates</strong> (<code>PickCandidates</code>): <code>drawing_pick</code> keeps a
+view&rsquo;s candidates in the drawing cache, by its bodies, spec, place and
+projection: the bodies&rsquo; geometry, edges, bend lines, round faces, the
+curved faces&rsquo; silhouettes and their outlines, section cuts and their
+ends; the grid of its visible lines; the parts of its automatic centre
+marks; and the outlines&rsquo; extreme points along the view&rsquo;s axes (for a
+pick without a first pick, a held press or a quadrant snap). A section&rsquo;s
+cut lines&rsquo; ends are matched to the points by where they lie.</li>
+</ul>
+<h2 data-hextra-search-id="hide-one-edge-of-a-view">Hide one edge of a view<span class="hx:absolute hx:-mt-20" id="hide-one-edge-of-a-view"></span>
+    <a href="#hide-one-edge-of-a-view" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>An edge given <code>shown</code> alone in <code>edit_drawing_line</code> is left out of one view,
+or drawn there again, and nothing else of its lines is chosen (the
+application&rsquo;s Hide Edge and Show Edge…):</p>
+<ul>
+<li><strong>The list.</strong> The <code>drawing</code> query&rsquo;s view gives <code>hidden_edges</code> when it
+leaves out edges one by one, each <code>body</code>, <code>occurrence</code>, <code>edge</code>, <code>kind</code>
+(<code>line</code>, <code>circle</code>, <code>arc</code>, <code>curve</code>), <code>size</code> (a line&rsquo;s length, <code>40</code>; a
+circle&rsquo;s diameter, <code>Ø9</code>; an arc&rsquo;s radius, <code>R10</code>, in the sheet&rsquo;s units;
+null for another curve), <code>name</code> (the body&rsquo;s) and <code>occurrence_name</code> (its
+component&rsquo;s, null without one). Edges the design or the view has no more
+are left out of it, not of <code>lines_hidden</code>. <code>drawing_pick</code> with <code>pick</code> and
+<code>&quot;want&quot;: &quot;edge&quot;</code> gives the lines of a hidden one (<code>items</code>), to mark it.</li>
+</ul>
+<h1 data-hextra-search-id="drawing-annotations">Drawing annotations</h1><p>Each command and query of this topic has one entry, a heading with its
+name: <a href="#add_annotation"><code>add_annotation</code></a>
+, <a href="#edit_annotation"><code>edit_annotation</code></a>
+,
+<a href="#delete_annotation"><code>delete_annotation</code></a>
+, <a href="#annotations-1"><code>annotations</code></a>
+,
+<a href="#next_datum_letter"><code>next_datum_letter</code></a>
+,
+<a href="#geometric_characteristics"><code>geometric_characteristics</code></a>
+,
+<a href="#set_annotation_text_height"><code>set_annotation_text_height</code></a>
+,
+<a href="#annotation_text_height"><code>annotation_text_height</code></a>
+ (the model&rsquo;s
+annotations); <a href="#add_drawing_annotation"><code>add_drawing_annotation</code></a>
+,
+<a href="#edit_drawing_annotation"><code>edit_drawing_annotation</code></a>
+,
+<a href="#delete_drawing_annotation"><code>delete_drawing_annotation</code></a>
+,
+<a href="#propose_drawing_welds"><code>propose_drawing_welds</code></a>
+,
+<a href="#drawing_pick"><code>drawing_pick</code></a>
+, <a href="#drawing_snap"><code>drawing_snap</code></a>
+,
+<a href="#drawing"><code>drawing</code></a>
+ (a drawing&rsquo;s annotations, picks and sheets);
+<a href="#edit_drawing_sheet"><code>edit_drawing_sheet</code></a>
+,
+<a href="#edit_drawing_title_block"><code>edit_drawing_title_block</code></a>
+ (sheets and title
+blocks); <a href="#sheet_metal_list"><code>sheet_metal_list</code></a>
+. The sections before
+the entries say what the entries share: the annotations&rsquo; fields, the
+picks on a drawing&rsquo;s views, the annotation types and how they are drawn.</p>
+<h2 data-hextra-search-id="annotations-on-drawing-views">Annotations on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Dimensions, centre marks and centrelines, leader notes, datum labels,
+feature control frames, surface finish, weld and edge break symbols, hole
+callouts, tables and balloons on a drawing&rsquo;s views, lines, arcs, texts and
+hatches drawn in them, and text notes, symbols, lines and texts on its
+sheets (<code>core/model/src/drawing/annotate_def.rs</code>,
+<code>core/model-drawing/src/annotate.rs</code>, <code>api/drawing_annotations.rs</code>). One
+engine with the <a href="#annotations">annotations of the model</a>
+: a dimension&rsquo;s
+value is written by the same code, with its prefix (Ø, R), decimals, own
+text (<code>format</code>: <code>decimals</code>, <code>prefix</code>, <code>before</code>, <code>after</code>, <code>replace</code>, and
+the length display), tolerance (<code>tolerance</code>: <code>symmetric</code>, <code>deviations</code>,
+<code>limits</code> or an ISO 286 <code>fit</code> code) and the same checks; a datum label&rsquo;s
+letter and a frame&rsquo;s <code>frame</code> are those of <a href="#datums-and-feature-control-frames">Datums and feature control
+frames</a>
+. The commands are
+<a href="#add_drawing_annotation"><code>add_drawing_annotation</code></a>
+,
+<a href="#edit_drawing_annotation"><code>edit_drawing_annotation</code></a>
+ and
+<a href="#delete_drawing_annotation"><code>delete_drawing_annotation</code></a>
+; the queries
+<a href="#drawing_pick"><code>drawing_pick</code></a>
+ (what a click picks),
+<a href="#drawing_snap"><code>drawing_snap</code></a>
+ (where a placing click or a drag lands)
+and <a href="#drawing"><code>drawing</code></a>
+ (the sheet as drawn).</p>
+<h3 data-hextra-search-id="annotations-on-drawing-views--picks-on-drawing-views">Annotations on drawing views &gt; Picks on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views--picks-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views--picks-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A pick may also be:</p>
+<ul>
+<li>
+<p><strong>A point on a face</strong> (<code>on_face</code>). A Datum Label click inside a planar
+face&rsquo;s outline, where the view sees the face face on and no edge, point
+or round face is within reach (<code>drawing_pick</code>&rsquo;s <code>type</code> <code>datum</code>, or its
+<code>want</code> <code>datum</code>; <code>seen</code> <code>face</code>), picks the face with the point:
+<code>{&quot;body&quot;, &quot;face&quot;, &quot;on_face&quot;: [u, v]}</code>, the point in the face&rsquo;s own
+coordinates (millimetres from its plane&rsquo;s origin along axes chosen from
+the plane&rsquo;s normal, in its body&rsquo;s coordinates), so it keeps its place on
+the face when the model or the view changes. The face nearest the eye
+wins. <code>on_face</code> is refused with an edge or a point.</p>
+</li>
+<li>
+<p><strong>An outline of a curved face</strong> (<code>outline</code>, a point of it in its body&rsquo;s
+coordinates): a silhouette of a curved face other than a cylinder (a
+cone, a sphere, a torus, a free-form face) seen along the view&rsquo;s
+direction, as the geometry kernel works it out
+(<code>Kernel::face_silhouettes</code>, kept per body version and direction). A
+torus seen from the side keeps its tube&rsquo;s arcs either side of its axis
+(<code>side</code>); a silhouette on an edge&rsquo;s line is that edge. A silhouette that
+is a line, or a circle or an arc seen end on (a torus&rsquo;s outer and inner
+outlines seen along its axis and a sphere&rsquo;s outline are their circles,
+taken from the surface), is picked whole (<code>drawing_pick</code>&rsquo;s <code>seen</code>
+<code>line</code> or <code>circle</code>); alone it makes what an edge of its kind makes. A
+silhouette of another curve is picked by its extreme points only. On
+every draw the outline is found again: of the face&rsquo;s silhouettes seen
+along the view&rsquo;s direction, the one nearest that point; when the face
+has none there any more the annotation is broken: <code>the outline of a curved face it was picked on is gone: the view no longer sees the face turn away there</code>. <code>outline</code> is a pick of a curved face alone (<code>an outline is a pick of a curved face alone</code>; with <code>point</code> <code>center</code>: a
+circle outline&rsquo;s centre).</p>
+</li>
+<li>
+<p><strong>Where a detail&rsquo;s circle cuts an edge</strong> (<code>&quot;point&quot;: &quot;detail_start&quot;</code> or
+<code>&quot;detail_end&quot;</code>): where a straight edge, an arc or a circle first enters
+the detail&rsquo;s circle along it from its start, or last leaves it before
+its end, found again on every draw from the edge and the circle, so it
+follows the model and a moved or resized circle. Where that end of the
+edge has come to lie inside the circle the pick is that end, as <code>start</code>
+or <code>end</code>, and its annotation is not broken. Off a detail (<code>only a detail view's circle cuts an edge</code>) and on anything but an edge picked alone
+(<code>where a detail's circle cuts an edge is picked by the edge alone</code>)
+they are refused; a free-form edge has none (its pick is its chord).
+Only real cuts are offered: <code>drawing_pick</code> offers them to a click as
+edges&rsquo; ends are (a point wins over an edge near it), the pick list
+names them <em>Detail boundary point of Body1</em>, and <code>drawing_corners</code>
+lists them.</p>
+</li>
+</ul>
+<h4 data-hextra-search-id="annotations-on-drawing-views--picks-on-drawing-views--what-a-click-picks">Annotations on drawing views &gt; Picks on drawing views &gt; What a click picks<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views--picks-on-drawing-views--what-a-click-picks"></span>
+    <a href="#annotations-on-drawing-views--picks-on-drawing-views--what-a-click-picks" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>drawing_pick</code> and a command&rsquo;s picks given as sheet points use one
+picker (<code>pick_at_from</code>, <code>pickable</code>). The candidates are the bodies&rsquo; named
+edges (<code>Kernel::edge_geometries</code>) and round faces
+(<code>Kernel::face_geometries</code>, cylinders, their ends the body&rsquo;s circles on
+their axis), the silhouettes and the cut lines&rsquo; pieces above, projected
+as the view sees them (a circle end on as a circle, from the side as its
+diameter, tilted as the ellipse it is drawn as: <a href="#circles-seen-tilted">Circles seen
+tilted</a>
+; a round face from the side as its axis
+between its ends), and the lines the view draws (<a href="#picks-of-drawn-lines">Picks of drawn
+lines</a>
+).
+A point (an edge&rsquo;s end, a circle&rsquo;s centre, an extreme point, a crossing a
+dimension takes) within 2 mm of paper comes first, else an edge or a face
+within 3 mm, of what the type wants: an ordinate a point, a circle&rsquo;s rim
+or a round face giving its centre; an angle a straight edge, a circle or
+an arc seen edge on, a free-form edge drawn as a straight line or a centre
+line the view draws; a radius, a diameter and a centre mark a circle or a
+round face; a hole callout a circle or a round face. Picks as near as one
+another (within 0.25 mm of paper) are told apart by the view: the one the
+projection draws as a visible line first, then the one nearest the eye.</p>
+<p><strong>Snapping points</strong> (<code>&quot;want&quot;: &quot;snap&quot;</code>, the clicks of Line, Arc, Circle,
+Rectangle, Section View&rsquo;s line and Break&rsquo;s sides): the nearest edge end,
+straight edge&rsquo;s middle (<code>&quot;point&quot;: &quot;center&quot;</code> of the edge) or circle&rsquo;s or
+arc&rsquo;s centre within 3 mm of paper, any of them whether drawn or not; with
+<code>&quot;quadrants&quot;: true</code> (Line&rsquo;s, Arc&rsquo;s, Circle&rsquo;s and Rectangle&rsquo;s clicks and a
+drawn item&rsquo;s end dragged) also the points of the circles and arcs the view
+sees end on along the view&rsquo;s x and y (their quadrants; an arc&rsquo;s where its
+sweep reaches them), where no edge&rsquo;s end already lies, as picks with
+<code>extreme</code>; with none of them there, the click&rsquo;s foot on the nearest centre
+line within 3 mm: a round face&rsquo;s axis seen from the side, a line of a
+centre mark the view draws, and with <code>quadrants</code> a centreline
+annotation&rsquo;s line, its pick the point along it with <code>along</code>
+(<code>center_line: true</code>, the line first among its <code>items</code>; where the line&rsquo;s
+pick cannot say so, the centre or the face). A circle or an arc seen end
+on that <code>drawing_pick</code> gives (any <code>want</code>) lists its centre among its
+<code>items</code> (<code>{&quot;point&quot;}</code>). A Break&rsquo;s click (<code>break</code>: <code>&quot;horizontal&quot;</code> or
+<code>&quot;vertical&quot;</code>, with <code>want</code> <code>snap</code>) on a view in line with its parent along
+that axis takes first a side of a band the parent takes out, within 3 mm
+of paper of where this view shows that coordinate or of the parent&rsquo;s break
+line for it (<code>seen</code> <code>&quot;break_side&quot;</code>, <code>pick</code> <code>{&quot;break_side&quot;: {&quot;view&quot;, &quot;at&quot;, &quot;side&quot;: &quot;start&quot; | &quot;end&quot;}}</code>), else the view&rsquo;s points, else, while the
+drawing&rsquo;s Snap to Grid is on, the click&rsquo;s coordinate along the direction
+on the sheet&rsquo;s grid (<code>seen</code> <code>&quot;grid&quot;</code>, <code>pick</code> <code>{&quot;grid&quot;: true}</code>;
+<code>drawing_break_snap.rs</code>).</p>
+<h4 data-hextra-search-id="annotations-on-drawing-views--dimensions--dimensions-chosen-by-their-picks">Annotations on drawing views &gt; Dimensions &gt; Dimensions chosen by their picks<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views--dimensions--dimensions-chosen-by-their-picks"></span>
+    <a href="#annotations-on-drawing-views--dimensions--dimensions-chosen-by-their-picks" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The same pick twice is one pick, so a circle or an edge picked twice
+gives its own dimension, never 0 mm; two picks on one point (a circle and
+its own centre) are refused (<code>the picks lie on one point</code>), as are a point
+alone (<code>a point alone measures nothing</code>), a section&rsquo;s cut face picked
+whole, without <code>on_cut</code> (<code>a cut face picked whole spans its gaps</code>), and
+more than two picks (a baseline or a chain takes them). <code>drawing_pick</code>
+asked with neither <code>type</code> nor <code>want</code> (Auto) says whether its pick makes
+such a dimension alone, <code>&quot;alone&quot;: true</code>, else <code>&quot;alone&quot;: false</code> and
+<code>next</code>, the refusal&rsquo;s words: the application then waits for a second pick
+and says so, instead of placing. A dimension of a type of its own
+(<code>linear</code>, <code>angle</code>, <code>ordinate</code>, …) takes its picks as given; the
+application drops a pick its tool already has (<code>Drawing pick: picked already</code>). <a href="#drawing_snap"><code>drawing_snap</code></a>
+ answers what the placing click
+makes (<code>type</code>, <code>along</code>, a linear one&rsquo;s <code>ends</code> and <code>direction</code>), for the
+application&rsquo;s preview; its <code>type</code> says <code>diameter</code> as soon as the second
+pick makes one.</p>
+<h3 data-hextra-search-id="annotations-on-drawing-views--hole-callouts-on-drawing-views">Annotations on drawing views &gt; Hole callouts on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views--hole-callouts-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views--hole-callouts-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A drawing annotation of the type <code>hole_callout</code> writes a hole&rsquo;s size
+information on a leader note, picked on the view instead of a hole table:</p>
+<ul>
+<li><strong>Its pick</strong> is one circle seen end on, or a round face seen from the
+side, of a hole, picked as a centre mark&rsquo;s is (<code>drawing_pick</code> with
+<code>&quot;type&quot;: &quot;hole_callout&quot;</code> wants a circle or a round face). <code>at</code> is where
+its text goes; it is drawn as a note is, the text on a shoulder at the
+end of a leader with an arrow, in the drawing&rsquo;s letters (<code>height</code>: its
+own).</li>
+</ul>
+<h3 data-hextra-search-id="annotations-on-drawing-views--centre-marks-centrelines-centre-patterns-and-edge-extensions">Annotations on drawing views &gt; Centre marks, centrelines, centre patterns and edge extensions<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views--centre-marks-centrelines-centre-patterns-and-edge-extensions"></span>
+    <a href="#annotations-on-drawing-views--centre-marks-centrelines-centre-patterns-and-edge-extensions" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A centre pattern and an edge extension are refused when they cannot be
+drawn when added (a straight edge for a pattern, parallel edges), and
+broken when their picks are gone or no longer draw them. Undo steps <code>Add centre pattern 7 to Drawing1</code>, <code>Add edge extension 8 to Drawing1</code>.
+<code>drawing_pick</code>&rsquo;s <code>type</code> picks circles for the first, straight edges for
+the second.</p>
+<h3 data-hextra-search-id="annotations-on-drawing-views--lines-arcs-texts-rectangles-and-hatches">Annotations on drawing views &gt; Lines, arcs, texts, rectangles and hatches<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views--lines-arcs-texts-rectangles-and-hatches"></span>
+    <a href="#annotations-on-drawing-views--lines-arcs-texts-rectangles-and-hatches" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>References in a view</strong> (<code>refs</code>): a line or an arc with a <code>view</code> may
+refer to the points of the model its clicks snapped to, one per point
+of <code>points</code> (a line&rsquo;s two ends; an arc&rsquo;s centre, start and end), each
+the <code>pick</code> a <code>drawing_pick</code> with <code>&quot;want&quot;: &quot;snap&quot;</code> answered for that
+click (an edge&rsquo;s end, a straight edge&rsquo;s middle, a circle&rsquo;s or an arc&rsquo;s
+centre: a pick with <code>point</code>, an extreme point, a quadrant, a point along
+a centre line) or <code>null</code> where the click snapped to nothing (a pick
+alone does not find a centre line&rsquo;s foot again). Each given pick is
+checked on the view: refused when it is a whole edge or face (<code>its second end refers to a point of the model: …</code>), when the view does not
+show it, or when the point is not where it lies (an arc&rsquo;s end: not in
+its direction from the centre). The points are kept as drawn. On every
+draw each reference is found again on its view (as an annotation&rsquo;s pick)
+and the item drawn there: a line&rsquo;s ends; an arc about its centre, its
+radius from its start point, its start and end angles from its start
+and end points (<code>end</code> gives the direction only). Points without a
+reference keep their view coordinates. A reference that is not found
+(its edge gone, or not seen by the view any more), or references that
+fall together, leave the item drawn at its stored points, its entry
+<code>broken: true</code> with <code>error</code> and a warning notice in words (<code>the point its second end refers to is no longer in the view; it is drawn where it was placed</code>), and a line of the sheet&rsquo;s <code>warnings</code> (<code>line 4 on view 1: …</code>).
+A reference may be an end of another line drawn in the view (<code>&quot;drawn&quot;: {&quot;kind&quot;: &quot;view_line&quot;, &quot;line&quot;: 9}</code> with <code>&quot;point&quot;: &quot;start&quot;</code> or <code>&quot;end&quot;</code>):
+the item follows that line. One that leads back to its own item, its own
+line&rsquo;s end or through other lines&rsquo; references, is refused, nothing
+changed (<code>its second end would refer back to itself, directly or through other lines: refer it to a point of the model</code>); a file that holds one
+opens, and each line of the loop is drawn at its stored points, broken
+(<code>its second end refers back to itself, directly or through other lines; it is drawn where it was placed</code>). A line outside the loop that refers to
+one in it follows it where that is drawn.
+Edits keep the references when the pen changes; an item that refers is
+edited where it is drawn: given new <code>points</code>, a point left where it was
+keeps its reference and a point moved drops its own, unless <code>refs</code> comes
+with the <code>points</code> (then those, checked as when added; the application&rsquo;s
+end handles send the dragged point&rsquo;s snap, or <code>null</code>, and the others'
+references as kept, in one undo step); a <code>move</code> (a drag of the whole
+item) drops them all. <code>refs</code> alone, on the sheet, or on a text or a
+hatch is refused. Paths and names of the references follow the design
+as annotations&rsquo; picks do. Files: a line&rsquo;s <code>from_ref</code> and <code>to_ref</code>, an
+arc&rsquo;s <code>center_ref</code>, <code>start_ref</code> and <code>end_ref</code>, each left out when none.</li>
+</ul>
+<p><strong>The application.</strong> Line drawn In the View Clicked turns its second end
+onto 0°, 45°, 90° and their multiples from its first within 4°, or along
+the last straight edge the pointer passed over (a <code>drawing_pick</code> with
+<code>&quot;want&quot;: &quot;line&quot;</code> while no point is near) or square to it, the angle beside
+the pointer (logged <code>Drawing point 2 at X,Y (at 90 degrees)</code>); a point
+snap and Snap to Grid win over the angle, Shift (Alt where the desktop
+leaves it) places it as clicked. A selected or hovered drawn line or arc
+is marked along its own path (<code>Drawing annotation 3 marked along its path, handles at …</code>); selected alone, a drag on an end handle moves that end
+alone, snapping as Line&rsquo;s clicks do, logged <code>Drawing annotation 3 end 1 dragged to …</code>. See app/COMMANDS.md.</p>
+<h3 data-hextra-search-id="drawing-annotations-commands-and-queries--edit_drawing_annotation">Drawing annotations&rsquo; commands and queries &gt; <code>edit_drawing_annotation</code><span class="hx:absolute hx:-mt-20" id="drawing-annotations-commands-and-queries--edit_drawing_annotation"></span>
+    <a href="#drawing-annotations-commands-and-queries--edit_drawing_annotation" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Code: <code>edit_drawing_annotation</code>, <code>retyped</code>, <code>EditAnnotationCommand::kind</code>
+and <code>view</code> (<code>core/model-api/src/drawing_annotations.rs</code>). Tests:
+<code>core/model-tests/drawing-views/src/reattach_4574_tests.rs</code> (a dimension&rsquo;s
+tolerance, format, line and text offsets kept with a new second pick,
+undone in one step; a note&rsquo;s text kept where it stands with its arrow on
+another edge; a weld symbol&rsquo;s welds kept; <code>drawing_pick</code> of a pick, of one
+the view does not find, and its refusals),
+<code>core/model-tests/drawing-views/src/reattach_5246_tests.rs</code> (a linear
+dimension between two points re-attached with Auto to a hole, a diameter,
+undone to the linear one in one step, and to a single edge, its length;
+the type kept where the picks fit it, a Radius given; a dimension and a
+note moved to another view, the note&rsquo;s text where it stands, moving with
+its new view; the refusals), <code>tools/ui-drawing-reattach-test.sh</code>.</p>
+<h3 data-hextra-search-id="drawing-annotations-commands-and-queries--drawing_pick">Drawing annotations&rsquo; commands and queries &gt; <code>drawing_pick</code><span class="hx:absolute hx:-mt-20" id="drawing-annotations-commands-and-queries--drawing_pick"></span>
+    <a href="#drawing-annotations-commands-and-queries--drawing_pick" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Prepared ahead.</strong> <code>drawing_pick</code> keeps a view&rsquo;s candidates in the
+drawing cache (by its bodies, spec, place and projection); a failed
+projection is not asked again until what it shows changes (a cancelled one
+is). <code>prepare: true</code> (no <code>at</code>; <code>view</code> optional) works out the sheet&rsquo;s
+views&rsquo; picks ahead and answers <code>{&quot;prepared&quot;: n}</code>; the application asks it
+in a job when an annotation tool starts (<code>drawing_annotations/pick_cache.rs</code>;
+tests <code>drawing-views/src/pick_reuse_4888_tests.rs</code>,
+<code>cli.drawing_pick_reuse_reported</code>).</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;drawing_pick&#34;</span>, <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>, <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#ae81ff">150.2</span>, <span style="color:#ae81ff">153.4</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;want&#34;</span>: <span style="color:#e6db74">&#34;snap&#34;</span>, <span style="color:#f92672">&#34;quadrants&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Code: <code>PickQuery</code>, <code>drawing_pick_json</code>, <code>DrawingAnnotationsLocal::pick_choices</code>
+(<code>core/model-api/src/drawing_annotations.rs</code>). Tests: the pick tests of
+<a href="#what-a-click-picks">What a click picks</a>
+, <code>line_style_tests.rs</code>
+(<code>a_picks_mark_carries_the_pen_of_the_lines_it_lies_on</code>),
+<code>app/tests/drawing_sheet_view.cpp</code> (the mark&rsquo;s width at two zooms),
+<code>tools/ui-drawing-mark-width-look.sh &lt;dir&gt;</code> (pictures of a hovered and a
+picked edge).</p>
+<h2 data-hextra-search-id="linear-dimensions-parallel-or-perpendicular-to-an-edge">Linear dimensions parallel or perpendicular to an edge<span class="hx:absolute hx:-mt-20" id="linear-dimensions-parallel-or-perpendicular-to-an-edge"></span>
+    <a href="#linear-dimensions-parallel-or-perpendicular-to-an-edge" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><code>add_drawing_annotation</code>: <code>reference</code> is a pick or a sheet point <code>[x, y]</code> on the edge (found as <code>drawing_pick</code> with <code>&quot;want&quot;: &quot;line&quot;</code> finds
+it). Refused in words: no straight edge at the point (&ldquo;no straight
+edge there to set the direction: …&rdquo;), a curved or end-on edge, an edge
+direction without <code>reference</code> (&ldquo;a dimension parallel or perpendicular
+to an edge needs that edge: …&rdquo;), <code>reference</code> with another direction
+(&ldquo;only a dimension parallel or perpendicular to an edge keeps a
+reference edge&rdquo;), and an ordinate along either (&ldquo;an ordinate dimension
+measures along the view&rsquo;s x or y&rdquo;). A baseline or chain series with
+them gives each of its dimensions the edge. On a view from an angle
+they are refused as horizontal and vertical ones are.</li>
+</ul>
+<h2 data-hextra-search-id="annotations-of-what-is-drawn-on-the-sheet">Annotations of what is drawn on the sheet<span class="hx:absolute hx:-mt-20" id="annotations-of-what-is-drawn-on-the-sheet"></span>
+    <a href="#annotations-of-what-is-drawn-on-the-sheet" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong><code>drawing_pick</code> with <code>&quot;view&quot;: 0</code></strong> answers on what is drawn on the
+sheet (<code>pick</code> and <code>tangent</code> are refused there):</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;drawing_pick&#34;</span>, <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>, <span style="color:#f92672">&#34;sheet&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#ae81ff">60</span>, <span style="color:#ae81ff">40.4</span>], <span style="color:#f92672">&#34;want&#34;</span>: <span style="color:#e6db74">&#34;dimension&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>answers <code>{&quot;view&quot;: 0, &quot;pick&quot;: {&quot;item&quot;: 1}, &quot;seen&quot;: &quot;line&quot;, &quot;at&quot;: [60, 40], &quot;items&quot;: [...], &quot;drawn&quot;: &quot;line&quot;, &quot;drawn_item&quot;: &quot;line&quot;}</code>, with <code>alone</code>
+(and <code>next</code>, the words of what comes after) for the Dimension tool&rsquo;s
+Auto. A point within reach (an end, a center) is taken before the curve
+it is on, where <code>want</code> takes points; <code>&quot;want&quot;: &quot;point&quot;</code> takes a circle&rsquo;s
+center by its rim. <code>drawn</code> says what was found: <code>end</code>, <code>middle</code>,
+<code>center</code>, <code>line</code>, <code>arc</code> or <code>circle</code>. Nothing in reach: <code>&quot;pick&quot;: null</code>.</p>
+<p><strong><code>add_drawing_annotation</code></strong> without a <code>view</code> (or with <code>&quot;view&quot;: 0</code>), on a
+<code>sheet</code>, of the type <code>dimension</code>, <code>linear</code>, <code>angle</code>, <code>radius</code>,
+<code>diameter</code>, <code>center_mark</code> or <code>centerline</code>, takes drawn picks, or sheet
+points <code>[x, y]</code> found as <code>drawing_pick</code> finds them:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_drawing_annotation&#34;</span>, <span style="color:#f92672">&#34;drawing&#34;</span>: <span style="color:#e6db74">&#34;D1&#34;</span>, <span style="color:#f92672">&#34;sheet&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;dimension&#34;</span>, <span style="color:#f92672">&#34;picks&#34;</span>: [{<span style="color:#f92672">&#34;item&#34;</span>: <span style="color:#ae81ff">1</span>}], <span style="color:#f92672">&#34;at&#34;</span>: [<span style="color:#ae81ff">60</span>, <span style="color:#ae81ff">30</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li>
+<p><code>dimension</code> (Auto): one line, its length (kept as its two ends); one
+arc, its radius; one circle, its diameter; two crossing lines, their
+angle; otherwise the distance between the two picks. <code>along</code>
+(<code>horizontal</code>, <code>vertical</code>, <code>aligned</code>) as for a view&rsquo;s dimensions; by
+default the place <code>at</code> chooses it.</p>
+</li>
+<li>
+<p><code>angle</code> needs two lines that are not parallel; <code>radius</code>, <code>diameter</code> and
+<code>center_mark</code> a circle or an arc (its center pick counts); <code>centerline</code>
+two parallel lines or two circles.</p>
+</li>
+<li>
+<p>Refused in words: nothing drawn at a point (&ldquo;nothing drawn on the sheet
+there: …&rdquo;), a drawn pick together with a view&rsquo;s pick, a point alone,
+picks that make no such annotation.</p>
+</li>
+<li>
+<p>The undo label: <code>Add dimension &lt;id&gt; to &lt;drawing&gt;</code>.</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="leaders-and-offsets-between-a-sheets-views">Leaders and offsets between a sheet&rsquo;s views<span class="hx:absolute hx:-mt-20" id="leaders-and-offsets-between-a-sheets-views"></span>
+    <a href="#leaders-and-offsets-between-a-sheets-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Each point is one of:</p>
+<ul>
+<li>a <strong>design view&rsquo;s pick</strong> (<code>{&quot;view&quot;: 1, &quot;pick&quot;: {…}}</code>, as the
+<code>drawing_pick</code> query answers it, a point along a centerline too), or a
+click on it (<code>{&quot;view&quot;: 1, &quot;at&quot;: [x, y]}</code>: the pick nearest it); found
+again through the view&rsquo;s projection whenever it is used, so it
+follows the model and the view;</li>
+</ul>
+<h3 data-hextra-search-id="leaders-and-offsets-between-a-sheets-views--circles-seen-tilted">Leaders and offsets between a sheet&rsquo;s views &gt; Circles seen tilted<span class="hx:absolute hx:-mt-20" id="leaders-and-offsets-between-a-sheets-views--circles-seen-tilted"></span>
+    <a href="#leaders-and-offsets-between-a-sheets-views--circles-seen-tilted" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A circle or an arc whose plane is neither square to the line of sight nor
+along it (any circle of an isometric view that is not square to it, a
+hole in an inclined face) is drawn as an ellipse, or an arc&rsquo;s part of one,
+and seen as that ellipse (<code>Seen::Ellipse</code>, <code>SeenEllipse</code>; a plane within
+1e-4 of the line of sight, as a sine, is edge on, <code>annotate::EDGE_ON</code>):</p>
+<ul>
+<li><strong>Marked</strong> by the ellipse: <code>drawing_pick</code> answers <code>&quot;seen&quot;: &quot;circle&quot;</code> and
+one item, <code>{&quot;polyline&quot;: [[x, y], …], &quot;closed&quot;, &quot;pen&quot;}</code>: points of the
+outline whose chords lie within 0.01 mm of paper of it, <code>closed</code> true for
+a whole circle (its first point is not repeated) and false for an arc,
+from one end to the other. Its centre is not among the <code>items</code>.</li>
+</ul>
+<h3 data-hextra-search-id="drawing-sketches-on-a-model-space-view--drafting_viewport_curve-query">Drawing sketches on a model space view &gt; <code>drafting_viewport_curve</code> query<span class="hx:absolute hx:-mt-20" id="drawing-sketches-on-a-model-space-view--drafting_viewport_curve-query"></span>
+    <a href="#drawing-sketches-on-a-model-space-view--drafting_viewport_curve-query" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Its answer for a line of a block reference:</p>
+<ul>
+<li><code>drafted</code>: what names it, null with nothing there (then no <code>seen</code> and no
+<code>items</code>). <code>seen</code>: <code>line</code>, <code>arc</code> or <code>circle</code>. <code>items</code>: the curve on the
+sheet, as <code>drawing_pick</code> marks an edge.</li>
+</ul>
+<h2 data-hextra-search-id="picks-on-the-legs-of-an-angled-section">Picks on the legs of an angled section<span class="hx:absolute hx:-mt-20" id="picks-on-the-legs-of-an-angled-section"></span>
+    <a href="#picks-on-the-legs-of-an-angled-section" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>drawing_pick</code> gives it, and an annotation keeps it. A pick given without it
+is the first leg&rsquo;s that shows what it names; where the leg of a kept pick no
+longer shows it (the section&rsquo;s line was moved), the first leg that does
+stands in. An offset section draws the model once, unturned: its picks have
+no <code>leg</code>.</p>
+<h3 data-hextra-search-id="2d-drafting--drafting_snap">2D drafting &gt; <code>drafting_snap</code><span class="hx:absolute hx:-mt-20" id="2d-drafting--drafting_snap"></span>
+    <a href="#2d-drafting--drafting_snap" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>sheet_snaps</code> (default false; the application sends it on a sheet):
+the point also snaps to what the sheet&rsquo;s views show of the model, as
+the sheet&rsquo;s Line does (<code>drawing_pick</code> with <code>&quot;want&quot;: &quot;snap&quot;</code> and
+<code>&quot;quadrants&quot;: true</code>), within the aperture: an edge&rsquo;s end (<code>endpoint</code>),
+a straight edge&rsquo;s middle (<code>midpoint</code>), a circle&rsquo;s or an arc&rsquo;s <code>center</code>
+and its <code>quadrant</code>s, whichever snaps run, while the object snaps are
+on; with an override the nearest of its kind, though a point of
+another kind is nearer. The nearer of such a point and the space&rsquo;s own object
+snap holds; the answer&rsquo;s <code>view</code> is the view it is of. Where no object
+snap holds and the drawing&rsquo;s Snap to Grid is on (<code>snap_grid</code>, <code>grid</code> of
+<code>edit_drawing</code>), the point lands on the sheet&rsquo;s grid (<code>guide</code> <code>grid</code>),
+before polar tracking and tracking; with ortho it slides along its
+axis onto the grid.</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

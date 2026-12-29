@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves model parameters (a feature's value, a sketch dimension's) to the user parameters in one undo step that recomputes nothing: each keeps its name, expression and value, and the value that used it uses it by name. Refused for a user parameter, a measured value (a driven dimension's) or a parameter more than one value uses. Result: user_parameters (name, feature, feature_name, slot). Its reference: model_reference {\"command\": \"move_to_user_parameters\"}.",
+  "examples": [
+    {
+      "cmd": "move_to_user_parameters",
+      "names": [
+        "depth"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "move_to_user_parameters"
+    },
+    "names": {
+      "description": "The model parameters",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "names"
+  ],
+  "title": "move_to_user_parameters",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

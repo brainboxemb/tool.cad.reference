@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>hole – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; hole
+Native reference text hole {&#34;type&#34;: &#34;hole&#34;, &#34;placement&#34;: {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:end(r{…})&#34;, &#34;points&#34;: [[30, 20, 20]]}, &#34;diameter&#34;: 10, &#34;kind&#34;: {&#34;type&#34;: &#34;counterbore&#34;, &#34;diameter&#34;: 16, &#34;depth&#34;: 5}, &#34;tip_angle&#34;: 2.0595, &#34;extent&#34;: {&#34;type&#34;: &#34;distance&#34;, &#34;depth&#34;: 10}, &#34;thread&#34;: {&#34;designation&#34;: &#34;M10x1.5&#34;, &#34;class&#34;: &#34;6H&#34;, &#34;modeled&#34;: false}} placement: one of
+{&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: b, &#34;face&#34;: f, &#34;points&#34;: [[x, y, z], …]}: points put onto a planar face’s plane, one hole each; on a cylindrical face each point moved across its axis onto the cylinder, the hole along the radius into the material; {&#34;type&#34;: &#34;face_offsets&#34;, &#34;body&#34;: b, &#34;face&#34;: f, &#34;edge1&#34;: e1, &#34;offset1&#34;: o1, &#34;edge2&#34;: e2, &#34;offset2&#34;: o2}: one hole at those distances from the lines of two edges, on the face’s side of both; {&#34;type&#34;: &#34;sketch_points&#34;, &#34;sketch&#34;: uid, &#34;points&#34;: [[u, v], &#34;c5&#34;, &#34;p3&#34;, …]}: sketch coordinates, the centres of the sketch’s circles, arcs and ellipses, or its points (setPositionBySketchPoints in .f3d designs); with &#34;all&#34;: true instead of points, a hole on every point of the sketch (A hole’s placement sketch ); with &#34;start&#34;: g, a planar face or a plane, the holes start on it instead of the sketch’s plane (Holes of a sketch started on a face or plane ); {&#34;type&#34;: &#34;plane&#34;, &#34;plane&#34;: g, &#34;points&#34;: [[x, y, z], …]}: points put onto an origin plane, a construction plane or a planar face’s plane: the holes start on it, also inside a body, and cut the participants they reach (setPositionByPoint on a plane in .f3d designs); {&#34;type&#34;: &#34;cylinder_offset&#34;, &#34;body&#34;: b, &#34;face&#34;: f, &#34;plane&#34;: g, &#34;offset&#34;: o, &#34;toward&#34;: [x, y, z]}: one hole on a cylindrical face, at the point of its axis o from the plane g the axis crosses, measured along the plane’s normal on the face’s side of it (along the axis for a plane square to it), on the side of the axis where the point lies, along the radius into the material (setPositionByPlaneAndOffsets on a shaft’s side in .f3d designs); {&#34;type&#34;: &#34;at&#34;, &#34;at&#34;: {…}}: one hole placed by picked geometry (The at placement ). Holes go against the face, plane or sketch normal, into the material; flip turns them round (isDefaultDirection false). The Hole panel edits face_offsets, plane and cylinder_offset placements as they are (Placement From Two Edges, On a Plane, Along a Shaft), the distances as Edge Offset 1 and 2 or Offset. The feature query of a hole gives the number of holes it makes (A hole’s number of holes ).
+kind: {&#34;type&#34;: &#34;simple&#34;} (default), {&#34;type&#34;: &#34;counterbore&#34;, &#34;diameter&#34;: D, &#34;depth&#34;: d}, {&#34;type&#34;: &#34;countersink&#34;, &#34;diameter&#34;: D, &#34;angle&#34;: a} (the cone’s full angle), {&#34;type&#34;: &#34;counterdrill&#34;, &#34;diameter&#34;: D, &#34;depth&#34;: d, &#34;angle&#34;: a} (a counterbore whose floor is a cone of the full angle narrowing to the hole), {&#34;type&#34;: &#34;nut_pocket&#34;, &#34;across_flats&#34;: s, &#34;depth&#34;: d} (below).
+A nut pocket (kind nut_pocket) is a hex pocket for a nut about the round hole, for printed parts: a regular hexagon across_flats wide, depth deep. The hole_sizes query’s nut_pocket gives both for a screw size: ISO 4032’s nut with a clearance (M3: 5.5 &#43; 0.3 across the flats, 2.4 &#43; 0.3 deep), and thin_nut_pocket ISO 4035’s thin nut’s; the hole stores them as plain values. Place the hole on the face where the screw comes out: the pocket lies at the hole’s start. Optional:
+offset: the pocket’s top that far below the hole’s start (0 when left out); a pocket below the start with no slot is a closed cavity, for a nut put in at a print pause; angle: the hexagon turned about the axis from where its first flat’s normal lies along the x axis projected onto the start plane (the y axis for a hole along x), counterclockwise about the hole’s direction, as a press fit’s section; slot: a side slot to slide the nut in, the pocket run out sideways to that distance from the axis (more than the corners’ across_flats / √3, usually out of the body), along the first flat (a quarter turn on from its normal), as wide as across the flats and as deep; slot_end: the slot run out to a flat face or an unbounded plane instead of a distance, in the same form as a To Object extent ({&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F3.b0&#34;, &#34;face&#34;: &#34;F3:side(c1)&#34;}). The slot aims sideways at that exit from the pocket’s own position and uses the distance at both the roof and the floor to meet an oblique plane; the exit must lie past the pocket. It gives the slot’s direction in place of angle and is exclusive with slot; existing: true: a pocket for a bore that is there already, with a placement of type at whose at.axis is a circular rim at the end of the bore (refused otherwise: pick a circular edge at the end of the existing hole). The pocket’s offset is measured from the picked end of the cylindrical bore, the bore gives the diameter at each evaluation, and the cutter holds only the pocket and its slot; source: the nut the values were chosen from, for the panel: {&#34;nut&#34;: &#34;thin&#34;, &#34;size&#34;: &#34;M3&#34;, &#34;clearance&#34;: &#34;0.3 mm&#34;, &#34;fit&#34;: &#34;normal&#34;}, nut hex or thin, fit one of the clearance fits (normal when left out). It only records the choice: the pocket takes its width and depth from its own across_flats and depth. The pocket must be wider than the hole and, with a distance extent, end before the hole’s depth. A nut pocket’s hole has no thread (the nut has it), taper, print_shape or press_fit; a clearance names the screw size as for a counterbore. Faces besides the round hole’s: hole&lt;i&gt;.pocket&lt;k&gt; (the flats, k from 0 counterclockwise about the hole’s direction; a slot takes the second and the third away and carries the first and the fourth on as its sides), hole&lt;i&gt;.pocket_floor, hole&lt;i&gt;.pocket_roof (a pocket below the start: its top and its slot’s) and hole&lt;i&gt;.slot_end; the wall of a hole through a pocket below the start is in two pieces. The hole’s callout gives the bore. Tests: nut_pocket_insert_tests (core/model-tests/features-holes), features::hole::tests::nut_pockets_and_insert_holes_keep_their_values, test_nut_pockets (geometry/tests/test_hole.cpp).
+taper (optional): the wall’s angle to the axis, positive narrowing the hole from its diameter at the start as it goes deeper (a counterbore’s floor and a countersink’s or counterdrill’s cone meet the leaning wall; the drill point starts from the wall’s end). Not with a thread.
+tip_angle: the drill point’s full angle, 118° when left out; flat: true for a flat bottom.
+extent: {&#34;type&#34;: &#34;distance&#34;, &#34;depth&#34;: d} (to the shoulder, from the start; the point is extra), {&#34;type&#34;: &#34;through_all&#34;} (past every participant, flat), {&#34;type&#34;: &#34;to_next&#34;} (through the first wall, flat: Holes to the next space ) or {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: &lt;object&gt;, &#34;offset&#34;: o} (the cylinder ends where each axis first meets the object, the point beyond; a point or line object is the plane through it at right angles to the axis).
+With &#34;follow&#34;: true the hole ends on the object, a plane or a planar face continued past its edges, instead of flat where its axis meets it: it runs past the object and is cut off by it, its end face (hole&lt;i&gt;.tip) lying on the object even where the object is not square to the hole (a drafted wall), so no wedge is left under it. There is no drill point. Only round, straight holes (simple, counterbore, countersink, counterdrill) end so: “a hole that ends on its object is round and straight: no press fit, taper, print shape, nut pocket or print bridging”, and “a hole ends on its target only where the target is a plane or a planar face”. The .ipt import gives a flat hole up to a planar face so (core/import/docs/ipt.md).
+{&#34;type&#34;: &#34;hole&#34;, &#34;…&#34;: &#34;…&#34;, &#34;flat&#34;: true, &#34;extent&#34;: {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F7:side(…)&#34;}, &#34;follow&#34;: true}} Tests: geometry.suite.hole (test_follow_target: a hole down to a plane tilted 10 degrees, its end on the plane), the import’s a_flat_hole_up_to_a_face_ends_on_it.
+thread (a tapped hole): standard (iso_metric default, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel, custom), designation, class, right_handed (default true), modeled (ISO metric, Unified, tyre valve, forming screw, trapezoidal, custom and NPT only), and length, offset from where the hole’s wall starts: the hole’s start, or the bottom of its counterbore, countersink or counterdrill (the whole wall when left out; the drill keeps its extent; Thread depth and fade ), a modelled thread’s fade and an undercut (Thread undercuts from public tables ), and for a modelled thread radial_clearance and flank_clearance; a custom thread’s custom size and a modelled thread’s starts (Custom and multi-start threads ); as for the thread feature.
+A modelled thread’s ends as the thread feature’s: run_out runs the grooves out into a countersink’s or counterdrill’s cone that opens away from the thread, flat stops them flat with a lip at the cone’s root. An add_feature or edit_feature without it gives run_out, and the design file stores it with every modelled thread; a hole’s modelled thread stored without ends in a design file is read as flat, so that the hole keeps its shape and the names at its thread’s ends (saving writes flat). Ignored on a cosmetic thread. The bore is the size’s basic minor diameter (a custom thread’s basis’s, D − 5H/4 on the ISO metric basis; a trapezoidal thread’s D1 = d − P); diameter is then ignored. A taper pipe thread (npt, iso_taper Rc …) with &#34;taper&#34;: true keeps diameter, the tap drill (the thread_sizes query’s tap_drill, the Hole panel’s default), and tapers the bore from the hole’s start: 1:16 on the diameter from its minor diameter at the opening, down to where it meets the drilled bore, cosmetic or modelled (see thread ); diameter must then be greater than zero. Without taper its bore is the size’s minor diameter, nothing tapers, and NPT cannot be modelled. Patterns and mirrors of a tapering hole (or of one with a modelled thread) copy the hole feature, not only its tool. clearance (optional): a clearance hole’s screw size and fit, {&#34;size&#34;: &#34;M6&#34;, &#34;fit&#34;: &#34;normal&#34;} (fine, normal, coarse; normal when left out), a size of the hole_sizes query, metric or inch ({&#34;size&#34;: &#34;1/4&#34;, &#34;fit&#34;: &#34;normal&#34;}; Inch sizes ); not with a thread. It only names where the hole’s values came from: the hole is cut at its own diameter and kind, plain values as any hole’s, so its saved values never change with the table. A hole keeps the size as written (1/4-20).
+insert (optional): a heat-set insert’s hole for printed parts, {&#34;size&#34;: &#34;M3&#34;} or with its fit {&#34;size&#34;: &#34;3/8&#34;, &#34;fit&#34;: &#34;coarse&#34;}, a size of the hole_sizes query’s insert series, metric or inch (1/4, 3/8), whose insert gives the hole’s diameter and depth (M3: 4.0, 6.7 deep). fit: fine, normal or coarse (close and loose read as fine and coarse), the Fit whose hole the diameter came from; normal when left out, and not written then. As clearance, it only names where the values came from: the hole is cut at its own diameter and extent. A simple hole with no thread, clearance or press_fit (Heat-set insert holes ).
+rivet_nut (optional): a blind rivet nut’s mounting hole, {&#34;size&#34;: &#34;M5&#34;}, a size of the hole_sizes query’s rivet nuts (M4 to M10), whose rivet_nut.hole gives the hole’s diameter (M5: 7). As insert, it only names where the value came from (Rivet nut holes ).
+press_fit (optional): a press-fit hole for printed parts, {&#34;shape&#34;: &#34;hex&#34;, &#34;interference&#34;: &#34;press_fit_interference&#34;}. diameter is then the nominal diameter of the pin or bearing that goes in, and the hole’s section runs along the whole hole, which has a flat bottom (tip_angle and flat are not used):
+shape: hex or square (a regular hexagon or square whose flats touch a circle of diameter − interference: flats that grip a pin), or crush_ribs (a round bore with small triangular ribs evenly spaced round it, their tips on a circle of diameter − interference, each rib’s base on the bore twice its height wide; the pin or bearing crushes them as it goes in, for parts assembled once); interference: on the diameter, usually the printed fit parameter press_fit_interference (0.1 mm, created when a field names it); a negative one leaves a clearance; ribs (crush ribs only, 3 to 64, 3 when left out) and rib_height (crush ribs only, 0.3 mm when left out): how far each rib stands out of the bore, more than half the interference so that the pin touches only the ribs; the bore is diameter − interference &#43; 2 rib_height; angle (optional): the section turned about the hole’s axis, from where the first flat’s normal or the first rib lies along the x axis projected onto the start plane (the y axis for a hole along x), counterclockwise about the hole’s direction. A press-fit hole is a simple hole: no kind other than simple, no taper, thread or clearance. Its faces are hole&lt;i&gt;.flat&lt;k&gt; (a hex’s or square’s flats, k from 0 counterclockwise), or per rib k hole&lt;i&gt;.rib&lt;k&gt;.side0 and hole&lt;i&gt;.rib&lt;k&gt;.side1 (its flanks before and after its tip) and hole&lt;i&gt;.wall&lt;k&gt; (the bore after it), with hole&lt;i&gt;.tip (the flat bottom) and hole&lt;i&gt;.top. It is not round, so it has no hole callout. Tests: features::hole::tests, press_fit_hole_tests (core/model-tests/features-holes), test_press_fits (geometry/tests/test_hole.cpp), tools/cli/tests/press_fit_holes.json.
+print_shape (optional): how a hole printed lying is shaped, for FDM printing: round (the default), teardrop or flat_roof. A round hole whose axis lies parallel to the print bed prints with an unsupported roof that sags, out-of-round and undersized. Over the hole’s cylindrical part (and a counterbore’s or counterdrill’s wider one) its upper arc then gives way to two sides at 45° to the bed’s normal, tangent to the circle: a teardrop meets them at a point the radius × √2 above the axis; a flat_roof cuts them short with a flat roof that bridges, roof_sag above the circle so that the bridge sags onto it (a roof above the point leaves the point). The lower arc keeps the diameter.
+The bed is the participant bodies’ print bed faces (set_print_bed_face): the first participant that has one, as it is found before the hole, its outward normal down; the design’s −Z is down when none has one (as the 3D print export and Print Analysis take it). Each hole whose axis lies parallel to the bed gets its roof pointing away from it; a hole whose axis does not stays round (all of them round: an information on the feature). A bed face the participants have that is not found before the hole leaves the holes round, with a warning. Setting or clearing a print bed face evaluates print-shaped holes again. roof_sag (flat_roof only, greater than zero, 0.4 mm when left out): usually the printed fit parameter hole_roof_sag (0.4 mm, created when a field names it). Only the solid is shaped: the hole keeps its diameter, its callout and the drawing’s size (hole_callouts). Not with a press_fit, a taper, or a modelled or tapering thread (a cosmetic thread is fine: its bore takes the roof). Faces besides the round hole’s: hole&lt;i&gt;.roof0 and hole&lt;i&gt;.roof1 (the sides, counterclockwise about the hole’s direction after the wall), hole&lt;i&gt;.roof (the flat roof), hole&lt;i&gt;.roof_end (the roof’s end where the cylindrical part ends; on a flat bottom the bottom, also hole&lt;i&gt;.tip), and a counterbore’s hole&lt;i&gt;.cbore_roof0, cbore_roof1, cbore_roof and cbore_roof_end. Tests: print_shape_hole_tests (core/model-tests/features-holes), test_print_shapes (geometry/tests/test_hole.cpp). print_bridging (optional): how a counterbore, or a nut pocket at the hole’s start without a slot, that opens toward the print bed is bridged for printing: none (the default), sacrificial or stepped. A hole going up from the bed leaves the bore’s ring over the recess’s floor in the air, so the layers above the floor bridge it, each as thick as the design’s layer height: its own Print Process layer_height, else that of the process profile it uses, else 0.2 mm (the standard printer’s).
+sacrificial: one layer closes the bore over the floor, a membrane drilled out after printing; the bore starts again a layer above the floor. stepped: the first layer above the floor leaves open only a strip as wide as the hole across the recess, so that bridges span the recess on both sides of it; the second leaves open only the square of the hole’s diameter on the strip, bridged across it; the round hole goes on above. The strip runs along the x axis projected onto the start plane (the y axis for a hole along x), along a nut pocket’s first flat’s normal. It applies to the holes whose axis points straight away from the print bed, as print_shape finds the bed: the participants’ print bed face , else the design’s −Z down. A hole whose recess opens away from the bed is cut as it is (an information on the feature when none is bridged); a bed face that is not found before the hole leaves them all unbridged, with a warning. Setting or clearing a print bed face, or a change of the design’s layer height, evaluates bridged holes again. Not with another kind, a nut pocket’s offset or slot, a taper, a print_shape or a modelled or tapering thread (a cosmetic one is fine). The bridge layers must end before the hole’s depth. Faces besides the hole’s: hole&lt;i&gt;.bridge0 (the first layer’s top: a sacrificial membrane’s, where the bore starts again; the stepped bridges’ tops, two pieces beside the square: bridge0#0 and bridge0#1), hole&lt;i&gt;.bridge0.side0 and .side1 (the strip’s sides), hole&lt;i&gt;.bridge0.end (where the strip ends against the recess’s wall), hole&lt;i&gt;.bridge1 (the square’s top: four corners round the bore, bridge1#0 to #3) and hole&lt;i&gt;.bridge1.side0 to .side3 (the square’s sides, counterclockwise about the hole’s direction from the strip’s first side). Tests: print_bridging_tests (core/model-tests/features-holes), features::hole::tests::print_bridging_keeps_its_mode, test_print_bridging (geometry/tests/test_hole.cpp). participants: the bodies to cut, all when left out.
+sheet_walls (a hole cutting sheet metal): square or cutter, as an Extrude cut’s; see “Sheet Walls of Hole and Revolve cuts” in sheet-metal.md .
+cut_scope: an assembly cut’s scope, as an Extrude cut’s; a hole with a scope cuts no modelled or taper thread; see “Assembly cuts” in assemblies.md ." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.98.0/features/hole.html" itemprop="url" />
+
+<meta property="og:title" content="hole">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; hole
+Native reference text
+    hole
+    
+
+{&#34;type&#34;: &#34;hole&#34;,
+ &#34;placement&#34;: {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:end(r{…})&#34;, &#34;points&#34;: [[30, 20, 20]]},
+ &#34;diameter&#34;: 10,
+ &#34;kind&#34;: {&#34;type&#34;: &#34;counterbore&#34;, &#34;diameter&#34;: 16, &#34;depth&#34;: 5},
+ &#34;tip_angle&#34;: 2.0595,
+ &#34;extent&#34;: {&#34;type&#34;: &#34;distance&#34;, &#34;depth&#34;: 10},
+ &#34;thread&#34;: {&#34;designation&#34;: &#34;M10x1.5&#34;, &#34;class&#34;: &#34;6H&#34;, &#34;modeled&#34;: false}}
+  
+    
+
+  
+
+
+
+
+placement: one of
+
+{&quot;type&quot;: &quot;face&quot;, &quot;body&quot;: b, &quot;face&quot;: f, &quot;points&quot;: [[x, y, z], …]}:
+points put onto a planar face&rsquo;s plane, one hole each; on a cylindrical
+face each point moved across its axis onto the cylinder, the hole
+along the radius into the material;
+{&quot;type&quot;: &quot;face_offsets&quot;, &quot;body&quot;: b, &quot;face&quot;: f, &quot;edge1&quot;: e1, &quot;offset1&quot;: o1, &quot;edge2&quot;: e2, &quot;offset2&quot;: o2}: one hole at those
+distances from the lines of two edges, on the face&rsquo;s side of both;
+{&quot;type&quot;: &quot;sketch_points&quot;, &quot;sketch&quot;: uid, &quot;points&quot;: [[u, v], &quot;c5&quot;, &quot;p3&quot;, …]}: sketch coordinates, the centres of the sketch&rsquo;s circles,
+arcs and ellipses, or its points (setPositionBySketchPoints in .f3d
+designs); with &quot;all&quot;: true instead of points, a hole on every
+point of the sketch (A hole&rsquo;s placement
+sketch
+); with &quot;start&quot;: g, a planar face
+or a plane, the holes start on it instead of the sketch&rsquo;s plane
+(Holes of a sketch started on a face or
+plane
+);
+{&quot;type&quot;: &quot;plane&quot;, &quot;plane&quot;: g, &quot;points&quot;: [[x, y, z], …]}: points put
+onto an origin plane, a construction plane or a planar face&rsquo;s plane:
+the holes start on it, also inside a body, and cut the participants
+they reach (setPositionByPoint on a plane in .f3d designs);
+{&quot;type&quot;: &quot;cylinder_offset&quot;, &quot;body&quot;: b, &quot;face&quot;: f, &quot;plane&quot;: g, &quot;offset&quot;: o, &quot;toward&quot;: [x, y, z]}: one hole on a cylindrical face, at
+the point of its axis o from the plane g the axis crosses,
+measured along the plane&rsquo;s normal on the face&rsquo;s side of it (along the
+axis for a plane square to it), on the side of the axis where the
+point lies, along the radius into the material
+(setPositionByPlaneAndOffsets on a shaft&rsquo;s side in .f3d designs);
+{&quot;type&quot;: &quot;at&quot;, &quot;at&quot;: {…}}: one hole placed by picked geometry (The
+at placement
+).
+
+Holes go against the face, plane or sketch normal, into the material;
+flip turns them round (isDefaultDirection false). The Hole panel
+edits face_offsets, plane and cylinder_offset placements as they
+are (Placement From Two Edges, On a Plane, Along a Shaft), the
+distances as Edge Offset 1 and 2 or Offset. The feature query of a
+hole gives the number of holes it makes (A hole&rsquo;s number of
+holes
+).
+
+
+kind: {&quot;type&quot;: &quot;simple&quot;} (default), {&quot;type&quot;: &quot;counterbore&quot;, &quot;diameter&quot;: D, &quot;depth&quot;: d}, {&quot;type&quot;: &quot;countersink&quot;, &quot;diameter&quot;: D, &quot;angle&quot;: a} (the cone&rsquo;s full angle), {&quot;type&quot;: &quot;counterdrill&quot;, &quot;diameter&quot;: D, &quot;depth&quot;: d, &quot;angle&quot;: a} (a counterbore whose floor is a
+cone of the full angle narrowing to the hole), {&quot;type&quot;: &quot;nut_pocket&quot;, &quot;across_flats&quot;: s, &quot;depth&quot;: d} (below).
+
+
+A nut pocket (kind nut_pocket) is a hex pocket for a nut about the
+round hole, for printed parts: a regular hexagon across_flats wide,
+depth deep. The hole_sizes
+
+query&rsquo;s nut_pocket gives both for a screw size: ISO 4032&rsquo;s nut with a
+clearance (M3: 5.5 &#43; 0.3 across the flats, 2.4 &#43; 0.3 deep), and
+thin_nut_pocket ISO 4035&rsquo;s thin nut&rsquo;s; the hole stores them as plain
+values. Place the hole on the face where the screw comes out: the
+pocket lies at the hole&rsquo;s start. Optional:
+
+offset: the pocket&rsquo;s top that far below the hole&rsquo;s start (0 when
+left out); a pocket below the start with no slot is a closed cavity,
+for a nut put in at a print pause;
+angle: the hexagon turned about the axis from where its first
+flat&rsquo;s normal lies along the x axis projected onto the start plane
+(the y axis for a hole along x), counterclockwise about the hole&rsquo;s
+direction, as a press fit&rsquo;s section;
+slot: a side slot to slide the nut in, the pocket run out sideways
+to that distance from the axis (more than the corners&rsquo; across_flats / √3, usually out of the body), along the first flat (a quarter turn
+on from its normal), as wide as across the flats and as deep;
+slot_end: the slot run out to a flat face or an unbounded plane
+instead of a distance, in the same form as a To Object extent
+({&quot;type&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F3:side(c1)&quot;}). The
+slot aims sideways at that exit from the pocket&rsquo;s own position and
+uses the distance at both the roof and the floor to meet an oblique
+plane; the exit must lie past the pocket. It gives the slot&rsquo;s
+direction in place of angle and is exclusive with slot;
+existing: true: a pocket for a bore that is there already, with a
+placement of type at whose at.axis is a circular rim at the end
+of the bore (refused otherwise: pick a circular edge at the end of the existing hole). The pocket&rsquo;s offset is measured from the
+picked end of the cylindrical bore, the bore gives the diameter at
+each evaluation, and the cutter holds only the pocket and its slot;
+source: the nut the values were chosen from, for the panel:
+{&quot;nut&quot;: &quot;thin&quot;, &quot;size&quot;: &quot;M3&quot;, &quot;clearance&quot;: &quot;0.3 mm&quot;, &quot;fit&quot;: &quot;normal&quot;}, nut hex or thin, fit one of the clearance fits
+(normal when left out). It only records the choice: the pocket
+takes its width and depth from its own across_flats and depth.
+
+The pocket must be wider than the hole and, with a distance extent,
+end before the hole&rsquo;s depth. A nut pocket&rsquo;s hole has no thread (the
+nut has it), taper, print_shape or press_fit; a clearance names
+the screw size as for a counterbore. Faces besides the round hole&rsquo;s:
+hole&lt;i&gt;.pocket&lt;k&gt; (the flats, k from 0 counterclockwise about the
+hole&rsquo;s direction; a slot takes the second and the third away and
+carries the first and the fourth on as its sides), hole&lt;i&gt;.pocket_floor,
+hole&lt;i&gt;.pocket_roof (a pocket below the start: its top and its slot&rsquo;s)
+and hole&lt;i&gt;.slot_end; the wall of a hole through a pocket below the
+start is in two pieces. The hole&rsquo;s callout gives the bore. Tests:
+nut_pocket_insert_tests (core/model-tests/features-holes),
+features::hole::tests::nut_pockets_and_insert_holes_keep_their_values,
+test_nut_pockets (geometry/tests/test_hole.cpp).
+
+
+taper (optional): the wall&rsquo;s angle to the axis, positive narrowing the
+hole from its diameter at the start as it goes deeper (a counterbore&rsquo;s
+floor and a countersink&rsquo;s or counterdrill&rsquo;s cone meet the leaning wall;
+the drill point starts from the wall&rsquo;s end). Not with a thread.
+
+
+tip_angle: the drill point&rsquo;s full angle, 118° when left out; flat: true for a flat bottom.
+
+
+extent: {&quot;type&quot;: &quot;distance&quot;, &quot;depth&quot;: d} (to the shoulder, from the
+start; the point is extra), {&quot;type&quot;: &quot;through_all&quot;} (past every
+participant, flat), {&quot;type&quot;: &quot;to_next&quot;} (through the first wall, flat:
+Holes to the next space
+) or {&quot;type&quot;: &quot;to_object&quot;, &quot;object&quot;: &lt;object&gt;, &quot;offset&quot;: o} (the cylinder ends where each axis first meets the
+object, the point beyond; a point or line object is the plane
+through it at right angles to the axis).
+
+
+With &quot;follow&quot;: true the hole ends on the object, a plane or a planar
+face continued past its edges, instead of flat where its axis meets
+it: it runs past the object and is cut off by it, its end face
+(hole&lt;i&gt;.tip) lying on the object even where the object is not
+square to the hole (a drafted wall), so no wedge is left under it.
+There is no drill point. Only round, straight holes (simple,
+counterbore, countersink, counterdrill) end so: &ldquo;a hole that ends on
+its object is round and straight: no press fit, taper, print shape,
+nut pocket or print bridging&rdquo;, and &ldquo;a hole ends on its target only
+where the target is a plane or a planar face&rdquo;. The .ipt import
+gives a flat hole up to a planar face so (core/import/docs/ipt.md).
+
+
+{&#34;type&#34;: &#34;hole&#34;, &#34;…&#34;: &#34;…&#34;, &#34;flat&#34;: true,
+ &#34;extent&#34;: {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F2.b0&#34;,
+            &#34;face&#34;: &#34;F7:side(…)&#34;}, &#34;follow&#34;: true}}
+  
+    
+
+  
+
+
+Tests: geometry.suite.hole (test_follow_target: a hole down to a
+plane tilted 10 degrees, its end on the plane), the import&rsquo;s
+a_flat_hole_up_to_a_face_ends_on_it.
+
+
+
+
+thread (a tapped hole): standard (iso_metric default, unified,
+whitworth, npt, tyre_valve, forming_screw, trapezoidal,
+iso_taper, iso_parallel, custom), designation, class, right_handed (default
+true), modeled (ISO metric, Unified, tyre valve, forming screw,
+trapezoidal, custom and NPT only), and length, offset from where the
+hole&rsquo;s wall starts: the hole&rsquo;s start, or the bottom of its counterbore,
+countersink or counterdrill (the whole wall when left out; the drill
+keeps its extent; Thread depth and fade
+), a
+modelled thread&rsquo;s fade and an undercut (Thread undercuts from
+public tables
+), and for a
+modelled thread radial_clearance and flank_clearance; a custom
+thread&rsquo;s custom size and a modelled thread&rsquo;s starts (Custom and
+multi-start threads
+);
+as for the thread
+ feature.
+
+A modelled thread&rsquo;s ends as the thread feature&rsquo;s: run_out runs the
+grooves out into a countersink&rsquo;s or counterdrill&rsquo;s cone that opens
+away from the thread, flat stops them flat with a lip at the cone&rsquo;s
+root. An add_feature or edit_feature without it gives run_out,
+and the design file stores it with every modelled thread; a hole&rsquo;s
+modelled thread stored without ends in a design file is read as
+flat, so that the hole keeps its shape and the names at its thread&rsquo;s
+ends (saving writes flat). Ignored on a cosmetic thread.
+The bore is the size&rsquo;s basic minor diameter (a custom thread&rsquo;s basis&rsquo;s,
+D − 5H/4 on the ISO metric basis; a trapezoidal thread&rsquo;s D1 = d − P);
+diameter is then ignored.
+A taper pipe thread (npt, iso_taper Rc …) with &quot;taper&quot;: true
+keeps diameter, the tap drill (the thread_sizes query&rsquo;s
+tap_drill, the Hole panel&rsquo;s default), and tapers the bore from the
+hole&rsquo;s start: 1:16 on the diameter from its minor diameter at the
+opening, down to where it meets the drilled bore, cosmetic or modelled
+(see thread
+); diameter must then be greater than zero.
+Without taper its bore is the size&rsquo;s minor diameter, nothing tapers,
+and NPT cannot be modelled.
+Patterns and mirrors of a tapering hole (or of one with a modelled
+thread) copy the hole feature, not only its tool.
+
+
+
+clearance (optional): a clearance hole&rsquo;s screw size and fit,
+{&quot;size&quot;: &quot;M6&quot;, &quot;fit&quot;: &quot;normal&quot;} (fine, normal, coarse; normal
+when left out), a size of the hole_sizes
+
+query, metric or inch ({&quot;size&quot;: &quot;1/4&quot;, &quot;fit&quot;: &quot;normal&quot;}; Inch
+sizes
+); not with a thread. It only names where the
+hole&rsquo;s values came from: the hole is cut at its own diameter and
+kind, plain values as any hole&rsquo;s, so its saved values never change
+with the table. A hole keeps the size as written (1/4-20).
+
+
+insert (optional): a heat-set insert&rsquo;s hole for printed parts,
+{&quot;size&quot;: &quot;M3&quot;} or with its fit {&quot;size&quot;: &quot;3/8&quot;, &quot;fit&quot;: &quot;coarse&quot;}, a
+size of the hole_sizes
+
+query&rsquo;s insert series, metric or inch (1/4, 3/8), whose insert
+gives the hole&rsquo;s diameter and depth (M3: 4.0, 6.7 deep). fit:
+fine, normal or coarse (close and loose read as fine and
+coarse), the Fit whose hole the diameter came from; normal when
+left out, and not written then. As clearance, it only names where the
+values came from: the hole is cut at its own diameter and extent. A
+simple hole with no thread, clearance or press_fit (Heat-set
+insert holes
+).
+
+
+rivet_nut (optional): a blind rivet nut&rsquo;s mounting hole,
+{&quot;size&quot;: &quot;M5&quot;}, a size of the hole_sizes query&rsquo;s rivet nuts (M4 to
+M10), whose rivet_nut.hole gives the hole&rsquo;s diameter (M5: 7). As
+insert, it only names where the value came from (Rivet nut
+holes
+).
+
+
+press_fit (optional): a press-fit hole for printed parts,
+{&quot;shape&quot;: &quot;hex&quot;, &quot;interference&quot;: &quot;press_fit_interference&quot;}.
+diameter is then the nominal diameter of the pin or bearing that goes
+in, and the hole&rsquo;s section runs along the whole hole, which has a flat
+bottom (tip_angle and flat are not used):
+
+shape: hex or square (a regular hexagon or square whose flats
+touch a circle of diameter − interference: flats that grip a pin),
+or crush_ribs (a round bore with small triangular ribs evenly
+spaced round it, their tips on a circle of diameter − interference,
+each rib&rsquo;s base on the bore twice its height wide; the pin or bearing
+crushes them as it goes in, for parts assembled once);
+interference: on the diameter, usually the printed fit
+parameter
+ press_fit_interference (0.1 mm,
+created when a field names it); a negative one leaves a clearance;
+ribs (crush ribs only, 3 to 64, 3 when left out) and rib_height
+(crush ribs only, 0.3 mm when left out): how far each rib stands out
+of the bore, more than half the interference so that the pin touches
+only the ribs; the bore is diameter − interference &#43; 2 rib_height;
+angle (optional): the section turned about the hole&rsquo;s axis, from
+where the first flat&rsquo;s normal or the first rib lies along the x axis
+projected onto the start plane (the y axis for a hole along x),
+counterclockwise about the hole&rsquo;s direction.
+
+A press-fit hole is a simple hole: no kind other than simple, no
+taper, thread or clearance. Its faces are hole&lt;i&gt;.flat&lt;k&gt; (a
+hex&rsquo;s or square&rsquo;s flats, k from 0 counterclockwise), or per rib k
+hole&lt;i&gt;.rib&lt;k&gt;.side0 and hole&lt;i&gt;.rib&lt;k&gt;.side1 (its flanks before and
+after its tip) and hole&lt;i&gt;.wall&lt;k&gt; (the bore after it), with
+hole&lt;i&gt;.tip (the flat bottom) and hole&lt;i&gt;.top. It is not round, so it
+has no hole callout. Tests: features::hole::tests,
+press_fit_hole_tests (core/model-tests/features-holes),
+test_press_fits (geometry/tests/test_hole.cpp),
+tools/cli/tests/press_fit_holes.json.
+
+
+print_shape (optional): how a hole printed lying is shaped, for FDM
+printing: round (the default), teardrop or flat_roof. A round hole
+whose axis lies parallel to the print bed prints with an unsupported
+roof that sags, out-of-round and undersized. Over the hole&rsquo;s
+cylindrical part (and a counterbore&rsquo;s or counterdrill&rsquo;s wider one) its
+upper arc then gives way to two sides at 45° to the bed&rsquo;s normal,
+tangent to the circle: a teardrop meets them at a point the radius ×
+√2 above the axis; a flat_roof cuts them short with a flat roof that
+bridges, roof_sag above the circle so that the bridge sags onto it (a
+roof above the point leaves the point). The lower arc keeps the
+diameter.
+
+The bed is the participant bodies&rsquo; print bed
+faces
+ (set_print_bed_face): the first participant
+that has one, as it is found before the hole, its outward normal
+down; the design&rsquo;s −Z is down when none has one (as the 3D print
+export and Print Analysis take it). Each hole whose axis lies
+parallel to the bed gets its roof pointing away from it; a hole whose
+axis does not stays round (all of them round: an information on the
+feature). A bed face the participants have that is not found before
+the hole leaves the holes round, with a warning. Setting or clearing
+a print bed face evaluates print-shaped holes again.
+roof_sag (flat_roof only, greater than zero, 0.4 mm when left
+out): usually the printed fit parameter
+
+hole_roof_sag (0.4 mm, created when a field names it).
+Only the solid is shaped: the hole keeps its diameter, its callout
+and the drawing&rsquo;s size (hole_callouts). Not with a press_fit, a
+taper, or a modelled or tapering thread (a cosmetic thread is fine:
+its bore takes the roof).
+Faces besides the round hole&rsquo;s: hole&lt;i&gt;.roof0 and hole&lt;i&gt;.roof1
+(the sides, counterclockwise about the hole&rsquo;s direction after the
+wall), hole&lt;i&gt;.roof (the flat roof), hole&lt;i&gt;.roof_end (the roof&rsquo;s
+end where the cylindrical part ends; on a flat bottom the bottom, also
+hole&lt;i&gt;.tip), and a counterbore&rsquo;s hole&lt;i&gt;.cbore_roof0,
+cbore_roof1, cbore_roof and cbore_roof_end.
+Tests: print_shape_hole_tests (core/model-tests/features-holes),
+test_print_shapes (geometry/tests/test_hole.cpp).
+
+
+
+print_bridging (optional): how a counterbore, or a nut pocket at the
+hole&rsquo;s start without a slot, that opens toward the print bed is bridged
+for printing: none (the default), sacrificial or stepped. A hole
+going up from the bed leaves the bore&rsquo;s ring over the recess&rsquo;s floor in
+the air, so the layers above the floor bridge it, each as thick as the
+design&rsquo;s layer height: its own Print Process layer_height, else that
+of the process profile it uses, else 0.2 mm (the standard printer&rsquo;s).
+
+sacrificial: one layer closes the bore over the floor, a membrane
+drilled out after printing; the bore starts again a layer above the
+floor.
+stepped: the first layer above the floor leaves open only a strip as
+wide as the hole across the recess, so that bridges span the recess
+on both sides of it; the second leaves open only the square of the
+hole&rsquo;s diameter on the strip, bridged across it; the round hole goes
+on above. The strip runs along the x axis projected onto the start
+plane (the y axis for a hole along x), along a nut pocket&rsquo;s first
+flat&rsquo;s normal.
+It applies to the holes whose axis points straight away from the
+print bed, as print_shape finds the bed: the participants&rsquo; print
+bed face
+, else the design&rsquo;s −Z down. A hole whose
+recess opens away from the bed is cut as it is (an information on the
+feature when none is bridged); a bed face that is not found before the
+hole leaves them all unbridged, with a warning. Setting or clearing a
+print bed face, or a change of the design&rsquo;s layer height, evaluates
+bridged holes again.
+Not with another kind, a nut pocket&rsquo;s offset or slot, a taper,
+a print_shape or a modelled or tapering thread (a cosmetic one is
+fine). The bridge layers must end before the hole&rsquo;s depth.
+Faces besides the hole&rsquo;s: hole&lt;i&gt;.bridge0 (the first layer&rsquo;s top: a
+sacrificial membrane&rsquo;s, where the bore starts again; the stepped
+bridges&rsquo; tops, two pieces beside the square: bridge0#0 and
+bridge0#1), hole&lt;i&gt;.bridge0.side0 and .side1 (the strip&rsquo;s
+sides), hole&lt;i&gt;.bridge0.end (where the strip ends against the
+recess&rsquo;s wall), hole&lt;i&gt;.bridge1 (the square&rsquo;s top: four corners
+round the bore, bridge1#0 to #3) and hole&lt;i&gt;.bridge1.side0 to
+.side3 (the square&rsquo;s sides, counterclockwise about the hole&rsquo;s
+direction from the strip&rsquo;s first side).
+Tests: print_bridging_tests (core/model-tests/features-holes),
+features::hole::tests::print_bridging_keeps_its_mode,
+test_print_bridging (geometry/tests/test_hole.cpp).
+
+
+
+participants: the bodies to cut, all when left out.
+
+
+sheet_walls (a hole cutting sheet metal): square or cutter, as an
+Extrude cut&rsquo;s; see &ldquo;Sheet Walls of Hole and Revolve cuts&rdquo; in
+sheet-metal.md
+.
+
+
+cut_scope: an assembly cut&rsquo;s scope, as an Extrude cut&rsquo;s; a hole with a
+scope cuts no modelled or taper thread; see &ldquo;Assembly cuts&rdquo; in
+assemblies.md
+.
+
+
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.98.0/features/hole.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="hole">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; hole
+Native reference text hole {&#34;type&#34;: &#34;hole&#34;, &#34;placement&#34;: {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:end(r{…})&#34;, &#34;points&#34;: [[30, 20, 20]]}, &#34;diameter&#34;: 10, &#34;kind&#34;: {&#34;type&#34;: &#34;counterbore&#34;, &#34;diameter&#34;: 16, &#34;depth&#34;: 5}, &#34;tip_angle&#34;: 2.0595, &#34;extent&#34;: {&#34;type&#34;: &#34;distance&#34;, &#34;depth&#34;: 10}, &#34;thread&#34;: {&#34;designation&#34;: &#34;M10x1.5&#34;, &#34;class&#34;: &#34;6H&#34;, &#34;modeled&#34;: false}} placement: one of
+{&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: b, &#34;face&#34;: f, &#34;points&#34;: [[x, y, z], …]}: points put onto a planar face’s plane, one hole each; on a cylindrical face each point moved across its axis onto the cylinder, the hole along the radius into the material; {&#34;type&#34;: &#34;face_offsets&#34;, &#34;body&#34;: b, &#34;face&#34;: f, &#34;edge1&#34;: e1, &#34;offset1&#34;: o1, &#34;edge2&#34;: e2, &#34;offset2&#34;: o2}: one hole at those distances from the lines of two edges, on the face’s side of both; {&#34;type&#34;: &#34;sketch_points&#34;, &#34;sketch&#34;: uid, &#34;points&#34;: [[u, v], &#34;c5&#34;, &#34;p3&#34;, …]}: sketch coordinates, the centres of the sketch’s circles, arcs and ellipses, or its points (setPositionBySketchPoints in .f3d designs); with &#34;all&#34;: true instead of points, a hole on every point of the sketch (A hole’s placement sketch ); with &#34;start&#34;: g, a planar face or a plane, the holes start on it instead of the sketch’s plane (Holes of a sketch started on a face or plane ); {&#34;type&#34;: &#34;plane&#34;, &#34;plane&#34;: g, &#34;points&#34;: [[x, y, z], …]}: points put onto an origin plane, a construction plane or a planar face’s plane: the holes start on it, also inside a body, and cut the participants they reach (setPositionByPoint on a plane in .f3d designs); {&#34;type&#34;: &#34;cylinder_offset&#34;, &#34;body&#34;: b, &#34;face&#34;: f, &#34;plane&#34;: g, &#34;offset&#34;: o, &#34;toward&#34;: [x, y, z]}: one hole on a cylindrical face, at the point of its axis o from the plane g the axis crosses, measured along the plane’s normal on the face’s side of it (along the axis for a plane square to it), on the side of the axis where the point lies, along the radius into the material (setPositionByPlaneAndOffsets on a shaft’s side in .f3d designs); {&#34;type&#34;: &#34;at&#34;, &#34;at&#34;: {…}}: one hole placed by picked geometry (The at placement ). Holes go against the face, plane or sketch normal, into the material; flip turns them round (isDefaultDirection false). The Hole panel edits face_offsets, plane and cylinder_offset placements as they are (Placement From Two Edges, On a Plane, Along a Shaft), the distances as Edge Offset 1 and 2 or Offset. The feature query of a hole gives the number of holes it makes (A hole’s number of holes ).
+kind: {&#34;type&#34;: &#34;simple&#34;} (default), {&#34;type&#34;: &#34;counterbore&#34;, &#34;diameter&#34;: D, &#34;depth&#34;: d}, {&#34;type&#34;: &#34;countersink&#34;, &#34;diameter&#34;: D, &#34;angle&#34;: a} (the cone’s full angle), {&#34;type&#34;: &#34;counterdrill&#34;, &#34;diameter&#34;: D, &#34;depth&#34;: d, &#34;angle&#34;: a} (a counterbore whose floor is a cone of the full angle narrowing to the hole), {&#34;type&#34;: &#34;nut_pocket&#34;, &#34;across_flats&#34;: s, &#34;depth&#34;: d} (below).
+A nut pocket (kind nut_pocket) is a hex pocket for a nut about the round hole, for printed parts: a regular hexagon across_flats wide, depth deep. The hole_sizes query’s nut_pocket gives both for a screw size: ISO 4032’s nut with a clearance (M3: 5.5 &#43; 0.3 across the flats, 2.4 &#43; 0.3 deep), and thin_nut_pocket ISO 4035’s thin nut’s; the hole stores them as plain values. Place the hole on the face where the screw comes out: the pocket lies at the hole’s start. Optional:
+offset: the pocket’s top that far below the hole’s start (0 when left out); a pocket below the start with no slot is a closed cavity, for a nut put in at a print pause; angle: the hexagon turned about the axis from where its first flat’s normal lies along the x axis projected onto the start plane (the y axis for a hole along x), counterclockwise about the hole’s direction, as a press fit’s section; slot: a side slot to slide the nut in, the pocket run out sideways to that distance from the axis (more than the corners’ across_flats / √3, usually out of the body), along the first flat (a quarter turn on from its normal), as wide as across the flats and as deep; slot_end: the slot run out to a flat face or an unbounded plane instead of a distance, in the same form as a To Object extent ({&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F3.b0&#34;, &#34;face&#34;: &#34;F3:side(c1)&#34;}). The slot aims sideways at that exit from the pocket’s own position and uses the distance at both the roof and the floor to meet an oblique plane; the exit must lie past the pocket. It gives the slot’s direction in place of angle and is exclusive with slot; existing: true: a pocket for a bore that is there already, with a placement of type at whose at.axis is a circular rim at the end of the bore (refused otherwise: pick a circular edge at the end of the existing hole). The pocket’s offset is measured from the picked end of the cylindrical bore, the bore gives the diameter at each evaluation, and the cutter holds only the pocket and its slot; source: the nut the values were chosen from, for the panel: {&#34;nut&#34;: &#34;thin&#34;, &#34;size&#34;: &#34;M3&#34;, &#34;clearance&#34;: &#34;0.3 mm&#34;, &#34;fit&#34;: &#34;normal&#34;}, nut hex or thin, fit one of the clearance fits (normal when left out). It only records the choice: the pocket takes its width and depth from its own across_flats and depth. The pocket must be wider than the hole and, with a distance extent, end before the hole’s depth. A nut pocket’s hole has no thread (the nut has it), taper, print_shape or press_fit; a clearance names the screw size as for a counterbore. Faces besides the round hole’s: hole&lt;i&gt;.pocket&lt;k&gt; (the flats, k from 0 counterclockwise about the hole’s direction; a slot takes the second and the third away and carries the first and the fourth on as its sides), hole&lt;i&gt;.pocket_floor, hole&lt;i&gt;.pocket_roof (a pocket below the start: its top and its slot’s) and hole&lt;i&gt;.slot_end; the wall of a hole through a pocket below the start is in two pieces. The hole’s callout gives the bore. Tests: nut_pocket_insert_tests (core/model-tests/features-holes), features::hole::tests::nut_pockets_and_insert_holes_keep_their_values, test_nut_pockets (geometry/tests/test_hole.cpp).
+taper (optional): the wall’s angle to the axis, positive narrowing the hole from its diameter at the start as it goes deeper (a counterbore’s floor and a countersink’s or counterdrill’s cone meet the leaning wall; the drill point starts from the wall’s end). Not with a thread.
+tip_angle: the drill point’s full angle, 118° when left out; flat: true for a flat bottom.
+extent: {&#34;type&#34;: &#34;distance&#34;, &#34;depth&#34;: d} (to the shoulder, from the start; the point is extra), {&#34;type&#34;: &#34;through_all&#34;} (past every participant, flat), {&#34;type&#34;: &#34;to_next&#34;} (through the first wall, flat: Holes to the next space ) or {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: &lt;object&gt;, &#34;offset&#34;: o} (the cylinder ends where each axis first meets the object, the point beyond; a point or line object is the plane through it at right angles to the axis).
+With &#34;follow&#34;: true the hole ends on the object, a plane or a planar face continued past its edges, instead of flat where its axis meets it: it runs past the object and is cut off by it, its end face (hole&lt;i&gt;.tip) lying on the object even where the object is not square to the hole (a drafted wall), so no wedge is left under it. There is no drill point. Only round, straight holes (simple, counterbore, countersink, counterdrill) end so: “a hole that ends on its object is round and straight: no press fit, taper, print shape, nut pocket or print bridging”, and “a hole ends on its target only where the target is a plane or a planar face”. The .ipt import gives a flat hole up to a planar face so (core/import/docs/ipt.md).
+{&#34;type&#34;: &#34;hole&#34;, &#34;…&#34;: &#34;…&#34;, &#34;flat&#34;: true, &#34;extent&#34;: {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F7:side(…)&#34;}, &#34;follow&#34;: true}} Tests: geometry.suite.hole (test_follow_target: a hole down to a plane tilted 10 degrees, its end on the plane), the import’s a_flat_hole_up_to_a_face_ends_on_it.
+thread (a tapped hole): standard (iso_metric default, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel, custom), designation, class, right_handed (default true), modeled (ISO metric, Unified, tyre valve, forming screw, trapezoidal, custom and NPT only), and length, offset from where the hole’s wall starts: the hole’s start, or the bottom of its counterbore, countersink or counterdrill (the whole wall when left out; the drill keeps its extent; Thread depth and fade ), a modelled thread’s fade and an undercut (Thread undercuts from public tables ), and for a modelled thread radial_clearance and flank_clearance; a custom thread’s custom size and a modelled thread’s starts (Custom and multi-start threads ); as for the thread feature.
+A modelled thread’s ends as the thread feature’s: run_out runs the grooves out into a countersink’s or counterdrill’s cone that opens away from the thread, flat stops them flat with a lip at the cone’s root. An add_feature or edit_feature without it gives run_out, and the design file stores it with every modelled thread; a hole’s modelled thread stored without ends in a design file is read as flat, so that the hole keeps its shape and the names at its thread’s ends (saving writes flat). Ignored on a cosmetic thread. The bore is the size’s basic minor diameter (a custom thread’s basis’s, D − 5H/4 on the ISO metric basis; a trapezoidal thread’s D1 = d − P); diameter is then ignored. A taper pipe thread (npt, iso_taper Rc …) with &#34;taper&#34;: true keeps diameter, the tap drill (the thread_sizes query’s tap_drill, the Hole panel’s default), and tapers the bore from the hole’s start: 1:16 on the diameter from its minor diameter at the opening, down to where it meets the drilled bore, cosmetic or modelled (see thread ); diameter must then be greater than zero. Without taper its bore is the size’s minor diameter, nothing tapers, and NPT cannot be modelled. Patterns and mirrors of a tapering hole (or of one with a modelled thread) copy the hole feature, not only its tool. clearance (optional): a clearance hole’s screw size and fit, {&#34;size&#34;: &#34;M6&#34;, &#34;fit&#34;: &#34;normal&#34;} (fine, normal, coarse; normal when left out), a size of the hole_sizes query, metric or inch ({&#34;size&#34;: &#34;1/4&#34;, &#34;fit&#34;: &#34;normal&#34;}; Inch sizes ); not with a thread. It only names where the hole’s values came from: the hole is cut at its own diameter and kind, plain values as any hole’s, so its saved values never change with the table. A hole keeps the size as written (1/4-20).
+insert (optional): a heat-set insert’s hole for printed parts, {&#34;size&#34;: &#34;M3&#34;} or with its fit {&#34;size&#34;: &#34;3/8&#34;, &#34;fit&#34;: &#34;coarse&#34;}, a size of the hole_sizes query’s insert series, metric or inch (1/4, 3/8), whose insert gives the hole’s diameter and depth (M3: 4.0, 6.7 deep). fit: fine, normal or coarse (close and loose read as fine and coarse), the Fit whose hole the diameter came from; normal when left out, and not written then. As clearance, it only names where the values came from: the hole is cut at its own diameter and extent. A simple hole with no thread, clearance or press_fit (Heat-set insert holes ).
+rivet_nut (optional): a blind rivet nut’s mounting hole, {&#34;size&#34;: &#34;M5&#34;}, a size of the hole_sizes query’s rivet nuts (M4 to M10), whose rivet_nut.hole gives the hole’s diameter (M5: 7). As insert, it only names where the value came from (Rivet nut holes ).
+press_fit (optional): a press-fit hole for printed parts, {&#34;shape&#34;: &#34;hex&#34;, &#34;interference&#34;: &#34;press_fit_interference&#34;}. diameter is then the nominal diameter of the pin or bearing that goes in, and the hole’s section runs along the whole hole, which has a flat bottom (tip_angle and flat are not used):
+shape: hex or square (a regular hexagon or square whose flats touch a circle of diameter − interference: flats that grip a pin), or crush_ribs (a round bore with small triangular ribs evenly spaced round it, their tips on a circle of diameter − interference, each rib’s base on the bore twice its height wide; the pin or bearing crushes them as it goes in, for parts assembled once); interference: on the diameter, usually the printed fit parameter press_fit_interference (0.1 mm, created when a field names it); a negative one leaves a clearance; ribs (crush ribs only, 3 to 64, 3 when left out) and rib_height (crush ribs only, 0.3 mm when left out): how far each rib stands out of the bore, more than half the interference so that the pin touches only the ribs; the bore is diameter − interference &#43; 2 rib_height; angle (optional): the section turned about the hole’s axis, from where the first flat’s normal or the first rib lies along the x axis projected onto the start plane (the y axis for a hole along x), counterclockwise about the hole’s direction. A press-fit hole is a simple hole: no kind other than simple, no taper, thread or clearance. Its faces are hole&lt;i&gt;.flat&lt;k&gt; (a hex’s or square’s flats, k from 0 counterclockwise), or per rib k hole&lt;i&gt;.rib&lt;k&gt;.side0 and hole&lt;i&gt;.rib&lt;k&gt;.side1 (its flanks before and after its tip) and hole&lt;i&gt;.wall&lt;k&gt; (the bore after it), with hole&lt;i&gt;.tip (the flat bottom) and hole&lt;i&gt;.top. It is not round, so it has no hole callout. Tests: features::hole::tests, press_fit_hole_tests (core/model-tests/features-holes), test_press_fits (geometry/tests/test_hole.cpp), tools/cli/tests/press_fit_holes.json.
+print_shape (optional): how a hole printed lying is shaped, for FDM printing: round (the default), teardrop or flat_roof. A round hole whose axis lies parallel to the print bed prints with an unsupported roof that sags, out-of-round and undersized. Over the hole’s cylindrical part (and a counterbore’s or counterdrill’s wider one) its upper arc then gives way to two sides at 45° to the bed’s normal, tangent to the circle: a teardrop meets them at a point the radius × √2 above the axis; a flat_roof cuts them short with a flat roof that bridges, roof_sag above the circle so that the bridge sags onto it (a roof above the point leaves the point). The lower arc keeps the diameter.
+The bed is the participant bodies’ print bed faces (set_print_bed_face): the first participant that has one, as it is found before the hole, its outward normal down; the design’s −Z is down when none has one (as the 3D print export and Print Analysis take it). Each hole whose axis lies parallel to the bed gets its roof pointing away from it; a hole whose axis does not stays round (all of them round: an information on the feature). A bed face the participants have that is not found before the hole leaves the holes round, with a warning. Setting or clearing a print bed face evaluates print-shaped holes again. roof_sag (flat_roof only, greater than zero, 0.4 mm when left out): usually the printed fit parameter hole_roof_sag (0.4 mm, created when a field names it). Only the solid is shaped: the hole keeps its diameter, its callout and the drawing’s size (hole_callouts). Not with a press_fit, a taper, or a modelled or tapering thread (a cosmetic thread is fine: its bore takes the roof). Faces besides the round hole’s: hole&lt;i&gt;.roof0 and hole&lt;i&gt;.roof1 (the sides, counterclockwise about the hole’s direction after the wall), hole&lt;i&gt;.roof (the flat roof), hole&lt;i&gt;.roof_end (the roof’s end where the cylindrical part ends; on a flat bottom the bottom, also hole&lt;i&gt;.tip), and a counterbore’s hole&lt;i&gt;.cbore_roof0, cbore_roof1, cbore_roof and cbore_roof_end. Tests: print_shape_hole_tests (core/model-tests/features-holes), test_print_shapes (geometry/tests/test_hole.cpp). print_bridging (optional): how a counterbore, or a nut pocket at the hole’s start without a slot, that opens toward the print bed is bridged for printing: none (the default), sacrificial or stepped. A hole going up from the bed leaves the bore’s ring over the recess’s floor in the air, so the layers above the floor bridge it, each as thick as the design’s layer height: its own Print Process layer_height, else that of the process profile it uses, else 0.2 mm (the standard printer’s).
+sacrificial: one layer closes the bore over the floor, a membrane drilled out after printing; the bore starts again a layer above the floor. stepped: the first layer above the floor leaves open only a strip as wide as the hole across the recess, so that bridges span the recess on both sides of it; the second leaves open only the square of the hole’s diameter on the strip, bridged across it; the round hole goes on above. The strip runs along the x axis projected onto the start plane (the y axis for a hole along x), along a nut pocket’s first flat’s normal. It applies to the holes whose axis points straight away from the print bed, as print_shape finds the bed: the participants’ print bed face , else the design’s −Z down. A hole whose recess opens away from the bed is cut as it is (an information on the feature when none is bridged); a bed face that is not found before the hole leaves them all unbridged, with a warning. Setting or clearing a print bed face, or a change of the design’s layer height, evaluates bridged holes again. Not with another kind, a nut pocket’s offset or slot, a taper, a print_shape or a modelled or tapering thread (a cosmetic one is fine). The bridge layers must end before the hole’s depth. Faces besides the hole’s: hole&lt;i&gt;.bridge0 (the first layer’s top: a sacrificial membrane’s, where the bore starts again; the stepped bridges’ tops, two pieces beside the square: bridge0#0 and bridge0#1), hole&lt;i&gt;.bridge0.side0 and .side1 (the strip’s sides), hole&lt;i&gt;.bridge0.end (where the strip ends against the recess’s wall), hole&lt;i&gt;.bridge1 (the square’s top: four corners round the bore, bridge1#0 to #3) and hole&lt;i&gt;.bridge1.side0 to .side3 (the square’s sides, counterclockwise about the hole’s direction from the strip’s first side). Tests: print_bridging_tests (core/model-tests/features-holes), features::hole::tests::print_bridging_keeps_its_mode, test_print_bridging (geometry/tests/test_hole.cpp). participants: the bodies to cut, all when left out.
+sheet_walls (a hole cutting sheet metal): square or cutter, as an Extrude cut’s; see “Sheet Walls of Hole and Revolve cuts” in sheet-metal.md .
+cut_scope: an assembly cut’s scope, as an Extrude cut’s; a hole with a scope cuts no modelled or taper thread; see “Assembly cuts” in assemblies.md .">
+	<meta itemprop="wordCount" content="5709">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="hole">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; hole
+Native reference text hole {&#34;type&#34;: &#34;hole&#34;, &#34;placement&#34;: {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:end(r{…})&#34;, &#34;points&#34;: [[30, 20, 20]]}, &#34;diameter&#34;: 10, &#34;kind&#34;: {&#34;type&#34;: &#34;counterbore&#34;, &#34;diameter&#34;: 16, &#34;depth&#34;: 5}, &#34;tip_angle&#34;: 2.0595, &#34;extent&#34;: {&#34;type&#34;: &#34;distance&#34;, &#34;depth&#34;: 10}, &#34;thread&#34;: {&#34;designation&#34;: &#34;M10x1.5&#34;, &#34;class&#34;: &#34;6H&#34;, &#34;modeled&#34;: false}} placement: one of
+{&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: b, &#34;face&#34;: f, &#34;points&#34;: [[x, y, z], …]}: points put onto a planar face’s plane, one hole each; on a cylindrical face each point moved across its axis onto the cylinder, the hole along the radius into the material; {&#34;type&#34;: &#34;face_offsets&#34;, &#34;body&#34;: b, &#34;face&#34;: f, &#34;edge1&#34;: e1, &#34;offset1&#34;: o1, &#34;edge2&#34;: e2, &#34;offset2&#34;: o2}: one hole at those distances from the lines of two edges, on the face’s side of both; {&#34;type&#34;: &#34;sketch_points&#34;, &#34;sketch&#34;: uid, &#34;points&#34;: [[u, v], &#34;c5&#34;, &#34;p3&#34;, …]}: sketch coordinates, the centres of the sketch’s circles, arcs and ellipses, or its points (setPositionBySketchPoints in .f3d designs); with &#34;all&#34;: true instead of points, a hole on every point of the sketch (A hole’s placement sketch ); with &#34;start&#34;: g, a planar face or a plane, the holes start on it instead of the sketch’s plane (Holes of a sketch started on a face or plane ); {&#34;type&#34;: &#34;plane&#34;, &#34;plane&#34;: g, &#34;points&#34;: [[x, y, z], …]}: points put onto an origin plane, a construction plane or a planar face’s plane: the holes start on it, also inside a body, and cut the participants they reach (setPositionByPoint on a plane in .f3d designs); {&#34;type&#34;: &#34;cylinder_offset&#34;, &#34;body&#34;: b, &#34;face&#34;: f, &#34;plane&#34;: g, &#34;offset&#34;: o, &#34;toward&#34;: [x, y, z]}: one hole on a cylindrical face, at the point of its axis o from the plane g the axis crosses, measured along the plane’s normal on the face’s side of it (along the axis for a plane square to it), on the side of the axis where the point lies, along the radius into the material (setPositionByPlaneAndOffsets on a shaft’s side in .f3d designs); {&#34;type&#34;: &#34;at&#34;, &#34;at&#34;: {…}}: one hole placed by picked geometry (The at placement ). Holes go against the face, plane or sketch normal, into the material; flip turns them round (isDefaultDirection false). The Hole panel edits face_offsets, plane and cylinder_offset placements as they are (Placement From Two Edges, On a Plane, Along a Shaft), the distances as Edge Offset 1 and 2 or Offset. The feature query of a hole gives the number of holes it makes (A hole’s number of holes ).
+kind: {&#34;type&#34;: &#34;simple&#34;} (default), {&#34;type&#34;: &#34;counterbore&#34;, &#34;diameter&#34;: D, &#34;depth&#34;: d}, {&#34;type&#34;: &#34;countersink&#34;, &#34;diameter&#34;: D, &#34;angle&#34;: a} (the cone’s full angle), {&#34;type&#34;: &#34;counterdrill&#34;, &#34;diameter&#34;: D, &#34;depth&#34;: d, &#34;angle&#34;: a} (a counterbore whose floor is a cone of the full angle narrowing to the hole), {&#34;type&#34;: &#34;nut_pocket&#34;, &#34;across_flats&#34;: s, &#34;depth&#34;: d} (below).
+A nut pocket (kind nut_pocket) is a hex pocket for a nut about the round hole, for printed parts: a regular hexagon across_flats wide, depth deep. The hole_sizes query’s nut_pocket gives both for a screw size: ISO 4032’s nut with a clearance (M3: 5.5 &#43; 0.3 across the flats, 2.4 &#43; 0.3 deep), and thin_nut_pocket ISO 4035’s thin nut’s; the hole stores them as plain values. Place the hole on the face where the screw comes out: the pocket lies at the hole’s start. Optional:
+offset: the pocket’s top that far below the hole’s start (0 when left out); a pocket below the start with no slot is a closed cavity, for a nut put in at a print pause; angle: the hexagon turned about the axis from where its first flat’s normal lies along the x axis projected onto the start plane (the y axis for a hole along x), counterclockwise about the hole’s direction, as a press fit’s section; slot: a side slot to slide the nut in, the pocket run out sideways to that distance from the axis (more than the corners’ across_flats / √3, usually out of the body), along the first flat (a quarter turn on from its normal), as wide as across the flats and as deep; slot_end: the slot run out to a flat face or an unbounded plane instead of a distance, in the same form as a To Object extent ({&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F3.b0&#34;, &#34;face&#34;: &#34;F3:side(c1)&#34;}). The slot aims sideways at that exit from the pocket’s own position and uses the distance at both the roof and the floor to meet an oblique plane; the exit must lie past the pocket. It gives the slot’s direction in place of angle and is exclusive with slot; existing: true: a pocket for a bore that is there already, with a placement of type at whose at.axis is a circular rim at the end of the bore (refused otherwise: pick a circular edge at the end of the existing hole). The pocket’s offset is measured from the picked end of the cylindrical bore, the bore gives the diameter at each evaluation, and the cutter holds only the pocket and its slot; source: the nut the values were chosen from, for the panel: {&#34;nut&#34;: &#34;thin&#34;, &#34;size&#34;: &#34;M3&#34;, &#34;clearance&#34;: &#34;0.3 mm&#34;, &#34;fit&#34;: &#34;normal&#34;}, nut hex or thin, fit one of the clearance fits (normal when left out). It only records the choice: the pocket takes its width and depth from its own across_flats and depth. The pocket must be wider than the hole and, with a distance extent, end before the hole’s depth. A nut pocket’s hole has no thread (the nut has it), taper, print_shape or press_fit; a clearance names the screw size as for a counterbore. Faces besides the round hole’s: hole&lt;i&gt;.pocket&lt;k&gt; (the flats, k from 0 counterclockwise about the hole’s direction; a slot takes the second and the third away and carries the first and the fourth on as its sides), hole&lt;i&gt;.pocket_floor, hole&lt;i&gt;.pocket_roof (a pocket below the start: its top and its slot’s) and hole&lt;i&gt;.slot_end; the wall of a hole through a pocket below the start is in two pieces. The hole’s callout gives the bore. Tests: nut_pocket_insert_tests (core/model-tests/features-holes), features::hole::tests::nut_pockets_and_insert_holes_keep_their_values, test_nut_pockets (geometry/tests/test_hole.cpp).
+taper (optional): the wall’s angle to the axis, positive narrowing the hole from its diameter at the start as it goes deeper (a counterbore’s floor and a countersink’s or counterdrill’s cone meet the leaning wall; the drill point starts from the wall’s end). Not with a thread.
+tip_angle: the drill point’s full angle, 118° when left out; flat: true for a flat bottom.
+extent: {&#34;type&#34;: &#34;distance&#34;, &#34;depth&#34;: d} (to the shoulder, from the start; the point is extra), {&#34;type&#34;: &#34;through_all&#34;} (past every participant, flat), {&#34;type&#34;: &#34;to_next&#34;} (through the first wall, flat: Holes to the next space ) or {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: &lt;object&gt;, &#34;offset&#34;: o} (the cylinder ends where each axis first meets the object, the point beyond; a point or line object is the plane through it at right angles to the axis).
+With &#34;follow&#34;: true the hole ends on the object, a plane or a planar face continued past its edges, instead of flat where its axis meets it: it runs past the object and is cut off by it, its end face (hole&lt;i&gt;.tip) lying on the object even where the object is not square to the hole (a drafted wall), so no wedge is left under it. There is no drill point. Only round, straight holes (simple, counterbore, countersink, counterdrill) end so: “a hole that ends on its object is round and straight: no press fit, taper, print shape, nut pocket or print bridging”, and “a hole ends on its target only where the target is a plane or a planar face”. The .ipt import gives a flat hole up to a planar face so (core/import/docs/ipt.md).
+{&#34;type&#34;: &#34;hole&#34;, &#34;…&#34;: &#34;…&#34;, &#34;flat&#34;: true, &#34;extent&#34;: {&#34;type&#34;: &#34;to_object&#34;, &#34;object&#34;: {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F7:side(…)&#34;}, &#34;follow&#34;: true}} Tests: geometry.suite.hole (test_follow_target: a hole down to a plane tilted 10 degrees, its end on the plane), the import’s a_flat_hole_up_to_a_face_ends_on_it.
+thread (a tapped hole): standard (iso_metric default, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel, custom), designation, class, right_handed (default true), modeled (ISO metric, Unified, tyre valve, forming screw, trapezoidal, custom and NPT only), and length, offset from where the hole’s wall starts: the hole’s start, or the bottom of its counterbore, countersink or counterdrill (the whole wall when left out; the drill keeps its extent; Thread depth and fade ), a modelled thread’s fade and an undercut (Thread undercuts from public tables ), and for a modelled thread radial_clearance and flank_clearance; a custom thread’s custom size and a modelled thread’s starts (Custom and multi-start threads ); as for the thread feature.
+A modelled thread’s ends as the thread feature’s: run_out runs the grooves out into a countersink’s or counterdrill’s cone that opens away from the thread, flat stops them flat with a lip at the cone’s root. An add_feature or edit_feature without it gives run_out, and the design file stores it with every modelled thread; a hole’s modelled thread stored without ends in a design file is read as flat, so that the hole keeps its shape and the names at its thread’s ends (saving writes flat). Ignored on a cosmetic thread. The bore is the size’s basic minor diameter (a custom thread’s basis’s, D − 5H/4 on the ISO metric basis; a trapezoidal thread’s D1 = d − P); diameter is then ignored. A taper pipe thread (npt, iso_taper Rc …) with &#34;taper&#34;: true keeps diameter, the tap drill (the thread_sizes query’s tap_drill, the Hole panel’s default), and tapers the bore from the hole’s start: 1:16 on the diameter from its minor diameter at the opening, down to where it meets the drilled bore, cosmetic or modelled (see thread ); diameter must then be greater than zero. Without taper its bore is the size’s minor diameter, nothing tapers, and NPT cannot be modelled. Patterns and mirrors of a tapering hole (or of one with a modelled thread) copy the hole feature, not only its tool. clearance (optional): a clearance hole’s screw size and fit, {&#34;size&#34;: &#34;M6&#34;, &#34;fit&#34;: &#34;normal&#34;} (fine, normal, coarse; normal when left out), a size of the hole_sizes query, metric or inch ({&#34;size&#34;: &#34;1/4&#34;, &#34;fit&#34;: &#34;normal&#34;}; Inch sizes ); not with a thread. It only names where the hole’s values came from: the hole is cut at its own diameter and kind, plain values as any hole’s, so its saved values never change with the table. A hole keeps the size as written (1/4-20).
+insert (optional): a heat-set insert’s hole for printed parts, {&#34;size&#34;: &#34;M3&#34;} or with its fit {&#34;size&#34;: &#34;3/8&#34;, &#34;fit&#34;: &#34;coarse&#34;}, a size of the hole_sizes query’s insert series, metric or inch (1/4, 3/8), whose insert gives the hole’s diameter and depth (M3: 4.0, 6.7 deep). fit: fine, normal or coarse (close and loose read as fine and coarse), the Fit whose hole the diameter came from; normal when left out, and not written then. As clearance, it only names where the values came from: the hole is cut at its own diameter and extent. A simple hole with no thread, clearance or press_fit (Heat-set insert holes ).
+rivet_nut (optional): a blind rivet nut’s mounting hole, {&#34;size&#34;: &#34;M5&#34;}, a size of the hole_sizes query’s rivet nuts (M4 to M10), whose rivet_nut.hole gives the hole’s diameter (M5: 7). As insert, it only names where the value came from (Rivet nut holes ).
+press_fit (optional): a press-fit hole for printed parts, {&#34;shape&#34;: &#34;hex&#34;, &#34;interference&#34;: &#34;press_fit_interference&#34;}. diameter is then the nominal diameter of the pin or bearing that goes in, and the hole’s section runs along the whole hole, which has a flat bottom (tip_angle and flat are not used):
+shape: hex or square (a regular hexagon or square whose flats touch a circle of diameter − interference: flats that grip a pin), or crush_ribs (a round bore with small triangular ribs evenly spaced round it, their tips on a circle of diameter − interference, each rib’s base on the bore twice its height wide; the pin or bearing crushes them as it goes in, for parts assembled once); interference: on the diameter, usually the printed fit parameter press_fit_interference (0.1 mm, created when a field names it); a negative one leaves a clearance; ribs (crush ribs only, 3 to 64, 3 when left out) and rib_height (crush ribs only, 0.3 mm when left out): how far each rib stands out of the bore, more than half the interference so that the pin touches only the ribs; the bore is diameter − interference &#43; 2 rib_height; angle (optional): the section turned about the hole’s axis, from where the first flat’s normal or the first rib lies along the x axis projected onto the start plane (the y axis for a hole along x), counterclockwise about the hole’s direction. A press-fit hole is a simple hole: no kind other than simple, no taper, thread or clearance. Its faces are hole&lt;i&gt;.flat&lt;k&gt; (a hex’s or square’s flats, k from 0 counterclockwise), or per rib k hole&lt;i&gt;.rib&lt;k&gt;.side0 and hole&lt;i&gt;.rib&lt;k&gt;.side1 (its flanks before and after its tip) and hole&lt;i&gt;.wall&lt;k&gt; (the bore after it), with hole&lt;i&gt;.tip (the flat bottom) and hole&lt;i&gt;.top. It is not round, so it has no hole callout. Tests: features::hole::tests, press_fit_hole_tests (core/model-tests/features-holes), test_press_fits (geometry/tests/test_hole.cpp), tools/cli/tests/press_fit_holes.json.
+print_shape (optional): how a hole printed lying is shaped, for FDM printing: round (the default), teardrop or flat_roof. A round hole whose axis lies parallel to the print bed prints with an unsupported roof that sags, out-of-round and undersized. Over the hole’s cylindrical part (and a counterbore’s or counterdrill’s wider one) its upper arc then gives way to two sides at 45° to the bed’s normal, tangent to the circle: a teardrop meets them at a point the radius × √2 above the axis; a flat_roof cuts them short with a flat roof that bridges, roof_sag above the circle so that the bridge sags onto it (a roof above the point leaves the point). The lower arc keeps the diameter.
+The bed is the participant bodies’ print bed faces (set_print_bed_face): the first participant that has one, as it is found before the hole, its outward normal down; the design’s −Z is down when none has one (as the 3D print export and Print Analysis take it). Each hole whose axis lies parallel to the bed gets its roof pointing away from it; a hole whose axis does not stays round (all of them round: an information on the feature). A bed face the participants have that is not found before the hole leaves the holes round, with a warning. Setting or clearing a print bed face evaluates print-shaped holes again. roof_sag (flat_roof only, greater than zero, 0.4 mm when left out): usually the printed fit parameter hole_roof_sag (0.4 mm, created when a field names it). Only the solid is shaped: the hole keeps its diameter, its callout and the drawing’s size (hole_callouts). Not with a press_fit, a taper, or a modelled or tapering thread (a cosmetic thread is fine: its bore takes the roof). Faces besides the round hole’s: hole&lt;i&gt;.roof0 and hole&lt;i&gt;.roof1 (the sides, counterclockwise about the hole’s direction after the wall), hole&lt;i&gt;.roof (the flat roof), hole&lt;i&gt;.roof_end (the roof’s end where the cylindrical part ends; on a flat bottom the bottom, also hole&lt;i&gt;.tip), and a counterbore’s hole&lt;i&gt;.cbore_roof0, cbore_roof1, cbore_roof and cbore_roof_end. Tests: print_shape_hole_tests (core/model-tests/features-holes), test_print_shapes (geometry/tests/test_hole.cpp). print_bridging (optional): how a counterbore, or a nut pocket at the hole’s start without a slot, that opens toward the print bed is bridged for printing: none (the default), sacrificial or stepped. A hole going up from the bed leaves the bore’s ring over the recess’s floor in the air, so the layers above the floor bridge it, each as thick as the design’s layer height: its own Print Process layer_height, else that of the process profile it uses, else 0.2 mm (the standard printer’s).
+sacrificial: one layer closes the bore over the floor, a membrane drilled out after printing; the bore starts again a layer above the floor. stepped: the first layer above the floor leaves open only a strip as wide as the hole across the recess, so that bridges span the recess on both sides of it; the second leaves open only the square of the hole’s diameter on the strip, bridged across it; the round hole goes on above. The strip runs along the x axis projected onto the start plane (the y axis for a hole along x), along a nut pocket’s first flat’s normal. It applies to the holes whose axis points straight away from the print bed, as print_shape finds the bed: the participants’ print bed face , else the design’s −Z down. A hole whose recess opens away from the bed is cut as it is (an information on the feature when none is bridged); a bed face that is not found before the hole leaves them all unbridged, with a warning. Setting or clearing a print bed face, or a change of the design’s layer height, evaluates bridged holes again. Not with another kind, a nut pocket’s offset or slot, a taper, a print_shape or a modelled or tapering thread (a cosmetic one is fine). The bridge layers must end before the hole’s depth. Faces besides the hole’s: hole&lt;i&gt;.bridge0 (the first layer’s top: a sacrificial membrane’s, where the bore starts again; the stepped bridges’ tops, two pieces beside the square: bridge0#0 and bridge0#1), hole&lt;i&gt;.bridge0.side0 and .side1 (the strip’s sides), hole&lt;i&gt;.bridge0.end (where the strip ends against the recess’s wall), hole&lt;i&gt;.bridge1 (the square’s top: four corners round the bore, bridge1#0 to #3) and hole&lt;i&gt;.bridge1.side0 to .side3 (the square’s sides, counterclockwise about the hole’s direction from the strip’s first side). Tests: print_bridging_tests (core/model-tests/features-holes), features::hole::tests::print_bridging_keeps_its_mode, test_print_bridging (geometry/tests/test_hole.cpp). participants: the bodies to cut, all when left out.
+sheet_walls (a hole cutting sheet metal): square or cutter, as an Extrude cut’s; see “Sheet Walls of Hole and Revolve cuts” in sheet-metal.md .
+cut_scope: an assembly cut’s scope, as an Extrude cut’s; a hole with a scope cuts no modelled or taper thread; see “Assembly cuts” in assemblies.md .">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.98.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.98.0/" aria-current="true">0.98.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-commands"><span>commands</span><small>623</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-features" aria-current="true"><span>features</span><small>173</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-queries"><span>queries</span><small>374</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.98.0/">0.98.0</a></nav>
+  <h1>hole</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.98.0/features/hole.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; hole</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="hole">hole<span class="hx:absolute hx:-mt-20" id="hole"></span>
+    <a href="#hole" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;hole&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;placement&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;face&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end(r{…})&#34;</span>, <span style="color:#f92672">&#34;points&#34;</span>: [[<span style="color:#ae81ff">30</span>, <span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">20</span>]]},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;kind&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;counterbore&#34;</span>, <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">16</span>, <span style="color:#f92672">&#34;depth&#34;</span>: <span style="color:#ae81ff">5</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;tip_angle&#34;</span>: <span style="color:#ae81ff">2.0595</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;extent&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;distance&#34;</span>, <span style="color:#f92672">&#34;depth&#34;</span>: <span style="color:#ae81ff">10</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thread&#34;</span>: {<span style="color:#f92672">&#34;designation&#34;</span>: <span style="color:#e6db74">&#34;M10x1.5&#34;</span>, <span style="color:#f92672">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;6H&#34;</span>, <span style="color:#f92672">&#34;modeled&#34;</span>: <span style="color:#66d9ef">false</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li>
+<p><code>placement</code>: one of</p>
+<ul>
+<li><code>{&quot;type&quot;: &quot;face&quot;, &quot;body&quot;: b, &quot;face&quot;: f, &quot;points&quot;: [[x, y, z], …]}</code>:
+points put onto a planar face&rsquo;s plane, one hole each; on a cylindrical
+face each point moved across its axis onto the cylinder, the hole
+along the radius into the material;</li>
+<li><code>{&quot;type&quot;: &quot;face_offsets&quot;, &quot;body&quot;: b, &quot;face&quot;: f, &quot;edge1&quot;: e1, &quot;offset1&quot;: o1, &quot;edge2&quot;: e2, &quot;offset2&quot;: o2}</code>: one hole at those
+distances from the lines of two edges, on the face&rsquo;s side of both;</li>
+<li><code>{&quot;type&quot;: &quot;sketch_points&quot;, &quot;sketch&quot;: uid, &quot;points&quot;: [[u, v], &quot;c5&quot;, &quot;p3&quot;, …]}</code>: sketch coordinates, the centres of the sketch&rsquo;s circles,
+arcs and ellipses, or its points (<code>setPositionBySketchPoints</code> in .f3d
+designs); with <code>&quot;all&quot;: true</code> instead of <code>points</code>, a hole on every
+point of the sketch (<a href="#a-holes-placement-sketch">A hole&rsquo;s placement
+sketch</a>
+); with <code>&quot;start&quot;: g</code>, a planar face
+or a plane, the holes start on it instead of the sketch&rsquo;s plane
+(<a href="#holes-of-a-sketch-started-on-a-face-or-plane">Holes of a sketch started on a face or
+plane</a>
+);</li>
+<li><code>{&quot;type&quot;: &quot;plane&quot;, &quot;plane&quot;: g, &quot;points&quot;: [[x, y, z], …]}</code>: points put
+onto an origin plane, a construction plane or a planar face&rsquo;s plane:
+the holes start on it, also inside a body, and cut the participants
+they reach (<code>setPositionByPoint</code> on a plane in .f3d designs);</li>
+<li><code>{&quot;type&quot;: &quot;cylinder_offset&quot;, &quot;body&quot;: b, &quot;face&quot;: f, &quot;plane&quot;: g, &quot;offset&quot;: o, &quot;toward&quot;: [x, y, z]}</code>: one hole on a cylindrical face, at
+the point of its axis <code>o</code> from the plane <code>g</code> the axis crosses,
+measured along the plane&rsquo;s normal on the face&rsquo;s side of it (along the
+axis for a plane square to it), on the side of the axis where the
+point lies, along the radius into the material
+(<code>setPositionByPlaneAndOffsets</code> on a shaft&rsquo;s side in .f3d designs);</li>
+<li><code>{&quot;type&quot;: &quot;at&quot;, &quot;at&quot;: {…}}</code>: one hole placed by picked geometry (<a href="#the-at-placement">The
+<code>at</code> placement</a>
+).</li>
+</ul>
+<p>Holes go against the face, plane or sketch normal, into the material;
+<code>flip</code> turns them round (<code>isDefaultDirection</code> false). The Hole panel
+edits <code>face_offsets</code>, <code>plane</code> and <code>cylinder_offset</code> placements as they
+are (Placement From Two Edges, On a Plane, Along a Shaft), the
+distances as Edge Offset 1 and 2 or Offset. The <code>feature</code> query of a
+hole gives the number of holes it makes (<a href="#a-holes-number-of-holes">A hole&rsquo;s number of
+holes</a>
+).</p>
+</li>
+<li>
+<p><code>kind</code>: <code>{&quot;type&quot;: &quot;simple&quot;}</code> (default), <code>{&quot;type&quot;: &quot;counterbore&quot;, &quot;diameter&quot;: D, &quot;depth&quot;: d}</code>, <code>{&quot;type&quot;: &quot;countersink&quot;, &quot;diameter&quot;: D, &quot;angle&quot;: a}</code> (the cone&rsquo;s full angle), <code>{&quot;type&quot;: &quot;counterdrill&quot;, &quot;diameter&quot;: D, &quot;depth&quot;: d, &quot;angle&quot;: a}</code> (a counterbore whose floor is a
+cone of the full angle narrowing to the hole), <code>{&quot;type&quot;: &quot;nut_pocket&quot;, &quot;across_flats&quot;: s, &quot;depth&quot;: d}</code> (below).</p>
+</li>
+<li>
+<p>A nut pocket (<code>kind</code> <code>nut_pocket</code>) is a hex pocket for a nut about the
+round hole, for printed parts: a regular hexagon <code>across_flats</code> wide,
+<code>depth</code> deep. The <a href="#clearance-holes-and-recesses-by-screw-size">hole_sizes</a>
+
+query&rsquo;s <code>nut_pocket</code> gives both for a screw size: ISO 4032&rsquo;s nut with a
+clearance (M3: 5.5 + 0.3 across the flats, 2.4 + 0.3 deep), and
+<code>thin_nut_pocket</code> ISO 4035&rsquo;s thin nut&rsquo;s; the hole stores them as plain
+values. Place the hole on the face where the screw comes out: the
+pocket lies at the hole&rsquo;s start. Optional:</p>
+<ul>
+<li><code>offset</code>: the pocket&rsquo;s top that far below the hole&rsquo;s start (0 when
+left out); a pocket below the start with no slot is a closed cavity,
+for a nut put in at a print pause;</li>
+<li><code>angle</code>: the hexagon turned about the axis from where its first
+flat&rsquo;s normal lies along the x axis projected onto the start plane
+(the y axis for a hole along x), counterclockwise about the hole&rsquo;s
+direction, as a press fit&rsquo;s section;</li>
+<li><code>slot</code>: a side slot to slide the nut in, the pocket run out sideways
+to that distance from the axis (more than the corners&rsquo; <code>across_flats / √3</code>, usually out of the body), along the first flat (a quarter turn
+on from its normal), as wide as across the flats and as deep;</li>
+<li><code>slot_end</code>: the slot run out to a flat face or an unbounded plane
+instead of a distance, in the same form as a To Object extent
+(<code>{&quot;type&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F3:side(c1)&quot;}</code>). The
+slot aims sideways at that exit from the pocket&rsquo;s own position and
+uses the distance at both the roof and the floor to meet an oblique
+plane; the exit must lie past the pocket. It gives the slot&rsquo;s
+direction in place of <code>angle</code> and is exclusive with <code>slot</code>;</li>
+<li><code>existing: true</code>: a pocket for a bore that is there already, with a
+<code>placement</code> of type <code>at</code> whose <code>at.axis</code> is a circular rim at the end
+of the bore (refused otherwise: <code>pick a circular edge at the end of the existing hole</code>). The pocket&rsquo;s <code>offset</code> is measured from the
+picked end of the cylindrical bore, the bore gives the diameter at
+each evaluation, and the cutter holds only the pocket and its slot;</li>
+<li><code>source</code>: the nut the values were chosen from, for the panel:
+<code>{&quot;nut&quot;: &quot;thin&quot;, &quot;size&quot;: &quot;M3&quot;, &quot;clearance&quot;: &quot;0.3 mm&quot;, &quot;fit&quot;: &quot;normal&quot;}</code>, <code>nut</code> <code>hex</code> or <code>thin</code>, <code>fit</code> one of the clearance fits
+(<code>normal</code> when left out). It only records the choice: the pocket
+takes its width and depth from its own <code>across_flats</code> and <code>depth</code>.</li>
+</ul>
+<p>The pocket must be wider than the hole and, with a <code>distance</code> extent,
+end before the hole&rsquo;s depth. A nut pocket&rsquo;s hole has no <code>thread</code> (the
+nut has it), <code>taper</code>, <code>print_shape</code> or <code>press_fit</code>; a <code>clearance</code> names
+the screw size as for a counterbore. Faces besides the round hole&rsquo;s:
+<code>hole&lt;i&gt;.pocket&lt;k&gt;</code> (the flats, k from 0 counterclockwise about the
+hole&rsquo;s direction; a slot takes the second and the third away and
+carries the first and the fourth on as its sides), <code>hole&lt;i&gt;.pocket_floor</code>,
+<code>hole&lt;i&gt;.pocket_roof</code> (a pocket below the start: its top and its slot&rsquo;s)
+and <code>hole&lt;i&gt;.slot_end</code>; the wall of a hole through a pocket below the
+start is in two pieces. The hole&rsquo;s callout gives the bore. Tests:
+<code>nut_pocket_insert_tests</code> (core/model-tests/features-holes),
+<code>features::hole::tests::nut_pockets_and_insert_holes_keep_their_values</code>,
+<code>test_nut_pockets</code> (geometry/tests/test_hole.cpp).</p>
+</li>
+<li>
+<p><code>taper</code> (optional): the wall&rsquo;s angle to the axis, positive narrowing the
+hole from its diameter at the start as it goes deeper (a counterbore&rsquo;s
+floor and a countersink&rsquo;s or counterdrill&rsquo;s cone meet the leaning wall;
+the drill point starts from the wall&rsquo;s end). Not with a <code>thread</code>.</p>
+</li>
+<li>
+<p><code>tip_angle</code>: the drill point&rsquo;s full angle, 118° when left out; <code>flat: true</code> for a flat bottom.</p>
+</li>
+<li>
+<p><code>extent</code>: <code>{&quot;type&quot;: &quot;distance&quot;, &quot;depth&quot;: d}</code> (to the shoulder, from the
+start; the point is extra), <code>{&quot;type&quot;: &quot;through_all&quot;}</code> (past every
+participant, flat), <code>{&quot;type&quot;: &quot;to_next&quot;}</code> (through the first wall, flat:
+<a href="#holes-to-the-next-space">Holes to the next space</a>
+) or <code>{&quot;type&quot;: &quot;to_object&quot;, &quot;object&quot;: &lt;object&gt;, &quot;offset&quot;: o}</code> (the cylinder ends where each axis first meets the
+object, the point beyond; a <code>point</code> or <code>line</code> object is the plane
+through it at right angles to the axis).</p>
+<ul>
+<li>
+<p>With <code>&quot;follow&quot;: true</code> the hole ends on the object, a plane or a planar
+face continued past its edges, instead of flat where its axis meets
+it: it runs past the object and is cut off by it, its end face
+(<code>hole&lt;i&gt;.tip</code>) lying on the object even where the object is not
+square to the hole (a drafted wall), so no wedge is left under it.
+There is no drill point. Only round, straight holes (simple,
+counterbore, countersink, counterdrill) end so: &ldquo;a hole that ends on
+its object is round and straight: no press fit, taper, print shape,
+nut pocket or print bridging&rdquo;, and &ldquo;a hole ends on its target only
+where the target is a plane or a planar face&rdquo;. The <code>.ipt</code> import
+gives a flat hole up to a planar face so (<code>core/import/docs/ipt.md</code>).</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;hole&#34;</span>, <span style="color:#f92672">&#34;…&#34;</span>: <span style="color:#e6db74">&#34;…&#34;</span>, <span style="color:#f92672">&#34;flat&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;extent&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;to_object&#34;</span>, <span style="color:#f92672">&#34;object&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;face&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F7:side(…)&#34;</span>}, <span style="color:#f92672">&#34;follow&#34;</span>: <span style="color:#66d9ef">true</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Tests: <code>geometry.suite.hole</code> (<code>test_follow_target</code>: a hole down to a
+plane tilted 10 degrees, its end on the plane), the import&rsquo;s
+<code>a_flat_hole_up_to_a_face_ends_on_it</code>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><code>thread</code> (a tapped hole): <code>standard</code> (<code>iso_metric</code> default, <code>unified</code>,
+<code>whitworth</code>, <code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>,
+<code>iso_taper</code>, <code>iso_parallel</code>, <code>custom</code>), <code>designation</code>, <code>class</code>, <code>right_handed</code> (default
+true), <code>modeled</code> (ISO metric, Unified, tyre valve, forming screw,
+trapezoidal, custom and NPT only), and <code>length</code>, <code>offset</code> from where the
+hole&rsquo;s wall starts: the hole&rsquo;s start, or the bottom of its counterbore,
+countersink or counterdrill (the whole wall when left out; the drill
+keeps its <code>extent</code>; <a href="#thread-depth-and-fade">Thread depth and fade</a>
+), a
+modelled thread&rsquo;s <code>fade</code> and an <code>undercut</code> (<a href="#thread-undercuts-from-public-tables">Thread undercuts from
+public tables</a>
+), and for a
+modelled thread <code>radial_clearance</code> and <code>flank_clearance</code>; a custom
+thread&rsquo;s <code>custom</code> size and a modelled thread&rsquo;s <code>starts</code> (<a href="#custom-and-multi-start-threads-modelled-trapezoidal-threads">Custom and
+multi-start threads</a>
+);
+as for the <a href="#thread">thread</a>
+ feature.</p>
+<ul>
+<li>A modelled thread&rsquo;s <code>ends</code> as the thread feature&rsquo;s: <code>run_out</code> runs the
+grooves out into a countersink&rsquo;s or counterdrill&rsquo;s cone that opens
+away from the thread, <code>flat</code> stops them flat with a lip at the cone&rsquo;s
+root. An <code>add_feature</code> or <code>edit_feature</code> without it gives <code>run_out</code>,
+and the design file stores it with every modelled thread; a hole&rsquo;s
+modelled thread stored without <code>ends</code> in a design file is read as
+<code>flat</code>, so that the hole keeps its shape and the names at its thread&rsquo;s
+ends (saving writes <code>flat</code>). Ignored on a cosmetic thread.</li>
+<li>The bore is the size&rsquo;s basic minor diameter (a custom thread&rsquo;s basis&rsquo;s,
+D − 5H/4 on the ISO metric basis; a trapezoidal thread&rsquo;s D1 = d − P);
+<code>diameter</code> is then ignored.</li>
+<li>A taper pipe thread (<code>npt</code>, <code>iso_taper</code> <code>Rc …</code>) with <code>&quot;taper&quot;: true</code>
+keeps <code>diameter</code>, the tap drill (the <code>thread_sizes</code> query&rsquo;s
+<code>tap_drill</code>, the Hole panel&rsquo;s default), and tapers the bore from the
+hole&rsquo;s start: 1:16 on the diameter from its minor diameter at the
+opening, down to where it meets the drilled bore, cosmetic or modelled
+(see <a href="#thread">thread</a>
+); <code>diameter</code> must then be greater than zero.
+Without <code>taper</code> its bore is the size&rsquo;s minor diameter, nothing tapers,
+and NPT cannot be modelled.</li>
+<li>Patterns and mirrors of a tapering hole (or of one with a modelled
+thread) copy the hole feature, not only its tool.</li>
+</ul>
+</li>
+<li>
+<p><code>clearance</code> (optional): a clearance hole&rsquo;s screw size and fit,
+<code>{&quot;size&quot;: &quot;M6&quot;, &quot;fit&quot;: &quot;normal&quot;}</code> (<code>fine</code>, <code>normal</code>, <code>coarse</code>; <code>normal</code>
+when left out), a size of the <a href="#clearance-holes-and-recesses-by-screw-size">hole_sizes</a>
+
+query, metric or inch (<code>{&quot;size&quot;: &quot;1/4&quot;, &quot;fit&quot;: &quot;normal&quot;}</code>; <a href="#inch-sizes">Inch
+sizes</a>
+); not with a <code>thread</code>. It only names where the
+hole&rsquo;s values came from: the hole is cut at its own <code>diameter</code> and
+<code>kind</code>, plain values as any hole&rsquo;s, so its saved values never change
+with the table. A hole keeps the size as written (<code>1/4-20</code>).</p>
+</li>
+<li>
+<p><code>insert</code> (optional): a heat-set insert&rsquo;s hole for printed parts,
+<code>{&quot;size&quot;: &quot;M3&quot;}</code> or with its fit <code>{&quot;size&quot;: &quot;3/8&quot;, &quot;fit&quot;: &quot;coarse&quot;}</code>, a
+size of the <a href="#clearance-holes-and-recesses-by-screw-size">hole_sizes</a>
+
+query&rsquo;s insert series, metric or inch (<code>1/4</code>, <code>3/8</code>), whose <code>insert</code>
+gives the hole&rsquo;s <code>diameter</code> and depth (M3: 4.0, 6.7 deep). <code>fit</code>:
+<code>fine</code>, <code>normal</code> or <code>coarse</code> (<code>close</code> and <code>loose</code> read as <code>fine</code> and
+<code>coarse</code>), the Fit whose hole the <code>diameter</code> came from; <code>normal</code> when
+left out, and not written then. As <code>clearance</code>, it only names where the
+values came from: the hole is cut at its own <code>diameter</code> and <code>extent</code>. A
+simple hole with no <code>thread</code>, <code>clearance</code> or <code>press_fit</code> (<a href="#heat-set-insert-holes-and-hole-presets">Heat-set
+insert holes</a>
+).</p>
+</li>
+<li>
+<p><code>rivet_nut</code> (optional): a blind rivet nut&rsquo;s mounting hole,
+<code>{&quot;size&quot;: &quot;M5&quot;}</code>, a size of the <code>hole_sizes</code> query&rsquo;s rivet nuts (M4 to
+M10), whose <code>rivet_nut.hole</code> gives the hole&rsquo;s <code>diameter</code> (M5: 7). As
+<code>insert</code>, it only names where the value came from (<a href="#rivet-nut-holes">Rivet nut
+holes</a>
+).</p>
+</li>
+<li>
+<p><code>press_fit</code> (optional): a press-fit hole for printed parts,
+<code>{&quot;shape&quot;: &quot;hex&quot;, &quot;interference&quot;: &quot;press_fit_interference&quot;}</code>.
+<code>diameter</code> is then the nominal diameter of the pin or bearing that goes
+in, and the hole&rsquo;s section runs along the whole hole, which has a flat
+bottom (<code>tip_angle</code> and <code>flat</code> are not used):</p>
+<ul>
+<li><code>shape</code>: <code>hex</code> or <code>square</code> (a regular hexagon or square whose flats
+touch a circle of <code>diameter − interference</code>: flats that grip a pin),
+or <code>crush_ribs</code> (a round bore with small triangular ribs evenly
+spaced round it, their tips on a circle of <code>diameter − interference</code>,
+each rib&rsquo;s base on the bore twice its height wide; the pin or bearing
+crushes them as it goes in, for parts assembled once);</li>
+<li><code>interference</code>: on the diameter, usually the <a href="printing.md#printed-fit-parameters">printed fit
+parameter</a>
+ <code>press_fit_interference</code> (0.1 mm,
+created when a field names it); a negative one leaves a clearance;</li>
+<li><code>ribs</code> (crush ribs only, 3 to 64, 3 when left out) and <code>rib_height</code>
+(crush ribs only, 0.3 mm when left out): how far each rib stands out
+of the bore, more than half the interference so that the pin touches
+only the ribs; the bore is <code>diameter − interference + 2 rib_height</code>;</li>
+<li><code>angle</code> (optional): the section turned about the hole&rsquo;s axis, from
+where the first flat&rsquo;s normal or the first rib lies along the x axis
+projected onto the start plane (the y axis for a hole along x),
+counterclockwise about the hole&rsquo;s direction.</li>
+</ul>
+<p>A press-fit hole is a simple hole: no <code>kind</code> other than <code>simple</code>, no
+<code>taper</code>, <code>thread</code> or <code>clearance</code>. Its faces are <code>hole&lt;i&gt;.flat&lt;k&gt;</code> (a
+hex&rsquo;s or square&rsquo;s flats, k from 0 counterclockwise), or per rib k
+<code>hole&lt;i&gt;.rib&lt;k&gt;.side0</code> and <code>hole&lt;i&gt;.rib&lt;k&gt;.side1</code> (its flanks before and
+after its tip) and <code>hole&lt;i&gt;.wall&lt;k&gt;</code> (the bore after it), with
+<code>hole&lt;i&gt;.tip</code> (the flat bottom) and <code>hole&lt;i&gt;.top</code>. It is not round, so it
+has no hole callout. Tests: <code>features::hole::tests</code>,
+<code>press_fit_hole_tests</code> (core/model-tests/features-holes),
+<code>test_press_fits</code> (geometry/tests/test_hole.cpp),
+<code>tools/cli/tests/press_fit_holes.json</code>.</p>
+</li>
+<li>
+<p><code>print_shape</code> (optional): how a hole printed lying is shaped, for FDM
+printing: <code>round</code> (the default), <code>teardrop</code> or <code>flat_roof</code>. A round hole
+whose axis lies parallel to the print bed prints with an unsupported
+roof that sags, out-of-round and undersized. Over the hole&rsquo;s
+cylindrical part (and a counterbore&rsquo;s or counterdrill&rsquo;s wider one) its
+upper arc then gives way to two sides at 45° to the bed&rsquo;s normal,
+tangent to the circle: a <code>teardrop</code> meets them at a point the radius ×
+√2 above the axis; a <code>flat_roof</code> cuts them short with a flat roof that
+bridges, <code>roof_sag</code> above the circle so that the bridge sags onto it (a
+roof above the point leaves the point). The lower arc keeps the
+diameter.</p>
+<ul>
+<li>The bed is the participant bodies&rsquo; <a href="printing.md#print-bed-faces">print bed
+faces</a>
+ (<code>set_print_bed_face</code>): the first participant
+that has one, as it is found before the hole, its outward normal
+down; the design&rsquo;s −Z is down when none has one (as the 3D print
+export and Print Analysis take it). Each hole whose axis lies
+parallel to the bed gets its roof pointing away from it; a hole whose
+axis does not stays round (all of them round: an information on the
+feature). A bed face the participants have that is not found before
+the hole leaves the holes round, with a warning. Setting or clearing
+a print bed face evaluates print-shaped holes again.</li>
+<li><code>roof_sag</code> (<code>flat_roof</code> only, greater than zero, 0.4 mm when left
+out): usually the <a href="printing.md#printed-fit-parameters">printed fit parameter</a>
+
+<code>hole_roof_sag</code> (0.4 mm, created when a field names it).</li>
+<li>Only the solid is shaped: the hole keeps its <code>diameter</code>, its callout
+and the drawing&rsquo;s size (<code>hole_callouts</code>). Not with a <code>press_fit</code>, a
+<code>taper</code>, or a modelled or tapering thread (a cosmetic thread is fine:
+its bore takes the roof).</li>
+<li>Faces besides the round hole&rsquo;s: <code>hole&lt;i&gt;.roof0</code> and <code>hole&lt;i&gt;.roof1</code>
+(the sides, counterclockwise about the hole&rsquo;s direction after the
+wall), <code>hole&lt;i&gt;.roof</code> (the flat roof), <code>hole&lt;i&gt;.roof_end</code> (the roof&rsquo;s
+end where the cylindrical part ends; on a flat bottom the bottom, also
+<code>hole&lt;i&gt;.tip</code>), and a counterbore&rsquo;s <code>hole&lt;i&gt;.cbore_roof0</code>,
+<code>cbore_roof1</code>, <code>cbore_roof</code> and <code>cbore_roof_end</code>.</li>
+<li>Tests: <code>print_shape_hole_tests</code> (core/model-tests/features-holes),
+<code>test_print_shapes</code> (geometry/tests/test_hole.cpp).</li>
+</ul>
+</li>
+<li>
+<p><code>print_bridging</code> (optional): how a counterbore, or a nut pocket at the
+hole&rsquo;s start without a slot, that opens toward the print bed is bridged
+for printing: <code>none</code> (the default), <code>sacrificial</code> or <code>stepped</code>. A hole
+going up from the bed leaves the bore&rsquo;s ring over the recess&rsquo;s floor in
+the air, so the layers above the floor bridge it, each as thick as the
+design&rsquo;s layer height: its own Print Process <code>layer_height</code>, else that
+of the process profile it uses, else 0.2 mm (the standard printer&rsquo;s).</p>
+<ul>
+<li><code>sacrificial</code>: one layer closes the bore over the floor, a membrane
+drilled out after printing; the bore starts again a layer above the
+floor.</li>
+<li><code>stepped</code>: the first layer above the floor leaves open only a strip as
+wide as the hole across the recess, so that bridges span the recess
+on both sides of it; the second leaves open only the square of the
+hole&rsquo;s diameter on the strip, bridged across it; the round hole goes
+on above. The strip runs along the x axis projected onto the start
+plane (the y axis for a hole along x), along a nut pocket&rsquo;s first
+flat&rsquo;s normal.</li>
+<li>It applies to the holes whose axis points straight away from the
+print bed, as <code>print_shape</code> finds the bed: the participants&rsquo; <a href="printing.md#print-bed-faces">print
+bed face</a>
+, else the design&rsquo;s −Z down. A hole whose
+recess opens away from the bed is cut as it is (an information on the
+feature when none is bridged); a bed face that is not found before the
+hole leaves them all unbridged, with a warning. Setting or clearing a
+print bed face, or a change of the design&rsquo;s layer height, evaluates
+bridged holes again.</li>
+<li>Not with another <code>kind</code>, a nut pocket&rsquo;s <code>offset</code> or <code>slot</code>, a <code>taper</code>,
+a <code>print_shape</code> or a modelled or tapering thread (a cosmetic one is
+fine). The bridge layers must end before the hole&rsquo;s depth.</li>
+<li>Faces besides the hole&rsquo;s: <code>hole&lt;i&gt;.bridge0</code> (the first layer&rsquo;s top: a
+sacrificial membrane&rsquo;s, where the bore starts again; the stepped
+bridges&rsquo; tops, two pieces beside the square: <code>bridge0#0</code> and
+<code>bridge0#1</code>), <code>hole&lt;i&gt;.bridge0.side0</code> and <code>.side1</code> (the strip&rsquo;s
+sides), <code>hole&lt;i&gt;.bridge0.end</code> (where the strip ends against the
+recess&rsquo;s wall), <code>hole&lt;i&gt;.bridge1</code> (the square&rsquo;s top: four corners
+round the bore, <code>bridge1#0</code> to <code>#3</code>) and <code>hole&lt;i&gt;.bridge1.side0</code> to
+<code>.side3</code> (the square&rsquo;s sides, counterclockwise about the hole&rsquo;s
+direction from the strip&rsquo;s first side).</li>
+<li>Tests: <code>print_bridging_tests</code> (core/model-tests/features-holes),
+<code>features::hole::tests::print_bridging_keeps_its_mode</code>,
+<code>test_print_bridging</code> (geometry/tests/test_hole.cpp).</li>
+</ul>
+</li>
+<li>
+<p><code>participants</code>: the bodies to cut, all when left out.</p>
+</li>
+<li>
+<p><code>sheet_walls</code> (a hole cutting sheet metal): <code>square</code> or <code>cutter</code>, as an
+Extrude cut&rsquo;s; see &ldquo;Sheet Walls of Hole and Revolve cuts&rdquo; in
+<a href="sheet-metal.md">sheet-metal.md</a>
+.</p>
+</li>
+<li>
+<p><code>cut_scope</code>: an assembly cut&rsquo;s scope, as an Extrude cut&rsquo;s; a hole with a
+scope cuts no modelled or taper thread; see &ldquo;Assembly cuts&rdquo; in
+<a href="assemblies.md">assemblies.md</a>
+.</p>
+</li>
+</ul>
+<p>A simple hole (no taper, no thread) into one sheet-metal body, every axis
+starting on the front or back surface of one planar panel, normal to it
+and into the material, through all or at least as deep as the sheet,
+cuts the sheet&rsquo;s material domain as <code>sheet_cut</code> does: the body stays a
+valid sheet for later sheet features, and the walls are named as a cut&rsquo;s
+(<code>&lt;sheet&gt;:sheet_side…(&lt;hole&gt;:sheet_curve(&lt;i&gt;))</code>). The hole&rsquo;s tool is the
+same, so patterns and mirrors of it repeat it. A hole deeper than the
+sheet goes on through the panels parallel to that one whose whole
+thickness its axes pass within its depth (holes drilled from one side
+wall through the opposite one), their walls&rsquo; curves numbered after the
+first panel&rsquo;s. A hole the domains cannot take (one reaching a bend, a
+panel at a slant or a panel it ends inside: a deeper hole whose domain
+cuts remove less than its tool takes) is an ordinary cut.</p>
+<p>Faces: <code>hole&lt;i&gt;.wall</code>, <code>hole&lt;i&gt;.tip</code> (point or flat bottom),
+<code>hole&lt;i&gt;.cbore_wall</code> (a counterbore&rsquo;s or counterdrill&rsquo;s),
+<code>hole&lt;i&gt;.cbore_floor</code>, <code>hole&lt;i&gt;.csink</code>, <code>hole&lt;i&gt;.cdrill</code> (a
+counterdrill&rsquo;s cone), <code>hole&lt;i&gt;.top</code> (at the start, gone after the cut); i
+numbers the positions from 0.</p>
+<h4 data-hextra-search-id="a-holes-placement-sketch">A hole&rsquo;s placement sketch<span class="hx:absolute hx:-mt-20" id="a-holes-placement-sketch"></span>
+    <a href="#a-holes-placement-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Several holes clicked on one face in one Hole are kept as a sketch that
+moves them later.</p>
+<p><strong>Holes on every point of a sketch.</strong> A hole&rsquo;s <code>sketch_points</code>
+placement takes <code>&quot;all&quot;: true</code>: <code>{&quot;type&quot;: &quot;sketch_points&quot;, &quot;sketch&quot;: &quot;F3&quot;, &quot;all&quot;: true}</code>, without <code>points</code> (<code>points</code> listed with <code>all</code> are
+refused: <code>a hole on every point of its sketch lists no points of its own</code>). Its holes are at every point of the sketch that no curve uses,
+neither construction nor projected points, an axis&rsquo;s end or the
+sketch&rsquo;s origin point (<code>features::hole::placement_points</code>), in the
+order of their ids, as the sketch&rsquo;s definition has them at each
+evaluation: a point added to the sketch adds a hole, one deleted takes
+its hole away, a dimension changed moves its hole. The lines and points
+drawn to place the points (projected edges, construction lines and
+their ends) add none. A sketch without such points fails the hole: <code>the hole's sketch has no points for the holes</code>. A placement without <code>all</code>
+is read and saved without it; <code>points</code> is written only when it lists
+any. A thread&rsquo;s walls and the hole callout count the sketch&rsquo;s points
+(<code>HoleDef::count_with</code>).</p>
+<p><strong><code>add_feature</code> with <code>placement_sketch</code>.</strong> A hole&rsquo;s <code>add_feature</code> takes
+the places of its holes, each as a hole&rsquo;s <a href="#the-at-placement"><code>at</code>
+placement</a>
+ takes one on a face, all on the same
+planar face of a body:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;add_feature&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;def&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;hole&#34;</span>, <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">5</span>, <span style="color:#f92672">&#34;extent&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;through_all&#34;</span>},
+</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;placement&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;face&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end(r{…})&#34;</span>,
+</span></span><span style="display:flex;"><span>                       <span style="color:#f92672">&#34;points&#34;</span>: [[<span style="color:#ae81ff">12</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>], [<span style="color:#ae81ff">40</span>, <span style="color:#ae81ff">25</span>, <span style="color:#ae81ff">20</span>]]}},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;placement_sketch&#34;</span>: [
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end(r{…})&#34;</span>},
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;edge1&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{…}&#34;</span>}, <span style="color:#f92672">&#34;offset1&#34;</span>: <span style="color:#ae81ff">10</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;edge2&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{…}&#34;</span>}, <span style="color:#f92672">&#34;offset2&#34;</span>: <span style="color:#ae81ff">12</span>},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:end(r{…})&#34;</span>},
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;edge1&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{…}&#34;</span>}, <span style="color:#f92672">&#34;offset1&#34;</span>: <span style="color:#e6db74">&#34;25 mm&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;edge2&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{…}&#34;</span>}, <span style="color:#f92672">&#34;offset2&#34;</span>: <span style="color:#ae81ff">40</span>}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>In one undo step, named as the hole&rsquo;s add, the model adds a sketch on
+that face (<code>plane: {&quot;face&quot;, &quot;body&quot;}</code>, in the command&rsquo;s <code>component</code>) with
+a point where each place puts its hole (the <code>place_frame</code> origin), each
+place&rsquo;s lines projected into it once, linked (a body&rsquo;s edge by its
+name, a sketch line as it is, an origin or construction axis as a
+datum), and each point&rsquo;s two distances as driving <code>point_line_distance</code>
+dimensions to them (a number&rsquo;s size, an expression as it is); then the
+hole with its placement replaced by <code>{&quot;type&quot;: &quot;sketch_points&quot;, &quot;sketch&quot;: &lt;the sketch&gt;, &quot;all&quot;: true}</code>. The reply is <code>add_feature</code>&rsquo;s with <code>sketch</code>,
+the sketch&rsquo;s uid. All or nothing: a place that does not resolve, a
+projection or dimension refused, or the hole refused leaves the design
+and its undo history as they were. Refused before anything is added: an
+empty list (<code>placement_sketch lists the places of the holes: one at least</code>), a place off a face of a body (<code>the holes of a placement sketch are placed on a face of a body</code>), places on two faces (<code>... are placed on one face</code>), another feature than a hole (<code>a placement sketch is a hole's: placement_sketch goes with a hole only</code>), and <code>uid</code>, <code>after</code>,
+<code>index</code> or <code>fit_faces</code> with it (both are added at the marker). The
+preview takes the field too and shows the definition as it is: the
+application gives the holes at the clicked points as a <code>face</code> placement,
+so the preview makes no sketch and Cancel leaves none.</p>
+<p>Code: <code>core/model/src/features/hole.rs</code> (<code>HolePlacement::SketchPoints</code>&rsquo;s
+<code>all</code>, <code>placement_points</code>, <code>HoleDef::count_with</code>),
+<code>core/model-api/src/hole_sketch.rs</code> (<code>add_hole_with_sketch</code>), the
+<code>add_feature</code> command and preview in <code>core/model-api/src/lib.rs</code>. The
+application&rsquo;s side: <a href="../../../../app/COMMANDS.md">app/COMMANDS.md</a>
+
+&ldquo;Several holes by clicks on one face&rdquo;. Tests:
+<code>core/model-tests/features-holes/src/hole_placement_sketch_4777_tests.rs</code>
+(a hole on every point: lone points only, a point added and removed, a
+dimension changed; the refusals; <code>placement_sketch</code>: the sketch with its
+points, projections and distances, one undo step, a distance changed,
+Undo of both; places on two faces and another feature refused with
+nothing added).</p>
+<h4 data-hextra-search-id="a-holes-number-of-holes">A hole&rsquo;s number of holes<span class="hx:absolute hx:-mt-20" id="a-holes-number-of-holes"></span>
+    <a href="#a-holes-number-of-holes" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The <code>feature</code> query of a hole gives <code>&quot;holes&quot;</code>: the number of holes it
+makes. A hole on every point of its sketch (<code>sketch_points</code> with <code>all</code>)
+counts the points of that sketch it takes (<code>placement_points</code>: its
+points no curve uses, without construction, projected and axis points),
+so that a point added in Edit Sketch counts at once; listed points count
+themselves; a hole at one place counts one. Other features have no
+<code>holes</code>. The Hole panel&rsquo;s describe line gives it for such a hole
+(app/COMMANDS.md).</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;feature&#34;</span>, <span style="color:#f92672">&#34;uid&#34;</span>: <span style="color:#e6db74">&#34;F4&#34;</span>}
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">→</span> {<span style="color:#f92672">&#34;uid&#34;</span>: <span style="color:#e6db74">&#34;F4&#34;</span>, <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;hole&#34;</span>, <span style="color:#960050;background-color:#1e0010">…,</span> <span style="color:#f92672">&#34;holes&#34;</span>: <span style="color:#ae81ff">4</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Code: <code>Query::Feature</code> in <code>core/model-api/src/lib.rs</code> (<code>HoleDef::count_with</code>).
+Test: <code>core/model-tests/features-holes/src/hole_count_4873_tests.rs</code>.</p>
+<h4 data-hextra-search-id="heat-set-insert-holes-and-hole-presets">Heat-set insert holes and Hole presets<span class="hx:absolute hx:-mt-20" id="heat-set-insert-holes-and-hole-presets"></span>
+    <a href="#heat-set-insert-holes-and-hole-presets" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The insert series of the <code>hole_sizes</code> query has the sizes printed parts
+ask for, each with three Fit holes, and a hole&rsquo;s <code>insert</code> names its fit,
+so that the Hole panel can offer Hole Tap Type Heat-Set Insert
+(app/COMMANDS.md, &ldquo;Hole: user presets and heat-set inserts&rdquo;). The panel&rsquo;s
+user presets are the application&rsquo;s (its settings), not the model&rsquo;s: no
+command or definition stores them.</p>
+<ul>
+<li><strong>Sizes</strong> (<code>core/model-leaves/data/hole_sizes.json</code>, <code>heat_set_insert</code>): M2,
+M2.5, M3, M4, M5, M6, M8 and M10 (<code>rows</code>) and the inch 1/4 and 3/8
+(<code>inch_rows</code>, in millimetres, by inch screw size), the hole diameters
+and insert lengths the insert maker publishes (the sources are in the
+section&rsquo;s <code>about</code> and in <a href="#clearance-holes-and-recesses-by-screw-size">Clearance holes and recesses by screw
+size</a>
+). M3 is 4 mm, 6.7
+deep; M8 9.6 mm, 13.7 deep; M10 12 mm, 13.7 deep; 1/4 8 mm and 3/8
+11.9 mm, both 13.7 deep.</li>
+<li><strong>Fits</strong> (<code>heat_set_insert.fits</code>): Normal is the published hole, Fine
+(an inch size&rsquo;s Close) 0.1 mm smaller on the diameter and Coarse
+(Loose) 0.1 mm larger, MitCad&rsquo;s own allowances
+(<code>InsertHole::hole</code>, <code>fine</code>, <code>coarse</code>).</li>
+<li><strong>The query</strong>: a size&rsquo;s <code>insert</code> also has <code>fits</code> (<code>fine</code>, <code>normal</code>,
+<code>coarse</code>, mm); an inch entry has its <code>insert</code> (1/4, 3/8). M12 and the
+other sizes have none.</li>
+<li><strong>A hole&rsquo;s <code>insert</code></strong>: the size of either standard as <code>clearance</code> takes
+it (<code>1/4-20</code> is 1/4, <code>hole_sizes::insert</code> through <code>clearance_lookup</code>).
+A size the series lacks is refused: <code>no heat-set insert for the screw size M12: the sizes are M2, M2.5, M3, M4, M5, M6, M8, M10, 1/4, 3/8</code>.</li>
+</ul>
+<p>Code: <code>core/model-leaves/src/features/hole_sizes.rs</code> (<code>InsertHole</code>,
+<code>InchSize::insert</code>, <code>ClearanceSize::insert</code>, <code>insert</code>, <code>insert_sizes</code>),
+<code>core/model/src/features/hole.rs</code> (<code>HoleInsert::fit</code>),
+<code>core/model-api/src/hole_sizes.rs</code>. Tests:
+<code>features::hole_sizes::tests::insert_holes_come_from_the_series</code>,
+<code>features::hole::tests::nut_pockets_and_insert_holes_keep_their_values</code>,
+<code>insert_holes_of_every_requested_size_keep_their_fit</code> and
+<code>an_insert_hole_takes_its_sizes_from_the_series</code> in
+<code>core/model-tests/features-holes/src/nut_pocket_insert_tests.rs</code>.</p>
+<h4 data-hextra-search-id="rivet-nut-holes">Rivet nut holes<span class="hx:absolute hx:-mt-20" id="rivet-nut-holes"></span>
+    <a href="#rivet-nut-holes" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Blind rivet nuts for a thread in sheet metal and in tube walls: one table
+in the model, read by the Hole, by the component library&rsquo;s generator and
+by the size choice for a wall (the library parts and Mount Component&rsquo;s
+Rivet nut holes: <a href="linked-designs.md">linked-designs.md</a>
+, &ldquo;Rivet nuts:
+library parts and the Hole&rsquo;s Rivet Nut&rdquo; and &ldquo;Mount Component: Rivet nut
+holes&rdquo;).</p>
+<ul>
+<li><strong>The table</strong> (<code>core/model-leaves/data/hole_sizes.json</code>, <code>rivet_nut</code>; code
+<code>core/model-leaves/src/features/hole_sizes/rivet_nut.rs</code>, re-exported from
+<code>features::hole_sizes</code>): open-end rivet nuts with a round body, M4, M5,
+M6, M8 and M10 (<code>rivet_nut_sizes</code>), each with its mounting hole
+(<code>hole</code>: 6, 7, 9, 11, 13 mm), its body (<code>body</code>), its flat and reduced
+head (<code>RivetNut::head</code>, <code>RivetNutHead::Flat</code>/<code>Reduced</code>: diameter and
+height) and its grip ranges (<code>grips</code>: the walls it holds, min to max,
+and the body&rsquo;s length under the head; M5 0.5-3 mm with 11.5 and 3-5.5
+mm with 14). No standard tabulates rivet nuts: the values are MitCad&rsquo;s
+own tabulation of what makers&rsquo; catalogues commonly publish (the
+section&rsquo;s <code>about</code>). A size the table lacks is refused: <code>no rivet nut for the screw size M3: the sizes are M4, M5, M6, M8, M10</code>.</li>
+<li><strong>The <code>hole_sizes</code> query</strong>: a metric size with a rivet nut has
+<code>rivet_nut</code> <code>{&quot;hole&quot;, &quot;body&quot;, &quot;flat_head&quot;: {&quot;diameter&quot;, &quot;height&quot;}, &quot;reduced_head&quot;: {…}, &quot;grips&quot;: [{&quot;name&quot;: &quot;0.5-3&quot;, &quot;min&quot;, &quot;max&quot;, &quot;length&quot;}]}</code>; <code>standards.rivet_nut</code> names the table.</li>
+<li><strong>A hole&rsquo;s <code>rivet_nut</code></strong> <code>{&quot;size&quot;: &quot;M5&quot;}</code> (the Hole&rsquo;s definition):
+names the rivet nut size its <code>diameter</code> came from; the hole is cut at
+its own <code>diameter</code> and <code>extent</code>. A simple hole with no <code>thread</code>,
+<code>clearance</code>, <code>press_fit</code> or <code>insert</code>: <code>a rivet nut's hole has no thread, clearance size, press fit or insert: leave out </code>rivet_nut<code> or those</code>,
+<code>a rivet nut's hole is a simple hole: no counterbore, countersink, counterdrill or nut pocket</code>. Holes without it write none.</li>
+<li><strong>The grip for a wall</strong> (<code>RivetNut::grip_for(wall)</code>): the shortest grip
+whose range holds the wall, within 0.01 mm
+(<code>RIVET_NUT_GRIP_TOLERANCE</code>), so a 40x40x2 tube&rsquo;s 2 mm wall takes M5&rsquo;s
+0.5-3 grip; a wall outside every grip is refused in words: <code>the wall is too thick for a rivet nut M5: it is 8 mm thick, and the rivet nut grips walls 0.5 to 5.5 mm thick; choose another size or a drilled or tapped hole</code>. <code>RivetNut::row(grip, material)</code> names the library row (<code>M5 0.5-3 Steel</code>, <code>RivetNutMaterial::Steel</code>/<code>Aluminum</code>),
+<code>RivetNutHead::component</code> its component (<code>rivet-nut-flat</code>,
+<code>rivet-nut-reduced</code>) and <code>RivetNut::screw_reach(head, grip)</code> how far a
+screw reaches from the head&rsquo;s top to the nut&rsquo;s open end (M5 flat, 0.5-3:
+12.5 mm), the length a screw needs beyond the component it holds.</li>
+</ul>
+<p>Tests: <code>features::hole_sizes::rivet_nut::tests</code> (the table, the grip for a
+wall and its refusals, the names),
+<code>core/model-tests/features-holes/src/rivet_nut_hole_tests.rs</code> (the query,
+a rivet nut hole and its refusals, the 2 mm tube wall).</p>
+<h4 data-hextra-search-id="a-hole-of-a-linked-design-that-moved">A hole of a linked design that moved<span class="hx:absolute hx:-mt-20" id="a-hole-of-a-linked-design-that-moved"></span>
+    <a href="#a-hole-of-a-linked-design-that-moved" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A joint on the rim of a hole of a linked design (a board widened in its
+own design, the hole dimensioned from the side that moved) keeps its
+hole. Faces of a linked design are followed when it is read again by
+their surfaces; a round face (a cylinder or a cone) that no face of its
+surface matches is followed to the face that took its place in the new
+body, before it is marked as gone
+(<code>core/model/src/document/linked_faces/moved.rs</code>):</p>
+<ul>
+<li>of its size: the same kind and radius (a cone&rsquo;s half angle too) on a
+parallel axis, wherever the axis is;</li>
+<li>not another face&rsquo;s: a face that another round face of the same size is
+found on by its surface (a neighbouring hole that stayed) is not taken;</li>
+<li>between the same faces: every face it met that is found in the new body
+(the board&rsquo;s top and bottom) meets it there too, and at least one does;</li>
+<li>the same face moved: where points inside the faces can be measured, its
+points moved with its axis lie on the face, and the face&rsquo;s moved back on
+it (each half of a hole cut in two halves finds its own half); of
+several, the one on which more than twice as many points agree as on any
+other.</li>
+</ul>
+<p>Only one such face is taken, renamed as a face found by its surface is.
+This comes after the faces found by their names in the source design, so
+it serves a link without those names. With none (the hole deleted, its
+size changed) or several (two holes of the same size both moved, where
+no names tell), the face is gone and marked, so a reference never jumps
+to a neighbouring hole. A hole of a board in the design itself keeps its
+names through the same edit (its faces are named by the features that
+make them).</p>
+<p>Tests: <code>core.model</code> (<code>linked_faces/moved.rs</code>: which faces are of the same
+size, which candidate is chosen and when none is),
+<code>cli.joint_hole_widened_board</code> (a board of the design widened by its
+parameter: Rigid Joints on a fixed hole&rsquo;s rim and on the rim of a hole
+dimensioned from the moving side keep their rims and recompute from the
+holes&rsquo; centres; the hole suppressed fails its joint),
+<code>cli.link_hole_widened_board</code> (the same board linked, widened in its own
+design and taken by Update Link: the joints on the hole that stayed, on
+the hole that moved and on one of two holes of the same size that both
+moved, told apart by their names, hold at the holes&rsquo; centres; the joint on
+a hole taken away is marked and does not hold).</p>
+<h4 data-hextra-search-id="a-holes-rim-chamfer-repeated-on-a-copy-across-a-rib">A hole&rsquo;s rim chamfer repeated on a copy across a rib<span class="hx:absolute hx:-mt-20" id="a-holes-rim-chamfer-repeated-on-a-copy-across-a-rib"></span>
+    <a href="#a-holes-rim-chamfer-repeated-on-a-copy-across-a-rib" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A hole cut through a plate and the chamfer of its rim on the plate&rsquo;s
+underside, repeated by a Circular Pattern of features (Adjust), where a
+copy lands where a rib under the plate runs across the hole: there the
+rib&rsquo;s foot is the hole&rsquo;s ceiling between the rib&rsquo;s two walls, and the
+copy&rsquo;s rim on the underside is two short arcs, one beyond each wall, each
+ending at both its ends against its wall. The rib also cuts the underside
+into pieces: the original&rsquo;s edge names the piece it lies on
+(<code>E{F144:end(…)#0#0|F158:side(c47)}</code>), and the copy&rsquo;s two arcs lie on two
+pieces of it (<code>#0#0</code> and <code>#0#2</code>). Both arcs are bevelled, each bevel
+ending on the planes of the rib&rsquo;s walls, which grow down over the bevels'
+ends.</p>
+<ul>
+<li><strong>The copy&rsquo;s edges</strong> (<a href="solid-features.md#fillets-and-chamfers-among-the-features">Fillets and chamfers among the features</a>
+):
+where a face of the edge is one the pattern keeps (no copied feature
+made it) and is a piece of a split face, the copy is also looked for on
+the other pieces of that face: the copy&rsquo;s edges between the copied face
+and any piece of the kept face that run along the original moved by the
+element&rsquo;s transform (the same test as for a rim&rsquo;s piece: within
+0.01 mm, running the same way). Where the copy&rsquo;s name finds an edge,
+the arcs found on other pieces join it; where it finds none, they stand
+for it.</li>
+<li><strong>Ending on the walls</strong>: the geometry kernel&rsquo;s chamfer of the two arcs
+finds no face to end the bevels on (the walls stand on the other side of
+the underside, the bevels cut into the plate). The fillet&rsquo;s and
+chamfer&rsquo;s route that ends a dressup on the plane of a wall at a chain&rsquo;s
+end (the material past the wall near the end taken off, the dressup
+built, the material put back) keeps a planar wall end where its region,
+cut back to the side past each wall facing it on which other chain ends
+lie, touches the chamfered edges only at chain ends on its own wall or
+on those facing walls: the band between the rib&rsquo;s walls. Taken off, it
+leaves each arc ending on a wall&rsquo;s plane at both ends; the bevels end
+there, and the walls grow over their ends when the band is put back.
+The result is checked: one valid closed solid, every face named, the
+material put back within 1e-6 of what was taken off.</li>
+</ul>
+<p>Code: <code>CopyNames::widened</code> and the search in <code>repeat_dressup</code>
+(<code>core/model/src/features/dressup_copies.rs</code>); <code>band_wall_ends</code> and its
+call in <code>end_planes</code> (<code>geometry/src/dressup.cpp</code>). Tests:
+<code>dressup_copies::tests::a_rim_on_a_kept_faces_piece_is_found_on_its_other_pieces</code>
+(the widened name, the arcs on both pieces found along a whole rim turned
+there, an arc of another hole not, both going into the copy&rsquo;s
+definition) and <code>geometry.chamfer_hole_rim_across_rib</code> (a plate 3 thick, a
+rib across a hole of radius 1.75, both arcs bevelled with 2.5: one valid
+solid, every face named, the volume that of the body less the bevel&rsquo;s
+frustum beyond the walls, built apart with booleans, within 1e-6).</p>
+<h4 data-hextra-search-id="a-cross-holes-cut-lines-and-round-face-on-drawings">A cross hole&rsquo;s cut lines and round face on drawings<span class="hx:absolute hx:-mt-20" id="a-cross-holes-cut-lines-and-round-face-on-drawings"></span>
+    <a href="#a-cross-holes-cut-lines-and-round-face-on-drawings" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A cross hole&rsquo;s round face whose ends are no circles, its cut lines in a
+section along its axis, and a dimension on them: <a href="drawing-annotations.md#picks-on-drawing-views">Picks on drawing
+views</a>
+ and <a href="drawing-annotations.md#dimensions-chosen-by-their-picks">Dimensions
+chosen by their
+picks</a>
+.</p>
+<p>Tests: <code>core/model-tests/drawing-views/src/cross_hole_tests.rs</code> (the mock
+kernel): a cross hole of diameter 9 meeting a round outside and a bore,
+no circle bounding it: in a section along its axis each cut line is its
+own pick, and Auto on one, on both or on a click there, and a Diameter on
+one picked or clicked, make a diameter of 9 on the face picked whole; the
+same in a detail view of the section at twice its scale; in the front
+view it is seen from the side (its axis from x 0 to 16), a Diameter, Auto
+and a Center Mark take it, and the view draws its automatic centreline.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

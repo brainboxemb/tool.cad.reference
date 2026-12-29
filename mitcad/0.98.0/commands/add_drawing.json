@@ -1,0 +1,208 @@
+[
+  {
+    "brief": false,
+    "command": "add_drawing",
+    "path": "Drawings in the design",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a drawing to a component's Drawings folder with one sheet, or the sheets an export lays out (layout). Result: drawing, name, warnings. Its reference: model_reference {\"command\": \"add_drawing\"}.",
+      "examples": [
+        {
+          "cmd": "add_drawing",
+          "name": "Bracket",
+          "projection": "first_angle",
+          "size": "A3"
+        },
+        {
+          "cmd": "add_drawing",
+          "size": {
+            "height": 300,
+            "width": 500
+          },
+          "template": "iso",
+          "title_block": {
+            "author": "MK",
+            "title": "Bracket"
+          }
+        }
+      ],
+      "properties": {
+        "annotations": {
+          "additionalProperties": false,
+          "description": "What the sheet works out by itself",
+          "properties": {
+            "dimensions": {
+              "default": false,
+              "description": "Overall sizes and hole diameters",
+              "type": "boolean"
+            },
+            "hole_table": {
+              "default": false,
+              "type": "boolean"
+            },
+            "sketch_dimensions": {
+              "default": false,
+              "description": "Sketch dimensions seen square on",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "cmd": {
+          "const": "add_drawing"
+        },
+        "component": {
+          "description": "The component (uid or name); the root's when left out",
+          "type": "string"
+        },
+        "decimals": {
+          "description": "The decimals of its dimensions and annotations without their own",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dimension_color": {
+          "description": "New Dimension Color: the color of dimensions added without their own; the template's when left out, null for none",
+          "enum": [
+            "red",
+            "yellow",
+            "green",
+            "cyan",
+            "blue",
+            "magenta",
+            "gray",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "layout": {
+          "description": "export_drawing's options and bodies: its sheets laid out as File > Export Drawing does (the root's drawings only) (model_reference {\"section\": \"Drawings in the design\"})",
+          "type": "object"
+        },
+        "name": {
+          "description": "Its name; default the next Drawing<n>",
+          "type": "string"
+        },
+        "orientation": {
+          "description": "The sheet's orientation",
+          "enum": [
+            "landscape",
+            "portrait"
+          ],
+          "type": "string"
+        },
+        "projection": {
+          "description": "The projection method (ISO 5456-2)",
+          "enum": [
+            "third_angle",
+            "first_angle"
+          ],
+          "type": "string"
+        },
+        "size": {
+          "description": "The sheet size: a named one, or {\"width\", \"height\"} in mm of the user's own (10 to 10 000 each way)",
+          "oneOf": [
+            {
+              "enum": [
+                "A4",
+                "A3",
+                "A2",
+                "A1",
+                "A0",
+                "ANSI_A",
+                "ANSI_B",
+                "ANSI_C",
+                "ANSI_D",
+                "ANSI_E"
+              ],
+              "type": "string"
+            },
+            {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "width",
+                "height"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "standard": {
+          "description": "The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); the template's when left out (ANSI's asme), else iso",
+          "enum": [
+            "iso",
+            "asme"
+          ],
+          "type": "string"
+        },
+        "template": {
+          "description": "The sheet's template: a built-in one's id (iso, ansi, blank: no frame and no title block), a template's data as the drawing_templates query lists it, or \"\" or null for the simple title block",
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "text_height": {
+          "description": "The letters' height of its annotations without their own, mm",
+          "type": "number"
+        },
+        "title_block": {
+          "additionalProperties": false,
+          "description": "The title block's fields: left out, a field stays; \"\" clears it",
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "number": {
+              "type": "string"
+            },
+            "properties": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "The sheet's values of its template's own properties (mitcad#4505), by name; \"\" clears one",
+              "type": "object"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "units": {
+          "description": "The sheet's length unit by its symbol (mm, in); \"\" for the design's",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "add_drawing",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Drawings in the design",
+    "sections": [],
+    "text": "Drawings in the design\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_drawing` | `component` (uid or name; the root when left out), `name` (the next free `Drawing<n>`); the first sheet's `size`, `orientation`, `projection`, `title_block`, `units`, `annotations` ([A sheet's setup](#a-sheets-setup)) and `template` (its `size`, `projection`, `standard` and `dimension_color` when they are not given, [Drawing templates and revisions](#drawing-templates-and-revisions)); the drawing's `decimals`, `text_height`, `standard` and `dimension_color` ([Drawing settings](#drawing-settings)); `layout` (instead of an empty sheet: `export_drawing`'s fields without `path` and `format`, laid out as the export lays them out, its views placed by the layout's own projection; the root's drawings only; [Exporting drawings](#exporting-drawings)) | `drawing`, `name`, `component`, `sheets` (how many), `warnings`; undo step `Add Drawing1` |\n\n## Drawings in the design\n\n`exported` numbers the drawings `add_drawing` laid out from a `layout`,\nin the order they were made (1, 2, …; 0 for the others): File › Export\nDrawing offers the highest one first and writes it as it is. A drawing is\nnever laid out again: what was made on it by hand stays.\n\n### Drawings in the design > A sheet's setup\n\n`add_drawing`, `add_drawing_sheet` and `edit_drawing_sheet`\n([its entry](drawing-annotations.md)) take a sheet's setup:\n\n- `size`: `A4` (the default) … `A0`, `ANSI_A` … `ANSI_E`, or\n  `{\"width\", \"height\"}` in mm of the user's own (10 to 10 000 each way);\n\n- `orientation`: `landscape` (the default) or `portrait`;\n\n- `projection`: `third_angle` (the default) or `first_angle` (ISO 5456-2);\n\n- `title_block`: `title` (the component's name, or the design's: the\n  `drawing` query's `title`, else the root's name unless it is `Root`),\n  `number` (the drawing number; without one the simple block names the\n  bodies drawn), `author` (`DRAWN BY`; without one `MADE WITH Mitcad`),\n  `date` (today's when drawn) and `properties` (the sheet's values of its\n  template's own properties, *Title block fields* in [drawing-annotations.md](drawing-annotations.md));\n  a field left out stays, `\"\"` clears it;\n\n- `units`: a length unit symbol; the design's when left out or `\"\"`;\n\n- `annotations`: `{\"dimensions\", \"hole_table\", \"sketch_dimensions\"}`,\n  File › Export Drawing's automatic annotations, all off for a new\n  drawing (those of its options for one laid out from a `layout`);\n\n- `template`: [Drawing templates and revisions](#drawing-templates-and-revisions).\n\n## Drawing settings\n\n`edit_drawing` sets the drawing's settings (Drawing settings in the\napplication; `add_drawing` takes `decimals`, `text_height`, `standard` and\n`dimension_color`). They are kept in the drawing's `defaults` in the file, each\nleft out while unset, so that a drawing without them draws as their\ndefaults say; the `drawing` query gives each under its name (null while\nunset, where a default is named). Every change is one undo step\n(`Edit Drawing1`).\n\n### Drawing settings > The dimensioning standard\n\nA drawing's dimensions are written to ISO 129-1 (`iso`, the default) or\nASME Y14.5 (`asme`); the model's 3D annotations keep ISO 129-1.\n`add_drawing` takes `standard`; left out, the template's (the built-in\nANSI template's is `asme`, ISO's `iso`; [Drawing templates and revisions](#drawing-templates-and-revisions)),\nelse `iso`. `edit_drawing` takes `standard`: every dimension of the\ndrawing follows. The `drawing` query gives `standard`; the file the\ndrawing's `defaults.standard`, left out for `iso`, so a file without it\nopens as ISO. A template's optional `standard` is what a drawing made\nwith it starts with, as its `projection`; `save_drawing_template` keeps\nthe drawing's.\n\n### Sheets > Sheet sizes\n\nWherever a sheet size is given (a sheet's `size` in `add_drawing`,\n`add_drawing_sheet`, `edit_drawing_sheet`, a template's `size`,\n`export_drawing`'s `sheet`, the design file) it is a name (`A4` … `A0`,\n`ANSI_A` … `ANSI_E`) or a size of its own, `{\"width\": 500, \"height\": 300}`\nin mm, each side 10 to 10 000 mm. A sheet of its own size lies as given:\nits `orientation` turns nothing. A template of such a size brings it to a\nnew drawing as a named one does, and `save_drawing_template` keeps it. The\n`drawing` query's sheet `size` is the name, or `custom` with the sheet's\n`width` and `height`; the `drawings` query, the title block's `{size}` and\nthe simple block's SHEET cell name it `500 x 300 mm`. Exports are written\nat that size (the PDF's page, the SVG's `width` and `height`, the DWG's\npaper). Refused: a side out of range (`a sheet of its own size is 10 to\n10000 mm each way`), an object with other fields than `width` and\n`height`, an unknown name.\n\n## Drawing templates and revisions\n\n**Choosing a template.** `add_drawing`, `add_drawing_sheet` and\n`edit_drawing_sheet` take `template`: a built-in one's id (`iso`, `ansi`,\n`blank`), a template's data as `drawing_templates` lists it (a user's or a\nproject's, or one `import_drawing_template` answers, without its\n`choice`), or `\"\"`/null for the simple title block. `add_drawing` takes\nthe template's `size`, `projection`, `standard` and `dimension_color`\nunless they are given (not the projection with a `layout`, whose views are\nplaced by the layout's projection); a new sheet takes the last sheet's\ntemplate, and a template given to a sheet of a drawing there changes none\nof the drawing's settings.\n\n### Drawing templates and revisions > Templates without a frame or a title block\n\n```json\n{\"cmd\": \"add_drawing\", \"size\": \"A3\", \"template\": \"blank\"}\n{\"cmd\": \"edit_drawing_sheet\", \"drawing\": \"D1\", \"template\": \"blank\"}\n{\"cmd\": \"edit_drawing_title_block\", \"drawing\": \"D1\", \"title_block\": {\"width\": 180, \"height\": 36},\n \"show_frame\": true, \"show_title_block\": true}\n```\n\n### Drawing templates and revisions > The title block edited on the sheet\n\nThe application's title block editor (app/COMMANDS.md, *The title block\neditor*) edits a sheet's block in place with `edit_drawing_title_block`\n([its entry](drawing-annotations.md#edit_drawing_title_block)):\n\n```json\n{\"cmd\": \"add_drawing\", \"size\": {\"width\": 500, \"height\": 300}, \"template\": \"iso\"}\n{\"cmd\": \"edit_drawing_title_block\", \"drawing\": \"D1\", \"title_block\": {\"width\": 180, \"height\": 36,\n  \"lines\": [[0, 18, 180, 18], [0, 30, 50, 30]],\n  \"fields\": [{\"label\": \"STOCK\", \"text\": \"{material}\", \"at\": [0, 30], \"size\": [50, 6], \"height\": 2.5}],\n  \"images\": [{\"at\": [2, 2], \"size\": [30, 12], \"data\": \"iVBORw0KGgo…\"}]}}\n```\n\n### Drawing templates and revisions > Import Template…: a template read from a file\n\nResult: `{id, template, notes, properties}` and, when saved, `path` and\n`choice` (`project:company-a3`). `id` is made from the name as\n`save_drawing_template` makes it, with `-2`, `-3`, … when a template file\nof that library or a built-in template has it already: an import never\nreplaces a template. `template` is the template's data as\n`drawing_templates` lists it (with `choice` when saved); `add_drawing`\nand `edit_drawing_sheet` take it (without `choice`) as their `template`.\n`notes` say in words what the drawing has that the template does not keep\nand what was assumed; `properties` are the linked names the title block\ndoes not know, which show the component's property of that name. The\ncommand changes no design: no undo step.\n\n### Drawing templates and revisions > Tests of templates and revisions\n\n- `template_import::tests` in `core/model-drawing`: a company's A3\n  drawing (the sheet, margins, block, lines, fixed and linked fields with\n  their labels, cells and letters, the revision table's three rows and the\n  notes); an ANSI B frame drawn in inches without its sheet's edge, third\n  angle and ASME; a sheet of its own; the drawing inside a zip archive;\n  files refused; a frame without a block.\n  `core/model-tests/drawing/src/template_import_3855_tests.rs`: checked\n  without writing, saved to a project's library, chosen in `add_drawing`\n  and in `edit_drawing_sheet` with its frame, title block and mapped\n  fields drawn, a second import beside the first, the archive read;\n  refused files leave the library as it was.\n\n## Shop drawings\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `add_shop_drawings` | `bodies` (body uids; left out: every BUILD panel's bodies, every body a `wood_joint` joins and every body whose material is a wood or a wood-based panel (a Casework's panels too), in that order, each once), `name` (the drawing's; `add_drawing`'s next free `Drawing<n>`) | `drawing`, `name`, `sheets` `[{sheet, body, name, views, notes}]`; undo step `Shop Drawings <name>` |\n\n### Views > Out-of-date views\n\n- `add_drawing_view` with the whole design (`subject` left out or\n  `design`) records the component's scope; with a list of bodies,\n  `chosen`. `add_drawing` with a `layout` of the bodies shown records the\n  whole design's; with `bodies` or `per_body`, `chosen`. Views of a\n  design file without `subject` are pinned when it opens with the whole\n  component's scope.\n\n### Lines of a view > Hidden edges in isometric views\n\nAn isometric view's Hidden Edges is its own, never its parent's, and it\nstarts off:\n\n- A drawing laid out by `add_drawing` with a `layout` (and\n  `export_drawing` without a kept drawing) gives its isometric view no\n  hidden edges, whatever the layout's `hidden_lines`.\n\n## Exporting drawings\n\nWithout `drawing` the export lays out a temporary drawing from the fields\nabove (`api/drawing.rs`, `auto_drawing`: each view a base view in the grid\nbelow, the section a section view without a parent) and draws it as a\nkept one is drawn, so the two give the same file; `add_drawing` with\n`layout` keeps such a drawing in the design (File › Export Drawing).\n\n## The scale that fits the sheet\n\n**A layout** (`add_drawing`'s `layout`, `export_drawing`): the largest at\nwhich the views fit beside the room of their dimensions, hole callouts and\nhole table.\n\n### Sheets and title blocks > `edit_drawing_sheet`\n\nThe fields are the sheet's as `add_drawing` and `add_drawing_sheet` take\nthem ([Drawings in the design](drawing-views.md#drawings-in-the-design)):\n`size` (`A4` … `A0`, `ANSI_A` … `ANSI_E`, or `{\"width\", \"height\"}` in mm,\neach side 10 to 10 000 mm: [Drawing templates of one's\nown](drawing-views.md#drawing-templates-and-revisions)),\n`orientation` (`landscape`, `portrait`), `projection` (`third_angle`,\n`first_angle`: a change turns the sheet's views, which are worked out\ninside the command), `units` (a length unit symbol; `\"\"` the design's),\n`annotations` (`{\"dimensions\", \"hole_table\", \"sketch_dimensions\"}`, File ›\nExport Drawing's automatic annotations), `template` (a built-in one's id,\n`iso`, `ansi`, `blank`, a template's data as `drawing_templates` or\nImport Template… gives it, or `\"\"`/null for the simple title block:\n[Drawing templates and\nrevisions](drawing-views.md#drawing-templates-and-revisions)). The\n`title_block`'s `title`, `number` (the drawing number), `author` (`DRAWN\nBY`) and `date`; `\"\"` clears a field. Its `properties` are the values of\nthe template's own properties: an object of names and values, each name\ngiven set, an empty value clearing it, the names not given kept; a name\nrefused by the template's check (below) is refused. `add_drawing_sheet`\ntakes the same, a new sheet starting with the last sheet's values.\n\n## Text styles and custom tables on drawings\n\n**Styles.** A text's `style` is an object of\n`bold`, `italic` and `underline`, each `true` or left out; all left out\n(`{}`) is Normal, and a Normal style is left out of the file, so every\ndesign and template before reads, draws and writes as it did. It\napplies to the whole text, label, value or cell. It is kept on:\n\n- a **title block field** of a template (`title_block.fields[]` of\n  `edit_drawing_title_block`, `add_drawing`'s `template`,\n  `save_drawing_template`): `style` for its value, `label_style` for its\n  label;\n\n## Table formats kept in the sheet template\n\n- **The template.** `save_drawing_template` writes the formats with the\n  rest of the sheet's template; `drawing_templates` lists them; a\n  template chosen in `add_drawing`, `add_drawing_sheet` or\n  `edit_drawing_sheet` brings them. The `drawing` query's sheet\n  `template` gives `table_formats` (`{}` for none).\n  `edit_drawing_title_block` takes `table_formats`, replacing them (`{}`\n  for none), as they are when left out.\n\n### 2D drafting > `drafting_page_setup`\n\n- In order: `reset` puts the defaults back (no table, line weights\n  plotted, the sheet's size at 1:1); `from` takes a page setup of the\n  drawing's file by name (case aside); then the fields given:\n  `style_table` (empty for none; refused for a table the drawing lacks:\n  load it first), `plot_styles`, `lineweights`, `scale_lineweights`,\n  `paper` (a named size or `{\"width\", \"height\"}` in millimeters, as\n  `add_drawing`'s `size`; `orientation`, landscape by default, for a\n  named one), `fit`, `quarter_turns`. One undo step.\n",
+    "truncated": false
+  }
+]

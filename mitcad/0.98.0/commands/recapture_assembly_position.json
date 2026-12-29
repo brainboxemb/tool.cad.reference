@@ -1,0 +1,50 @@
+[
+  {
+    "brief": false,
+    "command": "recapture_assembly_position",
+    "path": "Assembly poses and positions > Positions of an assembly",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Captures a Position again where the design is now, keeping its id and name, so that the projections made in it follow. One undo step. Result: as capture_assembly_position. Its reference: model_reference {\"command\": \"recapture_assembly_position\"}.",
+      "examples": [
+        {
+          "cmd": "recapture_assembly_position",
+          "position": "Low"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "recapture_assembly_position"
+        },
+        "parameters": {
+          "description": "The parameters it keeps, by name; those it kept when left out",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "position": {
+          "description": "The saved Position: its name, or its id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "position"
+      ],
+      "title": "recapture_assembly_position",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Positions of an assembly",
+    "sections": [],
+    "text": "Assembly poses and positions > Positions of an assembly\n\n| Command | Fields | Result |\n|---|---|---|\n| `recapture_assembly_position` | `position` (required), `parameters` (those it kept when left out) | the Position; captured again where the design stands, its id and name kept, so the projections made in it follow; one undo step `Capture Low Again` |\n\n#### Assembly poses and positions > Positions of an assembly > Positions with flexible occurrences\n\n- **Captured:** `capture_assembly_position` and\n  `recapture_assembly_position` take, beside the joints' own values, per\n  flexible occurrence each free motion of the joints that move inside it\n  (its component's, and those of flexible occurrences nested in it) at\n  its value there, as the `joints` query's `flexible` lists them; but a\n  motion that a motion link couples to a joint outside the occurrence\n  (the design's own joint, or one of another flexible occurrence kept\n  already), a motion coupled inside the occurrence to one kept already,\n  and a motion driven by an expression of other parameters that the\n  occurrence keeps no value of its own for: those follow.\n",
+    "truncated": false
+  }
+]

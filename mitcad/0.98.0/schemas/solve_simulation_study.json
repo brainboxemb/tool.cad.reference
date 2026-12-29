@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Solves a simulation study once its check finds nothing (simulation_check): each body meshed by the analysis mesher (quadratic tetrahedra; a body that cannot be meshed is named with the reason), then solved by MitCad's solver for every load case. Result: study, from_cache, file, vtk, report, and the results in brief as simulation_results gives them (the mesh with each body's checks, the solver, per load case the largest displacement and von Mises stress, the lowest safety factor and the reactions). An external flow study (kind airflow) is not meshed: the fluid around its bodies is solved in cells until the drag settles, minutes on a GPU, and its result has the airflow part. Nor is a cooling study: its air is solved in cells until the temperatures settle, minutes to hours, and its result has the cooling part. Its reference: model_reference {\"command\": \"solve_simulation_study\"}.",
+  "examples": [
+    {
+      "cmd": "solve_simulation_study",
+      "name": "Bracket"
+    }
+  ],
+  "properties": {
+    "cache": {
+      "description": "A results folder: current results are taken from it and new ones written to it (writes files)",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "solve_simulation_study"
+    },
+    "gpu": {
+      "default": true,
+      "description": "Whether the solver may run on the GPU (a large model or an external flow, a GPU that computes); false: the CPU only",
+      "type": "boolean"
+    },
+    "load_case": {
+      "description": "The VTK file's load case; the first when left out",
+      "type": "string"
+    },
+    "name": {
+      "description": "The study",
+      "type": "string"
+    },
+    "report": {
+      "description": "An HTML file to write the study's report to: its set-up, mesh and results in millimeters, newtons and megapascals (writes a file)",
+      "type": "string"
+    },
+    "time": {
+      "description": "The VTK file's time (s) in a thermal study over time (the last one solved when left out) or in a drop test (the highest stress of the whole time when left out)",
+      "type": "number"
+    },
+    "vtk": {
+      "description": "A .vtu file to write a load case's results to (writes a file); an external flow or cooling study's .vtm file, its boxes of cells and its surface beside it",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name"
+  ],
+  "title": "solve_simulation_study",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets a drawing's image settings (mitcad#5219), one undo step: image_frame (IMAGEFRAME) 0 draws no frames, 1 frames shown and plotted, 2 shown and not plotted; underlay_snaps (PDFOSNAP) lets the object snaps find the PDF underlays' geometry. Result: drawing, image_frame, underlay_snaps. Its reference: model_reference {\"command\": \"drafting_image_settings\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_image_settings",
+      "drawing": "D1",
+      "image_frame": 2
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_image_settings"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "image_frame": {
+      "description": "The images' frames",
+      "maximum": 2,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "underlay_snaps": {
+      "description": "The object snaps find the PDF underlays' geometry",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "drafting_image_settings",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

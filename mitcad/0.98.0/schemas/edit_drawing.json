@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Renames a drawing and sets the defaults of its dimensions and annotations. Result: drawing. Its reference: model_reference {\"command\": \"edit_drawing\"}.",
+  "examples": [
+    {
+      "cmd": "edit_drawing",
+      "decimals": 1,
+      "drawing": "D1",
+      "name": "Bracket"
+    },
+    {
+      "cmd": "edit_drawing",
+      "drawing": "D1",
+      "standard": "asme"
+    }
+  ],
+  "properties": {
+    "center_dimension_text": {
+      "description": "Center Dimension Text: while Snap to Grid is on, a linear dimension placed, dragged or re-attached on the grid keeps its text in the middle between its extension lines, the middle of its line on the grid",
+      "type": "boolean"
+    },
+    "center_pattern": {
+      "description": "The pattern of its center marks and centerlines added by hand without their own; null: long dash dotted (a small circle's cross continuous)",
+      "enum": [
+        "continuous",
+        "dashed",
+        "chain",
+        "phantom",
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "center_reach": {
+      "description": "How much further every end of its center marks and centerlines added by hand reaches, paper mm, -100 to 100, added to each one's own; null: 0; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "cmd": {
+      "const": "edit_drawing"
+    },
+    "decimal_separator": {
+      "description": "Decimal Separator: the numbers the drawing writes (dimensions, tolerances, computed table cells, filled values) with a point (12.5) or a comma (12,5)",
+      "enum": [
+        "point",
+        "comma"
+      ],
+      "type": "string"
+    },
+    "decimals": {
+      "description": "The decimals of its dimensions and annotations without their own; null sets it back to its default",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "dimension_color": {
+      "description": "New Dimension Color: the color a dimension (linear, angle, radius, diameter, ordinate) added from now on without its own takes; dimensions there keep theirs, other annotations stay Auto; null: none, new dimensions are Auto",
+      "enum": [
+        "red",
+        "yellow",
+        "green",
+        "cyan",
+        "blue",
+        "magenta",
+        "gray",
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drag_box": {
+      "description": "Show Dimension Drag Box: a dimension dragged in the app shows its whole box as well as itself",
+      "type": "boolean"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "extension_gap": {
+      "description": "Extension Line Gap: how far every extension line of its dimensions, edge extensions and datum labels stands off what it starts from (past the tip of a center mark's arm it runs along), paper mm, 0 to 10; null: 1; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "extra_thick_width": {
+      "description": "Custom Line Widths' Extra Thick Line Width, paper mm, 0.05 to 2; null: 0.7; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "fraction_precision": {
+      "description": "Fraction Precision: the denominator its fractions are rounded to (1/2 to 1/64 inch); null: 64",
+      "enum": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        null
+      ],
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "grid": {
+      "description": "Its grid's step, paper mm, 0.1 to 100; null: 5; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "label_height": {
+      "description": "View Label Height: the letters' height of every view's label (SECTION A-A, DETAIL B) and of its section lines' and detail circles' letters, paper mm, 1.8 to 20; null: 5; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "length_display": {
+      "description": "Length Display: the lengths its dimensions, hole callouts and tables write on its inch and foot sheets, as decimals (the default), fractional inches (122 1/2\") or feet and fractional inches (10' 2 1/2\"); metric sheets stay decimal",
+      "enum": [
+        "decimal",
+        "fractional_inches",
+        "feet_inches"
+      ],
+      "type": "string"
+    },
+    "letter_gap": {
+      "description": "How far its sections' letters stand behind their arrows on the cutting line, paper mm, 0 to 100; null: 1.5; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "line_widths": {
+      "description": "Line Widths: the widths of every narrow, wide and extra wide line of the drawing (views, annotations, sheet, print and every export): iso_128 0.18/0.35/0.7 mm (the default), asme_y14_2 0.3/0.6/1.2 mm (ASME Y14.2 gives the thin 0.3 and thick 0.6 mm; it has no extra-thick width, so 1.2 mm is MitCad's own, twice the thick line), custom its thin_width, thick_width and extra_thick_width; hatching and the frame keep theirs; Standard does not change it",
+      "enum": [
+        "iso_128",
+        "asme_y14_2",
+        "custom"
+      ],
+      "type": "string"
+    },
+    "name": {
+      "description": "Its new name",
+      "type": "string"
+    },
+    "paper_units": {
+      "description": "Paper Units: the length unit (mm, cm, m, in, ft, um, mil) the application shows and takes its Drawing settings' paper lengths in on every sheet; they stay stored in paper mm and nothing drawn, printed or exported changes; null: the shown sheet's Units; null sets it back to its default",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sections_along_line": {
+      "description": "New section views cut only along their line (bounded) unless the command says otherwise",
+      "type": "boolean"
+    },
+    "snap_grid": {
+      "description": "Snap to Grid: views placed or dragged snap their place to the sheet's grid, annotations on a view to their view's grid (drawing_snap tells where)",
+      "type": "boolean"
+    },
+    "standard": {
+      "description": "The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); every dimension of the drawing follows",
+      "enum": [
+        "iso",
+        "asme"
+      ],
+      "type": "string"
+    },
+    "text_height": {
+      "description": "The letters' height of its annotations without their own, mm; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "thick_width": {
+      "description": "Custom Line Widths' Thick Line Width, paper mm, 0.05 to 2; null: 0.35; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "thin_width": {
+      "description": "Custom Line Widths' Thin Line Width, paper mm, 0.05 to 2; null: 0.18; null sets it back to its default",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "edit_drawing",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

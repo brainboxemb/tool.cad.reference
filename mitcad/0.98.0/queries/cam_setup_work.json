@@ -1,0 +1,19 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "changes": {
+        "machine": "mill"
+      },
+      "query": "cam_setup_work"
+    },
+    "path": "CAM: setups, operations and machines > CAM setup and operation queries",
+    "permitted": true,
+    "purpose": "Gives the work zero, axes, stock and stock material a new or edited CAM setup would have with the fields given, and where its toolpath patterns' copies would be, or why those fields would be refused or could not be machined, without changing the design.",
+    "query": "cam_setup_work",
+    "section": "CAM setup and operation queries",
+    "sections": [],
+    "text": "CAM: setups, operations and machines > CAM setup and operation queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_setup_work` | `setup` (id or name; a new setup when left out), `changes` (the fields of `cam_setup_add` / `cam_setup_edit`) | `work`: the work that setup would have with those fields, as `cam_setups` gives it (`{error}` where a setup kept with them cannot be machined: a bar shorter than the part, no spindle axis), or `{error, refused: true}` with the reason the fields would be refused; the design is unchanged (the setup panel draws its work zero from it and warns with the `error`); with `patterns` in the `changes` also `patterns`, the rows `cam_setups` would give them ([Toolpath patterns](#toolpath-patterns)) |\n\n### CAM: setups, operations and machines > Work coordinates\n\n- `cam_setups`' and `cam_setup_work`'s `work` gives `model_min` /\n  `model_max` (work coordinates) where there are bodies. The Setup\n  panel's Work Zero *Box point* shows both boxes' points as dots in the\n  view (Show Points: both, the stock's or the model's); a click takes one\n  (`InputDef::onToggle`).\n\n### CAM: toolpath patterns and Sort by Tool > Toolpath patterns\n\n- `cam_setups` gives each pattern's values as they come to now: `count` (all\n  its copies), `counts` (along each direction), `spacings` and `directions`\n  (work X and Y), or round an axis its `center` and `angle`, and `copies`\n  (`{number, shift}` as cut, with `turn`, the degrees it is turned about the\n  work zero before the shift, when it is turned), or its `error`; and a\n  `warning` when the stock of two copies overlaps, each turned with its copy\n  (not refused). `cam_setup_work` with `patterns` in its `changes` gives\n  their rows the same way as `patterns` without changing the design;\n  `cam_simulate` / `cam_playback` / `cam_timeline` rows and\n  places, and the machine and run-alone findings, carry `copy` for a\n  pattern's operations (a place may name one: `until: {operation, move,\n  copy}`).\n\n## CAM: the stock is a material of the design\n\nA setup's `stock_material` (`cam_setup_add`, `cam_setup_edit`,\n`cam_setup_work`) is one of\n\n`cam_setup_work` answers both for the fields asked, before anything is\nchanged; without `setup` and `stock_material` they are what a new setup\nstarts with. A warning stops nothing.\n",
+    "truncated": false
+  }
+]

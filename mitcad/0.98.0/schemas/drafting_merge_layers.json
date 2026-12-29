@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Merges layers of a drawing's 2D drafting into another (mitcad#5224) in one undo step: their entities of every space and block move to into and the layers are deleted; a merged current layer makes into current. Layer 0, Defpoints, a layer an external reference brings and into itself are refused. Result: drawing, layers (the names merged), into, entities, current (into became current), message. Its reference: model_reference {\"command\": \"drafting_merge_layers\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_merge_layers",
+      "drawing": "D1",
+      "into": "Walls",
+      "layers": [
+        "Walls-old",
+        "Walls-new"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_merge_layers"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "into": {
+      "description": "The layer their entities move to, by name or handle",
+      "type": "string"
+    },
+    "layers": {
+      "description": "The layers merged away, by name or handle",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "layers",
+    "into"
+  ],
+  "title": "drafting_merge_layers",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

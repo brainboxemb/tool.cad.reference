@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>weld – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; weld
+Native reference text weld A weld between two parts in the 3D model: a fillet, a groove, spots or a stake weld, its bead a solid body or cosmetic curves.
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 5, &#34;process&#34;: &#34;135&#34;} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 6, &#34;leg2&#34;: 4, &#34;penetration&#34;: 1} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 4, &#34;edges&#34;: [&#34;E{F2:side0|F2:side1}&#34;], &#34;side&#34;: &#34;both&#34;, &#34;length&#34;: 30, &#34;pitch&#34;: 50} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 6, &#34;edges&#34;: [&#34;E{F2:side1|F2:top}&#34;], &#34;angle&#34;: &#34;60 deg&#34;, &#34;root_gap&#34;: 2} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 8, &#34;edges&#34;: [&#34;E{F2:side1|F2:top}&#34;], &#34;bevel1&#34;: &#34;30 deg&#34;, &#34;bevel2&#34;: &#34;15 deg&#34;, &#34;root_gap1&#34;: 1, &#34;root_gap2&#34;: 2} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;spot&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 5, &#34;pitch&#34;: 25} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;stake&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 3, &#34;bead&#34;: &#34;cosmetic&#34;} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F5.b0&#34;, &#34;other&#34;: &#34;F3.b0&#34;, &#34;size&#34;: 4, &#34;links&#34;: {&#34;F5.b0&#34;: {&#34;source&#34;: &#34;O3&#34;}, &#34;F3.b0&#34;: {&#34;source&#34;: &#34;O1&#34;}}} kind: fillet, groove, spot or stake (the table below).
+body, other: the first part and the second; they must differ, but for a groove along a part’s own seam (Groove welds along a seam and across a gap ).
+edges: the joint edges to weld, names on the first part; left out: found on the parts as they are at the weld’s point of the timeline (per kind, below), so that the weld follows the parts when they change or move. An edge may be named by a whole face that lies in pieces (a round end crossed by the other part’s closing line); the weld and the welds query have it by the part’s own name for it, between the piece and the other face.
+size (mm, more than 0, at most 1000): the leg, depth, nugget diameter or width, by kind.
+leg2 (mm, fillet only, more than 0, at most 1000): the leg along the second part (z2); size is then the leg up the first part (z1). Left out: as long as size.
+penetration (mm, fillet only, 0 to 1000, default 0): how far the bead reaches under the first part from the joint edge (s), along the second part’s face; its side goes straight from there to the end of the leg up the first part. A solid bead takes what lies in the first part out of it, so that part must then be one of the weld’s own component; a cosmetic bead changes no part.
+side: arrow (default) welds the edges listed; other the joint edges across the first part from them (on the same contact face, running the same way, facing the other way: a tee’s other side, a plate’s far surface); both both, a groove then a double groove each size deep. Without edges a fillet welds every joint edge and side only says how its weld symbol reads; another kind starts from the longest edge. Spot and stake welds have no other side.
+length, pitch (mm): an intermittent weld (fillet, groove, stake): welds length long, their middles pitch apart (more than length), centred along each joint edge; a joint edge shorter than one weld is welded whole. A spot weld takes pitch only (default four diameters).
+angle (radians, &#34;60 deg&#34;; groove only): the included angle, half of it in each part, default 60°, 0 to 170°.
+bevel1, bevel2 (radians, &#34;30 deg&#34;; groove only, both or neither, not with angle): the bevel angles in the first and the second part, each from square to the part’s surface, 0 to 85°; 0 leaves that part’s side square.
+root_gap (mm, groove and fillet, default 0): how wide a groove’s root is, half of it on each side of the joint (the contact face); across a seam the gap itself is the least. A fillet’s is the widest gap between the parts that it is laid across (below), not with penetration.
+root_gap1, root_gap2 (mm, groove only, not with root_gap, default 0 each): the root gap on each side by itself, from the joint to the groove’s root in the first part (g1, on bevel1’s side) and in the second (g2). The root is as wide as both, and the groove opens root_gap1 &#43; size · tan(bevel1) into the first part at the surface, root_gap2 &#43; size · tan(bevel2) into the second. A root_gap of 2 is the same groove as 1 and 1.
+bead: solid (default) makes the bead a new body of the feature (the pieces of a weld united); cosmetic makes no body and changes no part: the weld’s runs (a spot’s circle) are the feature’s curves, drawn in the view and listed by the feature_curves query as an Intersection Curve’s are; drawing views draw the bead’s outline (Welds along curves, cosmetic beads on drawing views ).
+process: the welding process, an ISO 4063 number (&#34;135&#34;) or a word, 1 to 200 characters; a weld symbol’s tail.
+links: a part of another component (a BUILD frame’s member) is read where it is seen, one occurrence link per such body ({&#34;source&#34;: &lt;its occurrence path&gt;, &#34;target&#34;: &lt;where the weld&#39;s component is seen&gt;}, as derive’s; Geometry of other components ). The bead is a body of the weld’s own component.
+other_link: where the second part is seen, in place of its link in links. Two copies of one component are one body, which has one link there: body and other are then the same, links has the first copy and other_link the second, and each kind welds them as two parts:
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F3.b0&#34;, &#34;other&#34;: &#34;F3.b0&#34;, &#34;size&#34;: 3, &#34;angle&#34;: 0, &#34;links&#34;: {&#34;F3.b0&#34;: {&#34;source&#34;: &#34;O2&#34;}}, &#34;other_link&#34;: {&#34;source&#34;: &#34;O1&#34;}} " /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.98.0/features/weld.html" itemprop="url" />
+
+<meta property="og:title" content="weld">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; weld
+Native reference text
+    weld
+    A weld between two parts in the 3D model: a fillet, a groove, spots or a
+stake weld, its bead a solid body or cosmetic curves.
+
+
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 5, &#34;process&#34;: &#34;135&#34;}
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 6, &#34;leg2&#34;: 4, &#34;penetration&#34;: 1}
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 4,
+ &#34;edges&#34;: [&#34;E{F2:side0|F2:side1}&#34;], &#34;side&#34;: &#34;both&#34;, &#34;length&#34;: 30, &#34;pitch&#34;: 50}
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 6,
+ &#34;edges&#34;: [&#34;E{F2:side1|F2:top}&#34;], &#34;angle&#34;: &#34;60 deg&#34;, &#34;root_gap&#34;: 2}
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 8,
+ &#34;edges&#34;: [&#34;E{F2:side1|F2:top}&#34;], &#34;bevel1&#34;: &#34;30 deg&#34;, &#34;bevel2&#34;: &#34;15 deg&#34;, &#34;root_gap1&#34;: 1, &#34;root_gap2&#34;: 2}
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;spot&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 5, &#34;pitch&#34;: 25}
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;stake&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 3, &#34;bead&#34;: &#34;cosmetic&#34;}
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F5.b0&#34;, &#34;other&#34;: &#34;F3.b0&#34;, &#34;size&#34;: 4,
+ &#34;links&#34;: {&#34;F5.b0&#34;: {&#34;source&#34;: &#34;O3&#34;}, &#34;F3.b0&#34;: {&#34;source&#34;: &#34;O1&#34;}}}
+  
+    
+
+  
+
+
+
+
+kind: fillet, groove, spot or stake (the table below).
+
+
+body, other: the first part and the second; they must differ, but for
+a groove along a part&rsquo;s own seam (Groove welds along a seam and across a
+gap
+).
+
+
+edges: the joint edges to weld, names on the first part; left out:
+found on the parts as they are at the weld&rsquo;s point of the timeline (per
+kind, below), so that the weld follows the parts when they change or
+move. An edge may be named by a whole face that lies in pieces (a round
+end crossed by the other part&rsquo;s closing line); the weld and the
+welds
+ query have it by the part&rsquo;s own name for it, between the
+piece and the other face.
+
+
+size (mm, more than 0, at most 1000): the leg, depth, nugget diameter
+or width, by kind.
+
+
+leg2 (mm, fillet only, more than 0, at most 1000): the leg along the
+second part (z2); size is then the leg up the first part (z1). Left
+out: as long as size.
+
+
+penetration (mm, fillet only, 0 to 1000, default 0): how far the
+bead reaches under the first part from the joint edge (s), along the
+second part&rsquo;s face; its side goes straight from there to the end of the
+leg up the first part. A solid bead takes what lies in the first part
+out of it, so that part must then be one of the weld&rsquo;s own component; a
+cosmetic bead changes no part.
+
+
+side: arrow (default) welds the edges listed; other the joint
+edges across the first part from them (on the same contact face, running
+the same way, facing the other way: a tee&rsquo;s other side, a plate&rsquo;s far
+surface); both both, a groove then a double groove each size deep.
+Without edges a fillet welds every joint edge and side only says how
+its weld symbol reads; another kind starts from the longest edge. Spot
+and stake welds have no other side.
+
+
+length, pitch (mm): an intermittent weld (fillet, groove,
+stake): welds length long, their middles pitch apart (more than
+length), centred along each joint edge; a joint edge shorter than one
+weld is welded whole. A spot weld takes pitch only (default four
+diameters).
+
+
+angle (radians, &quot;60 deg&quot;; groove only): the included angle, half of
+it in each part, default 60°, 0 to 170°.
+
+
+bevel1, bevel2 (radians, &quot;30 deg&quot;; groove only, both or neither,
+not with angle): the bevel angles in the first and the second part,
+each from square to the part&rsquo;s surface, 0 to 85°; 0 leaves that part&rsquo;s
+side square.
+
+
+root_gap (mm, groove and fillet, default 0): how wide a groove&rsquo;s root is,
+half of it on each side of the joint (the contact face); across a seam the
+gap itself is the least. A fillet&rsquo;s is the widest gap between the parts
+that it is laid across (below), not with penetration.
+
+
+root_gap1, root_gap2 (mm, groove only, not with root_gap, default 0
+each): the root gap on each side by itself, from the joint to the groove&rsquo;s
+root in the first part (g1, on bevel1&rsquo;s side) and in the second (g2). The
+root is as wide as both, and the groove opens root_gap1 &#43; size · tan(bevel1) into the first part at the surface, root_gap2 &#43; size · tan(bevel2) into the second. A root_gap of 2 is the same groove as 1 and
+1.
+
+
+bead: solid (default) makes the bead a new body of the feature (the
+pieces of a weld united); cosmetic makes no body and changes no part:
+the weld&rsquo;s runs (a spot&rsquo;s circle) are the feature&rsquo;s curves, drawn in the
+view and listed by the feature_curves query as an Intersection Curve&rsquo;s
+are; drawing views draw the bead&rsquo;s outline (Welds along curves, cosmetic
+beads on drawing
+views
+).
+
+
+process: the welding process, an ISO 4063 number (&quot;135&quot;) or a word,
+1 to 200 characters; a weld symbol&rsquo;s tail.
+
+
+links: a part of another component (a BUILD frame&rsquo;s member) is read
+where it is seen, one occurrence link per such body ({&quot;source&quot;: &lt;its occurrence path&gt;, &quot;target&quot;: &lt;where the weld&#39;s component is seen&gt;}, as
+derive&rsquo;s; Geometry of other
+components
+). The
+bead is a body of the weld&rsquo;s own component.
+
+
+other_link: where the second part is seen, in place of its link in
+links. Two copies of one component are one body, which has one link
+there: body and other are then the same, links has the first copy
+and other_link the second, and each kind welds them as two parts:
+
+
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F3.b0&#34;, &#34;other&#34;: &#34;F3.b0&#34;, &#34;size&#34;: 3, &#34;angle&#34;: 0,
+ &#34;links&#34;: {&#34;F3.b0&#34;: {&#34;source&#34;: &#34;O2&#34;}}, &#34;other_link&#34;: {&#34;source&#34;: &#34;O1&#34;}}
+  
+    
+
+  
+
+
+
+
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.98.0/features/weld.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="weld">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; weld
+Native reference text weld A weld between two parts in the 3D model: a fillet, a groove, spots or a stake weld, its bead a solid body or cosmetic curves.
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 5, &#34;process&#34;: &#34;135&#34;} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 6, &#34;leg2&#34;: 4, &#34;penetration&#34;: 1} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 4, &#34;edges&#34;: [&#34;E{F2:side0|F2:side1}&#34;], &#34;side&#34;: &#34;both&#34;, &#34;length&#34;: 30, &#34;pitch&#34;: 50} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 6, &#34;edges&#34;: [&#34;E{F2:side1|F2:top}&#34;], &#34;angle&#34;: &#34;60 deg&#34;, &#34;root_gap&#34;: 2} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 8, &#34;edges&#34;: [&#34;E{F2:side1|F2:top}&#34;], &#34;bevel1&#34;: &#34;30 deg&#34;, &#34;bevel2&#34;: &#34;15 deg&#34;, &#34;root_gap1&#34;: 1, &#34;root_gap2&#34;: 2} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;spot&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 5, &#34;pitch&#34;: 25} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;stake&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 3, &#34;bead&#34;: &#34;cosmetic&#34;} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F5.b0&#34;, &#34;other&#34;: &#34;F3.b0&#34;, &#34;size&#34;: 4, &#34;links&#34;: {&#34;F5.b0&#34;: {&#34;source&#34;: &#34;O3&#34;}, &#34;F3.b0&#34;: {&#34;source&#34;: &#34;O1&#34;}}} kind: fillet, groove, spot or stake (the table below).
+body, other: the first part and the second; they must differ, but for a groove along a part’s own seam (Groove welds along a seam and across a gap ).
+edges: the joint edges to weld, names on the first part; left out: found on the parts as they are at the weld’s point of the timeline (per kind, below), so that the weld follows the parts when they change or move. An edge may be named by a whole face that lies in pieces (a round end crossed by the other part’s closing line); the weld and the welds query have it by the part’s own name for it, between the piece and the other face.
+size (mm, more than 0, at most 1000): the leg, depth, nugget diameter or width, by kind.
+leg2 (mm, fillet only, more than 0, at most 1000): the leg along the second part (z2); size is then the leg up the first part (z1). Left out: as long as size.
+penetration (mm, fillet only, 0 to 1000, default 0): how far the bead reaches under the first part from the joint edge (s), along the second part’s face; its side goes straight from there to the end of the leg up the first part. A solid bead takes what lies in the first part out of it, so that part must then be one of the weld’s own component; a cosmetic bead changes no part.
+side: arrow (default) welds the edges listed; other the joint edges across the first part from them (on the same contact face, running the same way, facing the other way: a tee’s other side, a plate’s far surface); both both, a groove then a double groove each size deep. Without edges a fillet welds every joint edge and side only says how its weld symbol reads; another kind starts from the longest edge. Spot and stake welds have no other side.
+length, pitch (mm): an intermittent weld (fillet, groove, stake): welds length long, their middles pitch apart (more than length), centred along each joint edge; a joint edge shorter than one weld is welded whole. A spot weld takes pitch only (default four diameters).
+angle (radians, &#34;60 deg&#34;; groove only): the included angle, half of it in each part, default 60°, 0 to 170°.
+bevel1, bevel2 (radians, &#34;30 deg&#34;; groove only, both or neither, not with angle): the bevel angles in the first and the second part, each from square to the part’s surface, 0 to 85°; 0 leaves that part’s side square.
+root_gap (mm, groove and fillet, default 0): how wide a groove’s root is, half of it on each side of the joint (the contact face); across a seam the gap itself is the least. A fillet’s is the widest gap between the parts that it is laid across (below), not with penetration.
+root_gap1, root_gap2 (mm, groove only, not with root_gap, default 0 each): the root gap on each side by itself, from the joint to the groove’s root in the first part (g1, on bevel1’s side) and in the second (g2). The root is as wide as both, and the groove opens root_gap1 &#43; size · tan(bevel1) into the first part at the surface, root_gap2 &#43; size · tan(bevel2) into the second. A root_gap of 2 is the same groove as 1 and 1.
+bead: solid (default) makes the bead a new body of the feature (the pieces of a weld united); cosmetic makes no body and changes no part: the weld’s runs (a spot’s circle) are the feature’s curves, drawn in the view and listed by the feature_curves query as an Intersection Curve’s are; drawing views draw the bead’s outline (Welds along curves, cosmetic beads on drawing views ).
+process: the welding process, an ISO 4063 number (&#34;135&#34;) or a word, 1 to 200 characters; a weld symbol’s tail.
+links: a part of another component (a BUILD frame’s member) is read where it is seen, one occurrence link per such body ({&#34;source&#34;: &lt;its occurrence path&gt;, &#34;target&#34;: &lt;where the weld&#39;s component is seen&gt;}, as derive’s; Geometry of other components ). The bead is a body of the weld’s own component.
+other_link: where the second part is seen, in place of its link in links. Two copies of one component are one body, which has one link there: body and other are then the same, links has the first copy and other_link the second, and each kind welds them as two parts:
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F3.b0&#34;, &#34;other&#34;: &#34;F3.b0&#34;, &#34;size&#34;: 3, &#34;angle&#34;: 0, &#34;links&#34;: {&#34;F3.b0&#34;: {&#34;source&#34;: &#34;O2&#34;}}, &#34;other_link&#34;: {&#34;source&#34;: &#34;O1&#34;}}">
+	<meta itemprop="wordCount" content="2173">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="weld">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; weld
+Native reference text weld A weld between two parts in the 3D model: a fillet, a groove, spots or a stake weld, its bead a solid body or cosmetic curves.
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 5, &#34;process&#34;: &#34;135&#34;} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 6, &#34;leg2&#34;: 4, &#34;penetration&#34;: 1} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 4, &#34;edges&#34;: [&#34;E{F2:side0|F2:side1}&#34;], &#34;side&#34;: &#34;both&#34;, &#34;length&#34;: 30, &#34;pitch&#34;: 50} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 6, &#34;edges&#34;: [&#34;E{F2:side1|F2:top}&#34;], &#34;angle&#34;: &#34;60 deg&#34;, &#34;root_gap&#34;: 2} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 8, &#34;edges&#34;: [&#34;E{F2:side1|F2:top}&#34;], &#34;bevel1&#34;: &#34;30 deg&#34;, &#34;bevel2&#34;: &#34;15 deg&#34;, &#34;root_gap1&#34;: 1, &#34;root_gap2&#34;: 2} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;spot&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 5, &#34;pitch&#34;: 25} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;stake&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;other&#34;: &#34;F1.b0&#34;, &#34;size&#34;: 3, &#34;bead&#34;: &#34;cosmetic&#34;} {&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;fillet&#34;, &#34;body&#34;: &#34;F5.b0&#34;, &#34;other&#34;: &#34;F3.b0&#34;, &#34;size&#34;: 4, &#34;links&#34;: {&#34;F5.b0&#34;: {&#34;source&#34;: &#34;O3&#34;}, &#34;F3.b0&#34;: {&#34;source&#34;: &#34;O1&#34;}}} kind: fillet, groove, spot or stake (the table below).
+body, other: the first part and the second; they must differ, but for a groove along a part’s own seam (Groove welds along a seam and across a gap ).
+edges: the joint edges to weld, names on the first part; left out: found on the parts as they are at the weld’s point of the timeline (per kind, below), so that the weld follows the parts when they change or move. An edge may be named by a whole face that lies in pieces (a round end crossed by the other part’s closing line); the weld and the welds query have it by the part’s own name for it, between the piece and the other face.
+size (mm, more than 0, at most 1000): the leg, depth, nugget diameter or width, by kind.
+leg2 (mm, fillet only, more than 0, at most 1000): the leg along the second part (z2); size is then the leg up the first part (z1). Left out: as long as size.
+penetration (mm, fillet only, 0 to 1000, default 0): how far the bead reaches under the first part from the joint edge (s), along the second part’s face; its side goes straight from there to the end of the leg up the first part. A solid bead takes what lies in the first part out of it, so that part must then be one of the weld’s own component; a cosmetic bead changes no part.
+side: arrow (default) welds the edges listed; other the joint edges across the first part from them (on the same contact face, running the same way, facing the other way: a tee’s other side, a plate’s far surface); both both, a groove then a double groove each size deep. Without edges a fillet welds every joint edge and side only says how its weld symbol reads; another kind starts from the longest edge. Spot and stake welds have no other side.
+length, pitch (mm): an intermittent weld (fillet, groove, stake): welds length long, their middles pitch apart (more than length), centred along each joint edge; a joint edge shorter than one weld is welded whole. A spot weld takes pitch only (default four diameters).
+angle (radians, &#34;60 deg&#34;; groove only): the included angle, half of it in each part, default 60°, 0 to 170°.
+bevel1, bevel2 (radians, &#34;30 deg&#34;; groove only, both or neither, not with angle): the bevel angles in the first and the second part, each from square to the part’s surface, 0 to 85°; 0 leaves that part’s side square.
+root_gap (mm, groove and fillet, default 0): how wide a groove’s root is, half of it on each side of the joint (the contact face); across a seam the gap itself is the least. A fillet’s is the widest gap between the parts that it is laid across (below), not with penetration.
+root_gap1, root_gap2 (mm, groove only, not with root_gap, default 0 each): the root gap on each side by itself, from the joint to the groove’s root in the first part (g1, on bevel1’s side) and in the second (g2). The root is as wide as both, and the groove opens root_gap1 &#43; size · tan(bevel1) into the first part at the surface, root_gap2 &#43; size · tan(bevel2) into the second. A root_gap of 2 is the same groove as 1 and 1.
+bead: solid (default) makes the bead a new body of the feature (the pieces of a weld united); cosmetic makes no body and changes no part: the weld’s runs (a spot’s circle) are the feature’s curves, drawn in the view and listed by the feature_curves query as an Intersection Curve’s are; drawing views draw the bead’s outline (Welds along curves, cosmetic beads on drawing views ).
+process: the welding process, an ISO 4063 number (&#34;135&#34;) or a word, 1 to 200 characters; a weld symbol’s tail.
+links: a part of another component (a BUILD frame’s member) is read where it is seen, one occurrence link per such body ({&#34;source&#34;: &lt;its occurrence path&gt;, &#34;target&#34;: &lt;where the weld&#39;s component is seen&gt;}, as derive’s; Geometry of other components ). The bead is a body of the weld’s own component.
+other_link: where the second part is seen, in place of its link in links. Two copies of one component are one body, which has one link there: body and other are then the same, links has the first copy and other_link the second, and each kind welds them as two parts:
+{&#34;type&#34;: &#34;weld&#34;, &#34;kind&#34;: &#34;groove&#34;, &#34;body&#34;: &#34;F3.b0&#34;, &#34;other&#34;: &#34;F3.b0&#34;, &#34;size&#34;: 3, &#34;angle&#34;: 0, &#34;links&#34;: {&#34;F3.b0&#34;: {&#34;source&#34;: &#34;O2&#34;}}, &#34;other_link&#34;: {&#34;source&#34;: &#34;O1&#34;}}">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.98.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.98.0/" aria-current="true">0.98.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-commands"><span>commands</span><small>623</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-features" aria-current="true"><span>features</span><small>173</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-queries"><span>queries</span><small>374</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.98.0/">0.98.0</a></nav>
+  <h1>weld</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.98.0/features/weld.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; weld</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="weld">weld<span class="hx:absolute hx:-mt-20" id="weld"></span>
+    <a href="#weld" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A weld between two parts in the 3D model: a fillet, a groove, spots or a
+stake weld, its bead a solid body or cosmetic curves.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;weld&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;fillet&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#ae81ff">5</span>, <span style="color:#f92672">&#34;process&#34;</span>: <span style="color:#e6db74">&#34;135&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;weld&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;fillet&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#ae81ff">6</span>, <span style="color:#f92672">&#34;leg2&#34;</span>: <span style="color:#ae81ff">4</span>, <span style="color:#f92672">&#34;penetration&#34;</span>: <span style="color:#ae81ff">1</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;weld&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;fillet&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;edges&#34;</span>: [<span style="color:#e6db74">&#34;E{F2:side0|F2:side1}&#34;</span>], <span style="color:#f92672">&#34;side&#34;</span>: <span style="color:#e6db74">&#34;both&#34;</span>, <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#ae81ff">30</span>, <span style="color:#f92672">&#34;pitch&#34;</span>: <span style="color:#ae81ff">50</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;weld&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;groove&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#ae81ff">6</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;edges&#34;</span>: [<span style="color:#e6db74">&#34;E{F2:side1|F2:top}&#34;</span>], <span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#e6db74">&#34;60 deg&#34;</span>, <span style="color:#f92672">&#34;root_gap&#34;</span>: <span style="color:#ae81ff">2</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;weld&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;groove&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#ae81ff">8</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;edges&#34;</span>: [<span style="color:#e6db74">&#34;E{F2:side1|F2:top}&#34;</span>], <span style="color:#f92672">&#34;bevel1&#34;</span>: <span style="color:#e6db74">&#34;30 deg&#34;</span>, <span style="color:#f92672">&#34;bevel2&#34;</span>: <span style="color:#e6db74">&#34;15 deg&#34;</span>, <span style="color:#f92672">&#34;root_gap1&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;root_gap2&#34;</span>: <span style="color:#ae81ff">2</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;weld&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;spot&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#ae81ff">5</span>, <span style="color:#f92672">&#34;pitch&#34;</span>: <span style="color:#ae81ff">25</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;weld&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;stake&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#ae81ff">3</span>, <span style="color:#f92672">&#34;bead&#34;</span>: <span style="color:#e6db74">&#34;cosmetic&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;weld&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;fillet&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F5.b0&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#ae81ff">4</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;links&#34;</span>: {<span style="color:#f92672">&#34;F5.b0&#34;</span>: {<span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;O3&#34;</span>}, <span style="color:#f92672">&#34;F3.b0&#34;</span>: {<span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;O1&#34;</span>}}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li>
+<p><code>kind</code>: <code>fillet</code>, <code>groove</code>, <code>spot</code> or <code>stake</code> (the table below).</p>
+</li>
+<li>
+<p><code>body</code>, <code>other</code>: the first part and the second; they must differ, but for
+a groove along a part&rsquo;s own seam (<a href="#groove-welds-along-a-seam-and-across-a-gap">Groove welds along a seam and across a
+gap</a>
+).</p>
+</li>
+<li>
+<p><code>edges</code>: the joint edges to weld, names on the first part; left out:
+found on the parts as they are at the weld&rsquo;s point of the timeline (per
+kind, below), so that the weld follows the parts when they change or
+move. An edge may be named by a whole face that lies in pieces (a round
+end crossed by the other part&rsquo;s closing line); the weld and the
+<a href="#welds"><code>welds</code></a>
+ query have it by the part&rsquo;s own name for it, between the
+piece and the other face.</p>
+</li>
+<li>
+<p><code>size</code> (mm, more than 0, at most 1000): the leg, depth, nugget diameter
+or width, by kind.</p>
+</li>
+<li>
+<p><code>leg2</code> (mm, <code>fillet</code> only, more than 0, at most 1000): the leg along the
+second part (z2); <code>size</code> is then the leg up the first part (z1). Left
+out: as long as <code>size</code>.</p>
+</li>
+<li>
+<p><code>penetration</code> (mm, <code>fillet</code> only, 0 to 1000, default 0): how far the
+bead reaches under the first part from the joint edge (s), along the
+second part&rsquo;s face; its side goes straight from there to the end of the
+leg up the first part. A solid bead takes what lies in the first part
+out of it, so that part must then be one of the weld&rsquo;s own component; a
+cosmetic bead changes no part.</p>
+</li>
+<li>
+<p><code>side</code>: <code>arrow</code> (default) welds the edges listed; <code>other</code> the joint
+edges across the first part from them (on the same contact face, running
+the same way, facing the other way: a tee&rsquo;s other side, a plate&rsquo;s far
+surface); <code>both</code> both, a groove then a double groove each <code>size</code> deep.
+Without <code>edges</code> a fillet welds every joint edge and <code>side</code> only says how
+its weld symbol reads; another kind starts from the longest edge. Spot
+and stake welds have no other side.</p>
+</li>
+<li>
+<p><code>length</code>, <code>pitch</code> (mm): an intermittent weld (<code>fillet</code>, <code>groove</code>,
+<code>stake</code>): welds <code>length</code> long, their middles <code>pitch</code> apart (more than
+<code>length</code>), centred along each joint edge; a joint edge shorter than one
+weld is welded whole. A spot weld takes <code>pitch</code> only (default four
+diameters).</p>
+</li>
+<li>
+<p><code>angle</code> (radians, <code>&quot;60 deg&quot;</code>; groove only): the included angle, half of
+it in each part, default 60°, 0 to 170°.</p>
+</li>
+<li>
+<p><code>bevel1</code>, <code>bevel2</code> (radians, <code>&quot;30 deg&quot;</code>; groove only, both or neither,
+not with <code>angle</code>): the bevel angles in the first and the second part,
+each from square to the part&rsquo;s surface, 0 to 85°; 0 leaves that part&rsquo;s
+side square.</p>
+</li>
+<li>
+<p><code>root_gap</code> (mm, groove and fillet, default 0): how wide a groove&rsquo;s root is,
+half of it on each side of the joint (the contact face); across a seam the
+gap itself is the least. A fillet&rsquo;s is the widest gap between the parts
+that it is laid across (below), not with <code>penetration</code>.</p>
+</li>
+<li>
+<p><code>root_gap1</code>, <code>root_gap2</code> (mm, groove only, not with <code>root_gap</code>, default 0
+each): the root gap on each side by itself, from the joint to the groove&rsquo;s
+root in the first part (g1, on <code>bevel1</code>&rsquo;s side) and in the second (g2). The
+root is as wide as both, and the groove opens <code>root_gap1 + size · tan(bevel1)</code> into the first part at the surface, <code>root_gap2 + size · tan(bevel2)</code> into the second. A <code>root_gap</code> of 2 is the same groove as 1 and
+1.</p>
+</li>
+<li>
+<p><code>bead</code>: <code>solid</code> (default) makes the bead a new body of the feature (the
+pieces of a weld united); <code>cosmetic</code> makes no body and changes no part:
+the weld&rsquo;s runs (a spot&rsquo;s circle) are the feature&rsquo;s curves, drawn in the
+view and listed by the <code>feature_curves</code> query as an Intersection Curve&rsquo;s
+are; drawing views draw the bead&rsquo;s outline (<a href="drawing-views.md#welds-and-cosmetic-beads-on-drawing-views">Welds along curves, cosmetic
+beads on drawing
+views</a>
+).</p>
+</li>
+<li>
+<p><code>process</code>: the welding process, an ISO 4063 number (<code>&quot;135&quot;</code>) or a word,
+1 to 200 characters; a weld symbol&rsquo;s tail.</p>
+</li>
+<li>
+<p><code>links</code>: a part of another component (a BUILD frame&rsquo;s member) is read
+where it is seen, one occurrence link per such body (<code>{&quot;source&quot;: &lt;its occurrence path&gt;, &quot;target&quot;: &lt;where the weld's component is seen&gt;}</code>, as
+<code>derive</code>&rsquo;s; <a href="sketch-projections.md#geometry-of-other-components">Geometry of other
+components</a>
+). The
+bead is a body of the weld&rsquo;s own component.</p>
+</li>
+<li>
+<p><code>other_link</code>: where the second part is seen, in place of its link in
+<code>links</code>. Two copies of one component are one body, which has one link
+there: <code>body</code> and <code>other</code> are then the same, <code>links</code> has the first copy
+and <code>other_link</code> the second, and each kind welds them as two parts:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;weld&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;groove&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>, <span style="color:#f92672">&#34;size&#34;</span>: <span style="color:#ae81ff">3</span>, <span style="color:#f92672">&#34;angle&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;links&#34;</span>: {<span style="color:#f92672">&#34;F3.b0&#34;</span>: {<span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;O2&#34;</span>}}, <span style="color:#f92672">&#34;other_link&#34;</span>: {<span style="color:#f92672">&#34;source&#34;</span>: <span style="color:#e6db74">&#34;O1&#34;</span>}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+</li>
+</ul>
+<p>The first part (<code>body</code>) meets the second (<code>other</code>) along <strong>joint edges</strong>:
+edges of the first part that lie on the second (within 0.01 mm, the
+import&rsquo;s geometric tolerance), where the first part&rsquo;s contact face lies
+against the second part&rsquo;s material. At a joint edge the first part&rsquo;s
+contact face (its outward normal into the second part) meets its side
+face (a fillet with a <code>root_gap</code> also takes edges that lie off the second
+part by an even gap no wider than that); <code>d1</code> runs from the edge along the second part&rsquo;s face, away from the
+first part, and <code>d2</code> up the side face, away from the second part.</p>
+<table>
+	<thead>
+			<tr>
+					<th><code>kind</code></th>
+					<th><code>size</code></th>
+					<th>What it makes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>fillet</code></td>
+					<td>the leg</td>
+					<td>a triangular bead in the corner between the parts, its legs <code>size</code> along <code>d2</code> and <code>leg2</code> along <code>d1</code>, reaching <code>penetration</code> under the first part; without <code>edges</code>, every joint edge where a fillet fits (all round a profile&rsquo;s end; an edge facing into a hollow the part closes round, such as a tube&rsquo;s bore, is left out); a continuous fillet is wrapped round the joint&rsquo;s convex corners (its section revolved about the corner)</td>
+			</tr>
+			<tr>
+					<td><code>groove</code></td>
+					<td>the depth</td>
+					<td>a butt joint&rsquo;s preparation: a V of the included <code>angle</code> or of the two bevel angles (all 0 for a square groove, which without a root gap is as wide as the gap between the parts) opened by <code>root_gap</code>, half on each side of the contact face, or by <code>root_gap1</code> and <code>root_gap2</code>, <code>size</code> deep from the side face&rsquo;s surface; a solid groove weld cuts the preparation out of both parts (both must then be parts of the weld&rsquo;s own component; a square groove that only fills the gap between them cuts nothing and joins parts of other components too, by <code>links</code>) and its bead fills it; without <code>edges</code>, along the joint&rsquo;s longest edge; parts that do not meet face to face are welded across the gap between them (<a href="#groove-welds-along-a-seam-and-across-a-gap">below</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>spot</code></td>
+					<td>the nugget&rsquo;s diameter</td>
+					<td>resistance spots on a lap joint, nuggets <code>size</code> across and half as high centred on the faying surface, one diameter in from the joint edge, <code>pitch</code> apart, centred along it and at least one diameter from its ends; without <code>edges</code>, along the joint&rsquo;s longest edge</td>
+			</tr>
+			<tr>
+					<td><code>stake</code></td>
+					<td>the width</td>
+					<td>a weld through the second part into the first (a web welded through a flange from its far side): <code>size</code> wide, centred on the first part&rsquo;s thickness at the joint, through the second part and <code>size</code> into the first; without <code>edges</code>, along the joint&rsquo;s longest edge</td>
+			</tr>
+	</tbody>
+</table>
+<p>A straight weld is its section extruded along its joint edge, a round one
+(a round tube&rsquo;s end) the section revolved about the circle&rsquo;s axis, one
+along any other curve (a spline, an ellipse) the section swept along the
+edge. The parts keep their ids and are not modified, but by a solid groove
+weld&rsquo;s preparation and a solid fillet weld&rsquo;s <code>penetration</code>. A fillet wrapped
+round a corner of the joint is wrapped there with its part outside the first
+part. The weld&rsquo;s result keeps its joint edges, its welds
+along them and their totals in its inputs (<code>feature_inputs</code> lists the
+welds&rsquo; runs as polylines in <code>edges</code>), which the <a href="#welds"><code>welds</code></a>
+ query,
+the lists and drawings read; welds are not kept in the result store (their
+runs are made again on opening).</p>
+<p><strong>Fillet welds across a gap.</strong> A flange slipped on a pipe has
+play round it, so its rim lies off the pipe. With a <code>root_gap</code> a fillet is
+laid there too, across the gap as it is: <code>leg2</code> runs along the second part
+from the point straight across the gap from the joint edge, <code>size</code> up the
+side face from the edge, and the bead fills the corner with the gap&rsquo;s mouth.
+The gap is the same all along the edge within 0.01 mm, and the edge is
+straight or round. Where the parts touch, the <code>root_gap</code> changes nothing.</p>
+<p><strong>The bead&rsquo;s name:</strong> the body of a solid bead is named <code>WeldBody&lt;n&gt;</code>, <code>n</code>
+the number a new body would get (<code>Body1</code>, <code>Body2</code>, <code>WeldBody3</code>, <code>Body4</code>); a
+renamed one keeps its name, and so do the beads of designs saved before
+(<code>Body&lt;n&gt;</code>).</p>
+<p><strong>Preview:</strong> the preview&rsquo;s report of a fillet has <code>weld_corner</code>, the angle
+in degrees between the parts&rsquo; faces the bead lies in, at the middle of its
+first joint edge.</p>
+<p><strong>Face names:</strong> weld piece <code>k</code> (from 0) has the curves <code>10 k + 1</code> on
+(<code>side(c1)</code> …); a corner&rsquo;s wrap after the pieces likewise.</p>
+<p><strong>Refused, in words:</strong> the same part twice (&ldquo;the weld needs two different
+parts&rdquo;), a field the kind does not use (&ldquo;only a groove weld has an angle&rdquo;,
+&ldquo;only a fillet weld has a second leg&rdquo;, &ldquo;a fillet weld across a gap has no
+penetration&rdquo;, &ldquo;a spot weld has no length; its pitch
+spaces the spots&rdquo;), one bevel angle without the other or beside <code>angle</code>,
+<code>root_gap</code> beside <code>root_gap1</code> or <code>root_gap2</code>, a root gap below 0 or above
+1000 mm in all, <code>length</code> without
+<code>pitch</code> or the other way round, a pitch not more than the length, a size
+not greater than zero or above 1000 mm, a groove angle above 170°, a bevel angle above 85°, another side of a spot or stake weld, a process
+text that is empty or too long; at an edge listed: one whose curve the weld
+cannot follow (&ldquo;the weld cannot follow the joint edge&rsquo;s curve&rdquo;), one not on
+the other part (&ldquo;the edge does not lie on the other part&rdquo;), one off it by a
+gap that is not even (&ldquo;the gap between the parts is not even along the
+edge&rdquo;), parts that do
+not meet face to face there, a fillet with no face of the other part under
+its toe (&ldquo;the other part&rsquo;s face does not reach under the weld&rsquo;s toe; a
+fillet weld needs a corner between the parts&rdquo;; a curved face bears a toe
+that lies on it, <a href="#fillet-welds-round-curved-faces">Fillet welds round curved
+faces</a>
+), faces lying nearly flat to each
+other (&ldquo;the parts&rsquo; faces at the edge lie nearly flat to each other; a fillet
+weld needs a corner between the parts&rdquo;; a curved edge that is flat only in
+places is welded beside them, <a href="#fillet-welds-that-leave-a-flat-place-out">Fillet welds that leave a flat place
+out</a>
+), a fillet section that cannot be
+laid in the corner, a square groove without a root gap where the parts meet
+(&ldquo;a square groove (an angle of 0) needs a root gap&rdquo;), a side face shorter than
+the leg, a penetration that reaches out of the first part or over a hole
+in it (&ldquo;the weld&rsquo;s penetration reaches out of the part&rdquo;), a groove deeper
+than the parts (&ldquo;the groove is deeper than the parts&rdquo;), a spot off the parts&rsquo; overlap, a joint without an edge on its
+other side; without edges, parts whose edges meet nowhere a weld fits (&ldquo;no
+edge of the part lies on the other part where this weld fits&rdquo;); a solid
+groove weld of a part of another component, or a solid fillet weld with a
+penetration into one; more than 10 000 welds or
+spots.</p>
+<p>The application&rsquo;s command is Weld in the Build tab&rsquo;s Connect group
+(<a href="../../../../app/COMMANDS-2.md#notes-on-particular-commands">app/COMMANDS-2.md</a>
+);
+the Welds list in the Output group lists the welds.</p>
+<h4 data-hextra-search-id="weld-symbols-from-the-models-welds">Weld symbols from the model&rsquo;s welds<span class="hx:absolute hx:-mt-20" id="weld-symbols-from-the-models-welds"></span>
+    <a href="#weld-symbols-from-the-models-welds" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The symbols proposed from the model&rsquo;s Weld features (<code>propose_drawing_welds</code>
+with <code>&quot;from_model&quot;: true</code>):
+<a href="drawing-annotations.md#propose_drawing_welds"><code>propose_drawing_welds</code></a>
+.
+welds that are not built or not in the design; all in one undo step.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

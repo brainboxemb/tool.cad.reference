@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "link_reference",
+    "path": "Feature definitions > reference_faces, reference_edges > Linked and detached references",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Link a detached Reference Geometry (reference_faces) or Reference Edges to its sources again (mitcad#3200); refused with what to select again when a source cannot be read, the reference then stays detached; one undo step. Result: feature, linked (true), status. Its reference: model_reference {\"command\": \"link_reference\"}.",
+      "examples": [
+        {
+          "cmd": "link_reference",
+          "feature": "F5"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "link_reference"
+        },
+        "feature": {
+          "description": "The detached reference_faces or reference_edges feature",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "feature"
+      ],
+      "title": "link_reference",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Linked and detached references",
+    "sections": [],
+    "text": "Feature definitions > reference_faces, reference_edges > Linked and detached references\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `link_reference` | `feature`: a detached `reference_faces` or `reference_edges` | `feature`, `linked` (true), `status`; the kept shape is dropped and the linked curves are named as they were. Refused in words: another feature (`only a reference of faces or edges is linked to its sources`), a linked reference (`the reference is linked to its sources already`) and a link that would fail (`the reference cannot be linked to its sources: ` with the reason the feature would give); the reference then stays detached. An `edit_feature` with new sources and no `detached` links it to them |\n\n#### Feature definitions > reference_faces, reference_edges > Linked and detached references\n\n- **Detached** (`detached`, written by `detach_reference`): the definition\n  keeps the shape the reference had, and the reference refers to nothing:\n  its sources are kept for `link_reference` but not read, and they may\n  change or be deleted.\n  - Of a `reference_faces`: `{\"brep\": <the body's B-rep data, as a base\n    feature's, its curves included>, \"faces\": [<its faces' names in the\n    kernel's face order>], \"curves\": [<its curves' names>]}`. The body\n    comes back with the same face names, so that later features keep their\n    picks; none for a body of curves only.\n  - `curves`: the own name of each free curve of the body (the `<curve>` of\n    its edge name `E{<curve>|<curve>}`) in the kernel's order of its free\n    curves, the order its B-rep data keeps; `null` for a curve without one.\n    Left out when no curve has a name (a body without curves) and in files\n    written without it: their detached curves come back without names\n    (link the reference again, or pick the curve again). So a sweep or pipe\n    path, a loft rail, a projection or an Intersect on a curve of the body\n    still finds it after `detach_reference`, while the sources change or\n    are deleted, through undo and redo, and after saving and reopening.\n  - `Kernel::free_curve_names` reads the names when the reference is\n    detached; `Kernel::with_free_curve_names` gives them back to the body\n    read from the kept B-rep data, after its faces are named, as a new\n    shape (the shape it is given is left as it is). Names that are not one\n    per free curve, or a name given twice, are refused in words; the\n    reference then fails with \"the kept shape of this detached reference\n    does not match its curve names\".\n  - Of a `reference_edges`: `{\"curves\": [<fixed curves, as a fixed\n    path's>]}`.\n\nThe link is changed by two commands, each one undo step (`Detach <name>`,\n`Link <name>`):\n\n```json\n{\"cmd\": \"detach_reference\", \"feature\": \"F5\"}\n{\"cmd\": \"link_reference\", \"feature\": \"F5\"}\n```\n",
+    "truncated": false
+  }
+]

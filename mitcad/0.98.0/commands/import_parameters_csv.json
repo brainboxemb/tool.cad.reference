@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "import_parameters_csv",
+    "path": "Parameter commands and queries > Parameters as CSV",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Imports parameters from CSV text. Result: what it did (as the parameters_csv_preview query), moves. Its reference: model_reference {\"command\": \"import_parameters_csv\"}.",
+      "examples": [
+        {
+          "cmd": "import_parameters_csv",
+          "csv": "name,unit,expression\r\nw,mm,40 mm\r\n"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "import_parameters_csv"
+        },
+        "csv": {
+          "description": "The CSV text: MitCad's table (name,kind,unit,expression,value,comment,favorite,min,max,step,strict; name and expression needed) or the .f3d application's parameter table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "csv"
+      ],
+      "title": "import_parameters_csv",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Parameters as CSV",
+    "sections": [],
+    "text": "Parameter commands and queries > Parameters as CSV\n\n| Command | Fields | Result |\n|---|---|---|\n| `import_parameters_csv` | `csv`: MitCad's table or the `.f3d` application's parameter table | what it did, as the preview, and `moves` (the configuration options the [cascade](#the-cascade) moved; left out when there are none); one undo step `Import Parameters`, none when nothing changes |\n\n### Parameter commands and queries > Parameters as CSV\n\n| Query | Fields | Result |\n|---|---|---|\n| `parameters_csv` | `kinds` (optional: a list of `user`, `model`, `reference` and `linked`; only the parameters of these kinds, all when left out) | `csv`: MitCad's table of the parameters, `parameters`: the number of rows written; with `kinds` also `use_left_out`: how many of the written parameters use, in their expression or limits, a parameter the table leaves out |\n| `parameters_csv_preview` | `csv` | what `import_parameters_csv` would do (the answer below); nothing changes |\n\n### Configurations: options, rows and rules > The cascade\n\n`set_parameter`, `apply_configuration` and `import_parameters_csv` add\n`moves` to their answers (left out when empty for the first and the\nlast). Rust: `Document::configuration_moves()` gives the moves of the\nlast command.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "brief": false,
+    "command": "set_isolation",
+    "path": "Visibility and display",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Isolates the view to bodies and occurrences; none (an empty list) shows everything again. Its reference: model_reference {\"command\": \"set_isolation\"}.",
+      "examples": [
+        {
+          "cmd": "set_isolation",
+          "items": [
+            {
+              "body": "F2.b0"
+            },
+            {
+              "occurrence": "O1"
+            }
+          ]
+        },
+        {
+          "cmd": "set_isolation",
+          "items": []
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_isolation"
+        },
+        "items": {
+          "default": [],
+          "description": "What stays shown",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "description": "A body (its uid, F2.b0)",
+                "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+                "type": "string"
+              },
+              "occurrence": {
+                "description": "The occurrence that places the body (\"\" for the root's), or without body an occurrence by its path from the root (O1/O4)",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "set_isolation",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Visibility and display",
+    "sections": [],
+    "text": "Visibility and display\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_isolation` | `items`: `{\"body\": \"F3.b0\", \"occurrence\": \"O1\"}` (a body, in the occurrence that places it, none for the root's) or `{\"occurrence\": \"O1/O4\"}` (an occurrence by its path); none: unisolate | undo step `Isolate 2 item(s)` / `Unisolate`; an occurrence that is not there is refused |\n\n### Sketch commands > Where a sketch of a component placed several times was made\n\nA component placed several times has one set of sketches, which the\napplication draws at one of its occurrences: where the sketch was made\n(app/COMMANDS.md \"A finished sketch stays where it was made\"). A sketch\nwhose plane or projections use another component's geometry finds that\noccurrence through its links (the timeline's `geometry_links`). For a\nsketch without links (on an origin plane, on its own component's face)\nthe model keeps it, as display state saved with the design:\n\n- `occurrence`: the occurrence path from the root (`O2`, `O1/O4`, as\n  `set_isolation` names occurrences) that leads to the sketch's\n  component, each occurrence placed in the one before it; empty or left\n  out: none kept. A root's sketch takes only an empty one.\n\n### Body geometry in a sketch's plane > Out of the plane\n\nThe visible bodies are those the view shows: a body hidden by its light\nbulb or by one of an occurrence above it is left out, and so is one that\nIsolate (`set_isolation`) leaves out of the view, the sketch's own\ncomponent's included when the isolation leaves it out. Isolate and\nUnisolate change the bodies looked at, so the\n[key](#the-key-of-a-sketchs-body-geometry) too.\n\n### Import and export > Export of the visible bodies\n\nVisible means shown by the eyes and by Isolate: while something is\nisolated (`set_isolation`, kept in the design), a placement counts only\nwhen the isolation shows it too (the body isolated at that occurrence\npath, or the path inside an isolated occurrence), as the view draws it;\na body isolated at one placement of its component is written at that\nplacement only. An isolation that leaves nothing shown is refused as\n`there are no visible bodies to export`. Without `visible` the isolation\nchanges nothing: every body is written. The `instances` query with\n`\"shown\": true` lists the same placements (`Document::shown_instances`),\nwhich File › Export counts as Visible bodies and which its web page and\nglTF types write.\n\n### Visibility and display > New content under hidden parents and in an isolation\n\n**New content joins an active isolation.** An isolation (`set_isolation`,\nthe document's `display.isolated`) hides the same way: the same commands\nadd what they made to it when it would leave it out.\n\n## Simulation studies: a component placed more than once\n\n- **Bodies in commands.** `add_simulation_study` and\n  `edit_simulation_study` take each of `bodies` as before (a uid or a\n  name: in the file form without `occurrence`, placed by its component's\n  first placement) or as `{\"body\": \"F1.b0\", \"occurrence\": \"O2\"}` (as\n  `set_isolation` takes a body): the body by uid or name, the occurrence\n  path from the root by uids (`\"O1/O4\"`) or names (`\"Arm:1/Screw:2\"`),\n  kept as the study body's `occurrence` (uids). An occurrence that is not\n  there is refused (`there is no occurrence …`); a path that does not\n  end in the body's component is refused (`<study>: body … is not in the\n  component that its occurrence places`), and so is one body twice in the\n  same placement (`<study>: body … is listed more than once in the same\n  placement`; a body given without a path is in its first placement, so\n  `\"F1.b0\"` and `{\"body\": \"F1.b0\", \"occurrence\": \"O1\"}` are the same\n  placement when `O1` is the first).\n",
+    "truncated": false
+  }
+]

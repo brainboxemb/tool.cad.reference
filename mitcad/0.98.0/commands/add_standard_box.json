@@ -1,0 +1,119 @@
+[
+  {
+    "brief": false,
+    "command": "add_standard_box",
+    "path": "Commands > add_standard_box",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes a board box of a standard style from its options: board rules, its blank and creases as sketches, a Face and a Fold at every crease, and its Flat Pattern, in one undo step (mitcad#1939). Result: rules, outline, creases, face, body, folds, component. Its reference: model_reference {\"command\": \"add_standard_box\"}.",
+      "examples": [
+        {
+          "board": "c_flute",
+          "cmd": "add_standard_box",
+          "height": 150,
+          "length": 300,
+          "style": "fefco_0201",
+          "width": 200
+        }
+      ],
+      "properties": {
+        "board": {
+          "description": "A board of the board profile (the sheet_process query's boards): its thickness, flute and crease deduction",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "add_standard_box"
+        },
+        "component": {
+          "default": false,
+          "description": "In a new component of its own, activated: a part to save into a library",
+          "type": "boolean"
+        },
+        "deduction": {
+          "description": "The measured deduction of a 90 degree crease, mm",
+          "type": "number"
+        },
+        "flute": {
+          "description": "The board's flute",
+          "type": "string"
+        },
+        "folded": {
+          "default": true,
+          "description": "Folded; false: the flat blank with its creases",
+          "type": "boolean"
+        },
+        "glue_flap": {
+          "description": "The glue flap's width, mm; 30 when left out",
+          "type": "number"
+        },
+        "height": {
+          "description": "Inside height, mm",
+          "type": "number"
+        },
+        "length": {
+          "description": "Inside length, mm",
+          "type": "number"
+        },
+        "radius": {
+          "description": "The creases' inside radius, mm; an eighth of the thickness when left out",
+          "type": "number"
+        },
+        "style": {
+          "description": "fefco_0201 (a slotted box), ecma_a20 (a reverse tuck end carton), fefco_0203 (a full overlap slotted box), fefco_0206 (a slotted box with meeting end flaps and full overlap side flaps), or a folder with a hinged lid: fefco_0421 (double end walls, a tuck), fefco_0427 (double end walls, lid ears and a front flap with ears), fefco_0426 (a double front wall, corner flaps, lid ears and a front flap), fefco_0470 (end walls on the back wall with floor flaps, a tuck) or fefco_0471 (as 0470 with a front flap with ears)",
+          "enum": [
+            "fefco_0201",
+            "ecma_a20",
+            "fefco_0203",
+            "fefco_0206",
+            "fefco_0421",
+            "fefco_0426",
+            "fefco_0427",
+            "fefco_0470",
+            "fefco_0471"
+          ],
+          "type": "string"
+        },
+        "tabs": {
+          "description": "A folder's locking tabs on each turned over wall; the style's when left out (2; 3 for fefco_0426; 1 for fefco_0470 and fefco_0471)",
+          "maximum": 12,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "thickness": {
+          "description": "The board's thickness, mm (needed without a board)",
+          "type": "number"
+        },
+        "tuck": {
+          "description": "A tuck end's tuck depth, or a folder lid's tuck or front flap depth below the lid, mm",
+          "type": "number"
+        },
+        "width": {
+          "description": "Inside width, mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cmd",
+        "style",
+        "length",
+        "width",
+        "height"
+      ],
+      "title": "add_standard_box",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "add_standard_box",
+    "sections": [
+      "add_standard_box"
+    ],
+    "text": "### add_standard_box\n\n```json\n{\"cmd\": \"add_standard_box\",\"style\":\"fefco_0201\",\"length\":300,\"width\":200,\"height\":150,\n \"board\":\"c_flute\"}\n```\n\nMakes a board box of a standard style from its options\n(`core/model-api/src/sheet_process.rs`, the folders in\n`core/model-api/src/sheet_process/folder.rs`): board rules (`process`\n`board`, a measured `bend_deduction`), the blank's outline as a sketch, its\ncreases as another, a Face of the blank, a Fold at every crease and the\nFlat Pattern item; one undo step \"Standard Box\". A refused box leaves\nnothing. The answer names the `rules`, `outline`, `creases`, `face`, `body`\nand `folds` (and `component`, below). In the application, Standard Box is\noffered for board only ([sheet_process](#sheet_process)).\n\n**Options.** `style`, `length`, `width` and `height` are needed; the sizes\nare inside sizes, mm. `board` is one of the [sheet_process](#sheet_process)\nquery's `boards`: `folding_carton` (0.5 mm), `e_flute`, `b_flute`,\n`c_flute`, `bc_flute` (corrugated board, BC double wall), `polypropylene_3`,\n`polypropylene_4` and `polypropylene_5` (corrugated polypropylene, 3, 4 and\n5 mm); its thickness, flute and crease deduction are taken unless\n`thickness`, `flute` or `deduction` are given (the deductions are starting\nvalues: calibrate them from a folded sample). Without a board `thickness`\nis needed and the deduction defaults to the thickness. `radius` (the\ncreases' inside radius) defaults to an eighth of the thickness, `glue_flap`\nto 30 mm, `tuck` to a third of the height, at most 20 mm (a folder's:\nbelow), `tabs` (0 to 12, a folder's locking tabs on each turned over wall)\nto the style's. `\"folded\": false` leaves the blank flat with its creases.\nWith `\"component\": true` the box is made in a new component of its own,\nactivated (`FEFCO 0201 Box`, `ECMA A20 Carton`, `FEFCO 0203 Box`,\n`FEFCO 0206 Box`, `FEFCO 0421 Box`, `FEFCO 0426 Box`, `FEFCO 0427 Box`,\n`FEFCO 0470 Box`, `FEFCO 0471 Box`): a component to save into a library;\nthe answer names it as `component`. The options are kept in the rules\n(`standard_box`: the style, sizes, board and the rest but `folded` and\n`component`), so the box is a component with options that\n[edit_standard_box](#edit_standard_box) changes.\n\n**Slotted boxes and the tuck end carton.**\n\n- `fefco_0201`, the regular slotted box: four flaps at each end, each half\n  the width deep less the thickness.\n- `ecma_a20`, the reverse tuck end carton: a closing panel with its tuck at\n  the top of one long side and at the bottom of the other, dust flaps on the\n  short sides (its tuck and lock flaps).\n- `fefco_0203`, the full overlap slotted box: every flap is drawn the width\n  deep, so that each long panel's flap covers the whole end. It is built the\n  width less the thickness deep, as meeting flaps stop a thickness short of\n  the middle; the short panels' flaps, which the drawing also gives the\n  width deep, are kept to half the length less the thickness where the\n  width is more than half the length, so that they do not overlap each\n  other.\n- `fefco_0206`, the slotted box whose short panels' flaps meet at the\n  middle (half the length deep less the thickness) under long panels' flaps\n  that overlap fully (the width deep less the thickness).\n\nIn a full overlap box (0203, 0206) the long panels' flaps lie one over the\nother: the second long panel's (the last, beside the glue flap) creases lie\na thickness and a seam gap further out than the first's, its flap\noutermost.\n\nThe blank (`blank`): the four side panels along x (short, long, short, long)\nand the glue flap after the last. Creases fold at their middle, so two\ncreases are a wall's straight plus one allowance apart; the long panels'\nend creases lie a thickness further out than the short panels', so their\nflaps fold over the short panels'; the glue flap folds under the first\npanel's free edge and touches it inside; slots between the flaps are a\nthickness wider than the creases' strips. The slots reach half a crease\nstrip into the band, and the walls' creases run past the blank at both\nends, through the slots, so the whole side past a wall's crease folds with\nit. The folds run: the short panels' flaps, then the long panels' (a stack\noutermost first, tucks before their closing panels; of a full overlap box\nthe first long panel's before the second's), the glue flap, then the walls\nfrom the far end, so that each crease lies on the flat remainder of the\nblank's panel when it folds and no earlier bend's seam lies past a crease's\nnear tangent along its line (a fold refuses that).\n\nSheets that lie against each other in the folded box keep a seam gap (a\ntenth of the thickness, at least 0.05 mm), as a sheet body holds no two\nwalls touching over a face: the long panels' flaps over the short panels',\nthe glue flap inside the first panel, a tuck inside its wall. The first\npanel's flaps keep half a slot off its free edge, the glue flap and its\ncrease a thickness clear of the flaps' creases, and a tuck end's dust flaps\nclear of the tucks. Flaps that touch each other or a panel (the glue flap,\na tuck inside the opposite wall) build.\n\n**Folders** (FEFCO 04): a base W by L with walls on its sides and a lid\nhinged on the back wall; no glue flap.\n\n- `fefco_0421`: the end walls turned over into the box and locked by tabs\n  into slots in the base, the front and back walls' dust flaps (half the\n  width deep less the thickness) folded between the end walls' layers, the\n  lid with a tuck inside the front wall.\n- `fefco_0427`: the 0421 with ears on the lid, folded down inside the end\n  walls, and a front flap as deep as the box with ears inside the lid's.\n- `fefco_0426`: the front wall turned over and locked by tabs into slots\n  along the front of the base, the end walls single with corner flaps that\n  fold between the front wall's layers and inside the back wall, the lid\n  with ears and a front flap as deep as the box.\n- `fefco_0470`: the end walls hung on the back wall's ends, each with a\n  floor flap lying on the base and turned over with a tab into a slot in\n  the floor flap, the front wall's end flaps (the width deep) between the\n  end walls' layers, the lid with a tuck.\n- `fefco_0471`: the 0470 with a front flap as deep as the box with ears.\n\nWhere the FEFCO drawings leave room, a folder is read so: `length`, `width`\nand `height` are the usable inside, inside a double wall's inner layer; a\nturned over wall is two square creases with the wall's top between them\n(the drawings' double crease), its layers a thickness and two seam gaps\napart for the flaps between them, the inner layer's free edge a seam gap\nabove the base (or the floor flap) with its tabs reaching half the\nthickness into their slots, each slot the tab with a seam gap round it. A\nwall's `tabs` (default 2; 3 for 0426, 1 for 0470 and 0471; at most what\nleaves each tab twice the thickness wide) split it into `2 tabs + 1` equal\nparts, the tabs on every second from the first. `tuck` is the lid's tuck or\nfront flap depth below the lid (default a third of the height, at most\n20 mm, for 0421 and 0470; the height less the thickness for the front\nflaps), refused where it would reach the base. The lid spans the inside\nfrom the back wall to the front flap (inside the front wall), its ears a\nthickness and a gap inside the end walls, a front flap's ears another\nthickness and gap in; the drawings' rounded ear and flap corners are cut\nas chamfers; corner flaps and floor flaps are the height deep, at most half\nthe length (a floor flap at most the width); the 0471 front flap's ears\nkeep clear of the inner end walls in the blank, so on a box taller than it\nis wide they cover the flap's lower part. Every panel keeps a radius and a\nseam gap clear of the bends and walls it lies beside.\n\nA folder's blank is a tree of panels on the base: each panel's crease lies\nhalf a crease strip out from its parent's edge, on a tongue as wide as the\ncrease, and the panel is as wide as its crease, so that past a crease's\nends no material lies in its strip. A crease spans exactly its panel's root\nand its parent's tongue, so that along the fold's stationary tangent line\nthe parent's material is the tongue's cut alone (a parent edge on that\nline within the crease would come in more stretches than the strip's one:\n\"the material along its stationary tangent line comes in 3 stretches\"). A\npanel with side flaps is half a seam gap wider at its root on each such\nside, out to just past its strip, so that those flaps' seams, which lie on\nits body's sides, fall inside the band that folds with it and not on the\nband's edge, where the fold's cut would meet them edge on and lose them\n(\"sheet port boundary is missing\"). The folds run leaves first (each crease\non the flat remainder when it folds), in an order worked out from the\nblank: a fold comes after the folds whose seams would otherwise lie past\nits near tangent along its line's extent, and after those whose flat panels\nlie in its strip, on its moving side or on the lines through its ends.\nSizes whose blank would run onto itself or leave a panel no room are\nrefused in words.\n\nTests: `cli.sheet_board_box` folds and unfolds the first two styles;\n`cli.sheet_board_0421` folds, unfolds, edits and writes the die line of a\nfolder in corrugated board and corrugated polypropylene.\n\n\n### Feature definitions > sheet_rules\n\n| Field | Meaning |\n|---|---|\n| `thickness` | The sheet's thickness. |\n| `bend_radius` | The inside radius of bends that do not give their own. |\n| `allowance` | How bends develop: one of the [allowance methods](#allowance-methods), `k_factor` (`{\"type\": \"k_factor\", \"k\": …}`: the neutral surface `k` of the thickness from the inside), `bend_allowance`, `bend_deduction`, `crease_table`, `kerf_bend`, `bend_table` or `equation` ([Rules: bend table and unfold equation](#rules-bend-table-and-unfold-equation)). |\n| `reference_side` | `front` or `back`: with `front` a Face's material runs from sketch offset 0 to `+thickness`, with `back` from `-thickness` to 0 along the sketch normal (a Face's `thickness_side` may change it per Face). |\n| `bend_relief` | `{\"type\", \"width\", \"depth\"}` with `rectangular`, `round` or `slit` (Tear: no material removed, its width and depth may be 0); used where a flange, bend or fold ends inside the sheet ([Bend reliefs](#bend-reliefs)). |\n| `corner_relief` | `{\"type\", \"width\", \"depth\"}` with `rectangular`, `round` or `tear` (not `slit`); supplies the Corner Relief feature when that has no override, and the relief a Flange cuts by itself where its bend meets another bend at a corner. Corner relief uses `width` for the rectangular and round shapes; `depth` is kept in the definition (it must still be a length above the tolerance). |\n| `flange_corner_relief` | Optional `true` or `false`: whether a Flange whose bend meets another bend at a corner cuts `corner_relief` there ([`sheet_corner_relief`](#sheet_corner_relief)). |\n| `process` | Optional: `metal`, `board` or `laser_sheet`; left out, the component's material decides ([Sheet process profiles](#sheet-process-profiles)). |\n| `kerf` | Optional: the cutting beam's width, mm, at least 0, default 0 ([Sheet process profiles](#sheet-process-profiles)). |\n| `flute` | Optional: the board's flute, for a crease table. |\n| `standard_box` | Optional: the options of the standard box the rules were made for ([`add_standard_box`](#add_standard_box)). |\n| `manufacturing` | Optional: what the shop can cut and bend, for the Manufacturing Check ([Limits for the Manufacturing Check](#limits-for-the-manufacturing-check)). |\n\n### Commands > edit_standard_box\n\n- A flat box (made with `\"folded\": false`, no Folds) is edited the same\n  way: its creases sketch, the one `add_standard_box` made after the\n  outline, is made again with the new creases, so the flat blank and its\n  drawing show the new box's crease lines, and it stays flat (no Folds are\n  added).\n",
+    "truncated": false
+  }
+]

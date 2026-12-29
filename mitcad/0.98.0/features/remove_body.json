@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"remove_body\", \"bodies\": [\"F4.b1\"]}",
+    "feature": "remove_body",
+    "path": "Feature definitions > remove_body",
+    "permitted": true,
+    "section": "remove_body",
+    "text": "### remove_body\n\nTakes bodies out of the design (`RemoveBody<n>`): a split's unwanted\npiece, or a tool body not wanted any more, without hiding it.\n\n```json\n{\"type\": \"remove_body\", \"bodies\": [\"F4.b1\"]}\n```\n\n- `bodies`: the bodies to remove, each listed once.\n\nThe features before it keep their results, and a later feature that\nrefers to a removed body fails. A listed piece of a split that the split\ndoes not make any more after an upstream edit is passed by with a warning\n(`body F4.b1 is a piece Extrude2 no longer makes (its pieces changed):\nnothing to remove`; [Body ids of a split's\npieces](#body-ids-of-a-splits-pieces)). Mesh bodies are removed as any\nbody. Save Component as Design and Create Components from Bodies write a\n`remove_body` where they take a component's bodies out of the design\n([Saving a component as a design](linked-designs.md#saving-a-component-as-a-design)).\n\nA `remove_body` of every piece below a volume (`{\"smaller_than\": …}`) is\nnot offered: a definition's values are lengths, angles or unitless\nnumbers, and a size filter over a component's bodies would take small\nbodies that are no fragments as well; with the ids kept, the named pieces\nstay right.\n",
+    "truncated": false
+  }
+]

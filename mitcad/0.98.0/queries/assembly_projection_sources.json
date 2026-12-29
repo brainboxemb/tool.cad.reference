@@ -1,0 +1,33 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "assembly_projection_sources",
+      "requests": [
+        {
+          "body": "F2.b0",
+          "component": "C2",
+          "design": "/designs/part.mitcad",
+          "direction": [
+            0,
+            0,
+            1
+          ],
+          "edited": "O1",
+          "index": 0,
+          "occurrence": "O2",
+          "sketch": "F3",
+          "source": "F2:end_b"
+        }
+      ]
+    },
+    "path": "Geometry of other components > Assembly projections and Freeze Projection",
+    "permitted": true,
+    "purpose": "Gives, in an assembly, the current curves of the sources that a design's assembly projections were made from, in the design's coordinates, or why each cannot be given; update_assembly_projections takes them.",
+    "query": "assembly_projection_sources",
+    "section": "Assembly projections and Freeze Projection",
+    "sections": [],
+    "text": "Geometry of other components > Assembly projections and Freeze Projection\n\n| Query | Fields | Answer |\n|---|---|---|\n| `assembly_projection_sources` | `requests` (the `requests` of `assembly_projections`); `check_names` (default false; a repair: the placements must have the names they had) | (query of the assembly's document) `sources`, for each request in its order: `sketch`, `index`, `curves` in the design's coordinates (`{\"line\": …}`, `{\"conic\": …}`, `{\"point\": …}`, as `Curve3` serializes), `transform`, or `problem` in words: the linked component or its placement gone, the design not linked there any more, the placement, body, face or edge gone, a circular reference (below); with `check_names` also placements of other names |\n\n### Geometry of other components > Assembly projections and Freeze Projection\n\n```json\n{\"cmd\": \"sketch.project\", \"sketch\": \"F4\", \"source\": \"F1:import(3)\", \"body\": \"F1.b0\",\n \"occurrence\": \"O5\", \"linked\": true, \"assembly_link\": true}\n{\"cmd\": \"sketch.freeze_projection\", \"sketch\": \"F4\", \"entities\": [\"c7\"]}\n{\"query\": \"assembly_projections\", \"base\": \"/designs\", \"design\": \"/designs/part.mitcad\"}\n{\"query\": \"assembly_projection_sources\", \"requests\": […], \"check_names\": false}\n{\"cmd\": \"update_assembly_projections\", \"assembly\": \"holder.mitcad\",\n \"file\": \"/designs/holder.mitcad\", \"sources\": […], \"repair\": false}\n```\n\nAn update goes in three steps: the design's `assembly_projections` query\nsays what each projection needs; the assembly's document answers it with\n`assembly_projection_sources`; the design takes the answer with\n`update_assembly_projections`.\n\n| Command | Fields | Result |\n|---|---|---|\n| `update_assembly_projections` | `assembly` (the assembly's path as the projections record it); `file` (the file the assembly's document was read from; with `repair`, the file that takes its place); `sources` (the `sources` of `assembly_projection_sources`); `repair` (default false); `base` (optional: the design's folder; left out, the design file's) | (command of the design) `updated` (sketches), `messages`, `label`, `kept`; one undo step `Update Assembly Projections`, none when nothing moved |\n| `sketch.freeze_projection` | `sketch`; `entities` (curves and points of the projections, `c<n>`, `p<n>`) | the sketch edit's report with `frozen`, `linked` and `assembly` (how many of each went); one undo step `Freeze Projection in <sketch>`, which Undo takes back |\n\n#### Geometry of other components > Assembly projections and Freeze Projection > Circular references through other designs\n\nThey are refused at Link to Assembly (`linking this geometry would make a\ncircular reference: it is made from this design through another design of\nthe assembly …`) and not given by `assembly_projection_sources`\n(`problem`: `the projected geometry is made from this design through\nanother design of the assembly: a circular reference cannot be updated`):\n\n- a placement of the design inside a design the assembly links with its\n  components (that design's file read for which of its components the body\n  is);\n\n- a design linked as one set of bodies that links the design;\n\n- a design whose own assembly projections have, in the same sense, a source\n  made from the design (A projects from B, whose geometry follows a\n  projection of A).\n",
+    "truncated": false
+  }
+]

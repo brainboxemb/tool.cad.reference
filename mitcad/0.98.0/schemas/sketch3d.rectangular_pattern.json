@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Copies of points and curves along one to three directions, bound to their originals. Its reference: model_reference {\"command\": \"sketch3d.rectangular_pattern\"}.",
+  "examples": [
+    {
+      "cmd": "sketch3d.rectangular_pattern",
+      "directions": [
+        {
+          "along": {
+            "reference": "z"
+          },
+          "count": 3,
+          "distance": "10 mm"
+        }
+      ],
+      "entities": [
+        "c1"
+      ],
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch3d.rectangular_pattern"
+    },
+    "directions": {
+      "description": "One to three directions",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "along": {
+            "description": "The direction; the sketch's X, Y, Z axis for the first, second, third when left out: {\"frame\": \"x\"|\"y\"|\"z\"} (the sketch's own axis, or for a mirror the plane square to it) or {\"reference\": …} (a plane or axis of the component as features take it: \"yz\", \"z\", \"F5\", {\"body\", \"edge\"}, {\"body\", \"face\"}, another sketch's {\"sketch\", \"curve\"})",
+            "type": "object"
+          },
+          "count": {
+            "description": "Instances along it, the originals' included",
+            "type": "number"
+          },
+          "distance": {
+            "description": "The spacing, or with extent the first to last distance; negative against the direction (left out in an edit: kept): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "extent": {
+            "default": false,
+            "description": "The distance is from the first instance to the last",
+            "type": "boolean"
+          },
+          "symmetric": {
+            "default": false,
+            "description": "The originals in the middle of an odd count",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "entities": {
+      "description": "p<n>, c<n>: points and lines, arcs, circles and splines",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The 3D sketch (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "entities",
+    "directions"
+  ],
+  "title": "sketch3d.rectangular_pattern",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

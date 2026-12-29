@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Join Open Ends: loose ends of the sketch's own profile curves (not construction, projected, offset, pattern or block geometry) at most tolerance apart become one point, nearest pairs first; a line's or spline's end moves onto an arc's, two of one kind meet halfway. A fitted spline's own two ends, one with its own tangent, stay two points held by a coincident (gone null, held its id). Wider gaps up to bridge are closed with lines only when bridge is given. No change: changed false, no undo step. Result: changed, repair {before, after ({open, closed, loose_ends}), joined [{point, gone, held, gap, at, place}], bridged (lines), wider (gaps still open up to the larger of 1 mm and 20 tolerances, [{width, at, place, ends}]), tolerance, bridge}. Its reference: model_reference {\"command\": \"sketch.join_open_ends\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.join_open_ends",
+      "sketch": "F1"
+    },
+    {
+      "bridge": 1.0,
+      "cmd": "sketch.join_open_ends",
+      "sketch": "F1",
+      "tolerance": 0.1
+    }
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "sketch"
+      ]
+    },
+    {
+      "required": [
+        "drawing_sketch"
+      ]
+    }
+  ],
+  "properties": {
+    "bridge": {
+      "description": "Wider gaps up to this are closed with lines, mm; none when left out",
+      "type": "number"
+    },
+    "cmd": {
+      "const": "sketch.join_open_ends"
+    },
+    "curves": {
+      "description": "Only these curves (c<n>); all the sketch's own profile curves when left out",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "drawing_sketch": {
+      "additionalProperties": false,
+      "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+      "properties": {
+        "drawing": {
+          "description": "The drawing by uid or name",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "view": {
+          "description": "The view's number on the drawing",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "drawing",
+        "view",
+        "sketch"
+      ],
+      "type": "object"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "tolerance": {
+      "description": "Ends at most this far apart are joined, mm; default 0.05",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "sketch.join_open_ends",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

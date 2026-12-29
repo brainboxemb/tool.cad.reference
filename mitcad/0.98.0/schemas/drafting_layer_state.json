@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Saved layer states of a drawing's 2D drafting (mitcad#5224), one undo step each, kept in DXF's own form (the layer table's ACAD_LAYERSTATES dictionary). save: every layer's on, frozen, locked, plot, color, line type, line weight, transparency and plot style, the current layer, and with view that viewport's frozen layers as VP Freeze, under a new name with a description. restore: the properties the state was saved with, or those of properties, on each of its layers the drawing has, its current layer when there, with turn_off_others the layers not in it turned off, with view its VP Freeze given to that viewport (one change drafting_layer_previous gives back). rename (new_name), describe (description), delete. import (path, base, names) reads another drawing file and is refused through MCP. Names are matched without case. drafting_layers lists the states. Result: drawing and, by operation, state, layers, turned_off, message. Its reference: model_reference {\"command\": \"drafting_layer_state\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_layer_state",
+      "description": "Walls and doors only",
+      "drawing": "D1",
+      "name": "Plan",
+      "operation": "save"
+    },
+    {
+      "cmd": "drafting_layer_state",
+      "drawing": "D1",
+      "name": "Plan",
+      "operation": "restore",
+      "properties": [
+        "on",
+        "frozen",
+        "color"
+      ]
+    }
+  ],
+  "properties": {
+    "base": {
+      "description": "import: the design's folder a relative path is against",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "drafting_layer_state"
+    },
+    "description": {
+      "description": "save and describe: the state's description",
+      "type": "string"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "name": {
+      "description": "The state, by name (any case)",
+      "type": "string"
+    },
+    "names": {
+      "description": "import: the file's states, by name; left out, all",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "new_name": {
+      "description": "rename: the new name",
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "save",
+        "restore",
+        "rename",
+        "delete",
+        "describe",
+        "import"
+      ],
+      "type": "string"
+    },
+    "path": {
+      "description": "import: a .dxf or .dwg drawing file (refused through MCP)",
+      "type": "string"
+    },
+    "properties": {
+      "description": "restore: the properties set; left out, those the state was saved with",
+      "items": {
+        "enum": [
+          "on",
+          "frozen",
+          "locked",
+          "plot",
+          "vp_freeze",
+          "color",
+          "linetype",
+          "lineweight",
+          "transparency",
+          "plot_style"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "turn_off_others": {
+      "description": "restore: turn off the layers the state does not have",
+      "type": "boolean"
+    },
+    "view": {
+      "description": "A model space viewport's view id: save keeps its frozen layers as VP Freeze, restore gives them to it",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "operation"
+  ],
+  "title": "drafting_layer_state",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

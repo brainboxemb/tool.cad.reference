@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>edit_wing_sections – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Wing: a solid panel from two airfoils &gt; A wing of several sections
+Schema-only JSON Native command JSON Schema Edits the sections of a Wing, each a panel and the station at its outer end, keeping the formulas, parameters and names of what the edit does not touch. A wing with one panel in span and tip_chord becomes one with sections, its panel p1. add: a section outside the last; insert: one before `section`, at half its span; split: the panel in two at at_ratio, the shape kept (each part has its part of an elliptical chord distribution), `section` the outer part; remove; duplicate: a copy after it with values of its own; rename: name and station_name; move: to the place `to`; copy_profile: an own airfoil with the values of the station `from`; reset_profile: the airfoil of the previous station or the root again. An edit the wing cannot have is refused and changes nothing. One undo step. Result: section (the one to go on with: the new one, the one edited, or the neighbor of one removed), parameters, and user_parameters, notes and warnings when there are any. Its reference: model_reference {“command”: “edit_wing_sections”}." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.98.0/commands/edit_wing_sections.html" itemprop="url" />
+
+<meta property="og:title" content="edit_wing_sections">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Wing: a solid panel from two airfoils &gt; A wing of several sections
+Schema-only JSON
+
+Native command JSON Schema
+    Edits the sections of a Wing, each a panel and the station at its outer end, keeping the formulas, parameters and names of what the edit does not touch. A wing with one panel in span and tip_chord becomes one with sections, its panel p1. add: a section outside the last; insert: one before `section`, at half its span; split: the panel in two at at_ratio, the shape kept (each part has its part of an elliptical chord distribution), `section` the outer part; remove; duplicate: a copy after it with values of its own; rename: name and station_name; move: to the place `to`; copy_profile: an own airfoil with the values of the station `from`; reset_profile: the airfoil of the previous station or the root again. An edit the wing cannot have is refused and changes nothing. One undo step. Result: section (the one to go on with: the new one, the one edited, or the neighbor of one removed), parameters, and user_parameters, notes and warnings when there are any. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_wing_sections&rdquo;}.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.98.0/commands/edit_wing_sections.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="edit_wing_sections">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Wing: a solid panel from two airfoils &gt; A wing of several sections
+Schema-only JSON Native command JSON Schema Edits the sections of a Wing, each a panel and the station at its outer end, keeping the formulas, parameters and names of what the edit does not touch. A wing with one panel in span and tip_chord becomes one with sections, its panel p1. add: a section outside the last; insert: one before `section`, at half its span; split: the panel in two at at_ratio, the shape kept (each part has its part of an elliptical chord distribution), `section` the outer part; remove; duplicate: a copy after it with values of its own; rename: name and station_name; move: to the place `to`; copy_profile: an own airfoil with the values of the station `from`; reset_profile: the airfoil of the previous station or the root again. An edit the wing cannot have is refused and changes nothing. One undo step. Result: section (the one to go on with: the new one, the one edited, or the neighbor of one removed), parameters, and user_parameters, notes and warnings when there are any. Its reference: model_reference {“command”: “edit_wing_sections”}.">
+	<meta itemprop="wordCount" content="2139">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="edit_wing_sections">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Wing: a solid panel from two airfoils &gt; A wing of several sections
+Schema-only JSON Native command JSON Schema Edits the sections of a Wing, each a panel and the station at its outer end, keeping the formulas, parameters and names of what the edit does not touch. A wing with one panel in span and tip_chord becomes one with sections, its panel p1. add: a section outside the last; insert: one before `section`, at half its span; split: the panel in two at at_ratio, the shape kept (each part has its part of an elliptical chord distribution), `section` the outer part; remove; duplicate: a copy after it with values of its own; rename: name and station_name; move: to the place `to`; copy_profile: an own airfoil with the values of the station `from`; reset_profile: the airfoil of the previous station or the root again. An edit the wing cannot have is refused and changes nothing. One undo step. Result: section (the one to go on with: the new one, the one edited, or the neighbor of one removed), parameters, and user_parameters, notes and warnings when there are any. Its reference: model_reference {“command”: “edit_wing_sections”}.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.98.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.98.0/" aria-current="true">0.98.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-commands" aria-current="true"><span>commands</span><small>623</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-features"><span>features</span><small>173</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-queries"><span>queries</span><small>374</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.98.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.98.0/">0.98.0</a></nav>
+  <h1>edit_wing_sections</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.98.0/commands/edit_wing_sections.json">Native JSON</a>
+</p>
+<p>Wing: a solid panel from two airfoils &gt; A wing of several sections</p>
+<p><a href="/tool.cad.reference/mitcad/0.98.0/schemas/edit_wing_sections.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Edits the sections of a Wing, each a panel and the station at its outer end, keeping the formulas, parameters and names of what the edit does not touch. A wing with one panel in span and tip_chord becomes one with sections, its panel p1. add: a section outside the last; insert: one before `section`, at half its span; split: the panel in two at at_ratio, the shape kept (each part has its part of an elliptical chord distribution), `section` the outer part; remove; duplicate: a copy after it with values of its own; rename: name and station_name; move: to the place `to`; copy_profile: an own airfoil with the values of the station `from`; reset_profile: the airfoil of the previous station or the root again. An edit the wing cannot have is refused and changes nothing. One undo step. Result: section (the one to go on with: the new one, the one edited, or the neighbor of one removed), parameters, and user_parameters, notes and warnings when there are any. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;edit_wing_sections&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;edit_wing_sections&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>op</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The edit</td>
+					<td>enum: <code>[&quot;add&quot;, &quot;insert&quot;, &quot;split&quot;, &quot;remove&quot;, &quot;duplicate&quot;, &quot;rename&quot;, &quot;move&quot;, &quot;copy_profile&quot;, &quot;reset_profile&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>uid</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The wing, by uid (F2)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>at_ratio</code></td>
+					<td><code>number | string</code></td>
+					<td>No</td>
+					<td>split: where, as a share of the panel&rsquo;s span from its inner end: 0.25, &ldquo;25 %&rdquo; or an expression</td>
+					<td>default: <code>0.5</code></td>
+			</tr>
+			<tr>
+					<td><code>from</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>copy_profile: the station whose airfoil is copied</td>
+					<td>pattern: <code>&quot;^(root|p[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>rename: the panel&rsquo;s name; empty: the automatic one again</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>profile</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>reset_profile: the station whose airfoil the section follows</td>
+					<td>enum: <code>[&quot;previous&quot;, &quot;root&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>section</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The section by its id (p2); every edit but add needs it. The root only to rename its station</td>
+					<td>pattern: <code>&quot;^(root|p[1-9][0-9]*)$&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>station_name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>rename: the station&rsquo;s name; empty: the automatic one again</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>to</code></td>
+					<td><code>integer</code></td>
+					<td>No</td>
+					<td>move: the section&rsquo;s place in the order, 0 next to the root</td>
+					<td>minimum: <code>0</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_wing_sections&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;op&#34;</span>: <span style="color:#e6db74">&#34;add&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;uid&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Edits the sections of a Wing, each a panel and the station at its outer end, keeping the formulas, parameters and names of what the edit does not touch. A wing with one panel in span and tip_chord becomes one with sections, its panel p1. add: a section outside the last; insert: one before `section`, at half its span; split: the panel in two at at_ratio, the shape kept (each part has its part of an elliptical chord distribution), `section` the outer part; remove; duplicate: a copy after it with values of its own; rename: name and station_name; move: to the place `to`; copy_profile: an own airfoil with the values of the station `from`; reset_profile: the airfoil of the previous station or the root again. An edit the wing cannot have is refused and changes nothing. One undo step. Result: section (the one to go on with: the new one, the one edited, or the neighbor of one removed), parameters, and user_parameters, notes and warnings when there are any. Its reference: model_reference {\&#34;command\&#34;: \&#34;edit_wing_sections\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_wing_sections&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;op&#34;</span>: <span style="color:#e6db74">&#34;add&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;uid&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;at_ratio&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#ae81ff">0.5</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;split: where, as a share of the panel&#39;s span from its inner end: 0.25, \&#34;25 %\&#34; or an expression&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;edit_wing_sections&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;from&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;copy_profile: the station whose airfoil is copied&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^(root|p[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;rename: the panel&#39;s name; empty: the automatic one again&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;op&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The edit&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;add&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;insert&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;split&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;remove&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;duplicate&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;rename&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;move&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;copy_profile&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;reset_profile&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;profile&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;reset_profile: the station whose airfoil the section follows&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;previous&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;root&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;section&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The section by its id (p2); every edit but add needs it. The root only to rename its station&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;pattern&#34;</span>: <span style="color:#e6db74">&#34;^(root|p[1-9][0-9]*)$&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;station_name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;rename: the station&#39;s name; empty: the automatic one again&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;to&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;move: the section&#39;s place in the order, 0 next to the root&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;uid&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The wing, by uid (F2)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;uid&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;op&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;edit_wing_sections&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="a-wing-of-several-sections">A wing of several sections<span class="hx:absolute hx:-mt-20" id="a-wing-of-several-sections"></span>
+    <a href="#a-wing-of-several-sections" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>sections</code> lists the panels from the root outwards. Each section is a panel
+and the station at the panel&rsquo;s outer end; its inner end is the section
+before it, or the root. Neighbors share their station, so no gap is left
+between panels of different dihedral, and a plane or a hole that refers to
+one panel&rsquo;s face stays there while the others change.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;wing&#34;</span>, <span style="color:#f92672">&#34;at&#34;</span>: {<span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;xz&#34;</span>, <span style="color:#f92672">&#34;flip&#34;</span>: <span style="color:#66d9ef">true</span>}, <span style="color:#f92672">&#34;root_chord&#34;</span>: <span style="color:#e6db74">&#34;RootChord = 300 mm&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;incidence_angle&#34;</span>: <span style="color:#e6db74">&#34;2 deg&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;root_profile&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;naca_four_digit&#34;</span>, <span style="color:#f92672">&#34;camber_ratio&#34;</span>: <span style="color:#e6db74">&#34;2 %&#34;</span>,
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">&#34;camber_position_ratio&#34;</span>: <span style="color:#e6db74">&#34;40 %&#34;</span>, <span style="color:#f92672">&#34;thickness_ratio&#34;</span>: <span style="color:#e6db74">&#34;12 %&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;sections&#34;</span>: [
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;p1&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Inner&#34;</span>, <span style="color:#f92672">&#34;span&#34;</span>: <span style="color:#e6db74">&#34;400 mm&#34;</span>, <span style="color:#f92672">&#34;chord&#34;</span>: <span style="color:#e6db74">&#34;RootChord&#34;</span>},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;p2&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Middle&#34;</span>, <span style="color:#f92672">&#34;span&#34;</span>: <span style="color:#e6db74">&#34;350 mm&#34;</span>, <span style="color:#f92672">&#34;sweep_angle&#34;</span>: <span style="color:#e6db74">&#34;6 deg&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sweep_reference_ratio&#34;</span>: <span style="color:#e6db74">&#34;0 %&#34;</span>, <span style="color:#f92672">&#34;dihedral_angle&#34;</span>: <span style="color:#e6db74">&#34;4 deg&#34;</span>, <span style="color:#f92672">&#34;chord&#34;</span>: <span style="color:#e6db74">&#34;220 mm&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;twist_angle&#34;</span>: <span style="color:#e6db74">&#34;-1 deg&#34;</span>},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;p3&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Outer&#34;</span>, <span style="color:#f92672">&#34;station_name&#34;</span>: <span style="color:#e6db74">&#34;Tip&#34;</span>, <span style="color:#f92672">&#34;span&#34;</span>: <span style="color:#e6db74">&#34;250 mm&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;sweep_angle&#34;</span>: <span style="color:#e6db74">&#34;15 deg&#34;</span>, <span style="color:#f92672">&#34;dihedral_angle&#34;</span>: <span style="color:#e6db74">&#34;8 deg&#34;</span>, <span style="color:#f92672">&#34;chord&#34;</span>: <span style="color:#e6db74">&#34;120 mm&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;incidence_angle&#34;</span>: <span style="color:#e6db74">&#34;-1 deg&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;profile&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;naca_four_digit&#34;</span>, <span style="color:#f92672">&#34;camber_ratio&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;camber_position_ratio&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;thickness_ratio&#34;</span>: <span style="color:#e6db74">&#34;9 %&#34;</span>}}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;wingtip&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;rounded&#34;</span>}, <span style="color:#f92672">&#34;symmetry&#34;</span>: <span style="color:#e6db74">&#34;both&#34;</span>, <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Field of a section</th>
+					<th>Unit</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>id</code></td>
+					<td></td>
+					<td><code>p1</code> to <code>p499</code>, each once. It names the section&rsquo;s parameters, faces and bodies and stays with it wherever it is in the list</td>
+			</tr>
+			<tr>
+					<td><code>name</code>, <code>station_name</code></td>
+					<td></td>
+					<td>the panel&rsquo;s and the station&rsquo;s names; left out: Panel 2 and Station 2 after the id</td>
+			</tr>
+			<tr>
+					<td><code>span</code></td>
+					<td>length</td>
+					<td>the panel&rsquo;s own, along the plane&rsquo;s normal. All spans have the same sign</td>
+			</tr>
+			<tr>
+					<td><code>sweep_angle</code></td>
+					<td>angle</td>
+					<td>of the line through the chords&rsquo; points at <code>sweep_reference_ratio</code>; left out: 0. Less than 90° either way</td>
+			</tr>
+			<tr>
+					<td><code>sweep_reference_ratio</code></td>
+					<td>share of the chord</td>
+					<td>0 the leading edge, 1 the trailing edge; left out: 0.25</td>
+			</tr>
+			<tr>
+					<td><code>dihedral_angle</code></td>
+					<td>angle</td>
+					<td>of the quarter chord line of this panel; left out: 0. Less than 90° either way</td>
+			</tr>
+			<tr>
+					<td><code>chord</code></td>
+					<td>length</td>
+					<td>the station&rsquo;s; left out: that of the station before</td>
+			</tr>
+			<tr>
+					<td><code>incidence_angle</code></td>
+					<td>angle</td>
+					<td>the station&rsquo;s own incidence, against the plane&rsquo;s x axis</td>
+			</tr>
+			<tr>
+					<td><code>twist_angle</code></td>
+					<td>angle</td>
+					<td>or its incidence less that of the station before. A section has one of the two; with neither it has the incidence of the station before</td>
+			</tr>
+			<tr>
+					<td><code>twist_axis_ratio</code></td>
+					<td>share of the chord</td>
+					<td>as the wing&rsquo;s, for this station; left out: the wing&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>profile</code></td>
+					<td></td>
+					<td><code>previous</code> (left out: that of the station before), <code>root</code>, or an airfoil of its own</td>
+			</tr>
+			<tr>
+					<td><code>trailing_edge</code></td>
+					<td></td>
+					<td>as the wing&rsquo;s, for this station; left out: the wing&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>chord_distribution</code></td>
+					<td></td>
+					<td>how the panel&rsquo;s chord goes from its inner end to its outer end: <code>{&quot;type&quot;: &quot;linear&quot;}</code> (left out) or <code>{&quot;type&quot;: &quot;elliptical&quot;}</code>, <a href="#chord-distribution-of-a-panel">below</a>
+</td>
+			</tr>
+	</tbody>
+</table>
+<p>The slots of <code>p1</code> are those of a single panel (<code>span</code>, <code>tip_chord</code>,
+<code>sweep_angle</code>, <code>dihedral_angle</code>, <code>twist_angle</code>, <code>tip_profile.thickness_ratio</code>),
+so its parameters stay when the wing gets more sections. Every other value&rsquo;s
+slot is <code>sections[p2].chord</code>, <code>sections[p2].profile.thickness_ratio</code>,
+<code>sections[p1].incidence_angle</code>, <code>sections[p2].chord_distribution.start_ratio</code>
+and so on.</p>
+<p>Along each panel the chord (unless its distribution is elliptical), the
+incidence and the twist axis change evenly and the shape goes from one section
+to the next, as the table of <a href="#the-wings-axes-and-signs">the axes and signs</a>
+
+says of a single panel.</p>
+<p><strong>Editing the sections.</strong> <code>edit_wing_sections</code> changes the list in one undo
+step and keeps the formulas, parameters and names of what it does not touch.
+Send a whole new list with <code>edit_feature</code> only to set values.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_wing_sections&#34;</span>, <span style="color:#f92672">&#34;uid&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;op&#34;</span>: <span style="color:#e6db74">&#34;split&#34;</span>, <span style="color:#f92672">&#34;section&#34;</span>: <span style="color:#e6db74">&#34;p2&#34;</span>, <span style="color:#f92672">&#34;at_ratio&#34;</span>: <span style="color:#e6db74">&#34;40 %&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_wing_sections&#34;</span>, <span style="color:#f92672">&#34;uid&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;op&#34;</span>: <span style="color:#e6db74">&#34;rename&#34;</span>, <span style="color:#f92672">&#34;section&#34;</span>: <span style="color:#e6db74">&#34;p2&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Aileron&#34;</span>, <span style="color:#f92672">&#34;station_name&#34;</span>: <span style="color:#e6db74">&#34;Aileron End&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_wing_sections&#34;</span>, <span style="color:#f92672">&#34;uid&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;op&#34;</span>: <span style="color:#e6db74">&#34;copy_profile&#34;</span>, <span style="color:#f92672">&#34;section&#34;</span>: <span style="color:#e6db74">&#34;p1&#34;</span>, <span style="color:#f92672">&#34;from&#34;</span>: <span style="color:#e6db74">&#34;root&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th><code>op</code></th>
+					<th>Other fields</th>
+					<th>What it does</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>add</code></td>
+					<td></td>
+					<td>a section outside the last one, with its span, chord and angles; its profile follows the last one&rsquo;s, its chord distribution is linear</td>
+			</tr>
+			<tr>
+					<td><code>insert</code></td>
+					<td><code>section</code></td>
+					<td>a section before it: its panel is parted in the middle, the shape stays</td>
+			</tr>
+			<tr>
+					<td><code>split</code></td>
+					<td><code>section</code>, <code>at_ratio</code> (left out: 50 %)</td>
+					<td>the panel in two at that share of its span from its inner end; the shape stays. <code>section</code> stays the outer part, the new section is the inner one</td>
+			</tr>
+			<tr>
+					<td><code>remove</code></td>
+					<td><code>section</code></td>
+					<td>takes it away; the sections outside it move in. The next one takes over the airfoil and the chord it followed</td>
+			</tr>
+			<tr>
+					<td><code>duplicate</code></td>
+					<td><code>section</code></td>
+					<td>a copy after it, with values of its own</td>
+			</tr>
+			<tr>
+					<td><code>rename</code></td>
+					<td><code>section</code> (also <code>root</code>), <code>name</code>, <code>station_name</code></td>
+					<td>the names; an empty one brings the automatic name back</td>
+			</tr>
+			<tr>
+					<td><code>move</code></td>
+					<td><code>section</code>, <code>to</code></td>
+					<td>its place in the order, 0 next to the root; every section keeps its airfoil and its chord</td>
+			</tr>
+			<tr>
+					<td><code>copy_profile</code></td>
+					<td><code>section</code>, <code>from</code> (a section or <code>root</code>)</td>
+					<td>an airfoil of its own with the values of that station&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>reset_profile</code></td>
+					<td><code>section</code>, <code>profile</code> (<code>previous</code> or <code>root</code>)</td>
+					<td>follows that station&rsquo;s airfoil again</td>
+			</tr>
+	</tbody>
+</table>
+<p>A new section has the number after the highest one in the wing. A split
+station between two different airfoils gets the section that is there as a
+stored airfoil, as no designation names it. A span that is a formula stays
+one: <code>HalfSpan * 0.6</code> split at 25 % is <code>(HalfSpan * 0.6) * 0.25</code> and
+<code>(HalfSpan * 0.6) * 0.75</code>. What else in the wing uses the divided span or
+twist by its parameter keeps its value and its link: <code>Span / 4</code> becomes
+<code>(Span / 0.75) / 4</code>. The parts of a panel with an elliptical chord distribution
+get the <code>start_ratio</code> and the <code>end_ratio</code> of their parts of it, formulas where
+the panel had formulas. A split is refused while something outside the wing uses
+that parameter. A wing with a single panel gets <code>sections</code> with its
+first edit, its panel being <code>p1</code>.</p>
+<p>The answer has <code>section</code>, the one to go on with (the new one of <code>add</code>,
+<code>insert</code>, <code>split</code> and <code>duplicate</code>, the neighbor of a removed one, else the one
+edited), and <code>parameters</code>, <code>user_parameters</code>, <code>notes</code> and <code>warnings</code> as
+<code>edit_feature</code> has them. An edit that the wing cannot have (the last section
+removed, a split at 0 %, a field the edit does not take) is refused in words,
+and the design stays as it was.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Answer</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>wing_sections</code></td>
+					<td><code>def</code> (a definition not made yet, with its expressions) or <code>uid</code>, and the fields of <code>edit_wing_sections</code></td>
+					<td><code>def</code>, the definition after the edit, and <code>section</code>. What did not change is as it was given. With both, <code>uid</code> is the wing that <code>def</code> edits. Nothing changes in the design</td>
+			</tr>
+			<tr>
+					<td><code>wing_info</code></td>
+					<td><code>uid</code> or <code>def</code>, or both as above</td>
+					<td>the numbers and lines below; for values that make no wing only <code>error</code>, a sentence, with <code>error_detail</code> and <code>places</code> where there are some</td>
+			</tr>
+	</tbody>
+</table>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;wing_sections&#34;</span>, <span style="color:#f92672">&#34;op&#34;</span>: <span style="color:#e6db74">&#34;split&#34;</span>, <span style="color:#f92672">&#34;section&#34;</span>: <span style="color:#e6db74">&#34;p1&#34;</span>, <span style="color:#f92672">&#34;at_ratio&#34;</span>: <span style="color:#e6db74">&#34;50 %&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;def&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;wing&#34;</span>, <span style="color:#f92672">&#34;plane&#34;</span>: <span style="color:#e6db74">&#34;xy&#34;</span>, <span style="color:#f92672">&#34;span&#34;</span>: <span style="color:#e6db74">&#34;Span = 800 mm&#34;</span>, <span style="color:#f92672">&#34;root_chord&#34;</span>: <span style="color:#e6db74">&#34;300 mm&#34;</span>,
+</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;root_profile&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;naca_four_digit&#34;</span>, <span style="color:#f92672">&#34;camber_ratio&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                          <span style="color:#f92672">&#34;camber_position_ratio&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;thickness_ratio&#34;</span>: <span style="color:#e6db74">&#34;12 %&#34;</span>},
+</span></span><span style="display:flex;"><span>         <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>}}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;wing_info&#34;</span>, <span style="color:#f92672">&#34;uid&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>wing_info</code> answers in mm, mm² and radians:</p>
+<ul>
+<li><code>half_span</code> (the panels&rsquo; spans together), <code>half_span_with_tip</code>,
+<code>wingspan</code> (from one end to the other with the wingtips; of a single half
+the same as <code>half_span_with_tip</code>) and <code>planform_area</code> (each panel&rsquo;s mean
+chord, along its chord distribution, times its span, of every half there is,
+without the wingtips);</li>
+<li><code>stations</code>, the root&rsquo;s first: <code>id</code> (<code>root</code> or the section&rsquo;s), <code>name</code>, <code>at</code>
+(its distance from the root&rsquo;s plane), <code>point</code> (its quarter chord before
+the incidence), <code>chord</code>, <code>incidence_angle</code>, <code>twist_angle</code> (against the
+station before; null at the root), <code>profile</code> (the airfoil&rsquo;s designation or
+its file&rsquo;s name; null when it has none) and <code>outline</code>;</li>
+<li><code>panels</code>: <code>id</code>, <code>name</code>, <code>start</code> and <code>end</code> (distances from the root&rsquo;s plane),
+<code>chord_distribution</code> (<code>linear</code> or <code>elliptical</code>), <code>outline</code> (a closed line
+round the panel: its inner section, trailing edge, outer section and leading
+edge) and <code>station</code> (the closed outline of its outer section);</li>
+<li><code>mirrored_panels</code> with both halves: the same of the mirrored one;</li>
+<li><code>tip_alignment</code> with an aligned wingtip: <code>chord_ratio</code> (the point of the
+chord), <code>line</code> (that point&rsquo;s line through the last panel and on to the tip&rsquo;s
+end, without the tip&rsquo;s own <code>offset</code>, <code>height</code> and <code>sweep_angle</code>) and
+<code>end_point</code> (where the tip has that point with them); of a wing with both
+halves the first one&rsquo;s.</li>
+</ul>
+<p>The points are in the component&rsquo;s coordinates, the wing&rsquo;s plane taken at the
+timeline&rsquo;s marker. When the plane cannot be found, <code>error</code> says so beside the
+numbers and the points are null.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Convert to Curve: one path of two or more joined pieces (lines, arcs, elliptical arcs, open splines and conics in any mix, in any pick order; an open path or a simple closed loop) replaced by one smooth cubic spline that stays within the tolerance of every piece and joint. An open path keeps its two end points (what attaches to them keeps holding the spline); a closed loop becomes a closed spline, smooth at its join, that still bounds the profile. Constraints and driven dimensions among the pieces go with them. keep_originals keeps the pieces as construction geometry with their constraints and dimensions (a one-time fit). max_control_points (4 to 60) replaces the automatic budget. keep_corners (open paths) splits the path where it turns by more than corner_angle (degrees, default 30): each stretch of two or more pieces becomes its own spline, a single piece stays. endpoint_conditions sets position or tangent at the path's end points; tangent is the default where the end piece is Tangent or Smooth to an outside curve, and such a Tangent moves to the spline. Refused in words, the sketch unchanged, for a fork, pieces that do not join, a circle or closed spline, a fit that misses the tolerance, a projected, fixed, offset, patterned or block piece, and a later feature that uses its curves, points or a profile it bounds; without keep_originals also another curve on a joint, a constraint tying the path to other geometry and a driving dimension on it. One undo step. Result: made (the splines), replaced (the pieces converted, in path order), removed_points, dropped (constraint and dimension ids), moved (Tangent relations now on a spline), closed, kept_originals, tolerance, deviation (mm, both ways, the largest), control_points (the most), end_conditions, stretches (per stretch: pieces, spline, deviation, control_points, or unchanged). Its reference: model_reference {\"command\": \"sketch.convert_to_curve\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.convert_to_curve",
+      "curves": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "sketch": "F1"
+    },
+    {
+      "cmd": "sketch.convert_to_curve",
+      "curves": [
+        "c1",
+        "c2"
+      ],
+      "keep_originals": true,
+      "max_control_points": 12,
+      "sketch": "F1"
+    },
+    {
+      "cmd": "sketch.convert_to_curve",
+      "curves": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "keep_originals": true,
+      "linked": true,
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch.convert_to_curve"
+    },
+    "corner_angle": {
+      "description": "Keep Sharp Corners' angle in degrees, 0 to 180; default 30",
+      "type": "number"
+    },
+    "curves": {
+      "description": "The pieces (c<n>), in any order",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "endpoint_conditions": {
+      "description": "End conditions at the path's end points",
+      "items": {
+        "properties": {
+          "condition": {
+            "enum": [
+              "position",
+              "tangent"
+            ],
+            "type": "string"
+          },
+          "point": {
+            "description": "An end point of the path (p<n>)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "point",
+          "condition"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "keep_corners": {
+      "default": false,
+      "description": "Keep joins that turn by more than corner_angle sharp (open paths)",
+      "type": "boolean"
+    },
+    "keep_originals": {
+      "default": false,
+      "description": "Keep the pieces as construction geometry",
+      "type": "boolean"
+    },
+    "linked": {
+      "default": false,
+      "description": "With keep_originals: the splines follow the kept pieces, fitted again after each change of them, as a record (k<n>, the result's fit) that sketch.edit_convert_to_curve changes (mitcad#4153)",
+      "type": "boolean"
+    },
+    "max_control_points": {
+      "description": "The most control points a spline may have, a whole number from 4 to 60; default the pieces' need plus three",
+      "type": "number"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "tolerance": {
+      "description": "How far the spline may be from the path, mm; default 5 % of the median piece length",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "curves"
+  ],
+  "title": "sketch.convert_to_curve",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

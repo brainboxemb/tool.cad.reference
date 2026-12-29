@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Solves a flow study over a range of one or two of the parameters it lists, on a copy of the design: the design, its undo history and the study's present result stay as they are. The steps are solved one at a time, the first parameter the slower one; ask simulation_range_estimate first for how many and how long. A step that cannot be made or solved is a row with its failure in words. Result: study, ended (\"done\" or \"cancelled\"), steps, and per finished step the numbers and curves in the shape of simulation_comparison; simulation_range gives them again with the best step. Its reference: model_reference {\"command\": \"solve_simulation_range\"}.",
+  "examples": [
+    {
+      "cmd": "solve_simulation_range",
+      "name": "Propeller1",
+      "parameters": [
+        {
+          "first": "120 mm",
+          "last": "180 mm",
+          "parameter": "Pitch",
+          "steps": 5
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "cache": {
+      "description": "A results folder: each step's results are taken from it when it has them and written to it (writes files)",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "solve_simulation_range"
+    },
+    "gpu": {
+      "default": true,
+      "description": "Whether an external flow may be solved on the GPU; false: the CPU only",
+      "type": "boolean"
+    },
+    "name": {
+      "description": "The propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study",
+      "type": "string"
+    },
+    "parameters": {
+      "description": "The range of one or two of the study's parameters, at most 200 steps in all",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "first": {
+            "description": "Its first value: a number in mm, radians or without a unit, or a text with units",
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "last": {
+            "description": "Its last value",
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "parameter": {
+            "description": "The parameter's name",
+            "type": "string"
+          },
+          "steps": {
+            "description": "How many values, the first and the last among them",
+            "maximum": 50,
+            "minimum": 2,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "parameter",
+          "first",
+          "last",
+          "steps"
+        ],
+        "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "name",
+    "parameters"
+  ],
+  "title": "solve_simulation_range",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
