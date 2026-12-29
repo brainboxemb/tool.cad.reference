@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Point clouds > Survey point clouds",
+    "permitted": true,
+    "purpose": "Measures the volumes of a point cloud's ground above and below a datum elevation inside a boundary, from every point the cloud keeps collected into a height grid of the given cell, with the area measured. Nothing changes.",
+    "query": "terrain_volume",
+    "section": "Survey point clouds",
+    "sections": [],
+    "text": "Point clouds > Survey point clouds\n\n| Query | Fields | Result |\n|---|---|---|\n| `terrain_volume` | `name` (the cloud), `cell` (mm), `datum` (mm, 0), `boundary` or `profiles` (as `extract_contours`'s) | `above_mm3` (cut: heights above the datum times the cell's area), `below_mm3` (fill), `net_mm3`, `area_mm2`, `cells`, `empty_cells` (inside the boundary without a height, left out), `filled_cells`, `low_mm`, `high_mm`, `points`, `name` |\n\n#### Point clouds > Survey point clouds > Boundaries of sketch profiles\n\n`extract_contours` and `terrain_volume` take `\"profiles\": [{\"sketch\",\n\"region\"}]` (as Extrude's) instead of a `boundary` polygon (\"give the\nboundary as points or as sketch profiles, not both\"):\n\n```json\n{\"query\":\"terrain_volume\",\"name\":\"Survey\",\"cell\":500,\n \"profiles\":[{\"sketch\":\"F4\",\"region\":\"r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}\"}]}\n```\n\nEach profile's loops go through its sketch's frame and its component's\nfirst placement into the design and are seen from above (Z left out),\ncurves followed within a twentieth of the cell. A cell is inside when its\nmiddle lies in a profile, inside its outer loop and outside its holes;\nseveral profiles add up. A reference takes every region it means now: a\nwhole sketch text (`r{t<n>}`) each of its letters, the openings in them\nleft out. Refused in words: a sketch that is not in the\ndesign or no sketch, a profile its sketch does not have (or a sketch\nsuppressed or after the marker: \"the boundary's sketch profile is not\nfound: …\"), a profile that \"encloses no area seen from above\" (on an\nupright plane), one with a periodic spline (\"the boundary's profile has\na closed spline, which a boundary does not take: …\"). The other refusals\nare the polygon's.\n",
+    "truncated": false
+  }
+]

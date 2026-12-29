@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "rename_simulation_result",
+    "path": "Simulation studies: parameters, kept results and ranges",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Gives a kept result of a flow study another name. One undo step. Result: result (the name). Its reference: model_reference {\"command\": \"rename_simulation_result\"}.",
+      "examples": [
+        {
+          "cmd": "rename_simulation_result",
+          "name": "Propeller1",
+          "new_name": "Pitch 150",
+          "result": "Result 1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "rename_simulation_result"
+        },
+        "name": {
+          "description": "The propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study",
+          "type": "string"
+        },
+        "new_name": {
+          "description": "Its new name, free in the study",
+          "type": "string"
+        },
+        "result": {
+          "description": "The kept result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "name",
+        "result",
+        "new_name"
+      ],
+      "title": "rename_simulation_result",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Simulation studies: parameters, kept results and ranges",
+    "sections": [],
+    "text": "Simulation studies: parameters, kept results and ranges\n\n| Command | Fields | Result |\n|---|---|---|\n| `rename_simulation_result` | `name`, `result`, `new_name` | `result` |",
+    "truncated": false
+  }
+]

@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets a sheet's title block as the title block editor leaves it: its size, lines, fields and images, kept in the sheet's copy of its template, whether the template draws its frame and its title block, and its revision table. Its reference: model_reference {\"command\": \"edit_drawing_title_block\"}.",
+  "examples": [
+    {
+      "cmd": "edit_drawing_title_block",
+      "drawing": "D1",
+      "title_block": {
+        "height": 40,
+        "lines": [
+          [
+            0,
+            20,
+            180,
+            20
+          ],
+          [
+            90,
+            0,
+            90,
+            20
+          ]
+        ],
+        "width": 180
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "edit_drawing_title_block"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "properties": {
+      "description": "The template's own properties (mitcad#4505), replacing its list; as they are when left out. Each is filled in per sheet (title_block.properties of add_drawing_sheet and edit_drawing_sheet) and shown by a field's {Name}; a name is not one a field fills in by itself (title, author, …), has no brace and is not taken twice",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "default": {
+            "description": "Shown while a sheet has no value of its own",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "revision_table": {
+      "additionalProperties": false,
+      "description": "The template's revision table (mitcad#5159), drawn once the drawing has a revision; null removes it, as it is when left out. Its rows and its header (5 mm each) must fit in the frame above the block, or in the frame's upper right corner without overlapping what the block draws",
+      "properties": {
+        "columns": {
+          "description": "The columns of the revision's letter, description, date and author, in that order; left out: REV 12 mm, DESCRIPTION the rest, DATE 24 mm, BY 28 mm",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "heading": {
+                "description": "Written in the header row",
+                "type": "string"
+              },
+              "width": {
+                "description": "mm; left out, the default (the description's then takes the rest of the block's width; given, the table is as wide as its columns, its right edge on the block's)",
+                "exclusiveMinimum": 0,
+                "maximum": 2000,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "place": {
+          "description": "Above the title block, the latest revision on top (default), or in the frame's upper right corner, its header on top and the latest revision at the bottom (mitcad#6259)",
+          "enum": [
+            "above_block",
+            "frame_top_right"
+          ],
+          "type": "string"
+        },
+        "rows": {
+          "description": "How many of the latest revisions it shows (default 4)",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "sheet": {
+      "description": "The sheet, from 0 (default 0)",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "show_frame": {
+      "description": "Whether the sheet's template draws its frame (mitcad#2325); as it is when left out",
+      "type": "boolean"
+    },
+    "show_title_block": {
+      "description": "Whether the sheet's template draws its title block, its fields and the revision table (mitcad#2325); as it is when left out. A sheet without a title block is refused unless this is true",
+      "type": "boolean"
+    },
+    "table_formats": {
+      "additionalProperties": false,
+      "description": "The template's tables' formats by kind (mitcad#5676), replacing them ({} for none); as they are when left out. Each is a table's settings as the drawing query lists them, without place, with height (its letters', mm). A new table of that kind on the sheet starts with it",
+      "properties": {
+        "bend_table": {
+          "type": "object"
+        },
+        "hole_table": {
+          "type": "object"
+        },
+        "parts_list": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "title_block": {
+      "additionalProperties": false,
+      "description": "The title block in the frame's lower right corner, mm from its lower left corner (model_reference {\"section\": \"The title block edited on the sheet\"})",
+      "properties": {
+        "fields": {
+          "description": "Its fields: a label and the value shown, each with its own style and label_style (bold, italic, underline; Normal when left out)",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "height": {
+          "type": "number"
+        },
+        "images": {
+          "description": "Images such as a logo",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "lines": {
+          "description": "Thin lines [x0, y0, x1, y1]",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "projection_symbol": {
+          "description": "Where the projection symbol starts",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "width": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "type": "object"
+    },
+    "zones": {
+      "description": "Whether the sheet's template marks its frame with zones, letters and numbers along the edges that name the fields of the sheet (ISO 5457 on A sizes and custom sizes, ASME Y14.1 on ANSI sizes); none without the frame; as it is when left out",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "title_block"
+  ],
+  "title": "edit_drawing_title_block",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

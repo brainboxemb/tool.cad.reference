@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Dissolves a mount: the mounted component's Build record is dropped and everything the mount made is kept as it is (the component's joint, the linked points, the holes, the screws, washers and nuts as fasteners of their own), so that each can be edited on its own; Mount Component no longer edits them and build_mount_edit refuses the component. With set false it alone, the others of its set staying joined; with set true every mount of its operation; left out: it and the mounts of its repeated or patterned set. One undo step. Result: component, dissolved (the components), features (those kept), hardware. Refused in words for a component that is not mounted. model_reference {\"section\": \"Mount Component\"}. Its reference: model_reference {\"command\": \"build_mount_dissolve\"}.",
+  "examples": [
+    {
+      "cmd": "build_mount_dissolve",
+      "component": "Bracket"
+    },
+    {
+      "cmd": "build_mount_dissolve",
+      "component": "Bracket",
+      "set": false
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "build_mount_dissolve"
+    },
+    "component": {
+      "description": "The mounted component (uid or name)",
+      "type": "string"
+    },
+    "set": {
+      "description": "true: every mount of its operation (build_mounts' operation); false: this mount alone; left out: this mount with those of its repeated or patterned set, one of a series alone",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "component"
+  ],
+  "title": "build_mount_dissolve",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

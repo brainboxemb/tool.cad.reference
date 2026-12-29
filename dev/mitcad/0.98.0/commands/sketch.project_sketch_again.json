@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.project_sketch_again",
+    "path": "Projections > Project Sketch Again",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Project Sketch Again: the linked projection of a whole earlier sketch (one projection per curve, also of another component's sketch through its occurrence) brought up to date with it: curves added to it are projected, curves whose projection stopped following are projected anew (ids, constraints and dimensions kept where they map), projections of curves it no longer has are taken out (entities something still uses stay as construction references). With replacement, another earlier sketch of the same component takes its place: its curves are mapped onto the projections by geometry; a projection that does not map for sure is taken out (unsure) and the curves nothing maps to are added. The occurrence link is kept; a sketch that projects the source through several occurrences needs occurrence. A later sketch, the sketch itself and a sketch that uses it are refused in words. One undo step. Result: sketch_again {source, added, updated, unchanged, missing, unsure}, notes (counts) and warnings (constraints left on old geometry, curves kept as references, unsure curves, renamed regions later features use). Its reference: model_reference {\"command\": \"sketch.project_sketch_again\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.project_sketch_again",
+          "sketch": "F4",
+          "source": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.project_sketch_again"
+        },
+        "occurrence": {
+          "description": "The occurrence path the source is projected through, when the sketch projects it through several",
+          "type": "string"
+        },
+        "replacement": {
+          "description": "Another earlier sketch of the same component to follow in its place (F<n>)",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "source": {
+          "description": "The projected sketch (F<n>)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "source"
+      ],
+      "title": "sketch.project_sketch_again",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Project Sketch Again",
+    "sections": [],
+    "text": "Projections > Project Sketch Again\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch.project_sketch_again` | `sketch` (the sketch with the projection); `source` (the projected sketch); `replacement` (optional: another earlier sketch of the same component as `source`, followed in its place); `occurrence` (optional: the occurrence path the source is projected through, `\"\"` for the sketch's own component) | the editing commands' fields and `sketch_again`: `source` (the sketch followed now), `added` (`{source, entities}` by the source's curve), `updated` and `missing` (`{source, carried, kept, left}` as `sketch.project_again` lists them), `unchanged` and `unsure` (curve ids); `notes` and `warnings` (below); one undo step (`Project Sketch Again in Sketch3`) |\n\n### Projections > Project Sketch Again\n\n```json\n{\"cmd\": \"sketch.project_sketch_again\", \"sketch\": \"F4\", \"source\": \"F1\",\n \"replacement\": \"F2\", \"occurrence\": \"O1\"}\n```\n",
+    "truncated": false
+  }
+]

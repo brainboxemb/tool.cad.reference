@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "Queries > flat_point",
+    "permitted": true,
+    "purpose": "Maps a position on a sheet-metal body's flat pattern to the body, or a point of the body to the flat pattern, with the material depth from the front surface.",
+    "query": "flat_point",
+    "section": "flat_point",
+    "sections": [
+      "flat_point"
+    ],
+    "text": "### flat_point\n\nMaps between a Flat Pattern's drawing and its body. An MCP read-only query.\n\n```json\n{\"query\": \"flat_point\",\"body\":\"F3.b0\",\"flat\":[2.8,10]}\n{\"query\": \"flat_point\",\"body\":\"F3.b0\",\"model\":[3.5,10,-0.5]}\n```\n\nWith `flat`, a drawing position, it answers the point of the body (`model`, on\nthe front surface); with `model`, a point of the body inside its material, the\ndrawing position (`flat`). Both answers have the `domain`, its `chart`\ncoordinates and the material `depth` from the front surface. A point outside\nthe material fails. On a sheet laid flat by triangulation\n([sheet_convert](#sheet_convert) with `development` `triangulated`) a pattern\npoint has no place on the body: `flat` is refused (`the pattern is laid flat\napproximately, by triangulation: its points have no exact place on the body`,\n`core/model/src/sheet/flat.rs`). The DXF export and what the command UI asks follow the\nsame mapping.\n\n\n#### Feature definitions > sheet_convert > Convert to Sheet Metal: approximate development by triangulation\n\nThe feature informs how approximate the pattern is, for example `laid flat\napproximately by 96 triangles: lengths along its edges differ from the\nfaces' by up to 0.012 mm, across it by up to 0.087 mm`. The Flat Pattern\ngives the same as its `approximation` (`method` `triangulation`,\n`triangles`, `edges`, `across`, `seam`, `holes`, `folds`;\n[flat_pattern](#flat_pattern)), and `export_flat_pattern_dxf` with\n`\"folds\": true` writes the fold lines. The folded body stays as it was;\nsheet features refuse the sheet (`the sheet is laid flat approximately, by\ntriangulation: …`), `flat_point` has no place on the body for it\n([flat_point](#flat_point)), and ordinary features take its sheet meaning\naway. The kernel samples each face over its parameters\n(`Kernel::sheet_face_grid`, with `edge_steps` for the boundary).\n",
+    "truncated": false
+  }
+]

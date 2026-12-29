@@ -1,0 +1,257 @@
+[
+  {
+    "id": "timeline.reorder_many",
+    "input": {
+      "$defs": {
+        "FeatureListNonEmpty": {
+          "description": "Features, each by id or name.",
+          "items": {
+            "$ref": "#/$defs/FeatureRef"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        "FeatureRef": {
+          "description": "A feature by id (a whole number) or by name.",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "SlotNumber": {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "after"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "before"
+                    ]
+                  }
+                ]
+              },
+              "required": [
+                "position"
+              ]
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "position"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "before"
+                    ]
+                  }
+                ]
+              },
+              "required": [
+                "after"
+              ]
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "position"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "after"
+                    ]
+                  }
+                ]
+              },
+              "required": [
+                "before"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "Move several features together to one place in the timeline, as one block that keeps the\norder the features have there. Refused when a feature that worked would fail, unless\n`allow_errors` is true.",
+      "properties": {
+        "active": {
+          "description": "True: the moved features end up before the history marker. False: behind it. Other\nfeatures keep their state. Default: the marker stays where it is. `null` is read as\nabsent.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "after": {
+          "$ref": "#/$defs/FeatureRef",
+          "description": "The block goes right after this feature, by id or name, found in the timeline as it is\nwhen the command runs. It can't be one of `features`."
+        },
+        "allow_errors": {
+          "description": "True: make the move even when it breaks features that worked; they are listed in `broken`.\nDefault: false, the move is refused. `null` is read as absent.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "before": {
+          "$ref": "#/$defs/FeatureRef",
+          "description": "The block goes right before this feature, as `after` reads it."
+        },
+        "features": {
+          "$ref": "#/$defs/FeatureListNonEmpty",
+          "description": "The features to move, by id or name: at least one."
+        },
+        "position": {
+          "$ref": "#/$defs/SlotNumber",
+          "description": "Where the block goes: the insertion slot among the timeline's features, counted before the\nblock is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a\nnumber past the end is the end. Give exactly one of `position`, `after` and `before`."
+        }
+      },
+      "required": [
+        "features"
+      ],
+      "title": "TimelineReorderManyParams",
+      "type": "object"
+    },
+    "label": "Reorder Features",
+    "output": {
+      "$defs": {
+        "BrokenFeature": {
+          "description": "A feature a move broke, which worked before.",
+          "properties": {
+            "error": {
+              "description": "Why it fails now.",
+              "type": "string"
+            },
+            "feature": {
+              "description": "The feature's name.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "feature",
+            "error"
+          ],
+          "type": "object"
+        },
+        "ReplyWarning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WarnedFeature",
+              "description": "A feature whose warning is another one now, or ended. One that is not built now\n(suppressed, or after the history marker) is not listed."
+            },
+            {
+              "description": "A text about the design.",
+              "type": "string"
+            }
+          ],
+          "description": "An entry of a reply's `warnings`."
+        },
+        "WarnedFeature": {
+          "description": "A feature whose warning a change changed: its name and its warning now.",
+          "properties": {
+            "feature": {
+              "description": "The feature's name.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "warning": {
+              "description": "Its warning after the change; `null` when the change ended the warning it had.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "feature",
+            "warning"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `timeline.reorder_many` returns.",
+      "properties": {
+        "broken": {
+          "description": "With `allow_errors`: the features the move broke; empty when it broke none. Absent\notherwise.",
+          "items": {
+            "$ref": "#/$defs/BrokenFeature"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "features": {
+          "description": "The features moved, by id, in the order they now have.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "position": {
+          "description": "The slot asked for, or the one `after` or `before` named, at most the number of features\nthe timeline holds.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "warnings": {
+          "description": "The features whose warning the move gave, changed or ended, such as a joined wall left\nfloating. The entries that are a text are about the design: a body kept as it was saved, or the\npieces of a body to check. Absent when there is nothing to say.",
+          "items": {
+            "$ref": "#/$defs/ReplyWarning"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "features",
+        "position"
+      ],
+      "title": "TimelineReorderedMany",
+      "type": "object"
+    },
+    "params": "features: [id|name], position: insertion slot in the current history | after: id|name | before: id|name (exactly one; a feature not in `features`, found in the timeline as it is when the command runs); selected features keep their relative order; active?: bool (as timeline.reorder's); refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke \u2192 warnings?: [{feature, warning}] (the features whose warning the move gave, changed or ended: the warning now, null when it ended)",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

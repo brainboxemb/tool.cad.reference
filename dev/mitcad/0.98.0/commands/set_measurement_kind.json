@@ -1,0 +1,65 @@
+[
+  {
+    "brief": false,
+    "command": "set_measurement_kind",
+    "path": "Measurement objects",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes what a measurement shows of its picks. Its reference: model_reference {\"command\": \"set_measurement_kind\"}.",
+      "examples": [
+        {
+          "cmd": "set_measurement_kind",
+          "kind": "offset",
+          "name": "Distance1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_measurement_kind"
+        },
+        "kind": {
+          "description": "What it shows; a dimension stays a dimension, a note a note",
+          "enum": [
+            "distance",
+            "angle",
+            "offset",
+            "axis_distance",
+            "center_distance",
+            "radius",
+            "diameter",
+            "note",
+            "datum",
+            "frame",
+            "hole_callout",
+            "material",
+            "process_note"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The annotation (measurement) by its name (Distance1)",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "name",
+        "kind"
+      ],
+      "title": "set_measurement_kind",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Measurement objects",
+    "sections": [],
+    "text": "Measurement objects\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_measurement_kind` | `name`, `kind` | undo step `Kind of Distance1` unless nothing changes |\n\n## Measurement objects\n\nThe kinds (`kind`) and the picks they take:\n\n- **Kept.** `add_measurement` measures the picks first and refuses those\n  that are not there (`the measurement's picks: …`) and a kind they do not\n  have (`the picks have no offset; they have distance, angle`). Without a\n  `kind` it takes the first the picks have of: a circle's `diameter` (an\n  arc's `radius`); of two picks `offset`, then `axis_distance`, then\n  `center_distance`, then `distance` (each when longer than 1e-6 mm), then\n  `angle` (two picks that touch), else `distance`. One pick without a\n  circle has nothing to keep. Names are the measurements' own (an\n  analysis or a body may have the same). `set_measurement_kind` refuses a\n  kind the picks do not have now. The picks are placed and refused as the\n  `measure` query's ([Selections by names and as\n  entities](#selections-by-names-and-as-entities)).\n\n## Annotations\n\n**Checked.** A note points at one pick, which gives it a point (a body\npicked without `at` gives none), and needs a text; it has no format or\ntolerance, a dimension no `text`; a note stays a note and a dimension a\ndimension (a datum, a frame and a note keep their kind: `a frame stays a\nframe, a dimension a dimension`). A fit code is a length's (`a fit code\nis a length's tolerance`); codes not covered are refused with the\nreason. Other picks or another kind draw the dimension afresh (its places\nback to the defaults; between an angle and a length its tolerance\ndropped too, here and in `set_measurement_kind`); picks whose kind is gone\ntake their first (as `add_measurement`'s default). Another first pick\ndrops a `plane` direction and a note's `at` (kept in the old pick's\ncoordinates) unless given anew; a note edited so must still give a point,\nas when added. Errors besides the measurement's: `the plane: its pick is\nnot there: …`, `the plane: its pick is not a planar face or a datum\nplane`, `the note's pick has no point to point at: …` (a body picked\nwithout a point).\n",
+    "truncated": false
+  }
+]

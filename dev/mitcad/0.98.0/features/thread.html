@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>thread – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; thread
+Native reference text thread {&#34;type&#34;: &#34;thread&#34;, &#34;faces&#34;: [{&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}], &#34;thread&#34;: {&#34;designation&#34;: &#34;M10x1.5&#34;, &#34;class&#34;: &#34;6g&#34;}, &#34;modeled&#34;: false, &#34;length&#34;: 12, &#34;offset&#34;: 2, &#34;location&#34;: &#34;high_end&#34;} faces: cylindrical faces, all internal (hole walls) or all external. thread: standard (iso_metric default, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel, custom: a size of one’s own, see Custom and multi-start threads ), designation (M10x1.5, M10 for the coarse pitch, 1/4-20 UNC; Whitworth 1/4-20 BSW, 1/4-26 BSF, the parallel pipe threads G 1/4; NPT 1/4-18 NPT (also 1/2 - 14 NPT); the taper pipe threads of ISO 7-1 R 1/2 on a shaft and Rc 1/2 in a hole (the other side’s fails: “Rc 1/2 is an internal thread; use R 1/2 for a shaft”); ISO 7-1’s parallel internal pipe threads (iso_parallel) Rp 1/2, in a hole only (Parallel internal pipe threads Rp ); the tyre valve threads of ISO 4570 5V1, 8V1, … on the 60-degree profile; the forming screw threads of ISO 1478 ST3.5x1.3, the ST may be left out; the trapezoidal threads of ISO 2904 Tr8x1.5, a multi-start one by its lead and pitch Tr10x4(P2)), class (6g external, 6H internal; trapezoidal 7e, 8e, 8c, 9c external, 7H, 8H, 9H internal; Whitworth Close, Medium, Free, A, B external, Medium, Normal, A internal (a pipe thread’s A is on the internal threads of the stored designs); NPT, ISO 7-1 and tyre valve Standard; checked against the face: a class of the other side fails with the class to use, “class 6g is for external threads; use 6H for a hole”), right_handed. Sizes: core/model-leaves/data/threads.json (the thread_sizes query), and sizes of one’s own in thread libraries (Thread libraries of one’s own ). An ISO metric size lists ISO 261’s pitches, the coarse (or first) one first, and after them the fine pitches of lens mounts and filter threads on ISO 261’s own diameters: M42x1, M42x0.75, M48x0.75, M50x0.75, M52x0.75, M55x0.75 and M36x1, on the same basic profile (DIN 13-4 and DIN 13-5 list these pitches over those diameters), and the finer pitches of ISO 261’s clause 5.4 (M10x0.5, M50x1, M160x2: Finer ISO metric pitches ), a size’s pitches from the coarsest to the finest; a pitch the table does not list is a custom thread. An NPT size is listed at its pipe’s outside diameter (1/16-27 NPT to 12-8 NPT, then ASME B1.20.1’s sizes 14 OD to 24 OD: 14-8 NPT, 16-8 NPT, 18-8 NPT, 20-8 NPT and 24-8 NPT), an ISO 7-1 size at its gauge diameter. A thread without a standard is ISO metric. The G sizes are ISO 228-1’s, with G 1 3/8, G 3 1/4 and G 3 3/4 of the older British Standard Pipe series and G 2 3/8, which no standard defines: its values come from a pipe fitting supplier’s chart beside ISO 228-1 (11 threads per inch, the internal thread’s largest minor diameter 67.080 mm), derived by the standard’s profile and its 0.640 mm minor tolerance: minor diameter 66.440 mm, major 69.397 mm, pitch diameter 67.918 mm. modeled: build the 60° profile on the faces (ISO metric, Unified, tyre valve, forming screw, custom, and NPT with taper), the trapezoidal 30° one (trapezoidal), or the 55° one of the Whitworth threads (BSW, BSF, G) and of ISO 7-1 (Rp; R and Rc with taper): flanks at 27.5° to the radius, half a pitch wide at the pitch diameter, flat crests and roots P/6 wide on the size’s major and minor diameters (the standard’s truncation), so that the thread fits standard mating parts; with rounded (below) the standard’s rounded crests and roots instead. A taper pipe thread (NPT, ISO 7-1’s R and Rc) is modelled only with taper: a straight one fails (“an ISO 7-1 thread cannot be modeled straight: …”). Otherwise cosmetic: no geometry, listed by the threads query (a cosmetic thread’s end chamfers, below, its undercut and a tapering taper pipe thread’s cone are cut into the geometry). The 60° profile is ISO 68-1’s: flanks at 30° to the radius, half a pitch wide at the pitch diameter, flat crests and roots on the major and minor diameters. Along the threaded part the material becomes the thread: removed beyond the profile, and added up to the crest where the face lies inside it (a shaft thinner than the major diameter, a bore wider than the minor one; a face within micrometres of the crest is taken as the crest: A face at its crest ). The part ends in planes across the axis, and runs out through ends of the face with no material beyond them (a shaft’s free end, a hole’s mouth). A straight one’s grooves also run out by a pitch through an end of the face beyond which material lies only on the material’s side of the crest: a cone or a countersink that opens away from a hole’s thread, a shaft’s end chamfer or a neck narrowing away from its thread. They cut into that face as far as they reach it and fade out of it, with no flat, unthreaded lip at the face’s end. Material past the end on the crest’s other side (a hole’s floor, a hole or shaft going on, a shoulder) stops them flat at the end, as does ends flat. A run-out through a free end or into such a cone ends short of material it would meet within that pitch past a clear stretch, such as a blind hole’s floor or a shaft’s shoulder behind a relief groove narrower than a pitch, with either ends (Run-outs short of the material past an end ). A partial thread’s ends inside the face run out along a chamfer’s cone where chamfer asks for them (below). diameters (modelled, or a tapering taper pipe thread): {&#34;major&#34;: D, &#34;minor&#34;: D1, &#34;pitch&#34;: D2}, the profile’s diameters, e.g. a tolerance class’s (the middles of its tolerances, as .f3d designs store them: M10x1.5 6g is 9.85, 8.141, 8.928); the size’s basic diameters (D, D1 = D − 5H/4, D2 = D − 3H/4) when left out, a trapezoidal thread’s with its crest clearance (below). A taper pipe thread’s are those where it starts (below). A custom thread’s need no core of the calculated profile (its own profile diameters ). rounded (true; a modelled straight Whitworth thread, BSW, BSF or G, or a custom thread on the Whitworth basis, of one start without extra clearance): its crests and roots rounded as the standard’s profile has them, r = 0.137329 P. Each crest is one arc tangent to both flanks whose top touches the crest diameter (an external thread’s major one, an internal thread’s minor one); each root is two arcs tangent to the flanks that touch the root diameter, with a flat between them where the diameters leave room (a class’s diameters shallower than the basic profile; the basic profile’s arcs meet). The flanks, at 27.5° to the radius, follow from the arcs: the pitch diameter is not used. Without it the crests and roots are flat (above). Refused on a cosmetic thread (“only a modeled thread has rounded crests and roots”), another standard, extra clearance and several starts; a shell’s wall does not follow it. The .f3d import sets it on the modelled Whitworth threads of a design, whose bodies keep them so. The Thread panel’s Rounded Crests and Roots check sets it and keeps it on edit (app/COMMANDS.md). whole_faces (true; modelled only): each flank, root and crest one face over all the turns instead of a face a turn (A modelled thread’s faces whole ). taper (true; taper pipe threads npt and iso_taper only): the thread is tapered 1:16 on the diameter. Without it a taper pipe thread is straight: cosmetic only, its size’s diameters, no cone, its end chamfers cut. The Thread panel sets it for new NPT and ISO 7-1 threads (Tapered). A tapering thread’s diameters shrink by 1/16 of the length into an internal thread from where it starts and grow along an external one. It starts at the face’s free end (nothing of the body beyond it: a hole’s mouth, a shaft’s end) where only one end is free, else at the end location names (high_end by default; a part measured from it starts there). Its diameters there are the size’s unless given: NPT (ASME B1.20.1) the pitch diameter E1 = E0 &#43; L1/16 at an internal thread’s opening (the hand-tight plane) and E0 = D − (0.05 D &#43; 1.1) P at an external thread’s end, the major and minor diameters h = 0.8 P above and below it; ISO 7-1 the gauge diameter (the major diameter) at an Rc thread’s opening and the gauge length before it at an R thread’s end, h = 0.640327 P. Even cosmetic it changes the geometry: it cuts the cone of its minor diameter out of a bore (the tapered bore of a tapped pipe hole) or what lies outside the cone of its major diameter off a shaft, over its part, where the cone lies off the face; the cone’s faces are named &lt;feature&gt;:thread_taper(&lt;face&gt;). A modelled NPT thread sweeps its profile, flanks square to the axis, along the tapered helix (no teeth are added where the face lies inside the crest: they stay short, as a tap leaves them). It has no end chamfers: chamfer is left out with a warning (not refused). The threads query gives its taper (0.0625), start_major_diameter and start_minor_diameter (where it starts: the size’s ThreadData::taper_start, or its given diameters), gauge_length (how far from where it starts its gauge plane lies: 0 for an internal thread, whose gauge plane is at its opening; ISO 7-1’s gauge length or NPT’s L1 along an external one, from its small end) and gauge_major_diameter (its major diameter there: ISO 7-1’s gauge diameter, NPT’s at the hand-tight plane; gauge_plane in core/model/src/document/threads.rs). angle (modelled only): the thread turned about its axis (right-hand rule), 0 when left out. At angle 0, with the axis pointing up (&#43;Z; axes across Z towards &#43;Y, the X axis towards &#43;X), from the face’s end at the low end of that axis and at the reference direction (the X axis projected across the axis; Y for axes within about 25° of X), an external thread’s groove spans the first half pitch at the pitch diameter, an internal thread’s tooth the same half pitch (a bolt and a nut threaded from the same plane mate). length and offset: part of each face, from the end its cylinder’s axis points to (location: high_end, default) or from the other (low_end); the whole face when left out. A thread over the whole face takes a location too: the start and the end of chamfer and undercut are measured from it. Tests: core/model-tests/features-holes/src/thread_location_6672_tests.rs (the mock kernel), tools/cli/tests/thread_location_6672.json. radial_clearance and flank_clearance (modelled only, lengths of 0 or more, 0 when left out): extra clearance for a looser fit, e.g. for 3D printing, on top of the profile’s diameters (the size, class, pitch, hand and extent stay). radial_clearance moves the whole profile (crests, roots, flanks and the pitch diameter) along the radius away from the material, per side: an internal thread’s diameters grow by twice it, an external thread’s shrink (0.2 changes each diameter by 0.4). Then flank_clearance moves each flank that far perpendicular to itself into the tooth (not along the axis, not a scale factor): an external thread’s teeth get thinner, an internal thread’s grooves wider; the flank angle, the pitch and the crest and root radii stay, so each flank moves flank_clearance / cos 30° along the axis and the crests narrow by twice that. Clearance on both mating parts adds up. A negative or non-finite value is refused; a flank clearance that leaves the crest narrower than P/50, or a radial clearance that leaves an external thread no core, fails the feature. The largest flank clearance a thread takes is (crest - P/50) cos 30° / 2, the crest without clearance being P/4 inside and P/8 outside for the basic profile: 0.0996 mm on an internal M6x1, 0.0455 mm on an external one. The failure names it, rounded down (“this thread takes a flank clearance of at most 0.0995 mm”). The printed-fit parameter thread_flank_clearance itself as the flank_clearance (the panels’ default, Printed fit parameters ) is a printer’s fit shared by threads of every size: on a pitch too fine for it, the thread uses the largest flank clearance it takes instead (a micrometre below the limit), so a new M6x1 in a 5 mm bore is made with the default 0.1 mm. The parameter keeps its value; a value that fits is used as it is. A number or any other expression is used as given and fails as above when it is too large. chamfer: &#34;start&#34;, &#34;end&#34; or &#34;both&#34;, none when left out: a cone cut at those ends of each face, before the profile, so that the first turn starts on the cone and leaves no knife edge. The start is the end location names (high_end by default, also for a thread over the whole face), the end the other one. Only free ends get one: ends the thread reaches with nothing of the body beyond them (a shaft’s free end, a hole’s mouth; not the shoulder under a bolt’s head, nor a cone or countersink the grooves run out into: it is the chamfer already). An external thread’s cone widens from chamfer_diameter at the end into the material at chamfer_angle to the axis, cutting off what lies outside it; an internal thread’s (a countersink) narrows from chamfer_diameter, cutting off what lies inside it. A cosmetic thread gets the same cones (its only geometry), and the threads query starts its rings where a cone meets the cylinder. At a modelled straight thread’s end inside the face (a partial thread’s) the chamfer is the thread’s run-out: the grooves, and the cut of the face to the crest, go on past the end inside a cone at chamfer_angle, for an internal thread narrowing from the major diameter (the root, moved by a radial clearance) at the end to the face’s diameter, for an external one widening from the minor diameter to the face’s, so that they fade out of the face with no flat wall; chamfer_diameter does not apply there. The run-out ends at the face’s end. Without a chamfer at that end, the end stays flat. A cosmetic thread’s end inside the face gets nothing. ends (modelled only): run_out (the run-outs above) or flat: the grooves stop flat at every end that is not free (a cone or countersink that opens away from the thread too), and no run-out along a chamfer at an end inside the face. An add_feature or edit_feature of a modelled thread without it gives run_out, and the design file stores it with every modelled thread. A modelled thread stored without ends in a design file is read as flat, so that the design keeps its shape and what refers to its threads’ ends (a chamfer or fillet on an edge of an end, its pieces’ names) keeps working; saving writes flat, and an edit of the thread without ends gives it the run-outs. An import sets it to what the source program does: the .f3d import flat (the file’s threads end at their faces’ ends and leave a cone’s lip), the FreeCAD and .solidcraft imports run_out (their grooves run on through a countersink or cone at a face’s end). Ignored on a cosmetic thread. chamfer_angle: the cone’s angle to the axis, between 0 and 90°; 45° when left out (inside: a 90° countersink). chamfer_diameter: the cone’s diameter at the end. When left out it follows the size (a size change changes it; the thread_chamfer query gives it): an external thread’s minor diameter less P/10, an internal thread’s major diameter plus P/10 (from the size table), and further in (out) when a modelled thread’s root lies beyond that (a class’s minor diameter, a radial clearance), so that no groove reaches the end’s plane. A diameter that leaves the cone outside the thread (an external one not smaller than the face and the crest, an internal one not larger than the bore and the crest), or chamfers deeper than the thread is long, fail the feature. Only with chamfer. fade (optional): a modelled straight thread’s fade past ends of its part inside the face, {&#34;length&#34;: l, &#34;ends&#34;: &#34;end&#34;}; see Thread depth and fade . undercut (optional): a groove at an end of the thread; see Thread undercuts from public tables . custom, starts: a size of one’s own and a modelled thread’s number of starts (Custom and multi-start threads ). add_feature of a thread takes fit_faces (and shared): the thread added and its faces fitted to it in one undo step (Fitting the face to the thread ). A modelled thread’s new faces (flanks, crests and roots) are thread(&lt;face&gt;), the chamfers’ cones thread_chamfer_low(&lt;face&gt;) and thread_chamfer_high(&lt;face&gt;) (the low and high end along the axis of the face’s cylinder). The thread’s pieces, a crest, two flanks and a root a turn, and the threaded face’s pieces are numbered by their place along the axis (their centres of mass along it, then from it, then their areas), the same on every platform; the numbers start at the pieces&#39; count, thread(&lt;face&gt;)#57 to #113 for 57 pieces. A piece also keeps an older number of its own where that number was the same on every platform (pieces at the thread’s ends); a reference saved to a piece of a whole turn by such a number finds no face and is reported, to be picked again. The work is local: only the body’s faces near the thread take part, so a large body does not slow it down. Imported threads have no end chamfers: the thread properties the imports read (core/import/SCHEMA.md, ThreadFeature) include none; a chamfer in those designs is a feature of its own." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.98.0/features/thread.html" itemprop="url" />
+
+<meta property="og:title" content="thread">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; thread
+Native reference text
+    thread
+    
+
+{&#34;type&#34;: &#34;thread&#34;, &#34;faces&#34;: [{&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}],
+ &#34;thread&#34;: {&#34;designation&#34;: &#34;M10x1.5&#34;, &#34;class&#34;: &#34;6g&#34;},
+ &#34;modeled&#34;: false, &#34;length&#34;: 12, &#34;offset&#34;: 2, &#34;location&#34;: &#34;high_end&#34;}
+  
+    
+
+  
+
+
+
+faces: cylindrical faces, all internal (hole walls) or all external.
+thread: standard (iso_metric default, unified, whitworth,
+npt, tyre_valve, forming_screw, trapezoidal, iso_taper,
+iso_parallel, custom: a size of one&rsquo;s own, see Custom and multi-start
+threads
+),
+designation (M10x1.5, M10 for the coarse pitch, 1/4-20 UNC;
+Whitworth 1/4-20 BSW, 1/4-26 BSF, the parallel pipe threads
+G 1/4; NPT 1/4-18 NPT (also 1/2 - 14 NPT); the taper pipe threads
+of ISO 7-1 R 1/2 on a shaft and Rc 1/2 in a hole (the other side&rsquo;s
+fails: &ldquo;Rc 1/2 is an internal thread; use R 1/2 for a shaft&rdquo;); ISO 7-1&rsquo;s
+parallel internal pipe threads (iso_parallel) Rp 1/2, in a hole only
+(Parallel internal pipe threads Rp
+);
+the tyre
+valve threads of ISO 4570 5V1, 8V1, … on the 60-degree profile; the
+forming screw threads of ISO 1478 ST3.5x1.3, the ST may be left
+out; the trapezoidal threads of ISO 2904 Tr8x1.5, a multi-start one by
+its lead and pitch Tr10x4(P2)), class (6g external, 6H
+internal; trapezoidal 7e, 8e, 8c, 9c external, 7H, 8H, 9H
+internal; Whitworth Close, Medium, Free, A, B external,
+Medium, Normal, A internal (a pipe thread&rsquo;s A is on the internal
+threads of the stored designs); NPT, ISO 7-1 and tyre valve Standard;
+checked against the face: a class of the other side fails with the
+class to use, &ldquo;class 6g is for external threads; use 6H for a hole&rdquo;),
+right_handed. Sizes: core/model-leaves/data/threads.json (the
+thread_sizes query), and sizes of one&rsquo;s own in thread libraries
+(Thread libraries of one&rsquo;s own
+). An ISO
+metric size lists ISO 261&rsquo;s pitches, the coarse (or first) one first,
+and after them the fine pitches of lens mounts and filter threads on
+ISO 261&rsquo;s own diameters: M42x1, M42x0.75, M48x0.75, M50x0.75,
+M52x0.75, M55x0.75 and M36x1, on the same basic profile (DIN 13-4
+and DIN 13-5 list these pitches over those diameters), and the finer
+pitches of ISO 261&rsquo;s clause 5.4 (M10x0.5, M50x1, M160x2:
+Finer ISO metric pitches
+),
+a size&rsquo;s pitches from the coarsest to the finest; a pitch the table
+does not list is a custom thread. An NPT size is listed at its pipe&rsquo;s
+outside diameter (1/16-27 NPT to 12-8 NPT, then ASME B1.20.1&rsquo;s sizes
+14 OD to 24 OD: 14-8 NPT, 16-8 NPT, 18-8 NPT, 20-8 NPT and
+24-8 NPT), an ISO 7-1 size at its gauge diameter. A thread
+without a standard is ISO metric. The G sizes are ISO 228-1&rsquo;s, with
+G 1 3/8, G 3 1/4 and G 3 3/4 of the older British Standard Pipe series
+and G 2 3/8, which no standard defines: its values come from a pipe
+fitting supplier&rsquo;s chart beside ISO 228-1 (11 threads per inch, the
+internal thread&rsquo;s largest minor diameter 67.080 mm), derived by the
+standard&rsquo;s profile and its 0.640 mm minor tolerance: minor diameter
+66.440 mm, major 69.397 mm, pitch diameter 67.918 mm.
+modeled: build the 60° profile on the faces (ISO metric, Unified,
+tyre valve, forming screw, custom, and NPT with taper), the
+trapezoidal 30° one (trapezoidal), or the 55° one of the Whitworth
+threads (BSW, BSF, G) and of ISO 7-1 (Rp; R and Rc with taper): flanks at
+27.5° to the radius, half a pitch wide at the pitch diameter, flat
+crests and roots P/6 wide on the size&rsquo;s major and minor diameters (the
+standard&rsquo;s truncation), so that the thread fits standard mating parts;
+with rounded (below) the standard&rsquo;s rounded crests and roots instead.
+A taper pipe thread (NPT, ISO 7-1&rsquo;s R and Rc) is modelled only with taper: a
+straight one fails (&ldquo;an ISO 7-1 thread cannot be modeled straight:
+…&rdquo;). Otherwise cosmetic: no geometry, listed by the threads query (a
+cosmetic thread&rsquo;s end chamfers, below, its undercut and a tapering taper
+pipe thread&rsquo;s cone are cut into the geometry). The 60° profile is ISO
+68-1&rsquo;s: flanks at 30° to the radius, half a pitch wide at the pitch
+diameter, flat crests and roots on the major and minor diameters. Along
+the threaded part the material becomes the thread: removed beyond the
+profile, and added up to the crest where the face lies inside it (a
+shaft thinner than the major diameter, a bore wider than the minor one;
+a face within micrometres of the crest is taken as the crest: A face
+at its crest
+). The part ends in planes across
+the axis, and runs out through ends of the face with no material beyond
+them (a shaft&rsquo;s free end, a hole&rsquo;s mouth). A straight one&rsquo;s grooves also
+run out by a pitch through an end of the face beyond which material
+lies only on the material&rsquo;s side of the crest: a cone or a countersink
+that opens away from a hole&rsquo;s thread, a shaft&rsquo;s end chamfer or a neck
+narrowing away from its thread. They cut into that face as far as they
+reach it and fade out of it, with no flat, unthreaded lip at the face&rsquo;s
+end. Material past the end on the crest&rsquo;s other side (a hole&rsquo;s floor, a
+hole or shaft going on, a shoulder) stops them flat at the end, as does
+ends flat. A run-out through a free end or into such a cone ends
+short of material it would meet within that pitch past a clear stretch,
+such as a blind hole&rsquo;s floor or a shaft&rsquo;s shoulder behind a relief
+groove narrower than a pitch, with either ends (Run-outs short of the
+material past an end
+). A
+partial thread&rsquo;s ends inside the face run out along a chamfer&rsquo;s cone
+where chamfer asks for them (below).
+diameters (modelled, or a tapering taper pipe thread): {&quot;major&quot;: D, &quot;minor&quot;: D1, &quot;pitch&quot;: D2}, the profile&rsquo;s diameters, e.g. a tolerance
+class&rsquo;s (the middles of its tolerances, as .f3d designs store them:
+M10x1.5 6g is 9.85, 8.141, 8.928); the size&rsquo;s basic diameters (D, D1 =
+D − 5H/4, D2 = D − 3H/4) when left out, a trapezoidal thread&rsquo;s with its
+crest clearance (below). A taper pipe thread&rsquo;s are those where it
+starts (below). A custom thread&rsquo;s need no core of the calculated
+profile (its own profile
+diameters
+).
+rounded (true; a modelled straight Whitworth thread, BSW, BSF or
+G, or a custom thread on the Whitworth basis, of one start without
+extra clearance): its crests and roots rounded as the standard&rsquo;s
+profile has them, r = 0.137329 P. Each crest is one arc tangent to both
+flanks whose top touches the crest diameter (an external thread&rsquo;s major
+one, an internal thread&rsquo;s minor one); each root is two arcs tangent to
+the flanks that touch the root diameter, with a flat between them where
+the diameters leave room (a class&rsquo;s diameters shallower than the basic
+profile; the basic profile&rsquo;s arcs meet). The flanks, at 27.5° to the
+radius, follow from the arcs: the pitch diameter is not used. Without
+it the crests and roots are flat (above). Refused on a cosmetic thread
+(&ldquo;only a modeled thread has rounded crests and roots&rdquo;), another
+standard, extra clearance and several starts; a shell&rsquo;s wall does not
+follow it. The .f3d import sets it on the modelled Whitworth threads
+of a design, whose bodies keep them so. The Thread panel&rsquo;s Rounded
+Crests and Roots check sets it and keeps it on edit (app/COMMANDS.md).
+whole_faces (true; modelled only): each flank, root and crest one
+face over all the turns instead of a face a turn (A modelled thread&rsquo;s
+faces whole
+).
+taper (true; taper pipe threads npt and iso_taper only): the
+thread is tapered 1:16 on the diameter. Without it a taper pipe thread
+is straight: cosmetic only, its size&rsquo;s diameters, no cone, its end
+chamfers cut. The Thread panel sets it for new NPT and ISO 7-1 threads
+(Tapered). A tapering thread&rsquo;s diameters shrink by 1/16 of the length
+into an internal thread from where it starts and grow along an external
+one. It starts at the face&rsquo;s free end (nothing of the body beyond it: a
+hole&rsquo;s mouth, a shaft&rsquo;s end) where only one end is free, else at the
+end location names (high_end by default; a part measured from it
+starts there). Its diameters there are the size&rsquo;s unless given: NPT
+(ASME B1.20.1) the pitch diameter E1 = E0 &#43; L1/16 at an internal
+thread&rsquo;s opening (the hand-tight plane) and E0 = D − (0.05 D &#43; 1.1) P
+at an external thread&rsquo;s end, the major and minor diameters h = 0.8 P
+above and below it; ISO 7-1 the gauge diameter (the major diameter) at
+an Rc thread&rsquo;s opening and the gauge length before it at an R
+thread&rsquo;s end, h = 0.640327 P. Even cosmetic it changes the geometry:
+it cuts the cone of its minor diameter out of a bore (the tapered bore
+of a tapped pipe hole) or what lies outside the cone of its major
+diameter off a shaft, over its part, where the cone lies off the face;
+the cone&rsquo;s faces are named &lt;feature&gt;:thread_taper(&lt;face&gt;). A modelled
+NPT thread sweeps its profile, flanks square to the axis, along the
+tapered helix (no teeth are added where the face lies inside the crest:
+they stay short, as a tap leaves them). It has no end chamfers:
+chamfer is left out with a warning (not refused). The threads query
+gives its taper (0.0625), start_major_diameter and
+start_minor_diameter (where it starts: the size&rsquo;s
+ThreadData::taper_start, or its given diameters), gauge_length
+(how far from where it starts its gauge plane lies: 0 for an internal
+thread, whose gauge plane is at its opening; ISO 7-1&rsquo;s gauge length or
+NPT&rsquo;s L1 along an external one, from its small end) and
+gauge_major_diameter (its major diameter there: ISO 7-1&rsquo;s gauge
+diameter, NPT&rsquo;s at the hand-tight plane; gauge_plane in
+core/model/src/document/threads.rs).
+angle (modelled only): the thread turned about its axis (right-hand
+rule), 0 when left out. At angle 0, with the axis pointing up (&#43;Z; axes
+across Z towards &#43;Y, the X axis towards &#43;X), from the face&rsquo;s end at the
+low end of that axis and at the reference direction (the X axis
+projected across the axis; Y for axes within about 25° of X), an
+external thread&rsquo;s groove spans the first half pitch at the pitch
+diameter, an internal thread&rsquo;s tooth the same half pitch (a bolt and a
+nut threaded from the same plane mate).
+length and offset: part of each face, from the end its cylinder&rsquo;s
+axis points to (location: high_end, default) or from the other
+(low_end); the whole face when left out. A thread over the whole face
+takes a location too: the start and the end of chamfer and
+undercut are measured from it. Tests:
+core/model-tests/features-holes/src/thread_location_6672_tests.rs (the
+mock kernel), tools/cli/tests/thread_location_6672.json.
+radial_clearance and flank_clearance (modelled only, lengths of 0 or
+more, 0 when left out): extra clearance for a looser fit, e.g. for 3D
+printing, on top of the profile&rsquo;s diameters (the size, class, pitch,
+hand and extent stay). radial_clearance moves the whole profile
+(crests, roots, flanks and the pitch diameter) along the radius away
+from the material, per side: an internal thread&rsquo;s diameters grow by
+twice it, an external thread&rsquo;s shrink (0.2 changes each diameter by
+0.4). Then flank_clearance moves each flank that far perpendicular to
+itself into the tooth (not along the axis, not a scale factor): an
+external thread&rsquo;s teeth get thinner, an internal thread&rsquo;s grooves
+wider; the flank angle, the pitch and the crest and root radii stay, so
+each flank moves flank_clearance / cos 30° along the axis and the
+crests narrow by twice that. Clearance on both mating parts adds up.
+A negative or non-finite value is refused; a flank clearance that
+leaves the crest narrower than P/50, or a radial clearance that leaves
+an external thread no core, fails the feature. The largest flank
+clearance a thread takes is (crest - P/50) cos 30° / 2, the crest
+without clearance being P/4 inside and P/8 outside for the basic
+profile: 0.0996 mm on an internal M6x1, 0.0455 mm on an external one.
+The failure names it, rounded down (&ldquo;this thread takes a flank
+clearance of at most 0.0995 mm&rdquo;).
+
+The printed-fit parameter thread_flank_clearance itself as the
+flank_clearance (the panels&rsquo; default, Printed fit
+parameters
+) is a printer&rsquo;s fit shared by
+threads of every size: on a pitch too fine for it, the thread uses the
+largest flank clearance it takes instead (a micrometre below the
+limit), so a new M6x1 in a 5 mm bore is made with the default 0.1 mm.
+The parameter keeps its value; a value that fits is used as it is. A
+number or any other expression is used as given and fails as above
+when it is too large.
+
+
+chamfer: &quot;start&quot;, &quot;end&quot; or &quot;both&quot;, none when left out: a cone
+cut at those ends of each face, before the profile, so that the first
+turn starts on the cone and leaves no knife edge. The start is the end
+location names (high_end by default, also for a thread over the
+whole face), the end the other one. Only free ends get one: ends the
+thread reaches with nothing of the body beyond them (a shaft&rsquo;s free
+end, a hole&rsquo;s mouth; not the shoulder under a bolt&rsquo;s head, nor a cone or
+countersink the grooves run out into: it is the chamfer already). An
+external thread&rsquo;s cone widens from chamfer_diameter at the end into
+the material at chamfer_angle to the axis, cutting off what lies
+outside it; an internal thread&rsquo;s (a countersink) narrows from
+chamfer_diameter, cutting off what lies inside it. A cosmetic thread
+gets the same cones (its only geometry), and the threads query starts
+its rings where a cone meets the cylinder.
+
+At a modelled straight thread&rsquo;s end inside the face (a partial
+thread&rsquo;s) the chamfer is the thread&rsquo;s run-out: the grooves, and the
+cut of the face to the crest, go on past the end inside a cone at
+chamfer_angle, for an internal thread narrowing from the major
+diameter (the root, moved by a radial clearance) at the end to the
+face&rsquo;s diameter, for an external one widening from the minor diameter
+to the face&rsquo;s, so that they fade out of the face with no flat wall;
+chamfer_diameter does not apply there. The run-out ends at the
+face&rsquo;s end. Without a chamfer at that end, the end stays flat. A
+cosmetic thread&rsquo;s end inside the face gets nothing.
+
+
+ends (modelled only): run_out (the run-outs above) or flat: the
+grooves stop flat at every end that is not free (a cone or countersink
+that opens away from the thread too), and no run-out along a chamfer at
+an end inside the face. An add_feature or edit_feature of a
+modelled thread without it gives run_out, and the design file stores
+it with every modelled thread. A modelled thread stored without ends
+in a design file is read as flat, so that the design keeps its shape
+and what refers to its threads&rsquo; ends (a chamfer or fillet on an edge of
+an end, its pieces&rsquo; names) keeps working; saving writes flat, and an
+edit of the thread without ends gives it the run-outs. An import sets
+it to what the source program does: the .f3d import flat (the
+file&rsquo;s threads end at their faces&rsquo; ends and leave a cone&rsquo;s lip), the
+FreeCAD and .solidcraft imports run_out (their grooves run on
+through a countersink or cone at a face&rsquo;s end). Ignored on a cosmetic
+thread.
+chamfer_angle: the cone&rsquo;s angle to the axis, between 0 and 90°; 45°
+when left out (inside: a 90° countersink).
+chamfer_diameter: the cone&rsquo;s diameter at the end. When left out it
+follows the size (a size change changes it; the thread_chamfer query
+gives it): an external thread&rsquo;s minor diameter less P/10, an internal
+thread&rsquo;s major diameter plus P/10 (from the size table), and further in
+(out) when a modelled thread&rsquo;s root lies beyond that (a class&rsquo;s minor
+diameter, a radial clearance), so that no groove reaches the end&rsquo;s
+plane. A diameter that leaves the cone outside the thread (an external
+one not smaller than the face and the crest, an internal one not larger
+than the bore and the crest), or chamfers deeper than the thread is
+long, fail the feature. Only with chamfer.
+fade (optional): a modelled straight thread&rsquo;s fade past ends of its
+part inside the face, {&quot;length&quot;: l, &quot;ends&quot;: &quot;end&quot;}; see Thread depth
+and fade
+.
+undercut (optional): a groove at an end of the thread; see Thread
+undercuts from public tables
+.
+custom, starts: a size of one&rsquo;s own and a modelled thread&rsquo;s number
+of starts (Custom and multi-start
+threads
+).
+add_feature of a thread takes fit_faces (and shared): the thread
+added and its faces fitted to it in one undo step (Fitting the face to
+the thread
+).
+
+A modelled thread&rsquo;s new faces (flanks, crests and roots) are
+thread(&lt;face&gt;), the chamfers&rsquo; cones thread_chamfer_low(&lt;face&gt;) and
+thread_chamfer_high(&lt;face&gt;) (the low and high end along the axis of
+the face&rsquo;s cylinder). The thread&rsquo;s pieces, a crest, two flanks and a root
+a turn, and the threaded face&rsquo;s pieces are numbered by their place along
+the axis (their centres of mass along it, then from it, then their
+areas), the same on every platform; the numbers start at the pieces&#39;
+count, thread(&lt;face&gt;)#57 to #113 for 57 pieces. A piece also keeps an
+older number of its own where that number was the same on every platform
+(pieces at the thread&rsquo;s ends); a reference saved to a piece of a whole
+turn by such a number finds no face and is reported, to be picked again.
+The work is local: only the body&rsquo;s faces near the thread take part, so a
+large body does not slow it down. Imported threads have no end chamfers:
+the thread properties the imports read (core/import/SCHEMA.md,
+ThreadFeature) include none; a chamfer in those designs is a feature of
+its own.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.98.0/features/thread.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="thread">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; thread
+Native reference text thread {&#34;type&#34;: &#34;thread&#34;, &#34;faces&#34;: [{&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}], &#34;thread&#34;: {&#34;designation&#34;: &#34;M10x1.5&#34;, &#34;class&#34;: &#34;6g&#34;}, &#34;modeled&#34;: false, &#34;length&#34;: 12, &#34;offset&#34;: 2, &#34;location&#34;: &#34;high_end&#34;} faces: cylindrical faces, all internal (hole walls) or all external. thread: standard (iso_metric default, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel, custom: a size of one’s own, see Custom and multi-start threads ), designation (M10x1.5, M10 for the coarse pitch, 1/4-20 UNC; Whitworth 1/4-20 BSW, 1/4-26 BSF, the parallel pipe threads G 1/4; NPT 1/4-18 NPT (also 1/2 - 14 NPT); the taper pipe threads of ISO 7-1 R 1/2 on a shaft and Rc 1/2 in a hole (the other side’s fails: “Rc 1/2 is an internal thread; use R 1/2 for a shaft”); ISO 7-1’s parallel internal pipe threads (iso_parallel) Rp 1/2, in a hole only (Parallel internal pipe threads Rp ); the tyre valve threads of ISO 4570 5V1, 8V1, … on the 60-degree profile; the forming screw threads of ISO 1478 ST3.5x1.3, the ST may be left out; the trapezoidal threads of ISO 2904 Tr8x1.5, a multi-start one by its lead and pitch Tr10x4(P2)), class (6g external, 6H internal; trapezoidal 7e, 8e, 8c, 9c external, 7H, 8H, 9H internal; Whitworth Close, Medium, Free, A, B external, Medium, Normal, A internal (a pipe thread’s A is on the internal threads of the stored designs); NPT, ISO 7-1 and tyre valve Standard; checked against the face: a class of the other side fails with the class to use, “class 6g is for external threads; use 6H for a hole”), right_handed. Sizes: core/model-leaves/data/threads.json (the thread_sizes query), and sizes of one’s own in thread libraries (Thread libraries of one’s own ). An ISO metric size lists ISO 261’s pitches, the coarse (or first) one first, and after them the fine pitches of lens mounts and filter threads on ISO 261’s own diameters: M42x1, M42x0.75, M48x0.75, M50x0.75, M52x0.75, M55x0.75 and M36x1, on the same basic profile (DIN 13-4 and DIN 13-5 list these pitches over those diameters), and the finer pitches of ISO 261’s clause 5.4 (M10x0.5, M50x1, M160x2: Finer ISO metric pitches ), a size’s pitches from the coarsest to the finest; a pitch the table does not list is a custom thread. An NPT size is listed at its pipe’s outside diameter (1/16-27 NPT to 12-8 NPT, then ASME B1.20.1’s sizes 14 OD to 24 OD: 14-8 NPT, 16-8 NPT, 18-8 NPT, 20-8 NPT and 24-8 NPT), an ISO 7-1 size at its gauge diameter. A thread without a standard is ISO metric. The G sizes are ISO 228-1’s, with G 1 3/8, G 3 1/4 and G 3 3/4 of the older British Standard Pipe series and G 2 3/8, which no standard defines: its values come from a pipe fitting supplier’s chart beside ISO 228-1 (11 threads per inch, the internal thread’s largest minor diameter 67.080 mm), derived by the standard’s profile and its 0.640 mm minor tolerance: minor diameter 66.440 mm, major 69.397 mm, pitch diameter 67.918 mm. modeled: build the 60° profile on the faces (ISO metric, Unified, tyre valve, forming screw, custom, and NPT with taper), the trapezoidal 30° one (trapezoidal), or the 55° one of the Whitworth threads (BSW, BSF, G) and of ISO 7-1 (Rp; R and Rc with taper): flanks at 27.5° to the radius, half a pitch wide at the pitch diameter, flat crests and roots P/6 wide on the size’s major and minor diameters (the standard’s truncation), so that the thread fits standard mating parts; with rounded (below) the standard’s rounded crests and roots instead. A taper pipe thread (NPT, ISO 7-1’s R and Rc) is modelled only with taper: a straight one fails (“an ISO 7-1 thread cannot be modeled straight: …”). Otherwise cosmetic: no geometry, listed by the threads query (a cosmetic thread’s end chamfers, below, its undercut and a tapering taper pipe thread’s cone are cut into the geometry). The 60° profile is ISO 68-1’s: flanks at 30° to the radius, half a pitch wide at the pitch diameter, flat crests and roots on the major and minor diameters. Along the threaded part the material becomes the thread: removed beyond the profile, and added up to the crest where the face lies inside it (a shaft thinner than the major diameter, a bore wider than the minor one; a face within micrometres of the crest is taken as the crest: A face at its crest ). The part ends in planes across the axis, and runs out through ends of the face with no material beyond them (a shaft’s free end, a hole’s mouth). A straight one’s grooves also run out by a pitch through an end of the face beyond which material lies only on the material’s side of the crest: a cone or a countersink that opens away from a hole’s thread, a shaft’s end chamfer or a neck narrowing away from its thread. They cut into that face as far as they reach it and fade out of it, with no flat, unthreaded lip at the face’s end. Material past the end on the crest’s other side (a hole’s floor, a hole or shaft going on, a shoulder) stops them flat at the end, as does ends flat. A run-out through a free end or into such a cone ends short of material it would meet within that pitch past a clear stretch, such as a blind hole’s floor or a shaft’s shoulder behind a relief groove narrower than a pitch, with either ends (Run-outs short of the material past an end ). A partial thread’s ends inside the face run out along a chamfer’s cone where chamfer asks for them (below). diameters (modelled, or a tapering taper pipe thread): {&#34;major&#34;: D, &#34;minor&#34;: D1, &#34;pitch&#34;: D2}, the profile’s diameters, e.g. a tolerance class’s (the middles of its tolerances, as .f3d designs store them: M10x1.5 6g is 9.85, 8.141, 8.928); the size’s basic diameters (D, D1 = D − 5H/4, D2 = D − 3H/4) when left out, a trapezoidal thread’s with its crest clearance (below). A taper pipe thread’s are those where it starts (below). A custom thread’s need no core of the calculated profile (its own profile diameters ). rounded (true; a modelled straight Whitworth thread, BSW, BSF or G, or a custom thread on the Whitworth basis, of one start without extra clearance): its crests and roots rounded as the standard’s profile has them, r = 0.137329 P. Each crest is one arc tangent to both flanks whose top touches the crest diameter (an external thread’s major one, an internal thread’s minor one); each root is two arcs tangent to the flanks that touch the root diameter, with a flat between them where the diameters leave room (a class’s diameters shallower than the basic profile; the basic profile’s arcs meet). The flanks, at 27.5° to the radius, follow from the arcs: the pitch diameter is not used. Without it the crests and roots are flat (above). Refused on a cosmetic thread (“only a modeled thread has rounded crests and roots”), another standard, extra clearance and several starts; a shell’s wall does not follow it. The .f3d import sets it on the modelled Whitworth threads of a design, whose bodies keep them so. The Thread panel’s Rounded Crests and Roots check sets it and keeps it on edit (app/COMMANDS.md). whole_faces (true; modelled only): each flank, root and crest one face over all the turns instead of a face a turn (A modelled thread’s faces whole ). taper (true; taper pipe threads npt and iso_taper only): the thread is tapered 1:16 on the diameter. Without it a taper pipe thread is straight: cosmetic only, its size’s diameters, no cone, its end chamfers cut. The Thread panel sets it for new NPT and ISO 7-1 threads (Tapered). A tapering thread’s diameters shrink by 1/16 of the length into an internal thread from where it starts and grow along an external one. It starts at the face’s free end (nothing of the body beyond it: a hole’s mouth, a shaft’s end) where only one end is free, else at the end location names (high_end by default; a part measured from it starts there). Its diameters there are the size’s unless given: NPT (ASME B1.20.1) the pitch diameter E1 = E0 &#43; L1/16 at an internal thread’s opening (the hand-tight plane) and E0 = D − (0.05 D &#43; 1.1) P at an external thread’s end, the major and minor diameters h = 0.8 P above and below it; ISO 7-1 the gauge diameter (the major diameter) at an Rc thread’s opening and the gauge length before it at an R thread’s end, h = 0.640327 P. Even cosmetic it changes the geometry: it cuts the cone of its minor diameter out of a bore (the tapered bore of a tapped pipe hole) or what lies outside the cone of its major diameter off a shaft, over its part, where the cone lies off the face; the cone’s faces are named &lt;feature&gt;:thread_taper(&lt;face&gt;). A modelled NPT thread sweeps its profile, flanks square to the axis, along the tapered helix (no teeth are added where the face lies inside the crest: they stay short, as a tap leaves them). It has no end chamfers: chamfer is left out with a warning (not refused). The threads query gives its taper (0.0625), start_major_diameter and start_minor_diameter (where it starts: the size’s ThreadData::taper_start, or its given diameters), gauge_length (how far from where it starts its gauge plane lies: 0 for an internal thread, whose gauge plane is at its opening; ISO 7-1’s gauge length or NPT’s L1 along an external one, from its small end) and gauge_major_diameter (its major diameter there: ISO 7-1’s gauge diameter, NPT’s at the hand-tight plane; gauge_plane in core/model/src/document/threads.rs). angle (modelled only): the thread turned about its axis (right-hand rule), 0 when left out. At angle 0, with the axis pointing up (&#43;Z; axes across Z towards &#43;Y, the X axis towards &#43;X), from the face’s end at the low end of that axis and at the reference direction (the X axis projected across the axis; Y for axes within about 25° of X), an external thread’s groove spans the first half pitch at the pitch diameter, an internal thread’s tooth the same half pitch (a bolt and a nut threaded from the same plane mate). length and offset: part of each face, from the end its cylinder’s axis points to (location: high_end, default) or from the other (low_end); the whole face when left out. A thread over the whole face takes a location too: the start and the end of chamfer and undercut are measured from it. Tests: core/model-tests/features-holes/src/thread_location_6672_tests.rs (the mock kernel), tools/cli/tests/thread_location_6672.json. radial_clearance and flank_clearance (modelled only, lengths of 0 or more, 0 when left out): extra clearance for a looser fit, e.g. for 3D printing, on top of the profile’s diameters (the size, class, pitch, hand and extent stay). radial_clearance moves the whole profile (crests, roots, flanks and the pitch diameter) along the radius away from the material, per side: an internal thread’s diameters grow by twice it, an external thread’s shrink (0.2 changes each diameter by 0.4). Then flank_clearance moves each flank that far perpendicular to itself into the tooth (not along the axis, not a scale factor): an external thread’s teeth get thinner, an internal thread’s grooves wider; the flank angle, the pitch and the crest and root radii stay, so each flank moves flank_clearance / cos 30° along the axis and the crests narrow by twice that. Clearance on both mating parts adds up. A negative or non-finite value is refused; a flank clearance that leaves the crest narrower than P/50, or a radial clearance that leaves an external thread no core, fails the feature. The largest flank clearance a thread takes is (crest - P/50) cos 30° / 2, the crest without clearance being P/4 inside and P/8 outside for the basic profile: 0.0996 mm on an internal M6x1, 0.0455 mm on an external one. The failure names it, rounded down (“this thread takes a flank clearance of at most 0.0995 mm”). The printed-fit parameter thread_flank_clearance itself as the flank_clearance (the panels’ default, Printed fit parameters ) is a printer’s fit shared by threads of every size: on a pitch too fine for it, the thread uses the largest flank clearance it takes instead (a micrometre below the limit), so a new M6x1 in a 5 mm bore is made with the default 0.1 mm. The parameter keeps its value; a value that fits is used as it is. A number or any other expression is used as given and fails as above when it is too large. chamfer: &#34;start&#34;, &#34;end&#34; or &#34;both&#34;, none when left out: a cone cut at those ends of each face, before the profile, so that the first turn starts on the cone and leaves no knife edge. The start is the end location names (high_end by default, also for a thread over the whole face), the end the other one. Only free ends get one: ends the thread reaches with nothing of the body beyond them (a shaft’s free end, a hole’s mouth; not the shoulder under a bolt’s head, nor a cone or countersink the grooves run out into: it is the chamfer already). An external thread’s cone widens from chamfer_diameter at the end into the material at chamfer_angle to the axis, cutting off what lies outside it; an internal thread’s (a countersink) narrows from chamfer_diameter, cutting off what lies inside it. A cosmetic thread gets the same cones (its only geometry), and the threads query starts its rings where a cone meets the cylinder. At a modelled straight thread’s end inside the face (a partial thread’s) the chamfer is the thread’s run-out: the grooves, and the cut of the face to the crest, go on past the end inside a cone at chamfer_angle, for an internal thread narrowing from the major diameter (the root, moved by a radial clearance) at the end to the face’s diameter, for an external one widening from the minor diameter to the face’s, so that they fade out of the face with no flat wall; chamfer_diameter does not apply there. The run-out ends at the face’s end. Without a chamfer at that end, the end stays flat. A cosmetic thread’s end inside the face gets nothing. ends (modelled only): run_out (the run-outs above) or flat: the grooves stop flat at every end that is not free (a cone or countersink that opens away from the thread too), and no run-out along a chamfer at an end inside the face. An add_feature or edit_feature of a modelled thread without it gives run_out, and the design file stores it with every modelled thread. A modelled thread stored without ends in a design file is read as flat, so that the design keeps its shape and what refers to its threads’ ends (a chamfer or fillet on an edge of an end, its pieces’ names) keeps working; saving writes flat, and an edit of the thread without ends gives it the run-outs. An import sets it to what the source program does: the .f3d import flat (the file’s threads end at their faces’ ends and leave a cone’s lip), the FreeCAD and .solidcraft imports run_out (their grooves run on through a countersink or cone at a face’s end). Ignored on a cosmetic thread. chamfer_angle: the cone’s angle to the axis, between 0 and 90°; 45° when left out (inside: a 90° countersink). chamfer_diameter: the cone’s diameter at the end. When left out it follows the size (a size change changes it; the thread_chamfer query gives it): an external thread’s minor diameter less P/10, an internal thread’s major diameter plus P/10 (from the size table), and further in (out) when a modelled thread’s root lies beyond that (a class’s minor diameter, a radial clearance), so that no groove reaches the end’s plane. A diameter that leaves the cone outside the thread (an external one not smaller than the face and the crest, an internal one not larger than the bore and the crest), or chamfers deeper than the thread is long, fail the feature. Only with chamfer. fade (optional): a modelled straight thread’s fade past ends of its part inside the face, {&#34;length&#34;: l, &#34;ends&#34;: &#34;end&#34;}; see Thread depth and fade . undercut (optional): a groove at an end of the thread; see Thread undercuts from public tables . custom, starts: a size of one’s own and a modelled thread’s number of starts (Custom and multi-start threads ). add_feature of a thread takes fit_faces (and shared): the thread added and its faces fitted to it in one undo step (Fitting the face to the thread ). A modelled thread’s new faces (flanks, crests and roots) are thread(&lt;face&gt;), the chamfers’ cones thread_chamfer_low(&lt;face&gt;) and thread_chamfer_high(&lt;face&gt;) (the low and high end along the axis of the face’s cylinder). The thread’s pieces, a crest, two flanks and a root a turn, and the threaded face’s pieces are numbered by their place along the axis (their centres of mass along it, then from it, then their areas), the same on every platform; the numbers start at the pieces&#39; count, thread(&lt;face&gt;)#57 to #113 for 57 pieces. A piece also keeps an older number of its own where that number was the same on every platform (pieces at the thread’s ends); a reference saved to a piece of a whole turn by such a number finds no face and is reported, to be picked again. The work is local: only the body’s faces near the thread take part, so a large body does not slow it down. Imported threads have no end chamfers: the thread properties the imports read (core/import/SCHEMA.md, ThreadFeature) include none; a chamfer in those designs is a feature of its own.">
+	<meta itemprop="wordCount" content="9469">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="thread">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; thread
+Native reference text thread {&#34;type&#34;: &#34;thread&#34;, &#34;faces&#34;: [{&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}], &#34;thread&#34;: {&#34;designation&#34;: &#34;M10x1.5&#34;, &#34;class&#34;: &#34;6g&#34;}, &#34;modeled&#34;: false, &#34;length&#34;: 12, &#34;offset&#34;: 2, &#34;location&#34;: &#34;high_end&#34;} faces: cylindrical faces, all internal (hole walls) or all external. thread: standard (iso_metric default, unified, whitworth, npt, tyre_valve, forming_screw, trapezoidal, iso_taper, iso_parallel, custom: a size of one’s own, see Custom and multi-start threads ), designation (M10x1.5, M10 for the coarse pitch, 1/4-20 UNC; Whitworth 1/4-20 BSW, 1/4-26 BSF, the parallel pipe threads G 1/4; NPT 1/4-18 NPT (also 1/2 - 14 NPT); the taper pipe threads of ISO 7-1 R 1/2 on a shaft and Rc 1/2 in a hole (the other side’s fails: “Rc 1/2 is an internal thread; use R 1/2 for a shaft”); ISO 7-1’s parallel internal pipe threads (iso_parallel) Rp 1/2, in a hole only (Parallel internal pipe threads Rp ); the tyre valve threads of ISO 4570 5V1, 8V1, … on the 60-degree profile; the forming screw threads of ISO 1478 ST3.5x1.3, the ST may be left out; the trapezoidal threads of ISO 2904 Tr8x1.5, a multi-start one by its lead and pitch Tr10x4(P2)), class (6g external, 6H internal; trapezoidal 7e, 8e, 8c, 9c external, 7H, 8H, 9H internal; Whitworth Close, Medium, Free, A, B external, Medium, Normal, A internal (a pipe thread’s A is on the internal threads of the stored designs); NPT, ISO 7-1 and tyre valve Standard; checked against the face: a class of the other side fails with the class to use, “class 6g is for external threads; use 6H for a hole”), right_handed. Sizes: core/model-leaves/data/threads.json (the thread_sizes query), and sizes of one’s own in thread libraries (Thread libraries of one’s own ). An ISO metric size lists ISO 261’s pitches, the coarse (or first) one first, and after them the fine pitches of lens mounts and filter threads on ISO 261’s own diameters: M42x1, M42x0.75, M48x0.75, M50x0.75, M52x0.75, M55x0.75 and M36x1, on the same basic profile (DIN 13-4 and DIN 13-5 list these pitches over those diameters), and the finer pitches of ISO 261’s clause 5.4 (M10x0.5, M50x1, M160x2: Finer ISO metric pitches ), a size’s pitches from the coarsest to the finest; a pitch the table does not list is a custom thread. An NPT size is listed at its pipe’s outside diameter (1/16-27 NPT to 12-8 NPT, then ASME B1.20.1’s sizes 14 OD to 24 OD: 14-8 NPT, 16-8 NPT, 18-8 NPT, 20-8 NPT and 24-8 NPT), an ISO 7-1 size at its gauge diameter. A thread without a standard is ISO metric. The G sizes are ISO 228-1’s, with G 1 3/8, G 3 1/4 and G 3 3/4 of the older British Standard Pipe series and G 2 3/8, which no standard defines: its values come from a pipe fitting supplier’s chart beside ISO 228-1 (11 threads per inch, the internal thread’s largest minor diameter 67.080 mm), derived by the standard’s profile and its 0.640 mm minor tolerance: minor diameter 66.440 mm, major 69.397 mm, pitch diameter 67.918 mm. modeled: build the 60° profile on the faces (ISO metric, Unified, tyre valve, forming screw, custom, and NPT with taper), the trapezoidal 30° one (trapezoidal), or the 55° one of the Whitworth threads (BSW, BSF, G) and of ISO 7-1 (Rp; R and Rc with taper): flanks at 27.5° to the radius, half a pitch wide at the pitch diameter, flat crests and roots P/6 wide on the size’s major and minor diameters (the standard’s truncation), so that the thread fits standard mating parts; with rounded (below) the standard’s rounded crests and roots instead. A taper pipe thread (NPT, ISO 7-1’s R and Rc) is modelled only with taper: a straight one fails (“an ISO 7-1 thread cannot be modeled straight: …”). Otherwise cosmetic: no geometry, listed by the threads query (a cosmetic thread’s end chamfers, below, its undercut and a tapering taper pipe thread’s cone are cut into the geometry). The 60° profile is ISO 68-1’s: flanks at 30° to the radius, half a pitch wide at the pitch diameter, flat crests and roots on the major and minor diameters. Along the threaded part the material becomes the thread: removed beyond the profile, and added up to the crest where the face lies inside it (a shaft thinner than the major diameter, a bore wider than the minor one; a face within micrometres of the crest is taken as the crest: A face at its crest ). The part ends in planes across the axis, and runs out through ends of the face with no material beyond them (a shaft’s free end, a hole’s mouth). A straight one’s grooves also run out by a pitch through an end of the face beyond which material lies only on the material’s side of the crest: a cone or a countersink that opens away from a hole’s thread, a shaft’s end chamfer or a neck narrowing away from its thread. They cut into that face as far as they reach it and fade out of it, with no flat, unthreaded lip at the face’s end. Material past the end on the crest’s other side (a hole’s floor, a hole or shaft going on, a shoulder) stops them flat at the end, as does ends flat. A run-out through a free end or into such a cone ends short of material it would meet within that pitch past a clear stretch, such as a blind hole’s floor or a shaft’s shoulder behind a relief groove narrower than a pitch, with either ends (Run-outs short of the material past an end ). A partial thread’s ends inside the face run out along a chamfer’s cone where chamfer asks for them (below). diameters (modelled, or a tapering taper pipe thread): {&#34;major&#34;: D, &#34;minor&#34;: D1, &#34;pitch&#34;: D2}, the profile’s diameters, e.g. a tolerance class’s (the middles of its tolerances, as .f3d designs store them: M10x1.5 6g is 9.85, 8.141, 8.928); the size’s basic diameters (D, D1 = D − 5H/4, D2 = D − 3H/4) when left out, a trapezoidal thread’s with its crest clearance (below). A taper pipe thread’s are those where it starts (below). A custom thread’s need no core of the calculated profile (its own profile diameters ). rounded (true; a modelled straight Whitworth thread, BSW, BSF or G, or a custom thread on the Whitworth basis, of one start without extra clearance): its crests and roots rounded as the standard’s profile has them, r = 0.137329 P. Each crest is one arc tangent to both flanks whose top touches the crest diameter (an external thread’s major one, an internal thread’s minor one); each root is two arcs tangent to the flanks that touch the root diameter, with a flat between them where the diameters leave room (a class’s diameters shallower than the basic profile; the basic profile’s arcs meet). The flanks, at 27.5° to the radius, follow from the arcs: the pitch diameter is not used. Without it the crests and roots are flat (above). Refused on a cosmetic thread (“only a modeled thread has rounded crests and roots”), another standard, extra clearance and several starts; a shell’s wall does not follow it. The .f3d import sets it on the modelled Whitworth threads of a design, whose bodies keep them so. The Thread panel’s Rounded Crests and Roots check sets it and keeps it on edit (app/COMMANDS.md). whole_faces (true; modelled only): each flank, root and crest one face over all the turns instead of a face a turn (A modelled thread’s faces whole ). taper (true; taper pipe threads npt and iso_taper only): the thread is tapered 1:16 on the diameter. Without it a taper pipe thread is straight: cosmetic only, its size’s diameters, no cone, its end chamfers cut. The Thread panel sets it for new NPT and ISO 7-1 threads (Tapered). A tapering thread’s diameters shrink by 1/16 of the length into an internal thread from where it starts and grow along an external one. It starts at the face’s free end (nothing of the body beyond it: a hole’s mouth, a shaft’s end) where only one end is free, else at the end location names (high_end by default; a part measured from it starts there). Its diameters there are the size’s unless given: NPT (ASME B1.20.1) the pitch diameter E1 = E0 &#43; L1/16 at an internal thread’s opening (the hand-tight plane) and E0 = D − (0.05 D &#43; 1.1) P at an external thread’s end, the major and minor diameters h = 0.8 P above and below it; ISO 7-1 the gauge diameter (the major diameter) at an Rc thread’s opening and the gauge length before it at an R thread’s end, h = 0.640327 P. Even cosmetic it changes the geometry: it cuts the cone of its minor diameter out of a bore (the tapered bore of a tapped pipe hole) or what lies outside the cone of its major diameter off a shaft, over its part, where the cone lies off the face; the cone’s faces are named &lt;feature&gt;:thread_taper(&lt;face&gt;). A modelled NPT thread sweeps its profile, flanks square to the axis, along the tapered helix (no teeth are added where the face lies inside the crest: they stay short, as a tap leaves them). It has no end chamfers: chamfer is left out with a warning (not refused). The threads query gives its taper (0.0625), start_major_diameter and start_minor_diameter (where it starts: the size’s ThreadData::taper_start, or its given diameters), gauge_length (how far from where it starts its gauge plane lies: 0 for an internal thread, whose gauge plane is at its opening; ISO 7-1’s gauge length or NPT’s L1 along an external one, from its small end) and gauge_major_diameter (its major diameter there: ISO 7-1’s gauge diameter, NPT’s at the hand-tight plane; gauge_plane in core/model/src/document/threads.rs). angle (modelled only): the thread turned about its axis (right-hand rule), 0 when left out. At angle 0, with the axis pointing up (&#43;Z; axes across Z towards &#43;Y, the X axis towards &#43;X), from the face’s end at the low end of that axis and at the reference direction (the X axis projected across the axis; Y for axes within about 25° of X), an external thread’s groove spans the first half pitch at the pitch diameter, an internal thread’s tooth the same half pitch (a bolt and a nut threaded from the same plane mate). length and offset: part of each face, from the end its cylinder’s axis points to (location: high_end, default) or from the other (low_end); the whole face when left out. A thread over the whole face takes a location too: the start and the end of chamfer and undercut are measured from it. Tests: core/model-tests/features-holes/src/thread_location_6672_tests.rs (the mock kernel), tools/cli/tests/thread_location_6672.json. radial_clearance and flank_clearance (modelled only, lengths of 0 or more, 0 when left out): extra clearance for a looser fit, e.g. for 3D printing, on top of the profile’s diameters (the size, class, pitch, hand and extent stay). radial_clearance moves the whole profile (crests, roots, flanks and the pitch diameter) along the radius away from the material, per side: an internal thread’s diameters grow by twice it, an external thread’s shrink (0.2 changes each diameter by 0.4). Then flank_clearance moves each flank that far perpendicular to itself into the tooth (not along the axis, not a scale factor): an external thread’s teeth get thinner, an internal thread’s grooves wider; the flank angle, the pitch and the crest and root radii stay, so each flank moves flank_clearance / cos 30° along the axis and the crests narrow by twice that. Clearance on both mating parts adds up. A negative or non-finite value is refused; a flank clearance that leaves the crest narrower than P/50, or a radial clearance that leaves an external thread no core, fails the feature. The largest flank clearance a thread takes is (crest - P/50) cos 30° / 2, the crest without clearance being P/4 inside and P/8 outside for the basic profile: 0.0996 mm on an internal M6x1, 0.0455 mm on an external one. The failure names it, rounded down (“this thread takes a flank clearance of at most 0.0995 mm”). The printed-fit parameter thread_flank_clearance itself as the flank_clearance (the panels’ default, Printed fit parameters ) is a printer’s fit shared by threads of every size: on a pitch too fine for it, the thread uses the largest flank clearance it takes instead (a micrometre below the limit), so a new M6x1 in a 5 mm bore is made with the default 0.1 mm. The parameter keeps its value; a value that fits is used as it is. A number or any other expression is used as given and fails as above when it is too large. chamfer: &#34;start&#34;, &#34;end&#34; or &#34;both&#34;, none when left out: a cone cut at those ends of each face, before the profile, so that the first turn starts on the cone and leaves no knife edge. The start is the end location names (high_end by default, also for a thread over the whole face), the end the other one. Only free ends get one: ends the thread reaches with nothing of the body beyond them (a shaft’s free end, a hole’s mouth; not the shoulder under a bolt’s head, nor a cone or countersink the grooves run out into: it is the chamfer already). An external thread’s cone widens from chamfer_diameter at the end into the material at chamfer_angle to the axis, cutting off what lies outside it; an internal thread’s (a countersink) narrows from chamfer_diameter, cutting off what lies inside it. A cosmetic thread gets the same cones (its only geometry), and the threads query starts its rings where a cone meets the cylinder. At a modelled straight thread’s end inside the face (a partial thread’s) the chamfer is the thread’s run-out: the grooves, and the cut of the face to the crest, go on past the end inside a cone at chamfer_angle, for an internal thread narrowing from the major diameter (the root, moved by a radial clearance) at the end to the face’s diameter, for an external one widening from the minor diameter to the face’s, so that they fade out of the face with no flat wall; chamfer_diameter does not apply there. The run-out ends at the face’s end. Without a chamfer at that end, the end stays flat. A cosmetic thread’s end inside the face gets nothing. ends (modelled only): run_out (the run-outs above) or flat: the grooves stop flat at every end that is not free (a cone or countersink that opens away from the thread too), and no run-out along a chamfer at an end inside the face. An add_feature or edit_feature of a modelled thread without it gives run_out, and the design file stores it with every modelled thread. A modelled thread stored without ends in a design file is read as flat, so that the design keeps its shape and what refers to its threads’ ends (a chamfer or fillet on an edge of an end, its pieces’ names) keeps working; saving writes flat, and an edit of the thread without ends gives it the run-outs. An import sets it to what the source program does: the .f3d import flat (the file’s threads end at their faces’ ends and leave a cone’s lip), the FreeCAD and .solidcraft imports run_out (their grooves run on through a countersink or cone at a face’s end). Ignored on a cosmetic thread. chamfer_angle: the cone’s angle to the axis, between 0 and 90°; 45° when left out (inside: a 90° countersink). chamfer_diameter: the cone’s diameter at the end. When left out it follows the size (a size change changes it; the thread_chamfer query gives it): an external thread’s minor diameter less P/10, an internal thread’s major diameter plus P/10 (from the size table), and further in (out) when a modelled thread’s root lies beyond that (a class’s minor diameter, a radial clearance), so that no groove reaches the end’s plane. A diameter that leaves the cone outside the thread (an external one not smaller than the face and the crest, an internal one not larger than the bore and the crest), or chamfers deeper than the thread is long, fail the feature. Only with chamfer. fade (optional): a modelled straight thread’s fade past ends of its part inside the face, {&#34;length&#34;: l, &#34;ends&#34;: &#34;end&#34;}; see Thread depth and fade . undercut (optional): a groove at an end of the thread; see Thread undercuts from public tables . custom, starts: a size of one’s own and a modelled thread’s number of starts (Custom and multi-start threads ). add_feature of a thread takes fit_faces (and shared): the thread added and its faces fitted to it in one undo step (Fitting the face to the thread ). A modelled thread’s new faces (flanks, crests and roots) are thread(&lt;face&gt;), the chamfers’ cones thread_chamfer_low(&lt;face&gt;) and thread_chamfer_high(&lt;face&gt;) (the low and high end along the axis of the face’s cylinder). The thread’s pieces, a crest, two flanks and a root a turn, and the threaded face’s pieces are numbered by their place along the axis (their centres of mass along it, then from it, then their areas), the same on every platform; the numbers start at the pieces&#39; count, thread(&lt;face&gt;)#57 to #113 for 57 pieces. A piece also keeps an older number of its own where that number was the same on every platform (pieces at the thread’s ends); a reference saved to a piece of a whole turn by such a number finds no face and is reported, to be picked again. The work is local: only the body’s faces near the thread take part, so a large body does not slow it down. Imported threads have no end chamfers: the thread properties the imports read (core/import/SCHEMA.md, ThreadFeature) include none; a chamfer in those designs is a feature of its own.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.98.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.98.0/" aria-current="true">0.98.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-commands"><span>commands</span><small>623</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-features" aria-current="true"><span>features</span><small>173</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-queries"><span>queries</span><small>374</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.98.0/">0.98.0</a></nav>
+  <h1>thread</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.98.0/features/thread.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; thread</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="thread">thread<span class="hx:absolute hx:-mt-20" id="thread"></span>
+    <a href="#thread" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;thread&#34;</span>, <span style="color:#f92672">&#34;faces&#34;</span>: [{<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c1)&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thread&#34;</span>: {<span style="color:#f92672">&#34;designation&#34;</span>: <span style="color:#e6db74">&#34;M10x1.5&#34;</span>, <span style="color:#f92672">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;6g&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;modeled&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;length&#34;</span>: <span style="color:#ae81ff">12</span>, <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">2</span>, <span style="color:#f92672">&#34;location&#34;</span>: <span style="color:#e6db74">&#34;high_end&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>faces</code>: cylindrical faces, all internal (hole walls) or all external.</li>
+<li><code>thread</code>: <code>standard</code> (<code>iso_metric</code> default, <code>unified</code>, <code>whitworth</code>,
+<code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>, <code>iso_taper</code>,
+<code>iso_parallel</code>, <code>custom</code>: a size of one&rsquo;s own, see <a href="#custom-and-multi-start-threads-modelled-trapezoidal-threads">Custom and multi-start
+threads</a>
+),
+<code>designation</code> (<code>M10x1.5</code>, <code>M10</code> for the coarse pitch, <code>1/4-20 UNC</code>;
+Whitworth <code>1/4-20 BSW</code>, <code>1/4-26 BSF</code>, the parallel pipe threads
+<code>G 1/4</code>; NPT <code>1/4-18 NPT</code> (also <code>1/2 - 14 NPT</code>); the taper pipe threads
+of ISO 7-1 <code>R 1/2</code> on a shaft and <code>Rc 1/2</code> in a hole (the other side&rsquo;s
+fails: &ldquo;Rc 1/2 is an internal thread; use R 1/2 for a shaft&rdquo;); ISO 7-1&rsquo;s
+parallel internal pipe threads (<code>iso_parallel</code>) <code>Rp 1/2</code>, in a hole only
+(<a href="#parallel-internal-pipe-threads-rp">Parallel internal pipe threads Rp</a>
+);
+the tyre
+valve threads of ISO 4570 <code>5V1</code>, <code>8V1</code>, … on the 60-degree profile; the
+forming screw threads of ISO 1478 <code>ST3.5x1.3</code>, the <code>ST</code> may be left
+out; the trapezoidal threads of ISO 2904 <code>Tr8x1.5</code>, a multi-start one by
+its lead and pitch <code>Tr10x4(P2)</code>), <code>class</code> (<code>6g</code> external, <code>6H</code>
+internal; trapezoidal <code>7e</code>, <code>8e</code>, <code>8c</code>, <code>9c</code> external, <code>7H</code>, <code>8H</code>, <code>9H</code>
+internal; Whitworth <code>Close</code>, <code>Medium</code>, <code>Free</code>, <code>A</code>, <code>B</code> external,
+<code>Medium</code>, <code>Normal</code>, <code>A</code> internal (a pipe thread&rsquo;s <code>A</code> is on the internal
+threads of the stored designs); NPT, ISO 7-1 and tyre valve <code>Standard</code>;
+checked against the face: a class of the other side fails with the
+class to use, &ldquo;class 6g is for external threads; use 6H for a hole&rdquo;),
+<code>right_handed</code>. Sizes: <code>core/model-leaves/data/threads.json</code> (the
+<code>thread_sizes</code> query), and sizes of one&rsquo;s own in thread libraries
+(<a href="#thread-libraries-of-ones-own">Thread libraries of one&rsquo;s own</a>
+). An ISO
+metric size lists ISO 261&rsquo;s pitches, the coarse (or first) one first,
+and after them the fine pitches of lens mounts and filter threads on
+ISO 261&rsquo;s own diameters: <code>M42x1</code>, <code>M42x0.75</code>, <code>M48x0.75</code>, <code>M50x0.75</code>,
+<code>M52x0.75</code>, <code>M55x0.75</code> and <code>M36x1</code>, on the same basic profile (DIN 13-4
+and DIN 13-5 list these pitches over those diameters), and the finer
+pitches of ISO 261&rsquo;s clause 5.4 (<code>M10x0.5</code>, <code>M50x1</code>, <code>M160x2</code>:
+<a href="#finer-iso-metric-pitches-of-iso-261-clause-54">Finer ISO metric pitches</a>
+),
+a size&rsquo;s pitches from the coarsest to the finest; a pitch the table
+does not list is a <code>custom</code> thread. An NPT size is listed at its pipe&rsquo;s
+outside diameter (<code>1/16-27 NPT</code> to <code>12-8 NPT</code>, then ASME B1.20.1&rsquo;s sizes
+14 OD to 24 OD: <code>14-8 NPT</code>, <code>16-8 NPT</code>, <code>18-8 NPT</code>, <code>20-8 NPT</code> and
+<code>24-8 NPT</code>), an ISO 7-1 size at its gauge diameter. A <code>thread</code>
+without a <code>standard</code> is ISO metric. The G sizes are ISO 228-1&rsquo;s, with
+G 1 3/8, G 3 1/4 and G 3 3/4 of the older British Standard Pipe series
+and G 2 3/8, which no standard defines: its values come from a pipe
+fitting supplier&rsquo;s chart beside ISO 228-1 (11 threads per inch, the
+internal thread&rsquo;s largest minor diameter 67.080 mm), derived by the
+standard&rsquo;s profile and its 0.640 mm minor tolerance: minor diameter
+66.440 mm, major 69.397 mm, pitch diameter 67.918 mm.</li>
+<li><code>modeled</code>: build the 60° profile on the faces (ISO metric, Unified,
+tyre valve, forming screw, custom, and NPT with <code>taper</code>), the
+trapezoidal 30° one (trapezoidal), or the 55° one of the Whitworth
+threads (BSW, BSF, G) and of ISO 7-1 (Rp; R and Rc with <code>taper</code>): flanks at
+27.5° to the radius, half a pitch wide at the pitch diameter, flat
+crests and roots P/6 wide on the size&rsquo;s major and minor diameters (the
+standard&rsquo;s truncation), so that the thread fits standard mating parts;
+with <code>rounded</code> (below) the standard&rsquo;s rounded crests and roots instead.
+A taper pipe thread (NPT, ISO 7-1&rsquo;s R and Rc) is modelled only with <code>taper</code>: a
+straight one fails (&ldquo;an ISO 7-1 thread cannot be modeled straight:
+…&rdquo;). Otherwise cosmetic: no geometry, listed by the <code>threads</code> query (a
+cosmetic thread&rsquo;s end chamfers, below, its undercut and a tapering taper
+pipe thread&rsquo;s cone are cut into the geometry). The 60° profile is ISO
+68-1&rsquo;s: flanks at 30° to the radius, half a pitch wide at the pitch
+diameter, flat crests and roots on the major and minor diameters. Along
+the threaded part the material becomes the thread: removed beyond the
+profile, and added up to the crest where the face lies inside it (a
+shaft thinner than the major diameter, a bore wider than the minor one;
+a face within micrometres of the crest is taken as the crest: <a href="#a-face-at-its-crest">A face
+at its crest</a>
+). The part ends in planes across
+the axis, and runs out through ends of the face with no material beyond
+them (a shaft&rsquo;s free end, a hole&rsquo;s mouth). A straight one&rsquo;s grooves also
+run out by a pitch through an end of the face beyond which material
+lies only on the material&rsquo;s side of the crest: a cone or a countersink
+that opens away from a hole&rsquo;s thread, a shaft&rsquo;s end chamfer or a neck
+narrowing away from its thread. They cut into that face as far as they
+reach it and fade out of it, with no flat, unthreaded lip at the face&rsquo;s
+end. Material past the end on the crest&rsquo;s other side (a hole&rsquo;s floor, a
+hole or shaft going on, a shoulder) stops them flat at the end, as does
+<code>ends</code> <code>flat</code>. A run-out through a free end or into such a cone ends
+short of material it would meet within that pitch past a clear stretch,
+such as a blind hole&rsquo;s floor or a shaft&rsquo;s shoulder behind a relief
+groove narrower than a pitch, with either <code>ends</code> (<a href="#run-outs-short-of-the-material-past-an-end">Run-outs short of the
+material past an end</a>
+). A
+partial thread&rsquo;s ends inside the face run out along a chamfer&rsquo;s cone
+where <code>chamfer</code> asks for them (below).</li>
+<li><code>diameters</code> (modelled, or a tapering taper pipe thread): <code>{&quot;major&quot;: D, &quot;minor&quot;: D1, &quot;pitch&quot;: D2}</code>, the profile&rsquo;s diameters, e.g. a tolerance
+class&rsquo;s (the middles of its tolerances, as <code>.f3d</code> designs store them:
+M10x1.5 6g is 9.85, 8.141, 8.928); the size&rsquo;s basic diameters (D, D1 =
+D − 5H/4, D2 = D − 3H/4) when left out, a trapezoidal thread&rsquo;s with its
+crest clearance (below). A taper pipe thread&rsquo;s are those where it
+starts (below). A custom thread&rsquo;s need no core of the calculated
+profile (<a href="#a-custom-threads-own-profile-diameters">its own profile
+diameters</a>
+).</li>
+<li><code>rounded</code> (<code>true</code>; a modelled straight Whitworth thread, BSW, BSF or
+G, or a custom thread on the Whitworth basis, of one start without
+extra clearance): its crests and roots rounded as the standard&rsquo;s
+profile has them, r = 0.137329 P. Each crest is one arc tangent to both
+flanks whose top touches the crest diameter (an external thread&rsquo;s major
+one, an internal thread&rsquo;s minor one); each root is two arcs tangent to
+the flanks that touch the root diameter, with a flat between them where
+the diameters leave room (a class&rsquo;s diameters shallower than the basic
+profile; the basic profile&rsquo;s arcs meet). The flanks, at 27.5° to the
+radius, follow from the arcs: the pitch diameter is not used. Without
+it the crests and roots are flat (above). Refused on a cosmetic thread
+(&ldquo;only a modeled thread has rounded crests and roots&rdquo;), another
+standard, extra clearance and several starts; a shell&rsquo;s wall does not
+follow it. The <code>.f3d</code> import sets it on the modelled Whitworth threads
+of a design, whose bodies keep them so. The Thread panel&rsquo;s Rounded
+Crests and Roots check sets it and keeps it on edit (app/COMMANDS.md).</li>
+<li><code>whole_faces</code> (<code>true</code>; modelled only): each flank, root and crest one
+face over all the turns instead of a face a turn (<a href="#a-modelled-threads-faces-whole">A modelled thread&rsquo;s
+faces whole</a>
+).</li>
+<li><code>taper</code> (<code>true</code>; taper pipe threads <code>npt</code> and <code>iso_taper</code> only): the
+thread is tapered 1:16 on the diameter. Without it a taper pipe thread
+is straight: cosmetic only, its size&rsquo;s diameters, no cone, its end
+chamfers cut. The Thread panel sets it for new NPT and ISO 7-1 threads
+(<em>Tapered</em>). A tapering thread&rsquo;s diameters shrink by 1/16 of the length
+into an internal thread from where it starts and grow along an external
+one. It starts at the face&rsquo;s free end (nothing of the body beyond it: a
+hole&rsquo;s mouth, a shaft&rsquo;s end) where only one end is free, else at the
+end <code>location</code> names (<code>high_end</code> by default; a part measured from it
+starts there). Its diameters there are the size&rsquo;s unless given: NPT
+(ASME B1.20.1) the pitch diameter E1 = E0 + L1/16 at an internal
+thread&rsquo;s opening (the hand-tight plane) and E0 = D − (0.05 D + 1.1) P
+at an external thread&rsquo;s end, the major and minor diameters h = 0.8 P
+above and below it; ISO 7-1 the gauge diameter (the major diameter) at
+an <code>Rc</code> thread&rsquo;s opening and the gauge length before it at an <code>R</code>
+thread&rsquo;s end, h = 0.640327 P. Even cosmetic it changes the geometry:
+it cuts the cone of its minor diameter out of a bore (the tapered bore
+of a tapped pipe hole) or what lies outside the cone of its major
+diameter off a shaft, over its part, where the cone lies off the face;
+the cone&rsquo;s faces are named <code>&lt;feature&gt;:thread_taper(&lt;face&gt;)</code>. A modelled
+NPT thread sweeps its profile, flanks square to the axis, along the
+tapered helix (no teeth are added where the face lies inside the crest:
+they stay short, as a tap leaves them). It has no end chamfers:
+<code>chamfer</code> is left out with a warning (not refused). The <code>threads</code> query
+gives its <code>taper</code> (0.0625), <code>start_major_diameter</code> and
+<code>start_minor_diameter</code> (where it starts: the size&rsquo;s
+<code>ThreadData::taper_start</code>, or its given <code>diameters</code>), <code>gauge_length</code>
+(how far from where it starts its gauge plane lies: 0 for an internal
+thread, whose gauge plane is at its opening; ISO 7-1&rsquo;s gauge length or
+NPT&rsquo;s L1 along an external one, from its small end) and
+<code>gauge_major_diameter</code> (its major diameter there: ISO 7-1&rsquo;s gauge
+diameter, NPT&rsquo;s at the hand-tight plane; <code>gauge_plane</code> in
+<code>core/model/src/document/threads.rs</code>).</li>
+<li><code>angle</code> (modelled only): the thread turned about its axis (right-hand
+rule), 0 when left out. At angle 0, with the axis pointing up (+Z; axes
+across Z towards +Y, the X axis towards +X), from the face&rsquo;s end at the
+low end of that axis and at the reference direction (the X axis
+projected across the axis; Y for axes within about 25° of X), an
+external thread&rsquo;s groove spans the first half pitch at the pitch
+diameter, an internal thread&rsquo;s tooth the same half pitch (a bolt and a
+nut threaded from the same plane mate).</li>
+<li><code>length</code> and <code>offset</code>: part of each face, from the end its cylinder&rsquo;s
+axis points to (<code>location</code>: <code>high_end</code>, default) or from the other
+(<code>low_end</code>); the whole face when left out. A thread over the whole face
+takes a <code>location</code> too: the start and the end of <code>chamfer</code> and
+<code>undercut</code> are measured from it. Tests:
+<code>core/model-tests/features-holes/src/thread_location_6672_tests.rs</code> (the
+mock kernel), <code>tools/cli/tests/thread_location_6672.json</code>.</li>
+<li><code>radial_clearance</code> and <code>flank_clearance</code> (modelled only, lengths of 0 or
+more, 0 when left out): extra clearance for a looser fit, e.g. for 3D
+printing, on top of the profile&rsquo;s diameters (the size, class, pitch,
+hand and extent stay). <code>radial_clearance</code> moves the whole profile
+(crests, roots, flanks and the pitch diameter) along the radius away
+from the material, per side: an internal thread&rsquo;s diameters grow by
+twice it, an external thread&rsquo;s shrink (0.2 changes each diameter by
+0.4). Then <code>flank_clearance</code> moves each flank that far perpendicular to
+itself into the tooth (not along the axis, not a scale factor): an
+external thread&rsquo;s teeth get thinner, an internal thread&rsquo;s grooves
+wider; the flank angle, the pitch and the crest and root radii stay, so
+each flank moves <code>flank_clearance / cos 30°</code> along the axis and the
+crests narrow by twice that. Clearance on both mating parts adds up.
+A negative or non-finite value is refused; a flank clearance that
+leaves the crest narrower than P/50, or a radial clearance that leaves
+an external thread no core, fails the feature. The largest flank
+clearance a thread takes is (crest - P/50) cos 30° / 2, the crest
+without clearance being P/4 inside and P/8 outside for the basic
+profile: 0.0996 mm on an internal M6x1, 0.0455 mm on an external one.
+The failure names it, rounded down (&ldquo;this thread takes a flank
+clearance of at most 0.0995 mm&rdquo;).
+<ul>
+<li>The printed-fit parameter <code>thread_flank_clearance</code> itself as the
+<code>flank_clearance</code> (the panels&rsquo; default, <a href="printing.md#printed-fit-parameters">Printed fit
+parameters</a>
+) is a printer&rsquo;s fit shared by
+threads of every size: on a pitch too fine for it, the thread uses the
+largest flank clearance it takes instead (a micrometre below the
+limit), so a new M6x1 in a 5 mm bore is made with the default 0.1 mm.
+The parameter keeps its value; a value that fits is used as it is. A
+number or any other expression is used as given and fails as above
+when it is too large.</li>
+</ul>
+</li>
+<li><code>chamfer</code>: <code>&quot;start&quot;</code>, <code>&quot;end&quot;</code> or <code>&quot;both&quot;</code>, none when left out: a cone
+cut at those ends of each face, before the profile, so that the first
+turn starts on the cone and leaves no knife edge. The start is the end
+<code>location</code> names (<code>high_end</code> by default, also for a thread over the
+whole face), the end the other one. Only free ends get one: ends the
+thread reaches with nothing of the body beyond them (a shaft&rsquo;s free
+end, a hole&rsquo;s mouth; not the shoulder under a bolt&rsquo;s head, nor a cone or
+countersink the grooves run out into: it is the chamfer already). An
+external thread&rsquo;s cone widens from <code>chamfer_diameter</code> at the end into
+the material at <code>chamfer_angle</code> to the axis, cutting off what lies
+outside it; an internal thread&rsquo;s (a countersink) narrows from
+<code>chamfer_diameter</code>, cutting off what lies inside it. A cosmetic thread
+gets the same cones (its only geometry), and the <code>threads</code> query starts
+its rings where a cone meets the cylinder.
+<ul>
+<li>At a modelled straight thread&rsquo;s end inside the face (a partial
+thread&rsquo;s) the chamfer is the thread&rsquo;s run-out: the grooves, and the
+cut of the face to the crest, go on past the end inside a cone at
+<code>chamfer_angle</code>, for an internal thread narrowing from the major
+diameter (the root, moved by a radial clearance) at the end to the
+face&rsquo;s diameter, for an external one widening from the minor diameter
+to the face&rsquo;s, so that they fade out of the face with no flat wall;
+<code>chamfer_diameter</code> does not apply there. The run-out ends at the
+face&rsquo;s end. Without a chamfer at that end, the end stays flat. A
+cosmetic thread&rsquo;s end inside the face gets nothing.</li>
+</ul>
+</li>
+<li><code>ends</code> (modelled only): <code>run_out</code> (the run-outs above) or <code>flat</code>: the
+grooves stop flat at every end that is not free (a cone or countersink
+that opens away from the thread too), and no run-out along a chamfer at
+an end inside the face. An <code>add_feature</code> or <code>edit_feature</code> of a
+modelled thread without it gives <code>run_out</code>, and the design file stores
+it with every modelled thread. A modelled thread stored without <code>ends</code>
+in a design file is read as <code>flat</code>, so that the design keeps its shape
+and what refers to its threads&rsquo; ends (a chamfer or fillet on an edge of
+an end, its pieces&rsquo; names) keeps working; saving writes <code>flat</code>, and an
+edit of the thread without <code>ends</code> gives it the run-outs. An import sets
+it to what the source program does: the <code>.f3d</code> import <code>flat</code> (the
+file&rsquo;s threads end at their faces&rsquo; ends and leave a cone&rsquo;s lip), the
+FreeCAD and <code>.solidcraft</code> imports <code>run_out</code> (their grooves run on
+through a countersink or cone at a face&rsquo;s end). Ignored on a cosmetic
+thread.</li>
+<li><code>chamfer_angle</code>: the cone&rsquo;s angle to the axis, between 0 and 90°; 45°
+when left out (inside: a 90° countersink).</li>
+<li><code>chamfer_diameter</code>: the cone&rsquo;s diameter at the end. When left out it
+follows the size (a size change changes it; the <code>thread_chamfer</code> query
+gives it): an external thread&rsquo;s minor diameter less P/10, an internal
+thread&rsquo;s major diameter plus P/10 (from the size table), and further in
+(out) when a modelled thread&rsquo;s root lies beyond that (a class&rsquo;s minor
+diameter, a radial clearance), so that no groove reaches the end&rsquo;s
+plane. A diameter that leaves the cone outside the thread (an external
+one not smaller than the face and the crest, an internal one not larger
+than the bore and the crest), or chamfers deeper than the thread is
+long, fail the feature. Only with <code>chamfer</code>.</li>
+<li><code>fade</code> (optional): a modelled straight thread&rsquo;s fade past ends of its
+part inside the face, <code>{&quot;length&quot;: l, &quot;ends&quot;: &quot;end&quot;}</code>; see <a href="#thread-depth-and-fade">Thread depth
+and fade</a>
+.</li>
+<li><code>undercut</code> (optional): a groove at an end of the thread; see <a href="#thread-undercuts-from-public-tables">Thread
+undercuts from public tables</a>
+.</li>
+<li><code>custom</code>, <code>starts</code>: a size of one&rsquo;s own and a modelled thread&rsquo;s number
+of starts (<a href="#custom-and-multi-start-threads-modelled-trapezoidal-threads">Custom and multi-start
+threads</a>
+).</li>
+<li><code>add_feature</code> of a thread takes <code>fit_faces</code> (and <code>shared</code>): the thread
+added and its faces fitted to it in one undo step (<a href="#fitting-the-face-to-the-thread">Fitting the face to
+the thread</a>
+).</li>
+</ul>
+<p>A modelled thread&rsquo;s new faces (flanks, crests and roots) are
+<code>thread(&lt;face&gt;)</code>, the chamfers&rsquo; cones <code>thread_chamfer_low(&lt;face&gt;)</code> and
+<code>thread_chamfer_high(&lt;face&gt;)</code> (the low and high end along the axis of
+the face&rsquo;s cylinder). The thread&rsquo;s pieces, a crest, two flanks and a root
+a turn, and the threaded face&rsquo;s pieces are numbered by their place along
+the axis (their centres of mass along it, then from it, then their
+areas), the same on every platform; the numbers start at the pieces'
+count, <code>thread(&lt;face&gt;)#57</code> to <code>#113</code> for 57 pieces. A piece also keeps an
+older number of its own where that number was the same on every platform
+(pieces at the thread&rsquo;s ends); a reference saved to a piece of a whole
+turn by such a number finds no face and is reported, to be picked again.
+The work is local: only the body&rsquo;s faces near the thread take part, so a
+large body does not slow it down. Imported threads have no end chamfers:
+the thread properties the imports read (<code>core/import/SCHEMA.md</code>,
+<code>ThreadFeature</code>) include none; a chamfer in those designs is a feature of
+its own.</p>
+<h4 data-hextra-search-id="a-modelled-threads-end-pieces">A modelled thread&rsquo;s end pieces<span class="hx:absolute hx:-mt-20" id="a-modelled-threads-end-pieces"></span>
+    <a href="#a-modelled-threads-end-pieces" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The numbers along the thread change with the pieces&rsquo; count: more or fewer
+turns (a length, an offset, a pitch or a profile change) renumber every
+piece, the pieces at the thread&rsquo;s ends too. So each piece of a modelled
+thread is also named by its place from the nearer end of the face, from 0
+at the end: <code>low_thread(&lt;face&gt;)#k</code> from the face&rsquo;s low end and
+<code>high_thread(&lt;face&gt;)#k</code> from its high end (the ends along the face&rsquo;s
+cylinder&rsquo;s axis, as the chamfers&rsquo; cones name them). A piece has one of
+them, from the end it lies nearer to, besides its number along the
+thread. These names come first, so the piece&rsquo;s edges are named after
+them: the edge where the thread meets the plain rest of its face, a
+chamfer&rsquo;s cone or the body&rsquo;s end face keeps its name,
+<code>E{F3:side(c51[c57,c61])|F26:high_thread(F3:side(c51[c57,c61]))#0}</code>,
+when turns come or go at the other end. Pieces of whole turns in the
+middle may change their end and place.</p>
+<p>A reference that names the end&rsquo;s edge by the piece&rsquo;s number along the
+thread (<code>E{F26:thread(F3:side(c51[c57,c61]))#22|F3:side(c51[c57,c61])}#0</code>)
+finds it again after a change of the pieces&rsquo; count (<a href="core.md#faces-edges-and-vertices-a-sketch-change-renamed">Faces, edges and
+vertices a sketch change renamed</a>
+).</p>
+<h4 data-hextra-search-id="custom-and-multi-start-threads-modelled-trapezoidal-threads">Custom and multi-start threads, modelled trapezoidal threads<span class="hx:absolute hx:-mt-20" id="custom-and-multi-start-threads-modelled-trapezoidal-threads"></span>
+    <a href="#custom-and-multi-start-threads-modelled-trapezoidal-threads" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;thread&#34;</span>, <span style="color:#f92672">&#34;faces&#34;</span>: [{<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c1)&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thread&#34;</span>: {<span style="color:#f92672">&#34;standard&#34;</span>: <span style="color:#e6db74">&#34;custom&#34;</span>, <span style="color:#f92672">&#34;right_handed&#34;</span>: <span style="color:#66d9ef">true</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;custom&#34;</span>: {<span style="color:#f92672">&#34;major&#34;</span>: <span style="color:#e6db74">&#34;12 mm&#34;</span>, <span style="color:#f92672">&#34;pitch&#34;</span>: <span style="color:#e6db74">&#34;3 mm&#34;</span>}, <span style="color:#f92672">&#34;starts&#34;</span>: <span style="color:#ae81ff">2</span>, <span style="color:#f92672">&#34;modeled&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li>A custom thread (<code>&quot;standard&quot;: &quot;custom&quot;</code>) takes its size from <code>custom</code>:
+<code>major</code> (the major diameter D) and <code>pitch</code> (P), expressions, so it
+follows parameter changes, or a size of a thread library
+(<code>library_size</code>, <a href="#thread-libraries-of-ones-own">Thread libraries of one&rsquo;s
+own</a>
+). It has no <code>thread.designation</code>;
+without <code>custom.basis</code> it is the 60-degree profile of ISO 68-1 at that
+size: D1 = D − 5H/4, D2 = D − 3H/4, H = 0.866025 P. The pitch must leave
+a core (P &lt; 0.9238 D; &ldquo;too coarse&rdquo; otherwise). It may be based on
+another standard (<code>custom.basis</code>), have a designation of its own
+(<code>custom.designation</code>) and a class of its basis (<code>thread.class</code>;
+<a href="#custom-threads-with-a-basis-a-designation-and-a-class">Custom threads with a basis, a designation and a
+class</a>
+).
+Cosmetic or modelled like a size of the table, with the same
+<code>diameters</code>, clearances, <code>angle</code>, part and end chamfers (their default
+diameter from its minor or major diameter). Without <code>custom</code> the
+feature fails (&ldquo;a custom thread needs its size&rdquo;), and <code>custom</code> on a
+standard size fails. The <code>threads</code> query lists it with <code>standard</code>
+<code>custom</code> and <code>designation</code> its own or <code>&lt;D&gt;x&lt;P&gt;</code> (<code>12x3</code>). A tapped hole
+takes the same <code>custom</code> in its <code>thread</code> (its bore the basis&rsquo;s D1).</li>
+<li><code>starts</code> (an expression, a whole number from 1 to 64; 1 when left
+out): a modelled thread&rsquo;s number of starts. Its grooves are evenly
+spaced round the axis, a pitch apart along it, each on a helix of lead
+<code>starts</code> × P: the first is placed as <code>angle</code> says, rising a lead a turn,
+the others are it turned by 360°/<code>starts</code>. In every section through the
+axis its profile is a single-start thread&rsquo;s of the same pitch. A
+designation with a lead gives its own starts (<code>Tr10x4(P2)</code>: 2, lead 4);
+<code>starts</code> may only repeat it (&ldquo;Tr10x4(P2) has 2 starts …&rdquo;). Any size
+takes <code>starts</code>; the Thread and Hole panels offer it for Custom. The
+<code>threads</code> query gives a multi-start thread&rsquo;s <code>starts</code> and <code>lead</code>.</li>
+<li>A trapezoidal thread is modelled with the profile of ISO 2901: flanks
+at 15° to the radius (a 30° included angle), half a pitch wide at the
+pitch diameter d2 = d − P/2, flat crests and roots, and the standard&rsquo;s
+crest clearance <code>ac</code> (0.15 mm for P 1.5, 0.25 mm for P 2 to 5, 0.5 mm
+for P 6 to 12, 1 mm from P 14): an external thread&rsquo;s root d3 = d − 2
+(P/2 + ac), an internal thread&rsquo;s D4 = d + 2 ac, its crest D1 = d − P
+(Tr10x2: 10, 7.5, 9 outside; 10.5, 8, 9 inside). Extra flank clearance
+moves the 15° flanks: <code>flank_clearance / cos 15°</code> along the axis, at
+most (crest − P/50) cos 15° / 2 (0.3342 mm on an external Tr10x2, whose
+crest is 0.366 P).</li>
+<li>The kernel gets them as <code>ThreadSpec::starts</code> and
+<code>ThreadSpec::flank_angle</code> (<code>geometry/include/mitcad/geometry/thread.hpp</code>).</li>
+</ul>
+<h4 data-hextra-search-id="custom-threads-with-a-basis-a-designation-and-a-class">Custom threads with a basis, a designation and a class<span class="hx:absolute hx:-mt-20" id="custom-threads-with-a-basis-a-designation-and-a-class"></span>
+    <a href="#custom-threads-with-a-basis-a-designation-and-a-class" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A custom thread of a <code>thread</code> feature or a tapped <code>hole</code> may name the
+standard it is based on and a designation in its <code>custom</code> size, and a
+class in its <code>thread</code>:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;thread&#34;</span>, <span style="color:#f92672">&#34;faces&#34;</span>: [{<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c1)&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thread&#34;</span>: {<span style="color:#f92672">&#34;standard&#34;</span>: <span style="color:#e6db74">&#34;custom&#34;</span>, <span style="color:#f92672">&#34;class&#34;</span>: <span style="color:#e6db74">&#34;6h&#34;</span>, <span style="color:#f92672">&#34;right_handed&#34;</span>: <span style="color:#66d9ef">false</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;custom&#34;</span>: {<span style="color:#f92672">&#34;major&#34;</span>: <span style="color:#ae81ff">10</span>, <span style="color:#f92672">&#34;pitch&#34;</span>: <span style="color:#ae81ff">0.5</span>, <span style="color:#f92672">&#34;designation&#34;</span>: <span style="color:#e6db74">&#34;M10x0.5&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;modeled&#34;</span>: <span style="color:#66d9ef">true</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;thread&#34;</span>, <span style="color:#f92672">&#34;faces&#34;</span>: [{<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c1)&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thread&#34;</span>: {<span style="color:#f92672">&#34;standard&#34;</span>: <span style="color:#e6db74">&#34;custom&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;custom&#34;</span>: {<span style="color:#f92672">&#34;major&#34;</span>: <span style="color:#ae81ff">20.32</span>, <span style="color:#f92672">&#34;pitch&#34;</span>: <span style="color:#e6db74">&#34;25.4 mm / 36&#34;</span>, <span style="color:#f92672">&#34;basis&#34;</span>: <span style="color:#e6db74">&#34;whitworth&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;designation&#34;</span>: <span style="color:#e6db74">&#34;RMS 0.8 in - 36&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;modeled&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;rounded&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>custom.basis</code>: <code>iso_metric</code> (the default, left out of a saved design),
+<code>unified</code>, <code>whitworth</code> or <code>trapezoidal</code>. The thread takes that
+standard&rsquo;s formulas at its own <code>major</code> and <code>pitch</code> (<code>ThreadData::new</code>),
+its flank angle (30, 27.5 or 15 degrees), a trapezoidal basis&rsquo;s crest
+clearance once (<code>ThreadData::profile</code>: a custom Tr12x3 is cut as the
+table&rsquo;s Tr12x3) and a Whitworth basis&rsquo;s <code>rounded</code> (Rounded Crests and
+Roots, a Thread feature&rsquo;s only, as for a Whitworth size). Any other
+value is refused. The ISO metric basis is the 60-degree profile of ISO
+68-1. The size is never looked up by its designation.</li>
+<li><code>custom.designation</code>: literal text naming the base size, without class,
+hand, lead or starts; outer spaces are taken off by the command, line
+breaks and other control characters are refused, at most 128
+characters, case kept. Nothing is read from it. Left out (empty), the
+thread is named <code>&lt;major&gt;x&lt;pitch&gt;</code> (<code>10x0.5</code>).</li>
+<li><code>thread.class</code>: none, or one of the basis&rsquo;s classes (<code>thread_sizes</code>).
+It is checked as a table size&rsquo;s: a tapped hole refuses an external
+class (<code>class 6g is for external threads; use 6H for a hole</code>) and
+changes nothing; a Thread on a shaft with an internal one fails with
+the same words for its side; a class of another standard is refused
+(<code>unknown Unified thread class 6g</code>). It is a label: no geometry changes
+with it.</li>
+<li>A tapped hole&rsquo;s bore is the basis&rsquo;s basic minor diameter. A custom
+thread stored without a basis, designation or class is ISO metric,
+without a designation and a class; opening and saving adds none.</li>
+</ul>
+<p>Texts: the thread&rsquo;s designation (its own, else <code>10x0.5</code>) is the
+<code>threads</code> query&rsquo;s <code>designation</code> and is written in hole callouts
+(<code>M10x0.5 - 6H LH</code>, <code>10x0.5 - 6H</code> without a designation) and in the
+drawings&rsquo; hole tables and thread texts that take it from there. The
+<code>threads</code> query lists a custom thread&rsquo;s <code>basis</code> and <code>pitch_diameter</code>
+too. CAM writes a custom tapped hole by its values (<code>10x0.5</code>) and takes
+the basis&rsquo;s diameters.</p>
+<p>Queries: <code>thread_sizes</code>&rsquo; <code>custom</code> entry lists <code>bases</code>, each with <code>basis</code>,
+<code>title</code> (the standard&rsquo;s), <code>classes_external</code>, <code>classes_internal</code> and
+<code>designation_prefix</code> (<code>M</code>, <code>Tr</code>; null where the panels&rsquo; Use Suggested
+Designation offers none: <code>ThreadBasis::suggested_designation</code> writes
+<code>&lt;prefix&gt;&lt;major&gt;x&lt;pitch&gt;</code> in millimetres with up to four decimals).
+<code>thread_chamfer</code> and <code>thread_undercut</code> take a custom thread&rsquo;s <code>basis</code>
+beside its <code>major</code> and <code>pitch</code> (ISO metric when left out).</p>
+<p>Code: <code>core/model-leaves/src/features/thread_table.rs</code> (<code>ThreadBasis</code>,
+<code>ThreadData::custom_on</code>, <code>ThreadData::family</code>, <code>check_designation</code>),
+<code>core/model/src/features/thread.rs</code> (<code>CustomSize</code>, <code>check_custom</code>,
+<code>check_custom_class</code>, <code>size_of</code>), <code>core/model/src/features/hole.rs</code>,
+<code>core/model/src/document.rs</code> (the designation&rsquo;s outer spaces),
+<code>core/model/src/document/threads.rs</code>, <code>core/model-api/src/threads.rs</code>,
+<code>core/model-api/src/hole_callouts.rs</code>.
+Tests: <code>core/model-tests/features-holes/src/custom_thread_basis_tests.rs</code>,
+<code>core/model-tests/drawing-views/src/hole_callout_tests.rs</code>
+(<code>a_tapped_custom_hole_gives_its_designation_and_class</code>), the unit tests
+of <code>thread_table.rs</code> (<code>custom_threads_take_the_rules_of_their_basis</code>,
+<code>custom_designations_are_one_line_of_at_most_128_characters</code>).</p>
+<h4 data-hextra-search-id="thread-libraries-of-ones-own">Thread libraries of one&rsquo;s own<span class="hx:absolute hx:-mt-20" id="thread-libraries-of-ones-own"></span>
+    <a href="#thread-libraries-of-ones-own" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Thread sizes of one&rsquo;s own live in <strong>My library</strong> (<code>user</code>) and <strong>This
+project</strong> (<code>project</code>), beside the built-in sizes, which are locked.
+Model: <code>core/model-leaves/src/thread_library.rs</code>,
+<code>core/model/src/document/thread_library.rs</code>; API:
+<code>core/model-api/src/thread_library.rs</code>.</p>
+<p><strong>Files.</strong> A place&rsquo;s sizes are lists, one JSON file per list in its folder
+of threads: <code>threads/</code> of the user&rsquo;s library folder (<code>MITCAD_PRINT_LIBRARY_DIR</code>
+or the one the application sets) and <code>print-library/threads/</code> of the
+project. A list file:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;format&#34;</span>: <span style="color:#e6db74">&#34;mitcad-thread-list&#34;</span>, <span style="color:#f92672">&#34;schema&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Microscope&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;sizes&#34;</span>: [{<span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;rms-08&#34;</span>, <span style="color:#f92672">&#34;version&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;basis&#34;</span>: <span style="color:#e6db74">&#34;whitworth&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;designation&#34;</span>: <span style="color:#e6db74">&#34;RMS 0.8 in - 36&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;major&#34;</span>: {<span style="color:#f92672">&#34;in&#34;</span>: <span style="color:#ae81ff">0.8</span>}, <span style="color:#f92672">&#34;pitch&#34;</span>: {<span style="color:#f92672">&#34;tpi&#34;</span>: <span style="color:#ae81ff">36</span>}}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li>A size&rsquo;s <code>id</code> is unique among all lists of its place and has nothing to
+do with the file&rsquo;s name or the designation (1 to 64 letters, digits,
+<code>-</code>, <code>_</code>, <code>.</code>; new ones are random, <code>t</code> and 12 hex digits). <code>version</code> is
+1 when made and one more for each change of its content.</li>
+<li><code>basis</code>: <code>iso_metric</code>, <code>unified</code>, <code>whitworth</code> or <code>trapezoidal</code> (a custom
+thread&rsquo;s bases). <code>designation</code>: required, unique within its list, one
+line of at most 128 characters.</li>
+<li><code>major</code>: exactly one of <code>mm</code> or <code>in</code>; <code>pitch</code>: exactly one of <code>mm</code>, <code>in</code>
+or <code>tpi</code>. Fixed positive numbers (no expressions), straight, one start,
+leaving the basis&rsquo;s profile a core.</li>
+<li>A list loads whole or not at all: a failing list is reported (<code>problems</code>:
+its file, the record <code>size 2 (M12x0.5)</code> and why) and adds no sizes; the
+others load. A file of a newer <code>schema</code> is not loaded and is reported. An
+id used in two lists of a place makes every list that holds it invalid,
+each reported; unrelated lists load. The folders are read on every call
+(the window&rsquo;s Refresh asks again), so a list put there by hand loads by
+these rules.</li>
+<li><strong>Shadowing:</strong> where My library and This project hold the same id, the
+project&rsquo;s size is offered and the user&rsquo;s is <code>shadowed</code> (not choosable).
+The same designation alone never shadows.</li>
+<li><strong>Conflicts:</strong> the same place, id and version with other normalized
+content (basis, designation, major diameter and pitch in mm; the same
+values in other units are no conflict) than a design&rsquo;s saved copy or than
+what was loaded earlier in the session marks the size <code>conflict</code> (why): it
+cannot be chosen or taken as an update until its id or version is
+corrected. Saved features do not change.</li>
+</ul>
+<p><strong>Choosing a size.</strong> A thread&rsquo;s <code>custom</code> (a tapped hole&rsquo;s
+<code>thread.custom</code>) may be <code>{&quot;library_size&quot;: {&quot;library&quot;: &quot;project&quot;, &quot;id&quot;: &quot;rms-08&quot;, &quot;project&quot;: &quot;&lt;project folder&gt;&quot;}}</code>, or by designation
+<code>{&quot;library_size&quot;: {&quot;designation&quot;: &quot;RMS 0.8 in - 36&quot;, &quot;basis&quot;: &quot;whitworth&quot;}}</code> (<code>basis</code> optional): among the choosable library sizes
+(built-in sizes are chosen by <code>standard</code> and <code>designation</code>), it succeeds
+only when exactly one is left, else it fails listing each candidate&rsquo;s
+basis, place and list. The command then stores a named custom thread
+(<code>thread.standard</code> <code>custom</code>) with the size&rsquo;s major diameter and pitch in
+mm, its basis and designation, and its origin:
+<code>&quot;origin&quot;: {&quot;library&quot;: &quot;project&quot;, &quot;id&quot;: &quot;rms-08&quot;, &quot;version&quot;: 1}</code> (and
+<code>declined</code>, see below). The feature never reads the library to rebuild.
+<code>add_feature</code> and <code>edit_feature</code> with <code>library_size</code> are of the file IO
+class.</p>
+<p><strong>Detaching.</strong> A committed edit that changes the basis, the resolved major
+diameter or pitch, or the designation takes the origin away (undoable); the
+same values in other units, the class, the hand, the starts, the length,
+Rounded Crests and Roots and the clearances do not. An edit that does not
+name the origin keeps it while those stay.</p>
+<p><strong>Queries.</strong></p>
+<ul>
+<li><code>thread_sizes</code> with <code>&quot;library&quot;: true</code> (and <code>project</code>) adds <code>library</code>:
+<code>sizes</code> (each <code>library</code>, <code>place</code> (its title), <code>list</code>, <code>id</code>, <code>version</code>,
+<code>basis</code>, <code>designation</code>, <code>major</code> and <code>pitch</code> as stored, <code>major_diameter</code>
+and <code>pitch_mm</code> in mm, <code>minor_diameter</code>, <code>pitch_diameter</code>, <code>shadowed</code>,
+<code>choosable</code>, <code>conflict</code> when conflicting) and <code>problems</code> (<code>library</code>,
+<code>file</code>, <code>record</code>, <code>message</code>, <code>text</code>). Its class is then file IO.</li>
+<li><code>thread_library</code> (<code>project</code>): <code>places</code> (each <code>library</code>, <code>title</code>,
+<code>folder</code> and <code>lists</code>: <code>name</code>, <code>file</code>, <code>stamp</code> and <code>sizes</code> as above),
+<code>problems</code>, the design&rsquo;s <code>copies</code> (<code>feature</code>, <code>name</code>, <code>library</code>, <code>id</code>,
+<code>version</code>, <code>declined</code>, <code>designation</code>) and <code>updates</code> (<code>feature</code>, <code>name</code>,
+<code>library</code>, <code>id</code>, <code>from_version</code>, <code>size</code>): a newer version at a use&rsquo;s
+origin, not a version declined, not conflicting.</li>
+<li><code>thread_library_import</code> (<code>library</code>, <code>path</code>, <code>clashes</code>, <code>project</code>): what
+Import List… would do (as <code>thread_library.import_list</code> answers), nothing
+written; without <code>clashes</code> it lists the <code>clashes</code> instead of refusing.</li>
+</ul>
+<p><strong>Commands</strong> (namespace <code>thread_library.</code>, class file IO; each that writes
+is one undo step that writes the files back; <code>project</code> is the project&rsquo;s
+folder; <code>stamp</code> is a list&rsquo;s <code>stamp</code> as <code>thread_library</code> gave it: refused
+when the file changed outside MitCad since, so it is never overwritten
+silently; files are replaced whole or not at all):</p>
+<ul>
+<li><code>new_list</code> (<code>library</code>, <code>name</code>), <code>rename_list</code> (<code>library</code>, <code>list</code>, <code>name</code>,
+<code>stamp</code>; the file stays, no version changes), <code>delete_list</code> (<code>library</code>,
+<code>list</code>, <code>stamp</code>; designs keep their copies). A place&rsquo;s list names are
+unique.</li>
+<li><code>new_size</code> (<code>library</code>, <code>list</code>, <code>size</code>: <code>id</code> optional, <code>version</code> optional,
+<code>basis</code>, <code>designation</code>, <code>major</code>, <code>pitch</code>, <code>stamp</code>); the list is made when
+the place has none of that name.</li>
+<li><code>edit_size</code> (<code>library</code>, <code>id</code>, <code>size</code> with the fields that change, <code>id</code>
+for a new id, <code>version</code> given by hand to correct a conflict): a change of
+content raises the version once (past versions seen this session with
+other values); no change writes nothing.</li>
+<li><code>delete_size</code> (<code>library</code>, <code>id</code>, <code>stamp</code>).</li>
+<li><code>duplicate_size</code> (<code>from</code>: <code>{&quot;library&quot;, &quot;id&quot;}</code> or a built-in
+<code>{&quot;standard&quot;, &quot;designation&quot;}</code>, <code>library</code>, <code>list</code>): a new id, version 1;
+a built-in size must be straight, single-start and of one of the four
+bases (<code>M10x1</code> can, an NPT size and <code>Tr10x4(P2)</code> cannot). Unified and
+Whitworth sizes keep inches and threads per inch.</li>
+<li><code>copy_size</code> (<code>library</code>, <code>id</code>, <code>to</code>, <code>list</code>): the size with its id,
+version and values into the other place, which must not have the id.</li>
+<li><code>save_size</code> (<code>feature</code>, <code>library</code>, <code>list</code>, <code>designation</code>): Save as Size…;
+a custom thread&rsquo;s evaluated major diameter and pitch, basis and
+designation (<code>designation</code> when the thread has none; refused without
+one); not class, hand, starts or other options; the feature does not
+change.</li>
+<li><code>import_list</code> (<code>library</code>, <code>path</code>, <code>clashes</code>: <code>keep_existing</code>, <code>replace</code>
+or <code>keep_both</code>): the whole file is checked first (schema, records,
+uniqueness) and against the versions known (the place&rsquo;s, the session&rsquo;s,
+the design&rsquo;s copies&rsquo;); any failure or a known version conflict imports
+nothing. Sizes whose id and content match the place&rsquo;s are not duplicated
+and keep the higher version. Other clashing ids follow the one choice:
+Keep existing leaves them, Replace gives the place&rsquo;s size the file&rsquo;s
+content under its id with a version above the file&rsquo;s, the place&rsquo;s and
+every saved or session version known (place v2, file v3, design v4:
+v5), Keep both adds the file&rsquo;s size under an unused id. Added sizes go
+into a new list named as the file&rsquo;s (a taken name gets a number, <code>DIN 13-3 (2)</code>); nothing added, no list. The source file is not changed or
+followed. Answers <code>list</code>, <code>added</code>, <code>replaced</code> (<code>id</code>, <code>version</code>),
+<code>matched</code>, <code>kept</code>, <code>clashes</code>, <code>files</code>.</li>
+<li><code>export_list</code> (<code>library</code>, <code>list</code>, <code>path</code>): the list&rsquo;s file as stored.</li>
+<li><code>update</code> (<code>features</code>, all offered when left out): takes the newer
+versions, as one undo step; only the size&rsquo;s own fields change (basis,
+designation, major diameter, pitch, the origin&rsquo;s version); every chosen
+use is checked first and if one would fail none changes. <code>keep</code>
+(<code>features</code>): &ldquo;Keep these&rdquo;, each origin remembers the version declined
+(<code>declined</code>), which is not offered again.</li>
+</ul>
+<p>What library sizes leave as they are: the built-in sizes, their
+designations and order; undercuts take their row by the pitch and refuse
+a pitch without one; end chamfers follow the saved values; the size
+suggested for a picked face is a built-in coarse size; tap drills and
+bore rules; custom threads without an origin. CAM&rsquo;s Turn Threading does
+not offer library sizes.</p>
+<p>Tests: <code>core/model-leaves/src/thread_library_tests.rs</code> (units, records, newer
+schema, invalid lists, ids in two lists, shadowing, session conflicts,
+Duplicate&rsquo;s built-in sizes, import plans); <code>thread_library_tests</code> of
+<code>core/model-tests/features-holes</code> (the RMS size chosen without Custom and
+rebuilt without the library, a designation only names, choosing by
+designation, detaching, updates and Keep these, an update that would fail
+for one use, conflicts, the window&rsquo;s operations and versions, a moved list,
+import clashes and Replace after a restored library, a list copied by hand,
+undercuts and chamfers).</p>
+<h4 data-hextra-search-id="thread-depth-and-fade">Thread depth and fade<span class="hx:absolute hx:-mt-20" id="thread-depth-and-fade"></span>
+    <a href="#thread-depth-and-fade" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><strong>A tapped hole&rsquo;s thread depth.</strong> A <a href="#hole">hole</a>
+&rsquo;s <code>thread</code> with
+<code>length</code> runs that long from where the hole&rsquo;s wall starts (the hole&rsquo;s
+start, or the bottom of its counterbore, countersink or counterdrill),
+<code>offset</code> further down when given; without <code>length</code> it runs along the
+whole wall. The drill keeps its own <code>extent</code>: an M6 countersunk hole
+<code>{&quot;type&quot;: &quot;distance&quot;, &quot;depth&quot;: 15}</code> with <code>&quot;thread&quot;: {&quot;designation&quot;: &quot;M6x1&quot;, &quot;length&quot;: 10}</code> is drilled 15 deep and threaded 10. The <code>threads</code>
+query lists a cosmetic thread over its part only, a modelled one is cut
+over it, and the hole callout gives the thread&rsquo;s depth (<code>offset</code> +
+<code>length</code>) and then the drill&rsquo;s (<code>M6x1 - 6H ↧ 10</code>, <code>Ø4.92 ↧ 15</code>). A stored
+<code>length</code> and <code>offset</code> (an import&rsquo;s) are read and written as they are.</p>
+<p><strong>A modelled thread&rsquo;s fade.</strong> <code>fade</code> (optional) on a <a href="#thread">thread</a>
+
+feature, or on a hole&rsquo;s <code>thread</code>: past the asked ends of the thread&rsquo;s
+part, the grooves go on inside a cone from the root at the end (an
+internal thread&rsquo;s major diameter, an external thread&rsquo;s minor one) to
+the face (or the crest, where that lies further into the material) at
+the fade&rsquo;s length further along the axis, so that they taper out to the
+face over that span.</p>
+<ul>
+<li><code>length</code> (optional): the fade&rsquo;s length along the axis, greater than
+zero; 2.5 pitches of the size when left out (it follows the size: 2.5
+mm for M6x1). The 2.5 pitches are MitCad&rsquo;s default, not a standard&rsquo;s
+run-out.</li>
+<li><code>ends</code> (optional): <code>end</code> (the default), <code>start</code> or <code>both</code>, measured as
+<code>chamfer</code> is: the start is the end <code>location</code> names. On a hole&rsquo;s
+thread the start is at the hole&rsquo;s start and the end is the thread&rsquo;s
+deep end.</li>
+</ul>
+<p>A fade is only for a modelled straight thread with a <code>length</code> (<code>only a modeled thread fades out at its end</code>; <code>a tapered taper pipe thread does not fade out</code>; <code>a thread over the whole face has no room to fade out: give it a length</code>, a hole&rsquo;s <code>… whole wall …: give it a depth</code>). Each
+asked end must lie inside the face (<code>the thread reaches the end of the face where it is to fade out: a fade needs face past the thread</code>), and
+the face must go on at least the fade&rsquo;s length past it (<code>the thread's fade runs past the end of the face: shorten the fade or the thread</code>; a
+hole&rsquo;s says <code>wall</code>). A fade takes the place of Chamfer Ends&rsquo; run-out at
+its end and is cut with <code>ends</code> <code>flat</code> too; a free end&rsquo;s chamfer at the
+other end stays. Threads and holes without <code>fade</code> have none. The kernel&rsquo;s
+<code>ThreadSpec::fade</code> (<code>ThreadFadeOut</code>: the length and, per face, the low
+and high ends along the face&rsquo;s cylinder&rsquo;s axis) reaches the OCCT facade
+as <code>fade_length</code> and <code>fade_ends</code>
+(<code>geometry/include/mitcad/geometry/thread.hpp</code>), which refuses a fade
+that would run past the face&rsquo;s end.</p>
+<p>Code: <code>core/model/src/features/thread.rs</code> (<code>ThreadFade</code>,
+<code>check_fade_room</code>), <code>core/model/src/features/hole.rs</code>,
+<code>geometry/src/thread.cpp</code> (<code>plan_face</code>, <code>runout_limits</code>). Tests:
+<code>core/model-tests/features-holes/src/thread_fade_tests.rs</code> (mock
+kernel: an M6 hole&rsquo;s depth, span, callout and fade, the Thread feature&rsquo;s
+fade, the refusals, save and read), <code>test_thread_fades_out</code>
+(<code>geometry/tests/test_thread.cpp</code>, OCCT: the grooves inside the fade&rsquo;s
+cone at two lengths, an internal and an external thread),
+<code>tools/ui-thread-depth-fade-test.sh</code> (the panels).</p>
+<h4 data-hextra-search-id="thread-undercuts-from-public-tables">Thread undercuts from public tables<span class="hx:absolute hx:-mt-20" id="thread-undercuts-from-public-tables"></span>
+    <a href="#thread-undercuts-from-public-tables" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>undercut</code> (optional) on a <a href="#thread">thread</a>
+ feature, or on a
+<a href="#hole">hole</a>
+&rsquo;s <code>thread</code>: a groove at an end of the thread, so that a
+die or a tap can cut the thread up to there. It is cut into the
+geometry for a modelled and a cosmetic thread alike, after the thread;
+its faces are named <code>&lt;feature&gt;:thread_undercut(&lt;face&gt;)</code>, and drawings
+show it as any other geometry. Its dimensions come from the row for the
+thread&rsquo;s pitch of a published table:</p>
+<ul>
+<li>an external thread: ISO 4755:1983 (thread undercuts for external
+metric ISO threads; one form), as the Indian Standard IS 1369 (Part
+2):1993 reproduces it unchanged, freely available from
+Public.Resource.Org
+(<a href="https://law.resource.org/pub/in/bis/S01/is.1369.2.1993.pdf">https://law.resource.org/pub/in/bis/S01/is.1369.2.1993.pdf</a>
+);</li>
+<li>an internal thread (a blind tapped hole&rsquo;s recess): IS 1369 (Part
+3):1995, Table 1, from the same place
+(<a href="https://law.resource.org/pub/in/bis/S01/is.1369.3.1995.pdf">https://law.resource.org/pub/in/bis/S01/is.1369.3.1995.pdf</a>
+), forms
+C (<code>normal</code>) and D (<code>short</code>).</li>
+</ul>
+<p>Fields, each optional:</p>
+<ul>
+<li><code>form</code>: <code>normal</code> (the default) or <code>short</code> (a hole&rsquo;s form D only: <code>the short undercut is for tapped holes: an external thread's undercut has one form</code>).</li>
+<li><code>width</code>: the groove&rsquo;s whole width along the axis, its transition
+included (the tables&rsquo; g2 max: 3 mm for M6x1, 7.8 mm for an M10 hole&rsquo;s
+form C, 5.6 mm for form D).</li>
+<li><code>diameter</code>: the bottom&rsquo;s diameter (dg: d − 1.6 = 4.4 mm for M6x1, d +
+0.5 = 10.5 mm for M10).</li>
+<li><code>radius</code>: the rounding of the bottom&rsquo;s corner at the groove&rsquo;s far end
+(r: 0.6 mm for M6x1, 0.8 mm for M10).</li>
+<li><code>angle</code>: the transition&rsquo;s angle to the axis on the thread&rsquo;s side, 30
+degrees (the tables&rsquo; minimum).</li>
+<li><code>ends</code>: <code>end</code> (the default), <code>start</code> or <code>both</code>, measured as a fade&rsquo;s:
+the start is the end <code>location</code> names; on a hole&rsquo;s thread from the
+hole&rsquo;s start, so that <code>end</code> is the thread&rsquo;s deep end.</li>
+<li><code>grooves</code> (a modelled thread&rsquo;s): <code>run_in</code> or <code>flat</code>, how the thread&rsquo;s
+grooves meet the groove (below).</li>
+</ul>
+<p>A value left out follows the table and the size (a size change changes
+it); a value given is kept. A pitch the tables have no row for needs
+<code>width</code>, <code>diameter</code> and <code>radius</code> (<code>the undercut table has no row for this thread's pitch: …</code>). Only for a straight metric thread (ISO metric
+or custom; <code>the undercut tables are for metric threads</code>; <code>a tapered taper pipe thread has no undercut</code>), and not at an end that fades (<code>an end of a thread has a fade or an undercut, not both</code>).</p>
+<p>Where it lies: where the thread&rsquo;s part ends inside the face, the groove
+lies past that end, <code>width</code> long, and the face must go on that far
+(<code>the thread's undercut runs past the end of the face: narrow the undercut or shorten the thread</code>; a hole&rsquo;s says <code>wall</code>); where the part
+reaches the face&rsquo;s end (a thread over the whole face up to a shoulder, a
+tapped hole&rsquo;s full wall to its bottom) the groove takes the face&rsquo;s last
+<code>width</code> there, the thread running into it, and the thread must be
+longer than the groove (<code>the thread's undercut is wider than the thread is long: …</code>). Across the axis: from the face (or a modelled thread&rsquo;s
+crest, where that lies further into the material) at the thread&rsquo;s side,
+the transition at <code>angle</code> to <code>diameter</code>, the bottom to the far end, the
+corner there rounded by <code>radius</code>, and a wall back to the face. The OCCT
+facade refuses a groove too narrow for its transition and radius, a
+radius not smaller than its depth, and a diameter on the wrong side of
+the face, in words. An undercut takes the place of Chamfer Ends'
+run-out at its end. Threads and holes without <code>undercut</code> have none.</p>
+<p><strong>The grooves into the undercut.</strong> With <code>grooves</code> <code>run_in</code> the undercut
+decides where a modelled thread&rsquo;s grooves end at its end: where the
+thread&rsquo;s part ends inside the face they run on past that end into the
+groove&rsquo;s transition, to a tenth of a pitch past where the transition
+reaches the thread&rsquo;s root (for M6x1 about 0.9 mm past its end at 30
+degrees), so that no flat, unthreaded wall is left between the thread&rsquo;s
+end and the transition; where the part reaches the face&rsquo;s end (a
+shoulder, a hole&rsquo;s floor) they stop there too, and in either case never
+closer than 0.02 pitch to where the arc of the groove&rsquo;s corner starts
+(the bottom&rsquo;s far end without a radius), so that the corner&rsquo;s radius and
+the shoulder or the floor beyond it stay whole, also where the corner
+rises above the thread&rsquo;s root (the M6x1 row&rsquo;s corner reaches 5.6 mm
+across at the shoulder, the root lies below 4.92 mm). A bottom that lies
+on the crest&rsquo;s side of the root (a custom diameter) has no such point:
+the grooves run along it up to the corner. Past such an end they neither
+run out by a pitch nor along a chamfer&rsquo;s or a fade&rsquo;s cone. Where the face
+lies beyond the thread&rsquo;s crest (a shaft drawn at the nominal diameter
+under a thread of a tolerance class, a bore at the basic minor diameter
+under a 6H thread), what lies beyond the crest is cut away into the
+transition, to a tenth of a pitch past where the transition reaches the
+crest, so that no thin fin of the face is left above the first turn&rsquo;s
+crest beside the transition. With <code>flat</code>
+they stop flat at the thread&rsquo;s end inside the face, and run on through
+the whole groove (into its corner) where the thread reaches the face&rsquo;s
+end. A command without <code>grooves</code> gives a modelled thread <code>run_in</code>
+(<code>ThreadDef::settle_ends</code>, <code>HoleDef::settle_thread_ends</code>, with <code>ends</code>'
+<code>run_out</code>); an undercut stored without it in a design file is read as
+<code>flat</code>, so that the design keeps its shape until the thread is edited
+without it (the Hole panel writes the undercut afresh, the Thread panel
+keeps its <code>grooves</code> and the thread&rsquo;s <code>ends</code>). A cosmetic
+thread&rsquo;s undercut has none (it has no grooves). The kernel&rsquo;s
+<code>UndercutSpec::flat_ends</code> carries <code>flat</code> to the OCCT facade as
+<code>ThreadSpec::undercut_flat_ends</code>; the grooves&rsquo; end is
+<code>undercut_groove_end</code> in <code>geometry/src/thread.cpp</code> (<code>profile_steps</code>).</p>
+<p><strong>The <code>threads</code> query at an undercut.</strong> The <code>threads</code> query (the view&rsquo;s
+cosmetic threads, the drawings&rsquo; thread representation by ISO 6410) ends
+a thread with an undercut where its threaded part ends. Where the
+thread&rsquo;s part reaches the face&rsquo;s end at an end with an undercut, the
+groove takes the face&rsquo;s last <code>width</code> there, and <code>start</code> or <code>end</code> lies
+<code>width</code> short of the face&rsquo;s end: an M6x1 thread over a face 30 long down
+to a shoulder, with ISO 4755&rsquo;s undercut (3 wide), is listed 27 long.
+Where the part ends inside the face, the groove lies past it and the
+thread keeps its end. A tapped hole&rsquo;s recess at its deep end likewise:
+an M10x1.5 thread over a wall 20 long with the short recess (5.6 wide)
+is listed 14.4 long. The groove cuts the face, the thread modelled or
+cosmetic, so the thread is measured on the face as it was before the
+thread: a thread feature&rsquo;s on the body before the feature, as long as
+faces it made from the face are on the body
+(<code>&lt;feature&gt;:thread_undercut(&lt;face&gt;)</code> counts too), and a tapped hole&rsquo;s on
+the wall as the hole measured it before cutting the thread and the
+recess (the hole keeps every wall with a recess among its
+<code>threaded_walls</code>, a cosmetic thread&rsquo;s too). The groove&rsquo;s width is the
+one given, or the table&rsquo;s row for the pitch. A face measured on the body
+at the marker (a mirror&rsquo;s or a pattern&rsquo;s copy, a result stored before)
+has lost the groove&rsquo;s span already and is listed as it is. A tapped
+hole&rsquo;s ends are taken from the wall&rsquo;s low end, the hole&rsquo;s start, as its
+part is (<code>UndercutOf</code>, <code>undercut_span</code> in
+<code>core/model/src/document/threads.rs</code>).</p>
+<p>The <code>thread_undercut</code> query gives a size&rsquo;s row for the panels:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>thread_undercut</code></td>
+					<td><code>designation</code>, <code>standard</code> (<code>iso_metric</code> when left out), <code>internal</code> (false when left out), <code>form</code> (<code>normal</code> when left out); for <code>custom</code> <code>major</code> and <code>pitch</code> instead of <code>designation</code>, and its <code>basis</code> (ISO metric when left out)</td>
+					<td>the size&rsquo;s undercut from the tables: <code>width</code>, <code>diameter</code>, <code>radius</code>, <code>clear_width</code> (g1 min, mm) and <code>angle</code> (30, degrees to the axis); refused for a pitch or form the tables have no row for</td>
+			</tr>
+	</tbody>
+</table>
+<p>The kernel&rsquo;s <code>ThreadSpec::undercut</code> (<code>UndercutSpec</code>: the four values
+and, per face, the low and high ends along the face&rsquo;s cylinder&rsquo;s axis)
+reaches the OCCT facade as <code>undercut_width</code>, <code>undercut_diameter</code>,
+<code>undercut_radius</code>, <code>undercut_angle</code> and <code>undercut_ends</code>
+(<code>geometry/include/mitcad/geometry/thread.hpp</code>).</p>
+<p>Code: <code>core/model/src/features/thread/undercut.rs</code> (the tables,
+<code>ThreadUndercut</code>, <code>check_undercut_room</code>), <code>core/model/src/features/thread.rs</code>,
+<code>core/model/src/features/hole.rs</code> (the walls kept), <code>core/model-api/src/threads.rs</code>
+(the query), <code>geometry/src/thread.cpp</code> (<code>undercut_tool</code>, <code>plan_face</code>),
+<code>core/model-testkit/src/lib.rs</code> (the mock kernel names the groove&rsquo;s
+faces). Tests: <code>undercut.rs</code>&rsquo;s own (the rows for M6x1 and M10, the
+tables&rsquo; consistency), <code>core/model-tests/features-holes/src/thread_undercut_tests.rs</code>
+(mock kernel: the M6x1 thread&rsquo;s and the M10 hole&rsquo;s rows, a size change, a
+value kept, the refusals, save and read, the query;
+<code>a_modelled_threads_grooves_run_into_its_undercut_and_saved_ones_keep_theirs</code>:
+a command stores <code>run_in</code>, a design file without it reads <code>flat</code> and
+keeps it until edited, a cosmetic thread stores none, a tapped hole&rsquo;s the
+same; <code>the_threads_query_ends_a_thread_with_an_undercut_at_its_groove</code>:
+the M6x1 thread over the rod&rsquo;s 30 listed from 3 to 30, cosmetic and
+modelled, from 4 with a width of 4, from 3 to 27 with both ends, and a
+thread 15 long from the free end keeps its 15;
+<code>the_threads_query_ends_a_tapped_holes_thread_at_its_recess</code>: the
+M10x1.5 hole&rsquo;s thread from 0 to 14.4 with the short recess, to 12.2 with
+the normal one, and a thread 10 deep keeps its 10),
+<code>test_thread_undercuts</code> (<code>geometry/tests/test_thread.cpp</code>, OCCT: the
+M6x1 groove at a shoulder and the M10 recess, width and diameter within
+0.01 mm, the groove&rsquo;s volume, the refusals),
+<code>test_thread_undercuts_take_the_grooves</code> (<code>geometry/tests/test_thread.cpp</code>,
+OCCT: an M6x1 screw&rsquo;s thread 10 long ending inside the shank (the ring
+between the root and the transition 0.2 mm past the thread&rsquo;s end cut by
+the grooves, whole all round with <code>flat</code>; no flat groove end; the volume
+band), the same thread over the whole shank up to the head (the corner&rsquo;s
+arc whole at all 36 angles, cut with <code>flat</code>; no thread face below 1.5 mm
+from the shoulder), a thread inside a rod with a groove past both ends,
+and an M10x1.5 tapped hole&rsquo;s thread 10 deep with form D&rsquo;s recess past it
+and over the whole wall with form C&rsquo;s recess at the floor (the same
+checks inside the hole)); the panels&rsquo; UI test in <code>app/COMMANDS.md</code>
+&ldquo;Undercut controls&rsquo; UI test&rdquo;.</p>
+<h4 data-hextra-search-id="a-modelled-threads-faces-whole">A modelled thread&rsquo;s faces whole<span class="hx:absolute hx:-mt-20" id="a-modelled-threads-faces-whole"></span>
+    <a href="#a-modelled-threads-faces-whole" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A modelled thread (<code>thread</code> with <code>modeled</code>) is built a turn at a time:
+each flank, root and crest is a face a turn, which later booleans near
+the thread take faster on. The bodies stored in files keep each of them
+as one face over all the turns. <code>whole_faces: true</code> (saved only where
+on; ignored on a cosmetic thread) joins the thread&rsquo;s pieces after it is
+built: the pieces of each surface that meet along edges become one face
+over all the turns, and the edges along one curve between the same two
+faces one edge (<code>detail::join_surface_pieces</code>, <code>geometry/src/face_join.cpp</code>,
+the join a rounding along a thread makes in its working copy). The
+geometry is not changed: the volume and the area stay as they were. Each
+joined face holds all its pieces&rsquo; names (<code>&lt;feature&gt;:thread(&lt;face&gt;)#k</code>,
+<code>&lt;feature&gt;:low_thread(&lt;face&gt;)#k</code>, <code>&lt;face&gt;#k</code>), so a reference to a piece
+finds the face it is part of. Pieces that do not lie on one surface stay
+as they are. A rounded profile&rsquo;s arcs lie on rational B-spline surfaces
+and stay a face a turn (<code>same_surface</code> leaves rational pieces apart):
+only the flanks of a rounded thread are joined. The grooves&rsquo; pieces are
+joined first, then the crest&rsquo;s (the threaded face&rsquo;s pieces); where one
+set&rsquo;s joined faces would not be valid, that set keeps its pieces. The
+thread checks its pieces before it joins them, so the join checks the
+faces it joins as OCCT&rsquo;s checker does but for one step (<code>pieces_checked</code>):
+it does not test again whether an outline crosses itself, as a joined
+face&rsquo;s outline is made of its pieces&rsquo; checked curves (on a face over all
+the turns that test intersects the long curves with each other: a tapped
+hole&rsquo;s crest of 14 turns, the bore&rsquo;s wall, took 2 s there).</p>
+<p>The <code>.f3d</code> import sets it on every modelled thread it brings in (a
+<code>thread</code> with <code>modeled</code>, and a tapped hole&rsquo;s thread on its walls), so
+that the replayed bodies have the file&rsquo;s faces. A thread made in MitCad
+leaves it off. The Thread panel has no control for it: a thread edited
+in the panel is built a face a turn.</p>
+<p>Code: <code>ThreadDef::whole_faces</code> (<code>core/model/src/features/thread.rs</code>),
+<code>ThreadSpec::whole_faces</code> (<code>core/model-base/src/kernel.rs</code>,
+<code>geometry/include/mitcad/geometry/thread.hpp</code>), <code>with_whole_faces</code> in
+<code>geometry/src/thread.cpp</code>, the import&rsquo;s thread definitions in
+<code>core/import-replay/src/ops.rs</code>. Tests: <code>geometry.thread_whole_faces</code>
+(an M10x1.5 bolt and a rounded G 1 thread with its arcs joined: fewer
+faces, the same volume and area, every piece&rsquo;s name still
+found, nothing left to join, a flat profile&rsquo;s grooves one face per flank
+and root), <code>core.import</code> (<code>thread_tests.rs</code>: the import&rsquo;s
+modelled thread and a tapped hole&rsquo;s thread ask for whole faces).</p>
+<h4 data-hextra-search-id="run-outs-short-of-the-material-past-an-end">Run-outs short of the material past an end<span class="hx:absolute hx:-mt-20" id="run-outs-short-of-the-material-past-an-end"></span>
+    <a href="#run-outs-short-of-the-material-past-an-end" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Whether an end of a modelled thread is run out through is told by checks
+a twentieth and a quarter of a pitch past it (with it the end chamfers,
+Fade Out and <code>ends</code> <code>flat</code>); how far it runs out is measured: along
+lines parallel to the axis at sixteen angles and five radii across the
+tools&rsquo; reach, from a twentieth of a pitch past the end, the nearest point
+where a line enters the body&rsquo;s material, exactly (a wall however thin is
+met, not only material at sampled heights). The grooves, the cut beyond
+the crest and a taper pipe thread&rsquo;s crest cone run out a pitch, or stop
+two hundredths of a pitch short of that point (0.01 mm or more from a
+pitch of 0.5 mm on), so that they neither cut into the material nor touch
+it, and the last turn opens into a relief groove narrower than a pitch
+(the floor of a blind bore or a shaft&rsquo;s shoulder behind it stays whole).
+A line that starts in material (a countersink&rsquo;s or an end chamfer&rsquo;s cone
+beyond the crest) is passed over: the run-out takes that material.
+Material that lies only between the sixteen angles is not seen, as the
+end checks do not see it. An end with nothing within a pitch past it
+runs out the whole pitch.</p>
+<p>The same length applies to a modelled straight thread (Thread, a Hole&rsquo;s
+thread), a modelled taper pipe thread&rsquo;s free ends and the wall of a Shell
+following an external thread (<code>threaded_shell</code>), which repeats the
+grooves&rsquo; span. Cosmetic threads, their taper cone and end chamfers, a
+partial thread&rsquo;s run-out along its chamfer inside the face and undercuts
+do not take it.</p>
+<p>Code: <code>run_out_length</code> (<code>geometry/src/thread.cpp</code>, used by
+<code>profile_steps</code> and <code>threaded_shell</code>) and <code>PointSide::entry</code>
+(<code>geometry/src/proximity.cpp</code>: where a ray from a point outside first
+enters the body, by the boundary&rsquo;s crossings along it, the solid
+classifier only where a crossing is on an edge or at a tangent). Tests:
+<code>geometry.thread_runout_relief</code> (an M68x1.5 bore with reliefs of 0.1 to
+1.1 pitches, ends run out and flat: no thread face above the floor, the
+material just above it whole at eight angles, the last turn open into
+the relief, exactly the profile&rsquo;s volume; an M10x1.5 shaft above a
+shoulder likewise; a ring a thirtieth of a pitch thick in the relief; a
+clear end run out the whole pitch into a wider bore&rsquo;s wall beyond the
+crest, and not with flat ends; a taper pipe thread into a relief with a
+floor; a thin Shell following a thread that ends at a relief above a
+shoulder), with <code>geometry.thread.1</code>–<code>3</code> (the countersink, short cone,
+chamfer run-out and
+undercut cases).</p>
+<h4 data-hextra-search-id="a-face-at-its-crest">A face at its crest<span class="hx:absolute hx:-mt-20" id="a-face-at-its-crest"></span>
+    <a href="#a-face-at-its-crest" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><strong>Within micrometres of the crest.</strong> A modelled straight thread with flat
+crests (not the rounded Whitworth profile, not a taper pipe thread) whose
+face lies a little on the material&rsquo;s side of its crest (a bore a little
+inside an internal thread&rsquo;s minor diameter, a shaft a little outside an
+external thread&rsquo;s major diameter) takes the face as its crest: nothing
+between the face and the crest is cut away, and the face&rsquo;s pieces stay
+between the grooves. &ldquo;A little&rdquo; is at most 0.006 mm in radius, and at
+most half of how far the grooves reach past the crest (a twentieth of a
+pitch, less where a flank clearance narrows the tooth), so that the
+grooves still cut through the face; the crests then lie at most that far
+off the profile&rsquo;s. Further in, the thread cuts the face down to the
+crest, and a face beyond the crest (a bore wider than the minor diameter)
+gets the band up to it. A bore of 66.376 mm under M68x1.5 (minor diameter
+66.3762 mm), as entered or as <code>fit_faces</code> and Auto Fix round it (within
+0.0005 mm of the crest&rsquo;s diameter, <code>thread_fit.rs</code>), is taken so, and its
+body meshes for STL, 3MF and OBJ. The shell of a threaded body
+(<code>threaded_shell</code>) takes the same crest. The model&rsquo;s <code>CREST_ON_FACE</code>
+(1e-6 mm) is separate: the <code>threads</code> query measures such a face as it
+was before the thread, the same cylinder.</p>
+<p><strong>Cut just beyond the crest.</strong> A face that lies on the material&rsquo;s side
+of the crest further than that is cut down to the crest. Where that cut
+ends against the body (a blind bore&rsquo;s flat floor, the shoulder an
+external thread runs up to), its end is a ring on the body&rsquo;s end face as
+thin as the face lay beyond the crest, beside the grooves&rsquo; ends. The
+thread makes that ring and the grooves&rsquo; ends in the same plane one face
+with the body&rsquo;s end face, which then reaches the crest as for a bore
+drilled to it; the face keeps the body face&rsquo;s names. So the mesh of a
+ring 0.007 to 0.01 mm thin is closed (watertight STL) and the floor
+triangulates. Ends that the cut runs out through (a through bore, a free
+shaft) and a thread that ends inside its face are cut as they are.</p>
+<p>Code: <code>face_on_crest</code>, <code>groove_past</code>, <code>profile_steps</code>, <code>cut_beyond_crest</code>
+and <code>with_crest_cut_ends_joined</code> in <code>geometry/src/thread.cpp</code> (after the
+thread&rsquo;s faces are cut, with <code>detail::join_same_surfaces_near</code> on the
+thread&rsquo;s own planes square to its axis at an end of its face). Tests:
+<code>geometry.thread_near_crest.offsets</code> (M68x1.5 in a blind bore 0.0001 to
+0.005 mm inside the crest: valid bodies that keep the bore&rsquo;s pieces and
+mesh closed),
+<code>geometry.thread_near_crest.controls</code> (the exact crest, wider bores,
+M20x2.5, M30x1.5, a through and a relieved bore, an external thread at a
+shoulder, a blind bore and a shaft 0.01 mm beyond the crest cut to it),
+<code>geometry.thread_near_crest.shell</code>, and
+<code>cli.thread_near_crest_stl</code> (a bore entered and fitted with <code>fit_faces</code>,
+written to STL and read back closed, and to STEP).</p>
+<h4 data-hextra-search-id="a-threads-fit-to-its-face-warnings">A thread&rsquo;s fit to its face: warnings<span class="hx:absolute hx:-mt-20" id="a-threads-fit-to-its-face-warnings"></span>
+    <a href="#a-threads-fit-to-its-face-warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A thread whose size does not suit its face, or a modelled thread that cut
+through the material behind its face, is made all the same, with a
+warning that says what happened (the feature&rsquo;s <code>warnings</code>, yellow in the
+timeline, and the Thread panel&rsquo;s message while it previews). Neither is
+a refusal. Lengths are shown in the design&rsquo;s length unit, the face by its
+reference:</p>
+<ul>
+<li>The size far from the face&rsquo;s diameter (cosmetic or modelled; not a
+tapering taper pipe thread, whose faces are cut to its cone): an
+external thread&rsquo;s major diameter, or an internal thread&rsquo;s minor one (the
+bore of a tapped hole), further from the face&rsquo;s diameter than the
+classes&rsquo; tolerance (taken as a quarter of a pitch) plus 0.5 mm plus
+twice a <code>radial_clearance</code>. The profile&rsquo;s diameters are the given
+<code>diameters</code> or the size&rsquo;s. &ldquo;M80x2 (Ø80 mm) on face F45:side(c21) (Ø87.1
+mm): the face&rsquo;s diameter is 7.1 mm larger than the thread&rsquo;s major
+diameter&rdquo;; inside, &ldquo;M8x1.25 (Ø8 mm, minor Ø6.647 mm) on face
+F6:side(c1) (Ø5 mm): the hole&rsquo;s diameter is 1.647 mm smaller than the
+thread&rsquo;s minor diameter&rdquo;.</li>
+<li>The thread cut through the wall behind the face (modelled, not
+tapering): the material behind the face, measured on the body before
+the thread along the radius (<code>segment_crossings</code>) at the middle, a
+quarter and three quarters of the thread&rsquo;s part, in four directions
+round the axis, from the face to where the material ends, is no
+thicker than the thread&rsquo;s cut (from the face to the profile&rsquo;s root: an
+external thread&rsquo;s minor diameter, an internal thread&rsquo;s major one, each
+moved by <code>radial_clearance</code>) at every direction that finds the face at
+one of those places (a cross hole under the thread thins the wall at
+some directions only and does not warn). The thickest of those walls
+is named: &ldquo;M80x2 (Ø80 mm) on face F45:side(c21) (Ø87.1 mm): the thread
+cut through the 3.5 mm wall behind the face&rdquo; (a ring threaded down to a
+root inside its bore is gone along the thread). A body the thread left
+in more solids than it was, or none, is named where no wall told why:
+&ldquo;M10x1.5: the thread cut body F2.b0 into 2 pieces&rdquo;, &ldquo;M10x1.5: the
+thread left nothing of body F2.b0&rdquo;.</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

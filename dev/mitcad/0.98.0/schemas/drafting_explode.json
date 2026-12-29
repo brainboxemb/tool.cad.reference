@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Explodes 2D drafting block references (mitcad#4747) into their blocks' entities, placed where the references show them, every copy of an array, keeping the look: an entity on layer 0 goes onto the reference's layer and by-block properties become the reference's; attribute values become texts. One undo step. Result: drawing, handles (the new entities). Its reference: model_reference {\"command\": \"drafting_explode\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_explode",
+      "drawing": "D1",
+      "handles": [
+        "2C"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_explode"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "handles": {
+      "description": "The block references",
+      "items": {
+        "description": "An entity's handle, hexadecimal",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): its paper space; left out, the model space",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "handles"
+  ],
+  "title": "drafting_explode",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

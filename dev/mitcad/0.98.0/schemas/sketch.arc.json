@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "An arc, counter-clockwise unless clockwise. Result: made (the arc), inputs (the point at each point input as written; center mode: end is the arc's end point). Its reference: model_reference {\"command\": \"sketch.arc\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.arc",
+      "end": [
+        10,
+        0
+      ],
+      "mode": "three_point",
+      "sketch": "F1",
+      "start": [
+        0,
+        0
+      ],
+      "through": [
+        5,
+        5
+      ]
+    }
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "sketch"
+      ]
+    },
+    {
+      "required": [
+        "drawing_sketch"
+      ]
+    }
+  ],
+  "properties": {
+    "center": {
+      "description": "center: its center: an existing point \"p<n>\", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "clockwise": {
+      "default": false,
+      "description": "center: clockwise",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "sketch.arc"
+    },
+    "construction": {
+      "default": false,
+      "description": "A construction arc",
+      "type": "boolean"
+    },
+    "curve": {
+      "description": "tangent, normal: the curve it continues at from (c<n>); default: of the curves ending there, the one leaving nearest the way to end",
+      "type": "string"
+    },
+    "drawing_sketch": {
+      "additionalProperties": false,
+      "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+      "properties": {
+        "drawing": {
+          "description": "The drawing by uid or name",
+          "type": "string"
+        },
+        "sketch": {
+          "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "view": {
+          "description": "The view's number on the drawing",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "drawing",
+        "view",
+        "sketch"
+      ],
+      "type": "object"
+    },
+    "end": {
+      "description": "Its end; center mode: the direction of the end, a position [x, y] of numbers: an existing point \"p<n>\", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "from": {
+      "description": "tangent, normal: the end point of a curve it continues; tangent with curve: also a point or a position partway along that line, arc, circle or ellipse, held on it (normal: a point id only): an existing point \"p<n>\", or [x, y] in mm (numbers: it is read once and cannot follow parameters)",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "mode": {
+      "description": "three_point (start, through, end), center (center, start, end, clockwise), tangent (from, end, curve) or normal (from, end, toward, curve)",
+      "enum": [
+        "three_point",
+        "center",
+        "tangent",
+        "normal"
+      ],
+      "type": "string"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "start": {
+      "description": "Its start: an existing point \"p<n>\", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "through": {
+      "description": "three_point: a point it passes; a position makes no point (numbers only), an existing point is held on it: an existing point \"p<n>\", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\"w\", \"w/2\", \"h + 3\"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {\"section\": \"Point coordinates as expressions\"})",
+      "oneOf": [
+        {
+          "pattern": "^p[0-9]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "toward": {
+      "description": "normal: the side the arc leaves to: [x, y] in mm, sketch coordinates (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "mode"
+  ],
+  "title": "sketch.arc",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

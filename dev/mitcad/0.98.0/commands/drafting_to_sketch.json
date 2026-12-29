@@ -1,0 +1,95 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_to_sketch",
+    "path": "2D drafting > `drafting_to_sketch`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Pastes a drafting clip (from the drafting_copy query, the clipboard a drafting_command_line copy gave, or a sketch_fragment's clip) into a 2D sketch through the sketch's own DXF import, as one undo step: lines, polylines, circles, arcs, ellipses, splines, points and texts, block references broken into their blocks' entities, scaled to millimeters; an entity marked MITCAD_SKETCH (as drafting_from_sketch marks a sketch's) as construction geometry or a center line, whatever its layer; hatches, dimensions, leaders and the like left out and counted. Result: the sketch edit's report with made, curves, points, text_count, construction, center_lines, construction_points, left_out, skipped (what the import skipped) and warnings. Its reference: model_reference {\"command\": \"drafting_to_sketch\"}.",
+      "examples": [
+        {
+          "at": [
+            10,
+            0
+          ],
+          "clip": {
+            "base": [
+              0,
+              0
+            ],
+            "entities": [],
+            "version": 1
+          },
+          "cmd": "drafting_to_sketch",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "at": {
+          "description": "Where the clip's base point goes, in millimeters of the sketch; left out, at the base point itself",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "clip": {
+          "description": "The clip as drafting_copy gives it: version, base, entities and the table entries they need",
+          "properties": {
+            "base": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "entities": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "version": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "version",
+            "base",
+            "entities"
+          ],
+          "type": "object"
+        },
+        "cmd": {
+          "const": "drafting_to_sketch"
+        },
+        "sketch": {
+          "description": "The 2D sketch's feature id (F1)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "clip"
+      ],
+      "title": "drafting_to_sketch",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_to_sketch`",
+    "sections": [
+      "`drafting_to_sketch`"
+    ],
+    "text": "### `drafting_to_sketch`\n\nA drafting clip into a 2D sketch.\n\n```json\n{\"cmd\": \"drafting_to_sketch\", \"sketch\": \"F1\", \"clip\": {\"version\": 1, \"base\": [0, 0],\n \"entities\": [{\"type\": \"LINE\", \"start\": [0, 0], \"end\": [10, 0]}]}, \"at\": [20, 5]}\n```\n\n- `clip`: as `drafting_copy`, the command line's `clipboard` or a\n  `sketch_fragment`'s `clip` gives it.\n- `at` (optional): where its base point goes, in millimeters of the\n  sketch; at the base point itself when left out.\n- Refused in words when nothing of the clip is left for a sketch.\n- One undo step, `Paste into Sketch1`. Answer: the sketch edit's report\n  (`entities`, `texts`, `status`, …) with `made` (its new curves, points\n  and texts, to select), `curves`, `points`, `text_count`, of them\n  `construction` (curves), `center_lines` and `construction_points`,\n  `left_out`, `skipped` (what the import skipped, each\n  with its entity's place) and,\n  when it skipped any, a warning that counts them in words\n  (`warnings`, with `warning_messages` as a sketch command's).\n\n\n### Insert Sheet Parts > Insert Sheet Parts: the source sketch\n\n- The drawing is read in millimetres: a DXF as Insert DXF reads it (blocks\n  expanded), a DWG's whole model space as a drawing's clip goes into a\n  sketch (`drafting_to_sketch`; hatches and dimensions stay out), an SVG's\n  paths as lines, splines, arcs and ellipses on one layer `0` (an SVG has\n  no layers) at its `scale`. Dimensions, points and the DXF's own\n  unsupported entities are not read.\n",
+    "truncated": false
+  }
+]

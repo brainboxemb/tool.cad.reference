@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Leaders and offsets between a sheet's views > `drawing_links` query",
+    "permitted": true,
+    "purpose": "Lists a sheet's leaders and offsets between its views: each one's two points where they are on the sheet now, an offset's distance on the paper and the distance there is now, and whether it holds or why not.",
+    "query": "drawing_links",
+    "section": "`drawing_links` query",
+    "sections": [],
+    "text": "### `drawing_links` query\n\n```json\n{\"query\": \"drawing_links\", \"drawing\": \"D1\", \"sheet\": 0}\n```\n\nThe sheet's leaders and offsets (`links`), each as it is kept (`id`,\n`type`, `first`, `second`, `text`, `axis`, `distance`) with `ends` (its\ntwo points on the sheet now, sheet millimetres, `null` for one lost),\nan offset's `scale` (paper millimetres per unit of its distance),\n`paper` (its distance on the paper) and `measured` (the distance there\nis now, in its unit), `held` and, when it is false, `error` (why: lost,\nor not holding).\n\n\n## Leaders and offsets between a sheet's views\n\nA link whose view or item is gone, hidden, or outside what its view\nshows, is kept and said to be lost (`drawing_links`, the `drawing`\nquery's sheet warnings): nothing moves and no other item is taken. An\noffset that cannot hold (its view kept in line with its parent along\nthat axis, or offsets that contradict one another) is said so too.\n\n### Leaders and offsets between a sheet's views > `add_drawing_link`\n\n- One undo step, `Add Linked Leader` or `Add Offset`; the view moved by\n  the offset with it. Answer: `drawing`, `sheet`, `link` (its id, the\n  drawing's own, apart from its annotations' and views') and `entry` (as\n  `drawing_links` lists it).\n",
+    "truncated": false
+  }
+]

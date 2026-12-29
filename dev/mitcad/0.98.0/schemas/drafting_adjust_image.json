@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adjusts images and PDF underlays of a drawing's 2D drafting (mitcad#5219), one undo step; what is left out is kept. An image's brightness, contrast and fade are 0 to 100 (50, 50 and 0 as attached) and transparent leaves its background pixels out; an underlay's contrast is 20 to 100, its fade 0 to 80, monochrome draws it in its pen's color. Other entities among the handles are left as they are. Result: drawing, adjusted (how many). Its reference: model_reference {\"command\": \"drafting_adjust_image\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_adjust_image",
+      "drawing": "D1",
+      "fade": 40,
+      "handles": [
+        "2A0"
+      ]
+    }
+  ],
+  "properties": {
+    "brightness": {
+      "description": "An image's brightness",
+      "maximum": 100,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "cmd": {
+      "const": "drafting_adjust_image"
+    },
+    "contrast": {
+      "description": "An image's contrast, 0 to 100; an underlay's, 20 to 100",
+      "maximum": 100,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "fade": {
+      "description": "An image's fade, 0 to 100; an underlay's, 0 to 80",
+      "maximum": 100,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "handles": {
+      "description": "The images and PDF underlays, by their handles",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "monochrome": {
+      "description": "An underlay drawn in one color",
+      "type": "boolean"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): the entities are in its paper space; left out, in the model space",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "transparent": {
+      "description": "An image's background pixels left out",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "handles"
+  ],
+  "title": "drafting_adjust_image",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Mass property overrides",
+    "permitted": true,
+    "purpose": "Tells what override_mass_properties would refuse of a mass, a center of mass and moments of inertia, each value by itself, in words. Nothing changes.",
+    "query": "check_mass_properties",
+    "section": "Mass property overrides",
+    "sections": [],
+    "text": "Mass property overrides\n\n| Query | Fields | Result |\n|---|---|---|\n| `check_mass_properties` | the values of `override_mass_properties`, each optional: `mass` with `unit`, `center`, `inertia`; no target | `problems`: `[{\"field\", \"message\"}]`, at most one for each of `mass`, `center` and `inertia` (`field`), with the words the command refuses it with; empty when the command would take the values. Nothing changes |\n\n## Mass property overrides\n\n```json\n{\"query\": \"check_mass_properties\", \"mass\": 0.75, \"inertia\": {\"ixx\": 1, \"iyy\": 1, \"izz\": 3}}\n```\n\n- **Checks.** Refused in words: a mass that is not a number greater than\n  zero, a coordinate or a moment that is not finite, and moments no\n  object has (a negative principal moment, or one larger than the other\n  two together). A target the design does not have, the root component,\n  a body not at the marker and an occurrence that does not place the\n  body are refused too. `check_mass_properties` runs the same checks of\n  the values without a target and without changing anything, for a dialog\n  that checks them while they are typed.\n",
+    "truncated": false
+  }
+]

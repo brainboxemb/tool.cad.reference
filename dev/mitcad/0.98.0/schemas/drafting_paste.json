@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Pastes a drafting clip (from the drafting_copy query, or the clipboard a drafting_command_line copy gave) into a drawing's model space, or with sheet into that sheet's paper space, as one undo step: its base point at at, scaled by the two spaces' units, layers, styles and blocks merged by name (the drawing's own win), every entity with a new handle. Result: drawing, handles (the pasted entities, in draw order). Its reference: model_reference {\"command\": \"drafting_paste\"}.",
+  "examples": [
+    {
+      "at": [
+        100,
+        0
+      ],
+      "clip": {
+        "base": [
+          0,
+          0
+        ],
+        "entities": [],
+        "version": 1
+      },
+      "cmd": "drafting_paste",
+      "drawing": "D1"
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "Where the base point goes, in the space's unit; left out, at the base point itself",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "clip": {
+      "description": "The clip as drafting_copy gives it: version, base, entities and the table entries they need",
+      "properties": {
+        "base": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "entities": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "version": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "base",
+        "entities"
+      ],
+      "type": "object"
+    },
+    "cmd": {
+      "const": "drafting_paste"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): its paper space; left out, the drawing's model space",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "clip"
+  ],
+  "title": "drafting_paste",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Splits a curve into pieces that all stay: at the crossings and points on either side of at, or at one place. The first piece keeps the curve's id; paths and curve lists of later features that name it take the others. Result: pieces, ends. Its reference: model_reference {\"command\": \"sketch3d.break\"}.",
+  "examples": [
+    {
+      "at": [
+        5,
+        0,
+        0
+      ],
+      "cmd": "sketch3d.break",
+      "curve": "c1",
+      "mode": "point",
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "A place [x, y, z] in mm on the curve, or a point that lies on it (p<n>), where it is then split"
+    },
+    "cmd": {
+      "const": "sketch3d.break"
+    },
+    "curve": {
+      "description": "c<n>: a line, arc, circle, ellipse or spline of the sketch",
+      "type": "string"
+    },
+    "mode": {
+      "default": "crossings",
+      "description": "With a place: at the crossings on either side of it, or at the curve's point there",
+      "enum": [
+        "crossings",
+        "point"
+      ],
+      "type": "string"
+    },
+    "preview": {
+      "default": false,
+      "description": "Only the places it would be split at; nothing changes",
+      "type": "boolean"
+    },
+    "sketch": {
+      "description": "The 3D sketch (its uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "curve",
+    "at"
+  ],
+  "title": "sketch3d.break",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

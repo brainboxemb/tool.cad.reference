@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Copying and pasting drawing items",
+    "permitted": true,
+    "purpose": "Gives the chosen views and annotations of a drawing sheet as paste_drawing_items takes them: whole views with what is on them, annotations of views not copied, text notes, lines drawn on the sheet and the middle of their places. Nothing changes.",
+    "query": "copy_drawing_items",
+    "section": "Copying and pasting drawing items",
+    "sections": [],
+    "text": "Copying and pasting drawing items\n\n| Query | Fields | Result |\n| --- | --- | --- |\n| `copy_drawing_items` | `drawing`, `sheet`, `views` (ids; may name linked views), `annotations` (ids); either may be left out | `drawing`, `sheet`, `items` (`views`, `linked`, `view_items`, `notes`, `sketch`, `anchor`) |\n\n## Copying and pasting drawing items\n\n| Command | Fields | Result |\n| --- | --- | --- |\n| `paste_drawing_items` | `drawing`, `sheet`, `items` (as `copy_drawing_items` gave them), `at` or `offset` (sheet mm; neither: in place), `from` (the drawing copied from, the copy's `drawing`; left out: this drawing), `other_design` (true: copied from another design; default false) | `drawing`, `sheet`, `views` (the new ids, the linked views' among them), `annotations` (the new ids); undo step `Paste 3 items into Drawing1` |\n\n```json\n{\"query\": \"copy_drawing_items\", \"drawing\": \"D1\", \"sheet\": 0, \"views\": [1, 2], \"annotations\": [7]}\n{\"cmd\": \"paste_drawing_items\", \"drawing\": \"D1\", \"sheet\": 1, \"items\": {\"notes\": [{\"id\": 7, \"text\": \"NOTE\", \"at\": [60, 60]}], \"anchor\": [60, 60]}, \"at\": [200, 150]}\n{\"cmd\": \"paste_drawing_items\", \"drawing\": \"D2\", \"sheet\": 0, \"from\": \"D1\", \"items\": {\"notes\": [{\"id\": 7, \"text\": \"NOTE\", \"at\": [60, 60]}], \"anchor\": [60, 60]}, \"at\": [200, 150]}\n{\"cmd\": \"paste_drawing_items\", \"drawing\": \"D1\", \"sheet\": 0, \"from\": \"D1\", \"other_design\": true, \"items\": {\"notes\": [{\"id\": 7, \"text\": \"NOTE\", \"at\": [60, 60]}], \"anchor\": [60, 60]}}\n```\n\n**What is copied.** `copy_drawing_items` gives the selected items as the\ndesign file keeps them: whole views (with their annotations, the lines,\narcs, texts and hatches drawn in them and their local sections), linked\nviews ([Linked drawing views](#linked-drawing-views)) under `linked`,\nannotations and drawn items of views not copied (`view_items`, each with\nits view's id), text notes (`notes`) and what is drawn on the sheet\n(`sketch`), with `anchor`, the middle of their places (views' places,\ntables' corners, notes' and drawn items' points). An id the sheet does not\nhave, or nothing at all, is refused.\n",
+    "truncated": false
+  }
+]

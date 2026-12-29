@@ -1,0 +1,128 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.drag",
+    "path": "Sketch commands > Texts in exported files",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Pulls geometry as far as the constraints allow. Its reference: model_reference {\"command\": \"sketch.drag\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.drag",
+          "entity": "p3",
+          "sketch": "F1",
+          "to": [
+            12,
+            4
+          ]
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "sketch"
+          ]
+        },
+        {
+          "required": [
+            "drawing_sketch"
+          ]
+        }
+      ],
+      "properties": {
+        "by": {
+          "description": "An offset [dx, dy]: [x, y] in mm, sketch coordinates (numbers only)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "sketch.drag"
+        },
+        "drawing_sketch": {
+          "additionalProperties": false,
+          "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+          "properties": {
+            "drawing": {
+              "description": "The drawing by uid or name",
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "view": {
+              "description": "The view's number on the drawing",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "drawing",
+            "view",
+            "sketch"
+          ],
+          "type": "object"
+        },
+        "entities": {
+          "description": "Instead of entity: a selection dragged together by by",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "entity": {
+          "description": "A point (with to) or a curve (with by, radius, or from and to)",
+          "type": "string"
+        },
+        "from": {
+          "description": "The grabbed point of a curve, with to: an ellipse's rim changes the radii its held points leave free: [x, y] in mm, sketch coordinates (numbers only)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "radius": {
+          "description": "A circle's or arc's target radius, mm",
+          "type": "number"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "to": {
+          "description": "A point's target, or where a curve's grabbed point (from) goes: [x, y] in mm, sketch coordinates (numbers only)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "sketch.drag",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Texts in exported files",
+    "sections": [],
+    "text": "Sketch commands > Texts in exported files\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.drag` | `entity`: a point with `to` [x, y], or a curve with `by` [dx, dy], `radius` (a circle's or an arc's target radius, mm), or `from` [x, y] (the grabbed point of it) and `to`; or `entities` (points and curves) with `by` only, not together with `entity` (an empty list is refused) | pulls as far as the constraints allow; a derived offset's curve or point pulls its source chain by as much; `entities` drags a selection together in one solve (see [Dragging a selection](#dragging-a-selection)); an ellipse's rim by `from` and `to` changes the radii its held points leave free (see [Dragging an ellipse's rim](#dragging-an-ellipses-rim)); one undo step `Drag in Sketch1` |\n\n### Commands > Undo, revisions and the saved state\n\n**Merging steps.** One user action is often several commands (a rectangle\nsnapped to the origin is `sketch.add_point`, `sketch.rectangle` and a\n`coincident` constraint; a drag a `sketch.drag` per mouse move). The\ncaller reads `undo_depth` (`document` query) before the action, runs its\ncommands and merges them with `merge_undo`, or undoes back to that depth\nto take the action back. The library files the merged steps wrote go\nwith the merged step. MCP's live server makes each `model_command` call\none undo step by itself. Features that several of the merged steps deleted\n(the selected features deleted together, a command each) went together:\nthe own parameter of one that a step left as a user parameter only because\na feature deleted by a later step used it goes at the merge, and the state\ngets a new revision then.\n\n#### Feature definitions > sketch > Offsets of a sketch\n\n  **Offsets made by constraints.**\n  - A chain of lines and arcs, or a circle, is offset exactly by\n    constraints: the results are ordinary curves, and dragging one drags\n    the source along (the distance dimension drives). The construction\n    lines across the gap of its arcs and circles are listed as `helpers`\n    and go with the results when `sketch.edit_offset` flips the side and\n    makes them again.\n  - Each solve starts its results where the offset of the source is, so\n    that a source moved before the solve (a linked projection that\n    followed its face farther than the distance) keeps them on their side,\n    and the sketch's own geometry that hangs on a moved point of the\n    results (through the curves' shared ends, nothing of it fixed or a\n    reference, every such point it reaches moved alike) starts moved with\n    it, so that it keeps its side too (a rectangle standing on the\n    offset's corner, its height a point distance). A shared corner starts\n    where the two offset curves cross, an arc's free ends at the source's\n    angles, and each helper across an arc's gap where the solve holds it\n    (across the arc's middle, a circle's level with its centre). A helper\n    whose end on the source is an end of the source arc itself (`sketch.trim`\n    or `sketch.break` cut the source circle where the helper meets it, and\n    the shared end replaced the helper's point-on-curve) is not moved to the\n    middle: that end stays where the arc ends, the helper's other end goes\n    out along the radius through it, and the solve holds it only by the\n    arc's end. The trimmed arc keeps what the trim kept, the offset stays\n    live.\n  - **Free ends stay where they are dragged.** A free end of a result is\n    one no corner of the offset (two results' shared point, a round\n    corner's arc), no active constraint or driving dimension\n    (`offset::held_points`) and no fixing holds: an open chain's first and\n    last result ends. The solve counts them free (an arc offset alone has\n    2 degrees of freedom). A drag of such an end (`sketch.drag`, or a move\n    of the result) stores how far it lies from where the offset of its\n    source's end is, in the record's `shifts`: `[{\"point\": \"p10\", \"by\":\n    0.1745}]`, an arc's end by an angle in radians (counter-clockwise)\n    from its source end's angle, a line's end by millimetres along the\n    source line's direction (`offset::OffsetShift`,\n    `offset::record_shifts`, called by `SketchEdit::drag_goals`). The seed\n    places the result with its source and then applies the shift, so an\n    end nobody dragged (none listed) follows its source's end exactly,\n    also when the source's span changes with a parameter or a projection\n    moves it farther than the distance, and a dragged end keeps its shift.\n    The seed sees the source as stored before the solve; when the solve\n    itself moves the source (a parameter changed its span), nothing in\n    the solve ties a free end to it, so after a solve (not a drag) each\n    free end that no curve of the user's joins is placed again from the\n    solved source, by its shift, and the sketch is solved once more from\n    there when one lay off by more than 1e-7 mm\n    (`offset::place_free_ends`, `SketchDef::solve_from`). A drag back onto\n    the source's end removes the shift; an offset made again\n    (`SketchEdit::settle_offsets`, `sketch.edit_offset`) keeps the shifts\n    of its ends. An end a constraint or dimension names is left to them\n    and its shift is not used. A new offset has none. Tests:\n    `core/sketch/src/offset_free_ends_2277_tests.rs`,\n    `core/model-tests/files-designs/src/sketch_offset_free_ends_reported_2277_tests.rs`\n    (the reporters' designs, from `MITCAD_MITCAD_REPORTED`).\n  - **Tangent corners held.** Where the source curves touch at a corner by\n    their definition (fixed curves, a linked projection's, that touch at\n    their shared point; curves tangent by a constraint; results of an\n    offset whose corner is held so), the solve also holds the results'\n    shared corner exactly where the result line touches the result arc,\n    or where the two result arcs touch (`offset::tangent_corners`), so the\n    profile does not turn there. The sketch's `dof` and\n    `fully_constrained` count such a corner as fixed. Free curves that\n    only happen to touch are not held. A sketch that cannot be solved says\n    what contradicts as it would without the corners held: the held\n    tangencies restate what the offsets' own constraints imply, and are\n    not counted in the failed solve's explanation.\n  - **An independent set** (`offset::independent`): the solve leaves out\n    what the held corners imply: the distance dimension of a result line\n    that touches a result arc at a held corner (that arc's circle places\n    it), also its parallel when it touches one at both ends, and the\n    helper length of a result arc that touches the previous result arc at\n    a held corner (along the chain from an arc whose own length holds its\n    radius; a closed chain of arcs alone keeps its first arc's length\n    only, and its arcs and held corners, which close the loop by\n    themselves, are the offset's own and not listed). Each helper's end on\n    an arc source is held at the arc's middle, on a circle level with the\n    centre (a helper something else constrains too is left as it is). An\n    exact offset of a tangent chain, and an offset of that offset, then\n    has nothing in `redundant` and adds no degrees of freedom. Nothing is\n    stored: the definition keeps all of the offset's constraints and\n    dimensions (the dimensions show the distance), a design solves this\n    way when it is opened, and where a source corner does not touch by its\n    definition the line keeps its own constraints. Tests:\n    `core/sketch/src/offset_tests.rs`,\n    `core/model-tests/sketch-offset/src/sketch_offset_tangent_corners_890_tests.rs`,\n    `redundant_constraints_are_grouped_by_their_origin`\n    (`core/model-api/src/sketch.rs`).\n  - `round` (`\"round\": true`; left out: false) is Corners: Round of an\n    offset made by constraints: at each corner where two of its curves\n    meet at an angle (two lines, a line and an arc or two arcs) and the\n    chain turns away from the offset, an arc in `corners` about the\n    source's corner point (that point is its centre) joins the two\n    results, tangent to both; its radius is the distance, so it has no\n    dimension of its own and follows Edit Offset. Corners the chain turns\n    toward the offset at stay trimmed; tangent joins stay shared. False\n    is Sharp: the results meet where they cross. See [Rounded corners of\n    offsets](#rounded-corners-of-offsets).\n\n  **Derived offsets.**\n  - A chain with an ellipse, an elliptical arc or a spline is `derived`:\n    its curves are computed from the solved source after every solve\n    (lines and arcs exactly, an ellipse or spline as a C1 cubic B-spline\n    within 1e-4 mm of the exact offset), with round arcs at outer corners\n    (whatever `round` says) and trimmed inner corners. `sketch.drag` or\n    `sketch.move` of them moves the whole source chain by the same motion\n    (of an offset of a derived offset, the first source chain).\n    Their curves cannot be patterned (`… follows an offset and cannot be\n    patterned`).\n  - An offset of curves a derived offset computes, alone or in a chain\n    with others, is `derived` too, whatever their kinds (see \"Offsets of\n    derived offsets\" below).\n  - With `\"sharp\": true` (the `.f3d` import's offsets of chains with a\n    spline or an elliptical arc) its outer corners are sharp: the offsets\n    on either side run on to where they cross, a line's along itself, an\n    arc's round its circle and a spline's or an ellipse's straight along\n    its end tangent (the result spline takes that straight run as a piece\n    of its own), and `corners` is empty, but for an outer corner whose\n    offsets do not cross however far they run on (a line's offset passing\n    a small arc's offset circle): that one keeps its round arc in\n    `corners` (the `.f3d` import's offsets of lines and arcs with both\n    kinds of outer corner).\n  - **Points held on a derived offset.** Of the constraints and dimensions, only a `coincident` of a\n    point of the sketch (not one the offset computes) with what a derived\n    offset computes refers to it, and it holds the point on the exact\n    offset of the source curve, `S(t) + d n(t)` (`n` the source's unit\n    normal on the offset's side, `d` the distance, read for every solve as\n    a known value), solved with the source in the same solve, never on the\n    fitted spline:\n    - on a result curve, `t` free within what is kept of that source curve\n      (the part the point is on: what is cut where the offset meets a\n      neighbour's, and stretches that fold over or vanish, are left out;\n      `t` stays in that part as the source moves);\n    - at a result's end where nothing follows it (the outer end of an open\n      chain or of an open outline, after what is cut and dropped), at a\n      round corner arc's end, or where two results join smoothly: `t` at\n      that end of the source curve (the result's own point moves there\n      after the solve, so a line ending there closes a profile with the\n      offset);\n    - on a round corner arc: at the distance from the source's corner\n      point, between the two curves' offset directions there (within the\n      arc);\n    - at a result arc's or a corner arc's centre: at the source arc's\n      centre or the source's corner point;\n    - at a trimmed inner corner (where two results cross and are cut,\n      which moves along both as the source changes): on the exact offsets\n      of both source curves there, each with a `t` of its own (a line's\n      along its whole line, an arc's round its circle, a spline's or an\n      ellipse's within its source, and at a sharp corner past a spline's\n      end along the straight run on of its end tangent there), so the\n      point stays where the two offsets cross and has no freedom of its\n      own.\n\n### Sketch commands > Dragging a selection\n\n`sketch.drag` with `entities` (points and curves) and `by` [dx, dy]\ndrags them together, as sketch mode does when the press is on one of\nseveral selected curves or points:\n\n```json\n{\"cmd\": \"sketch.drag\", \"sketch\": \"F1\", \"entities\": [\"c1\", \"c4\", \"p3\"], \"by\": [5, 3]}\n```\n\n- Every point of the entities (a curve's ends, centre and control\n  points) is pulled by the offset from where it is, as far as the\n  constraints allow; a point that several of them share, such as a\n  selected end of a selected curve, is pulled once. All of it is one\n  solve, as a single drag's, and one undo step `Drag in Sketch1`.\n\n- Constraints and dimensions hold: those among the entities keep the set\n  rigid, fixed geometry holds and geometry constrained to something\n  outside the set pulls back as the solver decides, and geometry outside\n  the set follows its constraints and shared points.\n\n- A derived offset's curve or point pulls its source chain, as in a\n  single drag.\n\n- `entities` takes `by` only, and not together with `entity`; an empty\n  list is refused.\n\n### Sketch queries > The sketch query\n\nThe positions, curves and status come from the sketch's last evaluation\nwhile it succeeded and was made from the definition and the parameter\nvalues the document has (`Document::evaluated_solve`: the definition the\nresult cache keeps with the evaluation, and the values it read). A\nsketch with projections, one that failed, is rolled back or suppressed,\nor whose definition or values changed after its evaluation is solved by\nthe query, with the same result. The document also keeps the last\nanswers (`Document::known_sketch_answer`), each with the sketch's\ndefinition, its evaluation, warnings and the parameters it was made\nfrom: asked again while none of them changed, the query answers at once.\nA drag's edit stores the drag's own solve instead of solving its result\nagain, so one `sketch.drag` solves twice: the drag and the recompute.\n\n## Dragging an ellipse's rim\n\n`sketch.drag` ([its entry](#sketch-commands))\ntakes a curve with `from` (the point of it that was\ngrabbed) and `to` (where the pointer is), so that an ellipse whose centre\nand major point the constraints hold, with its minor radius as the degree\nof freedom left, changes as its rim is dragged:\n\n```json\n{\"cmd\": \"sketch.drag\", \"sketch\": \"F4\", \"entity\": \"c3\", \"from\": [-6.05, 30], \"to\": [-6.05, 35]}\n```\n\n- Any curve: its points move by `to` - `from`, as with `by`.\n\n- An ellipse or an elliptical arc dragged alone: after that pull, where\n  its grabbed point stays short of `to` because its centre or major\n  point is held, the same command solves again with its radii: the point\n  at the grabbed ellipse parameter goes to `to` along each axis, the\n  minor radius by its own goal, the major radius by the major point along\n  its axis, the centre held where it is. A radius a driving dimension or\n  the constraints hold stays; a grab near the end of one axis leaves the\n  other axis's radius as it is. The radii may cross: the curve stays an\n  ellipse. An elliptical arc's ends keep their ellipse parameters as far\n  as the constraints allow, so its sweep stays; when the first pull left\n  the ellipse itself in place, that pull is dropped so its free ends do\n  not slide along it.\n\n- No dimension or constraint is added; the drag is one undo step\n  (`Drag in Sketch2`), as other drags.\n\n## Open ends of profile curves\n\nExample: a slot of two lines and two arcs whose upper line stops 0.1 mm\nshort of its arc, and two lines on their own, has six open ends: the\nline's end, the arc's end, and the four ends of the two lines. Dragging\nthe line's end onto the arc's (`sketch.drag`) leaves four, and the slot's\nregion is there; `undo` gives six again.\n\n### Kinds of sketch dimensions > Placed dimension values follow translated geometry\n\nA dimension's placed value (`text`, set by `sketch.add_dimension` or\n`sketch.set_dimension_text`) moves with its geometry in every\n`sketch.drag` and `sketch.move`:\n\n- When every point of the geometry a dimension measures (a point\n  itself, a curve's ends, centre and control points; an equal spacing's\n  dimension, its constraint's) moves by the same offset, within 1e-5 mm,\n  the value moves by that offset. It is the offset the solve made, not\n  the one asked for: a move the constraints hold back carries the value\n  as far as the geometry went, a blocked one leaves it in place.\n\n- A dimension to geometry that stays (a fixed point, projected\n  geometry, a point outside the moved set), or whose geometry changes\n  shape (one end of a line dragged), keeps its value where it is; it\n  goes on measuring and spanning its own references.\n\n- A drag in many steps carries the value by each step's offset. The\n  value is part of the sketch, so the same undo step takes back the\n  geometry and the value, and a saved sketch keeps where it is.\n\n- A rotation (`sketch.move` with `rotate`) turns placed values too: when\n  the geometry a dimension measures turns and moves as one rigid motion\n  (its points keep their places among themselves within 1e-5 mm), the\n  value goes with that motion, about the same centre by the same angle,\n  so it keeps its place beside the geometry, also a value dragged by\n  hand. As with an offset, the motion is the one the solve made. A\n  dimension of a single point (a circle's diameter or radius) turns its\n  value by the rotation when its point is among the moved ones and went\n  where the rotation puts it, also when the circle turns about its own\n  centre; held elsewhere, the value moves by the point's offset. A\n  dimension to geometry that stays, or whose geometry changes shape,\n  keeps its value where it is, as for an offset. `copy` leaves the\n  original geometry and its values as they are; the copies get no\n  dimensions.\n\n- Other drags and moves only translate placed values: a drag that\n  happens to turn a line about one of its ends leaves its value in\n  place.\n\n- A linear diameter to a point (a circle's centre) follows the span it\n  draws its arrows on instead of its points: the point and its mirror\n  image across the axis. When that span moves by one offset (or, in a\n  rotation, as one rigid motion), the value goes with it, also when the\n  axis and the point moved by different offsets: a circle slid along its\n  centre line, a centre line pulled aslant while the dimension holds the\n  circle's centre at its distance. A centre line slid along itself leaves\n  the span, and so the value, in place. A linear diameter to a parallel\n  line goes by its points as above.\n",
+    "truncated": false
+  }
+]

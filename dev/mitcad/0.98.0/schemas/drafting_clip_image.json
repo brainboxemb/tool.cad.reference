@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Clips an image or a PDF underlay of a drawing's 2D drafting (mitcad#5219), one undo step: op new gives a new boundary (points: two opposite corners of a rectangle, or a polygon of three points or more, in the space; inverted keeps what is outside it), on and off apply the boundary it has or not, delete takes the boundary away, invert switches what it keeps. Result: drawing, handle. Its reference: model_reference {\"command\": \"drafting_clip_image\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_clip_image",
+      "drawing": "D1",
+      "handle": "2A0",
+      "op": "new",
+      "points": [
+        [
+          10,
+          10
+        ],
+        [
+          60,
+          40
+        ]
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_clip_image"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "handle": {
+      "description": "The image or PDF underlay, by its handle",
+      "type": "string"
+    },
+    "inverted": {
+      "description": "The new boundary keeps what is outside it",
+      "type": "boolean"
+    },
+    "op": {
+      "description": "What is done to the clip",
+      "enum": [
+        "new",
+        "on",
+        "off",
+        "delete",
+        "invert"
+      ],
+      "type": "string"
+    },
+    "points": {
+      "description": "The new boundary's points (op new)",
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): the entity is in its paper space; left out, in the model space",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "handle",
+    "op"
+  ],
+  "title": "drafting_clip_image",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

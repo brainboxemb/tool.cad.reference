@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Bodies and components hidden in a view",
+    "permitted": true,
+    "purpose": "Tells which body of a drawing view lies under a point on the sheet, with the component that places it and how many other views of the drawing draw them, as edit_drawing_view hides them in views.",
+    "query": "drawing_body_at",
+    "section": "Bodies and components hidden in a view",
+    "sections": [],
+    "text": "Bodies and components hidden in a view\n\n| Query | Fields | Result |\n|---|---|---|\n| `drawing_body_at` | `drawing`, `view`, `at` (sheet mm); `picked` (optional): bodies picked on the view, a list as `hide_placements`' | `drawing`, `view`, `body`, `occurrence`, `name`, `occurrence_name`, `bodies`, `components`, `other_views` (`bodies` and `components`: counts); `body: null` and nothing more where no body lies |\n\n## Bodies and components hidden in a view\n\nWhat lies under a point of a view, named as `hide_placements` takes it:\n\n```json\n{\"query\": \"drawing_body_at\", \"drawing\": \"D1\", \"view\": 1, \"at\": [150, 180]}\n→ {\"drawing\": \"D1\", \"view\": 1, \"body\": \"F4.b0\", \"occurrence\": \"O2\",\n   \"name\": \"Body1\", \"occurrence_name\": \"Pin:1\",\n   \"bodies\": [{\"body\": \"F4.b0\", \"occurrence\": \"O2\"}],\n   \"components\": [{\"occurrence\": \"O2\"}],\n   \"other_views\": {\"bodies\": 2, \"components\": 2}}\n```\n\nThe body is the one of the edge a click there picks\n([What a click takes](#what-a-click-takes)), else of the cut face there, else\nof the face nearest the eye. When it is one of the `picked` bodies, `bodies`\nlists them all, each once. `components` are the\noccurrences the `bodies` lie in; `other_views` counts the drawing's other\nviews that draw any of them. `body` is null where no body lies, on a cut\nsheet and for a view that hides no bodies of its own.\n",
+    "truncated": false
+  }
+]

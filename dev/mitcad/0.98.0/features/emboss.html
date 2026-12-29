@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>emboss – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; emboss
+Native reference text emboss {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{t1.g0.c0}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 1, &#34;mode&#34;: &#34;raise&#34;, &#34;participants&#34;: []} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 1, &#34;along_axis&#34;: &#34;lift&#34;, &#34;around_angle&#34;: &#34;90 deg&#34;, &#34;rotation_angle&#34;: &#34;90 deg&#34;} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F4&#34;, &#34;region&#34;: &#34;r{t1.g0.c0}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;depth&#34;: 1, &#34;projection&#34;: true, &#34;direction&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;edge&#34;: &#34;E{…|…}&#34;}} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 45, &#34;taper_angle&#34;: &#34;10 deg&#34;} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F4&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;more_faces&#34;: [&#34;F2:side(c2)&#34;], &#34;depth&#34;: 1, &#34;mode&#34;: &#34;new_component&#34;} Profiles of one sketch (a set, as an extrusion’s; the glyphs of its texts bound regions too) raised from a face by depth and joined, or sunk into it and cut (core/model/src/features/emboss.rs). Emboss wraps or projects flat sketch profiles; whole bodies (lofts, mirrors and combines too) are bent round an axis by wrap_body ." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.98.0/features/emboss.html" itemprop="url" />
+
+<meta property="og:title" content="emboss">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; emboss
+Native reference text
+    emboss
+    
+
+{&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{t1.g0.c0}&#34;}],
+ &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 1, &#34;mode&#34;: &#34;raise&#34;,
+ &#34;participants&#34;: []}
+{&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}],
+ &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 1,
+ &#34;along_axis&#34;: &#34;lift&#34;, &#34;around_angle&#34;: &#34;90 deg&#34;, &#34;rotation_angle&#34;: &#34;90 deg&#34;}
+{&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F4&#34;, &#34;region&#34;: &#34;r{t1.g0.c0}&#34;}],
+ &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;depth&#34;: 1,
+ &#34;projection&#34;: true, &#34;direction&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;edge&#34;: &#34;E{…|…}&#34;}}
+{&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}],
+ &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 45, &#34;taper_angle&#34;: &#34;10 deg&#34;}
+{&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F4&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}],
+ &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;more_faces&#34;: [&#34;F2:side(c2)&#34;],
+ &#34;depth&#34;: 1, &#34;mode&#34;: &#34;new_component&#34;}
+  
+    
+
+  
+
+
+Profiles of one sketch (a set, as an extrusion&rsquo;s; the glyphs of its texts
+bound regions too) raised from a face by depth and joined, or sunk into
+it and cut (core/model/src/features/emboss.rs). Emboss wraps or
+projects flat sketch profiles; whole bodies (lofts, mirrors and combines
+too) are bent round an axis by wrap_body
+.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.98.0/features/emboss.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="emboss">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; emboss
+Native reference text emboss {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{t1.g0.c0}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 1, &#34;mode&#34;: &#34;raise&#34;, &#34;participants&#34;: []} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 1, &#34;along_axis&#34;: &#34;lift&#34;, &#34;around_angle&#34;: &#34;90 deg&#34;, &#34;rotation_angle&#34;: &#34;90 deg&#34;} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F4&#34;, &#34;region&#34;: &#34;r{t1.g0.c0}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;depth&#34;: 1, &#34;projection&#34;: true, &#34;direction&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;edge&#34;: &#34;E{…|…}&#34;}} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 45, &#34;taper_angle&#34;: &#34;10 deg&#34;} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F4&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;more_faces&#34;: [&#34;F2:side(c2)&#34;], &#34;depth&#34;: 1, &#34;mode&#34;: &#34;new_component&#34;} Profiles of one sketch (a set, as an extrusion’s; the glyphs of its texts bound regions too) raised from a face by depth and joined, or sunk into it and cut (core/model/src/features/emboss.rs). Emboss wraps or projects flat sketch profiles; whole bodies (lofts, mirrors and combines too) are bent round an axis by wrap_body .">
+	<meta itemprop="wordCount" content="3149">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="emboss">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; emboss
+Native reference text emboss {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{t1.g0.c0}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 1, &#34;mode&#34;: &#34;raise&#34;, &#34;participants&#34;: []} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 1, &#34;along_axis&#34;: &#34;lift&#34;, &#34;around_angle&#34;: &#34;90 deg&#34;, &#34;rotation_angle&#34;: &#34;90 deg&#34;} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F4&#34;, &#34;region&#34;: &#34;r{t1.g0.c0}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F1:side0&#34;}, &#34;depth&#34;: 1, &#34;projection&#34;: true, &#34;direction&#34;: {&#34;body&#34;: &#34;F1.b0&#34;, &#34;edge&#34;: &#34;E{…|…}&#34;}} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F3&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;depth&#34;: 45, &#34;taper_angle&#34;: &#34;10 deg&#34;} {&#34;type&#34;: &#34;emboss&#34;, &#34;profiles&#34;: [{&#34;sketch&#34;: &#34;F4&#34;, &#34;region&#34;: &#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;}], &#34;face&#34;: {&#34;body&#34;: &#34;F2.b0&#34;, &#34;face&#34;: &#34;F2:side(c1)&#34;}, &#34;more_faces&#34;: [&#34;F2:side(c2)&#34;], &#34;depth&#34;: 1, &#34;mode&#34;: &#34;new_component&#34;} Profiles of one sketch (a set, as an extrusion’s; the glyphs of its texts bound regions too) raised from a face by depth and joined, or sunk into it and cut (core/model/src/features/emboss.rs). Emboss wraps or projects flat sketch profiles; whole bodies (lofts, mirrors and combines too) are bent round an axis by wrap_body .">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.98.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.98.0/" aria-current="true">0.98.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-commands"><span>commands</span><small>623</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-features" aria-current="true"><span>features</span><small>173</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-queries"><span>queries</span><small>374</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.98.0/">0.98.0</a></nav>
+  <h1>emboss</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.98.0/features/emboss.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; emboss</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="emboss">emboss<span class="hx:absolute hx:-mt-20" id="emboss"></span>
+    <a href="#emboss" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;emboss&#34;</span>, <span style="color:#f92672">&#34;profiles&#34;</span>: [{<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>, <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;r{t1.g0.c0}&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c1)&#34;</span>}, <span style="color:#f92672">&#34;depth&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;mode&#34;</span>: <span style="color:#e6db74">&#34;raise&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;participants&#34;</span>: []}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;emboss&#34;</span>, <span style="color:#f92672">&#34;profiles&#34;</span>: [{<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>, <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c1)&#34;</span>}, <span style="color:#f92672">&#34;depth&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;along_axis&#34;</span>: <span style="color:#e6db74">&#34;lift&#34;</span>, <span style="color:#f92672">&#34;around_angle&#34;</span>: <span style="color:#e6db74">&#34;90 deg&#34;</span>, <span style="color:#f92672">&#34;rotation_angle&#34;</span>: <span style="color:#e6db74">&#34;90 deg&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;emboss&#34;</span>, <span style="color:#f92672">&#34;profiles&#34;</span>: [{<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F4&#34;</span>, <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;r{t1.g0.c0}&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F1:side0&#34;</span>}, <span style="color:#f92672">&#34;depth&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;projection&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;direction&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;edge&#34;</span>: <span style="color:#e6db74">&#34;E{…|…}&#34;</span>}}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;emboss&#34;</span>, <span style="color:#f92672">&#34;profiles&#34;</span>: [{<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>, <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c1)&#34;</span>}, <span style="color:#f92672">&#34;depth&#34;</span>: <span style="color:#ae81ff">45</span>, <span style="color:#f92672">&#34;taper_angle&#34;</span>: <span style="color:#e6db74">&#34;10 deg&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;emboss&#34;</span>, <span style="color:#f92672">&#34;profiles&#34;</span>: [{<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F4&#34;</span>, <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;face&#34;</span>: {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:side(c1)&#34;</span>}, <span style="color:#f92672">&#34;more_faces&#34;</span>: [<span style="color:#e6db74">&#34;F2:side(c2)&#34;</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;depth&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;mode&#34;</span>: <span style="color:#e6db74">&#34;new_component&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Profiles of one sketch (a set, as an extrusion&rsquo;s; the glyphs of its texts
+bound regions too) raised from a face by <code>depth</code> and joined, or sunk into
+it and cut (<code>core/model/src/features/emboss.rs</code>). Emboss wraps or
+projects flat sketch profiles; whole bodies (lofts, mirrors and combines
+too) are bent round an axis by <a href="#wrap_body">wrap_body</a>
+.</p>
+<ul>
+<li><code>depth</code>: a length greater than 0 (<code>the emboss depth must be greater than zero, got …</code>).</li>
+<li><code>mode</code>: <code>raise</code> (the default: out of the material, joined), <code>sink</code>
+(into the material, cut), <code>new_body</code> or <code>new_component</code> (raised as for
+<code>raise</code>, the raised shape made a body of its own, <code>Operation::NewBody</code>,
+in a new component for <code>new_component</code>; the face&rsquo;s body is left as it
+is, and participants are refused with them, as for any new body).</li>
+<li><code>participants</code>: the bodies joined or cut; empty for the face&rsquo;s body,
+or all bodies without a face. A raise that touches none, or a sink that
+cuts into none, fails. A mesh body is refused as a participant and as
+the face&rsquo;s body (<a href="import-export.md#mesh-bodies-in-surface-operations">Mesh bodies in surface
+operations</a>
+).</li>
+<li><code>face</code>: the face the profiles are raised from; what happens depends on
+the face and on <code>projection</code>, <code>direction</code> and <code>more_faces</code> (below).</li>
+<li>No <code>face</code>: from the sketch plane along its normal (raise) or against it
+(sink). <code>projection</code>, <code>direction</code> and <code>more_faces</code> need a face (<code>a projected emboss needs the face to project the profiles onto</code>).</li>
+</ul>
+<p>Faces are named as an extrusion&rsquo;s: <code>side(&lt;segment&gt;)</code> the walls,
+<code>end(&lt;region&gt;)</code> the top of a raised profile or the floor of a sunk one,
+<code>start(&lt;region&gt;)</code> its foot on the face (inside the body after a raise).
+The tool is a new solid joined or cut as the other kinds are; the body&rsquo;s
+face is not changed in place.</p>
+<h4 data-hextra-search-id="emboss-on-a-planar-face">Emboss on a planar face<span class="hx:absolute hx:-mt-20" id="emboss-on-a-planar-face"></span>
+    <a href="#emboss-on-a-planar-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The profiles are extruded along the sketch normal from the face&rsquo;s plane
+(projected onto it when the planes are not parallel), out of the
+material or into it.</p>
+<h4 data-hextra-search-id="emboss-wrapped-onto-a-cylinder-or-a-cone">Emboss wrapped onto a cylinder or a cone<span class="hx:absolute hx:-mt-20" id="emboss-wrapped-onto-a-cylinder-or-a-cone"></span>
+    <a href="#emboss-wrapped-onto-a-cylinder-or-a-cone" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Without <code>projection</code>, <code>direction</code> or <code>more_faces</code>, a cylindrical or
+conical <code>face</code> takes the profiles wrapped onto it
+(<code>Kernel::wrapped_emboss</code>, <code>geometry/src/emboss.cpp</code>). Wrap is the
+default there: a projection keeps the profiles&rsquo; shape as seen along the
+direction, a wrap their lengths around the face.</p>
+<ul>
+<li>A cylindrical face: the sketch plane must be parallel to the axis
+(within 1e-6; <code>to wrap onto face …, the sketch plane must be parallel to the cylinder's axis</code>). A sketch point at distance <code>s</code> across the axis
+(from the line where the axis lies under the sketch) and <code>z</code> along it
+goes to the angle <code>s / r</code> about the axis, at <code>z</code>, from the radial
+direction towards the sketch plane (the sketch normal for a plane
+through the axis): lengths around the face are the sketch&rsquo;s, not
+projected ones. The profiles grow radially by <code>depth</code>: outwards on an
+outer face when raised, inwards when sunk; on a bore&rsquo;s wall the other
+way. A sink that reaches the axis (<code>the depth … mm reaches the axis of face …</code>), profiles wider than the circumference and a sketch across the
+axis fail.</li>
+<li>A conical face (<code>Kernel::face_cone</code>): the profiles are laid onto the
+cone by its development, the sketch laid against the cone along the
+generator under the sketch&rsquo;s origin. With the sketch plane parallel to
+the axis, a sketch point at
+<code>s</code> across the axis and <code>t</code> along it (from the origin&rsquo;s height, towards
+where the cone widens) goes to the distance <code>hypot(s, t + ρ0)</code> from the
+apex along the generator turned <code>atan2(s, t + ρ0) / sin α</code> about the
+axis (α the half angle, ρ0 the slant distance of the origin&rsquo;s height):
+lengths, angles and areas on the cone are the sketch&rsquo;s. With the sketch
+plane tangent to the cone (its normal within 1e-6 of the half angle
+from right angles to the axis, as the cone&rsquo;s normals are, such as a
+construction plane Tangent to the face), the plane is the development
+along the generator it touches: <code>s</code> runs round the cone across that
+generator and <code>t</code> along it (from the origin&rsquo;s height), so lengths
+along the generator and across it are the sketch&rsquo;s; a plane moved
+along such a plane&rsquo;s normal maps as that plane. The profiles grow
+along the cone&rsquo;s normals by <code>depth</code> (the top a cone of the same
+angle), out of the material when raised; on a countersink&rsquo;s wall the
+other way. A sketch origin past the apex (<code>to wrap onto face …, the sketch's origin must lie beside the cone, not beyond its apex</code>),
+profiles past the apex or around the cone, a sink that reaches the
+axis, and a sketch plane neither parallel to the axis nor tangent to
+the cone (<code>the sketch plane must be parallel to the cone's axis or tangent to the cone</code>) fail.</li>
+</ul>
+<h4 data-hextra-search-id="wrap-offsets">Wrap offsets<span class="hx:absolute hx:-mt-20" id="wrap-offsets"></span>
+    <a href="#wrap-offsets" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>On a cylindrical or conical face, wrapped, <code>along_axis</code> (a length),
+<code>around_angle</code> and <code>rotation_angle</code> (angles: numbers in radians, or
+expressions such as <code>&quot;90 deg&quot;</code> or a parameter&rsquo;s name) move the profiles
+from where the sketch puts them, before they are wrapped
+(<code>features::emboss::WrapOffsets</code>, in Rust; the kernel gets the moved
+frame and regions).</p>
+<ul>
+<li><code>along_axis</code> moves the sketch along the face&rsquo;s axis, counted towards +Z
+of the component, or towards +Y for an axis across Z, else +X (the
+face&rsquo;s own axis may point either way; an extruded rod&rsquo;s cylinder has
+its axis against the extrusion).</li>
+<li><code>around_angle</code> turns it about the axis, right-handed about that
+direction.</li>
+<li><code>rotation_angle</code> turns the profiles in the sketch, counter-clockwise
+about the middle of their bounds, so that on the face they turn about
+their middle and keep their shape.</li>
+<li>On a cylinder the wrapped profiles move rigidly; on a cone the moved
+sketch&rsquo;s origin is where the development is laid against it, so Along
+Axis lays them at the new height.</li>
+<li>Each is left out when absent (0: the sketch&rsquo;s wrap) and written when
+given, 0 too. Values that are not numbers fail the feature (<code>the wrap's offset … is not a number</code>), and given values that are not 0 fail it
+when the profiles are not wrapped (a planar face, a projection, no
+face): <code>Along Axis, Around and Rotation move only profiles wrapped onto a cylindrical or conical face</code>.</li>
+<li><code>around_angle</code> and <code>rotation_angle</code> warn beyond one turn as other
+one-turn angles do (<code>parameters::one_turn_slot</code>).</li>
+</ul>
+<h4 data-hextra-search-id="emboss-by-projection">Emboss by projection<span class="hx:absolute hx:-mt-20" id="emboss-by-projection"></span>
+    <a href="#emboss-by-projection" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>face</code> any other face (a sphere, a torus, a B-spline or other free-form
+face), or any face with <code>&quot;projection&quot;: true</code>, a <code>direction</code> or
+<code>more_faces</code> (<code>Kernel::projected_emboss</code>,
+<code>geometry/src/emboss_projection.cpp</code>): the profiles are projected onto the
+face along the sketch normal, or along <code>direction</code>.</p>
+<ul>
+<li><code>direction</code>: a reference: an axis, a straight or circular edge, a
+sketch line, a face of revolution&rsquo;s axis, or a plane or planar face&rsquo;s
+normal; it must cross the sketch plane (<code>the projection direction: …</code>).</li>
+<li><code>projection</code> is written only when true; a face that is neither planar,
+cylindrical nor conical needs neither it nor <code>direction</code>.</li>
+<li>Each projected region is raised from the face by <code>depth</code> along the
+face&rsquo;s normals (or sunk into it): its top is the region offset from the
+face, so it follows the face&rsquo;s curvature, and its walls stand along the
+normals on the region&rsquo;s boundary.</li>
+<li>The line through a sketch point along the direction may meet the face
+more than once (a sphere twice): each profile takes the part of the
+face nearest ahead of the sketch plane along the direction, else the
+nearest behind it.</li>
+<li>A profile that misses the face, falls partly off it or reaches past
+where the face turns away from the direction (a sphere&rsquo;s rim) fails the
+feature with an error that names its region (<code>the profile r{…} falls partly off face F1:side0 along the projection …</code>).</li>
+</ul>
+<h4 data-hextra-search-id="emboss-onto-several-faces">Emboss onto several faces<span class="hx:absolute hx:-mt-20" id="emboss-onto-several-faces"></span>
+    <a href="#emboss-onto-several-faces" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>more_faces</code>: further faces of the body of <code>face</code>, by name, which the
+profiles are projected onto together with <code>face</code>
+(<code>EmbossProjectSpec::more_faces</code>). The faces of one body share their
+edges, so a projected profile may cross the edges between them (the
+faces of a body revolved from a spline of several pieces): its piece of
+the faces runs on across them, and it is raised from them or sunk into
+them along each face&rsquo;s normals into one solid.</p>
+<ul>
+<li><code>more_faces</code> implies the projection, as <code>direction</code> does: a wrap and a
+planar face take one face.</li>
+<li>Each face is listed once and comes from a feature before the emboss; a
+list without <code>face</code> is refused as a projection without a face. Left out
+when empty (one face).</li>
+<li>Each further face is followed as <code>face</code> is when the body changes
+(<code>EvalContext::faces_on</code>).</li>
+<li>A profile is refused, named, only when it falls partly or wholly off
+all of the faces (<code>the profile r{…} falls partly off faces F2:side(c1), F2:side(c2) along the projection …</code>; the person reads <code>… falls partly off the faces …</code>, every face painted).</li>
+</ul>
+<h4 data-hextra-search-id="emboss-taper">Emboss taper<span class="hx:absolute hx:-mt-20" id="emboss-taper"></span>
+    <a href="#emboss-taper" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>taper_angle</code>: the walls tilted from where they stand without it (along
+the face&rsquo;s normals), an angle (a number in radians, or an expression such
+as <code>&quot;10 deg&quot;</code> or a parameter&rsquo;s name) strictly between -90 and 90 degrees
+(<code>the emboss's taper angle must lie between -90 and 90 degrees, got … deg</code>), signed as an extrusion&rsquo;s taper: positive widens the profiles away
+from the face (the top, or a sink&rsquo;s floor, larger than the foot),
+negative narrows them. Left out when absent (0: walls along the normals)
+and written when given. Every kind of emboss takes it:</p>
+<ul>
+<li>a planar face or no face: the extrusion&rsquo;s taper (<code>ExtrudeSide::taper</code>;
+a sketch plane not parallel to the face takes none, as an extrusion&rsquo;s
+start plane);</li>
+<li>wrapped onto a cylinder or a cone (<code>EmbossWrapSpec::taper</code>): the top&rsquo;s
+boundary is the foot&rsquo;s moved within the top surface by <code>depth tan(taper)</code> along its normal there. On the top surface&rsquo;s development
+(its lengths the surface&rsquo;s) each edge&rsquo;s curve is offset by OCCT, the
+corners where neighbouring offsets meet (continued past their ends as
+far as needed), and an edge whose corners pass each other drops out,
+its neighbours meeting instead (short edges of letters). Each wall is
+ruled between its edge on the foot and its moved edge (or that corner)
+on the top. A 10 x 10 square on a cylinder of radius 25 raised 45 is 28
+around the axis and 10 along it at the top; at 10 degrees <code>28 + 2 * 45 tan(10 deg)</code> and <code>10 + 2 * 45 tan(10 deg)</code>;</li>
+<li>projected (<code>EmbossProjectSpec::taper</code>): measured as the projection sees
+the profiles, the region moved so in the sketch plane by <code>depth tan(taper)</code>, projected onto the face and grown along its normals, the
+top that solid&rsquo;s far faces; the walls ruled between foot and top. On a
+plane it is an extrusion&rsquo;s taper.</li>
+</ul>
+<p>A wrapped taper whose walls meet or vanish on the way (the top&rsquo;s moved
+loops collapse: a slot it closes, a narrow part it eats away) is built as
+an extrusion&rsquo;s taper of the profile laid out on the top&rsquo;s development,
+its topology events resolved as an extrusion&rsquo;s (a slot fills from where
+its walls meet), bent onto the surfaces: a point h up goes h / depth of
+the way from the foot to the top at its parameters. The foot and the top
+lie on the cylinders or cones; the walls keep their <code>side(&lt;curve&gt;)</code>
+names. The depth stays radial at any angle (the top on the radius of the
+face plus <code>depth</code>): a narrowing taper ends the feature only where nothing
+of the profile is left, as an extrusion&rsquo;s taper (a triangle of 15 mm
+sides on a cylinder of radius 50 builds to 4.515 mm at -45 degrees and
+8.047 mm at -30, where its top&rsquo;s inradius, stretched around the axis by
+(50 + depth) / 50, meets the move). Refused:</p>
+<ul>
+<li>a taper that closes the whole profile before the top
+(<code>KernelError::TAPER_CLOSES_EMBOSS</code>): <code>the taper closes the whole profile before the emboss reaches its Depth; make the Depth smaller or the Taper Angle closer to zero</code>, the top&rsquo;s collapse naming the region
+in the error&rsquo;s detail (<code>the taper collapses the profile r{…}: …</code>; with
+how far the profile reaches where the flat taper tells it) and the
+foot&rsquo;s edges as its places (the square above at -10 degrees: 10 - 2 *
+45 tan(10 deg) &lt; 0 along the axis);</li>
+<li>one that cannot be built so: <code>the taper closes part of the profile on its way, and the geometry kernel could not build that; make the angle smaller</code>, the collapse in the error&rsquo;s detail, the foot&rsquo;s edges as its
+places.</li>
+</ul>
+<p>A projected taper on a curved face whose top collapses fails (<code>the taper collapses the profile: its top has other edges than its foot</code>; <code>the tapered top of the profile could not be built</code>, <code>a tapered wall of the profile could not be built</code>).</p>
+<h4 data-hextra-search-id="emboss-on-a-sketch-on-a-curved-face">Emboss on a sketch on a curved face<span class="hx:absolute hx:-mt-20" id="emboss-on-a-sketch-on-a-curved-face"></span>
+    <a href="#emboss-on-a-sketch-on-a-curved-face" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A sketch drawn on a cylindrical or conical face, or on a general cone or
+cylinder (<a href="sketch-geometry.md#sketches-on-cylindrical-and-conical-faces">Sketches on cylindrical and conical
+faces</a>
+), is
+embossed without a <code>face</code>: its profiles are raised or sunk on the
+sketch&rsquo;s face (<code>depth</code>, <code>mode</code>, <code>taper_angle</code>, and <code>along_axis</code>,
+<code>around_angle</code>, <code>rotation_angle</code> moving them on the face, as on a wrap).
+A <code>face</code>, <code>projection</code> or <code>direction</code> of its own is refused (<code>a sketch on a curved face is embossed on that face: no face, projection or direction of its own</code>). On a cylinder or cone of revolution the taper is
+<code>Kernel::wrapped_emboss</code> with its <code>taper</code>.</p>
+<p>On a general cone (straight lines through one point) or a general
+cylinder (parallel straight lines):</p>
+<ul>
+<li><strong>Taper.</strong> The model moves each region&rsquo;s loops on the development of
+the face moved by the depth along its normals (<code>developed::Lifted</code>,
+<code>features/developed/taper.rs</code>): the moved face is made of the same lines
+moved along their normals; across them the normal turns at the rate
+<code>nu</code> (per mm across a general cylinder&rsquo;s lines, per radian about a
+general cone&rsquo;s apex), so a sketch point <code>(x, y)</code> lies at <code>(x + h M(x), y)</code> on a moved general cylinder (<code>M</code> the integral of <code>nu</code>) and at <code>rho e(psi) + W(psi) - (0, rho0)</code> on a moved general cone (<code>W</code> <code>h</code> times the
+integral of <code>nu e'(psi)</code>). There the loops move by <code>depth tan(taper)</code>
+(outwards from the region: the outer loop grows, holes shrink), their
+corners where the moved neighbours meet (continued straight past their
+ends, or cut short), and come back to the face as curves on it.
+<code>FaceRegion::tops</code> carries them, one per loop curve;
+<code>Kernel::face_emboss</code> bounds the top (the face&rsquo;s surface moved by the
+depth) by their images and rules each wall between a loop&rsquo;s curve and
+its top&rsquo;s. A wall then leans from the face&rsquo;s normal by the taper angle.
+Refused in words: a taper that closes part of the profiles (<code>the taper closes part of the profiles before their top: use a smaller depth or a taper angle closer to zero</code>; the events a cylinder&rsquo;s taper resolves are
+not resolved here) and a depth that folds the moved face over (<code>the depth is more than the face's bend allows where the profiles lie: …</code>).</li>
+<li><strong>Offsets.</strong> <code>along_axis</code>, <code>around_angle</code> and <code>rotation_angle</code> move the
+profiles in the face&rsquo;s development (<code>WrapOffsets::developed</code>): Rotation
+turns them about the middle of their bounds (counter-clockwise in the
+sketch), Along moves them along the sketch&rsquo;s y axis (the face&rsquo;s straight
+line through the sketch&rsquo;s origin, away from a cone&rsquo;s apex), Around
+turns them as on the cylinder or cone of revolution that fits the face
+best along that line (its normal turning at the face&rsquo;s rate <code>nu</code> there,
+<code>Ruled::turn_rate</code>): on a general cylinder across the lines by <code>around / nu</code> (that cylinder&rsquo;s radius times the angle), on a general cone about
+the apex by <code>around sin(a)</code>, <code>a = acot(|nu|)</code> that cone&rsquo;s half angle,
+right-handed about its axis counted as Along Axis counts (towards +Z,
+else +Y, else +X). A face of revolution that only its lines make (a loft
+from a circle to a point on its axis) so turns them about its axis by
+the angle. A face flat along that line is refused: <code>the face is flat along its straight line through the sketch's origin, so there is no axis to turn the profiles about: leave Around at 0 and move them in the sketch</code>.</li>
+</ul>
+<h4 data-hextra-search-id="emboss-imports-and-tests">Emboss imports and tests<span class="hx:absolute hx:-mt-20" id="emboss-imports-and-tests"></span>
+    <a href="#emboss-imports-and-tests" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The <code>.solidcraft</code> import maps the file&rsquo;s embosses onto it (a deboss
+sinks), and the <code>.f3d</code> import the file&rsquo;s embosses (a negative depth
+sinks; <code>core/import/docs/f3d-components.md</code>).</p>
+<p>Tests: <code>core.model</code> (<code>emboss_tests</code>: also
+<code>a_profile_across_two_faces_is_projected_onto_both</code>,
+<code>more_faces_are_refused_twice_or_without_a_face</code>,
+<code>new_body_and_new_component_leave_the_face_body_as_it_is</code>,
+<code>a_wrap_moves_along_the_axis_around_it_and_turns_on_the_face</code>,
+<code>a_taper_reaches_every_kind_of_emboss</code>), <code>features::emboss::tests</code> (the
+moved frame and regions), <code>geometry.emboss</code> (<code>test_emboss.cpp</code>: a square
+projected onto a sphere and onto a B-spline face, its top 1 mm off them
+within 1e-6 mm; a slanted direction; the taper&rsquo;s square top within 1e-6
+mm and its volume by the divergence theorem over its faces, sunk too; a
+square projected onto a plane as the frustum;
+<code>test_the_reported_triangle_reaches_its_depth</code>: the triangle above at -45
+degrees to 4.5 and 4.51 mm and at -30 to 5 and 8 mm, its top on the
+radius 50 + depth within 1e-6 mm, refused at 4.52, 4.55 and 8.1 mm; the
+refusals), <code>geometry.emboss_faces</code> (<code>geometry/tests/test_emboss_faces.cpp</code>:
+a rectangle on a side plane projected across the edge between the two
+spline faces of a revolved body, refused on one face, raised and sunk 1
+on both: one valid solid, its foot on both faces, its top 1 from them,
+joined with and cut from the body into one valid solid; the body
+unchanged), <code>geometry.face_rulings</code> (a tapered region on a lofted face,
+raised and sunk), the unit tests of <code>developed/ruled/lifted.rs</code>,
+<code>core/model-tests/sketch-text/src/sketch_general_face_4312_tests.rs</code>
+(mock kernel: the walls&rsquo; lean within 0.01 degrees on a general cone and
+cylinder, Along 5 mm and Rotation 30 degrees on both, Around 10 degrees on
+a loft to a point on its axis and on the general cylinder), <code>cli.emboss</code>,
+<code>cli.emboss_projection</code> (a square and a text on a ball, a square on a
+scaled ball&rsquo;s B-spline face and one partly off it, a direction onto a
+box&rsquo;s top), <code>cli.emboss_wrap_offsets</code> (a rectangle on a rod moved along
+the axis by a parameter, around it and turned, its volume kept and its
+centre of mass where the offsets put it; refused on a planar face),
+<code>cli.emboss_taper</code> (the square above at 0, 10 and -5 degrees, its top&rsquo;s
+edge lengths and the volumes, -10 degrees refused, and on a block&rsquo;s top 5
+degrees as an extrusion of the square with that taper) and
+<code>cli.emboss_wrap_taper_depth_reported</code> (a reported design, each edit
+previewed and made).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

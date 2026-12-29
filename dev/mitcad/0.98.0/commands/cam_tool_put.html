@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
+<title>cam_tool_put – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON CAM: posts, machines and tool libraries
+Schema-only JSON Native command JSON Schema Puts a tool into a machine’s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {“command”: “cam_tool_put”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.98.0/commands/cam_tool_put.html" itemprop="url" />
+
+<meta property="og:title" content="cam_tool_put">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+CAM: posts, machines and tool libraries
+Schema-only JSON
+
+Native command JSON Schema
+    Puts a tool into a machine&rsquo;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;cam_tool_put&rdquo;}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/dev/mitcad/0.98.0/commands/cam_tool_put.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="cam_tool_put">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON CAM: posts, machines and tool libraries
+Schema-only JSON Native command JSON Schema Puts a tool into a machine’s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {“command”: “cam_tool_put”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+	<meta itemprop="wordCount" content="6580">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="cam_tool_put">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON CAM: posts, machines and tool libraries
+Schema-only JSON Native command JSON Schema Puts a tool into a machine’s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {“command”: “cam_tool_put”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/dev/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/dev/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.98.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/dev/mitcad/0.98.0/" aria-current="true">0.98.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-commands" aria-current="true"><span>commands</span><small>623</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-features"><span>features</span><small>173</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-queries"><span>queries</span><small>374</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/dev/mitcad/0.98.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/dev/">Reference</a> / <a href="/tool.cad.reference/dev/mitcad/">mitcad</a> / <a href="/tool.cad.reference/dev/mitcad/0.98.0/">0.98.0</a></nav>
+  <h1>cam_tool_put</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.98.0/commands/cam_tool_put.json">Native JSON</a>
+</p>
+<p>CAM: posts, machines and tool libraries</p>
+<p><a href="/tool.cad.reference/dev/mitcad/0.98.0/schemas/cam_tool_put.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Puts a tool into a machine&rsquo;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;cam_tool_put&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;cam_tool_put&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>machine</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The machine&rsquo;s id</td>
+					<td>minLength: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>tool</code></td>
+					<td><code>object</code></td>
+					<td>Yes</td>
+					<td>The tool; lengths and angles as values with units (model_reference {&ldquo;section&rdquo;: &ldquo;CAM: setups, operations and machines&rdquo;}). Milling tools on a mill, lathe tools on a lathe: the number is then the turret station (1 to 99), diameter the holder&rsquo;s size (a boring bar&rsquo;s diameter), flute_length the deepest the insert cuts (4 mm, a grooving insert&rsquo;s 5, a parting blade&rsquo;s 25 when left out), length the overhang (model_reference {&ldquo;section&rdquo;: &ldquo;CAM: turning on a lathe&rdquo;})</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-tool">Structure: <code>tool</code><span class="hx:absolute hx:-mt-20" id="structure-tool"></span>
+    <a href="#structure-tool" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>cutting</code> — <code>object</code>: Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)</li>
+<li><code>cutting_data</code> — <code>array</code> of (<code>object</code>): Its speeds per work material, [{material, spindle_rpm, feed, plunge_feed}] in rpm and mm/min (cam_cutting_calculate&rsquo;s row), each by a cutting group&rsquo;s word, for every material cut like it; left out, the tool it replaces keeps its own
+<ul>
+<li><code>Array item</code> — <code>object</code></li>
+</ul>
+</li>
+<li><code>design_cutting_data</code> — <code>array</code> of (<code>object</code>): Its speeds for the design&rsquo;s materials with cutting values of their own, each by the material&rsquo;s id; never written into a tool library; left out, the tool it replaces keeps its own
+<ul>
+<li><code>Array item</code> — <code>object</code></li>
+</ul>
+</li>
+<li><code>diameter</code> — <code>number \| string</code> (required in this object): Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>flute_length</code> — <code>number \| string</code>: Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>flutes</code> — <code>integer</code>: Its number of flutes; minimum: <code>1</code></li>
+<li><code>holder</code> — <code>string</code>: Its holder</li>
+<li><code>insert</code> — <code>object</code>: A turning tool&rsquo;s or boring bar&rsquo;s insert and holder: {insert (an ISO insert code, &ldquo;CNMG 120408&rdquo;), holder (an ISO holder code, &ldquo;PCLNR 2525 M12&rdquo;, or a boring bar&rsquo;s, &ldquo;S25S-PCLNR 12&rdquo;), tip_angle, approach_angle (degrees), hand (right, left, neutral)}, each optional; a typed value wins over the code&rsquo;s, and the insert code&rsquo;s corner radius is the nose radius when none is given (model_reference {&ldquo;section&rdquo;: &ldquo;CAM: a turning tool&rsquo;s insert and holder&rdquo;})</li>
+<li><code>length</code> — <code>number \| string</code>: Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>min_bore</code> — <code>number \| string</code>: The smallest bore (diameter) a boring bar or an inside grooving or threading tool goes into: cam_generate and cam_post say when an operation takes it into a narrower one: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>name</code> — <code>string</code>: Its name</li>
+<li><code>number</code> — <code>integer</code> (required in this object): Its number; minimum: <code>1</code>; maximum: <code>999</code></li>
+<li><code>offset</code> — <code>integer</code>: A lathe tool&rsquo;s offset number on the controller (its geometry and wear offsets: station 3 with offset 13 posts T0313); its station&rsquo;s number when left out (model_reference {&ldquo;section&rdquo;: &ldquo;CAM: a lathe tool&rsquo;s own offset number&rdquo;}); minimum: <code>1</code>; maximum: <code>99</code></li>
+<li><code>shank_diameter</code> — <code>number \| string</code>: Its shank&rsquo;s diameter: a number in mm, mm/min, rpm or degrees (the design&rsquo;s units), or an expression with units (&ldquo;0.25 in&rdquo;, &ldquo;thickness + 1&rdquo;)</li>
+<li><code>shape</code> — <code>object</code> (required in this object): {&ldquo;kind&rdquo;: &ldquo;flat&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;ball&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;bull&rdquo;, &ldquo;corner_radius&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;drill&rdquo;, &ldquo;point_angle&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;chamfer&rdquo;, &ldquo;angle&rdquo;, &ldquo;tip_diameter&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;engraver&rdquo;, &ldquo;angle&rdquo;, &ldquo;tip_diameter&rdquo;} or a router bit {&ldquo;kind&rdquo;: &ldquo;router&rdquo;, &ldquo;profile&rdquo; (straight, dovetail, chamfer, roundover, cove, ogee, bead or custom), &ldquo;radius&rdquo;, &ldquo;angle&rdquo;, &ldquo;quirk&rdquo;, &ldquo;tip_diameter&rdquo; (cutting tip), &ldquo;bearing&rdquo; (guide diameter), &ldquo;points&rdquo; ([r, h] in mm of a custom profile)} on a mill; {&ldquo;kind&rdquo;: &ldquo;turning&rdquo;, &ldquo;nose_radius&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;boring&rdquo;, &ldquo;nose_radius&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;grooving&rdquo;, &ldquo;width&rdquo;, &ldquo;nose_radius&rdquo;, &ldquo;inside&rdquo;}, {&ldquo;kind&rdquo;: &ldquo;parting&rdquo;, &ldquo;width&rdquo;} or {&ldquo;kind&rdquo;: &ldquo;threading&rdquo;, &ldquo;angle&rdquo; (60), &ldquo;inside&rdquo;} on a lathe
+<ul>
+<li><code>kind</code> — <code>string</code> (required in this object): enum: <code>[&quot;flat&quot;, &quot;ball&quot;, &quot;bull&quot;, &quot;drill&quot;, &quot;chamfer&quot;, &quot;engraver&quot;, &quot;router&quot;, &quot;turning&quot;, &quot;boring&quot;, &quot;grooving&quot;, &quot;parting&quot;, &quot;threading&quot;]</code></li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;machine&#34;</span>: <span style="color:#e6db74">&#34;router&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tool&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cutting&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;feed&#34;</span>: <span style="color:#ae81ff">1200</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;plunge_feed&#34;</span>: <span style="color:#ae81ff">300</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;spindle_rpm&#34;</span>: <span style="color:#ae81ff">18000</span>
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">6</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;flutes&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;6 mm flat&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;number&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;shape&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;flat&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;machine&#34;</span>: <span style="color:#e6db74">&#34;lathe&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tool&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#e6db74">&#34;20 mm&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;number&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;shape&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;parting&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;width&#34;</span>: <span style="color:#e6db74">&#34;3 mm&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Puts a tool into a machine&#39;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {\&#34;command\&#34;: \&#34;cam_tool_put\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;machine&#34;</span>: <span style="color:#e6db74">&#34;router&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;tool&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;cutting&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;feed&#34;</span>: <span style="color:#ae81ff">1200</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;plunge_feed&#34;</span>: <span style="color:#ae81ff">300</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;spindle_rpm&#34;</span>: <span style="color:#ae81ff">18000</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#ae81ff">6</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;flutes&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;6 mm flat&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;number&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shape&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;flat&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;machine&#34;</span>: <span style="color:#e6db74">&#34;lathe&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;tool&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;diameter&#34;</span>: <span style="color:#e6db74">&#34;20 mm&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;number&#34;</span>: <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shape&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;parting&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;width&#34;</span>: <span style="color:#e6db74">&#34;3 mm&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;machine&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The machine&#39;s id&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;tool&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The tool; lengths and angles as values with units (model_reference {\&#34;section\&#34;: \&#34;CAM: setups, operations and machines\&#34;}). Milling tools on a mill, lathe tools on a lathe: the number is then the turret station (1 to 99), diameter the holder&#39;s size (a boring bar&#39;s diameter), flute_length the deepest the insert cuts (4 mm, a grooving insert&#39;s 5, a parting blade&#39;s 25 when left out), length the overhang (model_reference {\&#34;section\&#34;: \&#34;CAM: turning on a lathe\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;cutting&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;cutting_data&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its speeds per work material, [{material, spindle_rpm, feed, plunge_feed}] in rpm and mm/min (cam_cutting_calculate&#39;s row), each by a cutting group&#39;s word, for every material cut like it; left out, the tool it replaces keeps its own&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;design_cutting_data&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its speeds for the design&#39;s materials with cutting values of their own, each by the material&#39;s id; never written into a tool library; left out, the tool it replaces keeps its own&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;items&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;array&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;diameter&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;flute_length&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;flutes&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its number of flutes&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;holder&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its holder&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;insert&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A turning tool&#39;s or boring bar&#39;s insert and holder: {insert (an ISO insert code, \&#34;CNMG 120408\&#34;), holder (an ISO holder code, \&#34;PCLNR 2525 M12\&#34;, or a boring bar&#39;s, \&#34;S25S-PCLNR 12\&#34;), tip_angle, approach_angle (degrees), hand (right, left, neutral)}, each optional; a typed value wins over the code&#39;s, and the insert code&#39;s corner radius is the nose radius when none is given (model_reference {\&#34;section\&#34;: \&#34;CAM: a turning tool&#39;s insert and holder\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;length&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;min_bore&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The smallest bore (diameter) a boring bar or an inside grooving or threading tool goes into: cam_generate and cam_post say when an operation takes it into a narrower one: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its name&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;number&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its number&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">999</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;offset&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A lathe tool&#39;s offset number on the controller (its geometry and wear offsets: station 3 with offset 13 posts T0313); its station&#39;s number when left out (model_reference {\&#34;section\&#34;: \&#34;CAM: a lathe tool&#39;s own offset number\&#34;})&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">99</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;integer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shank_diameter&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its shank&#39;s diameter: a number in mm, mm/min, rpm or degrees (the design&#39;s units), or an expression with units (\&#34;0.25 in\&#34;, \&#34;thickness + 1\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>          ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;shape&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;{\&#34;kind\&#34;: \&#34;flat\&#34;}, {\&#34;kind\&#34;: \&#34;ball\&#34;}, {\&#34;kind\&#34;: \&#34;bull\&#34;, \&#34;corner_radius\&#34;}, {\&#34;kind\&#34;: \&#34;drill\&#34;, \&#34;point_angle\&#34;}, {\&#34;kind\&#34;: \&#34;chamfer\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;}, {\&#34;kind\&#34;: \&#34;engraver\&#34;, \&#34;angle\&#34;, \&#34;tip_diameter\&#34;} or a router bit {\&#34;kind\&#34;: \&#34;router\&#34;, \&#34;profile\&#34; (straight, dovetail, chamfer, roundover, cove, ogee, bead or custom), \&#34;radius\&#34;, \&#34;angle\&#34;, \&#34;quirk\&#34;, \&#34;tip_diameter\&#34; (cutting tip), \&#34;bearing\&#34; (guide diameter), \&#34;points\&#34; ([r, h] in mm of a custom profile)} on a mill; {\&#34;kind\&#34;: \&#34;turning\&#34;, \&#34;nose_radius\&#34;}, {\&#34;kind\&#34;: \&#34;boring\&#34;, \&#34;nose_radius\&#34;}, {\&#34;kind\&#34;: \&#34;grooving\&#34;, \&#34;width\&#34;, \&#34;nose_radius\&#34;, \&#34;inside\&#34;}, {\&#34;kind\&#34;: \&#34;parting\&#34;, \&#34;width\&#34;} or {\&#34;kind\&#34;: \&#34;threading\&#34;, \&#34;angle\&#34; (60), \&#34;inside\&#34;} on a lathe&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;kind&#34;</span>: {
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;flat&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;ball&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;bull&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;drill&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;chamfer&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;engraver&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;router&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;turning&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;boring&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;grooving&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;parting&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;threading&#34;</span>
+</span></span><span style="display:flex;"><span>              ],
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          },
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;kind&#34;</span>
+</span></span><span style="display:flex;"><span>          ],
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;shape&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;diameter&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;machine&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;tool&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;cam_tool_put&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CAM: posts, machines and tool libraries</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_tool_put</code></td>
+					<td><code>machine</code>, <code>tool</code>: <code>{number (1-999), name, shape, diameter, shank_diameter, flute_length (three diameters when left out), length (the stick-out; the flute length and 5 mm when left out), flutes, holder, cutting: {spindle_rpm, feed, plunge_feed} (a feed a length per minute), cutting_data ([{material, spindle_rpm, feed, plunge_feed}] in rpm and mm/min, as </code>cam_cutting_calculate<code>gives a tool's</code>row<code>; left out, the tool it replaces keeps its own), neck: {diameter, length}, tool_material (&quot;hss&quot; | &quot;cobalt&quot; | &quot;carbide&quot; | &quot;insert&quot;), catalog: {vendor, part_number, notes}, insert, min_bore (the smallest bore, a diameter, a boring bar or an inside grooving or threading tool goes into; refused on other tools), offset}</code>, lengths and angles as values with units. A milling <code>shape</code>: <code>{&quot;kind&quot;: &quot;flat&quot; | &quot;ball&quot; | &quot;bull&quot; (corner_radius) | &quot;drill&quot; (point_angle) | &quot;chamfer&quot; (angle, tip_diameter) | &quot;engraver&quot; (angle, tip_diameter) | &quot;spot_drill&quot; (point_angle) | &quot;countersink&quot; (angle, tip_diameter) | &quot;tapered&quot; (taper_angle, tip, tip_diameter) | &quot;face_mill&quot; (corner_radius) | &quot;slot_mill&quot; (corner_radius) | &quot;dovetail_mill&quot; (angle) | &quot;lollipop&quot; | &quot;tap&quot; (pitch, left_hand, forming, tap_drill) | &quot;thread_mill&quot; (angle, pitch, tip_radius, left_hand) | &quot;reamer&quot; | &quot;counterbore&quot; (pilot_diameter, pilot_length) | &quot;boring_head&quot; (min_diameter, max_diameter) | &quot;probe&quot; | &quot;router&quot; (profile, radius, angle, quirk, tip_diameter, bearing, points)}</code> (the kinds: docs/cam.md &ldquo;More milling kinds&rdquo;; a router bit: <a href="#router-edge-router_edge">Router Edge: <code>router_edge</code></a>
+). Milling tools go on a mill, lathe tools on a lathe (their shapes, the turret station as <code>number</code>, <code>insert</code> and <code>offset</code>: <a href="#cam-turning-on-a-lathe">CAM: turning on a lathe</a>
+). A <code>holder</code> naming a holder of the user&rsquo;s own brings a copy of it into the design (<code>cam.holders</code>), which the tool then uses before the library&rsquo;s</td>
+					<td><code>{&quot;tool&quot;}</code> as kept, in mm and degrees; replaces the tool of its number; undo <code>Set CAM Tool</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="cam-posts-machines-and-tool-libraries">CAM: posts, machines and tool libraries<span class="hx:absolute hx:-mt-20" id="cam-posts-machines-and-tool-libraries"></span>
+    <a href="#cam-posts-machines-and-tool-libraries" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_post</code></td>
+					<td><code>setup</code>, <code>dialect</code> (another than the setup&rsquo;s), <code>units</code> (<code>millimetres</code>, <code>inches</code>), <code>operations</code> (ids of the setup&rsquo;s operations; all when left out: <a href="#cam-post-process-of-some-of-a-setups-operations">CAM: Post Process of some of a setup&rsquo;s operations</a>
+), <code>copies</code> (only these copies of the setup&rsquo;s toolpath patterns, numbered as Skipped Copies counts them; the others skipped for this post alone, the program named &ldquo;<!-- raw HTML omitted --> - copy 3 only&rdquo;; refused without a pattern, with none named or a number no pattern has), <code>check</code>, <code>write_anyway</code>, <code>resolution</code>, <code>max_nodes</code> (<a href="#cam-the-post-gate">CAM: the post gate</a>
+)</td>
+					<td><code>{text, extension, dialect, label, units}</code>: the setup&rsquo;s G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off; with a post of your own also <code>my_post: {name, version, base}</code>; <code>warnings</code> where a drill is larger than its holes (written anyway); <code>compare</code> and <code>record</code> (<a href="#cam-a-repeat-posts-changed-lines">CAM: a repeat post&rsquo;s changed lines</a>
+); <code>selection</code> for some operations. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup&rsquo;s, else its machine&rsquo;s controller): &ldquo;MitCad does not write G-code for that controller.&rdquo; (&ldquo;lathe G-code&rdquo; on a lathe); the refusals of a post of your own: <a href="#cam-posts-of-your-own">CAM: posts of your own</a>
+</td>
+			</tr>
+			<tr>
+					<td><code>cam_dialects</code></td>
+					<td></td>
+					<td><code>dialects</code>: <code>[{id, label, extension}]</code>: the built-in milling dialects (<code>probes_work_zero: true</code> on one that probes the work zero when the setup asks: MillenniumOS), the turning dialects with <code>lathe: true</code>, then the design&rsquo;s posts of your own: <code>{id: &quot;my:&lt;id&gt;&quot;, label (its name), extension, my_post: true, version}</code>, a turning post with <code>lathe: true</code>, one with <code>probe</code> lines with <code>probes_work_zero: true</code>, one that cannot be read with its <code>problem</code> in words</td>
+			</tr>
+			<tr>
+					<td><code>cam_machines</code></td>
+					<td></td>
+					<td><code>machines</code>: each with its <code>tools</code> and <code>used_by</code> (setup ids)</td>
+			</tr>
+			<tr>
+					<td><code>cam_library</code></td>
+					<td><code>project</code></td>
+					<td><code>machines</code>: <code>[{library, id, name, controller, version, tools, path, in_design}]</code> of the user&rsquo;s library, the project&rsquo;s, then MitCad&rsquo;s example machines (<code>library</code> <code>examples</code>, <code>path</code> null, <code>in_design</code> the design&rsquo;s copy, if any); <code>posts</code>: <code>[{library, id, controller, name, version, lathe, path, in_design}]</code>; <code>folders</code>; <code>problems</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_library_machine</code></td>
+					<td><code>library</code> (<code>user</code>, <code>project</code>, <code>examples</code>), <code>id</code>, <code>project</code></td>
+					<td><code>{library, id, version, path, machine: {id, machine, tools}}</code>: a library&rsquo;s machine whole (<code>path</code> null for an example)</td>
+			</tr>
+			<tr>
+					<td><code>cam_tool_uses</code></td>
+					<td><code>machine</code> (the design&rsquo;s machine)</td>
+					<td><code>{machine, uses: [{setup, setup_name, operation, name, tool, role (tool, rest_from), has_tool}], missing}</code>: the operations of the setups on it with the tool numbers they use; <code>missing</code> the numbers they use that no tool of the machine has (none for a machine the design does not keep)</td>
+			</tr>
+			<tr>
+					<td><code>cam_tool_libraries</code></td>
+					<td><code>project</code></td>
+					<td><code>{libraries: [{library, id, name, version, path, tools: [{id, version, tool}]}], problems}</code>: the standard tool libraries of the user&rsquo;s folder and the project&rsquo;s</td>
+			</tr>
+			<tr>
+					<td><code>cam_crib_changes</code></td>
+					<td><code>library</code>, <code>machine</code>, <code>project</code></td>
+					<td><code>{machine, version, tools: [{number, name, status (crib_only, up_to_date, library_changed, library_tool_gone), source, library_version, changes: [{field, now, then, own}]}]}</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_default_tools</code></td>
+					<td><code>library</code>, <code>project</code>, <code>file</code></td>
+					<td><code>{tools: [{id, version, tool, changes, edited}]}</code>: what MitCad&rsquo;s default library <code>file</code> (<code>mitcad-turning-metric</code>, …) has that the copy in the library folder has not: tools added since it was copied, or deleted from it (<code>changes</code> null), and tools of a later version than the copy&rsquo;s (<code>changes</code> the fields that differ, <code>{field, now, then, own}</code>; <code>edited</code> whether the user changed the copy&rsquo;s tool: it is none that MitCad ever gave); none for any other library</td>
+			</tr>
+			<tr>
+					<td><code>cam_crib_groups</code></td>
+					<td><code>library</code>, <code>project</code></td>
+					<td><code>{groups: [{tool, members: [{machine, machine_name, number, name, own}]}]}</code>: the library&rsquo;s cribs&rsquo; tools not from a standard library (lathe tools left out) grouped by the same tool (kind and its values, diameter, shank, flute length, flutes and neck to a thousandth) of the same name (case and spaces aside), never two tools of one machine in a group; <code>tool</code> the library tool the group would make, <code>own</code> the fields a member would keep as its own</td>
+			</tr>
+			<tr>
+					<td><code>cam_design_tool_changes</code></td>
+					<td><code>machine</code> (the design&rsquo;s), <code>project</code></td>
+					<td><code>{machine, crib: {library, id, version} or null, tools: [{number, name, status (same, crib_changed, not_in_crib), changes, used_by: [{operation, name, setup}]}]}</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_cutting_calculate</code></td>
+					<td>a tool&rsquo;s row: <code>tool</code> (as <code>cam_tool_put</code> takes it), <code>material</code>, <code>machine</code> (a design machine&rsquo;s id, or <code>{min_rpm, max_rpm, max_feed, power_kw, rigidity}</code>); an operation&rsquo;s values: <code>setup</code>, <code>operation</code> (a new one when left out), <code>changes</code> (as <code>cam_operation_auto</code> takes them), <code>material</code> (the setup&rsquo;s <code>stock_material</code> when left out); a <code>material</code> is <code>{&quot;material&quot;: &quot;&lt;id&gt;&quot;}</code>, an id, or a cutting group&rsquo;s word</td>
+					<td><code>{spindle_rpm, feed, plunge_feed, stepdown, stepover, vc, chip_load, power_kw, notes, shop (true when a shop number was used), own_numbers (true when a number of the material's own was used, in </code>shop<code>'s place), material (its cutting group), material_id, material_name, cut}</code>, and for a tool <code>row: {material, spindle_rpm, feed, plunge_feed}</code> (its <code>material</code> the cutting group, or with <code>design_row: true</code> the id of a material with numbers of its own: a row of <code>design_cutting_data</code>; worked out with flood coolant for a full-width cut, so safe in every operation using the tool: the table&rsquo;s chip load, never raised for a light stepover), for an operation <code>changes</code> (<code>cutting</code>, and where it has them <code>stepover</code> and the whole <code>depths</code> with <code>step_down</code>, as <code>cam_operation_edit</code> takes them). The shop&rsquo;s numbers from the cutting data (<code>cam_cutting_data</code>&rsquo;s <code>used</code>) replace the table&rsquo;s; an operation&rsquo;s own <code>coolant</code> slows steel and stainless (Mist 0.9, Air or Off 0.8, said in <code>notes</code>). Nothing is changed. Refused in words: a tool kind or operation it does not work out (slot, dovetail and lollipop mills, thread mills, counterbores, boring heads, probes, lathe tools and turning), no material, no machine</td>
+			</tr>
+			<tr>
+					<td><code>cam_cutting_data</code></td>
+					<td><code>library</code> and <code>project</code> (<a href="#cnc-library-items-and-their-places">CNC library items</a>
+)</td>
+					<td>The shop&rsquo;s cutting data, the user CAM library&rsquo;s <code>cam/cutting-data.json</code>: <code>{folder, path, version (0: no file yet), mill_materials, router_materials, shop: {&lt;material&gt;: {carbide_vc, carbide_fz10, hss_vc, hss_fz10, carbide_drill_vc, carbide_drill_f10, hss_drill_vc, hss_drill_f10, tap_vc}}, materials: [{material, label, design_material (the built-in material shown for the group), wood, defaults: {the same keys: MitCad's own numbers}}]}</code>. No file: 8 mill and 6 router materials, no shop numbers; no user library folder: the same with <code>folder</code> null. A damaged file is refused in words</td>
+			</tr>
+			<tr>
+					<td><code>cam_tools_place</code></td>
+					<td><code>machine</code> (whole, as it is now), <code>tools</code> (as the machines keep them), <code>reserved</code> (numbers not to give)</td>
+					<td><code>{machine, placed: [{from, to, name}], left_out: [{number, name, reason}]}</code>: the tools added as they would be: a tool keeps its number when it is free, within the machine&rsquo;s slots (a lathe&rsquo;s turret stations, else 1 to 999) and not <code>reserved</code>, else takes the next free one above it; a lathe tool is left out on a milling machine (&ldquo;it is a lathe tool and this machine takes milling tools only&rdquo;), a milling tool on a lathe without live tools; a live tool&rsquo;s <code>mount</code> is dropped on a milling machine. Nothing is kept</td>
+			</tr>
+			<tr>
+					<td><code>cam_tools_read</code></td>
+					<td><code>path</code> (a tools file, a machine file, a tool library&rsquo;s JSON or <code>.tools</code> file; at most 64 MB)</td>
+					<td><code>{kind (tools, machine, library), machine, tools, skipped: [{number, name, reason}], to_check: [{number, name, reason}]}</code> (<code>to_check</code>: tools read whose record does not say all of them, a thread mill&rsquo;s hand): a tools file&rsquo;s tools (<code>{&quot;format&quot;: &quot;mitcad-cam-tools&quot;, &quot;version&quot;: 1, …, &quot;tools&quot;}</code>), a machine file&rsquo;s machine (as a library keeps it, under the <code>id</code> it names, else the file&rsquo;s name) with its tools, or a tool library&rsquo;s milling tools in millimetres numbered as the records number them (0: none): flat, face and slot mills as flat end mills, ball and lollipop mills, bull nose and radius mills (<code>RE</code>), chamfer and engraving mills (twice <code>TA</code>, the <code>tip-diameter</code>), drills, spot and center drills (<code>SIG</code>); the sizes <code>DC</code>, <code>SFDM</code>, <code>LCF</code>, <code>LB</code> (else <code>OAL</code>), <code>NOF</code>, the holder&rsquo;s description and the first preset&rsquo;s <code>n</code>, <code>v_f</code>, <code>v_f_plunge</code>, converted from inches. Skipped with the reason: holders, probes, lathe tools, tapered mills, a record without a cutting diameter. Refused: &ldquo;The file cannot be read.&rdquo;, &ldquo;The file is neither a tools file, a machine file nor a tool library.&rdquo;</td>
+			</tr>
+			<tr>
+					<td><code>cam_tools_export</code></td>
+					<td><code>machine</code> (whole), <code>numbers</code> (the tools in this order; all when left out), <code>format</code> (<code>csv</code>, <code>tsv</code>, <code>tools</code>, <code>machine</code>), <code>version</code> (a machine file&rsquo;s)</td>
+					<td><code>{text}</code>: a CSV table (CR LF lines, fields with a comma, a quote or a line break quoted) or a tab-separated one, their headings with the units (<code>Diameter (mm)</code>, <code>Point Angle (deg)</code>, <code>Spindle Speed (rpm)</code>, <code>Feed (mm/min)</code>; a lathe&rsquo;s <code>Station</code>, <code>Kind</code>, <code>Holder Size (mm)</code> and its insert columns after), the values as the machine keeps them; a tools file; or the machine file with its <code>id</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_my_post_template</code></td>
+					<td><code>dialect</code> (a built-in dialect&rsquo;s id, or <code>my:&lt;id&gt;</code>), <code>name</code> (the copy&rsquo;s name; <code>My &lt;label&gt;</code> when left out)</td>
+					<td><code>{id, controller, lathe, post}</code>: a built-in dialect copied as it writes, with an id made of its name that the design does not use; a post of your own as the design keeps it. Every milling dialect is copied but <code>haas_pre_ngc</code> (&ldquo;MitCad cannot yet copy the post for Haas pre-NGC into a post of your own: it writes more of its program than a post of your own holds.&rdquo;). Refused: an unknown dialect (&ldquo;MitCad does not write G-code for that controller.&rdquo;)</td>
+			</tr>
+			<tr>
+					<td><code>cam_timeline</code></td>
+					<td><code>setup</code>; <code>operations</code> (ids; the whole setup when left out, as <code>cam_post</code> takes them)</td>
+					<td><code>{setup, work_offset (&quot;G54&quot;…), machine_origin ([x, y, z] or null: machine = work + it), rapid_feed, total (s), tool_changes, operator_stops, operations: [{id, name, tool: {number, name}, spindle_rpm, start, link, duration, moves: [[start, duration, kind, feed, x, y, z]]}], events: [{kind: retract (z) / tool_change (tool, name, previous, change: manual/controller/program) / spin_up (rpm) / park, start, duration}], tools: [{number, name, duration, operations}]}</code>, with <code>earlier_left_out</code> for a selection of operations. Seconds to the µs; move kinds <code>rapid</code>, <code>line</code>, <code>plunge</code>, <code>arc</code>; work coordinates. An operation&rsquo;s <code>duration</code> (its moves after the first) is <code>cam_generate</code>&rsquo;s, its <code>link</code> the first rapid from where the tool was (after a tool change: from above its first point at the safe height); no acceleration, tool changes 0 s (docs/cam.md &ldquo;Simulation timeline&rdquo;). A lathe setup (two axes; live tools and the sub-spindle refused in words): <code>turning: true</code>, <code>machine_origin</code> null, moves at <code>[x radius, 0, z]</code> with kinds <code>rapid</code>, <code>line</code>, <code>arc</code>, <code>thread</code> and two more columns <code>rpm</code>, <code>per_rev</code> (null for a rapid), feeds per revolution timed at the spindle&rsquo;s speed of the move, events <code>reposition</code> (<code>to</code>, the tool change position) before each tool change and at the end, the turret&rsquo;s change <code>controller</code>. Refused without a machine or while an operation fails</td>
+			</tr>
+			<tr>
+					<td><code>cam_playback</code></td>
+					<td><code>setup</code>; <code>at</code> (<code>{done, fraction}</code>: the moves of the program cut and the share of the next; the end when left out); <code>session</code> (the one the caller has); <code>operations</code> (ids: some of the setup&rsquo;s, as <code>cam_post</code> takes them; a session of their own) and <code>start</code> (<code>earlier</code>, the default: from the stock the operations left out before the last one chosen leave, as Post takes them as cut; <code>raw</code>: from the raw stock), the first answer&rsquo;s <code>selection</code> <code>{operations, start, earlier, earlier_cut}</code>; <code>resolution</code>, <code>max_nodes</code>, <code>tolerance</code> as <code>cam_simulate</code> takes them; <code>per_mm</code> (a milling setup: the units a millimetre <code>heights</code> and <code>runs</code> are given in, 1 to 1000000; 1000, micrometres, when left out; <code>initial</code> is always in micrometres)</td>
+					<td>A new session (<code>session</code> left out, not the model&rsquo;s, or the design changed): <code>{session, full: true, setup, work, grid, moves, operations: [{id, name, first, moves}], initial, heights, part, remaining, rapid_cuts (with </code>index<code>, the move's in the program), loose_pieces (as </code>cam_simulate<code>'s, with </code>index<code>, the last move of the operation that frees the piece; not among </code>problems<code>, they hold no post), removed, keyframes: {count, interval, bytes}, at, tip}</code>; within it <code>{session, full: false, runs, at, tip}</code>, <code>runs</code> the nodes changed since its last answer (<code>0, -n</code> for unchanged). The stock is what a straight run to the place cuts, bit for bit; the session is built once (keyframes every 32 moves within 256 MB), reports progress and stops on cancel (docs/cam.md &ldquo;Simulation playback&rdquo;). A lathe setup (two axes, as <code>cam_timeline</code>): <code>turning: true</code>, <code>section</code> (the nodes&rsquo; Z), <code>initial</code> and <code>heights</code> as <code>{inner, outer}</code> radii runs, <code>runs</code> the same way, <code>left</code>, <code>left_at</code>, <code>gouges</code>, <code>rapid_cuts</code> (<code>{message, operation, at}</code>), <code>zones</code> and <code>turret</code> per operation as <code>cam_simulate</code> gives them; the end is <code>cam_simulate</code>&rsquo;s turned stock to the bit. Its <code>problems</code> are what the post gate checks (<a href="#cam-the-post-gate">CAM: the post gate</a>
+)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="cam-turning-on-a-lathe--lathe-tools">CAM: turning on a lathe &gt; Lathe tools<span class="hx:absolute hx:-mt-20" id="cam-turning-on-a-lathe--lathe-tools"></span>
+    <a href="#cam-turning-on-a-lathe--lathe-tools" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Lathe tools (<code>cam_tool_put</code>) go on a lathe only, milling tools on a mill
+only (a lathe with live tools also takes milling tools as its live tools,
+<a href="#cam-live-tools-on-a-lathes-c-axis">CAM: live tools on a lathe&rsquo;s C axis</a>
+).
+Their <code>shape</code>:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Shape (<code>kind</code>)</th>
+					<th>Fields</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>turning</code></td>
+					<td><code>nose_radius</code></td>
+			</tr>
+			<tr>
+					<td><code>boring</code></td>
+					<td><code>nose_radius</code></td>
+			</tr>
+			<tr>
+					<td><code>grooving</code></td>
+					<td><code>width</code>, <code>nose_radius</code>, <code>inside</code></td>
+			</tr>
+			<tr>
+					<td><code>parting</code></td>
+					<td><code>width</code></td>
+			</tr>
+			<tr>
+					<td><code>threading</code></td>
+					<td><code>angle</code> (60 when left out; more than 0 and less than 120: &ldquo;Tool 3&rsquo;s thread angle must be between 0 and 120 degrees.&rdquo;), <code>inside</code>, <code>tip_radius</code> (a partial-profile insert&rsquo;s tip radius, zero or more: &ldquo;Tool 3&rsquo;s tip radius must be zero or more.&rdquo;; a standard thread is cut deeper or shallower to suit it; left out: a full-profile insert, ground to the thread&rsquo;s own root)</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>
+<p><code>number</code>: the turret station, 1 to 99, written <code>T0101</code> with the same
+offset unless the tool has an <code>offset</code> of its own
+(<a href="#cam-a-lathe-tools-own-offset-number">CAM: a lathe tool&rsquo;s own offset number</a>
+).</p>
+</li>
+<li>
+<p><code>diameter</code>: the holder&rsquo;s size; a boring bar&rsquo;s diameter, which must fit
+the stock&rsquo;s bore.</p>
+</li>
+<li>
+<p><code>flute_length</code>: the deepest the insert cuts (4 mm, a grooving insert&rsquo;s
+5 mm, a parting blade&rsquo;s 25 mm when left out).</p>
+</li>
+<li>
+<p><code>length</code>: the overhang.</p>
+</li>
+<li>
+<p>A turning tool or boring bar may keep its insert and holder
+(<a href="#cam-a-turning-tools-insert-and-holder">CAM: a turning tool&rsquo;s insert and holder</a>
+).</p>
+</li>
+</ul>
+<h2 data-hextra-search-id="cam-a-turning-tools-insert-and-holder">CAM: a turning tool&rsquo;s insert and holder<span class="hx:absolute hx:-mt-20" id="cam-a-turning-tools-insert-and-holder"></span>
+    <a href="#cam-a-turning-tools-insert-and-holder" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A turning tool or boring bar (<code>cam_tool_put</code>&rsquo;s <code>shape</code> <code>turning</code> or
+<code>boring</code>) may keep its insert and holder. The tool takes <code>insert</code>:
+<code>{insert, holder, tip_angle, approach_angle, hand}</code>, each optional:</p>
+<ul>
+<li>
+<p><code>insert</code>: an ISO insert code, <code>&quot;CNMG 120408&quot;</code> (shape, clearance,
+tolerance and type letters, then size, thickness and corner radius; a
+chip breaker after it is ignored). Shapes S, T, C, D, E, M, V and W
+are read; the others are refused (&ldquo;Insert shape R is not supported yet
+(S, T, C, D, E, M, V and W are).&rdquo;).</p>
+</li>
+<li>
+<p><code>holder</code>: an ISO holder code, <code>&quot;PCLNR 2525 M12&quot;</code> (<code>&quot;PCLNR&quot;</code> alone too),
+or a boring bar&rsquo;s, <code>&quot;S25S-PCLNR 12&quot;</code>: its insert shape, its style (the
+approach angle: L 95°, J 93°, V 72.5° and the rest) and its hand.</p>
+</li>
+<li>
+<p><code>tip_angle</code>, <code>approach_angle</code> (degrees, values) and <code>hand</code> (<code>right</code>,
+<code>left</code>, <code>neutral</code>) typed over the codes&rsquo; values, or alone without codes.</p>
+</li>
+</ul>
+<p>Refused, by <code>cam_tool_put</code> and <code>cam_tool_shape</code> alike: a holder that takes
+another insert shape (&ldquo;The holder PCLNR takes C inserts (rhombic 80), not
+D (rhombic 55).&rdquo;), a hand that is not the holder code&rsquo;s (&ldquo;The holder PCLNR
+2525 M12 is right hand, not left hand.&rdquo;), a boring bar&rsquo;s code on a turning
+tool (&ldquo;S25S-PCLNR 12 is a boring bar&rsquo;s code: a turning tool needs a
+holder&rsquo;s code, like PCLNR 2525 M12.&rdquo;), a code that cannot be read (its
+part named: &ldquo;99 is not a corner radius code (00, 02, 04, 08, 12 and so
+on).&rdquo;), angles whose trailing edge turns into the work (&ldquo;An insert of 80
+degrees does not fit a holder of 107.5 degrees: …&rdquo;), and an insert on
+another kind of tool (&ldquo;Only turning tools and boring bars take an insert
+and a holder.&rdquo;).</p>
+<h2 data-hextra-search-id="cam-a-lathe-tools-own-offset-number">CAM: a lathe tool&rsquo;s own offset number<span class="hx:absolute hx:-mt-20" id="cam-a-lathe-tools-own-offset-number"></span>
+    <a href="#cam-a-lathe-tools-own-offset-number" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>cam_tool_put</code></strong> and the tools of <strong><code>cam_machine_put</code></strong> take <code>offset</code>
+(an integer, 1 to 99) on a lathe tool (<code>turning</code>, <code>boring</code>, <code>grooving</code>,
+<code>parting</code>, <code>threading</code>); left out, the tool takes its station&rsquo;s number.
+It is kept and saved with the tool (<code>&quot;offset&quot;: 13</code> in the tool as
+<code>cam_machines</code> lists it, none when left out) and shown by
+<code>cam_tool_shape</code> as <code>cam_tool_put</code> would keep it.</li>
+</ul>
+<h2 data-hextra-search-id="cam-live-tools-on-a-lathes-c-axis">CAM: live tools on a lathe&rsquo;s C axis<span class="hx:absolute hx:-mt-20" id="cam-live-tools-on-a-lathes-c-axis"></span>
+    <a href="#cam-live-tools-on-a-lathes-c-axis" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Live tools</strong> (<code>cam_tool_put</code>): on such a lathe the milling shapes
+(<code>flat</code>, <code>ball</code>, <code>bull</code>, <code>drill</code>, <code>chamfer</code>, <code>engraver</code>) are its live
+tools, on stations 1 to 99 (&ldquo;Tool 120 is a live tool: its number is its
+turret station, 1 to 99.&rdquo;), with their milling values and <code>mount</code>:
+<code>&quot;axial&quot;</code> (along the spindle: the face; the default), <code>&quot;radial&quot;</code> (across
+it: the diameter) or <code>&quot;head&quot;</code> (the B head, <a href="#cam-the-y-axis-and-the-b-head-on-a-lathe">CAM: the Y axis and the B
+head on a lathe</a>
+). A lathe
+without them takes lathe tools, and drills, spot drills, countersinks,
+reamers and taps without a <code>mount</code> (on the spindle&rsquo;s axis); <code>mount</code> on a mill or on a lathe
+tool is refused.</li>
+</ul>
+<h2 data-hextra-search-id="cam-tool-shapes-holders-machine-tables-and-fixtures">CAM: tool shapes, holders, machine tables and fixtures<span class="hx:absolute hx:-mt-20" id="cam-tool-shapes-holders-machine-tables-and-fixtures"></span>
+    <a href="#cam-tool-shapes-holders-machine-tables-and-fixtures" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cam_tool_shape</code></td>
+					<td><code>tool</code> (as <code>cam_tool_put</code>&rsquo;s)</td>
+					<td><code>{tool, back_angle, insert, holder, nose_radius_from_code, outline: {insert, holder}}</code>: the tool as <code>cam_tool_put</code> would keep it, resolved by the same rules and refused in the same words; for a turning tool or boring bar with an insert, its back angle (180 − approach − tip, degrees: the steepest wall falling towards the chuck it can follow down without its trailing edge cutting the wall behind it), the codes as read (<code>insert</code>: <code>{text, shape, shape_name, tip_angle, clearance, edge_length, inscribed_circle, thickness, nose_radius}</code>, <code>holder</code>: <code>{text, bar, clamping, shape, style, approach_angle, hand, size}</code>, null without a code), whether the nose radius is the insert code&rsquo;s, and the outline of the insert and of its holder as <code>[x, z]</code> polygons from the controlled point: a boring bar below the axis (the bore&rsquo;s side), a left-hand tool towards −Z (<a href="#cam-a-turning-tools-insert-and-holder">CAM: a turning tool&rsquo;s insert and holder</a>
+). For a grooving, parting or threading tool <code>tool</code> and <code>outline</code>: its insert and holder from the same point (a grooving or parting insert&rsquo;s corner towards the chuck, a threading insert&rsquo;s tip), to size in the insert&rsquo;s width and corners or the thread&rsquo;s angle and tip, the depth of cut and the holder&rsquo;s size, the rest in usual proportions; right hand, or left hand when the part number (without one, the name) starts with a left-hand holder&rsquo;s or insert&rsquo;s code such as MGEHL, SEL or 16EL. For a turning tool or boring bar without an insert only <code>tool</code>, and for a milling tool <code>profile</code>: its revolved outline as <code>[r, h]</code> points in millimetres from the tip up (tip, neck, shank; null for a router bit), <code>tool_holder</code>: its holder of the holder library as <code>cam_holders</code> gives it (null without one) and <code>holder_note</code>: a shank outside what the holder grips (&ldquo;BT40-ER16-70 grips shanks of 1 to 10 mm, not 12 mm.&rdquo;) or a holder named in words (&ldquo;Shrink fit is not in the holder library: the simulation draws the machine&rsquo;s spindle nose above the tool.&rdquo;), null otherwise. Nothing is kept, and the design is unchanged</td>
+			</tr>
+			<tr>
+					<td><code>cam_lathe_code</code></td>
+					<td><code>code</code></td>
+					<td><code>{code}</code>: what the holder&rsquo;s or insert&rsquo;s code of a grooving, parting or threading tool says, or both with a semicolon between them (docs/cam.md &ldquo;Standard tool libraries and tool cribs&rdquo;): <code>{kind (&quot;grooving&quot;, &quot;parting&quot;, &quot;threading&quot;), hand, inside, size (the shank or the bar), width, nose_radius, min_bore, angle, full_profile, pitch}</code> in mm and degrees, what the codes do not say left out; null when it is no such code or the two do not go together. <code>MGEHR 2020-3</code>, <code>MGIVR 2520-3</code>, <code>SPB26-3</code>, <code>SMBB2026</code>, <code>SER 2020K16</code>, <code>SNR0016Q16</code>, <code>MGMN300</code>, <code>MRMN300</code>, <code>SP300</code>, <code>16ER AG60</code>, <code>16ER 1.5 ISO</code>, <code>16IR 14 W</code> are read. A parting insert&rsquo;s <code>width</code> is its real one (<code>SP200</code> 2.2, <code>SP300</code> 3.1, <code>SP400</code> 4.1 mm); another size and a blade alone (<code>SPB26-3</code>) give none. Turning tools&rsquo; and boring bars&rsquo; ISO codes are read by <code>insert</code> of <code>cam_tool_put</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_tool_bodies</code></td>
+					<td><code>setup</code></td>
+					<td>What Simulate&rsquo;s player draws for each operation&rsquo;s tool: <code>{setup, operations: [{id, tool, body}]}</code>. <code>body</code> of a milling tool: <code>{kind: &quot;mill&quot;, profile, flute_length, stick_out, holder, spindle}</code>: its revolved outline (<code>[r, h]</code> mm from the tip up, as <code>cam_tool_shape</code>&rsquo;s <code>profile</code>), its holder of the holder library as <code>cam_holders</code> gives it (its outline from the holder&rsquo;s nose, which sits at the stick-out) or null (a holder of the user&rsquo;s own: <code>{name, profile, gauge_length, nose_length, own: true, mesh: {vertices, triangles}}</code>, its picture the part&rsquo;s mesh as flat lists, <code>[x, y, h]</code> per vertex up from the nose&rsquo;s face, and no spindle nose), and without one the machine&rsquo;s spindle nose <code>{diameter, length}</code> (null when the machine has none). A turning tool or boring bar: <code>{kind: &quot;turn&quot;, outline: {insert, holder}, inside, thickness, holder_size}</code>: the outlines as <code>cam_tool_shape</code>&rsquo;s (<code>[x, z]</code> from the controlled point; an 80° insert in a 95° holder without codes), the insert&rsquo;s thickness (its code&rsquo;s, else 4.76 mm) and the holder&rsquo;s size (the tool&rsquo;s diameter). A grooving, parting or threading tool the same way from its own values. An operation whose tool is not in the library: null. Refused without a machine. Nothing is computed but the outlines</td>
+			</tr>
+			<tr>
+					<td><code>cam_holders</code></td>
+					<td><code>name</code> (optional), <code>all</code> and <code>project</code> (<a href="#cnc-library-items-and-their-places">CNC library items</a>
+)</td>
+					<td>The holder library (docs/cam.md &ldquo;The holder library&rdquo;): <code>{holders, tapers, systems, max_gauge_length}</code>: the common holders, each <code>{name, taper, system, kind (&quot;collet_chuck&quot;, &quot;drill_chuck&quot;), gauge_length, grips: [min, max], nose_length, profile}</code> (<code>profile</code>: the revolved outline, <code>[r, h]</code> mm from the holder&rsquo;s nose up to the gauge line, starting and ending on the axis), the tapers <code>{name, flange_diameter, flange_height, systems: [{name, min_gauge_length}]}</code> and the nose systems <code>{name, kind, nose_diameter, nose_length, grips}</code>. With <code>name</code> (<code>BT40-ER32-70</code>, any spelling): <code>{holder}</code>, the holder it makes; refused in words when the library cannot make it (&ldquo;A BT40 ER32 holder needs a gauge length of 63.5 to 400 mm.&rdquo;) or the name is not written as taper, system and gauge length. <code>cam_tool_put</code> keeps such a name as the library writes it and refuses one the library cannot make (&ldquo;Tool 1: The holder library has no ER50 on BT30: …&rdquo;); any other holder name is kept as given. <code>own</code>: the holders of the user&rsquo;s own saved from bodies, the design&rsquo;s, the project&rsquo;s library&rsquo;s and the user&rsquo;s library&rsquo;s, one of a name, each <code>{name, id, gauge_length, diameter, in_design, library (&quot;design&quot;, &quot;project&quot; or &quot;user&quot;), path}</code> (<code>all</code>: every one, a library&rsquo;s with <code>shadowed</code>, <code>revision</code> and its <code>profile</code>); <code>own_folder</code>: the user&rsquo;s library&rsquo;s holders folder (<code>cam/holders</code>, made when the first is saved; null without a user library); with <code>name</code> one of them is given first (<code>{holder: {name, profile, gauge_length, own: true}}</code>, the name case and spaces free)</td>
+			</tr>
+			<tr>
+					<td><code>cam_holder_from_body</code></td>
+					<td><code>body</code>, <code>deviation</code> (optional, mm)</td>
+					<td><code>{name, gauge_length, diameter, outline, triangles}</code> (Save as Holder…): the holder a body makes, modelled as it sits in the spindle (its axis on Z, the gauge line on the XY plane, the holder down along −Z; one drawn standing nose up on XY is turned over): <code>outline</code> its revolved outline below the gauge line, <code>[r, h]</code> mm up from the nose&rsquo;s face, starting and ending on the axis; <code>name</code> the body&rsquo;s. Meshed within <code>deviation</code>, else the finest of 0.01 to 0.2 mm whose mesh has at most 20,000 triangles. Refused in words when nothing is below the gauge line, it is not round about Z, or its mesh has more than 100,000 triangles. The design is unchanged</td>
+			</tr>
+			<tr>
+					<td><code>cam_table</code></td>
+					<td><code>setup</code></td>
+					<td>The table of a milling setup&rsquo;s machine as Simulate draws it: <code>{setup, table}</code>, <code>table</code> null when the machine has none, else <code>{kind, origin, placed, boxes, holes, hole_diameter, counterbore, mesh}</code> in the setup&rsquo;s work coordinates (mm): <code>kind</code> &ldquo;t_slot&rdquo;, &ldquo;grid_plate&rdquo;, &ldquo;bed&rdquo; or &ldquo;part&rdquo;; <code>origin</code> the top&rsquo;s front left corner; <code>placed</code> &ldquo;position&rdquo; (the table&rsquo;s <code>position</code> and the setup&rsquo;s <code>placement</code> both known) or &ldquo;under_stock&rdquo; (centered under the stock, touching its bottom); <code>boxes</code> its material as <code>{min, max}</code>; <code>holes</code> a grid plate&rsquo;s, <code>{name, at: [x, y]}</code>, named by column letter and row number (&ldquo;A1&rdquo; front left); <code>hole_diameter</code> and <code>counterbore</code> (<code>[diameter, depth]</code>) or null. <code>mesh</code> a part file&rsquo;s own shape (its <code>boxes</code> empty): <code>{vertices, triangles}</code>, or null. Nothing is checked against the table</td>
+			</tr>
+			<tr>
+					<td><code>cam_table_from_file</code></td>
+					<td><code>path</code>, <code>up</code> (&ldquo;z&rdquo;, the default, &ldquo;y&rdquo; or &ldquo;x&rdquo;: the axis that is up in the file)</td>
+					<td>The table a part file makes (docs/cam.md &ldquo;The machine&rsquo;s table&rdquo;): <code>{table, bodies, triangles}</code>, <code>table</code> as a machine&rsquo;s <code>table</code> with <code>kind</code> &ldquo;part&rdquo;, <code>file</code> (the file&rsquo;s name), <code>size</code> and <code>mesh</code> (<code>{vertices, triangles}</code>, base64 of little-endian f32 and u32), its top&rsquo;s front left corner the origin. Reads a MitCad design or a STEP, IGES, BRep, STL or OBJ file; refused in words when the part has no flat face looking up or too much detail</td>
+			</tr>
+			<tr>
+					<td><code>cam_fixtures</code></td>
+					<td><code>setup</code></td>
+					<td>A milling setup&rsquo;s fixtures as Simulate draws them (the setup&rsquo;s <code>fixtures</code>, a list of bodies as its <code>bodies</code>): <code>{setup, fixtures: [{body, name, mesh: {vertices, triangles}}]}</code>, <code>name</code> as the findings name it (its component&rsquo;s placement, &ldquo;Vise:1&rdquo;, else the body&rsquo;s name), the mesh as flat lists in the design&rsquo;s coordinates (mm). The tools are checked against them by <code>cam_generate</code> (<code>findings</code> of <code>kind</code> &ldquo;fixture&rdquo;) and <code>cam_playback</code> (<code>problems</code> of <code>kind</code> &ldquo;fixture&rdquo;), each with <code>message</code>, <code>operation</code>, <code>move</code> and <code>at</code>; no toolpath and no program depends on them</td>
+			</tr>
+			<tr>
+					<td><code>cam_fixture_library</code></td>
+					<td><code>name</code> (optional), <code>library</code> and <code>project</code> (<a href="#cnc-library-items-and-their-places">CNC library items</a>
+)</td>
+					<td>The user&rsquo;s fixture library (docs/cam.md &ldquo;The fixture library&rdquo;): <code>{folder, fixtures: [{name, path}]}</code>, the design files of <code>cam/fixtures</code> in the user&rsquo;s CAM library by name. With <code>name</code> (case and spaces free) also <code>fixture</code>: <code>{name, min, max, bodies: [{name, mesh: {vertices, triangles}}]}</code>, its visible bodies in its own coordinates (mm); refused in words when there is none or it cannot be read</td>
+			</tr>
+			<tr>
+					<td><code>cam_templates</code></td>
+					<td><code>template</code> (optional, an id), <code>library</code> and <code>project</code> (<a href="#cnc-library-items-and-their-places">CNC library items</a>
+)</td>
+					<td>The user&rsquo;s CAM templates (idea C1, docs/cam.md &ldquo;Templates&rdquo;): <code>{folder, templates: [{id, name, description, kind: operations | setup, operations, made_on, version, path}], problems}</code>, the files <code>cam/templates/&lt;id&gt;.json</code> of the CAM library&rsquo;s folder, by name; with <code>template</code>, also <code>template</code>: its summary with <code>operations: [{name, kind, tool, picks: stock | holes | needs_picks | none}]</code>, <code>tools: [{number, name, words}]</code>, <code>setup</code> and <code>machine</code></td>
+			</tr>
+			<tr>
+					<td><code>cam_template_plan</code></td>
+					<td><code>template</code>, <code>setup</code> (the setup its operations would go into; none for a setup&rsquo;s template), <code>library</code> and <code>project</code> (<a href="#cnc-library-items-and-their-places">CNC library items</a>
+)</td>
+					<td>What <code>cam_template_insert</code> would do, nothing changed (idea C1): <code>{template, machine_added, tools: [{tool, name, words, same} or {tool, name, words, make_number, closest: [{number, name, words, differences, warnings}]}], operations: [{name, kind, tool, picks, holes_found, holes_error}]}</code>: per template tool the machine&rsquo;s same tool (cutter, holder, stick-out), else the number the exact tool would get and the closest tools with what differs and what may crash or cut otherwise; per operation what it picks on this part (<code>needs_picks</code>: the user picks again; <code>needs_operation</code>: the operation it follows, a V-Carve Clearance&rsquo;s V-Carve, is not in the template and is chosen again) and <code>already_drilled</code> where that is ticked. <code>manual_code: [{name, after, lines}]</code>: a setup&rsquo;s template&rsquo;s manual G-code, <code>after</code> the operation&rsquo;s name or null at the start; <code>tool_change</code>: <code>{unload, load}</code>, the lines of the changer of a machine that comes along, else null</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="router-edge-router_edge--router-bits">Router Edge: <code>router_edge</code> &gt; Router bits<span class="hx:absolute hx:-mt-20" id="router-edge-router_edge--router-bits"></span>
+    <a href="#router-edge-router_edge--router-bits" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A router bit is a body of revolution: its cutting edge is a half profile
+in (r, h), r from the bit&rsquo;s axis and h up from the cutter&rsquo;s lowest point;
+a bearing, when the bit has one, turns below the cutter and does not cut
+(<code>core/cam/src/router.rs</code>, <code>RouterBit</code>). The profiles and the sizes each
+uses (lengths in mm, the bearing by its diameter, zero or left out for
+none):</p>
+<ul>
+<li><strong>The tip.</strong> A chamfer or radius-sized bit&rsquo;s optional <code>tip_diameter</code>
+is the cutting diameter at the bottom of its profile, independent of
+its guide bearing. Without it the cutting edge starts at the bearing&rsquo;s
+diameter (zero for a bearingless bit), one quirk farther out on each
+side on a bead. The tool editor, <code>cam_tool_put</code> and the <code>router_edge</code>
+feature take it. A bearingless cutter with the matching tip follows all
+the modelled paths without changing their corners.</li>
+</ul>
+<p><strong>In the tool library</strong> (<code>cam_tool_put</code>, <code>cam_library_tool_put</code>; the
+rows are in <a href="#cam-posts-machines-and-tool-libraries">CAM: posts, machines and tool
+libraries</a>
+): the shape <code>{&quot;kind&quot;: &quot;router&quot;, &quot;profile&quot;, &quot;radius&quot;, &quot;angle&quot;, &quot;quirk&quot;, &quot;tip_diameter&quot;, &quot;bearing&quot;, &quot;points&quot;}</code> (values with units, angles in degrees). A straight,
+dovetail or chamfer bit&rsquo;s diameter is the tool&rsquo;s <code>diameter</code>; a
+roundover&rsquo;s, cove&rsquo;s, ogee&rsquo;s, bead&rsquo;s or custom profile&rsquo;s cutting diameter
+follows from its sizes (the tool&rsquo;s <code>diameter</code> 0 takes it; another value
+is refused: &ldquo;Tool 4&rsquo;s diameter must be its router bit&rsquo;s cutting diameter,
+24.7 mm.&rdquo;). The tool&rsquo;s <code>flute_length</code> is the bit&rsquo;s cutting length (left
+out: a straight bit&rsquo;s three diameters, a dovetail&rsquo;s one, the others'
+profile height). The tool keeps <code>{&quot;kind&quot;: &quot;router&quot;, &quot;bit&quot;: {...}}</code>, its
+default name the profile&rsquo;s size and kind (<code>6 mm roundover bit</code>). A
+straight router bit cuts in the milling operations as a flat end mill;
+the shaped profiles cut only in <a href="#router-edge-milling">Router Edge milling</a>
+
+(another operation refuses them: &ldquo;Tool 4 is a shaped router bit, which
+only Router Edge milling cuts with.&rdquo;).</p>
+<h2 data-hextra-search-id="cam-the-stock-is-a-material-of-the-design">CAM: the stock is a material of the design<span class="hx:absolute hx:-mt-20" id="cam-the-stock-is-a-material-of-the-design"></span>
+    <a href="#cam-the-stock-is-a-material-of-the-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Which speeds.</strong> An operation&rsquo;s empty speeds take its tool&rsquo;s
+<code>cutting_data</code> row for the material&rsquo;s group, else the tool&rsquo;s <code>cutting</code>. A
+material with numbers of its own takes the tool&rsquo;s row for that material
+instead: <code>design_cutting_data: [{material: &quot;&lt;id&gt;&quot;, spindle_rpm, feed, plunge_feed}]</code> of <code>cam_tool_put</code>, left out to keep the tool&rsquo;s (a row of
+<code>cutting_data</code> whose <code>material</code> is no cutting group is taken as one). Such
+rows stay in the design: <code>cam_machine_to_library</code>, <code>cam_library_tool_put</code> and
+<code>cam_tool_library_tool_put</code> leave them out and say so in <code>note</code>, and
+<code>cam_design_tool_update</code> keeps the design&rsquo;s.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/dev/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/dev/js/main.min.4a03089ccfdfea1f76d65db05d4bb20781d11c016299f438c12951c992f09617.js" integrity="sha256-SgMInM/f6h921l2wXUuyB4HRHAFimfQ4wSlRyZLwlhc="></script>
+
+  </body>
+</html>

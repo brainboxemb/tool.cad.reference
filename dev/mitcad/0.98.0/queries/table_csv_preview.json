@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Tables > Tables as CSV",
+    "permitted": true,
+    "purpose": "Tells what importing CSV into a table would do, without changing anything.",
+    "query": "table_csv_preview",
+    "section": "Tables as CSV",
+    "sections": [],
+    "text": "Tables > Tables as CSV\n\n| Query | Fields | Result |\n|---|---|---|\n| `table_csv_preview` | `name`, `csv` | what `import_table_csv` would do (the answer below, without `moves`); nothing changes |\n\n### Tables > Tables as CSV\n\n```json\n{\"query\": \"table_csv\", \"name\": \"Screws\"}\n{\"query\": \"table_csv_preview\", \"name\": \"Screws\", \"csv\": \"Size [Text];d [mm]\\r\\nM5;5\\r\\n\"}\n{\"cmd\": \"import_table_csv\", \"name\": \"Screws\", \"csv\": \"Size [Text],d [mm]\\r\\nM5,5\\r\\n\"}\n```\n\nThe file is UTF-8 (a byte order mark is skipped) with RFC 4180 quoting\nand CRLF, read and written as the parameters CSV is; a header with\nsemicolons and no comma is read with `;` between fields.\n",
+    "truncated": false
+  }
+]

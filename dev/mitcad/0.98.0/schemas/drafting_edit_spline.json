@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Makes one change of a 2D drafting spline (Edit Spline, mitcad#5220), one undo step. A spline through fit points has its control points worked out again from its fit points, end tangents, fit tolerance and kinks after each fit data change; a control point change drops its fit data. edit: close, open, join (objects meeting its ends joined into it and erased), add_fit (at, after index or before it), delete_fit (index), kink (a corner at the spline's point nearest at), move_fit (index to at), purge_fit (fit data dropped, the shape kept), tangents (start_tangent, end_tangent; left out: free of bend), tolerance (value), to_fit (fit points at its knots, the shape kept), add_control (at the spline's point nearest at, the shape kept), delete_control (index), elevate_order (value: the new order, the shape kept), move_control (index to at), weight (index, value), reverse, to_polyline (value: segments per knot span, 0 to 99; the spline's handle becomes the polyline's). Read the spline back with drafting_properties or drafting_query (fit, control, knots, weights, start_tangent, end_tangent, fit_tolerance, kinks). Result: drawing, handle, type (SPLINE or LWPOLYLINE), joined, edit. Its reference: model_reference {\"command\": \"drafting_edit_spline\"}.",
+  "examples": [
+    {
+      "at": [
+        10,
+        12
+      ],
+      "cmd": "drafting_edit_spline",
+      "drawing": "D1",
+      "edit": "move_fit",
+      "index": 1,
+      "spline": "2A"
+    },
+    {
+      "cmd": "drafting_edit_spline",
+      "drawing": "D1",
+      "edit": "close",
+      "spline": "2A"
+    },
+    {
+      "cmd": "drafting_edit_spline",
+      "drawing": "D1",
+      "edit": "to_polyline",
+      "spline": "2A",
+      "value": 8
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "A point in the space's coordinates: the new fit point, a point near the spline (kink, add_control) or where the point moves to",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "before": {
+      "description": "add_fit: before index (default: after it)",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "drafting_edit_spline"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "edit": {
+      "description": "The change",
+      "enum": [
+        "close",
+        "open",
+        "join",
+        "add_fit",
+        "delete_fit",
+        "kink",
+        "move_fit",
+        "purge_fit",
+        "tangents",
+        "tolerance",
+        "to_fit",
+        "add_control",
+        "delete_control",
+        "elevate_order",
+        "move_control",
+        "weight",
+        "reverse",
+        "to_polyline"
+      ],
+      "type": "string"
+    },
+    "end_tangent": {
+      "description": "tangents: the direction at the end (left out: free of bend)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "index": {
+      "description": "A fit point (add_fit, delete_fit, move_fit) or control point (delete_control, move_control, weight), from 0",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "objects": {
+      "description": "join: the lines, arcs, open polylines and open splines, by their handles",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): the spline is in its paper space; left out, in the model space",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "spline": {
+      "description": "The spline, by its handle",
+      "type": "string"
+    },
+    "start_tangent": {
+      "description": "tangents: the direction at the start (left out: free of bend)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "value": {
+      "description": "tolerance: the fit tolerance (0: through the fit points); weight: above 0; elevate_order: the new order; to_polyline: the precision, 0 to 99",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "spline",
+    "edit"
+  ],
+  "title": "drafting_edit_spline",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

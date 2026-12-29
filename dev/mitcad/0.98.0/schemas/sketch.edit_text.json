@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Changes a text; the fields left out stay. Its reference: model_reference {\"command\": \"sketch.edit_text\"}.",
+  "examples": [
+    {
+      "bold": true,
+      "cmd": "sketch.edit_text",
+      "id": "t5",
+      "sketch": "F1",
+      "text": "v2"
+    }
+  ],
+  "properties": {
+    "align": {
+      "description": "Horizontal alignment",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "type": "string"
+    },
+    "angle": {
+      "description": "Its angle; a parameter or expression is followed, a number replaces one. A text in a frame: turns the frame about its corner (the value of a driving angle dimension on the frame's side changes): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "at": {
+      "description": "Where it starts: [x, y], sketch coordinates; each a number in mm, or a parameter or expression (\"w / 2\") the text follows",
+      "items": {
+        "type": [
+          "number",
+          "string"
+        ]
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "bold": {
+      "type": "boolean"
+    },
+    "cap_height": {
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "sketch.edit_text"
+    },
+    "fit_frame": {
+      "description": "Laid out smaller where it would not fit its frame",
+      "type": "boolean"
+    },
+    "flip_x": {
+      "type": "boolean"
+    },
+    "flip_y": {
+      "type": "boolean"
+    },
+    "font": {
+      "description": "An installed font's family",
+      "type": "string"
+    },
+    "font_file": {
+      "description": "A font file's path; \"\" leaves the file for font",
+      "type": "string"
+    },
+    "frame_margin": {
+      "description": "A text in a frame: the space kept free inside each side of the frame, mm; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "height": {
+      "description": "Its height; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "id": {
+      "description": "The text (t<n>)",
+      "type": "string"
+    },
+    "ink_top": {
+      "type": "boolean"
+    },
+    "italic": {
+      "type": "boolean"
+    },
+    "line_spacing": {
+      "description": "From one baseline to the next, mm; 0 for the font's; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "no_kerning": {
+      "type": "boolean"
+    },
+    "path": {
+      "additionalProperties": false,
+      "description": "Along a curve",
+      "properties": {
+        "above": {
+          "default": true,
+          "description": "Without valign: the baseline on the curve (true) or hanging from the top (false)",
+          "type": "boolean"
+        },
+        "curve": {
+          "description": "The curve the text runs along (c<n>)",
+          "type": "string"
+        },
+        "fit": {
+          "default": false,
+          "description": "Spread over the whole length of the curve",
+          "type": "boolean"
+        },
+        "valign": {
+          "description": "Which height of the text is on the curve: its baseline, its top, its middle (centered on the curve) or its bottom; left out, above decides",
+          "enum": [
+            "baseline",
+            "top",
+            "middle",
+            "bottom"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "curve"
+      ],
+      "type": "object"
+    },
+    "pen_align": {
+      "type": "boolean"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "spacing": {
+      "description": "Extra letter spacing, percent (a plain number); a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "text": {
+      "description": "Its new text",
+      "type": "string"
+    },
+    "valign": {
+      "description": "Vertical alignment",
+      "enum": [
+        "baseline",
+        "bottom",
+        "middle",
+        "top"
+      ],
+      "type": "string"
+    },
+    "value": {
+      "description": "A text parameter or expression to follow; \"\" stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "width_scale": {
+      "description": "The characters' width, percent of the font's; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "wrap": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "id"
+  ],
+  "title": "sketch.edit_text",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

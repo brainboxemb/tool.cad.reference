@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Unites, subtracts or intersects regions (mitcad#5218), one undo step, also regions that touch or overlap along edges: the result goes into the first region of handles (its handle and properties), the others are erased. union and intersect take two regions or more; subtract takes the regions to subtract from in handles and those to take away in subtract. Another entity, a region whose shape MitCad cannot read and an empty result are refused, nothing changed. Result: drawing, handle (the result), area. Its reference: model_reference {\"command\": \"drafting_region_boolean\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_region_boolean",
+      "drawing": "D1",
+      "handles": [
+        "2A",
+        "2B"
+      ],
+      "operation": "union"
+    },
+    {
+      "cmd": "drafting_region_boolean",
+      "drawing": "D1",
+      "handles": [
+        "2A"
+      ],
+      "operation": "subtract",
+      "subtract": [
+        "2B"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_region_boolean"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "handles": {
+      "description": "The regions to unite or intersect, or to subtract from, by their handles",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "operation": {
+      "description": "The boolean",
+      "enum": [
+        "union",
+        "subtract",
+        "intersect"
+      ],
+      "type": "string"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): its paper space; left out, the model space",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "subtract": {
+      "description": "subtract's regions to take away, by their handles",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "operation",
+    "handles"
+  ],
+  "title": "drafting_region_boolean",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

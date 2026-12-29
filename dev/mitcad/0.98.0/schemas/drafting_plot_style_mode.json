@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Converts a drawing's plot styles (mitcad#5225), in one undo step. To named: through a color-dependent table, whose colors become named styles (Color_1 to Color_255) in a named table of its name's stem (.stb) that the drawing gets; each layer and each object of a color of its own takes the style of its color, and the sheets plotting with a color-dependent table take the named one. To color: every named style dropped (by layer again), the sheets plotting with a named table take table (none when left out). Result: drawing, color_dependent, table, layers, entities, sheets, tables. Its reference: model_reference {\"command\": \"drafting_plot_style_mode\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_plot_style_mode",
+      "drawing": "D1",
+      "mode": "named",
+      "table": "monochrome.ctb"
+    },
+    {
+      "cmd": "drafting_plot_style_mode",
+      "drawing": "D1",
+      "mode": "color"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_plot_style_mode"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "mode": {
+      "description": "named or color (color-dependent)",
+      "enum": [
+        "named",
+        "color"
+      ],
+      "type": "string"
+    },
+    "table": {
+      "description": "A color-dependent table (.ctb) by file name: to named, the one whose colors become the styles; to color, the one the sheets take",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "mode"
+  ],
+  "title": "drafting_plot_style_mode",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds an empty parametric sketch under a drawing view, in true size (the view's scale, place and turn are applied when it is drawn); nothing of it drives the design. With project, the lines, circles and arcs the view draws come in as linked reference curves that follow their edges; on a model space view the lines, arcs, circles and polyline segments of its 2D drafting, block references' contents too. One undo step. Result: the new sketch's number and name. Its reference: model_reference {\"command\": \"add_drawing_sketch\"}.",
+  "examples": [
+    {
+      "cmd": "add_drawing_sketch",
+      "drawing": "Drawing1",
+      "project": true,
+      "view": 1
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "add_drawing_sketch"
+    },
+    "drawing": {
+      "description": "The drawing by uid or name",
+      "type": "string"
+    },
+    "name": {
+      "description": "Its name; left out: Sketch1, Sketch2 and so on",
+      "type": "string"
+    },
+    "project": {
+      "default": false,
+      "description": "Project the view's lines, circles and arcs into it",
+      "type": "boolean"
+    },
+    "view": {
+      "description": "The view's number on the drawing",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "view"
+  ],
+  "title": "add_drawing_sketch",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

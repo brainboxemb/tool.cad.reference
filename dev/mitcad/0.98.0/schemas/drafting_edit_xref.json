@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Opens an external reference of a drawing's 2D drafting for editing in place (mitcad#5215), one undo step: the reference is hidden and its entities copied into the space where it shows them as the working set; every other entity of the drawing is locked (drawn faded, snapped to, but not selected, changed or erased) until drafting_close_xref_edit. A nested reference is reached through nested. Saving it back writes the reference's file, which MCP refuses; MCP may discard the edit. Result: drawing, editing (block, name, path, reference, working). Its reference: model_reference {\"command\": \"drafting_edit_xref\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_edit_xref",
+      "drawing": "D1",
+      "reference": "2A0"
+    }
+  ],
+  "properties": {
+    "base": {
+      "description": "The design's folder, to check the reference's file first. File IO: MCP refuses it; leave it out",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "drafting_edit_xref"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "nested": {
+      "description": "Nested references under it to go through, outermost first, by their handles in the blocks holding them; the last is edited",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reference": {
+      "description": "The external reference picked, by its handle in the space",
+      "type": "string"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): the reference is in its paper space; left out, in the model space",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "unsaved": {
+      "description": "Drawing files open with changes not saved, which are refused; the app gives them",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "reference"
+  ],
+  "title": "drafting_edit_xref",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
