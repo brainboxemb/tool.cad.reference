@@ -1,0 +1,88 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.77.0",
+  "title": "drawing.dimension",
+  "type": "reference",
+  "url": "/solidcraft/0.77.0/commands/drawing.dimension.html"
+}
+
+[Registry JSON](../../../../solidcraft/0.77.0/commands/drawing.dimension.json) · [Exact engine.describe JSON](../../../../solidcraft/0.77.0/describe/drawing.dimension.json)
+
+Drawing Dimension
+
+**Typed schema status:** Input — Native null; Output — Native null.
+
+[Recorded upstream source (9f5429a5)](https://github.com/tangency-labs/solidcraft/tree/9f5429a56d39794717010ffa9141cbd9dfb0bf26)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Derived parameter reference
+
+Reading aid derived from the native registry parameter summary, not a JSON Schema. Groups are visual only; types, requiredness and defaults are not inferred. See Registry metadata for the exact native text.
+
+No native parameter text available.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+
+```
+
+```json
+{
+  "disabled_reason": "not supported yet (issue #4896)",
+  "enabled": false,
+  "icon": "drawing_dimension",
+  "id": "drawing.dimension",
+  "label": "Drawing Dimension",
+  "panel": "MEASURE",
+  "params": "",
+  "planned": "4896",
+  "ribbon": [
+    {
+      "group": "Measure",
+      "in_menu": false,
+      "label": "Dimension",
+      "tab": "Annotate"
+    }
+  ],
+  "shortcut": null,
+  "state": {
+    "checked": null,
+    "pressed": false
+  },
+  "tab": "DRAWING ANNOTATE"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.77.0 (current) | unchanged | unchanged |
+| 0.76.0 | unchanged | unchanged |
+| 0.75.0 | unchanged | unchanged |
+| 0.74.0 | unchanged | unchanged |
+| 0.73.0 | metadata changed | unchanged |
+| 0.61.0 | unchanged | unchanged |
+| 0.57.0 | metadata changed | unchanged |
+| 0.56.0 | unchanged | unchanged |
+| 0.54.1 | unchanged | unchanged |
+| 0.53.0 | unchanged | unchanged |
+| 0.52.0 | unchanged | unchanged |
+| 0.50.0 | unchanged | unchanged |
+| 0.49.0 | unchanged | unchanged |
+| 0.48.1 | unchanged | unchanged |
+| 0.45.0 | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

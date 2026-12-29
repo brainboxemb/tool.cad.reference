@@ -25,6 +25,6 @@ Native headless MCP coverage; changes count commands, queries, features and MCP 
 
 | Version | Commands | Schemas (in / out) | Registry changes from | Typed changes from |
 | --- | --- | --- | --- | --- |
-| [0.76.0](solidcraft/0.76.0/_index.md) | 1268 | 1210 / 1207 | [0.75.0: +4 / −0 / 37 changed](solidcraft/0.76.0/changes.md) | [0.75.0: +4 / −0 / 48 changed](solidcraft/0.76.0/changes.md) |
+| [0.77.0](solidcraft/0.77.0/_index.md) | 1271 | 1213 / 1210 | [0.76.0: +3 / −0 / 16 changed](solidcraft/0.77.0/changes.md) | [0.76.0: +3 / −0 / 25 changed](solidcraft/0.77.0/changes.md) |
 
 Changes compare captured native metadata, not verified compatibility. Baseline means no earlier captured release.
