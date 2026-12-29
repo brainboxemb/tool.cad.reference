@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Drawing sketches on a model space view > `drafting_viewport_curve` query",
+    "permitted": true,
+    "purpose": "Gives the line, arc, circle or polyline segment of the 2D drafting that a click on a model space view of a sheet picks, a block reference's contents too, as projecting it into a drawing sketch takes it, and where the sheet shows it.",
+    "query": "drafting_viewport_curve",
+    "section": "`drafting_viewport_curve` query",
+    "sections": [],
+    "text": "### `drafting_viewport_curve` query\n\nThe drafted line, arc, circle or polyline segment a click on a model space\nview picks, as `project` takes it, for a pointer over the sheet:\n\n```json\n{\"query\": \"drafting_viewport_curve\", \"drawing\": \"D1\", \"view\": 1, \"at\": [175, 170]}\n```\n\nIts answer for a line of a block reference:\n\n```json\n{\"drawing\": \"D1\", \"sheet\": 0, \"view\": 1,\n \"drafted\": {\"entity\": \"2F\", \"references\": [{\"reference\": \"3A\"}]},\n \"seen\": \"line\", \"items\": [{\"line\": [[160, 170], [190, 170]]}]}\n```\n\n- `at`: the click, sheet millimetres; `reach`: how far from it a curve is\n  taken, paper millimetres (3 when left out).\n- `drafted`: what names it, null with nothing there (then no `seen` and no\n  `items`). `seen`: `line`, `arc` or `circle`. `items`: the curve on the\n  sheet, as `drawing_pick` marks an edge.\n- Refused for a view that shows no 2D drafting.\n\nCode: `core/drafting/src/drafted_curves.rs` (what counts, and finding an\nitem again), `core/model/src/drawing/view_drafting_def.rs` (in the view's\ncoordinates), `core/model-api/src/drawing_sketches.rs`,\n`core/model-api/src/drafting_viewport_curve.rs`. Tests:\n`core/model-tests/drawing/src/drawing_sketch_6831_tests.rs` and\n`core/drafting/src/drafted_curves/tests.rs`. The application:\n[its command note](../../../../app/command-notes/drawing-sketch-model-space.md).\n\n\n## 2D drafting: the model space on a sheet\n\n**Turned** (`edit_drawing_view` with `rotation`, *Rotate 90° Left* and\n*Rotate 90° Right*): the view turns about its place, and with it the\ndrafting it shows, its frame (as wide as it was high), its annotations\nand its drawing sketches, on the sheet, in print and in PDF, SVG, DXF and\nDWG files; `drafting_viewport_snap`, `drafting_viewport_curve` and linked\nleaders and offsets find the drafting where it is drawn. It turns by\nquarter turns only, as its frame stays upright; another angle is refused\nin words. A turned view of a file saved before its frame turned with it\ngets its frame turned when the file is opened.\n",
+    "truncated": false
+  }
+]

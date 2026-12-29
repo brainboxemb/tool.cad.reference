@@ -1,0 +1,50 @@
+[
+  {
+    "brief": false,
+    "command": "set_joint_shown",
+    "path": "Joints > Joints drawn in the view",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The eye of a joint's or an as-built joint's row (mitcad#4351): its frames drawn in the view, display state the design keeps. Its component's Joints folder shown (set_folder_visible, folder joints) draws every joint of it whatever their own eyes say. One undo step unless nothing changes. Its reference: model_reference {\"command\": \"set_joint_shown\"}.",
+      "examples": [
+        {
+          "cmd": "set_joint_shown",
+          "joint": "F7",
+          "shown": true
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_joint_shown"
+        },
+        "joint": {
+          "description": "The joint or as-built joint",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "shown": {
+          "description": "Drawn or not",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "joint",
+        "shown"
+      ],
+      "title": "set_joint_shown",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Joints drawn in the view",
+    "sections": [],
+    "text": "Joints > Joints drawn in the view\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_joint_shown` | `joint` (the joint's or as-built joint's uid), `shown` (true or false) | `{}`; one undo step `Show Joint1` (`Hide Joint1`), none when it is so already |\n\n### Joints > Joints drawn in the view\n\n```json\n{\"cmd\": \"set_joint_shown\", \"joint\": \"F7\", \"shown\": true}\n{\"cmd\": \"set_folder_visible\", \"component\": \"C1\", \"folder\": \"joints\", \"visible\": true}\n```\n\n- `set_joint_shown` turns a joint's own eye on or off. Any other feature\n  is refused (`Sketch1 is not a joint whose frames can be shown`): a\n  constraint set, a rigid group and a motion link have no frame of their\n  own, and a joint origin has its light bulb (`set_feature_visible`). A\n  uid that is not in the design: `F9 does not exist`.\n\nCode: `core/model/src/document/display.rs` (`set_joint_shown`,\n`joints_shown`, `joint_drawn`, `Folder::Joints`), `core/model-api/src/lib.rs`\n(`SetJointShown`, the `document` query's `display`). Tests:\n`core/model-tests/joints/src/joint_eye_4351_tests.rs`.\n\n## Visibility and display\n\n- Occurrences have `set_occurrence_visible`\n  ([Components and occurrences](assemblies.md#components-and-occurrences)),\n  joints `set_joint_shown`\n  ([Joints drawn in the view by their eyes](assemblies.md#joints-drawn-in-the-view)),\n  annotations their own light bulbs\n  ([Measurement objects](construction-measure.md#measurement-objects)).\n\n### Visibility and display > The eyes of a component's folders\n\n- `joints`: the component's Joints folder. Unlike the other folders it is\n  hidden until its eye shows it, so a design without it draws no joint;\n  a joint is drawn while its own eye (`set_joint_shown`) is on or its\n  component's Joints folder is shown. Kept in the file as\n  `display.folders.<component>.joints_shown` (true while shown)\n  ([Joints drawn in the view by their eyes](assemblies.md#joints-drawn-in-the-view)).\n",
+    "truncated": false
+  }
+]

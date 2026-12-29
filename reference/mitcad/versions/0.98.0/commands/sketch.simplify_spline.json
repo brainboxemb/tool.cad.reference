@@ -1,0 +1,71 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.simplify_spline",
+    "path": "Simplify Spline",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Simplify Spline: one open or closed spline (fit points, or control points, rational too) loses the points its shape does not need, changed in place (same id, kind, degree and rationality, no new point). Greedy: each step tries removing every point that may go with Remove Point's operation (sketch.remove_spline_point), takes the one nearest the original spline (deviation measured both ways by sampling) and keeps it while within tolerance. Kept: open ends and a closed control spline's closing point, points other curves use, a control spline's corner points with their knots and directions; with keep_constrained points with constraints or dimensions, fixed points and fit points with their own tangent (else they may go, their constraints and dimensions with them); with keep_end_directions an open spline's end directions (a fit point spline's ends get their own tangents). Solved once more at the end: further off than the tolerance or not solving is refused and nothing changes. Refused in words: no spline, a projected spline, a derived offset's, an equation curve, a fixed spline, a tolerance not above 0. A pattern's spline is freed from its pattern. One undo step; none when no point goes. Result: simplify {status (simplified or unchanged), unchanged (fewest_points, all_kept or none_within_tolerance), reason, points_before, points_after, removed_points, removed_conditions, deviation, tolerance (mm), original {type, geometry}}. Its reference: model_reference {\"command\": \"sketch.simplify_spline\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.simplify_spline",
+          "curve": "c12",
+          "sketch": "F1"
+        },
+        {
+          "cmd": "sketch.simplify_spline",
+          "curve": "c12",
+          "keep_constrained": false,
+          "sketch": "F1",
+          "tolerance": 0.05
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.simplify_spline"
+        },
+        "curve": {
+          "description": "The spline (c<n>)",
+          "type": "string"
+        },
+        "keep_constrained": {
+          "default": true,
+          "description": "Keep points with constraints or dimensions, fixed points and fit points with their own tangent",
+          "type": "boolean"
+        },
+        "keep_end_directions": {
+          "default": true,
+          "description": "Keep an open spline's end directions",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "How far the simplified spline may be from the original, mm; default 0.01",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "curve"
+      ],
+      "title": "sketch.simplify_spline",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Simplify Spline",
+    "sections": [],
+    "text": "## Simplify Spline\n\n`sketch.simplify_spline` removes the points a\nspline's shape does not need, within a tolerance. The spline changes in\nplace: the same id and kind, the same degree and rationality, no new\npoint.\n\n```json\n{\"cmd\": \"sketch.simplify_spline\", \"sketch\": \"F1\", \"curve\": \"c12\", \"tolerance\": 0.01,\n \"keep_constrained\": true, \"keep_end_directions\": true}\n```\n\n| Field | Meaning |\n|---|---|\n| `curve` | one `spline` (by control points, rational too) or `fitted_spline`, open or closed |\n| `tolerance` | how far the result may be from the original, mm; default 0.01; refused unless a number above 0 |\n| `keep_constrained` | default true: points with a constraint or a dimension, fixed points and fit points with their own tangent stay; false lets them go, their constraints and dimensions with them |\n| `keep_end_directions` | default true: an open spline keeps its end directions |\n\n- **How:** greedy removal by Remove Point's own operation\n  ([`sketch.remove_spline_point`](#remove-point-on-a-spline)). Each step\n  tries removing every point that may go (a fitted spline fitted again\n  through the rest, a control point removed with one knot), takes the\n  trial nearest the original (on a tie the first in the stored order) and\n  makes it when it is within the tolerance; the spline is solved again\n  after each removal, and the steps end when no trial fits.\n- **Deviation:** measured both ways by sampling, as Convert to Curve's\n  check: from points along the spline as it was when the command started\n  to the trial, and from points along the trial back; the larger counts.\n- **Kept:** an open spline's ends; a closed spline by control points'\n  closing point; points other curves use; with `keep_constrained` the\n  constrained, dimensioned and fixed points and own tangents; a spline by\n  control points' corners (an interior knot as often as the degree): the\n  corner's point and knot stay and its directions on both sides do not\n  turn, likewise a closed one's directions where it closes; with\n  `keep_end_directions` a spline by control points keeps its end\n  directions (within rounding: an exact knot removal does), and a fitted\n  spline's ends get their own tangents in the directions they had (an end\n  a Tangent or Smooth already holds keeps that). A trial that would move a\n  point that stays put (shared, fixed, constrained, an end or a corner's\n  point) is not made. Conditions on the curve itself stay.\n- **Checked:** the sketch is solved once more at the end; a solved spline\n  further from the original than the tolerance, or a sketch that no\n  longer solves, is refused in words and nothing changes.\n- **Unchanged, not refused:** when no point goes the design and its undo\n  history stay as they are and `unchanged` says why: `fewest_points` (an\n  open fitted spline has 2, a closed one 3, a spline by control points\n  its degree + 1), `all_kept` (every point is kept) or\n  `none_within_tolerance`.\n- **Refused in words:** a curve that is no spline, a projected spline, a\n  derived offset's spline (also a linked Convert to Curve's spline and a\n  block instance's), an equation curve, a fixed spline, a tolerance that\n  is not a number above 0.\n- A pattern's spline is freed from its pattern, as Remove Point frees it\n  (a note says so).\n- One undo step `Simplify Spline in <sketch>`; none when nothing changed.\n\nThe answer has the editing commands' fields (when points went) and\n`simplify`: `curve`, `status` (`simplified` or `unchanged`), `unchanged`\nand `reason` (null when points went), `points_before`, `points_after` (a\nclosed control point spline's closing point counted once),\n`removed_points`, `removed_conditions` and `removed_condition_kinds`\n(each `{\"id\", \"dimension\", \"type\"}`: what went with the points),\n`deviation` and `tolerance` (mm), and `original` (`type` and `geometry`\nof the spline as it was, as the `sketch` query gives a curve's; the\npanel draws it behind the preview).\n\nThe app: **Simplify Spline…** in the sketch's Modify group and in a\nspline's context menu, with Tolerance, Keep Constrained Points, Keep End\nDirections and Show Curvature ([app/COMMANDS.md](../../../../app/COMMANDS.md#simplify-spline-mitcad5550)).\n\nCode: `core/sketch/src/simplify_spline.rs`,\n`core/model-api/src/sketch_simplify_spline.rs`,\n`mitcad_solver::fitted_spline_2d` (the solve's interpolation for the\ntrials). Tests: `core/sketch/src/simplify_spline_5550_tests.rs` (exact\nknot removal, a rational quadratic, collinear points, a sine with and\nwithout end directions, protected points, a corner knot, a closed\nspline, nothing to simplify, refusals),\n`core/model-tests/sketch-curves/src/sketch_simplify_spline_5550_tests.rs`\n(the answer, undo and redo, no undo step when unchanged, each preview\nfrom the original, a dimensioned point kept or going with its dimension,\na pattern freed, refusals, saved and opened again) and\n`tools/cli/tests/sketch_simplify_spline.json`.\n\n",
+    "truncated": false
+  }
+]

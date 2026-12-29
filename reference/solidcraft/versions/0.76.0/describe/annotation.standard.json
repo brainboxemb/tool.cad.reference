@@ -1,0 +1,80 @@
+[
+  {
+    "id": "annotation.standard",
+    "input": {
+      "$defs": {
+        "GdtStandard": {
+          "description": "iso: ISO 1101:2017 with ISO 5459:2024; asme: ASME Y14.5-2018",
+          "enum": [
+            "iso",
+            "asme"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What `annotation.standard` takes.",
+      "properties": {
+        "component": {
+          "default": 0,
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "standard": {
+          "$ref": "#/$defs/GdtStandard"
+        }
+      },
+      "required": [
+        "standard"
+      ],
+      "title": "StandardParams",
+      "type": "object"
+    },
+    "label": "Set Annotation Standard",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `annotation.standard` returns.",
+      "properties": {
+        "changed": {
+          "type": "boolean"
+        },
+        "component": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "needs_attention": {
+          "description": "Frames the new standard refuses (concentricity and symmetry are ISO only): kept, and they\nneed attention.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "standard": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "standard",
+        "changed",
+        "needs_attention"
+      ],
+      "title": "StandardResult",
+      "type": "object"
+    },
+    "params": "component?: id (default 0); standard: iso|asme \u2192 the component's GD&T standard, and needs_attention: frames it now refuses. Unset, a design in inches or feet reads as ASME and any other as ISO. One undo step if changed.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

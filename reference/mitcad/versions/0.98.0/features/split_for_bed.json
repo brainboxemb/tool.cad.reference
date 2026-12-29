@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"split_for_bed\", \"body\": \"F2.b0\", \"plane\": \"F4\", \"points\": [{\"sketch\": \"F5\", \"point\": \"p1\"}], \"connector\": \"pins\"}",
+    "feature": "split_for_bed",
+    "path": "Split for the print bed: split_for_bed",
+    "permitted": true,
+    "section": "Split for the print bed: split_for_bed",
+    "text": "## Split for the print bed: split_for_bed\n\nA `split_for_bed` feature cuts a body larger than the printer's bed into\npieces with connectors (`connector`: `pins`, `dovetail` or `none`). Its\nfields, defaults, cuts and messages are in\n[split-for-bed.md](../../../../docs/split-for-bed.md).\n\n```json\n{\"type\": \"split_for_bed\", \"body\": \"F2.b0\", \"plane\": \"F4\", \"points\": [{\"sketch\": \"F5\", \"point\": \"p1\"}], \"connector\": \"pins\"}\n```\n\n- **At a plane.** With `plane` (a plane reference) it cuts the body once\n  at that plane, also when the body fits the bed, and puts a connector of\n  `connector` at each of `points` (point references, projected onto the\n  plane); `flip` turns the connectors' direction, the plane's normal,\n  round. A point without material around its connector is left out with a\n  warning that marks it (a `point` place), never moved. Fields, defaults\n  and messages: [split-for-bed.md, By\n  Plane](../../../../docs/split-for-bed.md#by-plane-mitcad3779).\n- **The body's print orientation.** The split lays the body on the bed by\n  its [print orientation](#a-bodys-print-orientation) before it works out\n  the cuts (the automatic ones and a cut at a `plane`), the bed's height\n  and the connectors, and turns the pieces back into the body's place. A\n  body without one splits as it lies in the design (−Z down). Each piece\n  and pin without an orientation of its own takes the body's as a\n  direction (a face by its outward normal in the body before the split),\n  so the plates and the 3D print export lay them so; the `bodies` query\n  lists it, and one set on a piece replaces it. Setting or clearing the\n  body's orientation splits again.\n- Tests: `core/model-tests/print/src/split_for_bed_tests.rs` (a board\n  standing on its end cut by the bed's height, its pieces and pins taking\n  its direction down; a top face's pieces with its normal as their direction).\n",
+    "truncated": false
+  }
+]

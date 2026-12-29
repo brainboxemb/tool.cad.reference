@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Feature definitions > boundary_fill > Boundary regions query",
+    "permitted": true,
+    "purpose": "Lists the closed regions that tool bodies and planes enclose at the timeline marker and places points among them, for Boundary Fill.",
+    "query": "boundary_regions",
+    "section": "Boundary regions query",
+    "sections": [],
+    "text": "Feature definitions > boundary_fill > Boundary regions query\n\n| Query | Fields | Result |\n|---|---|---|\n| `boundary_regions` | `tools`, `planes`, `points` (as the feature's) | `regions` [{`point`, `min`, `max`}], `places` (one per point): `{\"region\": i}`, `{\"on_face\": true}` or `{\"open\": true, \"gap\": [...]}` |\n\n#### Feature definitions > boundary_fill > Boundary regions query\n\nThe closed regions of tools and planes for the panel, at the timeline\nmarker, with points placed among them\n(`core/model-api/src/boundary_regions.rs`):\n\n```json\n{\"query\": \"boundary_regions\", \"tools\": [\"F2.b0\", \"F4.b0\"], \"planes\": [\"F9\"], \"points\": [[10, 10, 15]]}\n→ {\"regions\": [{\"point\": [10, 10, 15], \"min\": [0, 0, 5], \"max\": [20, 20, 25]}],\n   \"places\": [{\"region\": 0}]}\n```\n\nEach region has a point inside it (its centre of mass where that is\ninside), in the order of the points (x, then y, then z). The regions are\nthose of the faces (as with a surface or a plane among the tools) also\nfor solids alone, whose cell holding such a point may be larger.\n",
+    "truncated": false
+  }
+]

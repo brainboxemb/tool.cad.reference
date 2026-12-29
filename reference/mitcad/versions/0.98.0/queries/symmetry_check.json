@@ -1,0 +1,32 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "bodies": [
+        "F2.b0"
+      ],
+      "mode": "faces",
+      "query": "symmetry_check",
+      "references": [
+        {
+          "body": "F2.b0",
+          "face": "F2:end_a"
+        },
+        {
+          "body": "F2.b0",
+          "face": "F2:end_b"
+        }
+      ],
+      "tolerance": 0.01,
+      "triangles": false
+    },
+    "path": "Symmetry Check",
+    "permitted": true,
+    "purpose": "Checks whether solid bodies are symmetric about a plane given by one plane, two parallel planar faces or two points: each face is symmetric, asymmetric or unique within a tolerance, with the class areas and shares per body and in total. Nothing changes.",
+    "query": "symmetry_check",
+    "section": "Symmetry Check",
+    "sections": [],
+    "text": "Symmetry Check\n\n| Query | Fields | Result |\n|---|---|---|\n| `symmetry_check` | `bodies` (every solid body at the marker but a [reference wing](solid-features.md#wing-structure-ribs-and-spars-made-to-a-wing) when empty or left out), `mode`, `references`, `occurrences`, `tolerance` as above, `deviation` (mm; the 3MF export's 0.03 when left out), `triangles` (true; false: the faces and areas only) | `plane` {`origin`, `normal`}, `tolerance`, `bodies`: [{`body`, `name`, `faces`: [{`face` (its name, or null), `class`, `area`}], `area`, `symmetric_area`, `asymmetric_area`, `unique_area` (mm²), `symmetric_share`, `asymmetric_share`, `unique_share` (0 to 1), `symmetric` (every face `symmetric`), `triangles`: {`symmetric`, `asymmetric`, `unique`: [[x, y, z, x, y, z, x, y, z], …]}}], and `area`, the three areas and shares of all the bodies together (weighted by their areas) and `symmetric` (every body's) |\n\n## Symmetry Check\n\nIn the application: Inspect › Symmetry Check (app/COMMANDS.md \"Symmetry\nCheck\"). Code: `core/model/src/document/symmetry_analysis.rs`\n(`SymmetryAnalysis`, `Document::symmetry_plane`,\n`Document::symmetry_classes`), `core/model-api/src/print.rs`\n(`SymmetryOps`), `geometry/src/symmetry_check.cpp` (`symmetry_check`,\n`faces_centroid`), `core/cpp/bridge/symmetry_check.cpp`. Tests:\n`core/model-tests/analysis/src/symmetry_check_tests.rs` (the\nplane from two faces and two points, the query's classes, areas and status on\nthe mock kernel's boxes, two bodies of different areas, lost and repaired\nreferences, a failed computation, saved and read back) and\n`geometry.symmetry_check` (`geometry/tests/test_symmetry_check.cpp`, the\nreal kernel: a centered box about its middle and its face x = 10, the plane\nmoved 0.0025, 0.005 (exactly at the tolerance) and 0.01 mm, blind holes of\nradius 2 and 0.02 and a nearly flush bottom, a sphere centered and moved\n0.02 mm, a cylinder about its axis, a split face, boxes apart from the\nplane, coarse and fine meshes, refused tolerances; extruded B-spline and\nBezier profiles about their mid-plane and 0.01 mm off it, alone and as\none compound).\n\n## The symmetry test of mirrored components\n\nA mirror of components with `about_centre` asks whether each source's\ncontents are symmetric about one of their own planes ([Mirror of components\nabout the centre of their\ncontents](#mirror-of-components-about-the-centre-of-their-contents)). It\nneeds a yes or no per plane, not the class of every face that the\n`symmetry_check` query gives:\n\n- a plane is given up at the first point whose mirror image lies farther\n  than the tolerance from the bodies: the vertices are looked at about all\n  three planes first, then for each plane left the middles of the faces,\n  and only then the faces' whole images. The planes keep their order, and\n  a plane taken is one every face is symmetric about by the Symmetry\n  Check's rules;\n\n- the test has a limit: a count of the distances and booleans it asks,\n  the same on every machine, and 10 s of processor time for an operation\n  that does not end. The planes left to test share it;\n\n- a source it cannot settle within the limit counts as symmetric about\n  none of its planes. With `mirror_images` it gets a mirrored component,\n  its exact mirror image either way, whose entry in `mirrored` has\n  `undecided: true`, and the mirror's `infos` say `Bearing is too detailed\n  for a quick symmetry check, so its mirror image is the component Bearing\n  Mirrored, which mirrors its bodies`. Without `mirror_images`, or where\n  that component was deleted by hand, the copy is turned and they say\n  `Bearing is too detailed for a quick symmetry check, so its copy is\n  turned, not mirrored`;\n\n- the answer is kept while the document is open, by the bodies, their\n  places, the tolerance and the order of the planes: OK after a preview,\n  a recompute or another edit does not test the same contents again.\n  Recompute All does.\n",
+    "truncated": false
+  }
+]

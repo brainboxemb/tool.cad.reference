@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"bounding_solid\", \"bodies\": [\"F2.b0\", \"F4.b0\"], \"margin\": 5}\n{\"type\": \"bounding_solid\", \"margin\": 0}",
+    "feature": "bounding_solid",
+    "path": "Feature definitions > bounding_solid",
+    "permitted": true,
+    "section": "bounding_solid",
+    "text": "### bounding_solid\n\nA new body (`BoundingSolid<n>`): the box around bodies, grown by a margin\non every side.\n\n```json\n{\"type\": \"bounding_solid\", \"bodies\": [\"F2.b0\", \"F4.b0\"], \"margin\": 5}\n{\"type\": \"bounding_solid\", \"margin\": 0}\n```\n\n- `bodies`: the bodies it holds, each listed once, all of the feature's\n  component; empty or left out: every body of the feature's component at\n  its point of the timeline (an earlier bounding solid too).\n- `margin`: grows the box on every side; a negative margin shrinks it,\n  and one that leaves no box fails the feature. It must be finite.\n\nThe box is aligned with the component's axes and holds the bodies' exact\ngeometry (the tight box of their faces, not of a display mesh). Its faces\nare named as a box's: `<feature>:bottom` at the lowest z, `top` at the\nhighest, `side0` at the lowest y, `side1` at the highest x, `side2` at the\nhighest y and `side3` at the lowest x. The bodies are only read: the box is\nbuilt again from them on every recompute and follows their edits and the\nmargin's. No bodies at all fails the feature. Patterns and mirrors cannot\nrepeat it as a feature (it has no tool); its body is patterned, mirrored or\nmoved like any other.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "drawing.center_circle.edit",
+    "input": {
+      "$defs": {
+        "DrawingCentreCircleId": {
+          "description": "Centre circle id, in lowercase Crockford base32",
+          "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "circle": {
+          "$ref": "#/$defs/DrawingCentreCircleId"
+        },
+        "overshoot_mm": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "circle",
+        "overshoot_mm"
+      ],
+      "title": "EditParams",
+      "type": "object"
+    },
+    "label": "Edit Center Circle",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "changed": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "circle": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "circle",
+        "changed"
+      ],
+      "title": "ChangeResult",
+      "type": "object"
+    },
+    "params": "circle: id; overshoot_mm: how far each radial line runs past its hole on paper. One undo step if changed.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

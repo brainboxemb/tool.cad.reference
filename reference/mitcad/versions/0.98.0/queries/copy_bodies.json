@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "Queries > copy_bodies",
+    "permitted": true,
+    "purpose": "Copies bodies and the visible bodies of occurrences as they are placed now, each with its shape data, name, material and appearances, for the paste_bodies command of this design or another. Nothing changes.",
+    "query": "copy_bodies",
+    "section": "copy_bodies",
+    "sections": [
+      "copy_bodies"
+    ],
+    "text": "Queries > copy_bodies\n\n| Query | Fields | Result |\n| --- | --- | --- |\n| `copy_bodies` | `bodies` (each `{\"body\": \"F2.b0\", \"occurrence\": \"O1/O4\"}`: a body where it is shown; `occurrence` empty or left out for a body of the root), `occurrences` (occurrence paths, uids or names: their visible bodies) | `source` (the design's name), `count`, `names` (the bodies' names), `bodies` (each `name`, `brep` (its shape placed in the design's coordinates, the B-rep data as a base feature writes it), `mesh`, `material` and `material_appearance` (the material the design gives it and its default appearance there, as definitions), `appearance` (its own appearance or its component's, as a definition), `face_appearances` (painted faces by their place among the body's faces), `reference` (true for a wing copied with a body of the [Wing Structure](#wing-structure-ribs-and-spars-made-to-a-wing) that stands in its place) and `wing` (the same number for that wing and its structure's bodies)) |\n\n### Commands > paste_bodies\n\nPastes bodies that [`copy_bodies`](#copy_bodies) gave, from this design or\nanother, as independent bodies: one base feature at the timeline marker in\nthe active component.\n\n| Command | Fields | Result |\n|---|---|---|\n| `paste_bodies` | `bodies` (as `copy_bodies` gave them), `source` (a label) | `feature` (the new base feature), `feature_name`, `bodies` (one per copied body, in their order), `names`, `component` (the active one); undo step `Paste Screw` or `Paste 2 Bodies` |\n\n### Queries > copy_bodies\n\n```json\n{\"query\": \"copy_bodies\", \"bodies\": [{\"body\": \"F1.b0\"}], \"occurrences\": [\"O1\"]}\n```\n\n### Component libraries > Materials of inserted components\n\nA component inserted with `insert_component`, from a library (`library`)\nor a file (`path`), linked or as a copy, has the materials and\nappearances its source design gives its bodies, so that its masses,\nparts list and looks are those of the source:\n\n- **A reference wing** (`source_use` of a [Wing\n  Structure](solid-features.md#wing-structure-ribs-and-spars-made-to-a-wing)): a body that the source\n  design counts only as a reference is one here too, so the wing and its\n  structure are not both in the masses, parts lists, exports and prints. Its\n  entry of the base feature's `bodies` has `\"reference\": true`, and the wing's\n  and its structure's have the same `wing`, a text that tells the wings apart\n  when their bodies are copied (`copy_bodies`); a component\n  linked with options takes it from the source as its part evaluates it. It\n  is read again with the link.\n",
+    "truncated": false
+  }
+]

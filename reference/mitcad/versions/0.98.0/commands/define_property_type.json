@@ -1,0 +1,94 @@
+[
+  {
+    "brief": false,
+    "command": "define_property_type",
+    "path": "Properties",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Defines an own property type. Result: name. Its reference: model_reference {\"command\": \"define_property_type\"}.",
+      "examples": [
+        {
+          "base": "text",
+          "cmd": "define_property_type",
+          "default": "matt",
+          "name": "Finish",
+          "values": [
+            "matt",
+            "gloss"
+          ]
+        }
+      ],
+      "properties": {
+        "base": {
+          "description": "The standard type it is based on",
+          "enum": [
+            "text",
+            "integer",
+            "number",
+            "length",
+            "area",
+            "volume",
+            "mass",
+            "angle",
+            "boolean",
+            "date"
+          ],
+          "type": "string"
+        },
+        "cmd": {
+          "const": "define_property_type"
+        },
+        "default": {
+          "description": "Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type's unit, else the design's, unless it names its own (\"1.2 m\", \"500 g\")",
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        "description": {
+          "default": "",
+          "description": "Its description",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name: not a standard type's",
+          "type": "string"
+        },
+        "unit": {
+          "description": "A quantity's shown unit (m, deg, g); a number's label",
+          "type": "string"
+        },
+        "values": {
+          "description": "The allowed values; a property of the type is then a choice",
+          "items": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "name",
+        "base"
+      ],
+      "title": "define_property_type",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Properties",
+    "sections": [],
+    "text": "Properties\n\n| Command | Fields | Result |\n|---|---|---|\n| `define_property_type` | `name`, `base`, `values`, `unit`, `default`, `description` | `name`. Refused for a standard type's name, a name taken, a unit of another dimension, values not of the base, a default not among the values |",
+    "truncated": false
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "brief": false,
+    "command": "set_parameter_group",
+    "path": "Commands > Timeline and parameters",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Moves user parameters into a group in one undo step (the group made when it does not exist), or out of their groups with \"\". Result: group. Its reference: model_reference {\"command\": \"set_parameter_group\"}.",
+      "examples": [
+        {
+          "cmd": "set_parameter_group",
+          "group": "Cabinet",
+          "names": [
+            "width",
+            "depth"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_parameter_group"
+        },
+        "group": {
+          "default": "",
+          "description": "The group's path; empty for none",
+          "type": "string"
+        },
+        "names": {
+          "description": "The user parameters",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "names"
+      ],
+      "title": "set_parameter_group",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Timeline and parameters",
+    "sections": [],
+    "text": "Commands > Timeline and parameters\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_parameter_group` | `names` (user parameters), `group` (`\"\"`: out of their groups) | `group` |\n\n### Parameters > Parameter groups\n\nUser parameters can be put in groups, so that a design with many of them\nlists them by what they belong to (`Table`, `Cabinet`, `Material`). A\ngroup is organization only, like a comment: no value, expression or\nfeature changes with it, and no group command recomputes. The commands\n(`add_parameter_group`, `rename_parameter_group`,\n`delete_parameter_group`, `set_parameter_group`) and the\n`parameter_groups` query are in [Timeline and\nparameters](core.md#timeline-and-parameters).\n\n- **A parameter is in at most one group.** `add_parameter` takes `group`\n  (in the same undo step; the group is made when it does not exist), and\n  `set_parameter`'s `group` moves a parameter (`\"\"` takes it out of its\n  group). `set_parameter_group` moves several in one undo step\n  (`{\"cmd\": \"set_parameter_group\", \"names\": [\"width\", \"depth\"], \"group\":\n  \"Cabinet\"}`, `Move 2 Parameters to Group Cabinet`). Only user\n  parameters have groups: a dimension's or a feature's parameter is\n  refused (`d1 is not a user parameter: only user parameters go in\n  groups`). A parameter that is deleted, or that a feature adopts, leaves\n  its group; a renamed one keeps it.\n\n## The user parameters of a linked skeleton\n\n- **Read only.** `set_parameter`, `rename_parameter`, `delete_parameter`,\n  `set_parameter_group` and an import that changes one are refused\n  (`parameter Width is a linked design's: change it in that design, then\n  update the link`). `expression` is the value written out.\n",
+    "truncated": false
+  }
+]

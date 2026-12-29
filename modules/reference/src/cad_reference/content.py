@@ -208,6 +208,27 @@ def solidcraft_content(out, content, item, history, *, latest_only=False):
     return [{"name": group, "count": len(rows)} for group, rows in sorted(groups.items())]
 
 
+def upstream_example_lines(example, native):
+    """Render a separate native example only when the reference text lacks it."""
+    if example is None or example == "":
+        return []
+    if isinstance(example, str):
+        if example in native:
+            return []
+    else:
+        # Newer Mitcad records expose JSON objects instead of example strings.
+        # Compare parsed JSON code blocks so formatting and key order do not
+        # cause an identical structured example to be printed twice.
+        for block in re.findall(r"^\x60{3}json[ \t]*\n(.*?)^\x60{3}[ \t]*$", native, re.MULTILINE | re.DOTALL):
+            try:
+                existing = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            if type(existing) is type(example) and existing == example:
+                return []
+    return ["## Upstream example (not replay-verified)", "", fence(example), ""]
+
+
 def mitcad_content(out, content, item, *, latest_only=False):
     version = item["version"]
     prefix = Path("mitcad") / version
@@ -273,8 +294,7 @@ def mitcad_content(out, content, item, *, latest_only=False):
                     body.extend(["Native command reference has no JSON Schema for this entry.", ""])
                 # Upstream Markdown is retained, including its native examples, without duplicating them.
                 native = "".join(page.get("text", "") for page in value)
-                if value[0].get("example") and value[0]["example"] not in native:
-                    body.extend(["## Upstream example (not replay-verified)", "", fence(str(value[0]["example"])), ""])
+                body.extend(upstream_example_lines(value[0].get("example"), native))
                 body.extend(["## Native reference text", "", native, ""])
             write_page(content, doc, key, body, referenceBackend="mitcad", referenceVersion=version, referenceCategory=category, referenceKind="command")
             lines.append("- " + link(key, f"{category}/{key}.md") + (" — native lookup gap" if key in gaps else ""))
