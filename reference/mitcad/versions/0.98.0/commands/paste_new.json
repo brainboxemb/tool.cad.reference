@@ -1,0 +1,100 @@
+[
+  {
+    "brief": false,
+    "command": "paste_new",
+    "path": "Components and occurrences > Component commands and queries",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "An independent copy of an occurrence's component (Paste New) as a new component with one occurrence. Result: component, occurrence, name. Its reference: model_reference {\"command\": \"paste_new\"}.",
+      "examples": [
+        {
+          "cmd": "paste_new",
+          "occurrence": "Bracket:1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "paste_new"
+        },
+        "occurrence": {
+          "description": "The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)",
+          "type": "string"
+        },
+        "transform": {
+          "description": "Where the copy is placed; default where the original is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\"translation\": [x, y, z] (mm, default 0), \"rotation\": {\"axis\": [x, y, z], \"angle\": a number in radians or a text with an angle unit (\"90 deg\"), right-handed}} (the rotation about an axis through the origin, applied first)",
+          "oneOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "maxItems": 4,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "rotation": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "angle": {
+                      "description": "Radians, or a text with an angle unit (\"90 deg\", \"1.5 rad\"), read once",
+                      "type": [
+                        "number",
+                        "string"
+                      ]
+                    },
+                    "axis": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "axis",
+                    "angle"
+                  ],
+                  "type": "object"
+                },
+                "translation": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence"
+      ],
+      "title": "paste_new",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Component commands and queries",
+    "sections": [],
+    "text": "Components and occurrences > Component commands and queries\n\n| Command | Fields | Result |\n|---|---|---|\n| `paste_new` | `occurrence`, `transform` (optional; default where the copied one is in its parent) | `component`, `occurrence`, `name` |\n\n## Copied features keep their names\n\nA component copied with its history gives each copied feature its\nsource's name as it is, a chosen name (`ex_cut_dovetail`) and a generated\none (`Extrude3`) alike: a feature's name carries no mark of having been\nchosen, so the copier takes it verbatim instead of numbering the copy\nafresh. This holds for every caller of the shared history copier:\n`paste_new`, `make_unique`, `insert_component` and Insert from Library\nwith `\"link\": false` (a design copied with its history), and the imports'\ncomponent copies (`add_component_copy`, `fill_component_copy`). Convert\nto Features (`convert_derived_part`) copies the same way.\n\n## Properties\n\nThe design file keeps the own types as `property_types` and the stored\nproperties as `properties`, one entry per owner (`owner`, `sets`: `name`,\n`properties`: `key`, `type`, `value`, `source` unless `user`, `imported`,\n`unit`, `decimals`), only for owners the design has (a deleted\ncomponent's are left out). Copies of components, and a design placed as a\ncomponent, bring their components', occurrences' and bodies' properties\n(another design's root's become the new component's) with the own types\nthey use. A component that `paste_new` copies as its bodies keeps them\ntoo, each body's on the body that stands for it, and its values refer to\nthe same parameters.\n\n### Properties > Values that refer to other values\n\n- **Copies.** A component copied into another design (`insert_component`\n  with `link` false, `save_component_as_design`) brings the parameters\n  that its properties, its occurrences' and its bodies' refer to, also\n  those nothing else reads. One whose name that design has for another\n  parameter takes a free name (`Length_1`), and the copied values refer to\n  it. In a copy within the design (`paste_new`, making an occurrence\n  unique) a reference to a dimension of the component names the copy's\n  own dimension, and a user parameter is shared as before; the\n  occurrence made unique follows with its own values too.\n\n### Parameters and properties in drawings' texts > Parameters in drawings' texts\n\n- **Copied** with the drawing's component into another design\n  (`insert_component` with `link` false, `save_component_as_design`): the\n  parameters the texts name come along. One whose name that design has for\n  another takes a free name (`Length_1`), and the copied texts name it. In\n  a copy within the design (`paste_new`, `make_unique`) they name the\n  copied features' own parameters, and the shared ones as before.\n\n#### Geometry of other components > Sketch profiles of another component > Profile links through copies, moves, saves and replacements\n\nA profile reference's `link` is kept, or rewritten as the other occurrence\nlinks are, by every edit that moves occurrences, features or components,\nin every feature that takes profiles (the list above). The body stays where\nthe design shows the regions:\n\n- **A copy of a component** (`paste_new`, a copy inserted from the\n  design): a feature of the copy whose sketch is outside the copied\n  component keeps that sketch and the occurrence it was picked at, and is\n  seen from the copy's occurrence; a sketch copied with it (a component\n  holding both copied) is replaced by its copy, seen at the copy's\n  occurrence.\n\n## Components and occurrences\n\n- **Copies.** `copy_occurrence` places the same component again (one\n  definition). `paste_new` makes a new component, a copy of the\n  definition with its history: its features (new ids, their source's\n  names, see [Copied features keep their names](core.md#copied-features-keep-their-names);\n  references among them follow), their own parameters (copied with their\n  expressions; other parameters are shared), the components placed in it\n  and, for a component a new-component operation made, that feature. A\n  component made from bodies, or linked, is copied as its bodies (a base\n  feature), retaining body material, visibility and appearance assignments;\n  face overrides follow the snapshot's new face names. The stored\n  [properties](parameters.md#properties) of the component, of its bodies\n  and of the occurrences placed in it are kept too, each body's on the body\n  that stands for it. Both go into the\n  active component, which must not be in the copied one.\n\n#### Components and occurrences > Component commands and queries > Occurrences and placements in commands\n\n- A `transform` is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with `[0,\n  0, 0, 1]`), or `{\"translation\": [x, y, z], \"rotation\": {\"axis\": [x, y,\n  z], \"angle\": a}}` (both optional; the rotation about the origin comes\n  first). The same in `create_component`, `set_occurrence_transform`,\n  `copy_occurrence`, `paste_new`, `insert_component`, `insert_board` and\n  `pose_occurrence`'s `by`.\n\n- **Copies.** `copy_occurrence` and `paste_new` go into the active\n  component (`Paste Plate:2`, `Paste New Plate (1)`). A copy of a flexible\n  occurrence is flexible, with its own joint values. What the copied\n  features refer to in other components follows as [Links between\n  components](#links-between-components-in-copies-and-moves) says.\n\n### Joints > Joint commands and queries\n\n- **Deleted and copied.** `delete_occurrence` deletes the joints,\n  as-built joints and rigid groups that name an occurrence that is gone,\n  with what depends on them; they are in its `deleted`. Copies of\n  components (`paste_new`, an inserted copy) take their joints along,\n  naming the copies' occurrences.\n\n## Links between components in copies and moves\n\n- **Copies** (`paste_new`, `make_unique`, `insert_component` without\n  `link`): geometry in the copied component, or in a component placed in\n  it, is the copy's own, seen at the copy's occurrence. Geometry outside it\n  stays the original's, seen where it was picked, and only the link's\n  `target` is the copy's. A link whose two paths lead through another\n  placement of the copied component is the copy's own as well: the feature\n  refers to a part of its own assembly, whichever placement it was picked\n  in. A Pocket Insert in the component seats the copied part in the copied\n  target.\n\n- **A copied component's drawings** (`paste_new`, `make_unique`) name the\n  copy's bodies, occurrences and edges in their views and annotations, in\n  what local sections' depths are measured to, in the sheets' hatch choices,\n  in the links between views and in the parts of cut sheets with the\n  sketches marked on them. The drawings of other components do so where they\n  show the occurrence made unique.\n\n```json\n{\"cmd\": \"paste_new\", \"occurrence\": \"O1\"}\n{\"query\": \"feature\", \"uid\": \"F12\"}\n→ {\"def\": {\"type\": \"shaft_spline\", \"mate\": \"F9\",\n           \"mate_link\": {\"source\": \"O4/O5\", \"target\": \"O4/O6\"}, …}, …}\n```\n\nCode: `core/model/src/features/feature_links.rs` (`FeatureDef::links`,\n`links_mut`: one match over every feature type), `document/copy.rs`,\n`document/copy/patterns.rs`, `document/copy/unique.rs`,\n`document/copy/elsewhere.rs`, `document/copy/brought.rs` and\n`document/copy/beside.rs` with `document/copy/beside/joints.rs`,\n`document/follow_paths.rs`, `document/follow_placed.rs`,\n`document/taken_in.rs`, `document/taken_in/picks.rs`,\n`document/analysis_references.rs`,\n`document/follow_studies.rs`, `document/held_analyses.rs`,\n`document/selectable.rs`, `document/occurrence_origins.rs`,\n`document/sketch_places.rs`, `placed_references.rs`, `cam/references.rs`,\n`document/spatial_links.rs`. Tests: `copied_links_6459_tests`,\n`moved_links_6459_tests`, `unique_links_6485_tests`,\n`unique_inside_6502_tests`, `unique_beside_6505_tests`,\n`placed_stores_6507_tests`, `display_states_follow_6508_tests`,\n`replaced_stores_6512_tests`, `studies_follow_6512_tests`,\n`taken_in_parts_6653_tests`,\n`moved_analyses_6520_tests`, `display_follows_6520_tests`,\n`moved_annotations_6523_tests`, `sketch_places_follow_6523_tests` and\n`taken_in_placements_6659_tests` (`core/model-tests/assembly`),\n`unique_flexible_6507_tests` (`core/model-tests/joints`),\n`placed_picks_6507_tests`, `nest_moved_6512_tests`,\n`taken_in_picks_6669_tests` and `taken_in_points_6681_tests`\n(`core/model-tests/cam`),\n`copied_hatches_links_6507_tests`, `moved_hatches_links_6508_tests` and\n`model_refs_6460_tests` (`core/model-tests/drawing`),\n`component_pattern_copy_6459_tests` (`core/model-tests/parts`), the mock\nkernel.\n\n## When components were made and copied\n\nThe `timeline` query, when the design has any:\n\n- `entries`, in timeline order, each with\n  - `occurrence`: the occurrence the operation placed (one entry each);\n  - `kind`: `new_component` (`create_component`), `paste`\n    (`copy_occurrence`), `paste_new`, `move_features` and\n    `move_to_component` (`move_to_component` without and with a new\n    `destination`; `move_history_into_component` is `move_features`, in the\n    place of the feature it takes away), `insert_component` and\n    `insert_from_library` (`insert_component` with `link` false, or of a\n    component the design has already in the same values);\n  - `name`: the occurrence's name now (`Bolt:2`); `component`: what it\n    places; `parent`: the component it is placed in;\n  - `position`: the number of features before it. Several entries can have\n    the same one; `paste_new` is right before the features it copied;\n  - `before_marker`: whether it is before the timeline marker.\n\n## Convert to Features\n\n**What is lost.** The component no longer follows its library: its BUILD\nrecord, its library record and its link (of a part linked with options)\ngo, so library updates and configuration rows no longer change it, and the\nBUILD tools that need a member (spacing, fitting fasteners by section,\nTimber Frame membership, `build_edit`) no longer treat it as one; it is\nlisted with the other parts. What its lists showed is kept as properties\nof the component in the `Library` set (source `library`): `Designation`,\n`Supplier`, `Part number`, `Material`, `Grade` (a member's), `Section`\n(`45 x 95 mm`) and `Length`; the parts list reads a stored `Designation`\nand `Supplier` for a component that is no library part. The cut list\nkeeps its row as it was listed (the component's `listed`, saved with it:\nits row for itself, the section's area and its source's stock), counted\nwith the part's quantity, and cuts its stock as before the conversion. A\ncopy of the component made with `paste_new` keeps the row and the stock too,\nalso when a body was moved into it and it is copied as its bodies. The\ncomponent keeps the source's purchased items as the part's values gave\nthem ([Purchased items of a design](#purchased-items-of-a-design)). A\nsource no derived part uses any more goes with the last one.\n\n## Visibility and display\n\n- **Sketches and construction features.** By default a sketch is hidden\n  while a feature uses it and shown while none does\n  ([Sketches hidden while features use them](#sketches-hidden-while-features-use-them));\n  construction geometry, curve features, coordinate systems and joint\n  origins are shown. A light bulb set with `set_feature_visible` wins; it\n  is kept and saved with the feature (`\"visible\": true` or `false`) only\n  where it differs from the default, so showing a hidden sketch that no\n  feature uses forgets it. The `timeline` query gives a sketch's or\n  construction feature's `visible` and `visible_set` (its light bulb was\n  set). Deleting a feature forgets its visibility; `paste_new` and copied\n  designs start with the defaults. Code: `document/browser.rs`\n  (`has_visibility`).\n\n### Visibility and display > New content under hidden parents and in an isolation\n\nA component that only hidden occurrences place cannot be seen, whatever\nits own light bulb and its occurrence's say. A command that adds content\nto such a component, `add_feature` (a new body), `create_component`,\n`insert_component` (Insert Component, Insert from Library), `import_file`\nand `paste_new`, shows those occurrences again as part of its own undo\nstep, so that what it added can be seen.\n\n### Materials > A body's appearance and its material\n\n- **A component's appearance:** `set_component_material`'s\n  `appearance_id` is the appearance that its bodies without one of their\n  own show and print with; the design file keeps it in the component's\n  `component_materials` entry (`appearance`). A copy of the component\n  (`paste_new`, `make_unique`) keeps the default material and this\n  appearance, also when `paste_new` copies it as its bodies (a linked\n  component, one made from bodies).\n",
+    "truncated": false
+  }
+]

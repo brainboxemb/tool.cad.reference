@@ -1,0 +1,47 @@
+[
+  {
+    "brief": false,
+    "command": "add_display_state",
+    "path": "Display States",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Saves the display as it is now as a Display State in the design: View > Show's kinds (the whole design's and each occurrence's), the folders' eyes, Isolate, the Origin folder and the light bulbs of features, bodies and occurrences. One undo step unless nothing changes. Result: name. Its reference: model_reference {\"command\": \"add_display_state\"}.",
+      "examples": [
+        {
+          "cmd": "add_display_state",
+          "name": "Review"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "add_display_state"
+        },
+        "name": {
+          "description": "Its name; the next free DisplayState<n> when left out",
+          "type": "string"
+        },
+        "replace": {
+          "default": false,
+          "description": "Replace a state of the same name instead of refusing",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "add_display_state",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Display States",
+    "sections": [],
+    "text": "Display States\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_display_state` | `name` (the next free `DisplayState<n>` when left out), `replace` (default false: a name in use is refused) | `name`; undo step `Add Display State Review` (`Change Display State Review` when replaced) unless nothing changes |\n\n### Display States > Display States in renders, drawing views and exports\n\nA Display State can be chosen where a picture or a drawing is made,\nwithout applying it: the model works out the bodies the\nstate shows on copies of the display and the light bulbs\n(`Document::display_state_instances`, `document/display_states.rs`), the\nstate put in as `apply_display_state` would put it: View › Show's kinds of\nthe design and of each occurrence, the folders' eyes, Isolate and the\nlight bulbs of the bodies and occurrences. The design's own display stays\nas it is and no undo step is made. One function serves all of these:\n\n- **Saving a state again** (`add_display_state` with `replace`) changes\n  what the shots and views that name it show; nothing of theirs changes.\n",
+    "truncated": false
+  }
+]

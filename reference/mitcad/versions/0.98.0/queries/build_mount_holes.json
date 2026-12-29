@@ -1,0 +1,21 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "component": "Bracket",
+      "face": {
+        "body": "F3.b0",
+        "face": "F3:bottom"
+      },
+      "query": "build_mount_holes"
+    },
+    "path": "Mount Component",
+    "permitted": true,
+    "purpose": "Lists the holes of a component's mount face with their centers and diameters (with like, those of a picked hole's size) and tells whether the component has its mount setup.",
+    "query": "build_mount_holes",
+    "section": "Mount Component",
+    "sections": [],
+    "text": "Mount Component\n\n| Query | Fields | Result |\n|---|---|---|\n| `build_mount_holes` | `component`, `face` (optional), `like` (optional, a hole pick) | `holes`: the round hole faces of the face whose axes cross it square and open on it, each once, with `centre` (the component's coordinates), `world` (where the component is first placed), `diameter`, `edge` (the rim on the face) and `face`; a slot once with `slot: true`, `face` one of its walls and no `edge`; with `like`, those of its diameter (within 0.01 mm): picking one hole offers all holes of its size. `count`; `setup` (whether the component has its mount setup: a face frame and a hole frame with a diameter); without `face` only `setup`, with no holes |\n\n### Mount Component > Mount setup\n\n`build_mount_setup` gives a component its mount face and holes, in the\nformat of [Mount frames](#mount-frames): a `face` mount frame and `hole`\nmount frames with their `diameter` (`mount:<name>` joint origins):\n\n- **A slot is one hole.** `build_mount_setup` and `build_mount_holes` take\n  a slot (an oblong hole: two half round walls of the same radius joined\n  by two straight edges on the face) by any of its edges, its arcs or its\n  straight edges, or by either half round wall. It is one hole at the\n  slot's centre (halfway between its arcs' centres), its width as its\n  `diameter`; the edges of one slot picked together count once (a slot\n  is not \"a mount hole picked twice\"). A straight edge that is no slot's\n  is refused as a hole that is not round.\n",
+    "truncated": false
+  }
+]

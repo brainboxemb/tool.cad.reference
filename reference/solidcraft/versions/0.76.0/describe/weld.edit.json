@@ -1,0 +1,81 @@
+[
+  {
+    "id": "weld.edit",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Edit the manufacturing data of several welds at once (#24180 W65).",
+      "properties": {
+        "clear": {
+          "default": [],
+          "description": "Names of those fields to remove.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 7,
+          "type": "array"
+        },
+        "ids": {
+          "description": "The welds, by the identities weld.create returned, each once; 1 to 1000.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "type": "array"
+        },
+        "set": {
+          "additionalProperties": true,
+          "default": null,
+          "description": "Fields to set, each as weld.create takes it: process, position, quality, wps, filler,\ntail_text, ndt. A null removes the field.",
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "title": "WeldEditParams",
+      "type": "object"
+    },
+    "label": "Edit Welds",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "The welds edited.",
+      "properties": {
+        "edited": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "edited"
+      ],
+      "title": "WeldEdited",
+      "type": "object"
+    },
+    "params": "ids: weld identities (1..1000); set?: {process?, position?, quality?, wps?, filler?, tail_text?, ndt?} as weld.create takes them; clear?: names of those fields to remove \u2192 edited: ids. All welds or none, one undo step; a symbol built from a weld's settings follows them, one given its own stays",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

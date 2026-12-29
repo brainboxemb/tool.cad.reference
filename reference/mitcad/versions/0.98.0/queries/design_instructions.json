@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Project and Design Instructions",
+    "permitted": true,
+    "purpose": "Gives the design's instructions for AI assistants; through MCP only what the user approved on this computer, otherwise their status.",
+    "query": "design_instructions",
+    "section": "Project and Design Instructions",
+    "sections": [],
+    "text": "Project and Design Instructions\n\n| Query | Fields | Result |\n|---|---|---|\n| `design_instructions` | | `text`, `empty`, `characters`. Through MCP: the scope's status as `agent_instructions` gives it (below), the text only when approved |\n\n### Project and Design Instructions > AI assistant content: what an assistant may read\n\nInstructions, comments, replies, resolutions and comment images are text\nand pictures from whoever wrote the design or the project, and may hold\nindirect prompt injections. MitCad discloses none of it to an assistant\n(external MCP clients, the integrated chat, the headless server) until\nthe user approved that exact content on this computer\n(`core/mcp/src/agent_content.rs`):\n\n- **Checked at delivery**: `mitcad://comments`, the `comments`,\n  `design_instructions` and `agent_instructions` queries,\n  `comment_attachment` (by id), `mitcad://project/instructions`, the\n  chat's attached comments and every subscriber notification follow the\n  approvals as they are when the answer is sent, so an answer asked\n  before a revocation is withheld when it arrives.\n",
+    "truncated": false
+  }
+]

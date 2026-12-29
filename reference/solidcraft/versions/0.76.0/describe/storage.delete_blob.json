@@ -1,0 +1,49 @@
+[
+  {
+    "id": "storage.delete_blob",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Delete one of the calling plugin's files: one undoable edit.",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "StorageDeleteBlobParams",
+      "type": "object"
+    },
+    "label": "Delete Plugin File",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `storage.delete_blob` did.",
+      "properties": {
+        "deleted": {
+          "description": "False when there was no such file.",
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "deleted"
+      ],
+      "title": "BlobDeleted",
+      "type": "object"
+    },
+    "params": "name \u2192 deletes one of the running plugin's files in the design; only from a plugin's own run; one undoable edit",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

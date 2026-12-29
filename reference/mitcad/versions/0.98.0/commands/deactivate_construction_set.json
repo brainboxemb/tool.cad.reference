@@ -1,0 +1,37 @@
+[
+  {
+    "brief": false,
+    "command": "deactivate_construction_set",
+    "path": "Construction sets",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "No construction set is active any more: new items go to their usual Browser folders. Result: name (the set that was active, or null). Its reference: model_reference {\"command\": \"deactivate_construction_set\"}.",
+      "examples": [
+        {
+          "cmd": "deactivate_construction_set"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "deactivate_construction_set"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "deactivate_construction_set",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Construction sets",
+    "sections": [],
+    "text": "Construction sets\n\n| Command | Fields | Effect |\n|---|---|---|\n| `deactivate_construction_set` | | no set is active any more; undo step `Deactivate Construction Set Guides`, none while no set is active; result `name` (the set that was active, or null) |\n\n## Construction sets\n\nIn the application: the sets' rows before each component's Bodies folder\nin the Browser, New Construction Set on a component's row and in the\nSurface tab's Construct group with Deactivate Construction Set\n(app/COMMANDS.md \"Construction Sets\"). Code:\n`core/model/src/document/construction_sets.rs` (`ConstructionSet`,\n`ConstructionMember`, `construction_kind`, `Document::add_construction_set`,\n`activate_construction_set`, `deactivate_construction_set`,\n`set_construction_set_members`, `rename_construction_set`,\n`delete_construction_set`; `DocState::prune_construction_sets` and\n`DocState::gather_into_active_set`, called after every edit),\n`core/model-api/src/construction_sets.rs`, `core/model/src/file/v2.rs`\n(`construction_sets`). Tests: `core.model.assembly`\n(`core/model-tests/assembly/src/construction_set_tests.rs`): a 3D guide\nsketch, a construction plane, a sketch and its surface body join the\nactive set (not the surface feature, not a solid body), each still\neditable and recomputed; another set or none takes the new items while\nthe earlier keep theirs, and another component made active leaves the\nset inactive; undo and redo of an item with its membership; the design\nfile read back, a design without sets writing none; members added and\ntaken out, the set renamed and deleted, the items staying, without a\nrecompute. `app.unit` (`browser_construction_sets.cpp`): the Browser's\nrows.\n",
+    "truncated": false
+  }
+]

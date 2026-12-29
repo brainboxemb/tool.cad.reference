@@ -1,0 +1,51 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_annotation_scale",
+    "path": "2D drafting > `drafting_annotation_scale`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets a drawing's current annotation scale ($CANNOSCALE, mitcad#4901) in one undo step: a scale of its scale list, by name or ratio. New text, dimensions, leaders, hatches and block references of an annotative style or block take it, and the model space's own view shows their representations at it. Result: drawing, scales, current, own_list. Its reference: model_reference {\"command\": \"drafting_annotation_scale\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_annotation_scale",
+          "drawing": "D1",
+          "scale": "1:50"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_annotation_scale"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "scale": {
+          "description": "A scale of the list, by name or ratio (1:50)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "scale"
+      ],
+      "title": "drafting_annotation_scale",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_annotation_scale`",
+    "sections": [
+      "`drafting_annotation_scale`"
+    ],
+    "text": "### `drafting_annotation_scale`\n\n```json\n{\"cmd\": \"drafting_annotation_scale\", \"drawing\": \"D1\", \"scale\": \"1:50\"}\n```\n\n- Sets `$CANNOSCALE` to a scale of the list, by name or ratio; refused\n  for one the list lacks. One undo step. Answer: `drawing`, `scales`,\n  `current`, `own_list` (as `drafting_scales`).\n\n\n### 2D drafting > `drafting_scale_list`\n\n- `reset`: the standard list of the drawing's measurement back first (a\n  file's scale of the same name keeps its `SCALE` object; the others'\n  go); `add`: scales typed `1:25` or `3/8\" = 1'-0\"`, refused for a name\n  the list has; `remove`: scales by name, refused for the current scale\n  and the last one. Objects keep their representations of a scale\n  taken out. One undo step. Answer as `drafting_annotation_scale`.\n",
+    "truncated": false
+  }
+]

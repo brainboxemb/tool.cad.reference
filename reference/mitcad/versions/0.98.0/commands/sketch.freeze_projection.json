@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.freeze_projection",
+    "path": "Geometry of other components > Assembly projections and Freeze Projection",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Freeze Projection: the linked projections and assembly projections that list any of the entities no longer follow their sources; all their entities stay where they are, reference geometry with the Fix constraint. Result: frozen, linked, assembly. Its reference: model_reference {\"command\": \"sketch.freeze_projection\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.freeze_projection",
+          "entities": [
+            "c4"
+          ],
+          "sketch": "F2"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.freeze_projection"
+        },
+        "entities": {
+          "description": "Curves and points of the projections (c<n>, p<n>)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "entities"
+      ],
+      "title": "sketch.freeze_projection",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Assembly projections and Freeze Projection",
+    "sections": [],
+    "text": "Geometry of other components > Assembly projections and Freeze Projection\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch.freeze_projection` | `sketch`; `entities` (curves and points of the projections, `c<n>`, `p<n>`) | the sketch edit's report with `frozen`, `linked` and `assembly` (how many of each went); one undo step `Freeze Projection in <sketch>`, which Undo takes back |\n\n### Geometry of other components > Assembly projections and Freeze Projection\n\n```json\n{\"cmd\": \"sketch.project\", \"sketch\": \"F4\", \"source\": \"F1:import(3)\", \"body\": \"F1.b0\",\n \"occurrence\": \"O5\", \"linked\": true, \"assembly_link\": true}\n{\"cmd\": \"sketch.freeze_projection\", \"sketch\": \"F4\", \"entities\": [\"c7\"]}\n{\"query\": \"assembly_projections\", \"base\": \"/designs\", \"design\": \"/designs/part.mitcad\"}\n{\"query\": \"assembly_projection_sources\", \"requests\": […], \"check_names\": false}\n{\"cmd\": \"update_assembly_projections\", \"assembly\": \"holder.mitcad\",\n \"file\": \"/designs/holder.mitcad\", \"sources\": […], \"repair\": false}\n```\n\nAn update goes in three steps: the design's `assembly_projections` query\nsays what each projection needs; the assembly's document answers it with\n`assembly_projection_sources`; the design takes the answer with\n`update_assembly_projections`.\n\n- **`sketch.freeze_projection`**: every linked projection and assembly\n  projection that lists one of `entities` does not follow its source from\n  then on; all their entities stay where they are, reference geometry with\n  the Fix constraint (`fixed`), so the sketch's shape and what uses it\n  stay. Refused when none of them follows a source (`nothing to freeze:\n  none of the selected entities follows a source`) or an entity does not\n  exist.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "brief": false,
+    "command": "add_fiducial",
+    "path": "Inspection balloons, fiducials and inspection tables",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Fiducial (mitcad#6963): an inspection item's number in a triangle, placed freely on a sheet or on a view it then moves with; the inspection table's Fiducial column gives its sheet and zone, the one the sheet's frame marks there (ISO 5457 on A sizes and custom sizes, ASME Y14.1 on ANSI sizes; without zones by the same rule). One undo step. Result: drawing, annotation. Its reference: model_reference {\"command\": \"add_fiducial\"}.",
+      "examples": [
+        {
+          "at": [
+            120,
+            180
+          ],
+          "cmd": "add_fiducial",
+          "drawing": "D1",
+          "item": 2,
+          "sheet": 1
+        }
+      ],
+      "properties": {
+        "at": {
+          "description": "Its middle: [x, y] in sheet mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "add_fiducial"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "item": {
+          "description": "The inspection item by its number",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sheet": {
+          "default": 0,
+          "description": "The sheet by its index",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "view": {
+          "description": "The view by its id in the drawing (the drawing query lists them)",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "item",
+        "at"
+      ],
+      "title": "add_fiducial",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Inspection balloons, fiducials and inspection tables",
+    "sections": [],
+    "text": "Inspection balloons, fiducials and inspection tables\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_fiducial` | `drawing`, `sheet` (0), `item` (an inspection item's number), `at`, `view` (optional: the view it moves with) | `drawing`, `annotation` |\n\n## Inspection balloons, fiducials and inspection tables\n\n```json\n{\"cmd\": \"add_inspection_balloons\", \"drawing\": \"D1\", \"annotations\": [1, 2, 3, 4]}\n{\"cmd\": \"add_inspection_table\", \"drawing\": \"D1\", \"sheet\": 1, \"at\": [30, 280], \"own_columns\": [\"Gauge\"]}\n{\"cmd\": \"add_fiducial\", \"drawing\": \"D1\", \"sheet\": 0, \"item\": 2, \"at\": [85, 220], \"view\": 1}\n{\"cmd\": \"renumber_inspection_balloons\", \"drawing\": \"D1\"}\n```\n\n**What is numbered.** A dimension or any other annotation of a view or of\nwhat is drawn on the sheet, a text, a table; not a line, an arc, a hatch or\nanother inspection item, and none that is hidden or broken. An annotation\nhas one balloon at most.\n\n**A fiducial** is the number in a triangle, with no datum behind it.\n`add_fiducial` with a `view` keeps its place from the view's.\n",
+    "truncated": false
+  }
+]

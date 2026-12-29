@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Leaders and offsets between a sheet's views > `drawing_link_distance` query",
+    "permitted": true,
+    "purpose": "Gives the distance of an offset between a sheet's views, or of one to be made, written in the units and format of the space it is measured in, and reads a distance typed there, such as feet and inches.",
+    "query": "drawing_link_distance",
+    "section": "`drawing_link_distance` query",
+    "sections": [],
+    "text": "### `drawing_link_distance` query\n\n```json\n{\"query\": \"drawing_link_distance\", \"drawing\": \"D1\", \"link\": 1, \"text\": \"12'6\\\"\"}\n{\"query\": \"drawing_link_distance\", \"drawing\": \"D1\", \"sheet\": 0,\n \"first\": {\"view\": 2, \"entity\": \"2A\", \"point\": [0, 0]},\n \"second\": {\"view\": 1, \"at\": [120, 140]}, \"axis\": \"x\"}\n```\n\nAn offset's distance as the space it is measured in writes it, and one\ntyped as it is read there: of an offset of the drawing\n(`link`: the distance it holds), or of one to be made (`first`, `second`\nand `axis` as `add_drawing_link` takes them: the distance there is now).\nChanges nothing. Answer:\n\n- `distance`: in the offset's own measure, as the commands take it (the\n  drafting's unit from a plan, the model's millimetres from a design view,\n  paper millimetres from the sheet);\n- `shown`: written so that it can be typed again: from a plan in the\n  drawing's drafting unit and length format (`12'-6\"`), from a design view\n  in the design's length unit and Length Display, from the sheet as\n  decimals of the drawing's Paper Units, else the sheet's Units, else the\n  design's;\n- `unit`: the unit a plain number is typed in there (`inches`,\n  `millimeters`, …);\n- `typed`, with `text`: the distance typed, in the same measure as\n  `distance`; `null` for a text that is no length. Read as the drafting\n  commands read a length: a number or a fraction in that unit, or feet and\n  inches in any (`12'6\"`, `1'-6 1/2\"`, `6\"`), signed.\n\nRefused for a leader, which has no distance, and where a point is not\nfound.\n\n\n## Leaders and offsets between a sheet's views\n\nAn offset's **distance** is a length of its first point's space: the\ndrafting's unit at its model space view's scale (at 1:10 a plan's\n1000 mm is 100 mm on paper), the model's millimetres at a design view's\nscale, paper millimetres on the sheet; signed, from the first point to\nthe second along the axis. Changing the first view's scale changes the\npaper distance; the second view follows. `drawing_link_distance` writes\nand reads it in the units and format of that space.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "best_by": "efficiency",
+      "goal": "highest",
+      "query": "simulation_range",
+      "study": "Propeller1"
+    },
+    "path": "Simulation studies: parameters, kept results and ranges",
+    "permitted": true,
+    "purpose": "Gives a flow study's last range of a parameter: each finished step's values, numbers and curves or its failure in words, how far it came, and the best step by a number you name (highest or lowest).",
+    "query": "simulation_range",
+    "section": "Simulation studies: parameters, kept results and ranges",
+    "sections": [],
+    "text": "Simulation studies: parameters, kept results and ranges\n\n| Query | Fields | Result |\n|---|---|---|\n| `simulation_range` | `study`, `best_by`, `goal` (`highest`, `lowest`) | `solved`, `current`, `ended`, `steps`, `range`, `rows`, `best` and the columns below |\n\n## Simulation studies: parameters, kept results and ranges\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_simulation_parameters` | `name`, `parameters` (names, at most 20, in place of those listed) | `parameters` |\n| `change_simulation_parameters` | `name`, `values` (`{\"Pitch\": \"160 mm\"}`: a number in mm, radians or without a unit, or a text with units) | `changed` |\n| `keep_simulation_result` | `name`, `result` (its name; the next free `Result 1` when left out) | `result` |\n| `rename_simulation_result` | `name`, `result`, `new_name` | `result` |\n| `delete_simulation_result` | `name`, `result` | |\n| `use_simulation_values` | `name`, and either `result` or `step` (of the last range, from 1) | `changed` |\n| `solve_simulation_range` | `name`, `parameters` (one or two of `{parameter, first, last, steps}`), `cache`, `gpu` (true) | as `simulation_range` |\n\n```json\n{\"cmd\": \"set_simulation_parameters\", \"name\": \"Propeller1\", \"parameters\": [\"Pitch\"]}\n{\"cmd\": \"solve_simulation_range\", \"name\": \"Propeller1\",\n \"parameters\": [{\"parameter\": \"Pitch\", \"first\": \"120 mm\", \"last\": \"180 mm\", \"steps\": 5}]}\n{\"query\": \"simulation_range\", \"study\": \"Propeller1\", \"best_by\": \"efficiency\"}\n{\"cmd\": \"use_simulation_values\", \"name\": \"Propeller1\", \"step\": 4}\n```\n\n`mitcad-cli simulate <design> <study> --range \"Pitch=120 mm:180 mm:5\"` solves a\nrange of a saved design whose study lists the parameter.\n\n## Simulation studies: experimental\n\n- **Answers with results** have `experimental` (`true`) and\n  `experimental_notice`, the text for the user: \"MitCad Simulate is\n  experimental: its results can be wrong. Do not size a real part, wing or\n  machine by them alone. Check them by hand or with another program.\" They are\n  the answers of `solve_simulation_study` and `solve_simulation_range`, and of\n  the queries `simulation_results`, `simulation_report`,\n  `simulation_comparison`, `simulation_range`, `simulation_air_forces`,\n  `simulation_flight` and `simulation_flight_modes`. An answer with `solved`\n  false has no numbers and neither field.\n",
+    "truncated": false
+  }
+]

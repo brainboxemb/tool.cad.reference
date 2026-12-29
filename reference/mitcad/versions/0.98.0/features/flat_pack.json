@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\":\"flat_pack\",\"body\":\"F1.b0\",\"thickness\":6,\"finger_width\":15,\"clearance\":0.1}",
+    "feature": "flat_pack",
+    "path": "Feature definitions > flat_pack",
+    "permitted": true,
+    "section": "flat_pack",
+    "text": "### flat_pack\n\nThe six plates of a laser-cut box made from a box solid\n(`core/model/src/features/flat_pack.rs`); [add_flat_pack](#add_flat_pack)\nadds it with a cut sheet of its plates.\n\n```json\n{\"type\":\"flat_pack\",\"body\":\"F1.b0\",\"thickness\":6,\"finger_width\":15,\"clearance\":0.1}\n```\n\n- `body` must be a rectangular block along the component's axes (its\n  volume that of its box); else it is refused (\"Flat Pack takes a box: …\").\n  Its box is the outside of the flat pack, or with `inside` the room inside\n  it.\n- The plates are the bottom, the top, the front (smallest y), the back, the\n  left (smallest x) and the right: the bodies `F<feature>.b0` to `.b5` in\n  that order, each drawn to the outside of its edges, with\n  [finger_joint](#finger_joint)'s plan at every edge (a corner of three\n  plates kept by the first in that order). The block is removed.\n- `finger_width` defaults to 2.5 times the thickness, `clearance` to 0.1 mm.\n- A side not longer than twice the thickness is refused.\n\nA Flat Pack is edited as any feature (`edit_feature`): its plates are made\nagain, and its cut sheet keeps its parts.\n\nTests: `cli.sheet_flat_pack` (OCCT).\n",
+    "truncated": false
+  }
+]

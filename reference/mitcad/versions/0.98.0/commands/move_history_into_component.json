@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "move_history_into_component",
+    "path": "Moving features and occurrences between components > Moving features into components",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Moves a base feature's history into the component its bodies are in. Result: component, name, features. Its reference: model_reference {\"command\": \"move_history_into_component\"}.",
+      "examples": [
+        {
+          "cmd": "move_history_into_component",
+          "feature": "F3"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "move_history_into_component"
+        },
+        "feature": {
+          "description": "The feature",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "feature"
+      ],
+      "title": "move_history_into_component",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Moving features into components",
+    "sections": [],
+    "text": "Moving features and occurrences between components > Moving features into components\n\n| Command | Fields | Result |\n|---|---|---|\n| `move_history_into_component` | `feature`: a `component_from_bodies` | `component`, `name`, `features` |\n\n## Construction sets\n\n- **A deleted item leaves its set** in the step that deletes it, and so\n  does an item moved into another component (`move_to_component`,\n  `move_history_into_component`); a deleted component takes its sets\n  along. Undo brings them back with the item. A body that a later feature\n  consumes or that the marker rolls back stays a member, inactive.\n\n## Selection sets\n\n- **A moved item takes its members along**, in the undo step that moves\n  it: the features (and the bodies they made) that `move_to_component`\n  (into new components or a `destination`) or\n  `move_history_into_component` puts into another component are placed by\n  the occurrence path that leads there now, and so are the bodies a\n  `transfer_bodies` moves (seen at its source's path: at its\n  destination's); an occurrence reparented (`reparent_occurrence`) takes\n  the paths through it along (the occurrence's own member and what it\n  places); Save Component as Design with Replace renames the members'\n  references as it renames the comments'. A member that becomes one the\n  set has already is kept once. Undo puts them back with the move. Deleting\n  or rolling back a body transfer later does not take its bodies' members\n  back to the source.\n\n### Moving features and occurrences between components > Moving features into components\n\n- **Cut scopes follow.** A moved extrusion's `cut_scope` (also a saved\n  one of an extrusion that does not cut) takes the destination as its\n  `context` (the component and its occurrence path) and so do its targets\n  in the component it left; any scope's `excluded_bodies` of the bodies\n  that went name their new place. What the component keeps stays named\n  where it is: an automatic scope's exclusion of it, and another\n  component's cut into it, then name both places. The same holds for an\n  explicit `destination` and for `move_history_into_component`.\n\n- **`move_history_into_component`** with `feature`, a\n  `component_from_bodies`: the features that made its bodies go into the\n  component it made, which then has their history (Paste New copies it),\n  and the feature goes. Refused when one of them also works on a body\n  that stays.\n\n## When components were made and copied\n\nThe `timeline` query, when the design has any:\n\n- `entries`, in timeline order, each with\n  - `occurrence`: the occurrence the operation placed (one entry each);\n  - `kind`: `new_component` (`create_component`), `paste`\n    (`copy_occurrence`), `paste_new`, `move_features` and\n    `move_to_component` (`move_to_component` without and with a new\n    `destination`; `move_history_into_component` is `move_features`, in the\n    place of the feature it takes away), `insert_component` and\n    `insert_from_library` (`insert_component` with `link` false, or of a\n    component the design has already in the same values);\n  - `name`: the occurrence's name now (`Bolt:2`); `component`: what it\n    places; `parent`: the component it is placed in;\n  - `position`: the number of features before it. Several entries can have\n    the same one; `paste_new` is right before the features it copied;\n  - `before_marker`: whether it is before the timeline marker.\n\n## Decals\n\n- **Its face** is a face reference (`{\"body\", \"face\"}`, see\n  [References to geometry](core.md#references-to-geometry)) with an\n  optional `occurrence` (the body's UID path from the design root). A\n  face that unrolls flat takes a decal: a planar, cylindrical or conical\n  face, and a general cylinder or cone (a face whose straight lines run\n  side by side or meet in one point). The face is found again by its\n  topological name at the timeline marker each time the decal is asked\n  for (a face renamed by a sketch change is followed, as references\n  are), so the decal follows it when the model changes; one whose face is\n  gone keeps its settings and says why (`error`) until it is put on\n  another face. The `occurrence` follows the edits that move the body's\n  occurrence or the body: Reparent Occurrence, `move_to_component` (also\n  with an explicit `destination`) and `move_history_into_component`, a\n  linked design that comes back with its root and Save Component as\n  Design with Replace.\n",
+    "truncated": false
+  }
+]

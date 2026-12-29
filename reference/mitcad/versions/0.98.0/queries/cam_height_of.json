@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "CAM: setups, operations and machines > CAM setup and operation queries",
+    "permitted": true,
+    "purpose": "Gives the work Z of a vertex, point, level edge or flat level face in a CAM setup's work coordinates, for an operation's heights, or why it is not level.",
+    "query": "cam_height_of",
+    "section": "CAM setup and operation queries",
+    "sections": [],
+    "text": "CAM: setups, operations and machines > CAM setup and operation queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_height_of` | `setup`, `at` (a vertex, a sketch point, a point, an edge or a face, as an operation's inputs name them), `occurrence` | `{z}`: the work Z, in the setup's work coordinates ([a height picked in the model](#a-height-picked-in-the-model)) |\n\n### CAM: an operation's fields > A height picked in the model\n\n`cam_height_of` gives the work Z, in the setup's work coordinates, of a\nvertex, a sketch point or a point (`at` as an operation's inputs name\nthem), of an edge level with the work plane (all of it at one Z) or of a\nflat face level with it. A face that is not flat or not level is refused\nwith \"A face for a height must be flat and level with the work plane.\", an\nedge that is not level with \"An edge for a height must be level with the\nwork plane: pick a level edge, a point or a flat face.\", a face's or\nedge's body that is gone with \"The face's body is gone.\" / \"The edge's\nbody is gone.\". The operation panels' Pick boxes beside the heights use\nit.\n\n```json\n{\"query\": \"cam_height_of\", \"setup\": 1, \"at\": {\"body\": \"F1.b0\", \"face\": \"F1:top\"}}\n```\n\nCode: `core/model-cam/src/document/cam/heights.rs` (`cam_height_of_json`).\nTests: `core/model-tests/cam/src/heights_from_model_tests.rs`.\n",
+    "truncated": false
+  }
+]

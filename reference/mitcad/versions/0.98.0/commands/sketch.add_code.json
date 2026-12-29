@@ -1,0 +1,92 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.add_code",
+    "path": "Sketch commands > Texts in exported files",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "A QR code of a text. Its reference: model_reference {\"command\": \"sketch.add_code\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.add_code",
+          "module": 0.8,
+          "sketch": "F1",
+          "text": "https://example.org"
+        }
+      ],
+      "properties": {
+        "angle": {
+          "description": "Its angle, radians",
+          "type": "number"
+        },
+        "at": {
+          "description": "Its lower left corner; default [0, 0]: [x, y], sketch coordinates; each a number in mm, or a parameter or expression (\"w / 2\") the text follows",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "sketch.add_code"
+        },
+        "ecc": {
+          "default": "M",
+          "description": "The error correction level",
+          "enum": [
+            "L",
+            "M",
+            "Q",
+            "H"
+          ],
+          "type": "string"
+        },
+        "kind": {
+          "description": "The code",
+          "enum": [
+            "qr"
+          ],
+          "type": "string"
+        },
+        "module": {
+          "description": "A module's size, default 1 mm; a parameter or expression is followed: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "text": {
+          "description": "The content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "text"
+      ],
+      "title": "sketch.add_code",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Texts in exported files",
+    "sections": [],
+    "text": "Sketch commands > Texts in exported files\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.add_code` | `text` (the content), `at` (the lower left corner of its modules, default [0, 0]), `module` (the module size, mm, default 1) — `module` and each coordinate of `at` a number or a parameter's name or an expression the code follows — `angle` (radians, a number), `kind` (`qr`), `ecc` (`L`, `M` default, `Q`, `H`) | a text with `code` (see the sketch definition's `texts`), `texts` [its id]; undo step `Add QR Code to Sketch1`; a content no QR code holds (too long for the level) or a module size not greater than zero (with the values the expressions give) is refused in words; see [QR codes](#qr-codes) |\n\n### Sketch commands > Sketch texts and QR codes\n\nA sketch text (`sketch.add_text`, `sketch.edit_text`) and a QR code (a\ntext with `code`, `sketch.add_code`, `sketch.edit_code`) are kept in the\nsketch's `texts` (see the sketch definition) and laid out at every solve;\ntheir glyph contours bound profiles, but they are no sketch geometry:\nTrim, Offset and the other sketch tools do not take them until\n`sketch.explode_text` turns them into curves ([Explode\nText](#explode-text)). A text's place moves with `sketch.move`'s `texts`\n([Moving and copying texts](#moving-and-copying-texts)).\n\n#### Sketch commands > Sketch texts and QR codes > Text numbers as parameters\n\nA sketch text's height, the x and y of its anchor (`at`), its angle and\nits character spacing take a parameter's name or an expression of\nparameters, and the text follows it: `sketch.add_text`'s `height`,\n`angle`, `spacing` and each of `at`'s two coordinates, and the same in\n`sketch.edit_text`, are a number (mm, radians, percent) or a text\n(`\"height\": \"TextH\"`, `\"at\": [0, \"Width / 2 + 3 mm\"]`, `\"angle\": \"30 deg\"`).\n`sketch.add_code` and `sketch.edit_code` take `module` (the module size,\nthe code's `height`) and `at` (the corner of its modules) so too ([QR\ncodes](#qr-codes)). So do `line_spacing` (mm), `width_scale`\n(a plain number, percent) and `frame_margin` (mm) do too (slots\n`texts[t9].line_spacing`, `texts[t9].width_scale`,\n`texts[t9].frame_margin`); a negative line spacing or frame margin and a\nwidth scale of 0 % or less are refused in words.\n\n#### Sketch commands > Sketch texts and QR codes > QR codes\n\n`sketch.add_code` takes its `module` (the module size) and each of `at`'s\ntwo coordinates (the lower left corner of its modules) as a number (mm) or\nas a parameter's name or an expression of parameters, as\n`sketch.edit_code` does ([Text numbers as\nparameters](#text-numbers-as-parameters)):\n\n```json\n{\"cmd\": \"sketch.add_code\", \"sketch\": \"F1\", \"text\": \"MC\",\n \"module\": \"QrM\", \"at\": [\"QrX\", \"QrX + 3 mm\"]}\n```\n\n- A parameter's name makes the code follow that parameter; an expression\n  becomes the sketch's own parameter of the number (slot\n  `texts[t9].height` for the module size, `texts[t9].x`, `texts[t9].y`),\n  kept in the sketch's `text_numbers`. A changed parameter changes the\n  code's size and place at the next evaluation; the `sketch` query's\n  `numbers` tell them, so Edit QR Code shows the formula again.\n\n- The code is checked with the values the expressions give at the\n  command: a content the code cannot hold or a module size not greater\n  than zero is refused in words.\n\n- A plain number, as a number or typed as text (`0.5`, `\"0.5 mm\"`), is the\n  code's own; `module` left out is 1 mm and `at` left out [0, 0]. `angle`\n  is a plain number (radians).\n",
+    "truncated": false
+  }
+]
