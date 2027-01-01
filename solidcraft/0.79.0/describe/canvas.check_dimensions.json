@@ -1,0 +1,209 @@
+[
+  {
+    "id": "canvas.check_dimensions",
+    "input": {
+      "$defs": {
+        "TracedLength": {
+          "additionalProperties": false,
+          "description": "A length the reviewer read between two traced lines. No length is inferred from pixels.",
+          "properties": {
+            "confirmed": {
+              "description": "Must be true for each reading, including the overall length.",
+              "type": "boolean"
+            },
+            "from": {
+              "description": "Sketch line ids in station order.",
+              "type": "string"
+            },
+            "mm": {
+              "description": "Positive length in millimetres.",
+              "format": "double",
+              "type": "number"
+            },
+            "pixel": {
+              "description": "Position of the value in the upright source image, from the top left, before canvas flips.",
+              "items": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "to": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "pixel",
+            "mm",
+            "confirmed"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Compare consecutive readings with the overall reading on the same image.",
+      "properties": {
+        "canvas": {
+          "description": "Numeric id returned by canvas.insert.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "chain": {
+          "description": "Two to 256 readings, with each starting on the preceding one's end line.",
+          "items": {
+            "$ref": "#/$defs/TracedLength"
+          },
+          "type": "array"
+        },
+        "overall": {
+          "$ref": "#/$defs/TracedLength",
+          "description": "From the first line to the last."
+        },
+        "sketch": {
+          "description": "Id of the model sketch on the canvas plane.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "canvas",
+        "sketch",
+        "chain",
+        "overall"
+      ],
+      "title": "TracedDimensions",
+      "type": "object"
+    },
+    "label": "Check Traced Dimensions",
+    "output": {
+      "$defs": {
+        "TracedDimensions": {
+          "additionalProperties": false,
+          "description": "Compare consecutive readings with the overall reading on the same image.",
+          "properties": {
+            "canvas": {
+              "description": "Numeric id returned by canvas.insert.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "chain": {
+              "description": "Two to 256 readings, with each starting on the preceding one's end line.",
+              "items": {
+                "$ref": "#/$defs/TracedLength"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "overall": {
+              "$ref": "#/$defs/TracedLength",
+              "description": "From the first line to the last."
+            },
+            "sketch": {
+              "description": "Id of the model sketch on the canvas plane.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "canvas",
+            "sketch",
+            "chain",
+            "overall"
+          ],
+          "type": "object"
+        },
+        "TracedLength": {
+          "additionalProperties": false,
+          "description": "A length the reviewer read between two traced lines. No length is inferred from pixels.",
+          "properties": {
+            "confirmed": {
+              "description": "Must be true for each reading, including the overall length.",
+              "type": "boolean"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "from": {
+              "description": "Sketch line ids in station order.",
+              "type": "string"
+            },
+            "mm": {
+              "description": "Positive length in millimetres.",
+              "format": "double",
+              "type": "number"
+            },
+            "pixel": {
+              "description": "Position of the value in the upright source image, from the top left, before canvas flips.",
+              "items": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "to": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "pixel",
+            "mm",
+            "confirmed"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "mismatch": {
+          "description": "Only present when the sum disagrees with the overall length.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "readings": {
+          "$ref": "#/$defs/TracedDimensions",
+          "description": "The original readings and sources, ready to check again."
+        },
+        "sum_mm": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "readings",
+        "sum_mm"
+      ],
+      "title": "DimensionCheck",
+      "type": "object"
+    },
+    "params": "canvas, sketch: ids; chain: 2 to 256 consecutive lengths; overall: length across the same stations. Each is {from, to: traced line ids, pixel: [x,y] from the top left of the upright source image, mm: positive number, confirmed: true}. Returns readings, sum_mm and any mismatch. Checks the entered numbers only and changes nothing.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

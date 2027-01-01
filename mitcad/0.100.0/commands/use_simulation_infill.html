@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>use_simulation_infill – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Simulation: an optimized infill
+Schema-only JSON Native command JSON Schema Uses a print strength study’s optimized infill in the design: its own print values and the wall loops chosen go into its body’s print settings, and the zones become the body’s Infill Zones feature (infill_zones), or replace those of the one it has. Slicer 3MF exports write the zones as modifier volumes. Needs current results of a study with infill set. One undo step. Result: feature, feature_name, replaced, body, wall_loops, zones (density in %, share, triangles). Its reference: model_reference {“command”: “use_simulation_infill”}." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/commands/use_simulation_infill.html" itemprop="url" />
+
+<meta property="og:title" content="use_simulation_infill">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Simulation: an optimized infill
+Schema-only JSON
+
+Native command JSON Schema
+    Uses a print strength study&rsquo;s optimized infill in the design: its own print values and the wall loops chosen go into its body&rsquo;s print settings, and the zones become the body&rsquo;s Infill Zones feature (infill_zones), or replace those of the one it has. Slicer 3MF exports write the zones as modifier volumes. Needs current results of a study with infill set. One undo step. Result: feature, feature_name, replaced, body, wall_loops, zones (density in %, share, triangles). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;use_simulation_infill&rdquo;}.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/commands/use_simulation_infill.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="use_simulation_infill">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Simulation: an optimized infill
+Schema-only JSON Native command JSON Schema Uses a print strength study’s optimized infill in the design: its own print values and the wall loops chosen go into its body’s print settings, and the zones become the body’s Infill Zones feature (infill_zones), or replace those of the one it has. Slicer 3MF exports write the zones as modifier volumes. Needs current results of a study with infill set. One undo step. Result: feature, feature_name, replaced, body, wall_loops, zones (density in %, share, triangles). Its reference: model_reference {“command”: “use_simulation_infill”}.">
+	<meta itemprop="wordCount" content="1453">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="use_simulation_infill">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Simulation: an optimized infill
+Schema-only JSON Native command JSON Schema Uses a print strength study’s optimized infill in the design: its own print values and the wall loops chosen go into its body’s print settings, and the zones become the body’s Infill Zones feature (infill_zones), or replace those of the one it has. Slicer 3MF exports write the zones as modifier volumes. Needs current results of a study with infill set. One undo step. Result: feature, feature_name, replaced, body, wall_loops, zones (density in %, share, triangles). Its reference: model_reference {“command”: “use_simulation_infill”}.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-commands" aria-current="true"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-features"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>use_simulation_infill</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/commands/use_simulation_infill.json">Native JSON</a>
+</p>
+<p>Simulation: an optimized infill</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/schemas/use_simulation_infill.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Uses a print strength study&rsquo;s optimized infill in the design: its own print values and the wall loops chosen go into its body&rsquo;s print settings, and the zones become the body&rsquo;s Infill Zones feature (infill_zones), or replace those of the one it has. Slicer 3MF exports write the zones as modifier volumes. Needs current results of a study with infill set. One undo step. Result: feature, feature_name, replaced, body, wall_loops, zones (density in %, share, triangles). Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;use_simulation_infill&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;use_simulation_infill&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The print strength study</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;use_simulation_infill&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;PrintStrength1&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Uses a print strength study&#39;s optimized infill in the design: its own print values and the wall loops chosen go into its body&#39;s print settings, and the zones become the body&#39;s Infill Zones feature (infill_zones), or replace those of the one it has. Slicer 3MF exports write the zones as modifier volumes. Needs current results of a study with infill set. One undo step. Result: feature, feature_name, replaced, body, wall_loops, zones (density in %, share, triangles). Its reference: model_reference {\&#34;command\&#34;: \&#34;use_simulation_infill\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;use_simulation_infill&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;PrintStrength1&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;use_simulation_infill&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The print strength study&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;use_simulation_infill&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="simulation-an-optimized-infill">Simulation: an optimized infill<span class="hx:absolute hx:-mt-20" id="simulation-an-optimized-infill"></span>
+    <a href="#simulation-an-optimized-infill" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A print strength study with an <code>infill</code> part looks for the wall loops and
+the infill density by place that make the printed part stiffest for its
+loads at the mass it has with the study&rsquo;s own print values, and gives the
+density as printable zones.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;edit_simulation_study&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;PrintStrength1&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;infill&#34;</span>: {<span style="color:#f92672">&#34;target&#34;</span>: <span style="color:#ae81ff">20</span>, <span style="color:#f92672">&#34;levels&#34;</span>: <span style="color:#ae81ff">3</span>, <span style="color:#f92672">&#34;floor&#34;</span>: <span style="color:#ae81ff">10</span>, <span style="color:#f92672">&#34;cap&#34;</span>: <span style="color:#ae81ff">70</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;member_size&#34;</span>: <span style="color:#ae81ff">0.9</span>, <span style="color:#f92672">&#34;wall_loops&#34;</span>: [<span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">4</span>]}}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;solve_simulation_study&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;PrintStrength1&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;use_simulation_infill&#34;</span>, <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;PrintStrength1&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th><code>infill</code> field</th>
+					<th>Value</th>
+					<th>Left out</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>target</code></td>
+					<td>the interior&rsquo;s mean density with the study&rsquo;s own wall loops, %; with the shell it is the mass budget; or <code>lightest</code> (&ldquo;Simulation: the lightest shape and print&rdquo; below)</td>
+					<td>the study&rsquo;s infill density</td>
+			</tr>
+			<tr>
+					<td><code>levels</code></td>
+					<td>the densities the zones are printed in, 2 to 5</td>
+					<td>3</td>
+			</tr>
+			<tr>
+					<td><code>floor</code>, <code>cap</code></td>
+					<td>the lowest and highest density, %</td>
+					<td>10 and 70</td>
+			</tr>
+			<tr>
+					<td><code>member_size</code></td>
+					<td>the smallest member, mm: the filter&rsquo;s radius and the smallest zone follow it</td>
+					<td>twice the line width</td>
+			</tr>
+			<tr>
+					<td><code>wall_loops</code></td>
+					<td><code>[from, to]</code>, the counts tried, at most 20; the same number twice keeps it</td>
+					<td>the study&rsquo;s count to twice it</td>
+			</tr>
+			<tr>
+					<td><code>voxel_size</code></td>
+					<td>the grid&rsquo;s voxel side, mm</td>
+					<td>about 60 000 voxels in the body&rsquo;s box</td>
+			</tr>
+			<tr>
+					<td><code>max_iterations</code></td>
+					<td>design iterations per count, 1 to 1000</td>
+					<td>100</td>
+			</tr>
+	</tbody>
+</table>
+<p>In <code>add_simulation_study</code> and <code>edit_simulation_study</code> <code>infill</code> replaces
+the whole part; <code>true</code> takes the defaults (or keeps the settings it has),
+<code>false</code> turns it off. Another kind of study refuses it. Check and Solve
+refuse in words: more than one body, a gravity load (&ldquo;an infill
+optimization takes no gravity, as the part&rsquo;s weight changes with its
+infill&rdquo;) or a rotation, supports that move, a target outside <code>floor</code> to <code>cap</code>, and at the
+solve a part whose shell leaves no interior or is heavier than the budget
+at every count.</p>
+<p><strong>The method</strong> (<code>mitcad_fea::topology::infill</code> names its sources):</p>
+<ul>
+<li>the compliance summed over the load cases is made least for the target
+mean density of the interior; each interior voxel&rsquo;s density is a
+variable from <code>floor</code> to <code>cap</code>, its stiffness the pattern&rsquo;s <code>c ρⁿ</code> with no
+artificial penalty, the shell solid;</li>
+<li>a linear density filter of radius <code>member_size / 2</code>, 1.6 to 8 voxels,
+and the optimality criteria update (O. Sigmund, &ldquo;A 99
+line topology optimization code written in Matlab&rdquo;, 2001, with its move
+limit 0.2 and end at a change of 0.01);</li>
+<li>the density in <code>levels</code>: the lowest at the floor, the others the k-means
+of the stiffnesses weighted by strain energy, assigned within
+the mass budget; pieces smaller than a ball of <code>member_size</code> go to the
+level below;</li>
+<li>each level&rsquo;s blurred indicator&rsquo;s surface, smoothed, nested from the
+lowest density to the highest.</li>
+</ul>
+<p><strong>The wall loops</strong> are MitCad&rsquo;s own search around it. The budget is the
+whole part&rsquo;s mass, shell included. Each count of the range is optimized
+with the mass its shell leaves; the stiffest is taken. A count whose shell
+leaves no interior, or weighs more than the budget with the infill at the
+floor, is left out and says so. There are no wall loops by region.</p>
+<p>Each count and the uniform infill of the same mass are then analysed as
+printed on the study&rsquo;s mesh for their two safety factors, and the chosen
+print&rsquo;s analysis is the study&rsquo;s results.</p>
+<p><strong>Progress and cancel.</strong> While it runs, the solve&rsquo;s progress has <code>infill</code>:
+<code>{&quot;wall_loops&quot;, &quot;done&quot;, &quot;counts&quot;, &quot;iteration&quot;, &quot;compliance&quot;}</code>. Cancelled
+after its first count, the search keeps the best count so far with
+<code>stopped</code> true; those results are current, and Solve searches again.</p>
+<p><strong>Results.</strong> <code>simulation_results</code> has them in <code>printed.optimised</code>
+(densities in %, shares 0 to 1), and <code>printed.zoned</code> says whether the
+infill changes by place:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;wall_loops&#34;</span>: <span style="color:#ae81ff">3</span>, <span style="color:#f92672">&#34;stopped&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;mean_density&#34;</span>: <span style="color:#ae81ff">16.2</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;zones&#34;</span>: [{<span style="color:#f92672">&#34;density&#34;</span>: <span style="color:#ae81ff">10</span>, <span style="color:#f92672">&#34;share&#34;</span>: <span style="color:#ae81ff">0.61</span>}, {<span style="color:#f92672">&#34;density&#34;</span>: <span style="color:#ae81ff">24.1</span>, <span style="color:#f92672">&#34;share&#34;</span>: <span style="color:#ae81ff">0.27</span>},
+</span></span><span style="display:flex;"><span>           {<span style="color:#f92672">&#34;density&#34;</span>: <span style="color:#ae81ff">58.3</span>, <span style="color:#f92672">&#34;share&#34;</span>: <span style="color:#ae81ff">0.12</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;budget&#34;</span>: <span style="color:#ae81ff">12.4</span>, <span style="color:#f92672">&#34;mass&#34;</span>: <span style="color:#ae81ff">12.4</span>, <span style="color:#f92672">&#34;compliance&#34;</span>: <span style="color:#ae81ff">3.1</span>, <span style="color:#f92672">&#34;stiffness_gain&#34;</span>: <span style="color:#ae81ff">0.18</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;tried&#34;</span>: [{<span style="color:#f92672">&#34;wall_loops&#34;</span>: <span style="color:#ae81ff">2</span>, <span style="color:#f92672">&#34;outcome&#34;</span>: <span style="color:#e6db74">&#34;solved&#34;</span>, <span style="color:#f92672">&#34;chosen&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;mean_density&#34;</span>: <span style="color:#ae81ff">20</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;mass&#34;</span>: <span style="color:#ae81ff">12.4</span>, <span style="color:#f92672">&#34;compliance&#34;</span>: <span style="color:#ae81ff">3.3</span>, <span style="color:#f92672">&#34;stiffness&#34;</span>: <span style="color:#ae81ff">1.11</span>, <span style="color:#f92672">&#34;iterations&#34;</span>: <span style="color:#ae81ff">41</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;min_material_safety&#34;</span>: <span style="color:#ae81ff">2.0</span>, <span style="color:#f92672">&#34;min_layer_safety&#34;</span>: <span style="color:#ae81ff">1.5</span>},
+</span></span><span style="display:flex;"><span>           {<span style="color:#f92672">&#34;wall_loops&#34;</span>: <span style="color:#ae81ff">6</span>, <span style="color:#f92672">&#34;outcome&#34;</span>: <span style="color:#e6db74">&#34;too_heavy&#34;</span>, <span style="color:#f92672">&#34;mass&#34;</span>: <span style="color:#ae81ff">13.1</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;uniform&#34;</span>: {<span style="color:#f92672">&#34;wall_loops&#34;</span>: <span style="color:#ae81ff">2</span>, <span style="color:#f92672">&#34;density&#34;</span>: <span style="color:#ae81ff">20</span>, <span style="color:#f92672">&#34;mass&#34;</span>: <span style="color:#ae81ff">12.4</span>, <span style="color:#f92672">&#34;compliance&#34;</span>: <span style="color:#ae81ff">3.66</span>,
+</span></span><span style="display:flex;"><span>             <span style="color:#f92672">&#34;min_material_safety&#34;</span>: <span style="color:#ae81ff">1.9</span>, <span style="color:#f92672">&#34;min_layer_safety&#34;</span>: <span style="color:#ae81ff">1.6</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;lower_safety&#34;</span>: [<span style="color:#e6db74">&#34;layer&#34;</span>], <span style="color:#f92672">&#34;notes&#34;</span>: [<span style="color:#e6db74">&#34;…&#34;</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;estimate&#34;</span>: {<span style="color:#f92672">&#34;zones&#34;</span>: {<span style="color:#f92672">&#34;mass&#34;</span>: <span style="color:#ae81ff">12.9</span>, <span style="color:#f92672">&#34;filament_length&#34;</span>: <span style="color:#ae81ff">4.2</span>}, <span style="color:#f92672">&#34;uniform&#34;</span>: {<span style="color:#f92672">&#34;mass&#34;</span>: <span style="color:#ae81ff">12.9</span>}}}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>(The numbers show the form only.) <code>outcome</code> is <code>solved</code>, <code>no_interior</code> or
+<code>too_heavy</code>; <code>stiffness</code> is the uniform infill&rsquo;s compliance over the
+count&rsquo;s (above 1: stiffer), <code>stiffness_gain</code> the chosen one&rsquo;s less 1.
+<code>lower_safety</code> names the safety factors that are lower than the uniform
+infill&rsquo;s, each also in words in <code>notes</code>: the optimization makes the part
+stiffer, not stronger. <code>estimate</code> is <code>simulation_print</code>&rsquo;s (its mass,
+filament and <code>print_time</code>)
+with the zones and with the uniform infill; it counts the
+shell by area and is not the voxels&rsquo; <code>mass</code>. <code>history</code>, <code>member_size</code>,
+<code>filter_radius</code> and <code>voxel_size</code> tell how it was found.</p>
+<p><code>simulation_field</code> shows the zones as <code>infill_zones</code> and the density
+before the levels as <code>infill_density</code>, in %; both answers list the
+<code>zones</code>. The report adds an Optimized infill part, and the results cache
+keeps it all (format 12).</p>
+<p><strong><code>use_simulation_infill</code></strong> writes the result into the design in one undo
+step: an <a href="printing.md#infill-zones-infill_zones">Infill Zones</a>
+ feature on
+the body (the body&rsquo;s own one is replaced), the chosen wall loops and the
+study&rsquo;s own print values into the body&rsquo;s print settings, and the study&rsquo;s own
+wall loops kept in the study, so that its results stay current (they follow
+the print the study solves with, whether the study or the body&rsquo;s print
+settings give a value). It answers
+<code>{feature, feature_name, replaced, body, wall_loops, zones: [{density, share, triangles}]}</code>, and refuses in words results that are not there or
+not of the design as it is.</p>
+<p><code>simulation_print</code> lists the body&rsquo;s Infill Zones that count as
+<code>infill_zones</code> (its <code>estimate</code> counts them) and gives <code>optimised_estimate</code>
+as above. A study without an <code>infill</code> part and without an infill density of
+its own analyses the body with its Infill Zones; the density then comes
+<code>from</code> <code>zones</code>, their mean.</p>
+<p>Limits: linear analysis, so the zones are estimates; one body; no gravity
+and no rotation; the optimization takes the plastic as isotropic, the
+safety factors&rsquo; analysis does not; the zones are as coarse as the voxels,
+and their meshes are smoothed: a zone a few voxels wide comes out smaller than
+its <code>share</code> (one of four voxels about half), so the slicer prints less of it.</p>
+<p>Tests: <code>core/fea/src/topology/infill_tests.rs</code> and
+<code>core/fea/tests/topology/infill.rs</code> (the method),
+<code>core/model-tests/print/src/infill_zones_6068_tests.rs</code> (results, use,
+refusals), <code>ui-simulate-optimize-infill</code> (the real kernel).</p>
+<h2 data-hextra-search-id="infill-zones-infill_zones">Infill Zones: infill_zones<span class="hx:absolute hx:-mt-20" id="infill-zones-infill_zones"></span>
+    <a href="#infill-zones-infill_zones" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>An <code>infill_zones</code> feature gives zones of a solid or mesh body infill
+densities of their own, for the slicer. The feature changes no geometry:
+the body stays as it is. A print strength study&rsquo;s
+<a href="simulation.md#simulation-an-optimized-infill"><code>use_simulation_infill</code></a>
+
+makes it, a 3MF import of a slicer&rsquo;s modifier volumes makes it, and it can
+be written with <code>add_feature</code> and <code>edit_feature</code>. Code:
+<code>core/model/src/features/infill_zones.rs</code> (the feature),
+<code>core/model/src/document/infill_zones.rs</code> (which zones count),
+<code>core/model/src/print_files/infill_zones.rs</code> (the export),
+<code>core/3mf/src/modifiers.rs</code> (the slicers&rsquo; formats).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

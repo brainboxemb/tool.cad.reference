@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Swaps fasteners in place for another fastener; a connector's keep clear of each other along elongated holes. Result: the swapped components, their sizes, warnings and designation, and clashes with the fasteners that still touch. model_reference {\"section\": \"BUILD: choosing and swapping fasteners\"}. Its reference: model_reference {\"command\": \"build_swap_fasteners\"}.",
+  "examples": [
+    {
+      "cmd": "build_swap_fasteners",
+      "fasteners": [
+        "C41",
+        "C42"
+      ],
+      "part": {
+        "config": "M6x16",
+        "source": "S4"
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "build_swap_fasteners"
+    },
+    "fasteners": {
+      "description": "The fasteners to swap (components)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "part": {
+      "additionalProperties": false,
+      "description": "The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {\"source\": \"S<n>\", \"config\"} reuses a source of the design; {\"library\", \"component\", \"config\"} takes a component of a library installed in MitCad",
+      "properties": {
+        "component": {
+          "description": "The component's id in the library",
+          "type": "string"
+        },
+        "config": {
+          "description": "Its configuration row (a size); left out: the source's default",
+          "type": "string"
+        },
+        "library": {
+          "description": "The library's id (the installed_libraries query)",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Values of its options by name (expressions of the design's parameters); the command's own parameters win",
+          "type": "object"
+        },
+        "rev": {
+          "description": "The library's version, a tag or a commit; left out: the newest installed",
+          "type": "string"
+        },
+        "source": {
+          "description": "A source of the design",
+          "pattern": "^S[0-9]+$",
+          "type": "string"
+        },
+        "standards_region": {
+          "description": "Names it by the first standard of this region that its row has, kept with it; left out, or none of the region: the row's first standard. A part already placed keeps its own as long as it is of the same component",
+          "enum": [
+            "international",
+            "europe",
+            "north_america",
+            "japan",
+            "korea",
+            "china",
+            "india"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "description": "The library's address; left out: any installed library of that id",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "fasteners",
+    "part"
+  ],
+  "title": "build_swap_fasteners",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "MCP runs it with part.source, a source the design has (\"S1\": the library_parts query lists them), or with part.library and part.component, a component of a library installed in MitCad (the installed_libraries query lists them; read from this computer, never fetched); a library that is not installed is refused: install it in MitCad first.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

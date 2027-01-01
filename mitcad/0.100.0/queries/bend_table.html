@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>bend_table – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Queries &gt; bend_table
+Native reference text bend_table The bend table of a sheet’s Flat Pattern without a file. An MCP read-only query.
+{&#34;query&#34;: &#34;bend_table&#34;, &#34;body&#34;: &#34;F3.b0&#34;} Arguments: body, and optional reference_side (front or back, for this answer only). It answers what export_bend_table writes in JSON: bends and rows, in the bend order , each row with order, its bend’s number. An invalid or blocked sheet gives the Flat Pattern’s refusal. Code: core/model-api/src/lib.rs (Query::BendTable)." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/queries/bend_table.html" itemprop="url" />
+
+<meta property="og:title" content="bend_table">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Queries &gt; bend_table
+Native reference text
+    bend_table
+    The bend table of a sheet&rsquo;s Flat Pattern without a file. An MCP read-only
+query.
+
+
+{&#34;query&#34;: &#34;bend_table&#34;, &#34;body&#34;: &#34;F3.b0&#34;}
+  
+    
+
+  
+
+
+Arguments: body, and optional reference_side (front or back, for this
+answer only). It answers what export_bend_table
+ writes
+in JSON: bends and rows, in the bend order
+, each row with
+order, its bend&rsquo;s number. An invalid or blocked sheet gives the Flat
+Pattern&rsquo;s refusal. Code: core/model-api/src/lib.rs (Query::BendTable).
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/queries/bend_table.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="bend_table">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Queries &gt; bend_table
+Native reference text bend_table The bend table of a sheet’s Flat Pattern without a file. An MCP read-only query.
+{&#34;query&#34;: &#34;bend_table&#34;, &#34;body&#34;: &#34;F3.b0&#34;} Arguments: body, and optional reference_side (front or back, for this answer only). It answers what export_bend_table writes in JSON: bends and rows, in the bend order , each row with order, its bend’s number. An invalid or blocked sheet gives the Flat Pattern’s refusal. Code: core/model-api/src/lib.rs (Query::BendTable).">
+	<meta itemprop="wordCount" content="2975">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="bend_table">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Queries &gt; bend_table
+Native reference text bend_table The bend table of a sheet’s Flat Pattern without a file. An MCP read-only query.
+{&#34;query&#34;: &#34;bend_table&#34;, &#34;body&#34;: &#34;F3.b0&#34;} Arguments: body, and optional reference_side (front or back, for this answer only). It answers what export_bend_table writes in JSON: bends and rows, in the bend order , each row with order, its bend’s number. An invalid or blocked sheet gives the Flat Pattern’s refusal. Code: core/model-api/src/lib.rs (Query::BendTable).">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-features"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-queries" aria-current="true"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>bend_table</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/queries/bend_table.json">Native JSON</a>
+</p>
+<p>Queries &gt; bend_table</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="bend_table">bend_table<span class="hx:absolute hx:-mt-20" id="bend_table"></span>
+    <a href="#bend_table" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The bend table of a sheet&rsquo;s Flat Pattern without a file. An MCP read-only
+query.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;bend_table&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F3.b0&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Arguments: <code>body</code>, and optional <code>reference_side</code> (<code>front</code> or <code>back</code>, for this
+answer only). It answers what <a href="#bend-table-export">export_bend_table</a>
+ writes
+in JSON: <code>bends</code> and <code>rows</code>, in the <a href="#bend-order">bend order</a>
+, each row with
+<code>order</code>, its bend&rsquo;s number. An invalid or blocked sheet gives the Flat
+Pattern&rsquo;s refusal. Code: <code>core/model-api/src/lib.rs</code> (<code>Query::BendTable</code>).</p>
+<h3 data-hextra-search-id="feature-definitions--sheet-corners-away-from-bends">Feature definitions &gt; Sheet corners away from bends<span class="hx:absolute hx:-mt-20" id="feature-definitions--sheet-corners-away-from-bends"></span>
+    <a href="#feature-definitions--sheet-corners-away-from-bends" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>An ordinary <code>fillet</code> of constant radii, or <code>chamfer</code> of equal distances,
+on a valid sheet whose edges are all thickness edges at panel corners
+(<code>sheet_reference</code> names each as a <code>corner</code>, with <code>straight: true</code>) rounds
+or bevels them in the developed outline as
+<a href="#sheet_corner_round">sheet_corner_round</a>
+ and <code>sheet_corner_chamfer</code> do:
+beside a bend with a warning (<code>Fillet1 rounds a corner beside a bend: rounded through the thickness in the sheet's flat outline, as Corner Round does</code>, <code>bevels … as Corner Chamfer does</code>; the sheet-metal
+reference&rsquo;s sheet rules), and away from every bend, when each corner lies between two straight
+boundaries of its panel that no seam or bend tangent line joins, without
+one: for example the inside corners at the back of a flange&rsquo;s rectangular
+relief. The body stays a sheet: <code>sheet_state</code> is <code>valid</code>, <code>sheet_unfold</code>,
+<code>sheet_refold</code>, <code>sheet_bend</code>, <code>sheet_fold</code>, <code>sheet_perforate</code>,
+<code>flat_pattern</code>, <code>export_flat_pattern_dxf</code>, the <code>bend_table</code>, a drawing&rsquo;s
+Flat Pattern view and a nested cut sheet have the rounded or bevelled
+corners. The result is the ordinary feature&rsquo;s own shape, so the feature
+does not warn. A round or bevel larger than the corner&rsquo;s sides fails with
+the limit in words (<code>Fillet1 cannot round a corner of the sheet through its thickness: the round is larger than the sides of the corner allow; make it smaller.</code>, <code>… cannot bevel … the chamfer is longer than …</code>).
+Corners on a seam or a bend&rsquo;s tangent line (other than the corner beside a
+bend), or on an arc, and selections with an edge of a face&rsquo;s surface take
+the ordinary feature, re-derived by the sheet-domain adapter or kept as an
+overlay.</p>
+<h3 data-hextra-search-id="feature-definitions--sheet_rules">Feature definitions &gt; sheet_rules<span class="hx:absolute hx:-mt-20" id="feature-definitions--sheet_rules"></span>
+    <a href="#feature-definitions--sheet_rules" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>thickness</code></td>
+					<td>The sheet&rsquo;s thickness.</td>
+			</tr>
+			<tr>
+					<td><code>bend_radius</code></td>
+					<td>The inside radius of bends that do not give their own.</td>
+			</tr>
+			<tr>
+					<td><code>allowance</code></td>
+					<td>How bends develop: one of the <a href="#allowance-methods">allowance methods</a>
+, <code>k_factor</code> (<code>{&quot;type&quot;: &quot;k_factor&quot;, &quot;k&quot;: …}</code>: the neutral surface <code>k</code> of the thickness from the inside), <code>bend_allowance</code>, <code>bend_deduction</code>, <code>crease_table</code>, <code>kerf_bend</code>, <code>bend_table</code> or <code>equation</code> (<a href="#rules-bend-table-and-unfold-equation">Rules: bend table and unfold equation</a>
+).</td>
+			</tr>
+			<tr>
+					<td><code>reference_side</code></td>
+					<td><code>front</code> or <code>back</code>: with <code>front</code> a Face&rsquo;s material runs from sketch offset 0 to <code>+thickness</code>, with <code>back</code> from <code>-thickness</code> to 0 along the sketch normal (a Face&rsquo;s <code>thickness_side</code> may change it per Face).</td>
+			</tr>
+			<tr>
+					<td><code>bend_relief</code></td>
+					<td><code>{&quot;type&quot;, &quot;width&quot;, &quot;depth&quot;}</code> with <code>rectangular</code>, <code>round</code> or <code>slit</code> (Tear: no material removed, its width and depth may be 0); used where a flange, bend or fold ends inside the sheet (<a href="#bend-reliefs">Bend reliefs</a>
+).</td>
+			</tr>
+			<tr>
+					<td><code>corner_relief</code></td>
+					<td><code>{&quot;type&quot;, &quot;width&quot;, &quot;depth&quot;}</code> with <code>rectangular</code>, <code>round</code> or <code>tear</code> (not <code>slit</code>); supplies the Corner Relief feature when that has no override, and the relief a Flange cuts by itself where its bend meets another bend at a corner. Corner relief uses <code>width</code> for the rectangular and round shapes; <code>depth</code> is kept in the definition (it must still be a length above the tolerance).</td>
+			</tr>
+			<tr>
+					<td><code>flange_corner_relief</code></td>
+					<td>Optional <code>true</code> or <code>false</code>: whether a Flange whose bend meets another bend at a corner cuts <code>corner_relief</code> there (<a href="#sheet_corner_relief"><code>sheet_corner_relief</code></a>
+).</td>
+			</tr>
+			<tr>
+					<td><code>process</code></td>
+					<td>Optional: <code>metal</code>, <code>board</code> or <code>laser_sheet</code>; left out, the component&rsquo;s material decides (<a href="#sheet-process-profiles">Sheet process profiles</a>
+).</td>
+			</tr>
+			<tr>
+					<td><code>kerf</code></td>
+					<td>Optional: the cutting beam&rsquo;s width, mm, at least 0, default 0 (<a href="#sheet-process-profiles">Sheet process profiles</a>
+).</td>
+			</tr>
+			<tr>
+					<td><code>flute</code></td>
+					<td>Optional: the board&rsquo;s flute, for a crease table.</td>
+			</tr>
+			<tr>
+					<td><code>standard_box</code></td>
+					<td>Optional: the options of the standard box the rules were made for (<a href="#add_standard_box"><code>add_standard_box</code></a>
+).</td>
+			</tr>
+			<tr>
+					<td><code>manufacturing</code></td>
+					<td>Optional: what the shop can cut and bend, for the Manufacturing Check (<a href="#limits-for-the-manufacturing-check">Limits for the Manufacturing Check</a>
+).</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="queries--sheet_bodies">Queries &gt; sheet_bodies<span class="hx:absolute hx:-mt-20" id="queries--sheet_bodies"></span>
+    <a href="#queries--sheet_bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Every sheet-metal body at the marker, for the browser&rsquo;s Sheet Metal folder:
+<code>body</code>, <code>name</code>, <code>status</code>, <code>reason</code> (for a sheet a feature took away, which
+feature and why, in words, as a sheet feature on the body is refused; else
+null), <code>rules</code> and <code>rules_name</code>, the resolved <code>thickness</code>,
+<code>bend_radius</code>, <code>allowance</code> (the rules&rsquo; allowance method&rsquo;s type, such as
+<code>k_factor</code>, <code>bend_table</code> or <code>equation</code>), <code>k_factor</code> (null for a method other
+than a K-factor), <code>process</code> and <code>kerf</code>, the numbers of <code>panels</code>, <code>bends</code> and
+<code>open</code> bends, and <code>flat_pattern</code>: null without a Flat Pattern item, else its
+<code>status</code> (with <code>area</code> and <code>bends</code> when valid, <code>diagnostics</code> otherwise: the
+reason in words, as <a href="#flat_pattern"><code>flat_pattern</code></a>
+ gives it), <code>shown</code>,
+<code>stationary</code>, <code>reference_side</code> and <code>face</code> (the face picked as the Fixed Face
+on a lofted flange or a contour roll, else null). For a sheet laid flat by triangulation
+(<a href="#sheet_convert"><code>sheet_convert</code></a>
+ with <code>development</code> <code>triangulated</code>) it gives
+the Flat Pattern&rsquo;s <code>approximation</code> (<code>method</code>, <code>triangles</code>, <code>edges</code>, <code>across</code>,
+<code>seam</code>, <code>holes</code>) without the <code>folds</code>. The browser&rsquo;s rules row names the
+allowance method (&ldquo;bend table&rdquo;, &ldquo;unfold equation&rdquo;). It is an MCP read-only
+query.</p>
+<h3 data-hextra-search-id="flat-pattern--bend-order">Flat Pattern &gt; Bend Order<span class="hx:absolute hx:-mt-20" id="flat-pattern--bend-order"></span>
+    <a href="#flat-pattern--bend-order" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Code: <code>core/model/src/sheet/bend_order.rs</code> (<code>numbered</code>),
+<code>core/model/src/document/flat_patterns.rs</code>. Tests:
+<code>core/model-tests/sheet/src/sheet_bend_order_tests.rs</code> (the automatic order
+of a bracket&rsquo;s four bends, a set order with a bend removed and bends added,
+picks moved to their numbers and the refusals, the bend table&rsquo;s rows and CSV
+column, a sheet without bends with <code>automatic</code> empty; on the mock kernel the
+command&rsquo;s refusals in words, the order saved and opened with the Flat Pattern
+and the same blank and DXF with it), <code>cli.sheet_bend_order</code>
+(<code>tools/cli/tests/sheet_bend_order.json</code>, OCCT: a 100 x 60 bracket with four
+flanges in its automatic order F5, F7, F4, F6 and two set orders, F6, F4, F5,
+F7 among them, through the <code>bend_table</code> and <code>flat_pattern</code> queries and a
+drawing&rsquo;s Flat Pattern view with its numbered notes and a bend table; a bend
+deleted and one added), <code>cli.drawing_flat_pattern_view</code> (the numbered note)
+and <code>app/tests/drawing_tools.cpp</code> (the Bend Table tool).</p>
+<h3 data-hextra-search-id="flat-pattern--bend-notes-and-bend-tables-on-drawings">Flat Pattern &gt; Bend notes and bend tables on drawings<span class="hx:absolute hx:-mt-20" id="flat-pattern--bend-notes-and-bend-tables-on-drawings"></span>
+    <a href="#flat-pattern--bend-notes-and-bend-tables-on-drawings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A Flat Pattern view&rsquo;s bend notes start with the bend&rsquo;s number (<code>1: UP 90° </code>number<code>. The bend table on a drawing view (</code>bend_table<code>), a row per bend in the bend order: [Tables on drawing views](drawing-annotations.md#tables-on-drawing-views). Code: </code>drawing_flat.rs<code> (</code>bend_numbers<code>). (</code>bend_numbers<code>), </code>tables_def.rs<code> (</code>BEND_COLUMNS<code>, </code>check_bends`).</p>
+<h3 data-hextra-search-id="flat-pattern-views--flip-the-other-side-of-the-blank">Flat Pattern views &gt; Flip: the other side of the blank<span class="hx:absolute hx:-mt-20" id="flat-pattern-views--flip-the-other-side-of-the-blank"></span>
+    <a href="#flat-pattern-views--flip-the-other-side-of-the-blank" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>A Flip touches nothing else: the body&rsquo;s Flat Pattern item (its Seen
+From, fixed face, x axis and bend order), the <code>bend_table</code> query,
+<code>export_flat_pattern_dxf</code>, Export Bend Table, cut sheets and other
+views. Each side&rsquo;s evaluation is kept apart in the model&rsquo;s Flat Pattern
+cache (keyed by body and side), so a flipped view does not evaluate the
+blank again each time it is drawn and does not push the body&rsquo;s own side
+out.</li>
+</ul>
+<h3 data-hextra-search-id="snap-to-grid--what-drawing_snap-snaps">Snap to Grid &gt; What <code>drawing_snap</code> snaps<span class="hx:absolute hx:-mt-20" id="snap-to-grid--what-drawing_snap-snaps"></span>
+    <a href="#snap-to-grid--what-drawing_snap-snaps" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The commands place exactly where they are told; the <code>drawing_snap</code> query
+(<a href="drawing-annotations.md#dimension-spacing">Dimension spacing</a>
+) says where
+a placing click or a drag snaps. While the drawing&rsquo;s <code>snap_grid</code> is on and
+the query is not <code>free</code>:</p>
+<ul>
+<li><code>add_drawing_annotation</code> with its <code>at</code>: an annotation with a place of
+its own on a view (every type but center marks, centerlines, center
+patterns and edge extensions) to the nearest point of its view&rsquo;s grid,
+an angle&rsquo;s arc to a radius of whole steps on the line from its corner
+through the click; a table (<code>hole_table</code>, <code>parts_list</code>, <code>bend_table</code>)
+and a <code>text</code> on the sheet (a <code>text</code> drawn in a view: its view&rsquo;s grid)
+to the sheet&rsquo;s grid. The answer: <code>{&quot;at&quot;, &quot;snapped&quot;: true, &quot;grid&quot;: step}</code>, a dimension&rsquo;s with what it says of the dimension placed
+(<code>type</code>, <code>line_offset</code>, <code>label</code>, …) but no <code>spacing</code>: on the grid, the
+grid takes the place of the spacing snap.</li>
+</ul>
+<h2 data-hextra-search-id="annotations-on-drawing-views">Annotations on drawing views<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views"></span>
+    <a href="#annotations-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th><code>type</code></th>
+					<th>Picks</th>
+					<th>Shows</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>dimension</code></td>
+					<td>one or two</td>
+					<td>the dimension its picks choose, stored as that type (<a href="#dimensions-chosen-by-their-picks">Dimensions chosen by their picks</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>linear</code></td>
+					<td>two</td>
+					<td>the distance of the picks along the view&rsquo;s x (<code>&quot;along&quot;: &quot;horizontal&quot;</code>), its y (<code>&quot;vertical&quot;</code>) or <code>&quot;aligned&quot;</code> (square to a straight edge picked, else along the line between them), or along or square to a reference edge (<code>&quot;parallel_to_edge&quot;</code>, <code>&quot;perpendicular_to_edge&quot;</code> with <code>reference</code>: <a href="#linear-dimensions-aligned-to-an-edge">Linear dimensions aligned to an edge</a>
+); left out, from the placing click (<a href="#linear-and-ordinate-dimensions">Linear and ordinate dimensions</a>
+); a straight edge stands for its middle, its extension line starts at its end nearer the dimension line</td>
+			</tr>
+			<tr>
+					<td><code>angle</code></td>
+					<td>two straight edges, circles or arcs seen edge on, free-form edges drawn as straight lines, centre lines, edge extensions&rsquo; lines or straight lines drawn in the view</td>
+					<td>the angle of one sector of their crossing as seen, an arc about their corner (refused for parallel ones) with an arrow at each end, each along the chord from its tip to the arc&rsquo;s point an arrow length back so that its base&rsquo;s middle lies on the arc; the value outside the arc&rsquo;s middle, across its bisector, its near edge 1 mm clear of the arc whatever the text&rsquo;s height (<a href="#angles">Angles</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>radius</code>, <code>diameter</code></td>
+					<td>a circle or a round face, or a centre pattern&rsquo;s circle</td>
+					<td>its true radius or diameter: end on, a line from the centre (across for a diameter) to the rim, run on to the text on a shoulder; from the side, a linear dimension across it (<a href="#radii-and-diameters">Radii and diameters</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>ordinate</code></td>
+					<td>an origin and a point</td>
+					<td>the point&rsquo;s coordinate from the origin along the view&rsquo;s x or y (<code>along</code>), on a leader to the origin&rsquo;s level</td>
+			</tr>
+			<tr>
+					<td><code>center_mark</code></td>
+					<td>a circle seen end on, or a round face from the side</td>
+					<td>crossed centre lines beyond the rim, or the face&rsquo;s centreline (<a href="#centre-marks-centrelines-and-extensions">Centre marks, centrelines and extensions</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>centerline</code></td>
+					<td>a round face, two circles or points, two parallel edges, or two concentric arcs</td>
+					<td>the axis; the line through the centres; the line halfway between the edges, over both; a curved slot&rsquo;s centre arc. A circle seen edge on counts as the straight line it is drawn as: two of them, or one beside a straight edge or a section&rsquo;s cut line, whose lines are parallel and not one line give the line halfway between those lines, over both (a turned part&rsquo;s end faces&rsquo; rims: square to its axis, as long as the larger rim); two drawn on one line keep the line through their centres. A circle seen tilted (drawn as an ellipse, as on an isometric view or on an inclined face) is no such line: it counts by its centre, so two of them give the line through their centres</td>
+			</tr>
+			<tr>
+					<td><code>center_pattern</code></td>
+					<td>one circle seen end on, or several</td>
+					<td>the pattern&rsquo;s circles found from one, with the circle or the line through their centres</td>
+			</tr>
+			<tr>
+					<td><code>edge_extension</code></td>
+					<td>two straight edges, or one</td>
+					<td>thin lines running the edges on to where they meet, or one edge beyond its ends</td>
+			</tr>
+			<tr>
+					<td><code>note</code></td>
+					<td>one</td>
+					<td><code>text</code> (lines split at <code>\n</code>) on a shoulder, a leader to the pick&rsquo;s point nearest where it was clicked (<a href="#leaders-and-symbols">Leaders and symbols</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>datum</code></td>
+					<td>one</td>
+					<td>the letter (<code>letter</code>; the first one neither the drawing&rsquo;s datum labels nor the model&rsquo;s have) in a square on a leader ending in a filled triangle (ISO 5459; a filled dot on a face picked face on, <code>terminator</code>): the triangle&rsquo;s base along the pick at the tip (an edge&rsquo;s direction, a circle&rsquo;s tangent, a round face&rsquo;s outline; square to the leader on a point), on the square&rsquo;s side of it; the leader from the triangle&rsquo;s apex to the middle of the square&rsquo;s side that faces it (bottom, top, left or right), never through the square or its letter</td>
+			</tr>
+			<tr>
+					<td><code>frame</code></td>
+					<td>one</td>
+					<td><code>frame</code>&rsquo;s cells (the characteristic&rsquo;s symbol drawn as lines, the zone, the datums) on a leader from the end of the frame its arrow lies beyond, else from the middle of its lower or upper side, never through the frame</td>
+			</tr>
+			<tr>
+					<td><code>finish</code></td>
+					<td>one; none on the sheet</td>
+					<td>ISO 1302&rsquo;s symbol on the surface: <code>finish</code> <code>{&quot;process&quot;: &quot;any&quot; | &quot;removal&quot; | &quot;no_removal&quot;, &quot;text&quot;: &quot;Ra 1.6&quot;, &quot;rotation&quot;: 30, &quot;stand&quot;: &quot;left&quot;}</code>, square to its pick on the side away from the material unless turned by <code>rotation</code>; without <code>view</code>, with <code>sheet</code> and <code>at</code>, a symbol of the sheet</td>
+			</tr>
+			<tr>
+					<td><code>hole_callout</code></td>
+					<td>a hole&rsquo;s circle seen end on, or its round face from the side</td>
+					<td>the lines the model&rsquo;s hole callout writes for that hole, on a shoulder with a leader to the pick (<a href="#hole-callouts-on-drawing-views">Hole callouts on drawing views</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>weld</code></td>
+					<td>one: an edge, a corner or a joint&rsquo;s edge</td>
+					<td>a weld symbol by ISO 2553 or AWS A2.4 as the drawing&rsquo;s standard says (<a href="#weld-symbols-on-drawing-views">Weld symbols on drawing views</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>edge_break</code></td>
+					<td>one: an edge or a corner</td>
+					<td>an edge break symbol by ISO 13715 (<a href="#edge-break-symbols-on-drawing-views">Edge break symbols on drawing views</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>hole_table</code>, <code>parts_list</code>, <code>bend_table</code></td>
+					<td>none, or a hole table&rsquo;s origin</td>
+					<td>a table (<a href="#tables-on-drawing-views">Tables on drawing views</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>balloon</code></td>
+					<td>one: an edge or a face of a component&rsquo;s body</td>
+					<td>that component&rsquo;s number in a parts list, in a circle on a leader to the pick</td>
+			</tr>
+			<tr>
+					<td><code>line</code>, <code>arc</code>, <code>rectangle</code>, <code>hatch</code>, <code>text</code></td>
+					<td>none (<code>refs</code> for a drawn item&rsquo;s points)</td>
+					<td>lines, arcs, rectangles, hatches and texts drawn outside the model, in a view or on the sheet (<a href="#lines-arcs-texts-rectangles-and-hatches">Lines, arcs, texts, rectangles and hatches</a>
+); a <code>text</code> on the sheet is a text note</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="annotations-on-drawing-views--colours-letters-and-hidden-annotations">Annotations on drawing views &gt; Colours, letters and hidden annotations<span class="hx:absolute hx:-mt-20" id="annotations-on-drawing-views--colours-letters-and-hidden-annotations"></span>
+    <a href="#annotations-on-drawing-views--colours-letters-and-hidden-annotations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Colour.</strong> Every annotation on a view takes a colour of its own
+(<code>AnnotationType::takes_color</code>): a dimension (<code>linear</code>, <code>angle</code>,
+<code>radius</code>, <code>diameter</code>, <code>ordinate</code>), <code>hole_callout</code>, <code>center_mark</code>,
+<code>centerline</code> and <code>center_pattern</code>, a leader <code>note</code>, the symbols (<code>datum</code>, <code>frame</code>, <code>finish</code>,
+<code>weld</code>, <code>edge_break</code>), a <code>balloon</code>, an <code>edge_extension</code> and the tables
+(<code>hole_table</code>, <code>parts_list</code>, <code>bend_table</code>); so does a text, a surface
+finish symbol and a custom table on the sheet (stored as the note&rsquo;s
+<code>color</code>). An annotation of what is drawn on the sheet takes one too.
+<code>edit_drawing_annotation</code>&rsquo;s <code>color</code>, one of <code>red</code>, <code>yellow</code>, <code>green</code>,
+<code>cyan</code>, <code>blue</code>, <code>magenta</code>, <code>gray</code>; <code>null</code> sets it back to Auto (the
+sheet&rsquo;s ink). It is stored as the annotation&rsquo;s <code>color</code> (left out for Auto)
+and listed in the <code>drawing</code> query&rsquo;s annotation entries, each of which says
+whether it takes one (<code>takes_color</code>) and a text colour
+(<code>takes_text_color</code>), what the Drawing panel shows its rows by. A line,
+an arc, a hatch or a text drawn in a view or on the sheet keeps its pen in
+the sheet&rsquo;s ink and is refused a colour (<code>only an annotation, a text on the sheet, a symbol or a table has a color of its own: …</code>). A table&rsquo;s
+colour is its grid&rsquo;s and its texts&rsquo;; a balloon&rsquo;s its circle&rsquo;s, leader&rsquo;s
+and number&rsquo;s; a symbol&rsquo;s its lines&rsquo;, leader&rsquo;s and texts'.</p>
+<h2 data-hextra-search-id="tables-on-drawing-views">Tables on drawing views<span class="hx:absolute hx:-mt-20" id="tables-on-drawing-views"></span>
+    <a href="#tables-on-drawing-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th><code>type</code></th>
+					<th>Picks</th>
+					<th>What it is</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>hole_table</code></td>
+					<td>none, or one point: its origin</td>
+					<td>the round holes of the bodies the view shows that the view sees end on (<code>Kernel::round_holes</code>, with the threads of the <code>threads</code> query), where it shows them (in a detail&rsquo;s circle, beside breaks, behind a section&rsquo;s plane), tagged in the view beside each hole and listed</td>
+			</tr>
+			<tr>
+					<td><code>parts_list</code></td>
+					<td>none</td>
+					<td>the components the view shows, each once with how many of its occurrences the view shows, and the parts to buy of what it shows (purchased items of designs, a printable bearing&rsquo;s balls: <a href="linked-designs.md#purchased-items-of-a-design">Purchased items of a design</a>
+); numbered</td>
+			</tr>
+			<tr>
+					<td><code>bend_table</code></td>
+					<td>none</td>
+					<td>the bends of the Flat Pattern its view shows, a row per bend in the bend order (<a href="sheet-metal.md#bend-order">Bend Order</a>
+)</td>
+			</tr>
+			<tr>
+					<td><code>balloon</code></td>
+					<td>one: an edge or a face of a component&rsquo;s body</td>
+					<td>that component&rsquo;s number in a parts list, in a circle on a leader to the pick</td>
+			</tr>
+			<tr>
+					<td><code>parameter_table</code></td>
+					<td>none, and no view: it is on the sheet</td>
+					<td>the design&rsquo;s parameters with their values (<a href="#parameter-tables-on-drawings">Parameter tables on drawings</a>
+)</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="drawing-annotations-commands-and-queries--drawing_snap--snap-to-grid">Drawing annotations&rsquo; commands and queries &gt; <code>drawing_snap</code> &gt; Snap to Grid<span class="hx:absolute hx:-mt-20" id="drawing-annotations-commands-and-queries--drawing_snap--snap-to-grid"></span>
+    <a href="#drawing-annotations-commands-and-queries--drawing_snap--snap-to-grid" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>While the drawing&rsquo;s <code>snap_grid</code> is on (<a href="drawing-views.md#snap-to-grid">Snap to Grid on a drawing&rsquo;s
+sheets</a>
+:
+the step <code>grid</code>; the sheet&rsquo;s grid through the sheet&rsquo;s lower left corner,
+a view&rsquo;s through its <code>place</code>) and the query is not <code>free</code>:</p>
+<ul>
+<li><code>add_drawing_annotation</code> with its <code>at</code>: an annotation with a place of
+its own on a view (every type but centre marks, centrelines, centre
+patterns and edge extensions) to the nearest point of its view&rsquo;s grid,
+an angle&rsquo;s arc to a radius of whole steps on the line from its corner
+through the click; a table (<code>hole_table</code>, <code>parts_list</code>, <code>bend_table</code>)
+and a <code>text</code> on the sheet (a <code>text</code> drawn in a view: its view&rsquo;s) to the
+sheet&rsquo;s grid. The answer: <code>{&quot;at&quot;, &quot;snapped&quot;: true, &quot;grid&quot;: step}</code>, a
+dimension&rsquo;s with what it says of the dimension placed but no <code>spacing</code>:
+the grid takes the place of the spacing of the dimension before.</li>
+</ul>
+<h2 data-hextra-search-id="table-formats-kept-in-the-sheet-template">Table formats kept in the sheet template<span class="hx:absolute hx:-mt-20" id="table-formats-kept-in-the-sheet-template"></span>
+    <a href="#table-formats-kept-in-the-sheet-template" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A sheet template keeps, besides its frame, title block and revision
+table, the format a new table of each kind starts with on its sheets:
+<code>table_formats</code>, keyed <code>parts_list</code> (a Bill of
+Materials), <code>hole_table</code>, <code>bend_table</code>, <code>inspection_table</code> (<a href="#inspection-balloons-and-tables">Inspection
+balloons and tables</a>
+) and
+<code>parameter_table</code> (<a href="#parameter-tables-on-drawings">Parameter tables on
+drawings</a>
+). A format is a table&rsquo;s
+settings (<code>table</code> of the <code>drawing</code> query&rsquo;s annotation) without <code>place</code>,
+with <code>height</code> (its letters&rsquo;, paper mm; the drawing&rsquo;s when left out):
+the columns and their order, <code>sort</code>, <code>descending</code>, <code>title</code>,
+<code>column_formats</code>, <code>row_height</code>, <code>header_row</code>, <code>header_style</code>,
+<code>split_rows</code>, <code>repeat_header</code>, <code>split_side</code>, <code>split_gap</code>, a bill of
+materials&rsquo; <code>levels</code> and <code>group_identical</code>, a hole table&rsquo;s <code>tags</code> and
+<code>origin</code>, and its <code>dock</code> when the table was docked (a free table&rsquo;s place
+is not kept). Left out of a template while it has none, so older
+template files read and write as before; a format with a <code>place</code>, an
+unknown field or settings its kind refuses makes the template invalid
+(<code>its hole_table format: …</code>). A Custom Table holds cells, not a format,
+and has none.</p>
+<ul>
+<li><strong>New tables.</strong> <code>add_drawing_annotation</code> of a <code>parts_list</code>,
+<code>hole_table</code> or <code>bend_table</code> on a sheet whose template keeps a format
+for its kind starts the table with it, placed <code>at</code> (a docked format&rsquo;s
+place worked out from its dock), with the format&rsquo;s <code>height</code> unless
+<code>height</code> is given; its <code>table</code> settings then change what they give
+(the tools send only the options changed from their defaults, so
+Rows, Group identical parts, Origin and Tags left alone keep the
+format&rsquo;s). A format whose widths or row height its letters do not fit
+is refused (&ldquo;the sheet template&rsquo;s format for a parts list does not
+fit its text: …&rdquo;). A property column the design lacks shows empty
+cells.</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

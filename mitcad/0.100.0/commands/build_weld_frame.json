@@ -1,0 +1,88 @@
+[
+  {
+    "brief": false,
+    "command": "build_weld_frame",
+    "path": "All welds of a frame",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Welds a frame at once: a Weld feature where two of its members, base, end and splice plates, gussets and end caps meet, a fillet in a corner and a groove where both end flush, in one folded timeline group. A bolted joint gets none between its two sides and a pair welded already is left alone; a joint that cannot be welded is listed with the reason and the others are made. One undo step. Result: welds (uid, kind, components, size, length), count, group, welded, bolted, left_out (components, names, reason), warnings. The build_frame_welds query previews them. model_reference {\"section\": \"All welds of a frame\"}. Its reference: model_reference {\"command\": \"build_weld_frame\"}.",
+      "examples": [
+        {
+          "cmd": "build_weld_frame",
+          "frame": true,
+          "members": [
+            "C2"
+          ]
+        }
+      ],
+      "properties": {
+        "bead": {
+          "default": "solid",
+          "description": "The fillets' beads; grooves are cosmetic",
+          "enum": [
+            "solid",
+            "cosmetic"
+          ],
+          "type": "string"
+        },
+        "cmd": {
+          "const": "build_weld_frame"
+        },
+        "frame": {
+          "default": false,
+          "description": "The whole frame they are in, with all that touch it",
+          "type": "boolean"
+        },
+        "length": {
+          "description": "Intermittent welds: each weld's length, with pitch: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "members": {
+          "description": "Members of the frame (uids or names); a frame's own component stands for all of them",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pitch": {
+          "description": "Intermittent welds: their middles this far apart: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "process": {
+          "description": "The welding process (an ISO 4063 number or a word)",
+          "type": "string"
+        },
+        "size": {
+          "description": "The welds' size; left out: 0.7 times the thinner wall of each joint, 2 mm at least, to the nearest half: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "members"
+      ],
+      "title": "build_weld_frame",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "All welds of a frame",
+    "sections": [],
+    "text": "## All welds of a frame\n\n`build_weld_frame` welds a frame in one step: a Weld feature wherever two\nof its members, base plates, end plates, splice plates, gussets and end\ncaps meet.\n\n```json\n{\"cmd\": \"build_weld_frame\", \"members\": [\"C2\"], \"frame\": true}\n{\"cmd\": \"build_weld_frame\", \"members\": [\"C2\", \"C3\", \"C4\"], \"size\": \"3 mm\", \"bead\": \"cosmetic\",\n \"process\": \"135\", \"length\": 30, \"pitch\": 80}\n```\n\n- `members`: members of the frame, or the component of a frame along\n  sketch lines, which stands for all of them. `frame`: the whole frame\n  they are in, with every member that touches it or that a plate joins to\n  it. A plate or a cap stands for its member; the members' plates and caps\n  are always with them.\n- A corner between two parts takes a **fillet**, an edge where both end\n  flush (also a miter) a **groove**.\n- `size`: the welds' size; left out, each joint's from its thinner wall:\n  0.7 times it, 2 mm at least, to the nearest 0.5 mm.\n- `bead` (`solid`, the default, or `cosmetic`), `process`, `length` and\n  `pitch` (intermittent welds) are the same for all. Grooves are always\n  cosmetic: a solid one would cut its two components. That is said in\n  `warnings`.\n- **Left alone**: a pair of parts that has a Weld already, and the two\n  sides of a bolted joint (an end plate with holes and what it is bolted\n  to, a splice plate with holes and its members).\n- **Left out**: parts that meet but cannot be welded, each with the\n  reason; the others are made. A cope with a gap over 0.01 mm leaves its\n  parts apart, and is left out with that reason.\n\nEach weld is an ordinary Weld feature of the Build host's component that\nfollows its parts; together they are one folded timeline group (`<frame>\nWelds`, else `Welds`) and one undo step, `Weld Frame`.\n\nThe answer: `welds` (`uid`, `kind`, `components`, `size`, `length`),\n`count`, `group`, `welded` and `bolted` (how many pairs were left alone),\n`left_out` (`components`, `names`, `reason`) and `warnings`. Nothing to\nweld is refused in words. The query `build_frame_welds` with `input` (the\nsame fields) tells the same without changing the design, each weld with\nits `lines` (points in the design's coordinates), and a refusal as\n`problem`.\n\nCode: `core/model-build/src/frame_welds.rs`,\n`core/model/src/features/weld/between.rs`; tests\n`core/model-tests/build-frames/src/frame_weld_tests.rs`.\n",
+    "truncated": false
+  }
+]

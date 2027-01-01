@@ -1,0 +1,18 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "design": "Bracket",
+      "query": "cam_setup_sheet",
+      "setup": 1
+    },
+    "path": "CAM: setups, operations and machines > CAM setup and operation queries",
+    "permitted": true,
+    "purpose": "Gives a setup's sheet for the operator as one HTML page to print, in the setup's program units: the parts, the setup's facts, the design's version, the program's code, the tools in load order, the operations with speeds, feeds, depths and notes, and the pattern copies, without changing the design.",
+    "query": "cam_setup_sheet",
+    "section": "CAM setup and operation queries",
+    "sections": [],
+    "text": "CAM: setups, operations and machines > CAM setup and operation queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_setup_sheet` | `setup`, `design` (the design's name, to head the page), `version` (`{number, date}`: the design's version, named on every page) | `{title, html}`: the setup's sheet for the operator as one HTML page to print ([setup sheet](#cam-the-setup-sheet)). Refused for a setup without a machine (\"Choose a machine for the setup: the tools are in its tool library.\") |\n\n## CAM: the setup sheet\n\n`cam_setup_sheet` gives a setup's sheet for the operator as one HTML page\nto print, `{title, html}` (docs/cam.md \"Setup sheet\"): the machine, the\nwork zero and offset, the stock (a mill's size and top), the stock\nmaterial, the cycle time, the tool changes, the tools in the order they\nare loaded (diameter, stick-out, flute length, holder, the operations\nthey cut and their time), the operations with their speeds, times and\nnotes, and the totals. `title` heads the page: the setup's name, with\n`design`'s name before it when given. It is built from the setup's\ntimeline (`cam_timeline`), so it says what the posted program does; on a\nlathe a stock or model work zero is named as the part's front. The design\nis unchanged. Refused: an unknown setup, a setup without a machine\n(\"Choose a machine for the setup: the tools are in its tool library.\"), a\nsetup whose timeline cannot be made (the timeline's words).\n\n## The threads CAM reads from the design\n\n- `cam_setup_sheet` writes under an operation's name the threads it cuts: a\n  tap's holes', a Thread Milling's and a Threading's.\n\n## CAM: the Sanity Check\n\n| Field | Meaning |\n|---|---|\n| `setup` | the setup |\n| `design`, `version`, `labels` | as `cam_setup_sheet`'s; `cam_setup_sheet_labels` lists the report's words too |\n| `resolution`, `max_nodes` | the stock's grid, as `cam_playback`'s |\n| `leftover`, `tolerance` | Simulate's Leftover Stock and Tolerance (mm); left out, the operations' stock to leave when they all leave the same (else 0), and 0.05 |\n| `reviewed` | the `reviewed` of an earlier answer: the program to compare with |\n| `posted` | the file saved since: `{file, text or error, dialect, label, units, operations, copies}`, `operations` and `copies` only when some were posted; `files` (how many) for a program split by tool |\n",
+    "truncated": false
+  }
+]

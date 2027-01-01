@@ -1,0 +1,109 @@
+[
+  {
+    "id": "assembly.drag_scope",
+    "input": {
+      "$defs": {
+        "DragScope": {
+          "description": "What a left drag on a part does: `assembly.drag_scope`'s `scope`.",
+          "oneOf": [
+            {
+              "const": "assembly",
+              "description": "Every joint on the part's chain moves (`joint.reach`'s `chain`).",
+              "type": "string"
+            },
+            {
+              "const": "subassembly",
+              "description": "Only the joints inside the subassembly the part sits in move.",
+              "type": "string"
+            },
+            {
+              "const": "joint",
+              "description": "Only the part's own joint moves.",
+              "type": "string"
+            },
+            {
+              "const": "active",
+              "description": "In Assemble mode, what sits directly in the active component moves, each subassembly as\none group; what is outside the active component stays.",
+              "type": "string"
+            },
+            {
+              "const": "none",
+              "description": "No part moves: the drag selects with a rectangle.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`assembly.drag_scope`: what a left drag on a part does, in any workspace. A setting the window\nkeeps for the session; the design doesn't change.",
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/DragScope",
+          "description": "`assembly` (every joint on the part's chain moves), `subassembly` (only the joints inside\nthe subassembly it sits in), `joint` (only its own joint), `active` (in Assemble mode, what\nsits directly in the active component, each subassembly as one group) or `none` (no part\nmoves: the drag selects with a rectangle)."
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "title": "DragScopeParams",
+      "type": "object"
+    },
+    "label": "Drag Scope",
+    "output": {
+      "$defs": {
+        "DragScope": {
+          "description": "What a left drag on a part does: `assembly.drag_scope`'s `scope`.",
+          "oneOf": [
+            {
+              "const": "assembly",
+              "description": "Every joint on the part's chain moves (`joint.reach`'s `chain`).",
+              "type": "string"
+            },
+            {
+              "const": "subassembly",
+              "description": "Only the joints inside the subassembly the part sits in move.",
+              "type": "string"
+            },
+            {
+              "const": "joint",
+              "description": "Only the part's own joint moves.",
+              "type": "string"
+            },
+            {
+              "const": "active",
+              "description": "In Assemble mode, what sits directly in the active component moves, each subassembly as\none group; what is outside the active component stays.",
+              "type": "string"
+            },
+            {
+              "const": "none",
+              "description": "No part moves: the drag selects with a rectangle.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `assembly.drag_scope` returns: the scope now.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/DragScope"
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "title": "DragScopeResult",
+      "type": "object"
+    },
+    "params": "scope: assembly|subassembly|joint|active|none \u2192 scope. What a left drag on a part does: assembly moves every joint on its chain (the default); subassembly only the joints inside the subassembly it sits in, which stays put; joint only its own joint; active, in Assemble mode, what sits directly in the active component, a subassembly there as one group, and nothing outside it; none moves no part, and the drag selects with a rectangle. The Navigation Bar's Drag menu; kept by the window for the session; the design doesn't change. A part that no joint, rigid group or ground holds is only dragged in Assemble mode.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

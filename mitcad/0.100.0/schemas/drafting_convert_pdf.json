@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Converts a PDF underlay of a drawing's 2D drafting to entities in its place (mitcad#8119), one undo step: what it shows of its page as lines, polylines (closed ones stay closed), solid hatches and texts, at its scale and rotation. Other underlays of the page and the PDF file stay. Images are left out; a page with nothing to convert is refused and nothing changes. Result: drawing, handles, lines, polylines, closed, fills, texts, texts_as_outlines, left_out, truncated, notes (what is left out, in words); the query drafting_pdf_conversion gives the same beforehand, without handles. Its reference: model_reference {\"command\": \"drafting_convert_pdf\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_convert_pdf",
+      "drawing": "D1",
+      "handle": "2A0"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_convert_pdf"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "handle": {
+      "description": "The PDF underlay, by its handle",
+      "type": "string"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): the underlay is in its paper space; left out, in the model space",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "handle"
+  ],
+  "title": "drafting_convert_pdf",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

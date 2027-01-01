@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes a folder with its pages. An agent's deletion moves their to-dos to the To-dos page. Its reference: model_reference {\"command\": \"delete_page_folder\"}.",
+  "examples": [
+    {
+      "cmd": "delete_page_folder",
+      "path": "Tests"
+    }
+  ],
+  "properties": {
+    "author": {
+      "description": "Set by MCP to the client's name; a value given is replaced",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "delete_page_folder"
+    },
+    "component": {
+      "description": "The component whose Notebook it is (C2); left out: the root's",
+      "type": "string"
+    },
+    "path": {
+      "description": "The folder's path (Tests/Loads)",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "path"
+  ],
+  "title": "delete_page_folder",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

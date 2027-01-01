@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>envelope – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; envelope
+Native reference text envelope A new body that stands for bodies: a light outer skin wrapped round them (shape wrap, the default) or the smallest box that holds them (shape box). With add_feature and edit_feature, preview, Undo and persistence as any feature.
+{&#34;type&#34;: &#34;envelope&#34;, &#34;occurrence&#34;: &#34;O1&#34;, &#34;detail&#34;: 20} {&#34;type&#34;: &#34;envelope&#34;, &#34;bodies&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;]} {&#34;type&#34;: &#34;envelope&#34;} {&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;offset&#34;: 5} {&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;bodies&#34;: [&#34;F2.b0&#34;], &#34;orientation&#34;: &#34;F7&#34;, &#34;offset&#34;: 5, &#34;offset_z_min&#34;: 0, &#34;round&#34;: 10} {&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;offset&#34;: 5, &#34;geometry&#34;: [ {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F2:fillet(E{F1:side0|F1:side1})&#34;}, {&#34;body&#34;: &#34;F1.b0&#34;, &#34;vertex&#34;: &#34;V{F1:side0|F1:side3|F1:top}&#34;}, {&#34;sketch&#34;: &#34;F3&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, {&#34;sketch&#34;: &#34;F3&#34;, &#34;point&#34;: &#34;p2&#34;}, &#34;F4&#34;]} shape: wrap (default, left out when written) or box (Envelope’s box shape ). occurrence: an occurrence path from the feature’s component (&#34;O1/O4&#34;; left out: the feature’s own component): the component whose bodies it holds, with the bodies of the occurrences placed in it (and in those), each where its occurrences put it, at the feature’s point of the timeline; a linked component’s too. Hidden bodies and occurrences count: the source is what the timeline holds. bodies: only these bodies of that component (each listed once). geometry (box only): faces, edges, vertices, sketch curves and points of that component, alone or with bodies (Envelope’s box shape ). detail (wrap only; mm, more than 0; left out: 1 % of the diagonal of the source’s box, at least 5 mm): gaps, holes and features narrower than it are closed over; openings wider than it stay open; enclosed cavities fill. orientation, offset, offset_x_min, offset_x_max, offset_y_min, offset_y_max, offset_z_min, offset_z_max, round: box only (Envelope’s box shape ). The wrapped body is &lt;feature&gt;.b0, a solid of each piece further apart than the detail size, its faces &lt;feature&gt;:import(&lt;n&gt;), square to the component’s axes and outside the source by at most about half the detail size. Its faces come from a grid of cells half the detail size: the cells the source’s surface passes through, closed over gaps narrower than a cell and filled inside, taken in runs of flat faces." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/features/envelope.html" itemprop="url" />
+
+<meta property="og:title" content="envelope">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; envelope
+Native reference text
+    envelope
+    A new body that stands for bodies: a light outer skin wrapped round them
+(shape wrap, the default) or the smallest box that holds them
+(shape box). With add_feature and edit_feature, preview, Undo and
+persistence as any feature.
+
+
+{&#34;type&#34;: &#34;envelope&#34;, &#34;occurrence&#34;: &#34;O1&#34;, &#34;detail&#34;: 20}
+{&#34;type&#34;: &#34;envelope&#34;, &#34;bodies&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;]}
+{&#34;type&#34;: &#34;envelope&#34;}
+{&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;offset&#34;: 5}
+{&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;bodies&#34;: [&#34;F2.b0&#34;], &#34;orientation&#34;: &#34;F7&#34;,
+ &#34;offset&#34;: 5, &#34;offset_z_min&#34;: 0, &#34;round&#34;: 10}
+{&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;offset&#34;: 5, &#34;geometry&#34;: [
+  {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F2:fillet(E{F1:side0|F1:side1})&#34;},
+  {&#34;body&#34;: &#34;F1.b0&#34;, &#34;vertex&#34;: &#34;V{F1:side0|F1:side3|F1:top}&#34;},
+  {&#34;sketch&#34;: &#34;F3&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, {&#34;sketch&#34;: &#34;F3&#34;, &#34;point&#34;: &#34;p2&#34;}, &#34;F4&#34;]}
+  
+    
+
+  
+
+
+
+shape: wrap (default, left out when written) or box
+(Envelope&rsquo;s box shape
+).
+occurrence: an occurrence path from the feature&rsquo;s component (&quot;O1/O4&quot;;
+left out: the feature&rsquo;s own component): the component whose bodies it
+holds, with the bodies of the occurrences placed in it (and in those),
+each where its occurrences put it, at the feature&rsquo;s point of the
+timeline; a linked component&rsquo;s too. Hidden bodies and occurrences count:
+the source is what the timeline holds.
+bodies: only these bodies of that component (each listed once).
+geometry (box only): faces, edges, vertices, sketch curves and points
+of that component, alone or with bodies
+(Envelope&rsquo;s box shape
+).
+detail (wrap only; mm, more than 0; left out: 1 % of the diagonal of
+the source&rsquo;s box, at least 5 mm): gaps, holes and features narrower than
+it are closed over; openings wider than it stay open; enclosed cavities
+fill.
+orientation, offset, offset_x_min, offset_x_max, offset_y_min,
+offset_y_max, offset_z_min, offset_z_max, round: box only
+(Envelope&rsquo;s box shape
+).
+
+The wrapped body is &lt;feature&gt;.b0, a solid of each piece further apart
+than the detail size, its faces &lt;feature&gt;:import(&lt;n&gt;), square to the
+component&rsquo;s axes and outside the source by at most about half the detail
+size. Its faces come from a grid of cells half the detail size: the cells
+the source&rsquo;s surface passes through, closed over gaps narrower than a cell
+and filled inside, taken in runs of flat faces.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/features/envelope.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="envelope">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; envelope
+Native reference text envelope A new body that stands for bodies: a light outer skin wrapped round them (shape wrap, the default) or the smallest box that holds them (shape box). With add_feature and edit_feature, preview, Undo and persistence as any feature.
+{&#34;type&#34;: &#34;envelope&#34;, &#34;occurrence&#34;: &#34;O1&#34;, &#34;detail&#34;: 20} {&#34;type&#34;: &#34;envelope&#34;, &#34;bodies&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;]} {&#34;type&#34;: &#34;envelope&#34;} {&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;offset&#34;: 5} {&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;bodies&#34;: [&#34;F2.b0&#34;], &#34;orientation&#34;: &#34;F7&#34;, &#34;offset&#34;: 5, &#34;offset_z_min&#34;: 0, &#34;round&#34;: 10} {&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;offset&#34;: 5, &#34;geometry&#34;: [ {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F2:fillet(E{F1:side0|F1:side1})&#34;}, {&#34;body&#34;: &#34;F1.b0&#34;, &#34;vertex&#34;: &#34;V{F1:side0|F1:side3|F1:top}&#34;}, {&#34;sketch&#34;: &#34;F3&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, {&#34;sketch&#34;: &#34;F3&#34;, &#34;point&#34;: &#34;p2&#34;}, &#34;F4&#34;]} shape: wrap (default, left out when written) or box (Envelope’s box shape ). occurrence: an occurrence path from the feature’s component (&#34;O1/O4&#34;; left out: the feature’s own component): the component whose bodies it holds, with the bodies of the occurrences placed in it (and in those), each where its occurrences put it, at the feature’s point of the timeline; a linked component’s too. Hidden bodies and occurrences count: the source is what the timeline holds. bodies: only these bodies of that component (each listed once). geometry (box only): faces, edges, vertices, sketch curves and points of that component, alone or with bodies (Envelope’s box shape ). detail (wrap only; mm, more than 0; left out: 1 % of the diagonal of the source’s box, at least 5 mm): gaps, holes and features narrower than it are closed over; openings wider than it stay open; enclosed cavities fill. orientation, offset, offset_x_min, offset_x_max, offset_y_min, offset_y_max, offset_z_min, offset_z_max, round: box only (Envelope’s box shape ). The wrapped body is &lt;feature&gt;.b0, a solid of each piece further apart than the detail size, its faces &lt;feature&gt;:import(&lt;n&gt;), square to the component’s axes and outside the source by at most about half the detail size. Its faces come from a grid of cells half the detail size: the cells the source’s surface passes through, closed over gaps narrower than a cell and filled inside, taken in runs of flat faces.">
+	<meta itemprop="wordCount" content="1251">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="envelope">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; envelope
+Native reference text envelope A new body that stands for bodies: a light outer skin wrapped round them (shape wrap, the default) or the smallest box that holds them (shape box). With add_feature and edit_feature, preview, Undo and persistence as any feature.
+{&#34;type&#34;: &#34;envelope&#34;, &#34;occurrence&#34;: &#34;O1&#34;, &#34;detail&#34;: 20} {&#34;type&#34;: &#34;envelope&#34;, &#34;bodies&#34;: [&#34;F2.b0&#34;, &#34;F4.b0&#34;]} {&#34;type&#34;: &#34;envelope&#34;} {&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;offset&#34;: 5} {&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;bodies&#34;: [&#34;F2.b0&#34;], &#34;orientation&#34;: &#34;F7&#34;, &#34;offset&#34;: 5, &#34;offset_z_min&#34;: 0, &#34;round&#34;: 10} {&#34;type&#34;: &#34;envelope&#34;, &#34;shape&#34;: &#34;box&#34;, &#34;offset&#34;: 5, &#34;geometry&#34;: [ {&#34;body&#34;: &#34;F1.b0&#34;, &#34;face&#34;: &#34;F2:fillet(E{F1:side0|F1:side1})&#34;}, {&#34;body&#34;: &#34;F1.b0&#34;, &#34;vertex&#34;: &#34;V{F1:side0|F1:side3|F1:top}&#34;}, {&#34;sketch&#34;: &#34;F3&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, {&#34;sketch&#34;: &#34;F3&#34;, &#34;point&#34;: &#34;p2&#34;}, &#34;F4&#34;]} shape: wrap (default, left out when written) or box (Envelope’s box shape ). occurrence: an occurrence path from the feature’s component (&#34;O1/O4&#34;; left out: the feature’s own component): the component whose bodies it holds, with the bodies of the occurrences placed in it (and in those), each where its occurrences put it, at the feature’s point of the timeline; a linked component’s too. Hidden bodies and occurrences count: the source is what the timeline holds. bodies: only these bodies of that component (each listed once). geometry (box only): faces, edges, vertices, sketch curves and points of that component, alone or with bodies (Envelope’s box shape ). detail (wrap only; mm, more than 0; left out: 1 % of the diagonal of the source’s box, at least 5 mm): gaps, holes and features narrower than it are closed over; openings wider than it stay open; enclosed cavities fill. orientation, offset, offset_x_min, offset_x_max, offset_y_min, offset_y_max, offset_z_min, offset_z_max, round: box only (Envelope’s box shape ). The wrapped body is &lt;feature&gt;.b0, a solid of each piece further apart than the detail size, its faces &lt;feature&gt;:import(&lt;n&gt;), square to the component’s axes and outside the source by at most about half the detail size. Its faces come from a grid of cells half the detail size: the cells the source’s surface passes through, closed over gaps narrower than a cell and filled inside, taken in runs of flat faces.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-features" aria-current="true"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>envelope</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/features/envelope.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; envelope</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="envelope">envelope<span class="hx:absolute hx:-mt-20" id="envelope"></span>
+    <a href="#envelope" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A new body that stands for bodies: a light outer skin wrapped round them
+(<code>shape</code> <code>wrap</code>, the default) or the smallest box that holds them
+(<code>shape</code> <code>box</code>). With <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and
+persistence as any feature.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;envelope&#34;</span>, <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;O1&#34;</span>, <span style="color:#f92672">&#34;detail&#34;</span>: <span style="color:#ae81ff">20</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;envelope&#34;</span>, <span style="color:#f92672">&#34;bodies&#34;</span>: [<span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#e6db74">&#34;F4.b0&#34;</span>]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;envelope&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;envelope&#34;</span>, <span style="color:#f92672">&#34;shape&#34;</span>: <span style="color:#e6db74">&#34;box&#34;</span>, <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">5</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;envelope&#34;</span>, <span style="color:#f92672">&#34;shape&#34;</span>: <span style="color:#e6db74">&#34;box&#34;</span>, <span style="color:#f92672">&#34;bodies&#34;</span>: [<span style="color:#e6db74">&#34;F2.b0&#34;</span>], <span style="color:#f92672">&#34;orientation&#34;</span>: <span style="color:#e6db74">&#34;F7&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">5</span>, <span style="color:#f92672">&#34;offset_z_min&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;round&#34;</span>: <span style="color:#ae81ff">10</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;envelope&#34;</span>, <span style="color:#f92672">&#34;shape&#34;</span>: <span style="color:#e6db74">&#34;box&#34;</span>, <span style="color:#f92672">&#34;offset&#34;</span>: <span style="color:#ae81ff">5</span>, <span style="color:#f92672">&#34;geometry&#34;</span>: [
+</span></span><span style="display:flex;"><span>  {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F2:fillet(E{F1:side0|F1:side1})&#34;</span>},
+</span></span><span style="display:flex;"><span>  {<span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;vertex&#34;</span>: <span style="color:#e6db74">&#34;V{F1:side0|F1:side3|F1:top}&#34;</span>},
+</span></span><span style="display:flex;"><span>  {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>, <span style="color:#f92672">&#34;curves&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>]}, {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: <span style="color:#e6db74">&#34;p2&#34;</span>}, <span style="color:#e6db74">&#34;F4&#34;</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>shape</code>: <code>wrap</code> (default, left out when written) or <code>box</code>
+(<a href="#envelopes-box-shape">Envelope&rsquo;s box shape</a>
+).</li>
+<li><code>occurrence</code>: an occurrence path from the feature&rsquo;s component (<code>&quot;O1/O4&quot;</code>;
+left out: the feature&rsquo;s own component): the component whose bodies it
+holds, with the bodies of the occurrences placed in it (and in those),
+each where its occurrences put it, at the feature&rsquo;s point of the
+timeline; a linked component&rsquo;s too. Hidden bodies and occurrences count:
+the source is what the timeline holds.</li>
+<li><code>bodies</code>: only these bodies of that component (each listed once).</li>
+<li><code>geometry</code> (<code>box</code> only): faces, edges, vertices, sketch curves and points
+of that component, alone or with <code>bodies</code>
+(<a href="#envelopes-box-shape">Envelope&rsquo;s box shape</a>
+).</li>
+<li><code>detail</code> (<code>wrap</code> only; mm, more than 0; left out: 1 % of the diagonal of
+the source&rsquo;s box, at least 5 mm): gaps, holes and features narrower than
+it are closed over; openings wider than it stay open; enclosed cavities
+fill.</li>
+<li><code>orientation</code>, <code>offset</code>, <code>offset_x_min</code>, <code>offset_x_max</code>, <code>offset_y_min</code>,
+<code>offset_y_max</code>, <code>offset_z_min</code>, <code>offset_z_max</code>, <code>round</code>: <code>box</code> only
+(<a href="#envelopes-box-shape">Envelope&rsquo;s box shape</a>
+).</li>
+</ul>
+<p>The wrapped body is <code>&lt;feature&gt;.b0</code>, a solid of each piece further apart
+than the detail size, its faces <code>&lt;feature&gt;:import(&lt;n&gt;)</code>, square to the
+component&rsquo;s axes and outside the source by at most about half the detail
+size. Its faces come from a grid of cells half the detail size: the cells
+the source&rsquo;s surface passes through, closed over gaps narrower than a cell
+and filled inside, taken in runs of flat faces.</p>
+<ul>
+<li><strong>The new body</strong> is named after the feature (<code>Envelope1</code>) unless that
+name is taken, takes the appearance of the first source body that has
+one when the feature is added (the listed bodies in order, else the
+component&rsquo;s own bodies before its occurrences&rsquo;; a copy&rsquo;s appearance is
+found through its source), and is marked <code>&quot;envelope&quot;: true</code> in the
+<code>bodies</code> query. The feature&rsquo;s information (<code>infos</code>) tells the detail
+size, the faces and the grid (<code>detail size 20 mm: 10 faces wrapped on 27 × 27 × 27 cells of 10 mm</code>).</li>
+<li><strong>Follows its source</strong>: built again on every recompute from the bodies
+and placements it reads; the bodies are only read.</li>
+<li><strong>Refused:</strong> a body listed twice, a detail size of 0 or less.
+<strong>Fails:</strong> no bodies to wrap (<code>there are no bodies to wrap</code>), an
+occurrence path that does not exist, a detail size so small for the
+source that the grid would have more than 16 777 216 cells (the message
+names the smallest size that fits) or the surface more than 500 000
+triangles.</li>
+<li><strong>Copies, moves and reparenting:</strong> the <code>occurrence</code> path follows as other
+occurrence links do. Paste New of a component maps it to the copy&rsquo;s
+occurrences; Move to… of an occurrence rewrites it relative to the
+feature&rsquo;s component and is refused when the occurrence would leave that
+component (<code>Envelope1: Machine:1 would no longer be in the component it reads it in</code>); Move Features into a Component points an envelope of
+listed bodies or geometry that went at the new occurrence.</li>
+<li>Scripts (<code>mitcad-cli run</code>) can expect <code>&quot;max_triangles&quot;</code> of a body: the
+most triangles its mesh at 0.1 mm may have.</li>
+</ul>
+<p>The application&rsquo;s command is Envelope in the SOLID tab&rsquo;s CREATE menu
+(<code>solid.envelope</code>, <a href="../../../../app/COMMANDS.md">app/COMMANDS.md</a>
+, &ldquo;Envelope&rdquo;).</p>
+<h4 data-hextra-search-id="envelopes-box-shape">Envelope&rsquo;s box shape<span class="hx:absolute hx:-mt-20" id="envelopes-box-shape"></span>
+    <a href="#envelopes-box-shape" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>With <code>shape</code> <code>box</code> the envelope is the smallest box holding its source
+(the same <code>occurrence</code> and <code>bodies</code>) instead of the wrapped skin.</p>
+<ul>
+<li><strong>The box</strong> holds the source&rsquo;s bodies, each where its occurrences put
+it: the tight box of their trimmed faces, not a tessellation&rsquo;s or a loose
+one. Square to the feature&rsquo;s component&rsquo;s axes, or with <strong><code>orientation</code></strong>
+(a plane: an origin plane, a construction plane or coordinate system, a
+planar face or a fixed plane) to that plane&rsquo;s frame: its x and y axes and
+its normal. A body whose placement into that frame turns it is boxed as
+a turned copy, so a turned body still gets its tight box.</li>
+<li><strong><code>geometry</code></strong>: what the box holds beside the listed <code>bodies</code>, or alone
+(then no body is held whole). A list of a body&rsquo;s faces, edges and
+vertices (<code>{&quot;body&quot;, &quot;face&quot;}</code>, <code>{&quot;body&quot;, &quot;edge&quot;}</code>, <code>{&quot;body&quot;, &quot;vertex&quot;}</code>),
+a sketch&rsquo;s curves (<code>{&quot;sketch&quot;, &quot;curves&quot;}</code>, a 3D sketch&rsquo;s and construction
+curves too) and points (<code>{&quot;sketch&quot;, &quot;point&quot;}</code>), construction points (a
+feature&rsquo;s uid), <code>&quot;origin&quot;</code> and fixed points (<code>{&quot;point&quot;: [x, y, z]}</code>), all
+of the component <code>occurrence</code> leads to and in its coordinates. A face
+counts by its trimmed part and an edge or a curve by its exact extent, in
+the box&rsquo;s frame; every piece of a face or an edge that a later feature
+split counts. The picks are followed on every recompute.</li>
+<li><strong>A flat source</strong> has no size across an axis of the frame: a planar face
+square to it, a straight edge along another axis, a single point. That
+side needs an offset; one point with <code>offset</code> 5 gives a 10 mm cube.</li>
+<li><strong><code>offset</code></strong> (mm, default 0; negative: inside the source) on every side;
+<code>offset_x_min</code>, <code>offset_x_max</code>, <code>offset_y_min</code>, <code>offset_y_max</code>,
+<code>offset_z_min</code>, <code>offset_z_max</code> (mm, in the box&rsquo;s frame) each override it
+on its side. Together the negative offsets must leave something across
+each axis: less than the source&rsquo;s size there.</li>
+<li><strong><code>round</code></strong> (mm, default 0: off): each size rounded up to a multiple of
+it, grown evenly on both sides (a size already a multiple, within
+rounding of its value, stays).</li>
+<li>All of them are values like other features&rsquo; lengths: expressions, a
+parameter each, edited with <code>set_parameter</code>.</li>
+<li><strong>Result:</strong> one solid body <code>&lt;feature&gt;.b0</code>, named after the feature as a
+wrapped envelope is, with its source&rsquo;s appearance; a box whose faces are
+named by side: <code>&lt;feature&gt;:bottom</code> at the frame&rsquo;s lowest z, <code>top</code> at its
+highest, <code>side0</code> at the lowest y, <code>side1</code> at the highest x, <code>side2</code> at
+the highest y, <code>side3</code> at the lowest x. The feature&rsquo;s information
+(<code>infos</code>) tells its sizes along the frame&rsquo;s x, y and z (<code>box 116.603 × 94.641 × 70 mm</code>). Built again on every recompute, so it follows the
+source&rsquo;s edits.</li>
+<li><strong>Refused:</strong> <code>detail</code> with <code>box</code> (<code>a detail size is for the Wrap shape; a box holds the source whole and has none</code>); <code>orientation</code>, an offset or
+<code>round</code> with <code>wrap</code>; <code>geometry</code> with <code>wrap</code> (<code>faces, edges and points are for the Box shape; a wrapped envelope takes a component or bodies</code>); a
+pick listed twice, of another component than the source&rsquo;s, or that is
+none of the kinds above (a plane, an axis, a body); an orientation that
+is not a plane; a negative or infinite rounding, an infinite offset.
+<strong>Fails:</strong> no bodies to hold; a flat source without an offset there (<code>the source is flat across Z: give that side an offset</code>); a pick that is gone
+(<code>… picked as the source is gone: pick it again</code>); negative offsets that
+leave no box (<code>the negative offsets leave no box: …</code>).</li>
+<li>The box is square to the component&rsquo;s axes or to the orientation&rsquo;s frame
+only; it is not turned to fit the source more tightly, its position is
+not rounded, and there is no cylinder shape.</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

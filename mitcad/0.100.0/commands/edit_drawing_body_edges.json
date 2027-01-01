@@ -1,0 +1,87 @@
+[
+  {
+    "brief": false,
+    "command": "edit_drawing_body_edges",
+    "path": "Lines of a view > Hidden and tangent edges per body",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Hidden and tangent edges per body in a view (mitcad#5158): whether the hidden lines and the tangent lines of a body, or of every body an occurrence places, are drawn, whatever the view's Hidden Edges and Tangent Edges say. A body's choice wins over its occurrence's; an occurrence's replaces the same choices within it. A field given as null follows the view again; reset removes the choice (an occurrence's with those within it). Every body the view shows still hides the others' lines. A base view, or a view with a style of its own; projected, section and detail views that take their parent's style take its choices. A section draws no hidden lines. One undo step. Result: drawing, view, body_edges (the view's choices). Its reference: model_reference {\"command\": \"edit_drawing_body_edges\"}.",
+      "examples": [
+        {
+          "body": "F6.b0",
+          "cmd": "edit_drawing_body_edges",
+          "drawing": "D1",
+          "hidden": true,
+          "occurrence": "O2",
+          "view": 1
+        },
+        {
+          "cmd": "edit_drawing_body_edges",
+          "drawing": "D1",
+          "occurrence": "O3",
+          "tangent": false,
+          "view": 1
+        }
+      ],
+      "properties": {
+        "body": {
+          "description": "The body (F2.b0)",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "edit_drawing_body_edges"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "hidden": {
+          "description": "True: its hidden lines drawn; false: not; null: as the view's Hidden Edges; null sets it back to its default",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "occurrence": {
+          "description": "The occurrence path that places the body (O1/O4); alone, every body it places",
+          "type": "string"
+        },
+        "reset": {
+          "default": false,
+          "description": "The view's own Hidden Edges and Tangent Edges again: the choice removed",
+          "type": "boolean"
+        },
+        "tangent": {
+          "description": "True: its tangent lines drawn; false: not; null: as the view's Tangent Edges; null sets it back to its default",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "view": {
+          "description": "The view by its id in the drawing (the drawing query lists them)",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "view"
+      ],
+      "title": "edit_drawing_body_edges",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Hidden and tangent edges per body",
+    "sections": [],
+    "text": "Lines of a view > Hidden and tangent edges per body\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_drawing_body_edges` | `drawing`, `view`; what: `body` (`F6.b0`) with the `occurrence` path that places it, or an `occurrence` alone (every body it places); `hidden`, `tangent`: true draws them, false not, null follows the view again, a field left out stays as it is; or `reset: true` (Use View Style: the choice removed, an occurrence's with those of the bodies and occurrences within it) | `drawing`, `view`, `body_edges` (the view's choices as kept); undo step `Edit hidden and tangent edges in view 1 of Drawing1` or `Use view style in view 1 of Drawing1`; nothing changed, no step |\n\n### Lines of a view > Hidden and tangent edges per body\n\n```json\n{\"cmd\": \"edit_drawing_body_edges\", \"drawing\": \"D1\", \"view\": 1, \"body\": \"F6.b0\", \"occurrence\": \"O2\", \"hidden\": true}\n→ {\"drawing\": \"D1\", \"view\": 1, \"body_edges\": [{\"body\": \"F6.b0\", \"occurrence\": \"O2\", \"hidden\": true}]}\n{\"cmd\": \"edit_drawing_body_edges\", \"drawing\": \"D1\", \"view\": 1, \"occurrence\": \"O3\", \"tangent\": false}\n{\"cmd\": \"edit_drawing_body_edges\", \"drawing\": \"D1\", \"view\": 1, \"body\": \"F6.b0\", \"occurrence\": \"O2\", \"hidden\": null}\n{\"cmd\": \"edit_drawing_body_edges\", \"drawing\": \"D1\", \"view\": 1, \"occurrence\": \"O3\", \"reset\": true}\n```\n",
+    "truncated": false
+  }
+]

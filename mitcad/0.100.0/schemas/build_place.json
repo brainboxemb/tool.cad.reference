@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Places a part: a profile on a side or an end of another, a mate on a frame, or the first part on a plane, point or face. Result: component, occurrence, name, part (its derived part, F7), mounts (its mount frames' names: F7:mount(end_b) is part, :mount( and the name), features, joint, bound, adds, warnings, place; for a part cut to length axis (start, direction) and, when it was lifted to rest on its plane, lifted (distance in mm, direction) and a note. model_reference {\"section\": \"BUILD: profile assemblies\"} (its Commands and Placement). Its reference: model_reference {\"command\": \"build_place\"}.",
+  "examples": [
+    {
+      "at": {
+        "point": [
+          200,
+          0,
+          100
+        ]
+      },
+      "cmd": "build_place",
+      "part": {
+        "config": "48x148",
+        "source": "S1"
+      }
+    },
+    {
+      "at": {
+        "from": "middle",
+        "occurrence": "C3",
+        "offset": 100,
+        "place": "side"
+      },
+      "cmd": "build_place",
+      "part": {
+        "source": "S1"
+      },
+      "rotate": "90 deg"
+    },
+    {
+      "at": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cmd": "build_place",
+      "length": 500,
+      "part": {
+        "component": "p30x30",
+        "library": "example-profiles"
+      }
+    },
+    {
+      "cmd": "build_place",
+      "lines": {
+        "curves": [
+          {
+            "curve": "c3",
+            "sketch": "F2"
+          }
+        ]
+      },
+      "part": {
+        "section": {
+          "region": "r{c5,c6,c7,c8}",
+          "sketch": "F1"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "along": {
+      "description": "A member along a straight edge, lying on a face beside it, or along one sketch line; the reference's Members along an edge",
+      "type": "object"
+    },
+    "at": {
+      "additionalProperties": false,
+      "description": "Where it goes; the fields are in the reference's Placement",
+      "properties": {
+        "across": {
+          "default": "middle",
+          "description": "In parallel: centered on the side picked, or on the slot picked or nearest point",
+          "enum": [
+            "middle",
+            "slot"
+          ],
+          "type": "string"
+        },
+        "direction": {
+          "description": "On an end: the new part's axis; for the first part the axis it runs along (+Z)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "from": {
+          "default": "a",
+          "description": "What offset is measured from on a side",
+          "enum": [
+            "a",
+            "b",
+            "middle",
+            "gap"
+          ],
+          "type": "string"
+        },
+        "geometry": {
+          "description": "What was picked, a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point: a text (\"xy\", \"F4\" a plane or a joint origin) or an object: {\"mount\": \"F7:mount(end_b)\"} a placed part's frame, {\"body\": \"F7.b0\", \"face\": \"F7:end_b\"} a face, {\"body\", \"edge\"} an edge",
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "occurrence": {
+          "description": "A path from the BUILD host (uids or names); \"\" for its own geometry",
+          "type": "string"
+        },
+        "offset": {
+          "description": "On a side: the offset from `from`; on a turned end: the new part's end from the target's outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "place": {
+          "default": "auto",
+          "description": "A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201)",
+          "enum": [
+            "auto",
+            "side",
+            "end",
+            "parallel"
+          ],
+          "type": "string"
+        },
+        "point": {
+          "description": "Where it was picked, in the host's coordinates, mm. A part that lies (its direction along the plane) rests on the point's plane: its axis is half its height above the point, which the answer's lifted and axis say. To have the axis at the point, give the point that much lower, or place it on a frame or by two points (to)",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "snap": {
+          "description": "The app's least snap distance, mm",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "both_ends": {
+      "default": true,
+      "description": "With connection: also where the other end meets a profile",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "build_place"
+    },
+    "connection": {
+      "additionalProperties": false,
+      "description": "A library's connection made with the profile where its end meets another's slot (along sketch lines: at every joint); a place that cannot take it is named in the warnings and the profile is placed without it",
+      "properties": {
+        "flip": {
+          "default": false,
+          "description": "The other way round: the hole across the profile from its other side",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "The connection's id, or a connector component's",
+          "type": "string"
+        },
+        "library": {
+          "description": "The library that lists it",
+          "type": "string"
+        },
+        "mounted": {
+          "default": false,
+          "description": "Ordered mounted in the profile (a quick connector): the cut list gives the profile's code for it",
+          "type": "boolean"
+        },
+        "rev": {
+          "description": "The library's version; left out: the newest on this computer",
+          "type": "string"
+        },
+        "standards_region": {
+          "description": "Names it by the first standard of this region that its row has, kept with it; left out, or none of the region: the row's first standard. A part already placed keeps its own as long as it is of the same component",
+          "enum": [
+            "international",
+            "europe",
+            "north_america",
+            "japan",
+            "korea",
+            "china",
+            "india"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "description": "The library's address",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "flip": {
+      "default": false,
+      "description": "The other end first",
+      "type": "boolean"
+    },
+    "grade": {
+      "description": "The part's own grade (a timber member's)",
+      "type": "string"
+    },
+    "length": {
+      "description": "Its length; left out: the source's default: a value, or {\"bind\": {\"occurrence\", \"geometry\"}, \"mode\": \"face\"/\"centre\"/\"through\", \"add\"}, or to a picked face {\"mode\": \"to_face\", \"face\": {\"occurrence\", \"geometry\"}, \"offset\"}, or in parallel the target's {\"match\": \"target\"}; geometry is a text (\"xy\", \"F4\" a plane or a joint origin) or an object: {\"mount\": \"F7:mount(end_b)\"} a placed part's frame, {\"body\": \"F7.b0\", \"face\": \"F7:end_b\"} a face, {\"body\", \"edge\"} an edge",
+      "type": [
+        "number",
+        "string",
+        "object"
+      ]
+    },
+    "lie": {
+      "description": "How a member by two points lies about its axis",
+      "type": "object"
+    },
+    "limits": {
+      "additionalProperties": false,
+      "description": "A part that slides on another (a carriage on its rail): its travel limits",
+      "properties": {
+        "max": {
+          "description": "Max: the farthest, from end A; null or left out: flush with end B, following the rail's length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "min": {
+          "description": "Min: where its frame may slide to nearest the rail's end A, from end A; null or left out: flush with end A: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "lines": {
+      "description": "One member along each picked sketch line ({\"curves\": [sketch lines or sketches], \"chain\", \"align\", \"corners\": \"mitre\" (default), \"butt\" or \"none\", \"existing\": true to join profiles placed earlier along lines of the same sketch too}), the joints' conditions kept with them; the reference's Along sketch lines",
+      "type": "object"
+    },
+    "mitre": {
+      "additionalProperties": false,
+      "description": "A miter at the corner: {\"angle\", \"cut\": \"new\"/\"existing\"/\"shared\"/\"none\"}",
+      "properties": {
+        "angle": {
+          "description": "The miter's angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "cut": {
+          "default": "new",
+          "enum": [
+            "new",
+            "existing",
+            "shared",
+            "none"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": {
+      "description": "Its name",
+      "type": "string"
+    },
+    "parameters": {
+      "description": "Other source parameters by name: values or expressions",
+      "type": "object"
+    },
+    "part": {
+      "additionalProperties": false,
+      "description": "The part: {\"source\": \"S<n>\", \"config\"} reuses a source of the design; {\"library\", \"component\", \"config\"} takes a component of a library installed in MitCad",
+      "properties": {
+        "component": {
+          "description": "The component's id in the library",
+          "type": "string"
+        },
+        "config": {
+          "description": "Its configuration row (a size); left out: the source's default",
+          "type": "string"
+        },
+        "library": {
+          "description": "The library's id (the installed_libraries query)",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Values of its options by name (expressions of the design's parameters); the command's own parameters win",
+          "type": "object"
+        },
+        "rev": {
+          "description": "The library's version, a tag or a commit; left out: the newest installed",
+          "type": "string"
+        },
+        "section": {
+          "additionalProperties": false,
+          "description": "Alone, instead of source: a profile whose section is a closed region of a sketch of the design",
+          "properties": {
+            "region": {
+              "description": "The region's key (\"r{c5,c6,c7,c8}\"), from the profiles query",
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The sketch",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sketch",
+            "region"
+          ],
+          "type": "object"
+        },
+        "source": {
+          "description": "A source of the design",
+          "pattern": "^S[0-9]+$",
+          "type": "string"
+        },
+        "standards_region": {
+          "description": "Names it by the first standard of this region that its row has, kept with it; left out, or none of the region: the row's first standard. A part already placed keeps its own as long as it is of the same component",
+          "enum": [
+            "international",
+            "europe",
+            "north_america",
+            "japan",
+            "korea",
+            "china",
+            "india"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "description": "The library's address; left out: any installed library of that id",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rotate": {
+      "description": "Its turn about its axis: 0, 90, 180 or 270 deg: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "spacing": {
+      "description": "The member repeated as a spacing set; the reference's Spacing sets",
+      "type": "object"
+    },
+    "tilt": {
+      "description": "On a side: the lean along the host, -80 to 80 deg, positive towards its end B: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "to": {
+      "description": "A member by two points: where it ends (at.point its start); the reference's Members by two points",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "part"
+  ],
+  "title": "build_place",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "MCP runs it with part.source, a source the design has (\"S1\": the library_parts query lists them), with part.library and part.component, a component of a library installed in MitCad (the installed_libraries query lists them; read from this computer, never fetched), or with part.section, a closed region of a sketch of the design, without spacing.fastener beside it; a library that is not installed is refused: install it in MitCad first.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

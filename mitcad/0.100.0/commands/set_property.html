@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>set_property – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Properties
+Schema-only JSON Native command JSON Schema Sets a typed property of a component, occurrence or body. Result: owner, set, key, type, value (as stored), edited; warnings when bodies then print 100 % infill in a pattern that does not work at it. Its reference: model_reference {“command”: “set_property”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/commands/set_property.html" itemprop="url" />
+
+<meta property="og:title" content="set_property">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Properties
+Schema-only JSON
+
+Native command JSON Schema
+    Sets a typed property of a component, occurrence or body. Result: owner, set, key, type, value (as stored), edited; warnings when bodies then print 100 % infill in a pattern that does not work at it. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_property&rdquo;}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/commands/set_property.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="set_property">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Properties
+Schema-only JSON Native command JSON Schema Sets a typed property of a component, occurrence or body. Result: owner, set, key, type, value (as stored), edited; warnings when bodies then print 100 % infill in a pattern that does not work at it. Its reference: model_reference {“command”: “set_property”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+	<meta itemprop="wordCount" content="4357">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="set_property">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Properties
+Schema-only JSON Native command JSON Schema Sets a typed property of a component, occurrence or body. Result: owner, set, key, type, value (as stored), edited; warnings when bodies then print 100 % infill in a pattern that does not work at it. Its reference: model_reference {“command”: “set_property”}.
+Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-commands" aria-current="true"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-features"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>set_property</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/commands/set_property.json">Native JSON</a>
+</p>
+<p>Properties</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/schemas/set_property.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Sets a typed property of a component, occurrence or body. Result: owner, set, key, type, value (as stored), edited; warnings when bodies then print 100 % infill in a pattern that does not work at it. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;set_property&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;set_property&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>key</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The key (Mark), without /</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>owner</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The owner by id or name: a component (C2, C0 the root), an occurrence (O3, Wall:2, O1/O4) or a body (F7.b0)</td>
+					<td>minLength: <code>1</code></td>
+			</tr>
+			<tr>
+					<td><code>set</code></td>
+					<td><code>string</code></td>
+					<td>Yes</td>
+					<td>The property set (Identity); case does not matter</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>decimals</code></td>
+					<td><code>integer | null</code></td>
+					<td>No</td>
+					<td>A number&rsquo;s or quantity&rsquo;s own decimals, over the design&rsquo;s wherever its value is shown; null clears them, left out keeps them. Given alone, only the decimals change</td>
+					<td>minimum: <code>0</code>; maximum: <code>6</code></td>
+			</tr>
+			<tr>
+					<td><code>library</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The profile of Print Printer or Print Process as a library&rsquo;s item: copied in, or the design&rsquo;s copy reused</td>
+					<td>enum: <code>[&quot;base&quot;, &quot;user&quot;, &quot;project&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>project</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The project&rsquo;s folder, when the design is in one</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>source</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Where the value came from; default user (never computed)</td>
+					<td>enum: <code>[&quot;user&quot;, &quot;rvt&quot;, &quot;ifc&quot;, &quot;ipt&quot;, &quot;f3d&quot;, &quot;library&quot;, &quot;3mf&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>type</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Its type: text, integer, number, length, area, volume, mass, angle, boolean (yes/no) or date, or an own type&rsquo;s name; left out: the property&rsquo;s, else what the value is</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>unit</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A quantity&rsquo;s unit a number or bare text is in; a number&rsquo;s label</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>value</code></td>
+					<td><code>number | string | boolean</code></td>
+					<td>No</td>
+					<td>The value; optional with a type that has a default, or for an existing property: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&rsquo;s unit, else the design&rsquo;s, unless it names its own (&ldquo;1.2 m&rdquo;, &ldquo;500 g&rdquo;)</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;Mark&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;owner&#34;</span>: <span style="color:#e6db74">&#34;C0&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;set&#34;</span>: <span style="color:#e6db74">&#34;Identity&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;W-12&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;Width&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;owner&#34;</span>: <span style="color:#e6db74">&#34;C0&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;set&#34;</span>: <span style="color:#e6db74">&#34;Identity&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;length&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;1.2 m&#34;</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;decimals&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;Width&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;owner&#34;</span>: <span style="color:#e6db74">&#34;C0&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;set&#34;</span>: <span style="color:#e6db74">&#34;Identity&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Sets a typed property of a component, occurrence or body. Result: owner, set, key, type, value (as stored), edited; warnings when bodies then print 100 % infill in a pattern that does not work at it. Its reference: model_reference {\&#34;command\&#34;: \&#34;set_property\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;Mark&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;owner&#34;</span>: <span style="color:#e6db74">&#34;C0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;set&#34;</span>: <span style="color:#e6db74">&#34;Identity&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;W-12&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;Width&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;owner&#34;</span>: <span style="color:#e6db74">&#34;C0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;set&#34;</span>: <span style="color:#e6db74">&#34;Identity&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;length&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;1.2 m&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;decimals&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;Width&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;owner&#34;</span>: <span style="color:#e6db74">&#34;C0&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;set&#34;</span>: <span style="color:#e6db74">&#34;Identity&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;decimals&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A number&#39;s or quantity&#39;s own decimals, over the design&#39;s wherever its value is shown; null clears them, left out keeps them. Given alone, only the decimals change&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;maximum&#34;</span>: <span style="color:#ae81ff">6</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minimum&#34;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;integer&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;null&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;key&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The key (Mark), without /&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The profile of Print Printer or Print Process as a library&#39;s item: copied in, or the design&#39;s copy reused&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;base&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;user&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;project&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;owner&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The owner by id or name: a component (C2, C0 the root), an occurrence (O3, Wall:2, O1/O4) or a body (F7.b0)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;minLength&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;project&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The project&#39;s folder, when the design is in one&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;set&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The property set (Identity); case does not matter&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;source&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Where the value came from; default user (never computed)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;user&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;rvt&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ifc&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;ipt&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;f3d&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;library&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;3mf&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;type&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Its type: text, integer, number, length, area, volume, mass, angle, boolean (yes/no) or date, or an own type&#39;s name; left out: the property&#39;s, else what the value is&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;unit&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A quantity&#39;s unit a number or bare text is in; a number&#39;s label&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The value; optional with a type that has a default, or for an existing property: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type&#39;s unit, else the design&#39;s, unless it names its own (\&#34;1.2 m\&#34;, \&#34;500 g\&#34;)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;owner&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;set&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;key&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP refuses its library form: library given as a library&#39;s name (or based_on as an object) reads or writes that library&#39;s folder; leave them out to work on the design&#39;s own items.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Properties</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>set_property</code></td>
+					<td><code>owner</code>, <code>set</code>, <code>key</code>, <code>value</code> (optional with a type that has a default, for an existing property, or with <code>decimals</code> alone), <code>type</code> (a standard or own type; the property&rsquo;s, else what the value is: text, integer, number, yes/no), <code>unit</code> (a quantity&rsquo;s: the unit a number or bare text is in; a number&rsquo;s label), <code>source</code> (default <code>user</code>; never <code>computed</code>), <code>decimals</code> (0 to 6, its own decimals; <code>null</code> takes them away; <a href="#property-value-formats">Property value formats</a>
+), and for the <code>profile</code> of <code>Print Printer</code> or <code>Print Process</code> <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>) and <code>project</code> (<a href="printing.md#print-profiles">Print profiles</a>
+)</td>
+					<td><code>owner</code>, <code>set</code>, <code>key</code>, <code>type</code>, <code>value</code> (as stored), <code>edited</code>, <code>decimals</code> when the property has them; a value that refers to other values (<a href="#values-that-refer-to-other-values">Values that refer to other values</a>
+) also <code>text</code> (filled in) and, where it names something that is not there, <code>missing</code> and <code>warning</code>; <code>warnings</code> where bodies then print 100 % infill in a pattern that does not work at it (<a href="printing.md#100--infill-and-its-patterns">100 % infill</a>
+). One undo step <code>Set &lt;key&gt;</code> (<code>Decimals of &lt;key&gt;</code> for decimals alone), nothing recomputed</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="discard-history">Discard History<span class="hx:absolute hx:-mt-20" id="discard-history"></span>
+    <a href="#discard-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Bodies.</strong> Every body the component has at the timeline marker (solid,
+surface, mesh; hidden ones stay hidden) becomes a body of the new base
+feature, its id new (<code>&lt;base&gt;.b&lt;n&gt;</code>, not <code>replaces</code>), with its name,
+colour, appearance, material, visibility, print orientation (a piece of
+a split for the print bed: the one it took from the body that was split,
+as a direction), per-face appearances
+(renamed to the base feature&rsquo;s faces) and stored properties
+(<code>set_property</code> on the body: written as the new body&rsquo;s,
+the old body&rsquo;s entry removed; with Flatten every placement&rsquo;s new body
+gets the placed body&rsquo;s properties, and a compound body of several the
+first body&rsquo;s value where they hold the same set and key). The faces an
+appearance that follows a removed feature&rsquo;s faces paints
+(<code>set_feature_appearance</code>) get that appearance as per-face appearances
+of the new body, so they look the same; the link goes with its feature,
+and undo brings it back. A body of a
+base feature that no
+later feature changed (<code>body_last_features</code> is that base feature) keeps
+its base feature as it is (<code>kept_bodies</code>): an imported mesh is not
+copied. The base feature goes where the component&rsquo;s first removed
+feature was, or the feature that made the component (Flatten: or one that
+goes with it), before the marker.</li>
+</ul>
+<h2 data-hextra-search-id="properties">Properties<span class="hx:absolute hx:-mt-20" id="properties"></span>
+    <a href="#properties" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><code>set_property</code>: an empty or blank text for a component&rsquo;s (not the
+root&rsquo;s) <code>Part number</code> or <code>Description</code> removes the stored property
+instead (its standing row shows again; no undo step when none is
+stored). A value that would refer back to itself is refused (<a href="#values-that-refer-to-other-values">Values
+that refer to other values</a>
+). A
+value set over a <code>linked</code> one is the user&rsquo;s
+(<a href="#linked-designs-properties">Linked designs&rsquo; properties</a>
+). The
+<code>Print</code> sets take MitCad&rsquo;s print keys (<a href="printing.md#print-profiles">Print
+profiles</a>
+).</li>
+</ul>
+<h3 data-hextra-search-id="properties--values-that-refer-to-other-values">Properties &gt; Values that refer to other values<span class="hx:absolute hx:-mt-20" id="properties--values-that-refer-to-other-values"></span>
+    <a href="#properties--values-that-refer-to-other-values" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>
+<p><strong>Stored as written</strong> (<code>set_property</code>&rsquo;s <code>value</code>), filled in wherever it
+is read: the <code>property_sets</code> answer&rsquo;s <code>text</code> (its <code>written</code> the value as
+stored), <code>property_search</code> (compared as filled in), the <code>parts_list</code>
+query&rsquo;s property columns (and so the Build tab&rsquo;s Bill of Materials with
+its CSV and PDF), a drawing&rsquo;s parts list columns and its <code>part_number</code>
+and <code>description</code> cells, title block fields (<code>{Weight}</code>), and a parts
+list row&rsquo;s <code>part_number</code> when the Part number refers.</p>
+</li>
+<li>
+<p><strong>A number written as one parameter</strong>. A value of a
+number or quantity type (<code>number</code>, <code>length</code>, <code>area</code>, <code>volume</code>,
+<code>angle</code>, and own types based on them) may be exactly one parameter
+reference, <code>{param:Name}</code> and nothing else: stored as written (the
+file&rsquo;s value is the text; <code>PropertyValue::conform_stored</code>), it reads
+as the parameter&rsquo;s value would as a number typed in: with the
+property&rsquo;s own decimals (else the design&rsquo;s for an area or volume), in
+its type&rsquo;s unit, grouped while the Thousands separator is on
+(<code>{param:total_length1}</code> of 12345.6789 mm in a <code>length</code> with 3
+decimals: <code>12,345.679 mm</code>), wherever the property is shown, through
+<code>{Key}</code> on a drawing too; <code>property_search</code> compares the parameter&rsquo;s
+value. The parameter&rsquo;s unit must fit the type: a length for a
+<code>length</code>, an area for an <code>area</code>, a volume for a <code>volume</code>, an angle
+for an <code>angle</code>, a unitless number for a <code>number</code> (its label stays the
+property&rsquo;s); <code>set_property</code> refuses another in words (<code>the parameter is a length, not an area</code>, <code>the parameter is a text, not a length</code>),
+and a <code>mass</code> takes none (no parameter has a mass unit). A parameter
+the design lacks is accepted and shows as written with <code>missing</code> and
+the warning below; one whose unit changed since shows as written with
+a <code>warning</code> (<code>The parameter it refers to is a length, not an area; shown as written</code>). An own type with listed values checks the
+parameter&rsquo;s value when it is set. A component linked from the design
+takes the parameter&rsquo;s value as its number. A whole number, a yes/no
+and a date take no reference.</p>
+</li>
+<li>
+<p><strong>Names that name nothing</strong> (<code>{param:Finish}</code> in a design without
+Finish, <code>{Coating}</code> without such a property) stay as written and are
+listed in <code>missing</code> (each once, as written inside its braces) with a
+<code>warning</code> for a person (<code>Refers to nothing in this design: {param:Finish}; shown as written</code>); the <code>set_property</code> answer has
+<code>text</code>, <code>missing</code> and <code>warning</code> likewise. Braces with nothing in them
+stay as they are.</p>
+</li>
+</ul>
+<h3 data-hextra-search-id="properties--linked-designs-properties">Properties &gt; Linked designs&rsquo; properties<span class="hx:absolute hx:-mt-20" id="properties--linked-designs-properties"></span>
+    <a href="#properties--linked-designs-properties" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>When the linked file is read again after it changed (<code>update_link</code>,
+<code>update_links</code>, opening, Edit in Place&rsquo;s taking of an edit), the
+component follows the design: a value the user changed (<code>set_property</code>
+over a <code>linked</code> one) stays, the design&rsquo;s kept as its <code>source_value</code>
+(<code>edited</code>); a value the user gave the component before the design gave
+one of the same set and key stays too, of source <code>linked</code> with the
+design&rsquo;s as its source value (the same value: the design&rsquo;s); a value the
+design stops giving goes unless the user changed it. An
+unchanged file is not read for them, so a design opens with the values it
+was saved with. Chosen parts of a design do not take them so; a Copy insert copies
+the properties as they are written, with the parameters they refer to
+(<code>copy_properties</code>, <a href="#values-that-refer-to-other-values">Values that refer to other
+values</a>
+); a linked board&rsquo;s
+properties (<code>pcb</code>) follow its file.</p>
+<h3 data-hextra-search-id="properties--property-value-formats">Properties &gt; Property value formats<span class="hx:absolute hx:-mt-20" id="properties--property-value-formats"></span>
+    <a href="#properties--property-value-formats" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Own decimals.</strong> A stored property of a number or quantity type
+(<code>number</code>, <code>length</code>, <code>area</code>, <code>volume</code>, <code>mass</code>, <code>angle</code>, and own types
+based on them) or of a text type (<code>text</code> and own types based on it)
+may have <code>decimals</code> of its own, 0 to 6: an optional field
+of the property in the file (<code>properties[].sets[].properties[].decimals</code>),
+left out when it has none; a file with more than 6, or with decimals on a
+whole number, yes/no or date value, is refused. A text&rsquo;s decimals are
+those of the numbers its <code>{param:Name}</code> references fill in (<code>Length: {param:total_length1}</code> with 2 reads <code>Length: 359.63 mm</code>). <code>set_property</code>
+takes <code>decimals</code>: a number gives them, <code>null</code> takes them away, left out
+keeps the property&rsquo;s (a new value of an occurrence over its component&rsquo;s
+takes the component&rsquo;s). Given without a <code>value</code>, the value stays as it is
+and the undo step is named <code>Decimals of &lt;key&gt;</code>. Refused in words: <code>only numbers, quantities and texts have decimals of their own, not a date value</code>, <code>a property is shown with 0 to 6 decimals, not 7</code>, <code>print settings have no decimals of their own</code>. The answer has <code>decimals</code> when
+the property has them.</p>
+<p>Code: <code>core/model/src/document/physical_decimals.rs</code>
+(<code>set_thousands_separator</code>, <code>ValueStyle</code>, <code>value_text</code>),
+<code>core/model-api/src/physical_decimals.rs</code>; <code>Property::decimals</code>,
+<code>takes_own_decimals</code>, <code>shown_decimals</code>, <code>format_value_fixed</code>,
+<code>group_thousands</code>, <code>check_own_decimals</code> in
+<code>core/model-base/src/properties.rs</code>; <code>set_property</code>, <code>shown_text</code>,
+<code>component_property_text_plain</code> and <code>owner_property_text_plain</code> in
+<code>core/model/src/document/properties.rs</code>;
+<code>core/model-api/src/properties.rs</code>, <code>core/model-api/src/libraries.rs</code>.
+Tests: <code>core/model-tests/drawing/src/physical_decimals_tests.rs</code> (the
+command, its query, undo, the file, the <code>properties</code> answer, the title
+block&rsquo;s worked-out and stored mass, a weighed note, a computed volume
+field, the exported sheet; area and volume parameters in a title field
+beside lengths, a parts list&rsquo;s Mass column, both exported),
+<code>core/model-base/src/properties.rs</code> (<code>physical_decimals_tests</code>, and
+<code>own_decimals_4791_tests</code>),
+<code>core/model-tests/drawing/src/property_formats_4791_tests.rs</code>. The window:
+<a href="../../../../app/COMMANDS-3.md#decimals-of-physical-properties-mitcad3189">app/COMMANDS.md</a>
+.</p>
+<h3 data-hextra-search-id="properties--property-forms">Properties &gt; Property forms<span class="hx:absolute hx:-mt-20" id="properties--property-forms"></span>
+    <a href="#properties--property-forms" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A property form is a named, ordered list of fields that fills in typed
+properties (<a href="#properties">Properties</a>
+) the same way on every component:
+consistent keys, types and allowed values without typing them each time.
+Each field writes one property, named by its <code>set</code> and <code>key</code>, with an
+<code>editor</code>: <code>text</code> (kept as typed, leading zeros too), <code>number</code> (in the
+property&rsquo;s unit when it is a quantity), <code>yes_no</code>, or <code>choice</code> (one of its
+<code>choices</code>); or, the types Add Property offers, <code>integer</code>,
+<code>length</code>, <code>area</code>, <code>volume</code>, <code>mass</code>, <code>angle</code>, <code>date</code>, or <code>own_type</code> with
+the design&rsquo;s own type in <code>own_type</code>. A field of one of these makes a
+property of that type when the owner has none (one of the same base it
+has keeps its type) and reads its value as <code>set_property</code> does: a number
+in the type&rsquo;s unit, a value with its unit (<code>359.6 mm</code>), or
+<code>{param:Name}</code> of a parameter that fits (an <code>area</code> field refuses a length
+parameter: <code>Face: the parameter is a length, not an area</code>). A <code>number</code>
+field on an existing length still writes the length. A field may have a
+<code>label</code> (shown instead of the key), a <code>default</code> (shown when the owner has
+no value yet) and be <code>required</code>. The design keeps its forms (file field
+<code>property_forms</code>, in the order they were saved); a forms file takes them
+to another design. A forms file is written as version 2 when a field
+has an editor other than <code>text</code>, <code>number</code>, <code>yes_no</code> and <code>choice</code>, else as version 1 (older MitCad
+versions read it as before); files of both versions are read.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>save_property_form</code></td>
+					<td><code>name</code>, <code>fields</code>: each <code>set</code>, <code>key</code>, <code>editor</code>, and optionally <code>label</code>, <code>own_type</code> (an <code>own_type</code> field&rsquo;s type, only there), <code>choices</code> (a <code>choice</code> field&rsquo;s, at least one, none twice), <code>default</code> (text; a number or numeric text; <code>true</code>/<code>false</code> or <code>yes</code>/<code>no</code>; one of the choices), <code>required</code></td>
+					<td><code>name</code>, <code>fields</code> (how many). A new form, or the form of that name (case does not matter) replaced in its place; undo step <code>Save Property Form &lt;name&gt;</code> (nothing to recompute), none when nothing changes. Refused: no name, no fields, a set and key twice, the <code>Computed</code> set or a print settings set, a <code>choice</code> field without choices or another field with them, a default its editor does not take</td>
+			</tr>
+			<tr>
+					<td><code>remove_property_form</code></td>
+					<td><code>name</code></td>
+					<td><code>{}</code>; undo step <code>Remove Property Form &lt;name&gt;</code>. The properties it filled in stay</td>
+			</tr>
+			<tr>
+					<td><code>apply_property_form</code></td>
+					<td><code>name</code>, <code>owner</code> (a component, occurrence or body by id or name), <code>values</code>: one per field in the form&rsquo;s order (text, a number, <code>true</code>/<code>false</code>; <code>null</code> or blank text for an empty field)</td>
+					<td><code>owner</code>, <code>changed</code> (how many properties changed). Every field is checked first; a blank required field or a value that does not fit refuses the whole form, its message naming each field (<code>Material number needs a value; Weight needs a number, not “12x”</code>). Then each value that differs from the one the owner shows is set as an ordinary typed property (<code>set_property</code> underneath: the existing property&rsquo;s type when the editor fits it, an own type&rsquo;s allowed values checked, else the editor&rsquo;s type: <code>text</code>, <code>number</code>, <code>boolean</code>, or the type the editor names; a parameter reference that does not fit says why), and a blank field removes the owner&rsquo;s own value; all as one undo step <code>Apply &lt;form&gt;</code>, none when nothing changes</td>
+			</tr>
+			<tr>
+					<td><code>import_property_forms</code></td>
+					<td><code>text</code>: a forms file&rsquo;s text (the <code>property_forms</code> query&rsquo;s <code>file</code>)</td>
+					<td><code>names</code>: its forms, in the file&rsquo;s order, each one new or replacing the design&rsquo;s form of its name. Every form is checked first: one that cannot be kept, or a text that is no forms file, refuses the file. One undo step <code>Import Property Forms</code>, none when nothing changes</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><strong>Required is the form&rsquo;s rule.</strong> <code>set_property</code> and Property Sets
+never ask for a required field; only applying the form does.</li>
+</ul>
+<h2 data-hextra-search-id="find-repeated-parts">Find Repeated Parts<span class="hx:absolute hx:-mt-20" id="find-repeated-parts"></span>
+    <a href="#find-repeated-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A file whose parts are copies with their placements baked in (a STEP
+file without an assembly, a flat export) comes in as one base feature of
+many bodies, each its own B-rep. Find Repeated Parts
+(<code>document/repeated_parts.rs</code>) finds the bodies of a base feature that
+are copies of one another moved by a rigid motion and makes each kind
+one component placed once per copy:</p>
+<ul>
+<li><strong>Copies</strong> ([<code>Kernel::rigid_copies</code>], <code>geometry/repeated_parts.hpp</code>):
+bodies of the same topology counts (faces, edges, vertices), volume,
+area and principal moments of inertia, of which a frame of principal
+axes through the centre of mass, fitted by least squares, puts every
+vertex and face centroid within <code>tolerance</code> mm (beside the vertices'
+own tolerances, the file&rsquo;s precision) of the other&rsquo;s. A body with a
+symmetry has several frames (the axes&rsquo; signs; about an axis of equal
+moments, the directions to its farthest points): they are tried until
+one matches. A mirror image is not a rigid motion: the mirror image of
+a body without a mirror symmetry stays its own body. Bodies of
+another colour, material, appearance, visibility or transparency than
+the first of their kind are another kind, and so are bodies whose own
+properties (print values among them, <code>set_property</code> on the body)
+differ from the first&rsquo;s: a copy&rsquo;s occurrence shows the first body,
+whose properties are then the copy&rsquo;s; a copy&rsquo;s own entry goes with it.</li>
+</ul>
+<h3 data-hextra-search-id="component-libraries--the-parts-list">Component libraries &gt; The parts list<span class="hx:absolute hx:-mt-20" id="component-libraries--the-parts-list"></span>
+    <a href="#component-libraries--the-parts-list" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Editing.</strong> <code>owner</code> is the row&rsquo;s component&rsquo;s id (<code>C3</code>, shared by its
+occurrences) or, for a body listed on its own, the body&rsquo;s (<code>F7.b0</code>);
+<code>edit</code> gives <code>part_number</code>, <code>supplier</code> and, in <code>properties</code>, each
+column&rsquo;s key, each the <code>{set, key}</code> to <code>set_property</code> with that owner, or
+null for a value worked out or a library&rsquo;s alone; a row combining several
+owners has <code>owners</code> and no <code>edit</code> (<a href="drawing-annotations.md#bills-of-materials">Bill of Materials
+editing</a>
+).</li>
+</ul>
+<h2 data-hextra-search-id="order-lists">Order lists<span class="hx:absolute hx:-mt-20" id="order-lists"></span>
+    <a href="#order-lists" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong><code>unresolved</code></strong>: a part with several articles of the supplier and none
+chosen: <code>designation</code>, <code>name</code>, <code>pieces</code> and <code>choice</code> (<code>name</code>, <code>owner</code>,
+<code>set</code>, <code>key</code>, <code>articles</code>: each <code>part_number</code>, <code>shop_part_number</code>,
+<code>material</code>). An article is never chosen silently. Choose one with
+<code>set_property</code> of the <code>owner</code>, <code>set</code> (<code>Order Articles</code>), <code>key</code> (the
+supplier&rsquo;s id) and the article&rsquo;s <code>part_number</code> as the <code>value</code>; it is
+kept with the design. <code>remove_property</code> takes the choice away. A choice
+the library no longer has counts as none.</li>
+</ul>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;order_list&#34;</span>, <span style="color:#f92672">&#34;supplier&#34;</span>: <span style="color:#e6db74">&#34;wurth&#34;</span>, <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;FI&#34;</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>, <span style="color:#f92672">&#34;owner&#34;</span>: <span style="color:#e6db74">&#34;C5&#34;</span>, <span style="color:#f92672">&#34;set&#34;</span>: <span style="color:#e6db74">&#34;Order Articles&#34;</span>, <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;wurth&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;0096 6 20&#34;</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;order_list&#34;</span>, <span style="color:#f92672">&#34;supplier&#34;</span>: <span style="color:#e6db74">&#34;Acme&#34;</span>, <span style="color:#f92672">&#34;pack_suppliers&#34;</span>: [<span style="color:#e6db74">&#34;Acme&#34;</span>],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;packs&#34;</span>: [{<span style="color:#f92672">&#34;part_number&#34;</span>: <span style="color:#e6db74">&#34;R-4&#34;</span>, <span style="color:#f92672">&#34;packs&#34;</span>: <span style="color:#ae81ff">3</span>, <span style="color:#f92672">&#34;pieces&#34;</span>: <span style="color:#ae81ff">25</span>}]}]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>A supplier that sells none of the parts and names none of them, a region
+that is no code and a form the supplier does not have are refused in
+words.</p>
+<h2 data-hextra-search-id="bills-of-materials">Bills of Materials<span class="hx:absolute hx:-mt-20" id="bills-of-materials"></span>
+    <a href="#bills-of-materials" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>BOM Structure</strong> says how a component enters a Bill of Materials. It is
+the property <code>Bill of Materials / BOM Structure</code> (text) and works as a
+library&rsquo;s values do: worked out when asked for and never written to the
+design file, <code>Purchased</code> for a library part that is not cut to length (a
+BUILD part with a length is made from its stock), <code>Reference</code> for a
+connector and its screws that are ordered mounted in their profile
+(<a href="build.md#connections">Connections</a>
+), <code>Normal</code> otherwise. A
+value the user sets with <code>set_property</code> in that set and key is stored and
+overrides it; the property then shows <code>edited</code> with the worked-out value
+as its <code>source_value</code> (its <code>source_of_value</code> <code>computed</code>). The property
+gives the five <code>choices</code>; another value is refused (<code>BOM Structure is one of Normal, Purchased, Phantom, Reference, Inseparable, not Maybe</code>), and
+the set and key are written as here whatever their case.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>, <span style="color:#f92672">&#34;owner&#34;</span>: <span style="color:#e6db74">&#34;C2&#34;</span>, <span style="color:#f92672">&#34;set&#34;</span>: <span style="color:#e6db74">&#34;Bill of Materials&#34;</span>, <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;BOM Structure&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#e6db74">&#34;Phantom&#34;</span>},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;parts_list&#34;</span>, <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#e6db74">&#34;structured&#34;</span>, <span style="color:#f92672">&#34;properties&#34;</span>: [<span style="color:#e6db74">&#34;BOM Structure&#34;</span>]},
+</span></span><span style="display:flex;"><span> {<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;parts_list&#34;</span>, <span style="color:#f92672">&#34;view&#34;</span>: <span style="color:#e6db74">&#34;parts&#34;</span>, <span style="color:#f92672">&#34;bom_structure&#34;</span>: [<span style="color:#e6db74">&#34;Purchased&#34;</span>]}]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Grouping identical parts.</strong> <code>{&quot;query&quot;: &quot;parts_list&quot;, &quot;group_identical&quot;: true}</code> (false when left out) combines equal measured parts. In the list
+of every component: single-body components have component rows; root
+bodies and the bodies of unstructured multi-body components have <code>body</code>
+rows instead of also being counted as a component row. Explicit
+feature-created, linked and library parts keep their component identity
+(including multi-body parts and their separate purchased-item rows). So
+does a component with a part number of its own (the row&rsquo;s <code>part_number</code>:
+Identity › Part number, which Insert › Component from Web sets from the
+file&rsquo;s name, or a library or BUILD part&rsquo;s): it is one row with <code>body</code> null
+and its quantity by its placements, whatever its body count, so a
+downloaded bearing of nine bodies is one bearing. A multi-body component
+without a part number keeps a row per body. Bodyless component rows remain
+available, and purchased items remain separate. Each row has
+<code>group_names</code> for the source names and its summed <code>quantity</code>. Library,
+supplier and requested <code>properties</code> columns come from the first source.
+Grouping is a query only: it changes no saved state, body or undo item.
+The model&rsquo;s internal component and library list and the BUILD cut list
+keep their own contracts.</p>
+<p><strong>Editing a row&rsquo;s owner.</strong> Each <code>parts_list</code> row (every view) of one owner
+has <code>owner</code>: its component&rsquo;s id (<code>C3</code>, shared by its occurrences) or, for
+a body listed on its own, the body&rsquo;s (<code>F7.b0</code>); and <code>edit</code>:
+<code>part_number</code>, <code>supplier</code> and, in <code>properties</code>, each column&rsquo;s key, each
+the <code>{set, key}</code> to <code>set_property</code> with that owner (the set the owner
+stores it in, its own sets first; else the set <code>Set/Key</code> names; else the
+set the design keeps that key in; else <code>Identity</code>), or null for a value
+worked out or a library&rsquo;s alone (<code>Computed</code>, <code>Library</code>, <code>Mass</code>,
+<code>Designation</code>, <code>Version</code>…), which stays read-only. A row combining several
+owners (Group identical parts, or equal library parts: <a href="linked-designs.md#the-parts-list">The parts
+list</a>
+) has <code>owners</code>, their count, and no
+<code>edit</code>.
+A component&rsquo;s own <code>Supplier</code> comes before its library&rsquo;s, which
+<code>Library/Supplier</code> and <code>supplier_parts</code> keep. A body listed on its own has
+its own <code>part_number</code>, <code>supplier</code> and property columns, a standing
+<code>Identity/Part number</code> in <code>property_sets</code>, and a drawing&rsquo;s parts list&rsquo;s
+body row reads them. The project&rsquo;s part numbering is in <a href="documents.md#part-numbering">Part
+numbering</a>
+ (<code>bom_cell_target</code> in
+<code>document/properties.rs</code>).
+<strong>Flat Pattern parts on cut sheets.</strong> <code>add_cut_sheet_parts</code> with <code>&quot;flat&quot;: true</code>
+put the bodies&rsquo; Flat Patterns on a cut sheet: <a href="manufacturing.md#flat-pattern-parts-marks-and-tears">Flat Pattern parts, marks and
+tears</a>
+.</p>
+<h3 data-hextra-search-id="print-profiles--the-print-property-sets">Print profiles &gt; The Print property sets<span class="hx:absolute hx:-mt-20" id="print-profiles--the-print-property-sets"></span>
+    <a href="#print-profiles--the-print-property-sets" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>On a component (<code>C0</code> the root: the design&rsquo;s), an occurrence or a body
+(<a href="parameters.md#properties">Properties</a>
+):</p>
+<ul>
+<li>
+<p><code>Print Printer</code> and <code>Print Process</code> hold the profile chosen there
+(<code>profile</code>, of the own type <code>Print printer profile</code> or <code>Print process profile</code>, whose values are the design&rsquo;s profiles of the kind) and
+values set there under MitCad&rsquo;s keys, typed by the key: yes/no,
+integers, lengths in mm (<code>length</code>, shown in the design&rsquo;s units), areas
+and volumes, other numbers with their unit as a label (<code>°C</code>, <code>mm/s</code>,
+percentages <code>%</code>), a number or a percentage, text, colours and outlines
+as text, choices as an own type <code>Print &lt;key&gt;</code> with the choices as its
+values. <code>set_property</code> takes the key and a value of it (its <code>type</code> and
+<code>unit</code> are the key&rsquo;s); a key of another set, a value not of the key, a
+profile the design has not and a key kept per slicer are refused.
+The queries give each such property its plain <code>name</code> too. The profile
+choice is the undo step <code>Use Printer Bench printer</code> (<code>Use Process ...</code>); with <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>) and <code>project</code> the
+<code>profile</code> value is that library&rsquo;s item, copied in first (or the
+design&rsquo;s copy of it reused) in the same undo step.</p>
+</li>
+<li>
+<p><code>Print Filament</code> is the material&rsquo;s (<code>edit_material</code>): <code>set_property</code>
+refuses it.</p>
+</li>
+</ul>
+<p><code>set_property</code> of <code>Print Process</code> answers with <code>warnings</code> when a body then
+prints 100 % sparse infill in a pattern that does not work at it
+(<a href="#100--infill-and-its-patterns">100 % infill</a>
+).</p>
+<p><strong>A body&rsquo;s own values from the Make tab.</strong> The Make tab&rsquo;s body card adds
+and clears a body&rsquo;s own print values with the property commands; there
+is no command of its own:</p>
+<ul>
+<li><strong>Add Print Value…</strong> sets the chosen printer or process key on the
+body at the value the body prints with: <code>set_property</code> with the
+body&rsquo;s uid as <code>owner</code>, <code>set</code> <code>Print Process</code> (or <code>Print Printer</code>), the
+key and the <code>value</code> that <code>print_settings</code> gives for the body (its
+<code>values[].value</code>, as the profile or the nearer level holds it). One
+undo step, <code>Set perimeters</code>. A value typed on the card afterwards is
+another <code>set_property</code> (<code>Set perimeters</code> again). 100 % infill can bring
+the pattern with it, a second <code>set_property</code> before it in the same undo
+step (<a href="#100--infill-and-its-patterns">100 % infill</a>
+).</li>
+</ul>
+<h2 data-hextra-search-id="100--infill-and-its-patterns">100 % infill and its patterns<span class="hx:absolute hx:-mt-20" id="100--infill-and-its-patterns"></span>
+    <a href="#100--infill-and-its-patterns" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>At 100 % the sparse infill is solid, and a slicer lays it only in a pattern
+it can also lay a top surface in: <code>rectilinear</code>, <code>alignedrectilinear</code>,
+<code>concentric</code>, <code>hilbertcurve</code>, <code>archimedeanchords</code> and <code>octagramspiral</code>.
+With another it asks to change the pattern or refuses the print. The rule
+holds for every <code>dialect</code> but <code>cura</code>. It is in one place,
+<code>core/print-keys/src/full_infill.rs</code>, and <code>print_keys</code> gives it with
+<code>fill_pattern</code>:</p>
+<ul>
+<li>
+<p><strong>Nothing is changed by itself.</strong> <code>set_property</code>, <code>edit_print_profile</code>
+and the rest set what they are given, and a design that has such a pair
+keeps it. (The application&rsquo;s fields set <code>stand_in</code> with 100 %, in one
+undo step.)</p>
+</li>
+<li>
+<p><strong><code>set_property</code></strong> of <code>fill_density</code>, <code>fill_pattern</code> or <code>profile</code> in
+<code>Print Process</code> answers with <code>warnings</code> when bodies that take one of the
+two from that owner then print 100 % in a pattern that does not work, or
+in none that is set: one line per case, the bodies&rsquo; names first. The
+slicer is the design&rsquo;s: the one its printer is a preset of, else Bambu
+Studio.</p>
+</li>
+</ul>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;set_property&#34;</span>, <span style="color:#f92672">&#34;owner&#34;</span>: <span style="color:#e6db74">&#34;F1.b0&#34;</span>, <span style="color:#f92672">&#34;set&#34;</span>: <span style="color:#e6db74">&#34;Print Process&#34;</span>, <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;fill_density&#34;</span>, <span style="color:#f92672">&#34;value&#34;</span>: <span style="color:#ae81ff">100</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

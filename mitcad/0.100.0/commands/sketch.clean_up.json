@@ -1,0 +1,130 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.clean_up",
+    "path": "Sketch repair for imported outlines",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Clean Up: Remove Duplicates, Join Open Ends (tolerance, bridge only when given), Merge Regions (merge_regions) and Fit to Lines and Arcs (fit, with fit_tolerance, max_angle, keep_originals), then Check Sketch (v_carve), as one undo step. Result: changed, repair {before, after, duplicates, joined, merged, fitted, problems, kinds, unresolved, tolerated, tolerance, bridge}. Its reference: model_reference {\"command\": \"sketch.clean_up\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.clean_up",
+          "sketch": "F1"
+        },
+        {
+          "cmd": "sketch.clean_up",
+          "fit": true,
+          "merge_regions": true,
+          "sketch": "F1"
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "sketch"
+          ]
+        },
+        {
+          "required": [
+            "drawing_sketch"
+          ]
+        }
+      ],
+      "properties": {
+        "bridge": {
+          "description": "Wider gaps up to this are closed with lines, mm; none when left out",
+          "type": "number"
+        },
+        "cmd": {
+          "const": "sketch.clean_up"
+        },
+        "curves": {
+          "description": "Only these curves (c<n>); all the sketch's own profile curves when left out",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "drawing_sketch": {
+          "additionalProperties": false,
+          "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+          "properties": {
+            "drawing": {
+              "description": "The drawing by uid or name",
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "view": {
+              "description": "The view's number on the drawing",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "drawing",
+            "view",
+            "sketch"
+          ],
+          "type": "object"
+        },
+        "fit": {
+          "default": false,
+          "description": "Fit splines and polylines to lines and arcs",
+          "type": "boolean"
+        },
+        "fit_tolerance": {
+          "description": "Fit to Lines and Arcs' tolerance, mm; default 0.01",
+          "type": "number"
+        },
+        "keep_originals": {
+          "default": false,
+          "description": "Keep the fitted curves as construction geometry",
+          "type": "boolean"
+        },
+        "max_angle": {
+          "description": "Fit to Lines and Arcs' corner angle, degrees; default 30",
+          "type": "number"
+        },
+        "merge_regions": {
+          "default": false,
+          "description": "Weld overlapping closed outlines",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "Join Open Ends' tolerance, mm; default 0.05",
+          "type": "number"
+        },
+        "v_carve": {
+          "default": false,
+          "description": "Check as V-Carve takes the outlines",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "sketch.clean_up",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch repair for imported outlines",
+    "sections": [],
+    "text": "Sketch repair for imported outlines\n\n| Command | Fields | What it does |\n|---|---|---|\n| `sketch.clean_up` | `curves`, `tolerance`, `bridge`, `merge_regions` (default false), `fit` (default false), `fit_tolerance`, `max_angle`, `keep_originals`, `v_carve` | Remove Duplicates, Join Open Ends, Merge Regions (with `merge_regions`), Fit to Lines and Arcs (with `fit`), then Check Sketch, as one undo step |\n\n## Sketch repair for imported outlines\n\n```json\n{\"cmd\": \"sketch.clean_up\", \"sketch\": \"F1\", \"tolerance\": 0.05, \"merge_regions\": true}\n```\n\n**What a joined point keeps.** Two points the repairs make one keep what\nnamed either, as a `coincident` that merges two ends does: constraints,\ndimensions, text frames and a circular pattern's centre name the kept\npoint, which is fixed when either was; a `symmetric` pair that becomes one\npoint becomes a `coincident` on its axis. A point of a pattern's originals\nor copies, of a block instance or of an offset of a spline or an ellipse\nis the one kept; where both are such points, Join Open Ends holds them\ntogether with a `coincident` instead, and Remove Duplicates leaves the\ncurve.\n\n**Answers.** Every repair is worked out on a copy first: when it would\nchange nothing the design stays as it is, with no undo step, and the\nanswer has `changed` false and `made` `[]`. Otherwise it is one undo step\n(`Join Open Ends in Sketch1`, `Close with a Line in …`, `Remove\nDuplicates in …`, `Merge Regions in …`, `Fit to Lines and Arcs in …`,\n`Check Sketch in …`, `Clean Up in …`) with the editing commands' fields\nand `changed` true. `repair` holds what it did:\n\n- `sketch.clean_up`: `before`, `after`, `duplicates`, `joined` (Join Open\n  Ends' `repair`), `merged` and `fitted` (null when not run), and Check\n  Sketch's `problems`, `kinds`, `unresolved`, `tolerated`.\n",
+    "truncated": false
+  }
+]

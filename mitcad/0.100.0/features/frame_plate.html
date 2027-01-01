@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>frame_plate – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Frame plates
+Native reference text Frame plates Base plates, end plates, splice plates and gussets of a steel frame (the app’s Frame Plate). build_frame_plate puts them on profiles and tubes cut to length. Each plate is a BUILD part of its own: a component named &lt;member&gt; Base Plate, … End Plate, … Splice Plate or … Gusset (role frame_plate, no library source) whose body is a frame_plate feature, joined to its member’s end frame by a rigid joint, flipped. It is worked out from its members at every recompute, so it follows when they move, turn, get longer or change size. It has its member’s material and look." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/features/frame_plate.html" itemprop="url" />
+
+<meta property="og:title" content="frame_plate">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Frame plates
+Native reference text
+    Frame plates
+    Base plates, end plates, splice plates and gussets of a steel frame (the
+app&rsquo;s Frame Plate). build_frame_plate puts them on profiles and tubes
+cut to length. Each plate is a BUILD part of its own: a component named
+&lt;member&gt; Base Plate, … End Plate, … Splice Plate or … Gusset
+(role frame_plate, no library source) whose body is a frame_plate
+feature, joined to its member&rsquo;s end frame by a rigid joint, flipped. It
+is worked out from its members at every recompute, so it follows when
+they move, turn, get longer or change size. It has its member&rsquo;s material
+and look.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/features/frame_plate.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="frame_plate">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Frame plates
+Native reference text Frame plates Base plates, end plates, splice plates and gussets of a steel frame (the app’s Frame Plate). build_frame_plate puts them on profiles and tubes cut to length. Each plate is a BUILD part of its own: a component named &lt;member&gt; Base Plate, … End Plate, … Splice Plate or … Gusset (role frame_plate, no library source) whose body is a frame_plate feature, joined to its member’s end frame by a rigid joint, flipped. It is worked out from its members at every recompute, so it follows when they move, turn, get longer or change size. It has its member’s material and look.">
+	<meta itemprop="wordCount" content="1443">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="frame_plate">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Frame plates
+Native reference text Frame plates Base plates, end plates, splice plates and gussets of a steel frame (the app’s Frame Plate). build_frame_plate puts them on profiles and tubes cut to length. Each plate is a BUILD part of its own: a component named &lt;member&gt; Base Plate, … End Plate, … Splice Plate or … Gusset (role frame_plate, no library source) whose body is a frame_plate feature, joined to its member’s end frame by a rigid joint, flipped. It is worked out from its members at every recompute, so it follows when they move, turn, get longer or change size. It has its member’s material and look.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-features" aria-current="true"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>frame_plate</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/features/frame_plate.json">Native JSON</a>
+</p>
+<p>Frame plates</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h2 data-hextra-search-id="frame-plates">Frame plates<span class="hx:absolute hx:-mt-20" id="frame-plates"></span>
+    <a href="#frame-plates" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Base plates, end plates, splice plates and gussets of a steel frame (the
+app&rsquo;s Frame Plate). <code>build_frame_plate</code> puts them on profiles and tubes
+cut to length. Each plate is a BUILD part of its own: a component named
+<code>&lt;member&gt; Base Plate</code>, <code>… End Plate</code>, <code>… Splice Plate</code> or <code>… Gusset</code>
+(role <code>frame_plate</code>, no library source) whose body is a <code>frame_plate</code>
+feature, joined to its member&rsquo;s end frame by a rigid joint, flipped. It
+is worked out from its members at every recompute, so it follows when
+they move, turn, get longer or change size. It has its member&rsquo;s material
+and look.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_frame_plate&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;base&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;at&#34;</span>: [{<span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C2&#34;</span>, <span style="color:#f92672">&#34;end&#34;</span>: <span style="color:#e6db74">&#34;a&#34;</span>}, {<span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C3&#34;</span>, <span style="color:#f92672">&#34;end&#34;</span>: <span style="color:#e6db74">&#34;a&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thickness&#34;</span>: <span style="color:#ae81ff">10</span>, <span style="color:#f92672">&#34;overhang&#34;</span>: [<span style="color:#ae81ff">40</span>], <span style="color:#f92672">&#34;holes&#34;</span>: <span style="color:#ae81ff">4</span>, <span style="color:#f92672">&#34;bolt&#34;</span>: <span style="color:#e6db74">&#34;M12&#34;</span>, <span style="color:#f92672">&#34;edge_distance&#34;</span>: <span style="color:#ae81ff">20</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_frame_plate&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;end&#34;</span>, <span style="color:#f92672">&#34;at&#34;</span>: [{<span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C4&#34;</span>, <span style="color:#f92672">&#34;end&#34;</span>: <span style="color:#e6db74">&#34;b&#34;</span>}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thickness&#34;</span>: <span style="color:#e6db74">&#34;8 mm&#34;</span>, <span style="color:#f92672">&#34;overhang&#34;</span>: [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">40</span>, <span style="color:#ae81ff">40</span>], <span style="color:#f92672">&#34;holes&#34;</span>: <span style="color:#ae81ff">4</span>, <span style="color:#f92672">&#34;bolt&#34;</span>: <span style="color:#e6db74">&#34;M10&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;bolts&#34;</span>: {<span style="color:#f92672">&#34;screw&#34;</span>: <span style="color:#e6db74">&#34;iso4017&#34;</span>, <span style="color:#f92672">&#34;washer&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;nut&#34;</span>: <span style="color:#66d9ef">true</span>}}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;build_frame_plate&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;gusset&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;at&#34;</span>: [{<span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C2&#34;</span>, <span style="color:#f92672">&#34;other&#34;</span>: <span style="color:#e6db74">&#34;C5&#34;</span>, <span style="color:#f92672">&#34;near&#34;</span>: [<span style="color:#ae81ff">60</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">900</span>]}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thickness&#34;</span>: <span style="color:#e6db74">&#34;6 mm&#34;</span>, <span style="color:#f92672">&#34;leg1&#34;</span>: <span style="color:#ae81ff">80</span>, <span style="color:#f92672">&#34;leg2&#34;</span>: <span style="color:#ae81ff">60</span>, <span style="color:#f92672">&#34;corner_cut&#34;</span>: <span style="color:#ae81ff">10</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><code>kind</code>:
+<ul>
+<li><code>base</code>: a plate across a member&rsquo;s end.</li>
+<li><code>end</code>: a plate in the place of the member&rsquo;s last thickness, bolted to
+the member the end stands against. Against that member&rsquo;s side the
+bolts go through its wall too; against its end (two members in line)
+both ends get a plate, the second one <em>mated</em>. An end that meets no
+member is refused.</li>
+<li><code>splice</code>: a flat plate on a side of two members in line, over their
+joint; without holes it is one to weld.</li>
+<li><code>gusset</code>: a plate in the corner of two members at any angle.</li>
+</ul>
+</li>
+<li><code>at</code>: the places. <code>component</code> is the member, <code>end</code> (<code>a</code>, <code>b</code>) its end,
+left out the one that meets the other member; <code>other</code> and <code>other_end</code>
+the other member; <code>near</code> a point near the corner or the side meant, in
+the design&rsquo;s coordinates. A gusset without <code>other</code> goes in the member&rsquo;s
+corner nearest to <code>near</code> (else to <code>end</code>). A member that runs on both ways
+past a corner has its gusset on the side of <code>near</code>. <code>component</code> may be a
+frame plate instead: its own place. <strong>A place that has its plate has it
+changed</strong>, not doubled (a base plate becomes an end plate and the other
+way round; the other kinds stay what they are).</li>
+<li><code>thickness</code>: greater than 0.</li>
+<li><code>width</code> and <code>depth</code> (base, end: across the member along its x and y; a
+splice plate&rsquo;s width across the members, its depth along them), else
+<code>overhang</code>: one value for every side, or four, to −x, +x, −y and +y of
+the member, so an end plate can be taller to one side. A splice plate
+without them is as wide as the member and twice as long.</li>
+<li><code>corner</code> (<code>sharp</code>, <code>chamfer</code>, <code>round</code>) with <code>corner_size</code>.</li>
+<li><code>holes</code>: 0, 2, 4, 6 or 8, in even rows along the two sides, their
+middles <code>edge_distance</code> from the edges (left out: twice the diameter);
+<code>hole_diameter</code>, left out the clearance hole of <code>bolt</code> (<code>M12</code>) in <code>fit</code>
+(<code>fine</code>, <code>normal</code>, <code>coarse</code>); <code>slot_length</code> over all and
+<code>slot_direction</code> (<code>x</code>, <code>y</code>) for slots.</li>
+<li><code>direction</code> of a base plate: <code>outward</code> (past the end) or <code>inward</code> (the
+member shortened by the thickness, the plate in its place).</li>
+<li><code>level</code> of a base plate: <code>none</code>, <code>up</code> (square to the design&rsquo;s up
+direction) or <code>plane</code> with <code>plane</code> (a <code>geom_ref</code> to a plane or a flat
+face, seen in the occurrence path <code>plane_at</code>): the plate is level though
+its member leans, up to 80 degrees, and the member&rsquo;s end is cut to it.
+Its miter, if it has one, goes.</li>
+<li><code>side</code> of a splice plate (<code>x</code>, <code>-x</code>, <code>y</code>, <code>-y</code> of the member&rsquo;s end
+frame; left out the side towards <code>near</code>, else the one that looks up),
+<code>both_sides</code> a plate on the opposite side too: its bolts then go through
+everything between.</li>
+<li><code>through</code>: an end or splice plate&rsquo;s bolts go through the whole member,
+not only its first wall.</li>
+<li>A gusset&rsquo;s <code>leg1</code> and <code>leg2</code> (left out: as <code>leg1</code>) along the members
+from their inner corner, <code>shape</code> (<code>triangle</code>, <code>clipped</code>: its tips cut
+off square to the legs, <code>nose</code> high, left out the thickness),
+<code>corner_cut</code> (its inner corner cut off, room for the members&rsquo; weld),
+<code>position</code> (<code>middle</code>, <code>side1</code>, <code>side2</code>) with <code>offset</code> across the
+members, and <code>spacing</code>: two gussets, that far apart middle to middle.</li>
+<li><code>bolts</code> of an end or a splice plate: Mount Component&rsquo;s hardware
+(<code>screw</code>, <code>washer</code>, <code>nut</code>, <code>length</code>, <code>library</code>, <code>screw_part</code>,
+<code>washer_part</code>, <code>size</code>). Bolts, washers and nuts from the library are put
+in every hole that has something behind it, each bolt long enough for
+what it holds together, its washers, its nut and 2 mm. The length is the
+next one the library has. Left out: no bolts. Changing the plate makes
+its bolts anew, or takes them away.</li>
+<li><code>standards_region</code>: the region whose standards the bolts are named by, as
+<a href="#the-standard-a-part-is-named-by">a part&rsquo;s own</a>
+; a plate that has bolts
+already keeps theirs.</li>
+</ul>
+<p>The answer lists the <code>plates</code> (<code>component</code>, <code>occurrence</code>, <code>kind</code>,
+<code>member</code>, <code>end</code>, <code>other</code>, <code>name</code>, <code>designation</code>, <code>new</code>), their <code>count</code>,
+the <code>bolts</code> (components) and <code>warnings</code>; one undo step, <code>Base Plate &lt;member&gt;</code> (<code>Base Plate x&lt;n&gt;</code> for several).</p>
+<p><strong>Warnings, in words.</strong> A hole nearer to an edge than 1.2 times its
+diameter; a bolt&rsquo;s head that does not lie flat on the plate; a hole that
+meets the member&rsquo;s wall; a hole with nothing behind it; a bolt too short.</p>
+<p><strong>Refusals, in words.</strong> A mitered end without <code>level</code>; a plate that would
+be inside another component of the frame; members that do not meet, or run
+in line (a gusset); a gusset longer than its member from the corner on; a
+splice on a round member; an end with an end cap or a cope; holes that do
+not fit on the plate or run into each other; a part that is no profile cut
+to length. <code>build_edit</code> refuses to miter an end that has a plate which is
+not level.</p>
+<p><strong>Removing.</strong> A member&rsquo;s record lists its plates among what it <code>adds</code>:
+they go with it (<code>build_remove</code>), with their bolts and the holes they
+made, and a plate goes with either of its members. A plate removed alone
+gives its member its length back. Both plates of a pair go together; a
+gusset of two goes alone.</p>
+<p><strong>The features.</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;frame_plate&#34;</span>, <span style="color:#f92672">&#34;kind&#34;</span>: <span style="color:#e6db74">&#34;base&#34;</span>, <span style="color:#f92672">&#34;member&#34;</span>: <span style="color:#e6db74">&#34;F7&#34;</span>, <span style="color:#f92672">&#34;end&#34;</span>: <span style="color:#e6db74">&#34;a&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;thickness&#34;</span>: <span style="color:#ae81ff">10</span>, <span style="color:#f92672">&#34;overhang&#34;</span>: [<span style="color:#ae81ff">40</span>], <span style="color:#f92672">&#34;holes&#34;</span>: <span style="color:#ae81ff">4</span>, <span style="color:#f92672">&#34;hole_diameter&#34;</span>: <span style="color:#ae81ff">14</span>, <span style="color:#f92672">&#34;edge_distance&#34;</span>: <span style="color:#ae81ff">20</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;plate_cut&#34;</span>, <span style="color:#f92672">&#34;member&#34;</span>: <span style="color:#e6db74">&#34;F9&#34;</span>, <span style="color:#f92672">&#34;plate&#34;</span>: <span style="color:#e6db74">&#34;F12&#34;</span>, <span style="color:#f92672">&#34;holes&#34;</span>: <span style="color:#66d9ef">true</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>FramePlate&lt;n&gt;</code> (<code>frame_plate</code>) has the fields above, <code>member</code> and <code>other</code>
+the members&rsquo; derived parts, <code>links</code> where they are seen (by their bodies:
+<code>source</code> the member&rsquo;s occurrence path, <code>target</code> the plate&rsquo;s), <code>mated</code> for
+the second plate of a pair and <code>bolt</code> the bolt&rsquo;s size. Its body <code>&lt;F&gt;.b0</code>
+lies flat in its component, the thickness from z = 0 up, with an
+extrusion&rsquo;s face names; its frames are <code>&lt;F&gt;:mount(seat)</code> and, for hole
+<code>i</code>, <code>&lt;F&gt;:mount(bolt&lt;i&gt;)</code> (under the bolt&rsquo;s head, z along the shank) and
+<code>&lt;F&gt;:mount(nut&lt;i&gt;)</code> (on the far side of what the bolt holds, z towards
+it). <code>PlateCut&lt;n&gt;</code> (<code>plate_cut</code>) is a feature of a member: with <code>level</code> its
+end cut to the level plate, the cut keeping the end&rsquo;s face name, with
+<code>holes</code> the plate&rsquo;s bolt holes through it.</p>
+<p><strong>Queries.</strong> <code>build_frame_plates</code> lists the design&rsquo;s <code>plates</code>:
+<code>component</code>, <code>feature</code>, <code>lead</code> (the plate a second one goes with), <code>kind</code>,
+<code>member</code>, <code>end</code>, <code>other</code>, <code>other_end</code>, <code>designation</code> (<code>Plate 120 x 120 x 10</code>), <code>size</code>, <code>area</code>, <code>holes_text</code>, <code>thickness_mm</code>, <code>fields</code> (the
+command&rsquo;s fields, lengths as their expressions), <code>given</code> (its <code>bolts</code>,
+<code>fit</code>, <code>offset</code>, <code>spacing</code> and <code>standards_region</code> as they were given) and
+<code>bolts</code>. With
+<code>input</code> (the fields of <code>build_frame_plate</code>) it also previews without
+changing the design: <code>preview</code>, each place with <code>component</code>, <code>name</code>,
+<code>end</code>, <code>other</code>, <code>existing</code>, its <code>plates</code> (<code>outline</code> and <code>holes</code> as points
+in the design&rsquo;s coordinates, <code>along</code> the vector across the thickness,
+<code>size</code>, <code>thickness</code>, <code>area</code>), <code>warnings</code>, <code>hole_problems</code> (<code>text</code> and the
+point <code>at</code>) and <code>bolts</code> (<code>size</code>, <code>length</code>); and <code>problems</code>, each refusal
+with the <code>component</code> it is about and its <code>text</code>.</p>
+<p><code>build_parts</code> gives a plate its <code>frame_plate</code> (as the query&rsquo;s entries) and
+its <code>designation</code>, a member its <code>frame_plates</code> (<code>{&quot;a&quot;, &quot;b&quot;}</code>: the base or
+end plate there). <code>build_cut_list</code> lists the plates in <code>plates</code> with the
+end caps, equal ones in one row: <code>designation</code>, <code>width</code>, <code>height</code>,
+<code>thickness</code>, <code>area</code>, <code>holes</code> (<code>4 x 14 mm</code>), <code>material</code>, <code>mass</code>,
+<code>quantity</code>, <code>frame</code> (true for these, false for an end cap&rsquo;s); a member&rsquo;s bolt holes are in its row&rsquo;s machining, and a member
+cut to a level plate has <code>level</code> (<code>{&quot;a&quot;, &quot;b&quot;}</code>, radians) and the length to
+saw, its longest side. A plate goes on a cut sheet by its body like any
+other plate, with its holes.</p>
+<p>Code: <code>core/model/src/features/frame_plate.rs</code>,
+<code>core/model/src/features/frame_plate/shape.rs</code>,
+<code>core/model/src/features/plate_cut.rs</code>,
+<code>core/model-build/src/frame_plate.rs</code>; tests
+<code>core/model-tests/build-frames/src/frame_plate_tests.rs</code>, the command line
+test <code>cli.build_frame_plates</code> and the UI test
+<code>tools/ui-build-frame-plate-test.sh</code>.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

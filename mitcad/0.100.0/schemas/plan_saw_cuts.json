@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A saw plan: rectangular sheet parts cut from sheets with straight cuts from edge to edge, for a table or panel saw, on the fewest sheets; then the largest useful piece is left over in one, with the least sawing (sheets ripped into strips, few cuts and fence settings). Without drawing a new plan of every visible sheet part of the design, kept in the component's Drawings folder with a page for each different sheet; with drawing that plan with the given fields changed. With drawing alone the plan is computed again from the design as it is now. Parts of each thickness and material get sheets of their own. The grain runs along a sheet's longer side. Result: drawing, name, component, count, groups (thickness, material, count, bound, optimal, used, largest_left_over, sheets with their parts, steps and notes), warnings. Its reference: model_reference {\"command\": \"plan_saw_cuts\"}.",
+  "examples": [
+    {
+      "cmd": "plan_saw_cuts",
+      "stocks": [
+        {
+          "height": 2440,
+          "width": 1220
+        }
+      ]
+    },
+    {
+      "cmd": "plan_saw_cuts",
+      "drawing": "Saw Plan 1"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "plan_saw_cuts"
+    },
+    "component": {
+      "description": "The component whose Drawings folder a new plan goes to; the root when left out",
+      "type": "string"
+    },
+    "drawing": {
+      "description": "The saw plan to change, by id or name; left out, a new one",
+      "type": "string"
+    },
+    "kerf": {
+      "description": "The saw's kerf; 4 mm in a new plan: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "name": {
+      "description": "Its name",
+      "type": "string"
+    },
+    "narrow": {
+      "description": "A strip over narrower than this is warned about; 10 mm in a new plan: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "parts": {
+      "description": "The parts; null, or left out of a new plan, for every visible sheet part of the design",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "around": {
+            "description": "A part that is no rectangle is sawn as the rectangle around it",
+            "type": "boolean"
+          },
+          "body": {
+            "description": "The sheet part's body, by uid",
+            "type": "string"
+          },
+          "count": {
+            "description": "How many; as many as the design places when left out",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "grain": {
+            "description": "The part's side along the sheet's grain: its longer side, its shorter side, or either (the default)",
+            "enum": [
+              "length",
+              "width",
+              "free"
+            ],
+            "type": "string"
+          },
+          "left_out": {
+            "description": "Made of other material: listed, not cut",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "stocks": {
+      "description": "The sheets there are; one of 1220 x 2440 when a new plan gives none",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "description": "How many there are for each thickness and material; as many as needed when left out",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "height": {
+            "description": "The sheet's length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "thickness": {
+            "description": "Only for parts of this thickness: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "width": {
+            "description": "The sheet's width: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "width",
+          "height"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "trim": {
+      "description": "What is trimmed off each edge of a sheet first; 0 in a new plan: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "plan_saw_cuts",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

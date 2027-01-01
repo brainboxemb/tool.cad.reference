@@ -1,0 +1,54 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_audit",
+    "path": "2D drafting > Purge, audit and overkill > `drafting_audit`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Finds what is wrong in a drawing (entities on missing layers or with missing line types, styles or blocks, invalid geometry, blocks holding themselves, references to missing entities, constraints on them, missing layer 0 or current entries, a next handle in use) and fixes it as one undo step; fix false only reports. Result: drawing, count, fixed, found (per defect its count, name in words, handles, left unfixed), message. Its reference: model_reference {\"command\": \"drafting_audit\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_audit",
+          "drawing": "D1",
+          "fix": false
+        },
+        {
+          "cmd": "drafting_audit",
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_audit"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "fix": {
+          "description": "Whether to fix what is found; left out, true; false changes nothing",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing"
+      ],
+      "title": "drafting_audit",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_audit`",
+    "sections": [
+      "`drafting_audit`"
+    ],
+    "text": "#### `drafting_audit`\n\n```json\n{\"cmd\": \"drafting_audit\", \"drawing\": \"D1\", \"fix\": false}\n```\n\n- Finds what is wrong in the drawing and, with `fix` (true when left\n  out), fixes it; `fix: false` changes nothing. What it finds, by its\n  id in `found`, and how it fixes it:\n  - `handle_seed`: the next handle already given out; moved past every\n    handle;\n  - `missing_layer_zero`: layer 0 made again;\n  - `missing_current`: a current layer, text style or dimension style\n    that does not exist; layer 0 and the `Standard` styles (made when\n    missing) become current;\n  - `self_holding_block`: blocks holding themselves, through others or\n    directly; the references closing the circle are erased;\n  - `invalid_geometry`: a coordinate that is no number, a negative\n    radius, a polyline without vertices, a line through no direction, a\n    reference scaled by zero; erased;\n  - `missing_block`, `missing_image`: references to a block, images to\n    a definition that does not exist; erased (a dimension's, table's or\n    multileader's block dropped and drawn from its definition);\n  - `missing_layer`: moved to layer 0; `missing_linetype`: by layer;\n    `missing_text_style`, `missing_dim_style`: the current one;\n    `missing_style` (multilines, multileaders, tables): the `Standard`\n    one or the first, left when there is none;\n  - `missing_entry_of_entry`: layers and styles naming an entry that does\n    not exist; `Continuous`, the current text style, by layer, no block;\n  - `missing_entity`: references to entities that do not exist (a\n    group's members, a hatch's boundary objects, a leader's annotation);\n    dropped; `lost_constraint`: constraints on them, deleted.\n- Answer: `drawing`, `count`, `fixed`, `found` (per defect: `count`,\n  `name` in words, as the command line's report shows it, `handles` of\n  what has it, at most 100, `left` unfixed), `message` (`Audit found 2\n  defects and fixed them.`). Undo label `Audit Drawing1`.\n\n",
+    "truncated": false
+  }
+]

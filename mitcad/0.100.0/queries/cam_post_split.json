@@ -1,0 +1,17 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "cam_post_split",
+      "setup": 1
+    },
+    "path": "CAM: posts, machines and tool libraries",
+    "permitted": true,
+    "purpose": "Plans one program per tool for a milling setup: each file's operations and the order the files run in.",
+    "query": "cam_post_split",
+    "section": "CAM: posts, machines and tool libraries",
+    "sections": [],
+    "text": "CAM: posts, machines and tool libraries\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_post_split` | `setup`, `copies` (as `cam_post`) | `{setup, files: [{number, tool, operations, names, after}]}`: a program for each tool of a milling setup, in the order they run ([CAM: Split output by tool](#cam-split-output-by-tool)) |\n\n### CAM: posts, machines and tool libraries > CAM: Split output by tool\n\n`cam_post_split` plans a program of its own for each tool of a milling\nsetup, for a machine whose tool is changed and its Z zero set\nbetween programs. It writes no G-code: each file is posted by `cam_post`\nwith the `operations` and the `after` it gives.\n\n```json\n{\"query\": \"cam_post_split\", \"setup\": 1}\n{\"query\": \"cam_post\", \"setup\": 1, \"operations\": [3, 4], \"after\": [2]}\n```\n\nThe app: **Split output by tool** in Post Process… (app/COMMANDS-3.md \"The\nCNC group\"). Code: `core/model-cam/src/document/cam/tool_split.rs`. Tests:\n`core/model-tests/cam/src/tool_split_8006_tests.rs`,\n`tools/ui-cam-post-split-test.sh`.\n",
+    "truncated": false
+  }
+]

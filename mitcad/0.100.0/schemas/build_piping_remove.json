@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Removes a placed piping component with what was placed with it: its joint, its bound length, the welds with the component before it and the bolts, washers and nuts in its holes. What is joined to it stays where it is. One undo step. Result: occurrence, name. model_reference {\"section\": \"Piping\"}. Its reference: model_reference {\"command\": \"build_piping_remove\"}.",
+  "examples": [
+    {
+      "cmd": "build_piping_remove",
+      "occurrence": "O2"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "build_piping_remove"
+    },
+    "occurrence": {
+      "description": "The placed component's occurrence",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence"
+  ],
+  "title": "build_piping_remove",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

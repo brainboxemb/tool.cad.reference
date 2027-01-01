@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>sheet_convert – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; sheet_convert
+Native reference text sheet_convert Convert to Sheet Metal: a body becomes a sheet of the rules, keeping its uid. face is the first panel’s front (slot 0), the material behind it; it stays where it is. It takes its rules as a Face does: a sheet_rules uid, or the rules’ definition inline (a sheet_rules feature is then added just before it in the same undo step). It is added and changed with add_feature and edit_feature, takes ordinary parameters, previews, undoes and is saved with the design; the geometry and its conventions are in docs/sheet-metal.md . The feature takes one of four routes, by the body and the fields given:" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/features/sheet_convert.html" itemprop="url" />
+
+<meta property="og:title" content="sheet_convert">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; sheet_convert
+Native reference text
+    sheet_convert
+    Convert to Sheet Metal: a body becomes a sheet of the rules, keeping its
+uid. face is the first panel&rsquo;s front (slot 0), the material behind it; it
+stays where it is. It takes its rules as a Face does: a sheet_rules uid,
+or the rules&rsquo; definition inline (a sheet_rules feature is then added just
+before it in the same undo step). It is added and changed with
+add_feature and edit_feature, takes ordinary parameters, previews,
+undoes and is saved with the design; the geometry and its conventions are
+in docs/sheet-metal.md
+.
+The feature takes one of four routes, by the body and the fields given:
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/features/sheet_convert.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sheet_convert">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; sheet_convert
+Native reference text sheet_convert Convert to Sheet Metal: a body becomes a sheet of the rules, keeping its uid. face is the first panel’s front (slot 0), the material behind it; it stays where it is. It takes its rules as a Face does: a sheet_rules uid, or the rules’ definition inline (a sheet_rules feature is then added just before it in the same undo step). It is added and changed with add_feature and edit_feature, takes ordinary parameters, previews, undoes and is saved with the design; the geometry and its conventions are in docs/sheet-metal.md . The feature takes one of four routes, by the body and the fields given:">
+	<meta itemprop="wordCount" content="7259">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sheet_convert">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; sheet_convert
+Native reference text sheet_convert Convert to Sheet Metal: a body becomes a sheet of the rules, keeping its uid. face is the first panel’s front (slot 0), the material behind it; it stays where it is. It takes its rules as a Face does: a sheet_rules uid, or the rules’ definition inline (a sheet_rules feature is then added just before it in the same undo step). It is added and changed with add_feature and edit_feature, takes ordinary parameters, previews, undoes and is saved with the design; the geometry and its conventions are in docs/sheet-metal.md . The feature takes one of four routes, by the body and the fields given:">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-features" aria-current="true"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>sheet_convert</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/features/sheet_convert.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; sheet_convert</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="sheet_convert">sheet_convert<span class="hx:absolute hx:-mt-20" id="sheet_convert"></span>
+    <a href="#sheet_convert" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Convert to Sheet Metal: a body becomes a sheet of the rules, keeping its
+uid. <code>face</code> is the first panel&rsquo;s front (slot 0), the material behind it; it
+stays where it is. It takes its rules as a Face does: a <code>sheet_rules</code> uid,
+or the rules&rsquo; definition inline (a <code>sheet_rules</code> feature is then added just
+before it in the same undo step). It is added and changed with
+<code>add_feature</code> and <code>edit_feature</code>, takes ordinary parameters, previews,
+undoes and is saved with the design; the geometry and its conventions are
+in <a href="../../../../docs/sheet-metal.md#implementation-notes-mitcad461">docs/sheet-metal.md</a>
+.
+The feature takes one of four routes, by the body and the fields given:</p>
+<ul>
+<li>with <code>bends</code>: the planar faces reached from <code>face</code> across the picked
+edges are the panels, each picked edge the virtual sharp of a bend
+(<a href="#convert-to-sheet-metal-a-plate-and-picked-bends">Convert to Sheet Metal: a plate and picked bends</a>
+);</li>
+<li>without <code>bends</code>, on a plate of the rules&rsquo; thickness behind a planar face:
+the plate becomes one panel (same subsection);</li>
+<li>without <code>bends</code>, on a body that is no plate of the picked face: the bends
+the body has formed as cylindrical faces are found and kept
+(<a href="#convert-to-sheet-metal-across-formed-bends">Convert to Sheet Metal: across formed bends</a>
+),
+walls that meet without a bend are ripped, hardware is set aside and
+countersunk holes are developed at one diameter
+(<a href="#convert-to-sheet-metal-walls-that-meet-items-set-aside-and-countersinks">Convert to Sheet Metal: walls that meet, items set aside and countersinks</a>
+);</li>
+<li><code>face</code> on a cylinder or a cone, or <code>development</code> <code>triangulated</code>: the
+curved face is developed exactly
+(<a href="#convert-to-sheet-metal-cylindrical-and-conical-faces">Convert to Sheet Metal: cylindrical and conical faces</a>
+,
+<a href="#convert-to-sheet-metal-mitred-gores-and-eccentric-cones">Convert to Sheet Metal: mitred gores and eccentric cones</a>
+)
+or approximately
+(<a href="#convert-to-sheet-metal-approximate-development-by-triangulation">Convert to Sheet Metal: approximate development by triangulation</a>
+).</li>
+</ul>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_convert&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F5.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F5:side(c1[c12,c4])&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;bends&#34;</span>:[<span style="color:#e6db74">&#34;E{F5:side(c1[c12,c4])|F5:side(c12[c10,c1])}&#34;</span>],<span style="color:#f92672">&#34;radius&#34;</span>:<span style="color:#ae81ff">3</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>rules</code></td>
+					<td>The sheet&rsquo;s rules: a <code>sheet_rules</code> uid, or the rules&rsquo; definition inline.</td>
+			</tr>
+			<tr>
+					<td><code>body</code></td>
+					<td>The body converted; it keeps its uid.</td>
+			</tr>
+			<tr>
+					<td><code>face</code></td>
+					<td>The first panel&rsquo;s front (slot 0): a planar face, or a cylindrical or conical one (or a surface within 1e-6 mm of one).</td>
+			</tr>
+			<tr>
+					<td><code>bends</code></td>
+					<td>Edges between two planar faces that become bends (none: no picked bends).</td>
+			</tr>
+			<tr>
+					<td><code>radius</code></td>
+					<td>The bends&rsquo; inside radius in place of the rules'.</td>
+			</tr>
+			<tr>
+					<td><code>rips</code></td>
+					<td>Edges picked as rips; each must be an edge the conversion rips anyway (below).</td>
+			</tr>
+			<tr>
+					<td><code>corner_gap</code></td>
+					<td>The gap between the faces at a rip, and the strip left out where a closed curved face is opened; default the rules&rsquo; thickness, above 0.</td>
+			</tr>
+			<tr>
+					<td><code>miter</code></td>
+					<td>How the faces meet at a rip: <code>bisect</code> (default), <code>earlier_runs_past</code> or <code>later_runs_past</code> (earlier and later in the order the faces are reached).</td>
+			</tr>
+			<tr>
+					<td><code>development</code></td>
+					<td><code>exact</code> (default) or <code>triangulated</code>.</td>
+			</tr>
+			<tr>
+					<td><code>triangles</code></td>
+					<td>The triangles of a <code>triangulated</code> development: a whole number from 2 to 4000, default 64.</td>
+			</tr>
+			<tr>
+					<td><code>faces</code></td>
+					<td>Further faces developed with <code>face</code> by triangulation; refused without <code>triangulated</code>.</td>
+			</tr>
+			<tr>
+					<td><code>countersinks</code></td>
+					<td>The diameter a countersunk hole through the sheet is developed at, without <code>bends</code>: <code>smallest</code> (default) or <code>largest</code>.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="convert-to-sheet-metal-a-plate-and-picked-bends">Convert to Sheet Metal: a plate and picked bends<span class="hx:absolute hx:-mt-20" id="convert-to-sheet-metal-a-plate-and-picked-bends"></span>
+    <a href="#convert-to-sheet-metal-a-plate-and-picked-bends" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Without <code>bends</code> the body must be a plate of the rules&rsquo; thickness behind the
+face: the sheet built from the face must have the body&rsquo;s volume and centre
+of mass. Otherwise, and when the body has no formed bends
+(<a href="#convert-to-sheet-metal-across-formed-bends">below</a>
+), the refusal names
+the body&rsquo;s whole volume divided by the face&rsquo;s area as such: an average over
+the whole body, no measured wall thickness (<code>the body is not a plate of its rules' thickness … mm behind the face: the body's whole volume divided by this one face's area is … mm, …</code>). A picked rip on such a plate is refused
+(<code>a rip edge must lie between two of the converted faces; without bends only the picked face is converted</code>).</p>
+<p>With <code>bends</code> (edges between two planar faces), the faces reached from
+<code>face</code> across them are panels with the rules&rsquo; thickness behind them, each
+bend edge the virtual sharp of a bend of <code>radius</code> (default: the rules&rsquo;).
+Panel <code>k</code> is the k-th face reached (slot 0 the picked face), bend <code>k</code> the
+bend that reached panel <code>k+1</code>. The bends of <code>bends</code> are sharp edges of the
+body.</p>
+<p>Every other edge between two panels is a rip (a tray from a solid: the base
+picked, its four edges the bends, the four corners ripped). <code>rips</code> may name
+such edges too; each must lie between two panels and not be a bend. At a
+rip the panels are cut apart as the walls of a flange on several edges are
+at a corner (<a href="#sheet_flange">sheet_flange</a>
+): <code>miter</code> and <code>corner_gap</code> say
+how. A panel is cut normal to its surfaces where the cutting plane meets the
+surface that reaches further. The bends at a rip&rsquo;s ends end square where all
+their material clears that plane, the panel before them cut back to the
+tangent line beside them (a corner relief). A bend runs only as far as both
+its faces reach its tangent lines: a wall whose ends are not square to its
+bend (a vertical side wall on an inclined base) converts, running past the
+bend at one end and ending short of the edge&rsquo;s end at the other.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_convert&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F2.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F2:bottom&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;bends&#34;</span>:[<span style="color:#e6db74">&#34;E{F2:bottom|F2:side0}&#34;</span>,<span style="color:#e6db74">&#34;E{F2:bottom|F2:side1}&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;E{F2:bottom|F2:side2}&#34;</span>,<span style="color:#e6db74">&#34;E{F2:bottom|F2:side3}&#34;</span>],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;corner_gap&#34;</span>:<span style="color:#ae81ff">1</span>,<span style="color:#f92672">&#34;miter&#34;</span>:<span style="color:#e6db74">&#34;bisect&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Refused: a face across a bend that is not planar, a bend edge that is not
+straight, does not join the picked face through the others or closes a loop
+(leave it out of the bends to rip it open), a picked rip that is no edge
+between two panels or is a bend (<code>a rip edge must lie between two of the converted faces, and not be a bend</code>), a rip whose cut takes a face away
+whole, faces at a bend that leave no room for it along the edge.</p>
+<p>Code: <code>core/model/src/features/sheet_convert.rs</code> (the definition),
+<code>core/model/src/sheet/folded/convert.rs</code> (<code>plate</code>, the picked bends and
+rips). Tests: the CLI fixtures <code>sheet_convert</code>, <code>sheet_convert_reopen</code> and
+<code>sheet_convert_tray</code>.</p>
+<h4 data-hextra-search-id="convert-to-sheet-metal-across-formed-bends">Convert to Sheet Metal: across formed bends<span class="hx:absolute hx:-mt-20" id="convert-to-sheet-metal-across-formed-bends"></span>
+    <a href="#convert-to-sheet-metal-across-formed-bends" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>sheet_convert</code> with no <code>bends</code>, on a body that is no plate of the picked
+face, converts across the bends the body has formed as cylindrical faces
+(an imported sheet-metal component, which comes in as a solid with its
+bends). From <code>face</code>, each cylindrical face tangent to a panel along a
+straight edge of its axis&rsquo; direction that leads on, tangent along another
+such edge, to one flat face is a bend, and that face the next panel, its
+front on the same side of the sheet.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_convert&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F3:side(c1[c12,c4])&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The bend keeps the body&rsquo;s geometry: its inside radius is the body&rsquo;s (the
+front cylinder&rsquo;s radius on the bend&rsquo;s inside, less the thickness on its
+outside); the face after it is placed by the flange construction from the
+tangent line and must lie in the body&rsquo;s plane. The bends are developed by
+the rules&rsquo; allowance at that radius, the faces&rsquo; holes and cut-outs in the
+panels&rsquo; outlines.</p>
+<ul>
+<li><strong>Tangent lines of other lengths.</strong> The flat faces on the two sides of a
+bend may touch it over different stretches of its axis (shorter, longer
+or offset): the corners of a tray whose walls run past its base, where
+the bend&rsquo;s ends are cut obliquely across it. The bend&rsquo;s strip runs along
+each tangent line as far as the face there does, its ends joining the
+ends of the two edges: straight lines in the development, helices on the
+bend&rsquo;s two cylinders (the strip of a fold across edges oblique to its
+line). Where both faces run the whole bend the strip is a rectangle. A
+face touching a bend along no length is refused (<code>a flat face beside a formed bend touches it along no length</code>).</li>
+<li><strong>Return folds.</strong> A bend whose face after it runs straight back along the
+face before it is a bend of 180 degrees to the side of its axis (positive
+where the front is its outside): the open hem of a flange (one bend of
+180 degrees whose inside radius is half the gap between the walls),
+developed by the rules&rsquo; allowance as that hem is. A bend that does not
+turn, or turns away from its axis&rsquo;s side, is refused (<code>a formed bend does not turn between its flat faces by an angle of more than 0 and at most 180 degrees about its axis</code>).</li>
+<li><strong>Ends that are not straight.</strong> A bend whose ends are not straight
+between its tangent lines&rsquo; ends (within 0.01 mm, the import&rsquo;s tolerance:
+an end in two oblique pieces meeting on the bend&rsquo;s middle, an end cut
+across the bend at a mitred corner of two flanges&rsquo; bends) has the strip
+of the body&rsquo;s own bend faces: its front cylinder&rsquo;s faces as the geometry
+kernel develops them into the bend&rsquo;s chart
+(<code>Kernel::sheet_cylinder_footprint</code>, exact: no curve sampled or
+approximated), between the tangent lines. Bends whose ends are straight
+are developed by their tangent lines as above.</li>
+<li><strong>Bends longer than the faces beside them.</strong> A bend may run on past the
+end of the flat face before it, of the face after it or of both, at one
+end or at both: its cylinder&rsquo;s edge along the tangent line is free there.
+Its strip is then the body&rsquo;s own bend face as above, with the free pieces
+in its ends, and each panel ends where its face does. The two seams cover
+only the stretches where a panel meets the bend, the bend&rsquo;s
+<code>axial_interval</code> (<a href="#sheet_state">sheet_state</a>
+) all its material, and the
+Flat Pattern&rsquo;s outline keeps the free ends. A face that meets one bend
+cylinder in several stretches (a cut-out of the face up to the tangent
+line that leaves the cylinder whole) is still refused.</li>
+<li><strong>Bends split by a cut-out.</strong> Coaxial pieces of a front cylinder between
+the same two flat faces (a hole or cut-out across the whole bend) are one
+bend with a stretch for each piece, as a fold across a cut window has
+them; its strip is the pieces&rsquo; faces as they develop. A piece of a bend
+that leads from the same panel, over the same cylinder, to a face in the
+plane of the face the first piece leads to makes that face a piece of the
+same panel: a window cut across a run of bends and panels (a wrap whose
+bends and the panels between them a cut-out crosses entirely) gives each
+panel an outline of one region per piece, the bends found from it are
+split the same way, and the sheet is the run&rsquo;s two sides with the window
+between them, as one flat strip with a window folds. Refused in words,
+with the bend&rsquo;s face painted: a bend split in pieces that a rip where
+walls meet would also shorten, and a split bend whose pieces do not end
+where its flat faces&rsquo; edges do.</li>
+<li><strong>A hole or pocket inside a bend.</strong> Where a bend&rsquo;s cylinders do not cover
+its strip, the inner loops of the body&rsquo;s faces on the bend&rsquo;s front and
+back cylinders (a hole drilled into the bend, through it or blind, square
+to a flat face rather than to the bend) are read in the bend&rsquo;s developed
+coordinates (the angle times the neutral radius, from the faces&rsquo; own
+parameter curves), and what either cylinder lost is cut through the
+bend&rsquo;s thickness square to the material, as an ordinary cut across a bend
+with square walls is (<code>sheet::rederive</code>: the bend opened beside a panel it
+joins, the cut made in that plane, the bend folded again). The Flat
+Pattern has the hole developed at the bend&rsquo;s neutral radius. The
+cylinders&rsquo; faces with their holes must cover the strip, else the strip&rsquo;s
+refusal stands (a cut-out reaching the bend&rsquo;s edges is no hole inside
+it). A hole drilled across a return fold is cut through the fold at its
+two openings. Warning: <code>a hole or pocket inside a bend does not go through the sheet square to it: the sheet cuts it through the bend's thickness, square to the material, and the Flat Pattern develops it at the bend's neutral layer</code>.</li>
+<li><strong>Faces leaning a few degrees off square.</strong> A face beside a flat face
+that leans off square to it by at most 5 degrees (ends cut across a bent
+component from a sketch on its wall, square to the wall and a few degrees
+off square to the base) is cut square: the sheet is cut along the picked
+side&rsquo;s edges (the faces&rsquo; outlines on that side, the bends&rsquo; strips between
+their tangent lines: straight in the flat at the ends&rsquo; true angle,
+helices on the bends). Warning: <code>faces at the edges of the sheet lean up to … degrees off square to it: the sheet is cut square to its faces there, along the edges of the picked face's side</code>. The hole and lean
+warnings are in words only: the faces they are about are the body&rsquo;s
+before the conversion, which the sheet replaces.</li>
+<li><strong>Faces leaning more than 5 degrees.</strong> A face leaning more (a bevelled or
+chamfered edge, an end sawn across both flanges and the bend), a cone (a
+countersink beside a flat face, unless taken as a countersink below) and
+a hole drilled at a slant are refused naming the face: <code>a face of the body beside one of its flat faces is cut … degrees off square to it: a sheet's edges, holes and rounded corners are cut square to its faces, so the body is no such sheet there</code>, and <code>… is cone-shaped (a countersink): …</code>. A bend&rsquo;s end cut across it on such a plane is refused with this
+message, not as a bend whose cylinders are not its strip. The limit is a
+rule of the sheet: a sheet&rsquo;s side faces are normal to its material (each
+chart&rsquo;s region swept through the thickness); a cut whose walls are not
+normal is held only as an overlay on the solid, which the Flat Pattern
+refuses, and cutting such an end square would make a sheet that is not
+the body (a wedge up to the thickness times the lean&rsquo;s tangent short of
+it). Edges that keep an angle through the thickness, with a Flat Pattern
+that develops them, would be a feature of their own.</li>
+</ul>
+<p><strong>The check.</strong> The sheet must be the body: its volume and centre of mass.
+When it is not, the refusal says why where it finds it, with the face
+painted:</p>
+<ul>
+<li>a bend&rsquo;s cylindrical face whose area is not the strip&rsquo;s at its radius
+(<code>radius x sweep x the mean length of the two tangent lines</code>, the front
+face alone, the other cylinder&rsquo;s faces together): <code>a formed bend is not the strip between the edges of its flat faces: a cylindrical face of it covers … mm², the strip … mm²; a hole or a cut-out in the bend, or ends not cut square across the sheet, keep it from developing exactly</code>;</li>
+<li>a face beside a flat face cut off square or cone-shaped (above);</li>
+<li>otherwise the volume refusal; across formed bends with ripped walls,
+items or countersinks: <code>the body is not a sheet of even thickness across its formed bends, besides the walls ripped where they meet, the items set aside and the countersunk holes: …</code>.</li>
+</ul>
+<p>A body of exact edges is compared exactly. A body whose faces are stored
+trimmed by approximated curves does not close exactly, and the integrals of
+its faces miss the strips along those edges (an imported bend&rsquo;s end cut
+obliquely across it may be a cubic patch whose rails approximate the bend&rsquo;s
+arcs up to 0.05 mm inside its cylinders, its edges carrying that
+tolerance). Where neither reason above is found, the sheet and the body are
+then compared as the <code>.ipt</code> import compares an item&rsquo;s change with the
+file&rsquo;s (<code>Kernel::changed_volume</code>): the faces that differ, integrated about
+one point, must agree within the slack their edges&rsquo; tolerances leave (a
+third of each edge&rsquo;s length times its tolerance beyond 1e-7 mm times its
+distance from that point), and the centres of mass within twice that slack
+times the body&rsquo;s size over its volume. Where a hole inside a bend is cut
+square, the sheet may also differ from the body by the cuts&rsquo; material (each
+cut&rsquo;s developed area times the wall between the two cylinders; none where
+the hole already went through square); where leaning faces are cut square,
+by the wedges between those faces and the square cut (for each face half
+the thickness times its area times the sine of its lean); the centres of
+mass by twice that over the body&rsquo;s volume times its size. A leaning face
+whose wedges do not account for the difference is refused as a face cut off
+square.</p>
+<p>Refused also, in words, with the bend&rsquo;s cylindrical face painted:</p>
+<ul>
+<li>a formed bend with no cylindrical face about the same axis on its other
+side (<code>… the body is not a sheet of even thickness there</code>);</li>
+<li>a wall of another thickness than the rules&rsquo;: the message gives the
+wall&rsquo;s thickness measured between the bend&rsquo;s two cylinders, so that rules
+of that thickness can be chosen;</li>
+<li><code>radius</code> other than the bend&rsquo;s inside radius (the message gives it), or
+rules whose bend (a crease table) gives another radius;</li>
+<li>a bend that meets more than one flat face on its far side;</li>
+<li>formed bends that close a real loop (<code>the formed bends of the body close a loop: a flat sheet cannot fold into it</code>).</li>
+</ul>
+<p>Code: <code>core/model/src/sheet/folded/convert/formed.rs</code> (<code>reach</code>, <code>convert</code>,
+<code>body_strip</code>, <code>snapped</code>, the strip, lean and countersink checks, the
+slack of approximated edges). Tests: CLI <code>sheet_convert_formed</code> (an L, t=2,
+K=0.3, its outer corner rounded 5 and its inner corner 3, a hole of 10
+through the base and a half-round notch at its end, picked on its outer
+bottom face: volume <code>6000 + 125 pi</code>, bend radius 3, signed angle 90
+degrees, Flat Pattern area <code>3000 + 52.5 pi</code>, and on its inner face, the bend
+turning the other way; an own radius of 1, rules 3 thick and the inner
+round suppressed refused); <code>sheet_convert_formed_channel</code> (a C channel 1.6
+thick, inside radius 1.6, rules K 0.47: the web reached across the first
+bend and the top flange across the second, picked on the base&rsquo;s inner and
+outer faces, bends -90 and +90 degrees, Flat Pattern <code>8232 - 44.330625 pi</code>); <code>sheet_convert_formed_trimmed</code>
+(<a href="../../../../tools/cli/ctests/sheet-convert-formed-trimmed.cmake">tools/cli/ctests/sheet-convert-formed-trimmed.cmake</a>
+:
+the trapezoid of <code>sheet_fold_oblique</code> folded 90 degrees, its tangent lines
+<code>50 - 0.9 pi</code> and <code>50 + 0.9 pi</code> long, converted from the narrow side&rsquo;s
+front and back into one bend of radius 3 with the blank 1000, and with K 0.5
+into <code>1000 + 10 pi</code>); <code>sheet_convert_formed_hem</code> (a flange folded back 180
+degrees, inside radius 1, t 2, K 0.3, made of a box and two cylinders:
+signed angle <code>pi</code> picked outside and <code>-pi</code> inside, the blank <code>3000 + 80 pi</code>; a hole drilled across the fold converts, cut through the fold at its
+two openings, with the warning); <code>sheet_convert_formed_bend_hole</code> and
+<code>sheet_convert_formed_lean</code>
+(<a href="../../../../tools/cli/ctests/sheet-convert-formed-off-square.cmake">tools/cli/ctests/sheet-convert-formed-off-square.cmake</a>
+:
+an L angle 2 thick, inside radius 2, K 0.4, with a blind hole of 2 drilled
+square to its base into the bend&rsquo;s outside, picked on either side: the
+sheet less the cut through the wall and the blank less the hole developed at
+the neutral radius, with the warning, exact with the hole suppressed; the
+same angle with both ends cut 2 degrees off square to its base, picked on
+either side: its volume and the blank <code>48 (60 + 1.4 pi)</code>, with the warning;
+ends 10 degrees off square refused); <code>sheet_convert_formed_kinked_end</code> (a
+V end with its kink on the bend line) and <code>sheet_convert_formed_split</code>
+(the window of <code>sheet_fold_window</code> across the bend), both from either side;
+<code>sheet_convert_formed_past_ends</code>
+(<a href="../../../../tools/cli/ctests/sheet-convert-formed-past-ends.cmake">tools/cli/ctests/sheet-convert-formed-past-ends.cmake</a>
+:
+the L of <code>sheet_convert_formed</code> with its faces cut 10 short of the bend&rsquo;s
+end, both and then the base alone: the bend 50 long, its seams 40, the blank
+<code>2400 + 90 pi</code>; a window up to the tangent line refused);
+<code>cli.sheet_convert_formed_2150_reported</code> (a reported STEP enclosure with
+bends 254 long between faces 244 long: ten bends, its blank and the places of
+its openings; skipped without the archive);
+<code>cli.sheet_convert_formed_1329_reported</code>
+(<code>tools/cli/sheet-convert-formed-1329-reported-test.py</code>: four reported
+components imported as the report opens them, with their imported rules,
+picked on either side of the largest face: a cover with six bends and a
+hood with four, their blanks 26515.0866 and 54851.8076 mm²; a door with four
+bends of 2.5, a blind hole drilled into a bend, its blank 176579.0704 mm²
+with the hole&rsquo;s warning; a bracket with two bends of 2, ends cut about 2
+degrees off square, its blank 5746.4340 mm² picked inside and 5744.8913 mm²
+outside, with the lean&rsquo;s warning; skipped without the archive);
+<code>cli.sheet_convert_formed_1562_reported</code> (four reported components and a
+reported flat blank, each converted component&rsquo;s own bends&rsquo; inside radii
+printed beside its rules&rsquo; radius; a reported wrap whose window crosses a run of bends
+and panels converts with its Flat Pattern; a reported leg whose ends are
+sawn 12.5 degrees off square across its flanges and bend is refused naming
+the face cut off square; skipped without <code>MITCAD_MITCAD_REPORTED</code>).</p>
+<h4 data-hextra-search-id="convert-to-sheet-metal-walls-that-meet-items-set-aside-and-countersinks">Convert to Sheet Metal: walls that meet, items set aside and countersinks<span class="hx:absolute hx:-mt-20" id="convert-to-sheet-metal-walls-that-meet-items-set-aside-and-countersinks"></span>
+    <a href="#convert-to-sheet-metal-walls-that-meet-items-set-aside-and-countersinks" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>sheet_convert</code> with no <code>bends</code>, across the bends the body has formed and on
+a plate, converts sheet-metal components that arrive (as STEP files, for
+example) with more on them than the sheet. Each change succeeds with a
+warning in words whose places (points) show on hover; whatever else keeps
+the body from being a sheet still refuses it.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_convert&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F3:side(c1[c12,c4])&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;corner_gap&#34;</span>:<span style="color:#ae81ff">2</span>,<span style="color:#f92672">&#34;miter&#34;</span>:<span style="color:#e6db74">&#34;bisect&#34;</span>,<span style="color:#f92672">&#34;countersinks&#34;</span>:<span style="color:#e6db74">&#34;largest&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<ul>
+<li><strong>Walls that meet without a bend</strong> (closed corners: two flanges joined at
+a corner with no relief; an end wall resting on a flange; a flange
+running into another&rsquo;s bend), across formed bends, are found where the
+body&rsquo;s faces meet: an edge between the front or back face of one panel (a
+plane a thickness behind its front, facing the other way) and the front
+or back face of another panel no bend joins to it, or a cylinder of a
+bend that is not its own. Two panels that both end there are ripped as at
+a rip of picked bends
+(<a href="#convert-to-sheet-metal-a-plate-and-picked-bends">above</a>
+): on the plane
+bisecting their faces through the line their front planes meet on, half
+the <code>corner_gap</code> (default: the thickness) off it each way, or one running
+past the other as <code>miter</code> says. A panel that ends on the face of another
+running on past it on both sides ends the gap short of that face; a bend
+that ends on a panel&rsquo;s face (its axis square to it) does too; a panel
+resting on another&rsquo;s bend is cut back the gap from where it touches it.
+The bends beside such a place end where their sections keep to what the
+panels cut there keep to: each tangent line as far as the whole section
+there does, the end straight between them in the development (a helix on
+the cylinders) where every section between does too (checked at 16
+stations), else square where all the bend&rsquo;s material does. A panel&rsquo;s
+tangent line past the bend&rsquo;s end is cut back the gap (a relief), all
+panels before any bend is made. Each place where two panels are cut apart
+is a corner gap of the sheet. Warning: <code>walls of the sheet that meet without a bend between them are ripped apart by the Corner Gap at &lt;n&gt; places, …</code>. <code>rips</code> are taken: each must be an edge of such a place, else
+<code>a rip edge must lie where two walls of the sheet meet without a bend between them</code>. Refused in words: a gap of 0, walls that pass through each
+other, walls face to face, a rip that leaves no room for a bend.</li>
+<li><strong>Hardware and formed features</strong> (nuts, studs and standoffs fused into
+the body; embossed bosses, formed countersinks, dimples): the body&rsquo;s
+faces that are none of the sheet&rsquo;s (its panels&rsquo; front and back faces, its
+bends&rsquo; cylinders and the faces beside them, the faces along a panel&rsquo;s
+edges and holes: square to it, or leaning at most 5 degrees, within its
+thickness) make up pieces of their own. A piece that reaches out of its
+panel&rsquo;s thickness and meets only the panels&rsquo; faces (no edge of the sheet,
+no bend) is an item, set aside; pieces of one item on a panel&rsquo;s two faces
+(a boss&rsquo;s recess and bump) are one item where their boxes meet. The sheet
+and its Flat Pattern keep the hole an item leaves through the sheet: the
+smaller of its loops on the panel&rsquo;s two faces. Warning: <code>&lt;n&gt; items on the sheet are set aside as forming operations: …</code>.</li>
+<li><strong>The mounting hole of fused hardware.</strong> A press-in nut&rsquo;s shank is
+shorter than the sheet is thick, so the body keeps the wall of the
+mounting hole between the sheet&rsquo;s face and the shank&rsquo;s end. A face along
+the panel&rsquo;s holes (square to it, within its thickness), or a face in the
+plane of its back, that borders an item and otherwise only the panel&rsquo;s
+front or back faces (a back face only the back) is the item&rsquo;s: the wall
+above a shank&rsquo;s end, the end of a shank flush with the back whose seam
+stays. The item then meets the panel along the mounting hole, and the
+sheet keeps the smaller of its loops: the mounting hole, larger than the
+bore, where the head sits on the other side.</li>
+<li><strong>Hardware with no trace of its mounting hole.</strong> A shank flush with the
+sheet&rsquo;s face is merged into it by the join, and the item&rsquo;s loop there is
+its bore. Where the loop the sheet keeps is a circle whose item face runs
+on past the panel&rsquo;s other face, and points along its axis across the
+whole item all lie outside the body (<code>Kernel::points_inside</code>; a boss&rsquo;s
+recess has a bottom), the hole kept is the item&rsquo;s own bore, and the
+conversion warns in words, its places the items: <code>an item set aside is fused into the sheet with no trace of the hole it is mounted in: the sheet and the Flat Pattern keep its bore, which may be smaller; cut the mounting hole there with a Hole of its diameter</code> (<code>&lt;n&gt; items set aside are …</code> for
+several). A Hole or an Extrude cut through the sheet afterwards keeps it a
+sheet with the cut in its Flat Pattern.</li>
+<li><strong>Countersunk holes through the sheet</strong>: a piece of cones about one axis
+square to its panel, within its thickness, is a countersink; the front
+face&rsquo;s circle about that axis becomes the cone&rsquo;s smallest (<code>countersinks</code>
+<code>smallest</code>, the default) or largest (<code>largest</code>) radius within the sheet.
+Warning: <code>&lt;n&gt; countersunk holes are developed as round holes at their smallest diameter within the sheet: …</code> (<code>largest diameter</code> with
+<code>largest</code>).</li>
+</ul>
+<p>The same items and countersinks are taken on a plate (no bends formed). The
+sheet is then checked against the body except where those are: the
+material one has and the other lacks (<code>Kernel::removed_material</code>, each way,
+worked out where they differ by more than 0.01 mm) must lie in the boxes of
+the items (their faces&rsquo; boxes grown by the thickness), the countersinks and
+the rips (their edges&rsquo; box grown by the largest bend&rsquo;s radius, twice the
+thickness and the gap), all but the slack of the body&rsquo;s edges&rsquo; tolerance and
+the material of the cuts of holes inside bends. A body that differs
+elsewhere is refused (<code>the body is not a sheet of even thickness across its formed bends, besides the walls ripped where they meet, the items set aside and the countersunk holes: …</code>; on a plate <code>the body is not a plate of even thickness behind the face, besides the items set aside …</code>).</p>
+<p>Code: <code>core/model/src/sheet/folded/convert/contacts.rs</code> (the places where
+walls meet: <code>find</code>, <code>panels_meet</code>, <code>bend_meets</code>),
+<code>core/model/src/sheet/folded/convert/aside.rs</code> (<code>analyse</code>: the faces taken
+into an item, <code>Loop</code>, <code>explained</code>, <code>Zone</code>, <code>bore</code>, <code>Aside::warn</code>),
+<code>core/model/src/sheet/folded/convert/formed.rs</code> (<code>convert</code>: the rips cut,
+the bends&rsquo; ends, <code>section_limit</code>, the reliefs, the check) and
+<code>core/model/src/sheet/folded/convert.rs</code> (<code>plate</code>).</p>
+<p>Tests, in <a href="../../../../tools/cli/ctests/sheet-convert-formed-4088.cmake">tools/cli/ctests/sheet-convert-formed-4088.cmake</a>
+:
+<code>cli.sheet_convert_formed_closed_corners</code> (a 60 × 40 × 20 box shelled 2
+with its top open, its bottom edges rounded 5 outside and 3 inside: four
+formed bends, its corners ripped Bisect by the thickness, the sheet&rsquo;s
+volume and blank, a picked corner rip taken, a picked rip where no walls
+meet refused), <code>cli.sheet_convert_formed_touching</code> (a channel whose lip
+rests on its base, the lip ending the gap short of it) and
+<code>cli.sheet_convert_formed_aside</code> (an L with a nut, an embossed boss and two
+countersunk holes, each case&rsquo;s volume and blank, the countersinks at their
+smallest and their largest diameter, the bore warning; DXF exported). In
+<a href="../../../../tools/cli/ctests/sheet-convert-formed-4189.cmake">tools/cli/ctests/sheet-convert-formed-4189.cmake</a>
+:
+<code>cli.sheet_convert_formed_nut_mounting_hole</code> (the L of
+<code>sheet_convert_formed_aside</code> with a mounting hole 5, a nut&rsquo;s shank 5 from
+0.5 above the outer face and its head 8 on the inner face, its bore 3: the
+sheet and its blank with the hole 5; a nut without a trace of its hole, the
+bore 3 and the warning: <code>cli.sheet_convert_formed_aside</code>).</p>
+<h4 data-hextra-search-id="convert-to-sheet-metal-cylindrical-and-conical-faces">Convert to Sheet Metal: cylindrical and conical faces<span class="hx:absolute hx:-mt-20" id="convert-to-sheet-metal-cylindrical-and-conical-faces"></span>
+    <a href="#convert-to-sheet-metal-cylindrical-and-conical-faces" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_convert&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F3:side(c2[c1,c3])&#34;</span>,<span style="color:#f92672">&#34;corner_gap&#34;</span>:<span style="color:#ae81ff">2</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>A <code>face</code> on a cylinder or a cone (no <code>bends</code>, no <code>rips</code>; stored so, or as a
+spline or another surface within 1e-6 mm of it), with every other face of
+the body on the same surface (a cylinder split into pieces), becomes the
+one panel (slot 0) of a sheet whose chart is the faces developed at the
+neutral surface of the rules&rsquo; K-factor (K = 0.5 for kerf-bend rules;
+measured allowances are refused, as they do not apply to rolled material):
+a cylinder unrolled (<code>u</code> the angle times the neutral radius, <code>v</code> along the
+axis), a cone unrolled into a fan about its apex (<code>SheetEmbedding::Cone</code>,
+lengths and angles of the neutral cone kept). Its outline and holes are the
+faces&rsquo; edges developed and the pieces united: generators and circles round
+the axis from their exact ends (lines, a cone&rsquo;s circles arcs about the
+apex), other edges as B-splines within 1e-8 mm of their exact development.
+A closed face (once round, or pieces that meet again round the axis) is
+opened at its seam: a strip <code>corner_gap</code> wide (default: the thickness;
+above 0) along the seam&rsquo;s generator is left out, half each side.</p>
+<p>The body must be a plate behind the face: the sheet of the whole face has
+the body&rsquo;s volume and centre of mass, or every other face of the body lies
+on the surface the thickness behind the face or is a wall meeting it and the
+face; in the second case the walls (a hole drilled along one direction) are
+cut normal to the material, as in the flat pattern, and the feature warns by
+how much the sheet differs from the body. The Flat Pattern is the chart laid
+in the plane touching the face at its first boundary point.</p>
+<p>Faces of another surface are refused naming them: one that bends two ways
+(a sphere, a torus, most spline faces; the Gaussian curvature reported)
+cannot be laid flat without stretching; a spline face that bends one way
+but is no cylinder, cone or cone of generators through one apex
+(<a href="#convert-to-sheet-metal-mitred-gores-and-eccentric-cones">below</a>
+) is no
+surface the exact development takes (<code>development</code> <code>triangulated</code> lays it
+flat approximately). A curved face across a bend is refused too. Ordinary
+features on a curved sheet take its sheet meaning away (make holes before
+converting).</p>
+<p>Code: <code>core/model/src/sheet/folded/curved.rs</code>. Tests: the CLI fixtures
+<code>sheet_convert_curved</code>.</p>
+<h4 data-hextra-search-id="convert-to-sheet-metal-mitred-gores-and-eccentric-cones">Convert to Sheet Metal: mitred gores and eccentric cones<span class="hx:absolute hx:-mt-20" id="convert-to-sheet-metal-mitred-gores-and-eccentric-cones"></span>
+    <a href="#convert-to-sheet-metal-mitred-gores-and-eccentric-cones" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_convert&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F22.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F22:side(c1)&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Oblique cuts.</strong> On the gore of a mitred elbow, an edge of the face that is
+no generator and no circle round the axis (an oblique cut) and whose face
+across it is a plane meeting the generators is developed where that plane
+meets the neutral surface, each point moved along its generator, and a
+generator ending at it ends there too: a gore of a tube of neutral radius
+<code>r</code> cut at the angle <code>a</code> keeps the known stretch-out, the cut <code>r tan(a) cos(s / r)</code> off a straight line at the developed length <code>s</code> from the heel.</p>
+<p><strong>Eccentric cones.</strong> A face stored as a spline or a ruled surface whose
+straight lines meet at one apex over a circle (an eccentric cone or
+frustum, such as a ruled loft between two circles in parallel planes)
+becomes the panel of a sheet whose chart (<code>SheetEmbedding::ObliqueCone</code>,
+<code>ObliqueConeEmbedding</code>) is the development of its neutral surface by its
+generators: each generator keeps its length, the developed angle between
+neighbouring generators is the angle between them, and the curve the
+generators start from on the neutral surface (no cone: the apex moved along
+the cone&rsquo;s normals) develops as it is. Its plate check is the kernel&rsquo;s (the
+faces behind the front at the thickness along the cone&rsquo;s normals, the rest
+walls meeting both). Closed, it is opened at its seam as a cone is. The
+faces next to the picked face that lie on the same cone (the same apex and
+generators, within 1e-5 mm), such as the two faces of a loft between two
+circles each drawn as two arcs, are part of its panel: developed together by
+their generators, joined along their shared generators, and a closed set of
+them is opened where they meet again. A ruled surface whose lines do not
+meet at one point is refused naming it.</p>
+<p><strong>Elbows modelled as one body.</strong> Each gore converts as a body of its own.
+On a gore of a mitred elbow modelled as one body (the gores joined, or
+segments combined), when the picked cylinder or cone meets another cylinder
+or cone at a mitre joint (an edge between the two in one plane, their axes
+at an angle whose sine is at least 1e-3), the faces reached from the picked
+face across joint after joint are the gores&rsquo; fronts, the body is split at
+every joint&rsquo;s plane, and each gore converts as its own sheet as a gore body
+does (its cut ends developed where their planes meet the neutral surface).</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_convert&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F32.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F32:side(c2[c1,c3])&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The picked face&rsquo;s gore keeps the body; every other gore becomes a body of
+the feature (<code>F48.b0</code>, <code>F48.b1</code>, … in the order of their faces&rsquo; names) in
+the body&rsquo;s component, its panel slot the next number. Each has its own Flat
+Pattern, the joints the seams between their blanks. A joint&rsquo;s plane that
+also crosses another part of the body (an elbow turning through more than
+half a turn) is refused in words (<code>… joint also crosses another part of the body; split the body into its segments …</code>).</p>
+<p>Code: <code>core/model/src/sheet/folded/curved.rs</code>. Tests: the CLI fixture
+<code>sheet_convert_mitred</code> (an elbow of three gores joined into one body, a
+frustum of two faces, half and whole) and <code>geometry.sheet_mitred_oblique</code>
+(the two faces&rsquo; generator and edge lengths at the neutral surface).</p>
+<h4 data-hextra-search-id="convert-to-sheet-metal-approximate-development-by-triangulation">Convert to Sheet Metal: approximate development by triangulation<span class="hx:absolute hx:-mt-20" id="convert-to-sheet-metal-approximate-development-by-triangulation"></span>
+    <a href="#convert-to-sheet-metal-approximate-development-by-triangulation" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>:<span style="color:#e6db74">&#34;sheet_convert&#34;</span>,<span style="color:#f92672">&#34;rules&#34;</span>:<span style="color:#e6db74">&#34;F1&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F5.b0&#34;</span>,<span style="color:#f92672">&#34;face&#34;</span>:<span style="color:#e6db74">&#34;F5:side(c1[c4,c2])&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;development&#34;</span>:<span style="color:#e6db74">&#34;triangulated&#34;</span>,<span style="color:#f92672">&#34;triangles&#34;</span>:<span style="color:#ae81ff">96</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;faces&#34;</span>:[<span style="color:#e6db74">&#34;F5:side(c3[c2,c4])&#34;</span>,<span style="color:#e6db74">&#34;F5:side(c2[c1,c3])&#34;</span>,<span style="color:#e6db74">&#34;F5:side(c4[c3,c1])&#34;</span>]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>With <code>development</code> <code>triangulated</code>, faces that do not lie flat exactly (a
+square-to-round or rectangle-to-round transition&rsquo;s warped faces, a loft&rsquo;s
+faces between two sections) are laid flat approximately, as duct work lays
+them out. <code>face</code> and the further <code>faces</code> (each joined to the next along a
+whole edge across the strip they form, in any order; a face that does not
+continue it is refused naming it) are cut by straight lines from one edge
+of the strip to the other (the faces&rsquo; shared edges, a loft&rsquo;s lines between
+its sections) into thin quadrilaterals, each split along its shorter
+diagonal, and the <code>triangles</code> (shared by the faces&rsquo; lengths) are laid flat
+one by one, keeping their sides&rsquo; lengths at the neutral surface (the rules'
+K-factor from the faces&rsquo; inner side). A strip that closes on itself is
+opened at the first face&rsquo;s first edge across it, <code>corner_gap</code> (default the
+thickness, above 0) wide. The body must be a plate of the thickness behind
+the faces (its volume within 3 % of theirs; else <code>… pick every face of its front, or split the body first</code>). Without <code>triangulated</code>, <code>faces</code> is
+refused; with it, <code>bends</code> and <code>rips</code> are. One flat, cylindrical or conical
+face asked to be triangulated is developed exactly, with the information
+<code>the face is flat, cylindrical or conical and lies flat exactly: it is developed exactly, and the approximate development is not needed</code>.</p>
+<p>The feature informs how approximate the pattern is, for example <code>laid flat approximately by 96 triangles: lengths along its edges differ from the faces' by up to 0.012 mm, across it by up to 0.087 mm</code>. The Flat Pattern
+gives the same as its <code>approximation</code> (<code>method</code> <code>triangulation</code>,
+<code>triangles</code>, <code>edges</code>, <code>across</code>, <code>seam</code>, <code>holes</code>, <code>folds</code>;
+<a href="#flat_pattern">flat_pattern</a>
+), and <code>export_flat_pattern_dxf</code> with
+<code>&quot;folds&quot;: true</code> writes the fold lines. The folded body stays as it was;
+sheet features refuse the sheet (<code>the sheet is laid flat approximately, by triangulation: …</code>), <code>flat_point</code> has no place on the body for it
+(<a href="#flat_point">flat_point</a>
+), and ordinary features take its sheet meaning
+away. The kernel samples each face over its parameters
+(<code>Kernel::sheet_face_grid</code>, with <code>edge_steps</code> for the boundary).</p>
+<ul>
+<li><strong>Holes and faces cut out of their surfaces.</strong> Faces may have holes and
+may be cut out of a larger surface (their outer boundary off their
+surface&rsquo;s parameter lines). Each point of a face&rsquo;s boundary, sampled with
+the face, is laid out with the triangle of its strip it lies in, keeping
+its place on the triangle&rsquo;s plane. A hole becomes a hole of the pattern;
+the edges of a face cut out of its surface make the pattern&rsquo;s outline
+with the other faces&rsquo; edges, joined end to end (refused when they do not
+join: such a face must keep the whole edges it shares with the faces
+beside it). Every such edge is measured as the strip&rsquo;s edges are and
+counts in <code>edges</code>. Fold lines are kept only where there is material.</li>
+<li><strong>Faces meeting at an angle.</strong> Where two faces meet at an angle, their
+points at the neutral surface behind the edge they share lie apart; the
+strip runs through their mean, the difference shared out evenly along
+each face, so the pattern near such an edge does not depend on the
+count, and <code>edges</code> falls with more triangles. <code>across</code> does not: on faces
+that are not developable a pattern keeping the rails and the rungs
+stretches the lines between the rails, and fewer, wider triangles hide
+part of that stretch, so <code>across</code> climbs with the count towards the
+faces&rsquo; own stretch and settles there (a transition offset 1 mm behind
+its faces: 1.129 mm at 24 triangles, 1.346 at 48, 1.384 at 128).</li>
+<li><strong>Planar faces among curved ones.</strong> A planar face (its sampled points
+within 1e-6 mm of one plane: the triangles of a square-to-round built of
+planes and cones, the trapezoids of a tapered duct) is laid out between
+two edges of its outer wire: the straight edges it shares with the faces
+beside it (the same ends within 0.01 mm as a straight edge of a planar
+neighbour or a bounding line of another face&rsquo;s grid). With one such edge
+(the strip ends with the face) the strip leaves a triangle at its
+opposite corner and a face of more edges at the edge across from it. Its
+grid runs between those edges, its two other sides at equal steps of
+their length, its lines across straight; its holes are placed in that
+grid.</li>
+<li><strong>Fans: edges that meet.</strong> A strip whose two edges meet where it starts
+lays its first quadrilateral as one triangle (the pattern&rsquo;s y axis then
+runs to the next straight line&rsquo;s far end). Where the edges meet at a
+straight line across the strip that has shrunk to a point between its
+ends (two faces that meet at a point, such as a loft between two sections
+that touch there), the strip is split at that point into two fans: the
+one before ends at the point, the next starts from it, laid beside the
+first and turned about the point so that its corner there opens away from
+the first&rsquo;s. The pattern is one outline that passes through the point
+twice, touching itself there only; both fans are measured as any strip is
+and count in <code>edges</code> and <code>across</code>. The pattern is laid K t behind the
+faces: where the edges meet on the faces, the faces&rsquo; points behind them
+are moved to one point by a shift shared out along each face, so the
+edges behind them stay smooth up to the point; the kernel&rsquo;s grid gives a
+fan&rsquo;s tip the surface&rsquo;s normal also where its side collapses to the point
+only within a rounding (the derivative across it is noise there). A
+meeting point inside one face is split only where a line of the face&rsquo;s
+grid across the strip runs through it; a line across shorter than 0.01 mm
+passes through the point, and two lines across that point more than a
+right angle apart pass on either side of it. Refused: edges that run
+together over a stretch (<code>the strip's edges meet along a stretch of it: …</code>), and edges that meet at a point inside one face that no line across
+the strip of that face&rsquo;s grid runs through (between two of its lines, or
+on a line that is not one of the strip&rsquo;s straight lines across), the face
+shown: <code>the face's edges meet at a point inside it that no line across the strip runs through: …; split the face at that point (…)</code>.</li>
+<li><strong>Fans as pieces of the pattern.</strong> A pattern split where its edges meet
+is two fans touching at that point. Its material is a region of each fan
+(the outline&rsquo;s lobes, each through the point once, with the holes inside
+it), and its Flat Pattern builds a blank of each fan and shows them
+together (the kernel builds no one sheet of material that touches itself
+at a point); <code>area</code> and <code>volume</code> are both fans'.</li>
+<li><strong>Square-to-round of triangles and cones.</strong> A die formed Lofted Flange
+between half a square&rsquo;s outline and the half circle opposite it (a half
+triangle, a corner&rsquo;s cone, a triangle, a cone, a half triangle; open
+profiles, so no seam splits a face; the material outside, <code>flip</code>)
+converts by triangulation in one strip, its Flat Pattern valid in one
+region. A point where a rail is one point along a face is placed exactly
+there, also behind the faces where the cones beside a triangle put the
+rungs they share with it a little apart. Ordinary modelling features
+cannot build that body: a surface loft of curve sections takes no point
+section (a triangle is a line against a point, a cone a point against an
+arc), and a ruled loft between the whole square and the circle joins each
+side to a quarter of the circle by a ruled band that is neither.</li>
+</ul>
+<p>Code: <code>core/model/src/sheet/folded/triangulated.rs</code>. Tests:
+<code>sheet/folded/triangulated_tests.rs</code> (a hole and a face cut out of a
+cylinder; fans from one point and two fans meeting midway, their edges
+against the faces&rsquo; within the stated deviation; the transition&rsquo;s deviation
+stepped from 24 to 128 triangles; a square-to-round of four planes and four
+cones, the planes as the kernel gives them, laid flat in one strip; a strip
+of a face cut out of its surface and an ordinary face, its outline joined;
+<code>rails_meeting_inside_a_face_between_its_rungs_are_found</code>: one face whose
+edges cross between two lines across, on a line that is no rung, on a rung,
+seen either way along, the fans meeting at their ends not),
+<code>geometry.sheet_face_grid</code>, the CLI fixture <code>sheet_convert_triangulated</code> (a
+transition with a round hole through two faces; a duct tapered from a
+rectangle with one rounded corner, its four planes and a cone in one strip;
+a fan from one point and two fans meeting midway, made by a surface loft
+between sections that meet at a point or at an inner joint of each,
+thickened 2 mm, -2 mm and 2 mm symmetric, converted by triangulation,
+<code>edges</code> under 0.5 mm; the square-to-round above, its Flat Pattern without
+diagnostics and its DXF with the folds).</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

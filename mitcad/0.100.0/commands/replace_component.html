@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>replace_component – CAD Reference</title>
+  <meta name="description" content="Commands · headless MCP
+Native JSON Replace Component
+Schema-only JSON Native command JSON Schema Replaces a component with a library’s component or with another component of the design, in all its occurrences or the one picked: the occurrences keep their ids, places and joints, and what named the old component’s geometry goes to the replacement’s. A placed Build profile replaced with a library’s profile cut to length is changed as build_edit with part changes it, and stays a Build part; with anything else it is no Build part and leaves the cut list (the answer’s build_part and warnings). One undo step. Result: component, name, replaced, removed, occurrences, references (what was re-pointed, and to what), unmatched, warnings. model_reference {“section”: “Replace Component”}. Its reference: model_reference {“command”: “replace_component”}." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/commands/replace_component.html" itemprop="url" />
+
+<meta property="og:title" content="replace_component">
+<meta
+  property="og:description"
+  content="
+    
+      Commands · headless MCP
+Native JSON
+
+Replace Component
+Schema-only JSON
+
+Native command JSON Schema
+    Replaces a component with a library&rsquo;s component or with another component of the design, in all its occurrences or the one picked: the occurrences keep their ids, places and joints, and what named the old component&rsquo;s geometry goes to the replacement&rsquo;s. A placed Build profile replaced with a library&rsquo;s profile cut to length is changed as build_edit with part changes it, and stays a Build part; with anything else it is no Build part and leaves the cut list (the answer&rsquo;s build_part and warnings). One undo step. Result: component, name, replaced, removed, occurrences, references (what was re-pointed, and to what), unmatched, warnings. model_reference {&ldquo;section&rdquo;: &ldquo;Replace Component&rdquo;}. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;replace_component&rdquo;}.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/commands/replace_component.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="replace_component">
+	<meta itemprop="description" content="Commands · headless MCP
+Native JSON Replace Component
+Schema-only JSON Native command JSON Schema Replaces a component with a library’s component or with another component of the design, in all its occurrences or the one picked: the occurrences keep their ids, places and joints, and what named the old component’s geometry goes to the replacement’s. A placed Build profile replaced with a library’s profile cut to length is changed as build_edit with part changes it, and stays a Build part; with anything else it is no Build part and leaves the cut list (the answer’s build_part and warnings). One undo step. Result: component, name, replaced, removed, occurrences, references (what was re-pointed, and to what), unmatched, warnings. model_reference {“section”: “Replace Component”}. Its reference: model_reference {“command”: “replace_component”}.">
+	<meta itemprop="wordCount" content="5389">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="replace_component">
+	<meta name="twitter:description" content="Commands · headless MCP
+Native JSON Replace Component
+Schema-only JSON Native command JSON Schema Replaces a component with a library’s component or with another component of the design, in all its occurrences or the one picked: the occurrences keep their ids, places and joints, and what named the old component’s geometry goes to the replacement’s. A placed Build profile replaced with a library’s profile cut to length is changed as build_edit with part changes it, and stays a Build part; with anything else it is no Build part and leaves the cut list (the answer’s build_part and warnings). One undo step. Result: component, name, replaced, removed, occurrences, references (what was re-pointed, and to what), unmatched, warnings. model_reference {“section”: “Replace Component”}. Its reference: model_reference {“command”: “replace_component”}.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-commands" aria-current="true"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-features"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>replace_component</h1>
+  
+  
+  <div class="reference-markdown"><p>Commands · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/commands/replace_component.json">Native JSON</a>
+</p>
+<p>Replace Component</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/schemas/replace_component.json">Schema-only JSON</a>
+</p>
+<h2 data-hextra-search-id="native-command-json-schema">Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="native-command-json-schema"></span>
+    <a href="#native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Replaces a component with a library&rsquo;s component or with another component of the design, in all its occurrences or the one picked: the occurrences keep their ids, places and joints, and what named the old component&rsquo;s geometry goes to the replacement&rsquo;s. A placed Build profile replaced with a library&rsquo;s profile cut to length is changed as build_edit with part changes it, and stays a Build part; with anything else it is no Build part and leaves the cut list (the answer&rsquo;s build_part and warnings). One undo step. Result: component, name, replaced, removed, occurrences, references (what was re-pointed, and to what), unmatched, warnings. model_reference {&ldquo;section&rdquo;: &ldquo;Replace Component&rdquo;}. Its reference: model_reference {&ldquo;command&rdquo;: &ldquo;replace_component&rdquo;}.</p>
+<p>Required refers to presence in the current object, not whether the value may be null. Defaults are native schema declarations, not inferred runtime behavior.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Required here</th>
+					<th>Description</th>
+					<th>Constraints</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cmd</code></td>
+					<td><code>&quot;replace_component&quot;</code></td>
+					<td>Yes</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>all</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>Every occurrence of the component; false: the one picked</td>
+					<td>default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>base</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The folder of a relative path (refused through MCP)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>component</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>Instead of occurrence: the component to replace (uid or name), its first occurrence</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>library</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>The replacement from a library: the library&rsquo;s id, its version and the component&rsquo;s id (as installed_libraries lists them), and a configuration row</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>link</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>With library: linked (read only), or false: a copy of its design with its history</td>
+					<td>default: <code>true</code></td>
+			</tr>
+			<tr>
+					<td><code>modeled_threads</code></td>
+					<td><code>boolean</code></td>
+					<td>No</td>
+					<td>With library: its threads modeled in its bodies, as insert_component&rsquo;s</td>
+					<td>default: <code>false</code></td>
+			</tr>
+			<tr>
+					<td><code>mount_setup</code></td>
+					<td><code>string | object</code></td>
+					<td>No</td>
+					<td>A mounted component&rsquo;s replacement without a mount setup: &ldquo;later&rdquo; leaves the mount to be set up, or the setup&rsquo;s picks {&ldquo;face&rdquo;, &ldquo;holes&rdquo;, &ldquo;name&rdquo;} as build_mount_setup&rsquo;s</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The inserted replacement&rsquo;s name; left out: its own</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>occurrence</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>parameters</code></td>
+					<td><code>object</code></td>
+					<td>No</td>
+					<td>With library: its options by name, as insert_component&rsquo;s</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>path</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>A design file instead of library (refused through MCP)</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>structure</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>How a STEP file&rsquo;s assembly comes in (refused through MCP, as path)</td>
+					<td>enum: <code>[&quot;components&quot;, &quot;base&quot;]</code></td>
+			</tr>
+			<tr>
+					<td><code>with</code></td>
+					<td><code>string</code></td>
+					<td>No</td>
+					<td>The replacement: another component of the design (uid or name)</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="structure-library">Structure: <code>library</code><span class="hx:absolute hx:-mt-20" id="structure-library"></span>
+    <a href="#structure-library" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><code>component</code> — <code>string</code> (required in this object): The component&rsquo;s id in the library</li>
+<li><code>config</code> — <code>string</code>: The configuration row to start from; left out: the design&rsquo;s default row</li>
+<li><code>id</code> — <code>string</code> (required in this object): The library&rsquo;s id</li>
+<li><code>rev</code> — <code>string</code>: A version: a tag or a commit; left out: the newest installed</li>
+<li><code>standard</code> — <code>string</code>: The standard the part is named by when its row names several</li>
+<li><code>url</code> — <code>string</code>: The library&rsquo;s address; left out: any installed library of that id</li>
+</ul>
+<h3 data-hextra-search-id="upstream-examples-not-replay-verified">Upstream examples (not replay-verified)<span class="hx:absolute hx:-mt-20" id="upstream-examples-not-replay-verified"></span>
+    <a href="#upstream-examples-not-replay-verified" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;replace_component&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C2&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;p20x20&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;example-profiles&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;all&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;replace_component&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;O3&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;with&#34;</span>: <span style="color:#e6db74">&#34;C5&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h3 data-hextra-search-id="exact-native-command-json-schema">Exact Native command JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-native-command-json-schema"></span>
+    <a href="#exact-native-command-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://json-schema.org/draft/2020-12/schema&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Replaces a component with a library&#39;s component or with another component of the design, in all its occurrences or the one picked: the occurrences keep their ids, places and joints, and what named the old component&#39;s geometry goes to the replacement&#39;s. A placed Build profile replaced with a library&#39;s profile cut to length is changed as build_edit with part changes it, and stays a Build part; with anything else it is no Build part and leaves the cut list (the answer&#39;s build_part and warnings). One undo step. Result: component, name, replaced, removed, occurrences, references (what was re-pointed, and to what), unmatched, warnings. model_reference {\&#34;section\&#34;: \&#34;Replace Component\&#34;}. Its reference: model_reference {\&#34;command\&#34;: \&#34;replace_component\&#34;}.&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;examples&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;replace_component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;C2&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;component&#34;</span>: <span style="color:#e6db74">&#34;p20x20&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;example-profiles&#34;</span>
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;all&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;replace_component&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;O3&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;with&#34;</span>: <span style="color:#e6db74">&#34;C5&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;all&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Every occurrence of the component; false: the one picked&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;base&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The folder of a relative path (refused through MCP)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;cmd&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;const&#34;</span>: <span style="color:#e6db74">&#34;replace_component&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;Instead of occurrence: the component to replace (uid or name), its first occurrence&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;library&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The replacement from a library: the library&#39;s id, its version and the component&#39;s id (as installed_libraries lists them), and a configuration row&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;properties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;component&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The component&#39;s id in the library&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;config&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The configuration row to start from; left out: the design&#39;s default row&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;id&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library&#39;s id&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;rev&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A version: a tag or a commit; left out: the newest installed&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;standard&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The standard the part is named by when its row names several&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;url&#34;</span>: {
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The library&#39;s address; left out: any installed library of that id&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;id&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;component&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;link&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With library: linked (read only), or false: a copy of its design with its history&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;modeled_threads&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;default&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With library: its threads modeled in its bodies, as insert_component&#39;s&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;mount_setup&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A mounted component&#39;s replacement without a mount setup: \&#34;later\&#34; leaves the mount to be set up, or the setup&#39;s picks {\&#34;face\&#34;, \&#34;holes\&#34;, \&#34;name\&#34;} as build_mount_setup&#39;s&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>      ]
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The inserted replacement&#39;s name; left out: its own&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;occurrence&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;parameters&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;additionalProperties&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;type&#34;</span>: [
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;number&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;string&#34;</span>,
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;boolean&#34;</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>      },
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;With library: its options by name, as insert_component&#39;s&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;path&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;A design file instead of library (refused through MCP)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;structure&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;How a STEP file&#39;s assembly comes in (refused through MCP, as path)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;enum&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;components&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;base&#34;</span>
+</span></span><span style="display:flex;"><span>      ],
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;with&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;The replacement: another component of the design (uid or name)&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;string&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;required&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;cmd&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;title&#34;</span>: <span style="color:#e6db74">&#34;replace_component&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;object&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-restrictions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;occurrence or component, one of them; library or with, one of them.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;MCP runs it only with library, a component of a library installed in MitCad (read from this computer, never fetched), or with another component of the design; path and base read a design file and are refused, and a library that is not installed is refused: install it in MitCad first.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Headless: the document handle is required.&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;In a model_command array an entry may also name its result with \&#34;as\&#34;: \&#34;&lt;name&gt;\&#34;, and a later entry may give a value as {\&#34;ref\&#34;: \&#34;&lt;name&gt;.&lt;path&gt;\&#34;}, or inside a text as {\&#34;ref\&#34;: \&#34;&lt;a.part&gt;:mount(end_b)\&#34;} (model_reference {\&#34;section\&#34;: \&#34;Array\&#34;}); the array resolves both before this schema applies.&#34;</span>
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;x-mitcad-server&#34;</span>: <span style="color:#e6db74">&#34;headless&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Required flags describe the current object only. The exact JSON Schema remains authoritative.</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Replace Component</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Fields</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>replace_component</code></td>
+					<td><code>occurrence</code> (uid or path) or <code>component</code> (uid or name: its first occurrence); the replacement: <code>path</code> (a design file; or a STEP or IGES file, <code>.step</code>, <code>.stp</code>, <code>.iges</code>, <code>.igs</code> in any case, with <code>structure</code> for a STEP assembly; or a circuit board&rsquo;s <code>.kicad_pcb</code>), <code>library</code> (a library part, as <code>insert_component</code>&rsquo;s, its row in <code>config</code>) or <code>with</code> (another component of the design, uid or name); <code>link</code> (a design file or library part: default true, linked, else copied with its history; a STEP or IGES file: false only; a board: true only); <code>parameters</code> (a design file or library part inserted with options, as <code>insert_component</code>&rsquo;s: an open table&rsquo;s options); <code>modeled_threads</code> (a library part&rsquo;s, default false, <a href="#modeled-threads-of-a-library-component">Modeled Threads</a>
+); <code>structure</code> (a STEP or IGES file only: <code>components</code>, the default, or <code>base</code>, as <code>import_file</code>&rsquo;s); <code>all</code> (default true: every occurrence of the component; false: the one picked); <code>base</code> (the folder of relative paths; left out: the design file&rsquo;s); <code>name</code> (the inserted replacement&rsquo;s, checked as <code>insert_component</code>&rsquo;s: in all occurrences it keeps its own instead of taking the old one&rsquo;s); <code>mount_setup</code> (a mounted component&rsquo;s replacement without a mount setup, <a href="#replacing-build-and-mounted-parts">Replacing Build and mounted parts</a>
+)</td>
+					<td><code>component</code> (the replacement), <code>name</code> (its name now), <code>replaced</code> (the old component), <code>removed</code> (true: it went, no occurrence of it was left), <code>occurrences</code> (those that place the replacement now), <code>references</code> (each origin or pick that named the old component&rsquo;s geometry, in timeline order: <code>feature</code>, <code>feature_name</code>, <code>slot</code> (a joint&rsquo;s <code>a</code>, <code>b</code>, <code>origin</code>, <code>from</code>, <code>to</code>, <code>row 2 (insert): a</code>, <code>origin 1</code>; a joint origin&rsquo;s direction <code>a: direction</code>; another feature&rsquo;s field, <code>projections 1</code>, <code>plane</code>, <code>bodies 2</code>), <code>matched</code> (<code>name</code>, <code>geometry</code>, <code>order</code>: a mount frame <a href="#how-mount-frames-are-paired">paired by order</a>
+, to be checked, or null: unmatched) and <code>message</code>, in words), <code>unmatched</code> (how many found no match), <code>inserted_name</code> (the replacement took the old component&rsquo;s name: the name it was inserted with, which <code>name</code> gives it; null otherwise, and when that name is only the old one numbered, <code>Bracket (1)</code>), <code>mount_setup_needed</code> (with <code>mount_setup: &quot;later&quot;</code>), <code>warnings</code>; with <code>modeled_threads</code> <code>cosmetic_threads</code> and <code>cosmetic_threads_message</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="options-of-inserted-components--which-components-have-options">Options of inserted components &gt; Which components have options<span class="hx:absolute hx:-mt-20" id="options-of-inserted-components--which-components-have-options"></span>
+    <a href="#options-of-inserted-components--which-components-have-options" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A library part whose design has options, linked without <code>parameters</code>
+(placed in its row unchanged: Place Component&rsquo;s card left as it opened),
+is linked as its bodies in its row as before (its name, designation and
+body names, its version and row with <code>update_library_parts</code>), and its
+library record says it has options (<code>&quot;options&quot;: true</code>). It has them all
+the same: <code>&quot;has_options&quot;: true</code>, and the <code>configure</code> and <code>form</code> queries
+with <code>component</code> answer its library design&rsquo;s options in its row, with no
+values of its own (<code>parameters</code> empty). <code>set_component_parameters</code> on it
+replaces it, in every place (or in the one <code>occurrence</code>), by the same
+library part inserted with the values and the row given, as
+<code>replace_component</code> does (its occurrences, the joints on them and its
+origins, hidden or shown, stay), in one undo step <code>Change Options of …</code>; from
+then on it is a component with options. Its stored properties (a typed
+<code>Part number</code>, <code>Supplier</code>, <code>BOM Structure</code>) stay too, which
+<code>replace_component</code> itself does not keep, and so do those of the
+components inside it. In every place (its only
+<code>occurrence</code> is that too) its name follows as <strong>Names</strong> above says:
+<code>ISO 4017 M6x20</code> with Size M10 is <code>ISO 4017 M10x20</code>, a name typed stays.
+What is on its faces stays on them in the new size, and what is on one the
+new options leave out is marked and named in <code>link_messages</code>
+(<a href="linked-designs.md#linked-faces-followed-on-a-reread">Linked faces followed on a
+reread</a>
+,
+&ldquo;Components with options&rdquo;).
+<code>replace_component</code> itself keeps the old name, or takes the one it is given.
+A copy (<code>&quot;link&quot;: false</code>) has the design&rsquo;s own parameters and no options.</p>
+<h4 data-hextra-search-id="geometry-of-other-components--sketch-profiles-of-another-component--profile-links-through-copies-moves-saves-and-replacements">Geometry of other components &gt; Sketch profiles of another component &gt; Profile links through copies, moves, saves and replacements<span class="hx:absolute hx:-mt-20" id="geometry-of-other-components--sketch-profiles-of-another-component--profile-links-through-copies-moves-saves-and-replacements"></span>
+    <a href="#geometry-of-other-components--sketch-profiles-of-another-component--profile-links-through-copies-moves-saves-and-replacements" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A profile reference&rsquo;s <code>link</code> is kept, or rewritten as the other occurrence
+links are, by every edit that moves occurrences, features or components,
+in every feature that takes profiles (the list above). The body stays where
+the design shows the regions:</p>
+<ul>
+<li><strong>Replace Component</strong> (<code>replace_component</code>): a profile reference picked
+at a replaced occurrence names the matching sketch of the replacement (by
+name and type, then by order, as the other picks), with the same link.
+Without a matching sketch it keeps the old one and fails with <code>… no longer shows their sketch</code>.</li>
+</ul>
+<h3 data-hextra-search-id="inserting-designs-as-components--components-inside-a-replaced-board-or-design">Inserting designs as components &gt; Components inside a replaced board or design<span class="hx:absolute hx:-mt-20" id="inserting-designs-as-components--components-inside-a-replaced-board-or-design"></span>
+    <a href="#inserting-designs-as-components--components-inside-a-replaced-board-or-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>replace_component</code> of a component with components inside it (a board&rsquo;s
+footprints, a design linked with its components) pairs each occurrence
+inside the old component with one inside the replacement, at every depth:
+of the same reference (a footprint&rsquo;s reference, <code>R1</code>; a linked design&rsquo;s
+component by its name in the design; a name numbered as a free name,
+<code>Bolt (1)</code>, as the name without the number) at the same place, else of the
+same reference (the counterpart of the same number first), else of any at
+the same place.</p>
+<h3 data-hextra-search-id="joints--joint-references-through-copies">Joints &gt; Joint references through copies<span class="hx:absolute hx:-mt-20" id="joints--joint-references-through-copies"></span>
+    <a href="#joints--joint-references-through-copies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong><code>replace_component</code></strong> matches an origin&rsquo;s <code>direction</code> as it matches
+the origin&rsquo;s geometry (by name, else by place, faces, edges and
+vertices shared with the other references; construction geometry,
+sketch curves and mount frames by the feature map, a frame by its own
+name (<a href="linked-designs.md#how-mount-frames-are-paired">How mount frames are
+paired</a>
+); an origin axis or a
+fixed axis of the occurrence stays) and reports it as a row of
+<code>references</code> of its own, <code>slot</code> <code>a: direction</code> (<code>b: direction</code>,
+<code>origin: direction</code>), with <code>matched</code> and a <code>message</code> in words: <code>its direction is along the replacement's edge of the same name</code>, or,
+unmatched, <code>the replacement has no edge that matches its direction by name or by place; the direction is lost, and the joint fails until it is given a new one</code>. An unmatched direction is marked as the origin&rsquo;s
+geometry is (on a face of the replacement no face is,
+<code>FaceName::replaced</code>), so the joint stays and keeps its direction
+field; it then fails with <code>the geometry its direction was along is gone: its component was replaced or its file changed, and nothing there matches it; pick a new direction in Edit Joint</code> (also for a face a
+linked design read again does not have, <code>linked_faces.rs</code>). An as-built
+slider&rsquo;s line is matched as slot <code>slide direction</code>.</li>
+</ul>
+<h3 data-hextra-search-id="a-design-linked-with-its-components--a-new-linked-subassembly-starts-flexible">A design linked with its components &gt; A new linked subassembly starts Flexible<span class="hx:absolute hx:-mt-20" id="a-design-linked-with-its-components--a-new-linked-subassembly-starts-flexible"></span>
+    <a href="#a-design-linked-with-its-components--a-new-linked-subassembly-starts-flexible" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>insert_component</code> with <code>link</code> (its default) of a design with
+components, with or without <code>config</code> and <code>parameters</code>, and another
+placement of a linked component the design already has in the same
+options (<code>reused</code>), make the new occurrence Flexible when the mechanism it
+keeps can move: a joint or as-built joint of the linked component, or of a
+placement nested in it that the design makes flexible, that is not
+suppressed (a row&rsquo;s suppression leaves it out of the link), has a free
+motion that is not driven and whose limits leave it travel, and does not
+join two parts the design holds fixed (grounded, the component&rsquo;s own
+bodies, or tied to those or to each other by a rigid group). Otherwise,
+and for a copy, a flat link (chosen parts, a design without components)
+and a library part, the occurrence is rigid. The default is part of the
+insert&rsquo;s undo step (<code>Insert &lt;file&gt;</code>), so one undo takes the occurrence and
+its state away; nested placements keep the states the design gives them.
+Nothing sets it later: existing occurrences, opening a design,
+<code>update_link</code>, <code>replace_component</code> (whose inserted occurrence goes) and
+copies keep their own state, and <code>set_occurrence_flexible</code> with <code>false</code>
+keeps a new placement rigid through saving, reopening and updating the
+link. The answer of <code>insert_component</code> does not say it; the <code>components</code>
+query&rsquo;s <code>flexible</code> of the occurrence and the <code>joints</code> query&rsquo;s <code>flexible</code>
+entry show it.</p>
+<h2 data-hextra-search-id="replace-component">Replace Component<span class="hx:absolute hx:-mt-20" id="replace-component"></span>
+    <a href="#replace-component" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>replace_component</code> swaps a component for another design file, a STEP,
+IGES or circuit board file, a library part or another component of the
+design, in all its occurrences (<code>all</code>, the default) or in the one picked
+(This one), and keeps what held it wherever the replacement has the
+geometry. One undo step, <code>Replace Bracket with Bracket_v2</code> (the old
+component&rsquo;s name, then the replacement&rsquo;s as inserted).</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;replace_component&#34;</span>, <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;O3&#34;</span>, <span style="color:#f92672">&#34;path&#34;</span>: <span style="color:#e6db74">&#34;parts/Bracket_v2.mitcad&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;base&#34;</span>: <span style="color:#e6db74">&#34;/project/designs&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;replace_component&#34;</span>, <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;O3&#34;</span>, <span style="color:#f92672">&#34;path&#34;</span>: <span style="color:#e6db74">&#34;parts/HD-45.step&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;cmd&#34;</span>: <span style="color:#e6db74">&#34;replace_component&#34;</span>, <span style="color:#f92672">&#34;occurrence&#34;</span>: <span style="color:#e6db74">&#34;O3&#34;</span>, <span style="color:#f92672">&#34;path&#34;</span>: <span style="color:#e6db74">&#34;boards/switchover.kicad_pcb&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Code: <code>core/model/src/document/replace_component.rs</code> (<code>ReplaceWith::Import</code>,
+<code>ReplaceWith::Board</code>, <code>is_import_replacement_path</code>; the other features'
+picks in <code>replace_component/picks.rs</code>), <code>core/model-base/src/topo.rs</code>
+(<code>FaceName::replaced</code>), <code>Kernel::vertex_positions</code>
+(<code>core/model-base/src/kernel.rs</code>; OCCT: <code>datum_vertex_points</code> in
+<code>core/cpp/bridge/datum.cpp</code>), the command in
+<code>core/model-api/src/components.rs</code> (<code>replace_component</code>: the path&rsquo;s kind,
+<code>link</code>, <code>structure</code>, <code>mount_setup</code>). Tests:
+<code>core/model-tests/links/src/replace_component_tests.rs</code> (mock kernel: an
+edited copy with the same face names keeps both joints; a replacement
+without one block keeps the other block&rsquo;s joint by place and reports the
+broken one; all occurrences and This one; one undo step and redo; another
+component of the design, and refused while it is made after the joint; a
+joint on a vertex the replacement renamed in place stays by place; a
+sketch&rsquo;s projection follows to the replacement&rsquo;s face in This one and in
+All occurrences, and one without a match stays marked and listed; a
+library part in another row and with an open table&rsquo;s options; a
+projection of a sketch the replacement has no counterpart for stays marked
+and listed in both modes; This one with a sketch projecting through both
+occurrences re-points the one and keeps the other; a sketch projecting a
+derived body&rsquo;s face follows the derive to the replacement and builds; a
+derive of a body the replacement does not have fails in words and the
+design reads back; a projection seen in a saved Position follows, or stays
+marked and listed, with its Position kept), <code>core/model-tests/links/src/replace_component_files_4113_tests.rs</code>
+(mock kernel: a component imported from a STEP file with a joint on its top
+face, replaced by a copy of the file written again with the part moved 10
+mm along x and its faces in another order: the joint stays on the top face,
+matched by place, the copy takes the old name, is not linked, and one undo
+takes it back; <code>link: true</code> refused. A board inserted with options of its
+own and a joint on its body, replaced by the same <code>.kicad_pcb</code> in another
+folder: its options, its name and the joint kept, matched by name, the link
+on the new path and up to date; <code>link: false</code> refused),
+<code>core/model-tests/links/src/replace_component_frames_6931_tests.rs</code> (mock
+kernel: mount frames, <a href="#how-mount-frames-are-paired">How mount frames are
+paired</a>
+),
+<code>core/model-tests/links/src/replace_component_patterns_6580_tests.rs</code> (mock
+kernel: the axes of a Circular Pattern, the path of a Pattern on Path and
+the plane of a Mirror of components go to the replacement&rsquo;s, the copies
+with them; without a counterpart each is counted, marked and said; an axis
+on an occurrence that keeps the component stays),
+<code>core/model-tests/links/src/replace_component_7075_tests.rs</code> (mock kernel:
+features of a linked region, and a sweep and lofts of curves as a profile,
+marked; a surface sweep&rsquo;s curves and a revolution&rsquo;s axis follow the region
+to the replacement&rsquo;s sketch; each undone),
+<code>core/model-tests/links/src/replace_component_7250_tests.rs</code> (mock kernel: a
+pattern&rsquo;s boundary, two equal marks in a loft, a sweep and a cell grid, and a
+Flex item&rsquo;s port matched to a face that is no end, each kept, marked and
+undone; the same section, point or region picked twice refused), the unit
+tests of the matching, of the marked picks and the derived names
+(<code>replace_component/picks.rs</code>) and of
+the missing body&rsquo;s ids (<code>core/model-base/src/ids.rs</code>); the application&rsquo;s
+panel in <code>app/COMMANDS.md</code>, &ldquo;Replace Component&rdquo;.</p>
+<h3 data-hextra-search-id="component-libraries--materials-of-inserted-components">Component libraries &gt; Materials of inserted components<span class="hx:absolute hx:-mt-20" id="component-libraries--materials-of-inserted-components"></span>
+    <a href="#component-libraries--materials-of-inserted-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A component inserted with <code>insert_component</code>, from a library (<code>library</code>)
+or a file (<code>path</code>), linked or as a copy, has the materials and
+appearances its source design gives its bodies, so that its masses,
+parts list and looks are those of the source:</p>
+<ul>
+<li><strong>Built-in materials and library appearances</strong> are taken by their ids.
+<strong>A material of the source design&rsquo;s own</strong> (made there, or brought from
+a material library, with its <code>reference</code>) is copied into the design
+once and found again for every further body and insert: the same
+material by its id, else one of the same name (a numbered copy&rsquo;s name,
+<code>Oak (2)</code>, counts) or of the same material library <code>reference</code>, the
+design&rsquo;s own or a built-in, <strong>whose density and every property agree</strong>
+(Young&rsquo;s modulus, Poisson&rsquo;s ratio, yield and tensile strength,
+elongation, the endurance limit, the thermal values, the stress–strain
+curve and the S-N curve, point by point; a value or curve not given
+agrees only with one not given). A material with print settings (a
+filament) is found by its id or name only, not by its <code>reference</code>: one
+made from the built-in PLA (<code>based_on</code>) keeps that one&rsquo;s reference and
+values, and comes with its own name and print settings. A material of
+the same name with another value is a material of its own: an S355J2 of
+355 MPa from a thin component and one of 295 MPa from a thick component
+are <code>S355J2</code> and <code>S355J2 (2)</code>, and each body keeps its own strength, whichever
+component came first. This holds for an insert, linked or as a copy,
+for an update of a link and for <code>replace_component</code>; a design saved
+before keeps the materials it has until a link of it takes a changed
+source. A copy brought in gets a free id and name (<code>oak_2</code>, <code>Oak (2)</code>)
+when the design has another material of that id or name. The source&rsquo;s
+own appearances come
+the same way (their images from where the source keeps them: a
+library&rsquo;s embedded, a file&rsquo;s by their absolute path); one whose image
+cannot be read is left out, and the body shows its material&rsquo;s look.</li>
+</ul>
+<h3 data-hextra-search-id="mount-frames--origins-of-inserted-components">Mount frames &gt; Origins of inserted components<span class="hx:absolute hx:-mt-20" id="mount-frames--origins-of-inserted-components"></span>
+    <a href="#mount-frames--origins-of-inserted-components" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A library part that <code>replace_component</code> inserts takes the setting of the
+library part it replaces, hidden or shown, in the same undo step; in place
+of a component that is from no library it is hidden. So does the
+component that <code>set_component_parameters</code> or <code>set_occurrence_parameters</code>
+makes of a library part: in place of a part in its row at its first change
+of options, or for one <code>occurrence</code> alone, whose old component keeps its
+setting for the others. A replacement the design already has (<code>with</code>, or a
+component <code>reused</code> in the new values) keeps its own. Code: <code>Document::replacement</code>
+(<code>core/model/src/document/replace_component.rs</code>). Tests:
+<code>a_change_of_options_leaves_show_origins_as_it_was_7602</code>
+(<code>core/model-tests/links/src/component_options_tests.rs</code>),
+<code>an_occurrence_gives_its_origins_setting_only_to_a_component_made_for_it</code>
+(<code>component_reuse_tests.rs</code> beside it) and
+<code>a_library_components_origins_are_hidden_for_it_alone_unless_asked</code>
+(<code>core/model-tests/joints/src/mount_system_3997_tests.rs</code>: a board on its
+mount frame goes with the new size).</p>
+<h3 data-hextra-search-id="mount-component--replacing-build-and-mounted-parts">Mount Component &gt; Replacing Build and mounted parts<span class="hx:absolute hx:-mt-20" id="mount-component--replacing-build-and-mounted-parts"></span>
+    <a href="#mount-component--replacing-build-and-mounted-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>After <code>replace_component</code> re-pointed what held the old component, a Build
+part&rsquo;s record moves to the replacement in the same undo step (the
+Replace&rsquo;s label), with what it added: a connector&rsquo;s holes and fasteners
+stay its own (the fasteners&rsquo; <code>added_by</code> names the replacement). A placed
+profile is different: a library&rsquo;s profile cut to length takes its place as
+<code>build_edit</code> with <code>part</code> does it (<em>Replace Component</em>), and anything else
+is no Build part, so that its record goes.</p>
+<ul>
+<li><strong>A replacement without a mount setup</strong> is refused in words (<code>&lt;name&gt; has no mount setup: pick the face it lies on and its mount holes, then replace again</code>), with nothing changed: the old component stays, unless
+<code>replace_component</code> takes <code>mount_setup</code>:
+<ul>
+<li><code>&quot;later&quot;</code>: the replacement takes the Build record (and keeps the
+joint, points and holes as Replace left them), with the warning
+<code>&lt;name&gt; has no mount setup yet: ...</code>; the answer has
+<code>mount_setup_needed: true</code>. <code>build_mount_edit</code> on it once it has a
+setup mounts it again (the same points and holes, new diameters).</li>
+<li><code>{&quot;face&quot;: ..., &quot;holes&quot;: [...], &quot;name&quot;: ...}</code>: picks on the
+replacement&rsquo;s bodies, as <code>build_mount_setup</code>&rsquo;s; the setup is made on
+it in the same undo step and it is mounted again at once.</li>
+<li>A replacement that has a setup ignores <code>mount_setup</code>. A replacement
+of the design (<code>with</code>) gets the picks&rsquo; setup before Replace moves the
+mount after it; with <code>&quot;later&quot;</code> the mount moves after it without a
+setup.</li>
+</ul>
+</li>
+</ul>
+<p>Code: <code>core/model/src/document/mount_setup.rs</code> (<code>mount_setup</code>,
+<code>mount_holes_on</code>, <code>mount_solid_check</code>, <code>has_mount_setup</code>),
+<code>core/model/src/features/joint.rs</code> (<code>MountSpec::diameter</code>),
+<code>core/model/src/build/mod.rs</code> (<code>BuildRole::Mounted</code>, <code>BuildRecord::mount</code>),
+<code>core/model/src/build/part_info.rs</code>, <code>core/model/src/library.rs</code>
+(<code>LinkResolver::build_parts</code>, <code>LibraryBuildPart</code>),
+<code>core/model-build/src/mount.rs</code> (<code>MountBuild</code>: <code>plan_mount_component</code>,
+<code>build_mount</code>, <code>build_mount_again</code>, <code>mounts_out_of_date</code>,
+<code>build_mount_refresh</code>, <code>build_follow_replace</code>, <code>build_follow_replace_later</code>,
+<code>build_mount_set_edit</code>, <code>build_mount_pattern</code>, <code>landing</code>; <code>screw_size_for</code>,
+<code>screw_length</code>, <code>slot_nut_for</code>; <code>ProfileHole::RivetNut</code>, <code>RivetNutInput</code>,
+<code>MountRivetNut</code>, <code>rivet_nut_for</code>, <code>plan_hole</code>, <code>past_end</code>,
+<code>copy_refusal</code>, <code>rivet_nut_piece</code>,
+<code>plan_hardware</code>&rsquo;s reach, <code>hole_json</code>&rsquo;s <code>rivet_nut</code>; <code>repeat_plans</code>,
+exported as <code>mount_repeat_plans</code>), <code>core/model-build/src/mount_dissolve.rs</code>,
+<code>core/model-build/src/mount_cell.rs</code> (<code>mount_folds</code>),
+<code>core/model-build/src/cut_list.rs</code>, <code>core/model-build/src/connect.rs</code>
+(<code>plan_remove</code>), <code>core/model-api/src/build.rs</code> (<code>mounts_json</code>,
+<code>mount_preview_json</code>, <code>build_mount_edit</code>&rsquo;s <code>pattern</code>),
+<code>core/model-api/src/components.rs</code> (<code>replace_component</code>, <code>mount_setup</code>),
+<code>core/model-api/src/lib.rs</code> (the <code>feature</code> query),
+<code>core/vcs/src/library/mounts.rs</code>, <code>core/vcs/src/library/api.rs</code>
+(<code>build_parts</code>). The mock kernel&rsquo;s <code>square_tube_walls</code>
+(<code>core/model-testkit</code>) reads long boxes as square tubes for
+<code>segment_crossings</code>. Tests, in <code>core/model-tests/build-frames/src/</code>:
+<code>mount_component_4345_tests.rs</code> (a bracket with four 5.5 mm holes on a 40
+mm profile: the joint, linked points and holes in order, the record, the
+Cut List; Tapped at M5&rsquo;s tap drill; the preview; an edit that moves the
+holes and keeps their uids; Remove; a repeat of three, each with its own
+holes, one removed; Replace by a bracket of 6.6 mm holes edits them in
+place, by one without a setup refused with nothing changed; screws in
+every hole; refusals in words; the screw size and length rules),
+<code>mount_rivet_nut_4373_tests.rs</code> (a bracket with four 5.5 mm holes on a 40
+x 40 tube with 2 mm walls: the preview, 7 mm holes 2 mm deep naming the
+rivet nut at points on the tube&rsquo;s face, four <code>M5 0.5-3 Steel</code> rivet nuts
+seated on the face under the bracket lying on their heads, four M5x20
+screws, the mount not out of date; the reduced head and aluminum&rsquo;s rows
+and reach; an 8 mm wall refused in words with nothing changed; the screw
+lengths), <code>mount_component_4374_tests.rs</code> (a bracket of two 6.6 mm holes
+over a B8 profile&rsquo;s slot gets the test library&rsquo;s B8 T-nut in M6 under
+each, on an I8 profile the screws and the warning; three brackets 100
+apart edited to four 120 apart, then two, and a copy&rsquo;s edit of the
+distance; Replace by a plate without holes set up later, its holes added
+and the mount made again in place, without <code>later</code> refused; a Circular
+Pattern about a standing p40&rsquo;s axis mounts one bracket on each side, the
+holes&rsquo; middles at (±20, 0) and (0, ±20), 120 up, one undo step, its set
+not edited as a repeat; a Mirror across YZ one on the x- side; a Pattern
+on Path along the x+ side three 100 apart as Build&rsquo;s repeat, then edited
+as one set; a quarter turn about Y refused, nothing changed;
+<code>build_mounts</code>&rsquo; joint and eight features, a point moved before the joint
+out of date until <code>build_mount_refresh</code>), <code>mount_edit_4533_tests.rs</code>,
+<code>mount_dissolve_4578_tests.rs</code>, <code>mount_cell_4578_tests.rs</code>,
+<code>mount_repeat_4606_tests.rs</code> (three from end A at 100, 100 apart: copies
+at 200 and 300, each moved 100 more along the standing profile; from end
+B at 300: 400 and 500, towards end A, as are the copies of a set&rsquo;s edit and
+of a pattern; a set stored with its copies towards end B stays there when
+edited; count 1 none; the mount then puts them there; 1001
+refused), <code>mount_past_end_7311_tests.rs</code> (a plate 69.85 long on a tube
+1000 long: ten from end A at 50, 100 apart, and five from the middle, 200
+apart, refused with the copy&rsquo;s number by the preview, the mount and the
+set&rsquo;s edit; the first past an end; a hole beside the tube),
+<code>mount_face_holes_6095_tests.rs</code> (a plate with two face frames,
+the second with the holes, and a pin&rsquo;s hole frame: mounted, edited and
+taken by Replace on the second with its four holes; <code>face</code> and <code>holes</code>
+given win; a component with one face as before; of a hinge&rsquo;s two leaves in
+one plane the first with its own holes, all of them when the joint has no
+travel);
+<code>cli.build_mount_end_b_sides</code> (three from end B on each of the four sides
+of a tube joined from another&rsquo;s side, the real kernel: centred on the side,
+every hole through the near wall) and <code>cli.mount_end_b_reported</code> (the
+fifth tube of a reported frame);
+<code>cli.pneumatic_cylinders_library</code> (the library&rsquo;s foot and flange on a
+profile without a setup step); <code>cli.build_mount_mesh_refused</code>
+(<code>tools/cli/tests/build_mount_mesh_refused.json</code>, the real kernel: a
+block written to STL and read back into a component is a mesh, and its
+mount setup is refused in words).</p>
+<h2 data-hextra-search-id="a-linked-skeletons-parameters">A linked skeleton&rsquo;s parameters<span class="hx:absolute hx:-mt-20" id="a-linked-skeletons-parameters"></span>
+    <a href="#a-linked-skeletons-parameters" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>When the link goes</strong> (its last occurrence deleted, options or chosen
+parts given to it, its component converted to features), each of its
+parameters that something uses becomes a user parameter with its last
+value (<code>Height no longer follows a linked design: it is a user parameter of this design now, with its last value</code>), and the others go.
+<code>replace_component</code> of all occurrences hands them to the replacement&rsquo;s
+parameters of the same name first.</li>
+</ul>
+<h2 data-hextra-search-id="modeled-threads-of-a-library-component">Modeled Threads of a library component<span class="hx:absolute hx:-mt-20" id="modeled-threads-of-a-library-component"></span>
+    <a href="#modeled-threads-of-a-library-component" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Where</th>
+					<th>Field</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>insert_component</code>, <code>replace_component</code> with <code>library</code></td>
+					<td><code>modeled_threads</code> (default false)</td>
+			</tr>
+			<tr>
+					<td><code>set_component_parameters</code></td>
+					<td><code>modeled_threads</code> (true or false; left out: as it is), alone or with <code>parameters</code> and <code>config</code>, for every occurrence or for <code>occurrence</code> alone. One undo step</td>
+			</tr>
+			<tr>
+					<td>The answers of <code>set_component_parameters</code>, <code>library_parts</code>, the <code>configure</code> and <code>form</code> queries of a component or a library&rsquo;s component, <code>library_show</code>, <code>library_search</code>, <code>library_configure</code></td>
+					<td><code>threads</code>: whether the component has a thread, modeled or not (null: not known, a library whose index was written before it kept the threads). <code>modeled_threads</code>: the choice, false or true, or null where there is nothing to choose: no cosmetic thread in the row, or no library component</td>
+			</tr>
+			<tr>
+					<td><code>mount_preview</code> and its <code>analysis_shape</code> with <code>library</code></td>
+					<td><code>modeled_threads</code> (default false): the bodies with their threads modeled, as the insert makes them</td>
+			</tr>
+			<tr>
+					<td>The answers of <code>insert_component</code>, <code>replace_component</code> and <code>mount_preview</code> with <code>modeled_threads</code>, and of <code>set_component_parameters</code>, <code>set_occurrence_parameters</code> and the <code>configure</code> and <code>form</code> queries of a component whose choice is on (the two queries without values to try)</td>
+					<td><code>cosmetic_threads</code>: how many of its threads stay cosmetic all the same (0: all are modeled); with any, <code>cosmetic_threads_message</code>: that in words. Neither is there while the choice is off</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="picks-on-drawing-views--references-to-a-replaced-component">Picks on drawing views &gt; References to a replaced component<span class="hx:absolute hx:-mt-20" id="picks-on-drawing-views--references-to-a-replaced-component"></span>
+    <a href="#picks-on-drawing-views--references-to-a-replaced-component" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><code>replace_component</code> pairs the occurrences inside the replaced component
+with the replacement&rsquo;s (<a href="assemblies.md">assemblies.md</a>
+,
+&ldquo;Components inside a replaced board or design&rdquo;). Beside the origins of
+joints and constraints, these references to a component inside it follow
+the pairing:</p>
+<ul>
+<li>
+<p><strong>Other features&rsquo; picks</strong> (a sketch&rsquo;s plane on a footprint&rsquo;s face, its
+projections, a derive&rsquo;s bodies, construction geometry, tools: the picks
+Replace Component re-points on the replaced component itself) read
+through a path into a component inside the replaced occurrence
+(<code>O3/O7</code>): the path goes through the paired occurrence (<code>O3/O15</code>), the
+body to the paired component&rsquo;s body by its features, a face, edge or
+vertex to that component&rsquo;s of the same name, else at the same place,
+and a sketch or construction geometry by the feature map. The row&rsquo;s
+<code>matched</code> is <code>name</code>, or <code>geometry</code> when the occurrence or the geometry
+was found by place. A pick the paired component has no match for is
+marked on that component&rsquo;s first body (as an unmatched pick on the
+replacement is, <code>matched</code> null). Without a paired component (or one
+without bodies) the path is cut at the replaced occurrence and the pick
+is marked on the replacement (&ldquo;its face was on a component inside the
+replaced one; …&rdquo;).</p>
+</li>
+<li>
+<p><strong>Drawings&rsquo; references</strong>, in all occurrences: a view&rsquo;s chosen or
+recorded bodies and its occurrence, annotations&rsquo; and dimensions&rsquo; picks,
+drawn lines&rsquo; and lines&rsquo; styles, the edge a local section&rsquo;s depth is
+measured to, a sheet&rsquo;s hatching choices, the leaders and offsets between
+its views, and a cut sheet&rsquo;s parts, whose occurrence path (from the
+drawing&rsquo;s component) goes into a component inside the replaced one.
+Their paths go through the paired occurrences, their bodies, faces and
+edges to the paired component&rsquo;s, matched as the picks are (the paths of
+comments, decals and selection sets into it go through the paired
+occurrences too; their bodies and faces follow where a drawing&rsquo;s or a
+feature&rsquo;s reference renamed the same ones). Each annotation&rsquo;s pick is a
+row of the answer with <code>feature</code> null and <code>drawing</code> the drawing&rsquo;s id
+(<code>D1</code>), <code>feature_name</code> the drawing&rsquo;s name and <code>slot</code> its view and
+annotation (<code>view 1, annotation 3</code>), or the link between views
+(<code>link 2</code>); what a view records it shows, a sheet&rsquo;s hatching and a cut
+sheet&rsquo;s parts are re-pointed without a row unless they have no match
+(<code>slot</code> <code>view 1</code>, <code>hatching</code>, <code>part 4</code>). A
+reference without a match keeps its path and names and is listed with
+<code>matched</code> null (&quot;… the drawing reports it as not found until it is
+picked again&quot;); the drawing then reports it as it reports any body or
+face it does not find. Such a replace keeps the old component and
+changes no drawing. Drawings of a component inside the replaced one go
+with that component.</p>
+</li>
+</ul>
+<h4 data-hextra-search-id="build-profile-assemblies--a-parts-automatic-name--the-standard-a-part-is-named-by">BUILD: profile assemblies &gt; A part&rsquo;s automatic name &gt; The standard a part is named by<span class="hx:absolute hx:-mt-20" id="build-profile-assemblies--a-parts-automatic-name--the-standard-a-part-is-named-by"></span>
+    <a href="#build-profile-assemblies--a-parts-automatic-name--the-standard-a-part-is-named-by" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A size can have a standard of several regions (<code>ISO 4014</code> and <code>JIS B 1180</code>;
+the rows&rsquo; <code>standards</code>, <a href="../../../../docs/libraries.md#standards-and-suppliers-of-rows">docs/libraries.md</a>
+).
+<code>standards_region</code> says by which of them a new part is named:</p>
+<ul>
+<li>A part placed already keeps its own as long as it is of the same component,
+whatever region is given: with <code>build_edit</code>, <code>build_swap_fasteners</code>, a
+frame&rsquo;s or a set&rsquo;s edit and <code>build_mount_edit</code>. In a row that has not the
+kept standard it takes the first of the kept region. Made from another
+component, it takes the region given. <code>replace_component</code> with
+<code>library.standard</code> names a profile by that standard.</li>
+</ul>
+<h2 data-hextra-search-id="another-part-for-placed-profiles">Another part for placed profiles<span class="hx:absolute hx:-mt-20" id="another-part-for-placed-profiles"></span>
+    <a href="#another-part-for-placed-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><a href="linked-designs.md#replace-component"><code>replace_component</code></a>
+ of a placed
+profile by a library&rsquo;s profile cut to length is this change. Connectors are
+removed and connected again; screws and nuts are swapped with
+<code>build_swap_fasteners</code>.</p>
+<h2 data-hextra-search-id="display-states">Display States<span class="hx:absolute hx:-mt-20" id="display-states"></span>
+    <a href="#display-states" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li>A state that hides a component&rsquo;s origins (<code>folders</code>) also hides those of
+the component that takes its place by <code>replace_component</code>,
+<code>set_component_parameters</code> or <code>set_occurrence_parameters</code>, in the same
+undo step. A component inside the replacement takes the
+setting of the one it is paired with (<a href="assemblies.md#components-inside-a-replaced-board-or-design">Components inside a replaced board
+or design</a>
+).
+When only some occurrences change, the old component&rsquo;s setting stays for
+the others. A replacement that was in the design when the state was saved
+keeps the setting the state has for it. Code:
+<code>DocState::keep_hidden_origins</code> (<code>document/display_states.rs</code>).</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

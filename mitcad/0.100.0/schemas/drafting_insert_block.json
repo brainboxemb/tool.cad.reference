@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Inserts a reference of a 2D drafting block (mitcad#4747) on top of a drawing's model space or a sheet's paper space: its insertion point, scale, rotation and a rectangular array of copies, and its attributes' values (those left out take their defaults). The block stays one definition however many references show it. One undo step. Result: drawing, handle. Its reference: model_reference {\"command\": \"drafting_insert_block\"}.",
+  "examples": [
+    {
+      "at": [
+        100,
+        0
+      ],
+      "block": "Door",
+      "cmd": "drafting_insert_block",
+      "drawing": "D1",
+      "rotation": 0.5,
+      "scale": 2,
+      "values": {
+        "NUMBER": "D7"
+      }
+    }
+  ],
+  "properties": {
+    "at": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "base": {
+      "description": "The design's folder a relative file is read against. Goes with file; leave it out",
+      "type": "string"
+    },
+    "block": {
+      "description": "The block, by name or handle",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "drafting_insert_block"
+    },
+    "column_spacing": {
+      "description": "Between the columns, in the reference's own directions",
+      "type": "number"
+    },
+    "columns": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "file": {
+      "description": "A .dxf, .dwg or .mitcad file the block is taken from by its name there, copied in with what it needs (mitcad#5810). File IO: MCP refuses it; leave it out",
+      "type": "string"
+    },
+    "file_drawing": {
+      "description": "The drawing of a .mitcad file holding the block, by id or name. Goes with file; leave it out",
+      "type": "string"
+    },
+    "layer": {
+      "description": "Its layer, by name or handle; left out, the current one",
+      "type": "string"
+    },
+    "rotation": {
+      "description": "Radians, counter-clockwise",
+      "type": "number"
+    },
+    "row_spacing": {
+      "type": "number"
+    },
+    "rows": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "scale": {
+      "description": "One scale for both directions, or [x, y]; not 0; 1 by default",
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "sheet": {
+      "description": "A sheet (from 0): its paper space; left out, the model space",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "values": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Attribute values by tag (any case)",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "block",
+    "at"
+  ],
+  "title": "drafting_insert_block",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

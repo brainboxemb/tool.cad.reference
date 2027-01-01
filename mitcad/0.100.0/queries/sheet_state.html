@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>sheet_state – CAD Reference</title>
+  <meta name="description" content="Queries · headless MCP
+Native JSON Queries &gt; sheet_state
+Native reference text sheet_state {&#34;query&#34;: &#34;sheet_state&#34;,&#34;body&#34;:&#34;F3.b0&#34;} One sheet body’s state at the marker: the state’s schema and algorithm version numbers, body, owner, status, hex version and shape_generation, rules, rules_version, the reference-frame panels projection, the authoritative charts, bends, joins, opened and curve lineage, invalidated, blockers, textual diagnostics and notices, and when present opened_panels, overlays, gaps, cut_walls, copiers and approximation. Omitting body returns an array of every current sheet entry. A missing or unavailable body returns {body, status: &#34;unavailable&#34;}; a state that does not match the body’s geometry or owner adds the diagnostic sheet state does not match current geometry." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/queries/sheet_state.html" itemprop="url" />
+
+<meta property="og:title" content="sheet_state">
+<meta
+  property="og:description"
+  content="
+    
+      Queries · headless MCP
+Native JSON
+
+Queries &gt; sheet_state
+Native reference text
+    sheet_state
+    
+
+{&#34;query&#34;: &#34;sheet_state&#34;,&#34;body&#34;:&#34;F3.b0&#34;}
+  
+    
+
+  
+
+
+One sheet body&rsquo;s state at the marker: the state&rsquo;s schema and algorithm
+version numbers, body, owner, status, hex
+version and shape_generation, rules, rules_version, the reference-frame
+panels projection, the authoritative charts, bends, joins, opened
+and curve lineage, invalidated, blockers, textual diagnostics and
+notices, and when present opened_panels, overlays, gaps,
+cut_walls, copiers and approximation. Omitting body returns an array of every current sheet entry.
+A missing or unavailable body returns {body, status: &quot;unavailable&quot;}; a state
+that does not match the body&rsquo;s geometry or owner adds the diagnostic sheet state does not match current geometry.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/queries/sheet_state.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="sheet_state">
+	<meta itemprop="description" content="Queries · headless MCP
+Native JSON Queries &gt; sheet_state
+Native reference text sheet_state {&#34;query&#34;: &#34;sheet_state&#34;,&#34;body&#34;:&#34;F3.b0&#34;} One sheet body’s state at the marker: the state’s schema and algorithm version numbers, body, owner, status, hex version and shape_generation, rules, rules_version, the reference-frame panels projection, the authoritative charts, bends, joins, opened and curve lineage, invalidated, blockers, textual diagnostics and notices, and when present opened_panels, overlays, gaps, cut_walls, copiers and approximation. Omitting body returns an array of every current sheet entry. A missing or unavailable body returns {body, status: &#34;unavailable&#34;}; a state that does not match the body’s geometry or owner adds the diagnostic sheet state does not match current geometry.">
+	<meta itemprop="wordCount" content="3920">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="sheet_state">
+	<meta name="twitter:description" content="Queries · headless MCP
+Native JSON Queries &gt; sheet_state
+Native reference text sheet_state {&#34;query&#34;: &#34;sheet_state&#34;,&#34;body&#34;:&#34;F3.b0&#34;} One sheet body’s state at the marker: the state’s schema and algorithm version numbers, body, owner, status, hex version and shape_generation, rules, rules_version, the reference-frame panels projection, the authoritative charts, bends, joins, opened and curve lineage, invalidated, blockers, textual diagnostics and notices, and when present opened_panels, overlays, gaps, cut_walls, copiers and approximation. Omitting body returns an array of every current sheet entry. A missing or unavailable body returns {body, status: &#34;unavailable&#34;}; a state that does not match the body’s geometry or owner adds the diagnostic sheet state does not match current geometry.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-features"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-queries" aria-current="true"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>sheet_state</h1>
+  
+  
+  <div class="reference-markdown"><p>Queries · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/queries/sheet_state.json">Native JSON</a>
+</p>
+<p>Queries &gt; sheet_state</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="sheet_state">sheet_state<span class="hx:absolute hx:-mt-20" id="sheet_state"></span>
+    <a href="#sheet_state" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;sheet_state&#34;</span>,<span style="color:#f92672">&#34;body&#34;</span>:<span style="color:#e6db74">&#34;F3.b0&#34;</span>}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>One sheet body&rsquo;s state at the marker: the state&rsquo;s <code>schema</code> and <code>algorithm</code>
+version numbers, <code>body</code>, <code>owner</code>, <code>status</code>, hex
+<code>version</code> and <code>shape_generation</code>, <code>rules</code>, <code>rules_version</code>, the reference-frame
+<code>panels</code> projection, the authoritative <code>charts</code>, <code>bends</code>, <code>joins</code>, <code>opened</code>
+and curve <code>lineage</code>, <code>invalidated</code>, <code>blockers</code>, textual <code>diagnostics</code> and
+<code>notices</code>, and when present <code>opened_panels</code>, <code>overlays</code>, <code>gaps</code>,
+<code>cut_walls</code>, <code>copiers</code> and <code>approximation</code>. Omitting <code>body</code> returns an array of every current sheet entry.
+A missing or unavailable body returns <code>{body, status: &quot;unavailable&quot;}</code>; a state
+that does not match the body&rsquo;s geometry or owner adds the diagnostic <code>sheet state does not match current geometry</code>.</p>
+<ul>
+<li><code>panels</code>: each has <code>id: {feature, slot}</code>, a component-local sketch <code>frame</code>,
+and <code>region.loops</code>, each with named exact curve segments.</li>
+<li><code>charts</code>: a tagged panel or bend domain id, exact bounded material curves
+and a plane or cylinder embedding. A plane&rsquo;s <code>front_to_back_sign</code> is
+<code>positive</code> or <code>negative</code>; it is independent of chart winding and stays
+explicit when a bend is opened by the geometry primitives. The developed
+chart of an opened bend keeps its chart coordinates: <code>u</code> along the neutral
+strip from its stationary-side tangent line (<code>u = 0</code>) to the moving side
+(<code>u = BA</code>), <code>v</code> along the axis.</li>
+<li><code>bends</code>: a bend&rsquo;s <code>folded_embedding</code> is its cylinder while folded and, while
+it is open, the cylinder that refolding would build while holding its
+<code>u = 0</code> side. A kerf bend&rsquo;s record carries its slit lattice (<code>lattice</code>;
+<a href="#kerf-bends-living-hinges">Kerf bends</a>
+).</li>
+<li><code>opened</code>: each bend open in the evaluated sheet, with the Unfold that opened
+it (<code>by</code>) and its fixed panel (<code>stationary</code>).</li>
+<li><code>opened_panels</code>: each curved panel an Unfold laid flat, <code>{&quot;panel&quot;, &quot;by&quot;, &quot;folded&quot;}</code>: the panel, the Unfold and the embedding it had, moved with the
+body (a Move, a copy) (<code>OpenedPanel</code> in
+<code>core/model-base/src/sheet_charts.rs</code>).</li>
+<li><code>gaps</code>: the sheet&rsquo;s corner gaps, each with the two panels on either side
+(<code>panels</code>: the face that holds the kept material and the wall, or a corner&rsquo;s
+two walls), the corner&rsquo;s line in the folded sheet (<code>line</code>) and the gap
+(<code>width</code>). Convert to Sheet Metal records one at each rip (the rip&rsquo;s edge), a
+flange on several edges one at each corner between its walls (the line in
+the corner&rsquo;s bisecting plane along the walls from where their roots meet),
+and Corner Seam and an Extrude Join ripped from a wall record theirs. A later
+flange on several edges mitres its walls across a recorded gap (finding
+corners across it: <a href="#sheet_flange"><code>sheet_flange</code></a>
+), and the Flat Pattern
+develops the face with the gap. A state without <code>gaps</code> (saved by an older
+version) reads as one with none; such a design records them when it is
+recomputed, its geometry the same.</li>
+<li><code>cut_walls</code>: the walls ordinary features cut into the flat panels and, square
+to the sheet, across its bends, each <code>{&quot;domain&quot;, &quot;curve&quot;, &quot;face&quot;}</code>: the panel
+or bend, the curve the cut gave it and the wall by the cut&rsquo;s own name
+(<code>&quot;F5:side(c1)&quot;</code>; a wall through a bend has an entry in each panel and bend). References find a wall by them
+under its other name (<a href="core.md#names-after-a-sketch-change">Names after a sketch
+change</a>
+). A wall
+of a sheet&rsquo;s copy (a mirror&rsquo;s or a pattern&rsquo;s) has <code>&quot;copy&quot;</code> too, its name
+as the copier named it (<code>&quot;F6:inst1(F5:side(c1))&quot;</code>): on the copy, and in a
+sheet the copy was joined into, that name finds it, and the name in <code>face</code>
+means it on the copy alone. A wall that a Combine brought from another sheet
+has <code>&quot;of&quot;</code>, the body it was on. A state
+saved by an older version has none until it is recomputed.</li>
+<li><code>copiers</code>: on a copy of a sheet, the mirrors and patterns it was copied by,
+each <code>[feature, role]</code> (<code>[&quot;F6&quot;, &quot;inst1&quot;]</code>), the last one first. The copy has
+the copier&rsquo;s names (<code>F6:inst1(F3:sheet_back(0))</code>) until a sheet feature
+builds it again, then the sheet&rsquo;s (<code>F3:sheet_back(0)</code>); references find its
+faces, walls and rims by either.</li>
+<li><code>overlays</code>: the material changes the domains cannot hold, by <code>type</code>: a
+<code>change</code> (an ordinary fillet or chamfer, <code>{&quot;feature&quot;, &quot;type&quot;: &quot;change&quot;, &quot;placement&quot;, &quot;removed&quot;}</code>, <a href="#ordinary-features-on-a-sheet-body">Ordinary features on a sheet
+body</a>
+), a <code>straight</code> Straight
+<a href="#sheet_cut"><code>sheet_cut</code></a>
+ through a bend or an inclined panel, a <code>punch</code>
+(<a href="#sheet_punch"><code>sheet_punch</code></a>
+) and a <code>bead</code> (<a href="#sheet_bead"><code>sheet_bead</code></a>
+).
+Punch and bead overlays keep the developed form; a Straight cut&rsquo;s overlay
+and a <code>change</code> overlay block Unfold, Refold, Fold, Bend, Perforate and the
+Flat Pattern. An overlay carried to a copy of the body names the body it was
+made on as <code>source</code>.</li>
+<li><code>status</code> is <code>valid</code>, <code>invalid</code> after an operation without a sheet adapter,
+or <code>blocked</code> when a failed operation kept geometry but stops it being used
+as valid material. Invalidity takes precedence when both causes exist;
+<code>blockers</code> still reports every responsible failed feature.</li>
+<li><code>invalidated</code> names the first operation that took the sheet meaning away;
+later operations on the invalid body do not replace it.</li>
+<li><code>diagnostics</code> are the messages of <code>invalidated</code> and the blockers; <code>notices</code>
+gives them with their levels: what invalidated the sheet an error, what
+blocks it a warning, each about its feature.</li>
+</ul>
+<p>Feature previews additionally report <code>sheet_states</code> from the preview result;
+querying the committed document does not publish the preview. It is part of
+MCP&rsquo;s read-only query interface.</p>
+<p>Code: <code>crate::sheet::state_query</code> (<code>core/model/src/sheet.rs</code>),
+<code>Document::sheet_state_json</code> (<code>core/model/src/document/flat_patterns.rs</code>).</p>
+<h3 data-hextra-search-id="identities-and-names--names-after-a-sketch-change">Identities and names &gt; Names after a sketch change<span class="hx:absolute hx:-mt-20" id="identities-and-names--names-after-a-sketch-change"></span>
+    <a href="#identities-and-names--names-after-a-sketch-change" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A hole that an ordinary feature (an Extrude cut, a Combine) cut into a sheet
+has two names: the cut&rsquo;s own wall, <code>F5:side(c1)</code>, and, once a later sheet
+feature built the sheet again, the sheet&rsquo;s, <code>F3:sheet_side0(F5:sheet_curve(0))</code>.
+Before rule 2 a face name by either finds the wall by the other, as the sheet
+records them (<code>cut_walls</code> of
+<a href="sheet-metal.md#sheet_state"><code>sheet_state</code></a>
+), also for an edge or a vertex of
+it and in a key; the feature does not warn, as nobody changed the hole. So a
+projection, a joint origin or a fillet on the hole holds when a Sheet Cut is
+put before it, suppressed or deleted. On a mirrored or patterned copy of the
+sheet the two names are the copy&rsquo;s, <code>F6:inst1(F5:side(c1))</code>, and the sheet&rsquo;s;
+where a join makes one sheet of the two, the copy&rsquo;s name finds the copy&rsquo;s wall
+only, never the original&rsquo;s. A hole that is gone stays gone, and a
+name that several walls of the sheet carry fails with the candidates (<code>a reference is ambiguous after the sheet was built again: it could be any of 2 walls</code>). The same holds for a cut across a bend, in the bend and in the panels
+beside it, where its wall is square to the sheet. Such a wall is one face as the
+cut leaves it, and one in each panel and bend it runs through once the sheet is
+built again: an edge or a vertex of it finds the one that meets its other faces,
+the whole wall as a face is then any of several walls (the error above), and a
+face reference to one of them finds the cut&rsquo;s whole wall when the sheet feature
+goes, with the warning <code>… after an earlier change joined its pieces</code>. A wall
+that leans in the bend, which <code>sheet_walls</code> <code>square</code> makes square there, is
+another wall and has no record: rule 5 (<code>core/model/src/features/cut_walls.rs</code>,
+<code>core/model/src/sheet/rederive_bend_walls.rs</code>).</p>
+<h2 data-hextra-search-id="notices">Notices<span class="hx:absolute hx:-mt-20" id="notices"></span>
+    <a href="#notices" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>Sheet metal.</strong> The <code>sheet_state</code> query&rsquo;s <code>notices</code>: what invalidated
+the sheet an error, what blocks it a warning, each about its feature.</li>
+</ul>
+<h3 data-hextra-search-id="feature-definitions--mirrors-and-patterns-of-sheet-metal-bodies">Feature definitions &gt; Mirrors and patterns of sheet metal bodies<span class="hx:absolute hx:-mt-20" id="feature-definitions--mirrors-and-patterns-of-sheet-metal-bodies"></span>
+    <a href="#feature-definitions--mirrors-and-patterns-of-sheet-metal-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A <code>mirror</code> or a pattern of bodies (<code>objects: {type: bodies}</code>) whose body
+is a valid sheet metal body keeps the copies sheets
+(<a href="../../../../docs/sheet-metal.md">docs/sheet-metal.md</a>
+):</p>
+<ul>
+<li>
+<p>A sheet holding a fillet or chamfer overlay: the copy keeps the overlay,
+its change read from the body it was made on (the overlay&rsquo;s <code>source</code> in
+<code>sheet_state</code>, <code>&quot;source&quot;: &quot;F3.b0&quot;</code>) and moved with the copy; a joined
+copy&rsquo;s overlay joins the sheet&rsquo;s.</p>
+</li>
+<li>
+<p>A join that no sheet carries first goes to the sheet-domain adapter, as
+ordinary modelling does: where it re-derives the joined body (flat
+material joined in a panel&rsquo;s plane, such as two flat sheets one
+<code>combine_any</code> copy joins at once), the body is a valid sheet and nothing
+is said. What it cannot re-derive stays an ordinary solid, its
+<code>sheet_state</code> invalid with the reason, and the feature warns in words:</p>
+<ul>
+<li>a scaled copy (a Scale Pattern, a pattern&rsquo;s or mirror&rsquo;s <code>scale</code>):
+<code>the scaled copies of sheet F3.b0 are not sheet metal bodies: scaling changes the sheet's thickness</code>; joined to the sheet, <code>F3.b0 is no longer a sheet metal body: it is joined to a scaled copy of it (scaling changes the sheet's thickness)</code>;</li>
+<li>a <code>combine_any</code> copy that touches several bodies at once: <code>F6.b0, F8.b0 are no longer sheet metal bodies: a copy of F6.b0 joins several bodies at once (a copy of a sheet is joined to one sheet at a time)</code>;
+one only partly touching one (<code>only part of a copy of … touches it</code>);
+a copy that is not a sheet joined to a sheet (<code>… which is not a sheet metal body</code>).</li>
+</ul>
+</li>
+</ul>
+<h3 data-hextra-search-id="feature-definitions--sheet-corners-away-from-bends">Feature definitions &gt; Sheet corners away from bends<span class="hx:absolute hx:-mt-20" id="feature-definitions--sheet-corners-away-from-bends"></span>
+    <a href="#feature-definitions--sheet-corners-away-from-bends" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>An ordinary <code>fillet</code> of constant radii, or <code>chamfer</code> of equal distances,
+on a valid sheet whose edges are all thickness edges at panel corners
+(<code>sheet_reference</code> names each as a <code>corner</code>, with <code>straight: true</code>) rounds
+or bevels them in the developed outline as
+<a href="#sheet_corner_round">sheet_corner_round</a>
+ and <code>sheet_corner_chamfer</code> do:
+beside a bend with a warning (<code>Fillet1 rounds a corner beside a bend: rounded through the thickness in the sheet's flat outline, as Corner Round does</code>, <code>bevels … as Corner Chamfer does</code>; the sheet-metal
+reference&rsquo;s sheet rules), and away from every bend, when each corner lies between two straight
+boundaries of its panel that no seam or bend tangent line joins, without
+one: for example the inside corners at the back of a flange&rsquo;s rectangular
+relief. The body stays a sheet: <code>sheet_state</code> is <code>valid</code>, <code>sheet_unfold</code>,
+<code>sheet_refold</code>, <code>sheet_bend</code>, <code>sheet_fold</code>, <code>sheet_perforate</code>,
+<code>flat_pattern</code>, <code>export_flat_pattern_dxf</code>, the <code>bend_table</code>, a drawing&rsquo;s
+Flat Pattern view and a nested cut sheet have the rounded or bevelled
+corners. The result is the ordinary feature&rsquo;s own shape, so the feature
+does not warn. A round or bevel larger than the corner&rsquo;s sides fails with
+the limit in words (<code>Fillet1 cannot round a corner of the sheet through its thickness: the round is larger than the sides of the corner allow; make it smaller.</code>, <code>… cannot bevel … the chamfer is longer than …</code>).
+Corners on a seam or a bend&rsquo;s tangent line (other than the corner beside a
+bend), or on an arc, and selections with an edge of a face&rsquo;s surface take
+the ordinary feature, re-derived by the sheet-domain adapter or kept as an
+overlay.</p>
+<h2 data-hextra-search-id="sheet-metal-bodies">Sheet-metal bodies<span class="hx:absolute hx:-mt-20" id="sheet-metal-bodies"></span>
+    <a href="#sheet-metal-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A body&rsquo;s sheet <code>status</code> (<a href="#sheet_state"><code>sheet_state</code></a>
+) is <code>valid</code>, <code>invalid</code>
+after an operation without a sheet adapter, or <code>blocked</code> when a failed
+operation kept geometry but stops it being used as valid material. A sheet
+feature on an invalid sheet (Unfold, a flange) fails naming the feature that
+took the sheet meaning away and its reason in words, without internal ids,
+and points to Sheet Cut; on a blocked sheet it names the failed feature. A
+failed operation blocks only its intended sheet targets, whatever its type (a
+Dogbone, a Finger Joint or a Move Face as a Fillet or a Hole), not the bodies
+a Thicken thickens or the tools of a Combine&rsquo;s cut across components;
+suppression, rollback and Undo remove that failure when it does not apply any
+more. An automatic
+participant set is a dependency even when empty. Assembly-scoped cuts track
+target BodyUid ownership and exclusions. A design without sheet features
+keeps ordinary solids. The sheet feature types are MCP model commands
+(<code>add_feature</code>); the sheet queries are MCP read-only queries (each entry says
+so).</p>
+<h4 data-hextra-search-id="sheet-metal-bodies--extrude-joins-on-a-sheet">Sheet-metal bodies &gt; Extrude Joins on a sheet<span class="hx:absolute hx:-mt-20" id="sheet-metal-bodies--extrude-joins-on-a-sheet"></span>
+    <a href="#sheet-metal-bodies--extrude-joins-on-a-sheet" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><strong>What a Join gives up to stay sheet metal.</strong> An Extrude Join whose material
+lies in a flat face&rsquo;s plane, through the thickness, with square sides, gives
+up what a sheet cannot hold there before it is united with the face, and the
+body stays sheet metal:</p>
+<ul>
+<li><em>A wall it runs into rips it by the corner gap.</em> Where all of its material
+lies on one side of another wall&rsquo;s thickness, with no bend between that wall
+and the face, and touches that wall&rsquo;s surface over its material, the
+material is cut back square to its own face so that its front and back stay
+the corner gap short of that surface. The gap is the sheet&rsquo;s thickness,
+Corner Seam&rsquo;s default. The place is recorded as a corner gap of the sheet
+(<code>gaps</code> of <a href="#sheet_state"><code>sheet_state</code></a>
+), as Convert to Sheet Metal&rsquo;s rips
+and Corner Seam record theirs, so the Flat Pattern develops the face with
+the gap and a later flange on several edges treats the place as a corner.</li>
+</ul>
+<h3 data-hextra-search-id="feature-definitions--sheet_corner_seam">Feature definitions &gt; sheet_corner_seam<span class="hx:absolute hx:-mt-20" id="feature-definitions--sheet_corner_seam"></span>
+    <a href="#feature-definitions--sheet_corner_seam" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li>The corner gap is recorded in the sheet&rsquo;s state (<code>gaps</code> of <code>sheet_state</code>,
+as a rip of Convert to Sheet Metal), so a later flange on several edges
+mitres its walls across it and the Flat Pattern holds it.</li>
+</ul>
+<h3 data-hextra-search-id="feature-definitions--sheet_punch">Feature definitions &gt; sheet_punch<span class="hx:absolute hx:-mt-20" id="feature-definitions--sheet_punch"></span>
+    <a href="#feature-definitions--sheet_punch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>The sheet&rsquo;s state.</strong> The body stays a sheet: the punch is kept in the
+sheet&rsquo;s state (<code>sheet_state</code>&rsquo;s <code>overlays</code>, <code>{&quot;type&quot;:&quot;punch&quot;,&quot;feature&quot;:…, &quot;panel&quot;:{…},&quot;side&quot;:&quot;front&quot;,&quot;points&quot;:[…],&quot;u_axis&quot;:[…],&quot;v_axis&quot;:[…], &quot;shape&quot;:{&quot;form&quot;:&quot;louver&quot;,…},&quot;flat&quot;:&quot;formed&quot;,&quot;clearance&quot;:4,&quot;thickness&quot;:1}</code>,
+the points and axes in the panel&rsquo;s chart, <code>side</code> the surface the forms
+stand out of) and pressed again wherever the panel lies, so Unfold, Refold,
+a flange, a later cut or a rules edit keep it. A component&rsquo;s form is kept
+as <code>&quot;shape&quot;:{&quot;form&quot;:&quot;component&quot;,&quot;tool&quot;:&quot;F5.b0&quot;,&quot;cutter&quot;:&quot;F7.b0&quot;, &quot;min&quot;:[-6,-6],&quot;max&quot;:[6,6]}</code>: the box it covers on the face in its frame
+(the tool&rsquo;s box grown by the thickness, with the cutting body&rsquo;s), its
+footprint for the checks (edges, bends, other forms, beads) and for the
+Flat Pattern&rsquo;s <code>footprint</code>; and the punch&rsquo;s <code>outline</code>, where the tool meets
+the face (a section 0.0001 mm above it) and where the cutting body crosses
+the sheet&rsquo;s middle, as lines, arcs and circles in the form&rsquo;s frame (a curve
+of another kind as lines along it). A <code>sheet_fold</code> whose line leaves all of
+a punch&rsquo;s forms on its moving side gives the punch to the moving panel.</p>
+<h3 data-hextra-search-id="feature-definitions--sheet_bead">Feature definitions &gt; sheet_bead<span class="hx:absolute hx:-mt-20" id="feature-definitions--sheet_bead"></span>
+    <a href="#feature-definitions--sheet_bead" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The body stays a sheet: the bead is kept in the sheet&rsquo;s state
+(<code>sheet_state</code>&rsquo;s <code>overlays</code>, <code>{&quot;type&quot;:&quot;bead&quot;,&quot;feature&quot;:…,&quot;panel&quot;:{…}, &quot;side&quot;:&quot;front&quot;,&quot;chains&quot;:[…],&quot;section&quot;:{…}}</code>, the centre lines in the
+panel&rsquo;s chart) and pressed again wherever the panel lies, so Unfold,
+Refold, a flange or a rules edit keep it. A <code>sheet_fold</code> whose line leaves a
+bead on its moving side gives the bead to the moving panel (<code>panel</code> becomes
+the fold&rsquo;s), so it folds with it. The Flat Pattern keeps the blank flat and
+lists the beads (<code>flat_pattern</code>&rsquo;s <code>beads</code>: <code>feature</code>, <code>direction</code> <code>up</code> when
+the bead stands out of the viewed side, <code>outline</code> and <code>centerlines</code> as
+lines and arcs in flat coordinates); the DXF draws them on the layer
+<code>BEAD</code>.</p>
+<h2 data-hextra-search-id="saving-a-component-as-a-design">Saving a component as a design<span class="hx:absolute hx:-mt-20" id="saving-a-component-as-a-design"></span>
+    <a href="#saving-a-component-as-a-design" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><ul>
+<li><strong>References outside it.</strong> What the component&rsquo;s features (and those of
+the components inside it) refer to outside it cannot be carried. Each
+reference is frozen at its current geometry in the new design, the way
+a broken link keeps what it last had; this design does not change:
+<ul>
+<li>a sketch on another component&rsquo;s face or plane lies on that plane,
+fixed: the XY plane with the sketch&rsquo;s frame (<code>frame</code>) where the plane
+is now. An origin at the face&rsquo;s center (<code>origin</code>) is in that frame and
+is not kept on its own, so the sketch stays in its place;</li>
+<li>a projection of another component&rsquo;s geometry keeps its curves where
+their sources are now, unlinked, as fixed references (as Clean Up
+Stale Projections unlinks one);</li>
+<li>a 3D sketch keeps its plane and its kept projections as a planar
+sketch does; its points attached outside are fixed where they are, and
+a reference curve of geometry outside follows a kept curve (a detached
+Reference Edges right before the sketch) that runs where the sketch
+had it. A curve that cannot be kept so (a helix) is listed as left
+out;</li>
+<li>a Reference Faces or Reference Edges keeps the shape it has, as
+<code>Detach from Source</code> does, and forgets its sources outside;</li>
+<li>a sketch outside the component whose profiles a feature of it takes
+is copied in as a sketch of the feature&rsquo;s component
+(<a href="sketch-projections.md#profile-links-through-copies-moves-saves-and-replacements">Sketch profiles of other
+components</a>
+);</li>
+<li>a construction plane, axis or point on other components&rsquo; geometry
+(<code>links</code>, <code>datum_links</code>, <code>origin_links</code>) becomes a <code>fixed</code> one where it
+is now;</li>
+<li>bodies of other components a feature reads (a combine&rsquo;s tools, an
+extrusion&rsquo;s or revolution&rsquo;s objects, a sweep&rsquo;s path and guide
+surfaces, a split&rsquo;s tools, a derive&rsquo;s bodies, a pulley&rsquo;s, gear&rsquo;s or
+bearing&rsquo;s shaft, a weld&rsquo;s parts, the faces a 3D sketch&rsquo;s points lie on
+and its relations take) become hidden copies of those bodies as they are
+before the feature, in a base feature of the feature&rsquo;s component
+just before it; the feature reads the copies, and the references to
+their faces, edges and vertices (in it and in the features after it)
+name the copies&rsquo; faces (<code>&lt;base&gt;:import(&lt;k&gt;)</code>). A later feature that
+reads the same body as it was (the same link, the same feature&rsquo;s
+result) reads the same copy; one that reads it after another
+component&rsquo;s feature changed it gets a copy of its own. A body transfer
+from outside becomes such a base feature of the bodies it moved in,
+shown, and the transfer goes;</li>
+<li>the bodies a feature of another component made in it, or in a
+component inside it (a new-component operation, Create Components from
+Bodies), become a base feature of that component before the first
+feature after that one, as they are after it, and the later features'
+references to their faces follow. A frozen body keeps the side it has
+down on the print bed (<a href="printing.md#a-bodys-print-orientation">A body&rsquo;s print
+orientation</a>
+);</li>
+<li>a move&rsquo;s points and axes (<code>from_occurrence</code>, <code>to_occurrence</code>,
+<code>point_occurrence</code>, <code>axis_occurrence</code>; Move, Move of occurrences, Move
+Face) and a point pattern&rsquo;s target and anchor points (<code>occurrence</code>)
+picked on another component become <code>fixed</code> points and axes in the
+feature&rsquo;s component&rsquo;s coordinates, without an occurrence: where the
+feature last found them (the points and axis its motion was worked out
+from, the pattern&rsquo;s anchor moved by each element&rsquo;s translation), or,
+for a move along an axis and a feature without a result, where the
+geometry and its occurrence are at the timeline marker. One that cannot
+be found at all stays as it is and is listed as left out (the feature
+then fails in the new design, as it does in this one);</li>
+<li>a Coordinate System to Coordinate System frame (<code>frame_to_frame</code>)
+with a reference picked outside: with nothing of it inside (a
+<code>coordinate_system</code> picked outside, or a point and axes all outside, or
+a point outside with its axes left out) the frame is fixed whole where
+it is at the timeline marker: a fixed plane with its X, its flips
+folded in, its <code>offset</code> and <code>angle</code> kept. With a point and axes partly
+inside, only the references outside are fixed, in the feature&rsquo;s
+component&rsquo;s coordinates, without their occurrence paths: the <code>origin</code>
+as a fixed point (<code>{&quot;point&quot;}</code>) where it is now, a <code>z_axis</code> or <code>x_axis</code>
+as a fixed axis (<code>{&quot;origin&quot;, &quot;direction&quot;}</code>) along the direction it
+gives the frame now (a straight edge pointing away from the frame&rsquo;s
+origin as it is now), before the flips. The references inside, the
+flips, the offset and the angle stay as they are, so the frame still
+turns and moves with the saved component&rsquo;s own geometry in the new
+design. Each reference outside is listed once, <code>kind</code> <code>point</code> for a
+coordinate system or an origin and <code>axis</code> for an axis, <code>frozen</code> true
+(false, and the reference left as it is, when it cannot be found at
+the timeline marker);</li>
+<li>a Shaft Spline that mates the spline of a shaft in another component
+(<code>mate</code>, <code>mate_link</code>) takes the mate&rsquo;s <code>standard</code>, sizes (<code>module</code>,
+<code>teeth</code>, <code>reference_diameter</code>, <code>pressure_angle</code>, <code>root</code>, <code>size</code>) and
+<code>angle</code> as its own values, and its mate goes. The sizes are the values
+of the shaft&rsquo;s spline now; the angle is the one that puts the spaces on
+the shaft&rsquo;s teeth where the two are assembled, in the hub&rsquo;s
+coordinates. When the shaft&rsquo;s spline has no result (it is suppressed or
+fails) there is no angle to keep: the command is refused, naming the
+hub&rsquo;s spline and the shaft&rsquo;s occurrence. A hub&rsquo;s keyway that mates a
+shaft&rsquo;s (<code>shaft_groove</code>) takes its <code>standard</code>, <code>size</code>, <code>width</code> and
+<code>angle</code> alike;</li>
+<li>an assembly cut&rsquo;s targets in other components (<code>cut_scope</code>) are left
+out;</li>
+<li>joints, rigid groups, motion links and assembly constraints of other
+components that join an occurrence inside it stay in this design and
+are listed as left out;</li>
+<li>a frozen body keeps the appearances and filament materials of its
+faces, also an appearance that follows a feature outside, by the
+copy&rsquo;s names of them. The attributes of the component&rsquo;s own bodies
+that name such a face (its appearance and filament material, the print
+bed face, the faces of the print appearance) follow those names, as
+the features&rsquo; references do: the second piece of a Split of a frozen
+body keeps its painted faces and its side down. What was given to a
+face that a feature outside made and no frozen body has goes. The
+print appearance of a frozen body is on the same faces in the new
+design, also when the component&rsquo;s features changed the body, and a face
+that a feature outside made (a hole&rsquo;s) still counts as that kind. The
+wall of a cut in a sheet that a later sheet feature built again, also in
+a mirrored or patterned copy of it, keeps all this by either of its names
+(<a href="sheet-metal.md#sheet_state"><code>sheet_state</code></a>
+&rsquo;s <code>cut_walls</code>), on the
+component&rsquo;s own bodies too: the second piece of a Split of such a sheet,
+and a copy of it made in the component.</li>
+</ul>
+</li>
+</ul>
+<h2 data-hextra-search-id="bills-of-materials">Bills of Materials<span class="hx:absolute hx:-mt-20" id="bills-of-materials"></span>
+    <a href="#bills-of-materials" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>Kind</strong> is a computed component property (<code>Computed / Kind</code>, read-only,
+never stored; <a href="parameters.md#properties">Properties</a>
+): the component&rsquo;s
+form and origin, worked out from its own bodies at the timeline marker.
+Each body takes the first of these that holds:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Kind</th>
+					<th>When</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>Sheet part</code></td>
+					<td>the body has a valid sheet state that belongs to its current shape (as the <code>sheet_state</code> query checks it); <code>Sheet metal</code> reads as it</td>
+			</tr>
+			<tr>
+					<td><code>Build profile</code></td>
+					<td>the component is a BUILD part that is a profile or cut to length</td>
+			</tr>
+			<tr>
+					<td><code>Library part</code></td>
+					<td>the component is a library part or a BUILD part</td>
+			</tr>
+			<tr>
+					<td><code>Imported</code></td>
+					<td>the body has no history: a base feature from an imported file (not the bodies of a design linked as a component)</td>
+			</tr>
+			<tr>
+					<td><code>Solid</code></td>
+					<td>any other body</td>
+			</tr>
+	</tbody>
+</table>
+<h2 data-hextra-search-id="print-appearances">Print appearances<span class="hx:absolute hx:-mt-20" id="print-appearances"></span>
+    <a href="#print-appearances" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><code>setting</code>:</p>
+<ul>
+<li><strong>Threads in sheets.</strong> A cosmetic thread on a hole of a sheet, or of a
+mirrored or patterned copy of it, counts on that hole&rsquo;s wall and on the
+copies made of that body after the thread, not on the same hole of the other,
+by whichever of the wall&rsquo;s names (<a href="sheet-metal.md#sheet_state"><code>sheet_state</code></a>
+&rsquo;s
+<code>cut_walls</code>) it was put on and whether or not a later sheet feature built
+either again. So it does in the design a component is saved as.</li>
+</ul>
+<h3 data-hextra-search-id="panelize--panelizes-sheet-parts">Panelize &gt; Panelize&rsquo;s Sheet Parts<span class="hx:absolute hx:-mt-20" id="panelize--panelizes-sheet-parts"></span>
+    <a href="#panelize--panelizes-sheet-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Each panel&rsquo;s sheet.</strong> The panel is rebuilt as a one-panel sheet of
+those rules from its face, as Convert to Sheet Metal does without bends:
+the face&rsquo;s outline read exactly from the body the step cut it from, the
+material behind it; the result is the panel&rsquo;s shape and its sheet state
+(<code>sheet_state</code>: one chart, no bends), its chart the Panelize&rsquo;s panel
+<code>&lt;feature&gt;</code> slot <code>&lt;i&gt;</code> (the i-th face). The flat pattern&rsquo;s x axis runs
+along the outline&rsquo;s longest straight edge, so its box (the list&rsquo;s
+<code>width</code> × <code>height</code>) is the panel&rsquo;s length and width along its own edges,
+not the design&rsquo;s axes. Names (Left, Right, …) come from the chart&rsquo;s
+outward normal. Code: <code>core/model/src/features/panelize.rs</code>,
+<code>core/model/src/sheet/folded/convert.rs</code> (<code>panel_plate</code>).</li>
+</ul>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

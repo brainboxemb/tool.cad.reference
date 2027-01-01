@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/tool.cad.reference/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/tool.cad.reference/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/tool.cad.reference/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/tool.cad.reference/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
+<title>loft – CAD Reference</title>
+  <meta name="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; loft
+Native reference text loft {&#34;type&#34;: &#34;loft&#34;, &#34;sections&#34;: [ {&#34;type&#34;: &#34;profile&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;region&#34;: &#34;r{…}&#34;}, {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F4.b0&#34;, &#34;face&#34;: &#34;F4:end(r{c1})&#34;}, {&#34;type&#34;: &#34;point&#34;, &#34;point&#34;: &#34;F7&#34;}, {&#34;type&#34;: &#34;point&#34;, &#34;point&#34;: {&#34;sketch&#34;: &#34;F3&#34;, &#34;point&#34;: &#34;p5&#34;}}], &#34;start_condition&#34;: {&#34;type&#34;: &#34;free&#34;}, &#34;end_condition&#34;: {&#34;type&#34;: &#34;point_sharp&#34;}, &#34;centerline&#34;: {&#34;sketch&#34;: &#34;F9&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, &#34;rails&#34;: [], &#34;closed&#34;: false, &#34;ruled&#34;: false, &#34;surface&#34;: false, &#34;operation&#34;: &#34;new_body&#34;} {&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;ruled&#34;: true, &#34;sections&#34;: [ {&#34;type&#34;: &#34;curves&#34;, &#34;sketch&#34;: &#34;F8&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, {&#34;type&#34;: &#34;curves&#34;, &#34;sketch&#34;: &#34;F9&#34;, &#34;curves&#34;: [&#34;c1&#34;]}]} {&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;sections&#34;: [{&#34;type&#34;: &#34;feature_curve&#34;, &#34;feature&#34;: &#34;F7&#34;}, {&#34;type&#34;: &#34;feature_curve&#34;, &#34;feature&#34;: &#34;F8&#34;}]} {&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;reverse_pairing&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;sections&#34;: [{&#34;type&#34;: &#34;edges&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;edges&#34;: [&#34;E{…}&#34;]}, {&#34;type&#34;: &#34;edges&#34;, &#34;body&#34;: &#34;F5.b0&#34;, &#34;openings&#34;: [{&#34;opening&#34;: {&#34;faces&#34;: [&#34;F5:side(c1)&#34;]}, &#34;at&#34;: [[10, 0, 5], [10, 5, 5]]}]}]} A loft runs through two or more sections in order, smooth or ruled, open or closed, along a centre line or through rails, with end conditions at its first and last section and the operations of an extrusion. Its weights are unitless. Code: core/model/src/features/loft.rs (LoftDef, LoftSectionDef, EndCondition, check, curve_loft), the kernel’s inputs in core/model-base/src/sweeps.rs, the geometry in geometry/src/loft.cpp, loft_skin.cpp (skinned_loft, meet_rails, boundary_neighbours, end_rows), loft_merge.cpp (opposed, merge_tangent_edges, align_closed_sections) and surface_sweeps.cpp (loft_sheet). Examples: tools/cli/tests/f3_*.json." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/features/loft.html" itemprop="url" />
+
+<meta property="og:title" content="loft">
+<meta
+  property="og:description"
+  content="
+    
+      Features · headless MCP
+Native JSON
+
+Feature definitions &gt; loft
+Native reference text
+    loft
+    
+
+{&#34;type&#34;: &#34;loft&#34;, &#34;sections&#34;: [
+   {&#34;type&#34;: &#34;profile&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;region&#34;: &#34;r{…}&#34;},
+   {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F4.b0&#34;, &#34;face&#34;: &#34;F4:end(r{c1})&#34;},
+   {&#34;type&#34;: &#34;point&#34;, &#34;point&#34;: &#34;F7&#34;},
+   {&#34;type&#34;: &#34;point&#34;, &#34;point&#34;: {&#34;sketch&#34;: &#34;F3&#34;, &#34;point&#34;: &#34;p5&#34;}}],
+ &#34;start_condition&#34;: {&#34;type&#34;: &#34;free&#34;}, &#34;end_condition&#34;: {&#34;type&#34;: &#34;point_sharp&#34;},
+ &#34;centerline&#34;: {&#34;sketch&#34;: &#34;F9&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, &#34;rails&#34;: [],
+ &#34;closed&#34;: false, &#34;ruled&#34;: false, &#34;surface&#34;: false, &#34;operation&#34;: &#34;new_body&#34;}
+{&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;ruled&#34;: true, &#34;sections&#34;: [
+   {&#34;type&#34;: &#34;curves&#34;, &#34;sketch&#34;: &#34;F8&#34;, &#34;curves&#34;: [&#34;c1&#34;]},
+   {&#34;type&#34;: &#34;curves&#34;, &#34;sketch&#34;: &#34;F9&#34;, &#34;curves&#34;: [&#34;c1&#34;]}]}
+{&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;operation&#34;: &#34;new_body&#34;,
+ &#34;sections&#34;: [{&#34;type&#34;: &#34;feature_curve&#34;, &#34;feature&#34;: &#34;F7&#34;},
+              {&#34;type&#34;: &#34;feature_curve&#34;, &#34;feature&#34;: &#34;F8&#34;}]}
+{&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;reverse_pairing&#34;: true, &#34;operation&#34;: &#34;new_body&#34;,
+ &#34;sections&#34;: [{&#34;type&#34;: &#34;edges&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;edges&#34;: [&#34;E{…}&#34;]},
+              {&#34;type&#34;: &#34;edges&#34;, &#34;body&#34;: &#34;F5.b0&#34;,
+               &#34;openings&#34;: [{&#34;opening&#34;: {&#34;faces&#34;: [&#34;F5:side(c1)&#34;]}, &#34;at&#34;: [[10, 0, 5], [10, 5, 5]]}]}]}
+  
+    
+
+  
+
+
+A loft runs through two or more sections in order, smooth or ruled, open
+or closed, along a centre line or through rails, with end conditions at
+its first and last section and the operations of an extrusion. Its weights
+are unitless. Code: core/model/src/features/loft.rs (LoftDef,
+LoftSectionDef, EndCondition, check, curve_loft), the kernel&rsquo;s
+inputs in core/model-base/src/sweeps.rs, the geometry in
+geometry/src/loft.cpp, loft_skin.cpp (skinned_loft, meet_rails,
+boundary_neighbours, end_rows), loft_merge.cpp (opposed,
+merge_tangent_edges, align_closed_sections) and surface_sweeps.cpp
+(loft_sheet). Examples: tools/cli/tests/f3_*.json.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/tool.cad.reference/mitcad/0.100.0/features/loft.html"><meta property="article:section" content="mitcad">
+
+
+
+
+	<meta itemprop="name" content="loft">
+	<meta itemprop="description" content="Features · headless MCP
+Native JSON Feature definitions &gt; loft
+Native reference text loft {&#34;type&#34;: &#34;loft&#34;, &#34;sections&#34;: [ {&#34;type&#34;: &#34;profile&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;region&#34;: &#34;r{…}&#34;}, {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F4.b0&#34;, &#34;face&#34;: &#34;F4:end(r{c1})&#34;}, {&#34;type&#34;: &#34;point&#34;, &#34;point&#34;: &#34;F7&#34;}, {&#34;type&#34;: &#34;point&#34;, &#34;point&#34;: {&#34;sketch&#34;: &#34;F3&#34;, &#34;point&#34;: &#34;p5&#34;}}], &#34;start_condition&#34;: {&#34;type&#34;: &#34;free&#34;}, &#34;end_condition&#34;: {&#34;type&#34;: &#34;point_sharp&#34;}, &#34;centerline&#34;: {&#34;sketch&#34;: &#34;F9&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, &#34;rails&#34;: [], &#34;closed&#34;: false, &#34;ruled&#34;: false, &#34;surface&#34;: false, &#34;operation&#34;: &#34;new_body&#34;} {&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;ruled&#34;: true, &#34;sections&#34;: [ {&#34;type&#34;: &#34;curves&#34;, &#34;sketch&#34;: &#34;F8&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, {&#34;type&#34;: &#34;curves&#34;, &#34;sketch&#34;: &#34;F9&#34;, &#34;curves&#34;: [&#34;c1&#34;]}]} {&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;sections&#34;: [{&#34;type&#34;: &#34;feature_curve&#34;, &#34;feature&#34;: &#34;F7&#34;}, {&#34;type&#34;: &#34;feature_curve&#34;, &#34;feature&#34;: &#34;F8&#34;}]} {&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;reverse_pairing&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;sections&#34;: [{&#34;type&#34;: &#34;edges&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;edges&#34;: [&#34;E{…}&#34;]}, {&#34;type&#34;: &#34;edges&#34;, &#34;body&#34;: &#34;F5.b0&#34;, &#34;openings&#34;: [{&#34;opening&#34;: {&#34;faces&#34;: [&#34;F5:side(c1)&#34;]}, &#34;at&#34;: [[10, 0, 5], [10, 5, 5]]}]}]} A loft runs through two or more sections in order, smooth or ruled, open or closed, along a centre line or through rails, with end conditions at its first and last section and the operations of an extrusion. Its weights are unitless. Code: core/model/src/features/loft.rs (LoftDef, LoftSectionDef, EndCondition, check, curve_loft), the kernel’s inputs in core/model-base/src/sweeps.rs, the geometry in geometry/src/loft.cpp, loft_skin.cpp (skinned_loft, meet_rails, boundary_neighbours, end_rows), loft_merge.cpp (opposed, merge_tangent_edges, align_closed_sections) and surface_sweeps.cpp (loft_sheet). Examples: tools/cli/tests/f3_*.json.">
+	<meta itemprop="wordCount" content="8530">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="loft">
+	<meta name="twitter:description" content="Features · headless MCP
+Native JSON Feature definitions &gt; loft
+Native reference text loft {&#34;type&#34;: &#34;loft&#34;, &#34;sections&#34;: [ {&#34;type&#34;: &#34;profile&#34;, &#34;sketch&#34;: &#34;F1&#34;, &#34;region&#34;: &#34;r{…}&#34;}, {&#34;type&#34;: &#34;face&#34;, &#34;body&#34;: &#34;F4.b0&#34;, &#34;face&#34;: &#34;F4:end(r{c1})&#34;}, {&#34;type&#34;: &#34;point&#34;, &#34;point&#34;: &#34;F7&#34;}, {&#34;type&#34;: &#34;point&#34;, &#34;point&#34;: {&#34;sketch&#34;: &#34;F3&#34;, &#34;point&#34;: &#34;p5&#34;}}], &#34;start_condition&#34;: {&#34;type&#34;: &#34;free&#34;}, &#34;end_condition&#34;: {&#34;type&#34;: &#34;point_sharp&#34;}, &#34;centerline&#34;: {&#34;sketch&#34;: &#34;F9&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, &#34;rails&#34;: [], &#34;closed&#34;: false, &#34;ruled&#34;: false, &#34;surface&#34;: false, &#34;operation&#34;: &#34;new_body&#34;} {&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;ruled&#34;: true, &#34;sections&#34;: [ {&#34;type&#34;: &#34;curves&#34;, &#34;sketch&#34;: &#34;F8&#34;, &#34;curves&#34;: [&#34;c1&#34;]}, {&#34;type&#34;: &#34;curves&#34;, &#34;sketch&#34;: &#34;F9&#34;, &#34;curves&#34;: [&#34;c1&#34;]}]} {&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;sections&#34;: [{&#34;type&#34;: &#34;feature_curve&#34;, &#34;feature&#34;: &#34;F7&#34;}, {&#34;type&#34;: &#34;feature_curve&#34;, &#34;feature&#34;: &#34;F8&#34;}]} {&#34;type&#34;: &#34;loft&#34;, &#34;surface&#34;: true, &#34;reverse_pairing&#34;: true, &#34;operation&#34;: &#34;new_body&#34;, &#34;sections&#34;: [{&#34;type&#34;: &#34;edges&#34;, &#34;body&#34;: &#34;F2.b0&#34;, &#34;edges&#34;: [&#34;E{…}&#34;]}, {&#34;type&#34;: &#34;edges&#34;, &#34;body&#34;: &#34;F5.b0&#34;, &#34;openings&#34;: [{&#34;opening&#34;: {&#34;faces&#34;: [&#34;F5:side(c1)&#34;]}, &#34;at&#34;: [[10, 0, 5], [10, 5, 5]]}]}]} A loft runs through two or more sections in order, smooth or ruled, open or closed, along a centre line or through rails, with end conditions at its first and last section and the operations of an extrusion. Its weights are unitless. Code: core/model/src/features/loft.rs (LoftDef, LoftSectionDef, EndCondition, check, curve_loft), the kernel’s inputs in core/model-base/src/sweeps.rs, the geometry in geometry/src/loft.cpp, loft_skin.cpp (skinned_loft, meet_rails, boundary_neighbours, end_rows), loft_merge.cpp (opposed, merge_tangent_edges, align_closed_sections) and surface_sweeps.cpp (loft_sheet). Examples: tools/cli/tests/f3_*.json.">
+
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" as="style" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.886e7aa37d40ba859c5a9b42d77f8a640d767bec9e3a917da39993124c11f8b4.css" rel="stylesheet" integrity="sha256-iG56o31AuoWcWptC13&#43;KZA12e&#43;yeOpF9o5mTEkwR&#43;LQ=" />
+
+  
+
+
+
+
+
+
+<script src="/tool.cad.reference/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/tool.cad.reference/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CAD Reference</span>
+</a>
+<a
+  title=""
+  href="/tool.cad.reference/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Reference</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/solidcraft"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">SolidCraft</span>
+</a><a
+  title=""
+  href="/tool.cad.reference/mitcad"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Mitcad</span>
+</a><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="top"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:p-1 hx:md:p-2 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><svg height=24 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg height=24 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+</div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+
+<div class="reference-shell reference-shell--scoped">
+  
+
+
+
+
+<aside class="reference-sidebar" aria-label="API navigation">
+  <details>
+    <summary>API navigation · 0.100.0</summary>
+    <nav>
+      <a class="reference-nav-heading" href="/tool.cad.reference/mitcad/">Mitcad</a>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/">Version overview</a>
+      <p class="reference-nav-label">Version</p>
+      <div class="reference-release-links">
+      
+        <a href="/tool.cad.reference/mitcad/0.100.0/" aria-current="true">0.100.0</a>
+      
+      </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/changes.html">Version changes</a>
+      
+      <p class="reference-nav-label">Categories</p>
+      <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/">All entries</a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-commands"><span>commands</span><small>662</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-features" aria-current="true"><span>features</span><small>182</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-queries"><span>queries</span><small>405</small></a>
+      
+        
+        
+        <a class="reference-category" href="/tool.cad.reference/mitcad/0.100.0/#category-tools"><span>tools</span><small>12</small></a>
+      
+    </nav>
+  </details>
+</aside>
+
+
+<main id="content" class="reference-body hx:py-8" data-kind="command" data-backend="mitcad">
+  <nav class="api-eyebrow"><a href="/tool.cad.reference/">Reference</a> / <a href="/tool.cad.reference/mitcad/">mitcad</a> / <a href="/tool.cad.reference/mitcad/0.100.0/">0.100.0</a></nav>
+  <h1>loft</h1>
+  
+  
+  <div class="reference-markdown"><p>Features · headless MCP</p>
+<p><a href="/tool.cad.reference/mitcad/0.100.0/features/loft.json">Native JSON</a>
+</p>
+<p>Feature definitions &gt; loft</p>
+<h2 data-hextra-search-id="native-reference-text">Native reference text<span class="hx:absolute hx:-mt-20" id="native-reference-text"></span>
+    <a href="#native-reference-text" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="loft">loft<span class="hx:absolute hx:-mt-20" id="loft"></span>
+    <a href="#loft" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;loft&#34;</span>, <span style="color:#f92672">&#34;sections&#34;</span>: [
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;profile&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F1&#34;</span>, <span style="color:#f92672">&#34;region&#34;</span>: <span style="color:#e6db74">&#34;r{…}&#34;</span>},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;face&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F4.b0&#34;</span>, <span style="color:#f92672">&#34;face&#34;</span>: <span style="color:#e6db74">&#34;F4:end(r{c1})&#34;</span>},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;point&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: <span style="color:#e6db74">&#34;F7&#34;</span>},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;point&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F3&#34;</span>, <span style="color:#f92672">&#34;point&#34;</span>: <span style="color:#e6db74">&#34;p5&#34;</span>}}],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;start_condition&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;free&#34;</span>}, <span style="color:#f92672">&#34;end_condition&#34;</span>: {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;point_sharp&#34;</span>},
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;centerline&#34;</span>: {<span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F9&#34;</span>, <span style="color:#f92672">&#34;curves&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>]}, <span style="color:#f92672">&#34;rails&#34;</span>: [],
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;closed&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;ruled&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;surface&#34;</span>: <span style="color:#66d9ef">false</span>, <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;loft&#34;</span>, <span style="color:#f92672">&#34;surface&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>, <span style="color:#f92672">&#34;ruled&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;sections&#34;</span>: [
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;curves&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F8&#34;</span>, <span style="color:#f92672">&#34;curves&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>]},
+</span></span><span style="display:flex;"><span>   {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;curves&#34;</span>, <span style="color:#f92672">&#34;sketch&#34;</span>: <span style="color:#e6db74">&#34;F9&#34;</span>, <span style="color:#f92672">&#34;curves&#34;</span>: [<span style="color:#e6db74">&#34;c1&#34;</span>]}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;loft&#34;</span>, <span style="color:#f92672">&#34;surface&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;sections&#34;</span>: [{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;feature_curve&#34;</span>, <span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F7&#34;</span>},
+</span></span><span style="display:flex;"><span>              {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;feature_curve&#34;</span>, <span style="color:#f92672">&#34;feature&#34;</span>: <span style="color:#e6db74">&#34;F8&#34;</span>}]}
+</span></span><span style="display:flex;"><span>{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;loft&#34;</span>, <span style="color:#f92672">&#34;surface&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;reverse_pairing&#34;</span>: <span style="color:#66d9ef">true</span>, <span style="color:#f92672">&#34;operation&#34;</span>: <span style="color:#e6db74">&#34;new_body&#34;</span>,
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&#34;sections&#34;</span>: [{<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;edges&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F2.b0&#34;</span>, <span style="color:#f92672">&#34;edges&#34;</span>: [<span style="color:#e6db74">&#34;E{…}&#34;</span>]},
+</span></span><span style="display:flex;"><span>              {<span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;edges&#34;</span>, <span style="color:#f92672">&#34;body&#34;</span>: <span style="color:#e6db74">&#34;F5.b0&#34;</span>,
+</span></span><span style="display:flex;"><span>               <span style="color:#f92672">&#34;openings&#34;</span>: [{<span style="color:#f92672">&#34;opening&#34;</span>: {<span style="color:#f92672">&#34;faces&#34;</span>: [<span style="color:#e6db74">&#34;F5:side(c1)&#34;</span>]}, <span style="color:#f92672">&#34;at&#34;</span>: [[<span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">5</span>], [<span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">5</span>]]}]}]}</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>A loft runs through two or more sections in order, smooth or ruled, open
+or closed, along a centre line or through rails, with end conditions at
+its first and last section and the operations of an extrusion. Its weights
+are unitless. Code: <code>core/model/src/features/loft.rs</code> (<code>LoftDef</code>,
+<code>LoftSectionDef</code>, <code>EndCondition</code>, <code>check</code>, <code>curve_loft</code>), the kernel&rsquo;s
+inputs in <code>core/model-base/src/sweeps.rs</code>, the geometry in
+<code>geometry/src/loft.cpp</code>, <code>loft_skin.cpp</code> (<code>skinned_loft</code>, <code>meet_rails</code>,
+<code>boundary_neighbours</code>, <code>end_rows</code>), <code>loft_merge.cpp</code> (<code>opposed</code>,
+<code>merge_tangent_edges</code>, <code>align_closed_sections</code>) and <code>surface_sweeps.cpp</code>
+(<code>loft_sheet</code>). Examples: <code>tools/cli/tests/f3_*.json</code>.</p>
+<h4 data-hextra-search-id="loft-sections">Loft sections<span class="hx:absolute hx:-mt-20" id="loft-sections"></span>
+    <a href="#loft-sections" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>sections</code>: two or more, in order, each listed once (<code>section 2: it is listed more than once</code>):</p>
+<ul>
+<li><code>profile</code>: a sketch region (<code>link</code>: the occurrence it was picked at, for
+a sketch of another component).</li>
+<li><code>profile_curves</code> (<code>{&quot;type&quot;: &quot;profile_curves&quot;, &quot;entries&quot;: [...]}</code>): the
+area of one closed profile of sketch curves of one sketch or several, cut
+at their joins and assembled as <code>extrude</code>&rsquo;s <code>profile_curves</code> are
+(<a href="sketch-projections.md#curve-portions-and-profiles-across-sketches">Curve portions and profiles across
+sketches</a>
+);
+two areas are refused (<code>a loft section of curves is one closed profile of them</code>); a section as a <code>profile</code> is, its holes too.</li>
+<li><code>face</code>: a face of a body, its outer boundary.</li>
+<li><code>point</code> (<code>{&quot;type&quot;: &quot;point&quot;, &quot;point&quot;: …}</code>: the origin, a construction
+point, a vertex, a sketch point <code>{&quot;sketch&quot;: &quot;F3&quot;, &quot;point&quot;: &quot;p5&quot;}</code> or a
+fixed point): only first or last (<code>section 2: a point can only be the first or the last section</code>), never in a <code>closed</code> loft (<code>section 1: a closed loft has no point sections</code>); not every section a point (<code>a loft needs a section that is not a point</code>).</li>
+<li>Curve sections, surface lofts only (<a href="#surface-lofts">Surface lofts</a>
+):
+<code>curves</code> (sketch curves), <code>edges</code> (a chain of a body&rsquo;s edges, free edges
+too) and <code>feature_curve</code> (a curve feature&rsquo;s curve).</li>
+</ul>
+<p>Sections of different numbers of edges are matched by the kernel. A face
+with holes lofts its outer boundary: the loft is solid across its holes,
+its <code>tangent</code> and <code>smooth</code> conditions follow the faces next to that
+boundary, and the body keeps its face as it is. Two faces of one opening
+each loft their openings through as well with <code>keep_opening</code> (<a href="#keep-opening-a-loft-of-openings">Keep
+Opening: a loft of openings</a>
+).</p>
+<h4 data-hextra-search-id="hollow-lofts-and-holes-left-out">Hollow lofts and holes left out<span class="hx:absolute hx:-mt-20" id="hollow-lofts-and-holes-left-out"></span>
+    <a href="#hollow-lofts-and-holes-left-out" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>A loft whose two <code>sections</code> are sketch profiles of one hole each (a ring:
+two concentric circles, a square round a smaller square) is hollow: the
+outside lofts through the outer outlines and the opening through the
+holes, as a loft of those outlines alone would (smooth or <code>ruled</code>,
+<code>tangent_edges</code> merged or kept), and the opening is cut out of the
+outside, so the body is open at both ends. The outlines may lie at
+different gaps at the two ends. Faces: <code>side(&lt;segment&gt;)</code> of the outer
+outlines&rsquo; segments and of the holes&rsquo; (the opening&rsquo;s walls); the caps
+<code>start(&lt;region&gt;)</code> and <code>end(&lt;region&gt;)</code> are the rings between each section&rsquo;s
+outlines. Editing either outline in its sketch lofts its wall again. The
+operations are those of any loft; the panel&rsquo;s Loft takes the ring regions
+as they are picked. A hollow loft takes free ends only: no rails, no
+centre line, not <code>closed</code>, not <code>surface</code>.</p>
+<p>Where the sections&rsquo; holes cannot make a hollow loft they are left out:
+each sketch profile lofts its outer outline, solid across its holes, as a
+face with holes lofts its outer boundary, and the feature computes with a
+warning at each profile whose holes are left out (placed at its region),
+naming its section:</p>
+<ul>
+<li>a ring paired with a filled profile, either way round (a mesh section
+with a stray inner loop gives such a ring): <code>section 1: the hole is not lofted: a hollow loft needs a hole in every section</code>, about the ring&rsquo;s
+section, as a solid and as a surface;</li>
+<li>a ring paired with a face or a point: <code>section 1: the hole is not lofted: a hollow loft needs a sketch profile with a hole in every section</code>;</li>
+<li>a profile of two or more holes: <code>section 1: the holes are not lofted: a hollow loft needs one hole in every section</code> (and <code>the hole is not lofted</code> for a ring beside it);</li>
+<li>two rings as a surface: <code>section 1: the hole is not lofted: a surface loft goes through the outer outlines</code>, and the same for section 2: the
+side surface through the outer outlines.</li>
+</ul>
+<p>Drawing a hole in the filled profile, so that both are rings, makes the
+hollow loft and the warning goes. The hollow loft&rsquo;s own limits are
+refused as unsupported, naming the sections, all of which have a hole:
+three or more rings (<code>sections 1, 2 and 3: unsupported: a hollow loft through more than two sections</code>), a closed loft, a centre line or rails
+(<code>sections 1 and 2: unsupported: a hollow loft that is closed, along a center line or through rails</code>), end conditions (<code>sections 1 and 2: unsupported: end conditions of a hollow loft</code>). The geometry kernel&rsquo;s
+<code>loft</code> decides alike: regions of one hole each in a solid make the hollow
+loft, any other regions with holes loft their outer loops. Where the
+opening&rsquo;s wall would run through the outer wall between the sections (the
+cut takes away less than the opening holds, by more than 1e-5 of the
+outside&rsquo;s volume) the loft fails: <code>the loft's opening runs through its outer wall between the sections</code>.</p>
+<p>Tests: <code>core.model-tests.features-sweep</code> (<code>loft_hollow_tests.rs</code>, mock
+kernel: two rings reach the kernel with the opening&rsquo;s side; either outline
+edited lofts again; a ring with a filled profile either way round, solid
+and surface, two rings as a surface and a profile of two holes reach the
+kernel as outer outlines with their warnings and places; the refusals,
+before the kernel is asked), <code>geometry.loft_hollow</code> (rings of circles and
+of squares, merged and kept: one valid solid, the frustums&rsquo; difference,
+each cap a ring of both outlines of the area between them, the axis
+outside all through; holes left out: the outer frustum, solid across the
+axis, and as a surface its side&rsquo;s area; the refusals naming the sections),
+<code>geometry.sweeps</code> (a square with a hole to a square without: the
+frustum), <code>cli.f3_failures</code> (<code>tools/cli/tests/f3_failures.json</code>: the
+preview and the feature for both rings, the volumes after each outline is
+edited; a ring of circles with a filled circle, solid and surface, and a
+ring of squares with a filled square: the outer outlines with the
+warning).</p>
+<h4 data-hextra-search-id="smooth-ruled-and-closed-lofts">Smooth, ruled and closed lofts<span class="hx:absolute hx:-mt-20" id="smooth-ruled-and-closed-lofts"></span>
+    <a href="#smooth-ruled-and-closed-lofts" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><ul>
+<li><code>ruled</code>: straight between neighbouring sections; smooth otherwise (two
+sections are straight either way; three circles give the parabola
+through their radii).</li>
+<li>A smooth loft through three or more sections, without end conditions or
+rails, is a piecewise cubic Hermite surface (the form of the stored
+lofts, checked against the bodies of the reference models
+<code>diff_loft_closed_*</code>: 9503.318 mm3 open and 12880.53 closed for four
+circles of 10 mm 30 mm from the axis at quarter turns): every point of a
+section follows the curve through its matching points of the sections, a
+cubic piece between two sections whose tangent at a section is the
+derivative of the parabola through its neighbours (by the chord lengths
+between the sections&rsquo; centres), the curve continuous in its tangent but
+not its curvature; at an end the first piece is the parabola that
+arrives with the inner tangent. The sections&rsquo; edges are matched corner
+for corner (each section turned and reversed to lie as near as possible
+to the one before it).</li>
+<li>A section that is one whole circle or ellipse is lofted in the geometry
+kernel&rsquo;s exact form of it that is continuous in its first derivative
+(<code>Convert_RationalC1</code>): the side through such sections is continuous in
+its first derivative all round and periodic where it closes, so Offset
+Face works on it.</li>
+<li>Two sections, free, smooth or <code>ruled</code> (as the <code>.solidcraft</code> import makes
+every loft): a face runs straight across each pair of matched edges.
+Where both sections run on smoothly through a pair of matched vertices
+(a circle cut where a slot&rsquo;s arcs meet its straight sides; a rounded
+rectangle), the two faces beside the line between them are tangent all
+along it: each face&rsquo;s edges are eased (followed faster or slower towards
+an end, the edges themselves unchanged) so that on both sides of the
+line the two sections advance alike, and the faces joined so are pieces
+of one B-spline surface (periodic when they run round the whole
+section), within 1e-7 mm of the edges; so a Shell or a Thicken of the
+loft can offset them. Where a section has a corner the faces meet at an
+angle; lofts with no such line (a square to a circle, a circle to a
+circle) are the kernel&rsquo;s ruled lofts. The eased faces run straight
+between the two sections, so a ruled loft gets the same faces as a
+smooth one. Tests: <code>geometry.loft_circle_slot</code>,
+<code>cli.loft_circle_slot_reported</code>.</li>
+<li><code>closed</code>: from the last section back to the first, without caps and
+without point sections; a smooth closed loft needs three or more
+sections (<code>a smooth closed loft needs three or more sections</code>). A smooth
+closed loft is tangent where it closes: the same curves, periodic, which
+needs sections of as many edges, starting at corresponding points. A
+closed loft takes no centre line or rails (<code>a closed loft has no center line or rails</code>) and no end conditions (<code>a closed loft has no end conditions</code>).</li>
+</ul>
+<h4 data-hextra-search-id="tangent-edges">Tangent edges<span class="hx:absolute hx:-mt-20" id="tangent-edges"></span>
+    <a href="#tangent-edges" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>tangent_edges</code>: what the loft does with a section&rsquo;s edges that meet
+tangentially (within the model&rsquo;s angular tolerance, 1e-6 rad):</p>
+<ul>
+<li><code>merge</code> joins each run of them into one smooth edge before the loft, so
+that the side between such runs is one face. A new loft from the panel or
+MCP takes <code>merge</code> (MCP fills it in where an <code>add_feature</code> of a loft
+leaves it out; an <code>edit_feature</code> keeps what its definition says).</li>
+<li><code>keep</code> (left out, also when saved) keeps every edge its own face.</li>
+</ul>
+<p>A joined edge is the run&rsquo;s edges by arc length, a polynomial curve within
+1e-8 mm of them whose first derivative is the same on both sides of every
+join: a two-section loft is straight between its sections, its cross
+tangent <code>(1 - v) C1' + v C2'</code>, so equal derivatives (not only one face)
+keep the side tangent-continuous (G1) across the joins (a slot&rsquo;s line-arc
+joins). A section smooth all round becomes one closed edge; such sections
+start at corresponding points (each where the ray from its centre towards
+the neighbouring section&rsquo;s start meets it, the start of the first section
+with corners, else of the first section&rsquo;s first edge, fixed) and run the
+same way round, so that the face does not twist and is tangent-continuous
+across its seam too; when every section is one, they are lofted edge for
+edge as they are. Edges that meet at a corner keep their edges there (a
+rectangle to a circle: four side faces). It applies to every form of the
+loft: two sections, three or more (the Hermite surfaces), end conditions
+and rails (a <code>tangent</code> or <code>smooth</code> end follows the faces next to each of
+the joined edges), <code>closed</code>, a <code>centerline</code>, and a surface loft&rsquo;s sections
+of curves.</p>
+<p>Which way round two sections that are each one smooth closed loop are
+paired: Merge turns one section&rsquo;s plane into the next one&rsquo;s; each plane&rsquo;s
+normal points the way between the two sections&rsquo; centres where both
+normals run clearly along it (the cosine of the angle at least 0.1), both
+the same way along it, as OCCT&rsquo;s matching of sections&rsquo; wires (Keep) turns
+them; so two circles on perpendicular planes (an elbow) are not paired
+mirrored. Sections side by side (normals square to the way between them)
+compare the normals alone.</p>
+<p>Tests: <code>geometry.loft_tangent_edges</code> (a circle R30 to a 160 x 40 slot 50 mm
+above it: one side face, its normals equal within 1e-6 rad across the
+slot&rsquo;s joins and the seam, with two and three sections and with a tangent
+end; <code>keep</code>, four side faces; <code>perpendicular circles</code>: two circles of
+radius 25 in two halves each on perpendicular planes, every way round and
+in either order, one valid face through both whole circles whose lines
+across run from 21.2 mm (the inner sides) to 91.9 mm (the outer ones),
+Keep valid too, one face per pair of halves; <code>parallel circles</code>: the
+cylinder between two coaxial circles, every line across 50 mm, each
+circle either way round; <code>perpendicular circles with rails</code>: the same
+circles with two quarter-circle rails round the corner, Merge and Keep, a
+valid sheet through both circles and within 1e-3 mm of the rails),
+<code>cli.f3_loft_tangent_edges</code> (a fillet on the merged face&rsquo;s rim through the
+slot edited into a rectangle and back).</p>
+<h4 data-hextra-search-id="centre-line-frame-and-orientation">Centre line, frame and orientation<span class="hx:absolute hx:-mt-20" id="centre-line-frame-and-orientation"></span>
+    <a href="#centre-line-frame-and-orientation" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><ul>
+<li><code>centerline</code>: a <a href="core.md#paths">path</a>
+; keeps the sections at right
+angles to it on the way (the part of it between the first and the last
+section). Not with rails (<code>a loft has a center line or rails, not both</code>).</li>
+<li><code>frame</code> (only with a <code>centerline</code>: <code>a loft's frame turns its sections along a center line: it needs one</code>): how the sections turn along it
+instead, as a sweep&rsquo;s frame (<a href="#sweep">sweep</a>
+): <code>{&quot;type&quot;: &quot;frenet&quot;}</code>,
+<code>{&quot;type&quot;: &quot;auxiliary&quot;, &quot;curve&quot;: &lt;path&gt;, &quot;curvilinear&quot;: false}</code> (<code>auxiliary curve: …</code> when the curve is refused) or <code>{&quot;type&quot;: &quot;constant_binormal&quot;, &quot;binormal&quot;: [x, y, z]}</code>; the pipe shell through the sections follows
+that frame, approximated within 1e-7 mm (the FreeCAD import&rsquo;s pipes
+through several sections in the Frenet, Auxiliary and Binormal modes).</li>
+<li><code>orientation</code> (only with a <code>centerline</code> and without a <code>frame</code>: <code>a parallel loft moves its sections along a center line: it needs one</code>, <code>a parallel loft along a center line takes no frame</code>): <code>perpendicular</code>
+(default, left out) keeps the sections&rsquo; angle to the centre line;
+<code>parallel</code> keeps their direction, as a sweep&rsquo;s parallel orientation:
+they only move along it (a pipe shell of a fixed frame, approximated
+within 1e-7 mm; the FreeCAD import&rsquo;s pipes through several sections in
+the Fixed mode).</li>
+<li>End conditions along a centre line are unsupported (<code>unsupported: end conditions of a loft along a center line</code>).</li>
+<li><code>datum_links</code>: the sketches, 3D sketches and curve features of other
+components the <code>centerline</code>, the <code>rails</code> and the auxiliary curve run
+along, each with the occurrence it was picked at, as a sweep&rsquo;s; the
+sections of such a sketch lie where the link shows them too
+(<a href="linked-designs.md#paths-on-another-component">Paths on another
+component</a>
+).</li>
+</ul>
+<h4 data-hextra-search-id="loft-end-conditions">Loft end conditions<span class="hx:absolute hx:-mt-20" id="loft-end-conditions"></span>
+    <a href="#loft-end-conditions" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>start_condition</code>, <code>end_condition</code>: how the loft leaves its first section
+and reaches its last one. End conditions need an open, smooth loft (<code>a ruled loft has no end conditions or rails</code>). <code>free</code> (default) and
+<code>point_sharp</code> (a point section&rsquo;s default) impose nothing. The others set
+the takeoff: the derivative of the surface across the section, from the
+section into the loft, its length given over the span to the next section
+(the derivative by the parameter from 0 at one section to 1 at the other;
+checked against the bodies stored in the reference models <code>loft_*</code>, kept
+outside the repository in <code>MITCAD_F3D_MODELS</code>). Weights are greater than 0
+and at most 10 (<code>the start condition's weight must be at most 10, got 12</code>); angles lie between -90° and 90°. Slots: <code>start_condition.angle</code>,
+<code>start_condition.weight</code>, <code>end_condition.weight</code>, …</p>
+<ul>
+<li><code>direction</code> (<code>angle</code>, <code>weight</code>; a sketch profile, a <code>profile_curves</code>
+section, or sketch curves lying in a plane: <code>the start condition direction needs curves that lie in a plane; give perpendicular with the face they lie on instead</code>): at <code>angle</code> from the profile&rsquo;s normal (the
+side of the next section), <code>weight</code> times the distance between the
+sections&rsquo; centres long. The angle is measured along the loft: a positive
+angle leaves the first section outward (tilted out of the profile) and
+arrives at the last one moving outward, so the takeoff into the loft
+from the last section tilts inward (the stored lofts with the condition
+at the end section arrive outward). <code>fit</code>: <code>exact</code> (left out) or
+<code>quarters</code>, how the condition&rsquo;s fields run round a section that is one
+whole circle (below).</li>
+<li><code>tangent</code> (<code>weight</code>; a face section, or a chain of a body&rsquo;s edges):
+at a face section, each face next to the section continued across its
+edge (G1), <code>weight</code> times the mean distance between the section&rsquo;s
+vertices and the matching ones of the next section long; a face section&rsquo;s
+<code>tangent</code> takes no <code>face</code> (<code>the start condition tangent takes a face only at a chain of a body's edges</code>). At an <code>edges</code> section (Tangent to Face):
+<code>{&quot;type&quot;: &quot;tangent&quot;, &quot;weight&quot;: 1, &quot;face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c2)&quot;}}</code>: at every point of the section the takeoff lies in the
+face&rsquo;s tangent plane at right angles to the edge, pointing out of the
+face (the face continued across its edge, out of it), as long as the
+sections&rsquo; corresponding vertices are apart, times <code>weight</code>. Without
+<code>face</code>, the face the edges all bound; where that is not one face it is
+refused as <code>perpendicular</code> is (<code>… give the one to continue tangentially as the start condition's face</code>). The chain must run along the face&rsquo;s
+boundary edges within 0.01 mm (<code>the start section does not run along the edges of the face it is to continue tangentially: pick a face beside the section's edges</code>). The surface holds the takeoff all along the section
+(its rows fitted until within 1e-7 of it, as <code>perpendicular</code>&rsquo;s on a
+face), so its tangent plane is the face&rsquo;s within 1e-6 rad.</li>
+<li><code>smooth</code> (<code>weight</code>; a face section): as <code>tangent</code>, also with that face&rsquo;s
+curvature across the edge (G2).</li>
+<li><code>point_tangent</code> (<code>weight</code>; a point): a rounded tip; the surface leaves
+the point at right angles to the line to the next section&rsquo;s centre, each
+point of that section by <code>weight</code> times its distance from the line (a
+circle to a point is a paraboloid).</li>
+<li><code>perpendicular</code> (<code>weight</code>, <code>face</code>; any section but a point;
+Perpendicular to Face in the panels): the surface leaves the section at
+right angles to a face the section lies on: at every point of the
+section the takeoff runs along the face&rsquo;s normal there, to the side of
+the next section (one side for the whole section, the one the
+corresponding points of the next section lie on). <code>face</code> (<code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c1)&quot;}</code>, a face of a body or a surface body)
+names the face; left out, it is the face the section lies on: a face
+section&rsquo;s own face, a sketch profile&rsquo;s plane, the plane of curves of a
+planar sketch, the face of a sketch on a curved face. Curves of a 3D
+sketch need <code>face</code> (<code>the start condition perpendicular needs the face that the 3D sketch's curves lie on: give it as the condition's face</code>), so
+does a curve feature&rsquo;s curve (<code>the start condition perpendicular needs the face that the curve feature's curve lies on: give it as the condition's face</code>). At a chain of a body&rsquo;s edges, left out it is the
+face its edges all bound; edges that bound no one face, or that all lie
+between the same two faces (a single edge), need <code>face</code> (<code>the start section's edges lie between the same two faces: give the one to leave at right angles as the start condition's face</code>). On a plane without <code>face</code>
+it is <code>direction</code> at angle 0 (<code>weight</code> times the distance between the
+sections&rsquo; centres); on a face <code>weight</code> times the mean distance between
+the section&rsquo;s vertices and the matching ones of the next section long, as
+<code>tangent</code>&rsquo;s. The section must lie on the face within 0.01 mm (the
+import&rsquo;s geometric tolerance; else <code>the start section lies 0.5 mm off the face it is to leave at right angles</code>). The face&rsquo;s normals are fitted
+along each face of the loft in the section&rsquo;s own curve form, its knot
+spans halved until the fit is within 1e-7 of them everywhere, so that the
+surface meets the face at 90° within 1e-6 rad all along the section.
+Test: <code>geometry.loft_perpendicular</code> (a circle on a plane, a cylinder&rsquo;s
+rim on its wall, an open half circle on a cylinder, a skewed barrel&rsquo;s
+rim, a block&rsquo;s top with rails, a cylinder&rsquo;s rim with two rails sampled
+between them, chains of a box&rsquo;s and of a round wall&rsquo;s edges, open half
+circles with an upright rail at their ends leaving the first one&rsquo;s plane
+at right angles).</li>
+</ul>
+<p>Which condition fits which section: <code>direction</code> a profile, a
+<code>profile_curves</code> section or sketch curves; <code>tangent</code> a face or a chain of
+edges; <code>smooth</code> a face; <code>point_sharp</code> and <code>point_tangent</code> a point;
+<code>perpendicular</code> anything but a point; <code>free</code> any. Otherwise: <code>the start condition direction does not fit a chain of a body's edges</code> at an <code>edges</code>
+section, else <code>the start condition tangent does not fit a curves section</code>
+(the section&rsquo;s kind: <code>profile</code>, <code>face</code>, <code>point</code>, <code>curves</code>, <code>edges</code>, <code>curve feature</code>; <code>curve</code> for a point condition at a section that is not a
+point: <code>the start condition point_tangent does not fit a curve section</code>).
+A <code>perpendicular</code> end&rsquo;s <code>face</code> whose body or face is not there is refused
+(<code>the start condition's face: …</code>).</p>
+<p>At a section&rsquo;s corners the neighbouring faces leave along the line where
+their takeoff planes meet.</p>
+<p>With two sections and a condition at one end only, the free end follows a
+rule too: every point reaches it with the derivative <code>2 c - (c·d) d</code> (<code>c</code>
+the chord from the conditioned point to the matching one, <code>d</code> the
+takeoff&rsquo;s direction), the end of the parabola that leaves along <code>d</code> by
+<code>c·d</code>, so a direction or tangent of weight 1 straight across is that
+parabola. Above weight <code>w</code> = 1 the part along <code>d</code> is <code>c·d - (w - 1) max(0, c·d - r / w)</code>, <code>r</code> the mean distance between the sections&rsquo; corresponding
+vertices (one value for the whole section). That is <code>r / 2</code> at weight 2,
+and below 0 for large weights, the curves then rising beyond the far
+section and coming back to it. The stored bodies of the reference models
+of weights 1.5, 2 and 3 straight across (<code>loft_direction_w15</code>, <code>_w2</code>,
+<code>_w3</code>, <code>_squares_w2</code>) have exactly these curves; tilted takeoffs above
+weight 1 follow the same rule, not checked against stored bodies. The
+curves across are cubic; with <code>smooth</code> quintic, their second derivative at
+the section that of the cubic along <code>d</code> and the neighbouring face&rsquo;s
+curvature across, and at the far section the cubic&rsquo;s. With more sections
+the free end follows the interpolation.</p>
+<p>A <code>direction</code> end with <code>&quot;fit&quot;: &quot;quarters&quot;</code> (the <code>.f3d</code> import sets it) at a
+section that is one whole circle (a closed edge whose curve lies on a
+circle within 1e-6 of its size, whatever its kind: with <code>&quot;tangent_edges&quot;: &quot;merge&quot;</code> a circle is one spline edge by arc length) takes its takeoff, and
+with two sections, the other end free and the far section a whole circle
+too, the far end&rsquo;s derivative, as the <code>.f3d</code> files&rsquo; lofts store them:
+cubic in the angle round the circle between each two of its quarter points
+from its start (the cubic Hermite piece through the field&rsquo;s values there,
+joined with one tangent). The takeoff has its own derivative by the angle
+at the quarter points; the far end&rsquo;s derivative <code>2 c - (c·d) d</code> splits
+into the chord <code>c</code>, with its own derivative there, and the rest, whose
+derivative by the angle counts as the derivative over the quarter (not
+times π/2). The loft between two circles is then not round: from a 40 mm
+circle to a 20 mm one 30 mm above at weight 1, halfway up 17.5 mm from the
+axis at the quarter points and 17.336 mm between them. The stored bodies
+of the reference models (<code>loft_direction_0</code>, <code>_20</code>, <code>_w05</code>, <code>_w15</code>, <code>_w2</code>,
+<code>_w3</code>, and <code>diff_loft_condition_end</code> with the condition at the small
+circle) have these volumes within 1e-8, where the fields themselves are
+0.3 to 1.6 % off. The fields are held within 1e-7 of their size all round
+(the sections&rsquo; knot spans halved as for a perpendicular end; else <code>the loft's end conditions could not be held all along the section</code>). Other
+sections, and <code>exact</code>, take the fields themselves, so that round sections
+give a round loft.</p>
+<p>End conditions with rails:</p>
+<ul>
+<li><code>perpendicular</code>: the takeoff runs along the face&rsquo;s normal at every point
+of the section, and is as long as each rail&rsquo;s speed at its point (the
+derivative of the rail&rsquo;s point by the loft&rsquo;s parameter, which runs along
+the rail from section to section), the speeds between two rails shared
+out by the same smooth step as the rails&rsquo; bends: so the loft leaves each
+rail&rsquo;s point as the rail does, the bends leave the section without a
+slope of their own, and the surface meets the face at 90° within 1e-6
+rad all along the section, on curved faces between the rails too.
+A side between two points the sections share, whose edges differ between
+them, turns with the rails about the line through the two points: its
+takeoff is as long as the rails&rsquo; turn there times the distance from that
+line, of the point of the section and the one of the next section
+together, so it leaves at 90° too and slows to nothing at the points.
+<code>weight</code> then sets nothing. Every rail must leave the section along the
+face&rsquo;s normal, to the loft&rsquo;s side, within 5e-7 rad; else the loft is
+refused (<code>rail 1 leaves the start section 36.9 degrees off the face's normal; leaving the section at right angles to the face needs rails that leave it so</code>, the rail&rsquo;s point as the error&rsquo;s place).</li>
+<li><code>tangent</code> (at a face section or a chain of edges): each rail is eased
+into the takeoff near that section, as the <code>.f3d</code> files&rsquo; lofts store it.
+Over the first third of the span to the next section the loft follows
+the rail plus δ·s·t(1 − 3t)² (t the share of that span, s its length in
+the loft&rsquo;s parameter), δ the rail&rsquo;s velocity turned into the takeoff&rsquo;s
+direction at the rail&rsquo;s point, as long as the rail&rsquo;s speed, less the
+rail&rsquo;s velocity; from there on it follows the rail exactly. So the loft
+leaves the section along the faces next to it at the rails too, as fast
+as each rail leaves it, and meets the rail with its tangent (its
+curvature may jump there). At the rails <code>weight</code> sets nothing. Mirrored
+at a <code>tangent</code> last section (<code>geometry.loft_rail_tangent</code>).</li>
+</ul>
+<h4 data-hextra-search-id="loft-rails">Loft rails<span class="hx:absolute hx:-mt-20" id="loft-rails"></span>
+    <a href="#loft-rails" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>rails</code>: <a href="core.md#paths">paths</a>
+ the loft&rsquo;s surface passes through (not
+with a centre line, not <code>closed</code>, not <code>ruled</code>; with a point section
+unsupported: <code>unsupported: loft rails with a point section</code>).</p>
+<ul>
+<li>Each must meet every section (within 1e-4 mm, or 1e-6 of the sections'
+size) and run through them in order; beyond them it is ignored. A rail
+splits the sections&rsquo; edges where it meets them (pieces <code>#k</code> of their
+faces).</li>
+<li><strong>Stretching.</strong> The loft is bent onto the rails by stretching: each
+rail&rsquo;s bend is its distance from the loft without the rails, along the
+line where the rail meets the sections, and at each place along the loft
+the section is stretched between the two rails on either side of it. A
+point p between rails a and b (their points on the unbent loft there qa
+and qb, their bends d_a and d_b) moves by d_a + s (d_b - d_a), where s
+is how far p lies along the line from qa to qb, as a share of the way
+from qa to qb (0 on the plane through qa at right angles to that line,
+1 on the one through qb). This moves each rail&rsquo;s point onto its rail and
+is an affine map of the section: a straight run of a section through a
+rail, at right angles to the line between the rails, moves exactly as
+the rail does, and does not stand out beyond the rail. Two arcs bowed
+3 mm out on either side of a 20 mm cylinder (<code>loft_rails_circle_two</code>)
+give 0.24 % more volume than the stored body: each circle becomes an
+ellipse. With two rails one map stretches the whole section, so a closed
+section stays smooth along its rails; with three or more each part
+between neighbouring rails has its own (the faces are made tangent across the rails afterwards, below), and the side may turn along a
+rail whose neighbours lie in different directions from it. Not where
+the sections run on smoothly through the rail (closed splines through
+three or more sections, each meeting four rails): there closed sections
+through three or more sections are stretched by s^2 (3 - 2 s), or by its
+one-sided form where only one of the two rails is so, instead of s, so that next to the
+rail the section moves as the rail does on either side of it and the
+side stays smooth along the rail. Through such smooth rail lines (and
+other smooth vertex lines) the side faces are also tangent all along,
+between the sections too, where every section&rsquo;s pieces are curvature
+continuous inside (not, for example, a rounded rectangle&rsquo;s lines and
+arcs): each section&rsquo;s pieces are reparametrised so
+that the faces beside a line meet it with one tangent plane, and faces
+so joined are pieces of one surface (periodic where they run round the
+whole section). Their faces and names stay as before; Shell, Thicken
+and Offset Face meet no creases along such lines. A single rail
+moves every section with it (circles through one bent rail give the
+cylinder shifted along it). With end conditions too, the rails decide
+where they run.</li>
+<li><strong>Points the sections share.</strong> Where all the sections meet at a point (a
+wingtip: an airfoil and a tip profile standing at right angles on the
+airfoil&rsquo;s trailing edge), the loft stays at that point: it counts as a
+rail that does not move, so with one rail too the loft is stretched
+between the rail and the shared point, and the rail&rsquo;s bend fades out
+towards it (towards the line through the shared points where there are
+several, as along a shared edge). A point&rsquo;s share of the way is measured
+on the sections and runs linearly from one to the next. The sections are matched at their
+shared points as at the rails (a corner of one that lies on the others,
+or the point where two sections touch between their corners), and an
+end condition&rsquo;s takeoff vanishes there. A side along an edge that all
+the sections share has no area: the loft has no such face, and its caps
+meet along that edge. Through three or more sections a point that only
+some neighbouring ones share holds the loft between those, and the loft
+goes on from the last of them as its rails do, with one tangent plane on
+either side of that section. A side along an edge that only two
+neighbouring sections share has no area between them and starts (or ends)
+at the second one. So the side faces are cut at the sections where a point
+or an edge starts or stops being shared, all round: each side is then in
+several pieces of one name, numbered <code>#0</code>, <code>#1</code> as split faces are, their
+common edges marked smooth where the pieces are tangent. Where the sections
+share two points but have different edges between them (a trailing edge
+curved on one profile and straight on the next), the side there has a face,
+which ends in the two points and runs through every inner section with one
+tangent plane, as the sides beside it do: there it goes on as the parabola
+through the three neighbouring sections does.</li>
+<li><strong>Tangent across rails.</strong> Where every section runs on smoothly through
+a rail&rsquo;s point (a closed spline cut at its rails), the two faces on
+either side of the rail are tangent along it, between the sections too,
+within 1e-6 rad. Each face&rsquo;s tangent plane along the rail is turned into
+the mean of the two faces&rsquo; by a correction that is nothing at both of
+the face&rsquo;s rails, has its slope across the face only at this rail, and
+is nothing at every section (and leaves an end condition&rsquo;s derivatives
+as they are), fitted along the loft in the face&rsquo;s own basis (finer where
+the fit misses). So the rails and the sections stay on the loft, and the
+edges along such rails are marked smooth. Where the sides are cut at a
+section (above) and only one of the two faces is held by a shared point
+on one side of the cut, that face keeps its tangent plane and the other
+one is turned into it, so that the pieces stay tangent across the cut
+too. Without it the faces met at
+creases between the sections wherever the rails cut the sections in
+different shares of their lengths or the neighbouring rails stretched
+the two faces differently (up to 24 degrees on a surface loft through
+three closed splines with four rails). A rail where a section turns a
+corner keeps the corner (<code>geometry/tests/test_loft_rails_tangent.cpp</code>).</li>
+<li><strong>Between sections.</strong> A rail that is the outermost point of the loft&rsquo;s
+section without the bend stays the side&rsquo;s outermost line, between the
+sections too: through three or more sections the loft without the bend
+blends neighbouring sections. Each place between two neighbouring
+sections is a blend of those two alone, its weights never negative (one
+Bezier piece per span, cubic, quintic with a Smooth end; each section&rsquo;s
+derivatives along the loft zero at the inner sections, the end
+conditions&rsquo; at the ends), so a rail at each section&rsquo;s outermost point
+stays outermost between them. The blend stays still at each inner
+section; the rails&rsquo; bends carry the loft on through it, so the side runs
+on with one tangent there (the surface C1 along the loft, with a crease
+only where a rail turns a corner; where the side faces are made tangent
+along smooth vertex lines as above, C1 within the distance the rails'
+bends are fitted to, 1e-7 of the loft&rsquo;s size, so that the geometry
+kernel&rsquo;s offset takes the side).</li>
+<li><strong>Matching.</strong> The result is the same whatever vertices the sections have
+between the rails. A section of one closed edge (a circle, a ring of
+tangent edges merged into one) starts at a rail: its seam is no vertex
+of the loft. The rails run through corresponding points of the sections
+whatever their edges (a circle to a circle cut by a chord, a circle to a
+rectangle with rails meeting its edges&rsquo; middles): where the kernel&rsquo;s
+matching of the sections&rsquo; edges keeps the rails at corresponding
+vertices, the loft keeps that matching; elsewhere every section runs the
+same way round the loft&rsquo;s axis from rail 1&rsquo;s point, and between each
+pair of neighbouring rails the sections&rsquo; edges are cut by arc length
+until they have as many, each over the same share of the way from one
+rail to the next (one rail: all the way round). Either way, with rails
+each face relates the sections&rsquo; points by the share of the way along
+their pieces of it (arc length), whatever the curves&rsquo; own parameters, so
+mirrored sections and rails give a mirrored loft.</li>
+<li><strong>The bends piece by piece.</strong> The bend towards each rail is fitted piece
+by piece between breaks: the sections, where the arc length along the
+rail (a cubic of the loft&rsquo;s parameter per span) changes its second
+derivative; the joints of a rail&rsquo;s edges between them (a chain of a
+spline and a line), where its curvature jumps or it turns a corner; and
+the knots inside a rail&rsquo;s spline edges and the loft&rsquo;s surfaces along it,
+where their third derivatives jump. Each piece is fitted with its own
+derivatives at its ends; the pieces join with one tangent, and with
+their second derivatives too, where every rail&rsquo;s bend allows it within
+1e-8 of the sections&rsquo; size; where a rail&rsquo;s edges meet at an angle (above
+1e-6 rad) the side has a crease there, as the rail has.</li>
+<li><strong>Where a rail cannot be followed.</strong> When a bend cannot be fitted within
+1e-7 of the sections&rsquo; size, or the bent side misses a rail by more than
+1e-5 mm (or 1e-6 of the sections&rsquo; size), the error names the rail by its
+place and says where along the loft, in words: <code>the loft could not be bent to follow the second rail about halfway from the first profile to the second profile</code> (<code>the rail</code> when there is one; <code>near the last profile</code>, <code>about a quarter of the way …</code>, <code>about three quarters of the way …</code>). Its detail gives agents the rail&rsquo;s number, how far along it in
+mm, the point and by how much it missed; the point is the error&rsquo;s place.</li>
+<li>Refused: a rail that misses a section (<code>rail 1 misses the first profile by 0.3 mm</code>, a surface loft&rsquo;s <code>rail 2 misses the second section by 0.5 mm</code>: the sections named as the panel lists them; its nearest points on
+the rail and the section as the error&rsquo;s places and in its detail) or
+runs through them out of order; rails that meet a section in another
+order round it than the first.</li>
+<li>Rails along open sections (chains of curves or edges that do not close,
+in a surface loft): a rail meets an open section at one of its vertices,
+where one of its curves starts or where its last curve ends; the
+sections are split where a rail meets them inside a curve. Rail and
+section ends meet within the loft&rsquo;s tolerance (1e-4 mm or 1e-6 of the
+sections&rsquo; size). OCCT&rsquo;s matching of open wires turns each section to
+start at its end nearer the previous section&rsquo;s start; each section whose
+rails meet it at the first section&rsquo;s vertices only when it runs the
+other way is turned round. When no way round makes every rail meet every
+section at the same vertex, the loft is refused: <code>the open sections could not be matched along their rails: each rail must meet every section at the same corner or end of it</code>. Each face is bent towards the
+rails on either side of it, as for a closed section, nothing going
+round; beyond the outermost rails, the two nearest rails&rsquo; stretch
+carries on; with one rail, the whole section moves with it. End
+conditions along rails (Perpendicular to Face, Tangent) work as for
+closed sections.</li>
+<li>Closed curve sections with rails are split where the rails meet them and
+lofted by the kernel&rsquo;s <code>loft</code> with the chains as sections, the surface
+bent through the rails.</li>
+</ul>
+<p>Tests: <code>geometry/tests/test_skin.cpp</code> (<code>test_loft_rails_four_sections</code>:
+four sections, mirrored spline rails, Merge and Keep, its own mirror image
+within 1e-6 mm, the rails on it and its outermost lines within 1e-4 mm;
+<code>test_loft_rails_chained</code>:
+rails of a spline and a line, smooth at the joint and with a corner,
+together and each alone; <code>test_loft_rail_not_followed</code>: the error in
+words), <code>geometry.loft_open_rails</code> (<code>geometry/tests/test_loft_open_rails.cpp</code>:
+two lugs&rsquo; facing edges with tangent blend curves as rails, the second edge
+given either way round: one valid face, both rails on its boundary within
+1e-4 mm, no normal flip on a 16 x 16 grid; a rail 0.5 mm off refused
+naming rail 2 and the second section), <code>geometry.loft_rail_shared_edge</code>
+(<code>geometry/tests/test_loft_rail_shared_edge.cpp</code>: a wingtip and other
+sections turned about an edge or a point they share, one rail: closed,
+clean in Check Geometry, the volumes worked out by hand),
+<code>geometry.loft_rail_part_shared_edge</code>
+(<code>geometry/tests/test_loft_rail_part_shared_edge.cpp</code>: three sections of which
+only two neighbours share an edge, along one rail and two, the same checks,
+the side faces tangent across the section where they are cut),
+<code>geometry.loft_rail_held_side</code> (<code>geometry/tests/test_loft_rail_held_side.cpp</code>:
+profiles that share two points with arcs of different depths, or a straight
+edge, between them: one tangent plane through the inner section within 1e-5
+rad, where the points are let go too), <code>geometry.loft_rail_held_perpendicular</code>
+(<code>geometry/tests/test_loft_rail_held_perpendicular.cpp</code>: such profiles with
+<code>perpendicular</code> ends: every side at right angles to the section within
+1e-5 rad, the one between the two points too), the CLI tests
+<code>cli.loft_rail_shared_edge_reported</code>
+(<code>tools/cli/loft-rail-shared-edge-reported-test.py</code>: the reported wingtip
+under <code>MITCAD_MITCAD_REPORTED</code>, skipped without it: clean in Check Geometry,
+its profiles meeting along the edge they share, its volume and two sections
+as worked out apart from the kernel), <code>cli.loft_rails_reported.&lt;part&gt;</code>
+(<code>tools/cli/loft-rails-reported-test.py</code>: reported designs under
+<code>MITCAD_MITCAD_REPORTED</code>, skipped without them), <code>core.lug_bridges.loft</code> (a
+reported design: a surface loft
+through two lugs&rsquo; facing edges along two blend curves, one valid face,
+start-cap corners joined to each other, a section the rails miss refused
+naming both; skipped without the design under <code>MITCAD_MITCAD_REPORTED</code>),
+<code>core/model-tests/features-sweep/src/loft_perpendicular_tests.rs</code> and
+<code>core/model/src/spatial_consumers_tests.rs</code> (curve sections with a rail
+reach the kernel&rsquo;s loft with it).</p>
+<h4 data-hextra-search-id="surface-lofts">Surface lofts<span class="hx:absolute hx:-mt-20" id="surface-lofts"></span>
+    <a href="#surface-lofts" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>surface</code>: the loft as a surface, a sheet body of the side faces only (no
+caps; <code>isSolid</code> false in <code>.f3d</code> designs). A new body or a new component
+(<code>a surface loft is a new body or a new component</code>), never joined or cut;
+a sheet has no volume. A surface loft of profiles and faces is the loft&rsquo;s
+own <code>surface</code>, with its rails or centre line. The <code>.solidcraft</code> import
+brings SurfaceLoft in as this.</p>
+<p>Curve sections loft a surface only (<code>only a surface loft has sections of curves</code>); beside them only other curve sections, and points first or last
+(<code>a loft of curve sections has only curve sections, and points first or last</code>); no <code>centerline</code> (<code>a loft of curve sections has no center line</code>);
+rails and end conditions are taken.</p>
+<ul>
+<li><code>curves</code> (<code>{&quot;type&quot;: &quot;curves&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;]}</code>,
+<code>chain</code> adds the curves joined to them end to end): one chain of a
+sketch&rsquo;s curves, open or closed; a planar sketch&rsquo;s, or a 3D sketch&rsquo;s
+anywhere in space. A 3D sketch&rsquo;s closed loops in its sketch plane are
+profile sections, and its curves in any plane are rails or a centre line
+in the typed path form (<a href="sketch-3d.md">sketch-3d.md</a>
+).</li>
+<li><code>edges</code> (<code>{&quot;type&quot;: &quot;edges&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;edges&quot;: [&quot;E{…}&quot;, &quot;E{…}&quot;]}</code>):
+a loose chain of a body&rsquo;s or surface body&rsquo;s edges, named edges (each must
+name one edge) joined end to end, open or closed, in any order as a
+path&rsquo;s (<a href="core.md#paths">Paths</a>
+); they need not be a whole face&rsquo;s boundary
+(three of a box&rsquo;s top edges, an edge round a cylinder&rsquo;s top and one down
+its side). Its curves are the edges&rsquo; own; the faces they make are
+<code>side(&lt;edge name&gt;)</code>; it mixes with sketch-curve sections. Free edges of
+a surface body, which have no names, join the chain as <code>openings</code>,
+picked as the surface features pick them (<a href="#free-edges">Free edges</a>
+: an
+opening, the faces they bound, points that pick single edges), with
+<code>edges</code> or without (the last example above). The kernel gives their
+curves (<code>Kernel::opening_curves</code>); each is named after the face it
+bounds, so the loft&rsquo;s faces from them are <code>side(&lt;face&gt;)</code> (<code>#k</code> where
+several), and <code>perpendicular</code> without a <code>face</code> leaves the face they
+bound (with named edges, the face they all bound). Refused in words: an
+opening the body does not have (<code>body F5.b0 (from Extrude2) has no opening along the faces …</code>), openings that pick no free edges (<code>the section's openings pick no free edges of body F5.b0</code>), a free edge of a
+face without a name. The Surface Loft panel&rsquo;s Sections input takes such
+chains as picks: an edge, a free edge or an opening that meets the chain
+of edges picked just before it, of the same body, joins that section
+(app/COMMANDS.md, Surface Loft). At an <code>edges</code> section <code>direction</code> and
+<code>smooth</code> do not fit; <code>perpendicular</code> and <code>tangent</code> take the face as
+above.</li>
+<li><code>feature_curve</code> (<code>{&quot;type&quot;: &quot;feature_curve&quot;, &quot;feature&quot;: &quot;F7&quot;}</code>): the curve
+of a curve feature (a Curve on Face, an Intersection Curve, a Helix
+Curve, any feature that makes a curve, <code>FeatureDef::makes_curve</code>), read
+on every recompute (<a href="#curves-of-a-curve-feature">Curves of a curve
+feature</a>
+): its pieces one chain, without a
+plane of its own (as a chain of edges). It goes with other curve
+sections, chains of edges, points first or last, rails and end
+conditions. A Direction end does not fit it; a Perpendicular end needs
+its <code>face</code>. A feature that makes no curve is refused (<code>the picked feature makes no curve: pick sketch curves or a curve feature's curve</code>);
+one that has no curve when the loft is made fails it (<code>the picked curve feature has no curve: it was suppressed, removed or failed</code>).</li>
+<li>A <code>point</code> section first or last (a vertex, a sketch point, a
+construction point, the origin): such a loft is built by <code>Kernel::loft</code>
+with <code>LoftSection::Point</code> beside <code>LoftSection::Chain</code> sections, never by
+<code>loft_sheet</code>, so open and closed chains both go to the point; <code>ruled</code>
+gives straight lines from the section to the point, and the point&rsquo;s end
+takes <code>point_sharp</code> and <code>point_tangent</code> as a loft of profiles does
+(<code>geometry/src/loft.cpp</code> reads the chains&rsquo; openness from the first
+section that is not a point).</li>
+</ul>
+<p>How a loft of curve sections is built:</p>
+<ul>
+<li>Without end conditions, rails, points or <code>reverse_pairing</code>, every section
+a chain, all open or all closed (<code>surface loft: the sections must be all open or all closed</code>), through which the surface runs in order, ruled or
+smooth, <code>closed</code> back to the first (<code>Kernel::loft_sheet</code>).</li>
+<li>With end conditions (<code>direction</code> at curves in a plane, <code>perpendicular</code>,
+<code>tangent</code> at a chain of edges) the chains, open or closed, go to
+<code>Kernel::loft</code> as <code>LoftSection::Chain</code> sections with their sketch&rsquo;s plane
+and are lofted by MitCad&rsquo;s own surface interpolation as sections of the
+loft (an open chain has no corner at its ends).</li>
+<li>Its faces are <code>&lt;feature&gt;:side(&lt;curve&gt;)</code> after the first section&rsquo;s curves
+either way (<code>side(&lt;edge name&gt;)</code>, <code>side(&lt;face&gt;)</code> for edges and free
+edges).</li>
+<li>Closed sections that lie on planes, each with the same number of edges,
+some at an angle to the section before, are matched edge for edge by
+MitCad itself when Tangent Edges is Keep (and under Merge when not every
+section became one smooth loop): each section after the first runs the
+same way round as the one before about their planes&rsquo; normals, both
+turned the same way along the way between the two sections&rsquo; centres (as
+Merge turns smooth sections), and starts at the vertex from which,
+turned into the plane before with its centre on that one&rsquo;s, its vertices
+and edges lie nearest to that one&rsquo;s. The first section&rsquo;s wire is not
+changed, so the faces keep their names. Sections whose planes are all
+parallel are matched by OCCT.</li>
+<li>Open sections without rails are matched as OCCT matches open wires
+(<code>BRepFill_CompatibleWires</code>, its <code>SearchOrigin</code>): each later section
+starts at the end its rule pairs with the previous section&rsquo;s start. For
+straight sections that is the pairing whose two distances add up to
+less; for others the one whose chords point within 90 degrees of each
+other. Two lugs&rsquo; facing edges a quarter turn apart differ by a few
+hundredths of a millimetre between the two ways, so the matching can
+pair them the way the design did not mean, a surface turned the other
+way round.</li>
+<li><code>reverse_pairing</code> (Reverse Edge Pairing, default false, left out): the
+open sections are matched as above, then every section after the first
+that is not a point is turned round (its curves in reverse order, each
+reversed), so the first two meet at their other ends and each later one
+keeps its pairing with the one before. Such a loft is built by MitCad&rsquo;s
+own surface interpolation, as one with end conditions (between two
+sections the ruled surface OCCT would give). With rails nothing changes:
+the rails&rsquo; matching stays as it is. Refused in words: a loft with no
+section of curves or edges (<code>reverse edge pairing turns sections of curves or edges round, and the loft has none</code>), a <code>closed</code> loft (<code>a closed loft has no reverse edge pairing</code>), a <code>ruled</code> one through more
+than two sections (<code>a ruled loft through more than two sections has no reverse edge pairing</code>), and closed sections (<code>Reverse Edge Pairing turns open sections round, and the sections are closed</code>).</li>
+</ul>
+<p>Tests: <code>core/model-tests/features-sweep/src/loft_point_4290_tests.rs</code>, the
+kernel&rsquo;s <code>geometry.loft_point_chains</code>, <code>geometry.loft_edge_pairing</code> (the
+two lugs paired both ways with Perpendicular to Face at both ends; two
+blocks&rsquo; tops and a post&rsquo;s round wall continued tangentially),
+<code>core/model-tests/features-sweep/src/loft_pairing_4438_tests.rs</code>,
+<code>app.unit</code> (<code>blend_sides.cpp</code>: the end choices at a chain of edges),
+<code>core/model-tests/features-surface/src/curve_feature_sheets_5021_tests.rs</code>
+(a Curve on Face, an Intersection Curve and a Helix Curve lofted).</p>
+<h4 data-hextra-search-id="loft-errors">Loft errors<span class="hx:absolute hx:-mt-20" id="loft-errors"></span>
+    <a href="#loft-errors" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Besides those above: a loft of fewer than two sections (<code>a loft needs two or more sections</code>); a condition that does not fit its section; a
+<code>perpendicular</code> end&rsquo;s <code>face</code> whose body or face is not there; end
+conditions of a closed loft; end conditions or rails of a ruled one; a
+centre line and rails; a closed loft with a centre line or rails; a frame
+or a parallel orientation without a centre line; a rail that misses a
+section or runs through them out of order; rails that meet a section in
+another order round it than the first. Unsupported (<code>unsupported: …</code>):
+end conditions with a centre line, rails with a point section, the hollow
+loft&rsquo;s limits. A mesh body is refused as a participant and a face of it as
+a section (<a href="import-export.md#mesh-bodies-in-surface-operations">Mesh bodies in surface
+operations</a>
+).</p>
+<h4 data-hextra-search-id="loft-faces">Loft faces<span class="hx:absolute hx:-mt-20" id="loft-faces"></span>
+    <a href="#loft-faces" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>side(&lt;key&gt;)</code> from the edges of the first section that is not a point,
+keyed by segment for a region and by edge name for a face
+(<code>F7:side(E{…})</code>), <code>#k</code> pieces between sections of a ruled loft;
+<code>start(&lt;key&gt;)</code> and <code>end(&lt;key&gt;)</code> at the first and last sections, keyed by
+the region or the face name (<code>F7:start(F4:end(r{c1}))</code>). With
+<code>tangent_edges</code> <code>merge</code> a joined run&rsquo;s face is <code>side(&lt;key&gt;)</code> of the run&rsquo;s
+first edge (the key that edge&rsquo;s face has under <code>keep</code>; a section smooth
+all round has no first edge, so its edge whose key sorts first, wherever
+the sketch&rsquo;s loop starts: <code>side(c1[c4,c2])</code> for a slot of c1 to c4), so a
+slot&rsquo;s side is one face named after one of its segments, and a reference
+to it still finds a face when the slot is edited into a rectangle (each
+segment its own face then) and back; under <code>keep</code> every edge names its own
+face.</p>
+<h4 data-hextra-search-id="lofts-in-imports">Lofts in imports<span class="hx:absolute hx:-mt-20" id="lofts-in-imports"></span>
+    <a href="#lofts-in-imports" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>With end conditions or rails the loft is MitCad&rsquo;s own surface
+interpolation (the sections matched edge for edge, each face&rsquo;s rows of
+poles interpolated with the ends&rsquo; derivatives); without them the kernel&rsquo;s
+through-sections. The importer accepts these lofts within 0.5 % of the
+file&rsquo;s history, with a warning beyond 0.1 %: the stored bodies build round
+sections from polynomial approximations of their circles. Lofts of
+circles with a direction condition come in with <code>&quot;fit&quot;: &quot;quarters&quot;</code>, which
+gives the stored surfaces between them, not round, and keep it when
+edited in the Loft or Surface Loft panel. With a rail and an end condition
+together the stored surface follows the rail eased into the condition as
+the loft does, but with one rail it moves the rest of a section whose
+size changes by a rule of its own, not with the rail (a block&rsquo;s top to a
+square half its size through one arc rail: the stored loft about 10 %
+smaller than the replay), and such a loft falls back.</p>
+</div>
+</main>
+</div>
+<script src="/tool.cad.reference/js/reference.js" defer></script>
+
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/tool.cad.reference/js/main.min.b522fe3544a9eae19955f07a6b707f164d186f4b004887a31fd5d2f1fc19bcf7.js" integrity="sha256-tSL&#43;NUSp6uGZVfB6a3B/Fk0Yb0sASIejH9XS8fwZvPc="></script>
+
+  </body>
+</html>

@@ -1,0 +1,104 @@
+[
+  {
+    "brief": false,
+    "command": "build_swap_fasteners",
+    "path": "BUILD: choosing and swapping fasteners",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Swaps fasteners in place for another fastener; a connector's keep clear of each other along elongated holes. Result: the swapped components, their sizes, warnings and designation, and clashes with the fasteners that still touch. model_reference {\"section\": \"BUILD: choosing and swapping fasteners\"}. Its reference: model_reference {\"command\": \"build_swap_fasteners\"}.",
+      "examples": [
+        {
+          "cmd": "build_swap_fasteners",
+          "fasteners": [
+            "C41",
+            "C42"
+          ],
+          "part": {
+            "config": "M6x16",
+            "source": "S4"
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "build_swap_fasteners"
+        },
+        "fasteners": {
+          "description": "The fasteners to swap (components)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "part": {
+          "additionalProperties": false,
+          "description": "The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {\"source\": \"S<n>\", \"config\"} reuses a source of the design; {\"library\", \"component\", \"config\"} takes a component of a library installed in MitCad",
+          "properties": {
+            "component": {
+              "description": "The component's id in the library",
+              "type": "string"
+            },
+            "config": {
+              "description": "Its configuration row (a size); left out: the source's default",
+              "type": "string"
+            },
+            "library": {
+              "description": "The library's id (the installed_libraries query)",
+              "type": "string"
+            },
+            "parameters": {
+              "description": "Values of its options by name (expressions of the design's parameters); the command's own parameters win",
+              "type": "object"
+            },
+            "rev": {
+              "description": "The library's version, a tag or a commit; left out: the newest installed",
+              "type": "string"
+            },
+            "source": {
+              "description": "A source of the design",
+              "pattern": "^S[0-9]+$",
+              "type": "string"
+            },
+            "standards_region": {
+              "description": "Names it by the first standard of this region that its row has, kept with it; left out, or none of the region: the row's first standard. A part already placed keeps its own as long as it is of the same component",
+              "enum": [
+                "international",
+                "europe",
+                "north_america",
+                "japan",
+                "korea",
+                "china",
+                "india"
+              ],
+              "type": "string"
+            },
+            "url": {
+              "description": "The library's address; left out: any installed library of that id",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "fasteners",
+        "part"
+      ],
+      "title": "build_swap_fasteners",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "MCP runs it with part.source, a source the design has (\"S1\": the library_parts query lists them), or with part.library and part.component, a component of a library installed in MitCad (the installed_libraries query lists them; read from this computer, never fetched); a library that is not installed is refused: install it in MitCad first.",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "BUILD: choosing and swapping fasteners",
+    "sections": [],
+    "text": "## BUILD: choosing and swapping fasteners\n\nThe wood fastener of a timber frame and of a spacing set, its size and\ncount, and fasteners of a design made from another fastener where they\nare. The app's Timber tool chooses them in its Frame and\nSpacing modes, Swap Fastener swaps them (`app/COMMANDS.md`, *Timber* and\n*Swap Fastener*). Code: `core/model-build/src/frames.rs`, `spacing.rs`,\n`swap.rs`; tests `core/model-tests/build-timber/src/fastener_tests.rs`.\n\n**A frame's fastener.** `build_frame` (and a frame's `build_edit`) takes\n`fastener` (a wood screw or nail, *Wood fasteners*) and `fastener_count`\n(how many at each junction, default 2). With a row in `fastener.config`\nevery junction gets that size (a nail `3.1x90`); without one each\njunction's are sized from its members, as `build_connect` sizes them. The\ndefinition keeps both: a frame laid out again drives the same fastener,\nsize and count. The warnings are `build_connect`'s (the first ten). The\nfasteners of all the junctions are placed together and the design is\ncomputed once for them; a frame, or a spacing set, that is cancelled while\nthey are computed is not placed at all.\n\n**The default fastener**. The model takes the fastener it is\ngiven; without `fastener` a frame has none. The app's Timber tool sends,\nuntil the user chooses another, the library's default wood fastener:\nthe one marked `wood.default` (`docs/libraries.md`, *Timber parts*;\n`library_build_candidates` with `kind: wood` lists it first). MitCad's\nlibrary marks **Wood screw, countersunk**, seated by its head's top\n(flush with the wood, *Seating* below), not the pan-head **Connector\nscrew** (`head_underside`, for a metal connector's plate), which by name\ncame first and stood proud of every default frame. Without a mark the\napp takes the first screw seated by its head's top. Tests:\n`core/vcs/src/tests/library_build.rs` (the mark, the picker's order, the\nshipped group file's one default) and `tools/cli/build-timber-test.cmake`\n(the generated library's first wood fastener, a frame with it seated\nflush).\n\n**A spacing set's fasteners.** `build_place` with `spacing` takes\n`spacing.fastener` and `spacing.fastener_count` (as a frame's; none: no\nfasteners, the default). Each member is then fastened to its hosts: at\nevery junction of a member with a part outside the set that has no\nconnector (a joist on the beams it stands on and reaches, a deck board on\neach joist it crosses), `fastener_count` of them as `build_connect` drives\nthem, in the same undo step as the set. The answer adds `fasteners`, the\njunctions fastened, and its `warnings` the fasteners'. The set keeps them\nin its definition: `build_edit` with `spacing` (which may change\n`fastener` and `fastener_count`) takes the set's fasteners away and\ndrives them anew with the members, in its one undo step, and answers\n`fasteners` too; `build_remove` with `\"set\": true` removes them with the\nset. A set's fasteners are the wood fasteners at junctions of exactly one\nof its members with another part; one connected there by hand is taken\naway with them when the set is laid out again.\n\n```json\n{\"cmd\": \"build_swap_fasteners\", \"fasteners\": [\"C41\", \"C42\"],\n \"part\": {\"library\": \"mitcad-parts\", \"url\": \"...\", \"rev\": \"...\", \"component\": \"ring-nail\",\n          \"config\": \"3.1x90\"}}\n```\n\n**Swapping fasteners.** `build_swap_fasteners` makes each fastener of\n`fasteners` (components of\nrole `fastener`) from `part`, in place: the component, its occurrence,\nits derived part (another source and row), its joint (holding it by the\nnew part's frame of the same kind) and its junction stay, so it stays\nwhere it is and what removes or lists it finds it where it was; its name\nbecomes the new designation. One undo step, `Swap 2 fasteners for Ring\nnail 3.1x90`.\n\n- **Which can replace which.** A wood screw or nail (a `wood` block)\n  only another wood fastener (`... is no wood screw or nail: C41 is\n  driven into timber`); a connector's nut, screw or washer only another\n  fastener without `wood`, and when both name slot `systems`, one that\n  fits (`the systems do not fit: ...`). Another part is refused (`... is\n  no fastener`).\n- **The size.** `part.config` names the row. Left out, a wood fastener at\n  a junction is sized from the junction's members as `build_connect`\n  sizes it (once per junction); one without a junction (a hanger's\n  screws) and a connector's fastener take the source's default row.\n- **The warnings** of each wood fastener at its junction for the new\n  size, as `build_connect` gives them (embedment, edges, the member's\n  end, through), numbered by the fastener's place at its junction.\n- **Clear of each other.** A connector's fasteners move along elongated\n  holes where the new size would touch another, in the same undo step\n  ([Connector fasteners kept clear](#connector-fasteners-kept-clear)).\n- The answer: `swapped` (the components), `count`, `designation`,\n  `sizes` (`[{component, config, diameter, length}]`, the diameter and\n  length a wood fastener's) and `warnings`; `clashes` and `notices` when\n  a connector's fasteners still touch.\n\n\n### BUILD: profile assemblies > Classes\n\n- `build_place`, `build_connect`, `build_panel` and `build_swap_fasteners`\n  with `part.source` (a source already in the design) need no library and\n  are class `model`, which the MCP server allows\n  (`classes::command_class_with`, which looks at the fields).\n  `build_place` with `part.section` (a sketch's region) is class `model`\n  too, but not with a `spacing.fastener`, which is read from a library.\n  `build_connect` with `joint` (no `part`) is class `model` too.\n\n#### BUILD: profile assemblies > A part's automatic name > The standard a part is named by\n\nA size can have a standard of several regions (`ISO 4014` and `JIS B 1180`;\nthe rows' `standards`, [docs/libraries.md](../../../../docs/libraries.md#standards-and-suppliers-of-rows)).\n`standards_region` says by which of them a new part is named:\n\n- A part placed already keeps its own as long as it is of the same component,\n  whatever region is given: with `build_edit`, `build_swap_fasteners`, a\n  frame's or a set's edit and `build_mount_edit`. In a row that has not the\n  kept standard it takes the first of the kept region. Made from another\n  component, it takes the region given. `replace_component` with\n  `library.standard` names a profile by that standard.\n\n### A sketch's region as a profile's section > Connector fasteners kept clear\n\nWhich commands check, and what:\n\n- all fasteners of the connector when one of them gets another size:\n  `build_edit` of the fastener with `config` or `parameters`, and\n  `build_swap_fasteners`;\n\nEach moves them as below and answers `clashes` for those no move clears.\nA new size works the places of all the connector's fasteners out anew from\ntheir holes' centres, so they stand as if placed in that size (back in the\nmiddle when a smaller head needs no move), in the command's own undo step.\nWhen a later step of `build_edit` or `build_swap_fasteners` fails or is\ncancelled (these moves, or the joints of a member along a sketch line kept\nanew), the design, Undo and Redo are as before the command.\n\n## Another part for placed profiles\n\n[`replace_component`](linked-designs.md#replace-component) of a placed\nprofile by a library's profile cut to length is this change. Connectors are\nremoved and connected again; screws and nuts are swapped with\n`build_swap_fasteners`.\n",
+    "truncated": false
+  }
+]

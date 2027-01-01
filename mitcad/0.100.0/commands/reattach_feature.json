@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "reattach_feature",
+    "path": "Update Link's preview and Re-attach",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Re-attach: a feature (a joint, a constraint, any feature) whose faces a linked design read again could not find takes the faces proposed for them (the reattach_proposal query), everything else of it kept, one undo step; refused when none of its faces has a proposal. Result: uid. Its reference: model_reference {\"command\": \"reattach_feature\"}.",
+      "examples": [
+        {
+          "cmd": "reattach_feature",
+          "uid": "F12"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "reattach_feature"
+        },
+        "uid": {
+          "description": "The feature to re-attach",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid"
+      ],
+      "title": "reattach_feature",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Update Link's preview and Re-attach",
+    "sections": [],
+    "text": "Update Link's preview and Re-attach\n\n| Command | Fields | Result |\n|---|---|---|\n| `reattach_feature` | `uid` (a feature) | puts the proposed faces into the feature's definition, everything else of it (its parameters, offsets, limits) as it was; one undo step `Re-attach <name>`. Refused with nothing changed when none of its faces has a proposal (\"Joint1 uses no geometry of a linked design that another was proposed for; pick it again in its panel\") |\n\n## Update Link's preview and Re-attach\n\n**Re-attach.** A face gone with a proposal\n([Linked faces followed on a\nreread](#linked-faces-followed-on-a-reread)) is put\ninto what used it only when asked:\n\n```json\n{\"query\": \"reattach_proposal\", \"pick\": {\"occurrence\": \"Brace:1\", \"geometry\": \"F3:replaced(F3:import(4))\"}}\n{\"cmd\": \"reattach_feature\", \"uid\": \"F12\"}\n```\n\nA drawing's annotation takes its new pick through\n`edit_drawing_annotation`'s `picks`, its format, tolerance, place and\ntexts kept.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.close_with_line",
+    "path": "Sketch repair for imported outlines",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Close with a Line: the two loose ends of the open outline a curve is in joined by a new line (ends that meet are only joined). Refused in words: a closed outline, one with more than two loose ends, a single line. Result: repair {line, gap, before, after}. Its reference: model_reference {\"command\": \"sketch.close_with_line\"}.",
+      "examples": [
+        {
+          "cmd": "sketch.close_with_line",
+          "curve": "c4",
+          "sketch": "F1"
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "sketch"
+          ]
+        },
+        {
+          "required": [
+            "drawing_sketch"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch.close_with_line"
+        },
+        "curve": {
+          "description": "A curve of the open outline (c<n>)",
+          "type": "string"
+        },
+        "drawing_sketch": {
+          "additionalProperties": false,
+          "description": "In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both",
+          "properties": {
+            "drawing": {
+              "description": "The drawing by uid or name",
+              "type": "string"
+            },
+            "sketch": {
+              "description": "The sketch's number in the view (the add_drawing_sketch result's sketch)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "view": {
+              "description": "The view's number on the drawing",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "drawing",
+            "view",
+            "sketch"
+          ],
+          "type": "object"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "curve"
+      ],
+      "title": "sketch.close_with_line",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Sketch repair for imported outlines",
+    "sections": [],
+    "text": "Sketch repair for imported outlines\n\n| Command | Fields | What it does |\n|---|---|---|\n| `sketch.close_with_line` | `curve` | the two loose ends of the open outline `curve` is in joined by a new line; ends that meet already are only joined. Refused in words: a closed outline, an outline with more than two loose ends, a single line |\n\n## Sketch repair for imported outlines\n\n**Answers.** Every repair is worked out on a copy first: when it would\nchange nothing the design stays as it is, with no undo step, and the\nanswer has `changed` false and `made` `[]`. Otherwise it is one undo step\n(`Join Open Ends in Sketch1`, `Close with a Line in …`, `Remove\nDuplicates in …`, `Merge Regions in …`, `Fit to Lines and Arcs in …`,\n`Check Sketch in …`, `Clean Up in …`) with the editing commands' fields\nand `changed` true. `repair` holds what it did:\n\n- `sketch.close_with_line`: `line`, `gap`;\n",
+    "truncated": false
+  }
+]

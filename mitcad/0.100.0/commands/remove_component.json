@@ -1,0 +1,49 @@
+[
+  {
+    "brief": false,
+    "command": "remove_component",
+    "path": "Remove Component: remove_component",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Ends one placement of a component (with all placed below it) at the timeline marker, by a remove_component feature in the root: from there on it is in no tree, view, count or pick, while the component, its features and its other placements stay, so what was made from it before (a body transfer, a joint) still recomputes. delete_occurrence deletes instead. Result: uid and name (the feature's), occurrence (its path). Its reference: model_reference {\"command\": \"remove_component\"}.",
+      "examples": [
+        {
+          "cmd": "remove_component",
+          "occurrence": "O1"
+        },
+        {
+          "cmd": "remove_component",
+          "occurrence": "O1/O4"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "remove_component"
+        },
+        "occurrence": {
+          "description": "The placement: occurrence ids from the root, \"O1/O4\"; \"\" the root itself",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "occurrence"
+      ],
+      "title": "remove_component",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Remove Component: remove_component",
+    "sections": [
+      "Remove Component: remove_component"
+    ],
+    "text": "Remove Component: remove_component\n\n| Command | Fields | Result |\n|---|---|---|\n| `remove_component` | `occurrence`: the placement's path from the root by uids or names; its uid or name alone where the design places it once | `uid`, `name` (the feature's, `RemoveComponent<n>`), `occurrence` (the path) |\n\n## Components and occurrences\n\n- **Deleting.** `delete_occurrence` deletes an occurrence; the last one\n  of a component deletes the component with its features, the feature\n  that made it and what depends on them, and the components only it\n  contained (a component made from bodies gives them back to its parent).\n  [`remove_component`](#remove-component-remove_component) only ends a\n  placement from the timeline marker on and keeps all of that.\n  A cut that excludes the occurrence stays: its exclusion is dropped, with\n  an `info` notice in the result ([Assembly scope for Extrude\n  Cut](solid-features.md#assembly-scope-for-extrude-cut)).\n\n## Remove Component: remove_component\n\n`remove_component` ends one placement of a component at the timeline\nmarker, with everything placed below it. Nothing is deleted: the component,\nits features, its other placements and the occurrence itself stay, so what\nwas made from it before goes on recomputing. A component whose bodies a\n[body transfer](#body-transfers-body_transfer) moved out leaves the design so\nwithout taking the bodies along; `delete_occurrence` of its last occurrence\ndeletes its features and what depends on them.\n\n```json\n{\"cmd\": \"remove_component\", \"occurrence\": \"O1\"}\n{\"cmd\": \"remove_component\", \"occurrence\": \"Arm:2/Pin:1\"}\n{\"type\": \"remove_component\", \"occurrence\": \"O2/O4\"}\n```\n",
+    "truncated": false
+  }
+]

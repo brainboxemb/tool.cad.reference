@@ -1,0 +1,209 @@
+[
+  {
+    "brief": false,
+    "command": "sketch.edit_text",
+    "path": "Sketch commands > Texts in exported files",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes a text; the fields left out stay. Its reference: model_reference {\"command\": \"sketch.edit_text\"}.",
+      "examples": [
+        {
+          "bold": true,
+          "cmd": "sketch.edit_text",
+          "id": "t5",
+          "sketch": "F1",
+          "text": "v2"
+        }
+      ],
+      "properties": {
+        "align": {
+          "description": "Horizontal alignment",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "type": "string"
+        },
+        "angle": {
+          "description": "Its angle; a parameter or expression is followed, a number replaces one. A text in a frame: turns the frame about its corner (the value of a driving angle dimension on the frame's side changes): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "at": {
+          "description": "Where it starts: [x, y], sketch coordinates; each a number in mm, or a parameter or expression (\"w / 2\") the text follows",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "cap_height": {
+          "type": "boolean"
+        },
+        "cmd": {
+          "const": "sketch.edit_text"
+        },
+        "fit_frame": {
+          "description": "Laid out smaller where it would not fit its frame",
+          "type": "boolean"
+        },
+        "flip_x": {
+          "type": "boolean"
+        },
+        "flip_y": {
+          "type": "boolean"
+        },
+        "font": {
+          "description": "An installed font's family",
+          "type": "string"
+        },
+        "font_file": {
+          "description": "A font file's path; \"\" leaves the file for font",
+          "type": "string"
+        },
+        "frame_margin": {
+          "description": "A text in a frame: the space kept free inside each side of the frame, mm; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "height": {
+          "description": "Its height; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "id": {
+          "description": "The text (t<n>)",
+          "type": "string"
+        },
+        "ink_top": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "line_spacing": {
+          "description": "From one baseline to the next, mm; 0 for the font's; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "no_kerning": {
+          "type": "boolean"
+        },
+        "path": {
+          "additionalProperties": false,
+          "description": "Along a curve",
+          "properties": {
+            "above": {
+              "default": true,
+              "description": "Without valign: the baseline on the curve (true) or hanging from the top (false)",
+              "type": "boolean"
+            },
+            "curve": {
+              "description": "The curve the text runs along (c<n>)",
+              "type": "string"
+            },
+            "fit": {
+              "default": false,
+              "description": "Spread over the whole length of the curve",
+              "type": "boolean"
+            },
+            "valign": {
+              "description": "Which height of the text is on the curve: its baseline, its top, its middle (centered on the curve) or its bottom; left out, above decides",
+              "enum": [
+                "baseline",
+                "top",
+                "middle",
+                "bottom"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "curve"
+          ],
+          "type": "object"
+        },
+        "pen_align": {
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The sketch (a planar sketch's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "spacing": {
+          "description": "Extra letter spacing, percent (a plain number); a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "text": {
+          "description": "Its new text",
+          "type": "string"
+        },
+        "valign": {
+          "description": "Vertical alignment",
+          "enum": [
+            "baseline",
+            "bottom",
+            "middle",
+            "top"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "A text parameter or expression to follow; \"\" stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "width_scale": {
+          "description": "The characters' width, percent of the font's; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "wrap": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "id"
+      ],
+      "title": "sketch.edit_text",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Texts in exported files",
+    "sections": [],
+    "text": "Sketch commands > Texts in exported files\n\n| Command | Fields | Notes |\n|---|---|---|\n| `sketch.edit_text` | `id`, and any of `text`, `at`, `height`, `angle`, `spacing` (each a number, or a parameter or expression the text follows; a number replaces one; the `angle` of a text in a frame turns the frame, [Text numbers as parameters](#text-numbers-as-parameters)), `font`, `bold`, `italic`, `align`, `valign`, `path` (the whole path, with its `valign`; a path given drops the place's parameters), `flip_x`, `flip_y`, `cap_height`, `wrap`, `line_spacing`, `width_scale`, `frame_margin` (each a number or a parameter or expression the text follows), `fit_frame`, `pen_align`, `ink_top`, `no_kerning`, `font_file` (a font file's path; `\"\"` leaves the file for `font`), `value` (a text parameter's name or a text expression the text follows; `\"\"` stops it following one and keeps its string, [Text parameters](parameters.md#text-parameters)) | the fields left out stay; a new `text`, `font`, `bold` or `italic` drops the text's stored `glyphs`; for a text in a font file it stores the file's outlines again (refused when the file is not there, or when its path came with the design and no `font_file` is given), and another `font` leaves the file; see [Sketch texts and QR codes](#sketch-texts-and-qr-codes) |\n\n### Parameters > Text parameters\n\n- **Sketch text.** A sketch text can follow a text parameter: the sketch\n  definition's `text_values`, or `value` in `sketch.add_text` and\n  `sketch.edit_text`: a text parameter's name (`\"value\": \"Label\"`), or a\n  text expression (`\"value\": \"'Box ' & GridX\"`), which becomes the\n  sketch's own text parameter of the text (the next free `d<n>`, comment\n  `Sketch1 t9 text`, deleted with the sketch; a new expression changes\n  it). `\"\"` in `sketch.edit_text` stops the text following one; it keeps\n  its string. A number parameter or a number expression there is refused.\n  The text is laid out with the parameter's text, and so is an emboss or\n  an extrusion of it: a change of the parameter (or of what its expression\n  uses) lays the sketch out again and recomputes what uses it, and a\n  change that leaves its text as it was recomputes nothing. The `sketch`\n  query gives such a text its parameter's `text` and `value`:\n  `{\"parameter\": \"Label\", \"expression\": \"'6qt'\", \"own\": false}` (`own`:\n  the sketch's own parameter).\n\n#### Feature definitions > sketch > Texts of a sketch\n\n  **Stored outlines** (`glyphs`): the outlines a file stores for the\n  text's characters, `{\"text\": \"…\", \"font\": \"…\", \"bold\": false, \"italic\":\n  false, \"glyphs\": [{\"advance\": a, \"contours\": [[piece, …], …]}, …]}`, one\n  per character of `text` (newlines included), each piece the control\n  points of a line or a quadratic or cubic Bézier curve (`[[x, y], …]`,\n  two to four), each piece starting where the one before it ends; lengths\n  in units of the text's `height`, from the character's pen on the\n  baseline, y up; `advance` to the next character's pen.\n  - While the text's font is not installed and its `text`, `font`, `bold`\n    and `italic` are still those of its `glyphs`, these outlines and\n    advances take the place of the substitute font's: the text is laid\n    out from them with all its options (height, frame, alignment, spacing,\n    flips, path), so moving or resizing its frame, a new height or\n    alignment keep the file's shapes, and the sketch has no font warning.\n    The vertical metrics a file does not store (the ascender and\n    descender, the font's line spacing) stay the substitute font's,\n    relative to its capitals with `cap_height`; `glyphs` may hold them in\n    the same units (`ascender`, `descender`, `line_spacing`), which are\n    then used instead. On a computer with the font the font is used.\n  - A new string, font or style (`sketch.edit_text`) drops `glyphs`: the\n    text is laid out in its font, or in Droid Sans with the warning.\n  - The `.ipt` import sets `glyphs` from the glyph contours the file\n    keeps; `.f3d` files keep none in the text (see `own`).\n  - `own: true`: the design's own outlines, the letters the design file\n    was made with where the installed version of the font draws them\n    otherwise. They are used whether the font is installed or not, while\n    the text's `text`, `font`, `bold` and `italic` are still theirs (then\n    the `sketch` query's `stored_outlines` is true); a new string, font or\n    style drops them as above. The `.f3d` import sets them, with the\n    installed font's advances and vertical metrics, for a text whose\n    letters in the file (the edges of the file's bodies after the text's\n    first extrusion that lie in a plane parallel to the sketch's where the\n    extrusion starts or ends) lie beyond the import's geometric tolerance\n    from the installed font's.\n  - A stored glyph's `runs`: per contour, how many of its pieces in a row\n    make one curve (the import's: one of the file's edges, a B-spline of\n    several spans); the pieces of a run are laid out as one cubic\n    B-spline, so an extrusion of the text has one face per run. Without\n    `runs` each piece is a curve.\n  - `\"as_drawn\": true`: the outlines are those the file drew the text\n    with, its own widths and spacing, and stand for the font also on a\n    computer that has it, while they fit the text (the `.sldprt` import\n    sets it: its file lays a text out otherwise than the font would).\n  - A stored glyph's `edges`: per contour a list of counts adding up to\n    its pieces (`[[2, 1, 3]]`), taking that many pieces at a time as one\n    edge of the letter's profile (one curve of them, smooth where they meet\n    tangentially, one side face of a solid made from it), where an edge is\n    otherwise a piece (the `.sldprt` import sets it to the file's curves,\n    which it cuts into pieces). Edges that do not take a contour's pieces\n    are refused.\n\n  **Font files** (`font_file`, `sketch/fonts.rs`): `{\"path\": \"…/Font.ttf\",\n  \"index\": 0, \"licence\": \"…\"}`, the font file the text's font comes from\n  instead of an installed font (`.ttf`, `.otf`, a collection `.ttc` with\n  the face `index`, `.woff` or `.woff2`), and what the file's name table\n  says of its copyright and licence. `font` is then the file's family, and\n  the text's `glyphs` (with the metrics) are the file's outlines of the\n  text, stored when the file is chosen and whenever the string or the\n  style changes: while they fit the text, the text is laid out from them\n  and the file is not read, so the design is the same on every computer\n  (`stored_outlines` is true).\n  - Outlines that do not fit are read from the file again only when the\n    file was chosen in this session (`font_file` of `sketch.add_text` or\n    `sketch.edit_text`); a file that is not there then fails the sketch\n    with \"choose the font file again\".\n  - A path that came with a design file (opened, or a definition given as\n    JSON) is never read: without fitting outlines the sketch fails with\n    \"the text has no outlines stored for its font file …; choose the font\n    file again\", and a new string or style of `sketch.edit_text` without\n    `font_file` is refused the same way, so a design cannot make the\n    application read a file it names.\n  - The model reads the file itself (`skrifa`; `wuff` decodes WOFF and\n    WOFF2), not through the kernel. A font file is one face: `bold` does\n    not change it, `italic` slants an upright face by 0.2 of the height.\n\n### Sketch commands > Sketch texts and QR codes\n\nA sketch text (`sketch.add_text`, `sketch.edit_text`) and a QR code (a\ntext with `code`, `sketch.add_code`, `sketch.edit_code`) are kept in the\nsketch's `texts` (see the sketch definition) and laid out at every solve;\ntheir glyph contours bound profiles, but they are no sketch geometry:\nTrim, Offset and the other sketch tools do not take them until\n`sketch.explode_text` turns them into curves ([Explode\nText](#explode-text)). A text's place moves with `sketch.move`'s `texts`\n([Moving and copying texts](#moving-and-copying-texts)).\n\n#### Sketch commands > Sketch texts and QR codes > Text numbers as parameters\n\nA sketch text's height, the x and y of its anchor (`at`), its angle and\nits character spacing take a parameter's name or an expression of\nparameters, and the text follows it: `sketch.add_text`'s `height`,\n`angle`, `spacing` and each of `at`'s two coordinates, and the same in\n`sketch.edit_text`, are a number (mm, radians, percent) or a text\n(`\"height\": \"TextH\"`, `\"at\": [0, \"Width / 2 + 3 mm\"]`, `\"angle\": \"30 deg\"`).\n`sketch.add_code` and `sketch.edit_code` take `module` (the module size,\nthe code's `height`) and `at` (the corner of its modules) so too ([QR\ncodes](#qr-codes)). So do `line_spacing` (mm), `width_scale`\n(a plain number, percent) and `frame_margin` (mm) do too (slots\n`texts[t9].line_spacing`, `texts[t9].width_scale`,\n`texts[t9].frame_margin`); a negative line spacing or frame margin and a\nwidth scale of 0 % or less are refused in words.\n\n- The place (x, y and angle) is that of a text without a frame or a path:\n  a text in a frame or along a path follows its frame or path, and a path\n  given in `sketch.edit_text` drops the place's parameters.\n\n- The `angle` of `sketch.edit_text` turns the frame of a text in a frame:\n  its rectangle turns about its corner (`frame`'s first point), as `sketch.move`'s `rotate` about that corner does, so that the\n  text runs at the angle; the frame's size and its other constraints stay.\n  Where a driving angle dimension between a side of the frame and a line\n  that is no side of it holds the direction, that dimension's value\n  changes, to an expression where the angle is one (`Slope`, or\n  `90 deg - (Slope)` where the dimension measures from another direction),\n  and the frame follows it. Without such a dimension an expression is read once\n  and not kept. A frame that other constraints or dimensions hold is\n  refused, `the text's frame cannot turn to this angle: other constraints\n  or dimensions of the sketch hold it`, and nothing changes.\n\n#### Sketch commands > Sketch texts and QR codes > Text on a path across the curve\n\nA text on a path (`path` of a sketch definition's `texts`,\n`sketch.add_text` and `sketch.edit_text`) can be placed across its curve\nat four heights, so that the curve runs through the middle of the text,\nas a part number centered on a part's centerline:\n\n```json\n{\"cmd\": \"sketch.edit_text\", \"sketch\": \"F1\", \"id\": \"t1\",\n \"path\": {\"curve\": \"c3\", \"valign\": \"middle\"}}\n```\n\n`path` is `{\"curve\", \"valign\", \"above\", \"fit\"}` (`curve` required; `fit`,\ndefault false, spreads the text over the whole length of the curve).\n`path.valign` says which height of the text's one row is on the curve:\n",
+    "truncated": false
+  }
+]
