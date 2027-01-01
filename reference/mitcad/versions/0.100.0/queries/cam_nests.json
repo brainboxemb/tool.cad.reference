@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Nest Parts",
+    "permitted": true,
+    "purpose": "Gives every nest of parts on stock sheets as kept: its parts and stock, each sheet with its id and contour, each placed copy with its key, source, name, cut size and placement, the parts not placed and why, each sheet's setup, its lengths worked out, and why it is out of date with the design.",
+    "query": "cam_nests",
+    "section": "Nest Parts",
+    "sections": [],
+    "text": "Nest Parts\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_nests` | | `{nests}`: each nest as kept (below) with `setups`: per sheet `{sheet, setup, setup_name}` (`setup` null when its setup was deleted), `lengths` (worked out, mm: `{stocks, spacing, edge, thickness}`, a stock as `[width, height]`, null for an offcut and for what cannot be worked out) and `out_of_date` (why its layout is out of date, in words; [below](#a-nests-lengths)) |\n\n### Nest Parts > A nest's lengths\n\nNothing moves by itself: `out_of_date` in `cam_nests`, and in the `nest` of\nits sheets' setups in `cam_setups` when there is a reason, says `A length the\ncomponents were nested with has changed.`, `A length of the nest cannot be worked\nout any more.` or `A component has another size than when it was nested.`\n`nest_parts` with the `nest` alone lays it out again. The layout keeps the\nlengths it was worked out with (`lengths`) only when one is an expression.\n",
+    "truncated": false
+  }
+]

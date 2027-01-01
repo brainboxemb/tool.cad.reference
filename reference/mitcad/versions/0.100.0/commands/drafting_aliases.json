@@ -1,0 +1,45 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_aliases",
+    "path": "2D drafting > The command line as a JSON command > `drafting_aliases`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Reads a drafting alias file (mitcad#4735) into the design's command line: a line `alias, command` each over the classic aliases; # starts a comment. Result: problems (each line it could not read, in words) and commands (id, name, aliases). Its reference: model_reference {\"command\": \"drafting_aliases\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_aliases",
+          "text": "ln, line\n"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_aliases"
+        },
+        "text": {
+          "description": "The alias file's text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "text"
+      ],
+      "title": "drafting_aliases",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_aliases`",
+    "sections": [
+      "`drafting_aliases`"
+    ],
+    "text": "#### `drafting_aliases`\n\n```json\n{\"cmd\": \"drafting_aliases\", \"text\": \"ln, line\\n\"}\n```\n\n- Reads the user's alias file into the design's command line: the\n  classic aliases again, then the file's over them (a line `alias,\n  command` each, `;` or `#` comments). Changes nothing in the design (no\n  undo step).\n- Answer: `problems` (a line each the file could not give, in words) and\n  `commands` as `drafting_commands` gives them.\n\n",
+    "truncated": false
+  }
+]

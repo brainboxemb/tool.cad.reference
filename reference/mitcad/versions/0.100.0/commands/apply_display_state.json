@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "apply_display_state",
+    "path": "Display States",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Brings a Display State back in one undo step: the display as saved and the saved light bulbs of the items still there; items added after it keep theirs. Its reference: model_reference {\"command\": \"apply_display_state\"}.",
+      "examples": [
+        {
+          "cmd": "apply_display_state",
+          "name": "Review"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "apply_display_state"
+        },
+        "name": {
+          "description": "The Display State by its name",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "name"
+      ],
+      "title": "apply_display_state",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Display States",
+    "sections": [],
+    "text": "Display States\n\n| Command | Fields | Result |\n|---|---|---|\n| `apply_display_state` | `name` | undo step `Apply Display State Review` unless the display is already so |\n\n### Display States > Display States in renders and exports\n\nA Display State can be chosen where a picture or a drawing is made,\nwithout applying it: the model works out the bodies the\nstate shows on copies of the display and the light bulbs\n(`Document::display_state_instances`, `document/display_states.rs`), the\nstate put in as `apply_display_state` would put it: View › Show's kinds of\nthe design and of each occurrence, the folders' eyes, Isolate and the\nlight bulbs of the bodies and occurrences. The design's own display stays\nas it is and no undo step is made. One function serves all of these:\n\n| Where | How | |\n|---|---|---|\n| `instances` query | `\"display_state\": \"Review\"` | the placements the state shows, as `\"shown\": true` lists them once the state is applied; not with `hidden`. What `mitcad-cli render --display-state` renders (`docs/rendering.md`, \"Final render\") |\n| render shot | the shot's `display_state` ([Render shots](#render-shots)) | the bodies a render through the shot shows (`mitcad-cli render --shot`); a state that is not there is refused when it is set |\n| drawing view | a base view's `\"subject\": {\"type\": \"display_state\", \"name\": \"Review\"}` (`drawing-views.md`, \"Base views\") | the state's bodies in the drawing's component, worked out each time the view is drawn; its projected, section and detail views show them too |\n| `export` | `\"display_state\": \"Review\"` (`import-export.md`, \"Export of the visible bodies\") | the visible bodies as the state shows them; stands for `visible`. MCP's `model_export` takes it too |\n\n- **Renaming** a state renames it in the named views, the render shots\n  and the drawing views that name it, in the same undo step.\n\n- **Saving a state again** (`add_display_state` with `replace`) changes\n  what the shots and views that name it show; nothing of theirs changes.\n\n- **Deleting** a state is not refused: the named views drop it (they\n  keep their cameras), while the render shots and drawing views keep its\n  name and show the design's display. The `delete_display_state` answer\n  lists them (`shots`, `drawing_views`) with a warning, each drawing view\n  says in its `warnings` that its display state is gone, and\n  `mitcad-cli render --shot` warns on stderr. Saving a state of that name\n  again, or choosing another state or none (`edit_render_shot` with\n  `display_state` null, `edit_drawing_view` with another `subject`), ends\n  it. A shot whose state is gone still takes other edits (its camera).\n\n- The `display_states` query lists with each state the shots\n  (`shots`) and drawing views (`drawing_views`) that show by it.\n\n- The design file keeps a shot's `display_state` and a view's subject\n  with the rest of them; a design without them reads as before.\n\n- The `drawings` query's sheet `contents` give a base view of a state\n  its `display_state` and, once the state is deleted,\n  `\"display_state_gone\": true`: the application's Drawings\n  card marks such a view. The application chooses the states in the\n  Render workspace's Frame stage, a base view's panel and File › Export\n  (`app/COMMANDS.md`, \"Display States for shots, drawing views and\n  Export\").\n",
+    "truncated": false
+  }
+]

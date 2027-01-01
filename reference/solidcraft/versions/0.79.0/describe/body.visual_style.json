@@ -1,0 +1,96 @@
+[
+  {
+    "id": "body.visual_style",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Save a visual style for one or more bodies, or clear their saved style.",
+      "oneOf": [
+        {
+          "required": [
+            "body"
+          ]
+        },
+        {
+          "required": [
+            "bodies"
+          ]
+        }
+      ],
+      "properties": {
+        "bodies": {
+          "description": "Several bodies, by name. Give this or `body`.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "body": {
+          "description": "One body, by name. Give this or `bodies`.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The style to save, or `inherit` to follow the view.",
+          "enum": [
+            "inherit",
+            "shaded_with_edges",
+            "shaded",
+            "wireframe",
+            "shaded_with_hidden_edges"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "style"
+      ],
+      "title": "BodyVisualStyleParams",
+      "type": "object"
+    },
+    "label": "Body Visual Style",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `body.visual_style` returns.",
+      "properties": {
+        "bodies": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "style": {
+          "enum": [
+            "inherit",
+            "shaded_with_edges",
+            "shaded",
+            "wireframe",
+            "shaded_with_hidden_edges"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "bodies",
+        "style"
+      ],
+      "title": "BodyVisualStyleResult",
+      "type": "object"
+    },
+    "params": "body: name, or bodies: [names], style: inherit|shaded_with_edges|shaded|wireframe|shaded_with_hidden_edges \u2192 bodies, style. Saves the style on each body. Use inherit to follow the view again",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

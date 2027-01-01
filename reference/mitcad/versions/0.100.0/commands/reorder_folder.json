@@ -1,0 +1,76 @@
+[
+  {
+    "brief": false,
+    "command": "reorder_folder",
+    "path": "Folders and order of occurrences > Folders of a component's occurrences",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Moves a folder of a component in the browser (with `with`, several of the same list, in that order) to a place among the folders of its list; the design keeps the order. The folders stay before the rows in no folder, and nothing in a folder changes its place. One undo step that recomputes nothing. Refused: a folder the list does not have, an index past the end, the folders of components in a component linked from another file. Result: index, folders (the list's folders in their order). Its reference: model_reference {\"command\": \"reorder_folder\"}.",
+      "examples": [
+        {
+          "cmd": "reorder_folder",
+          "component": "C0",
+          "folder": "Glass",
+          "index": 0,
+          "kind": "bodies"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "reorder_folder"
+        },
+        "component": {
+          "description": "The component: its uid (C2; C0 the root) or name",
+          "type": "string"
+        },
+        "folder": {
+          "description": "The folder's name",
+          "type": "string"
+        },
+        "index": {
+          "description": "Its new place among the list's folders, counted without those moved (0: first)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "description": "The list: the components placed in it, or its Bodies, Sketches or Construction folder",
+          "enum": [
+            "components",
+            "bodies",
+            "sketches",
+            "construction"
+          ],
+          "type": "string"
+        },
+        "with": {
+          "default": [],
+          "description": "Other folders of the list that go after it, in this order",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "component",
+        "kind",
+        "folder",
+        "index"
+      ],
+      "title": "reorder_folder",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Folders of a component's occurrences",
+    "sections": [],
+    "text": "Folders and order of occurrences > Folders of a component's occurrences\n\n| Command | Fields | Result |\n|---|---|---|\n| `reorder_folder` | `component` (uid or name), `kind` (the list: `components`, the occurrences placed in it; `bodies`, `sketches` or `construction`, its Bodies, Sketches or Construction folder), `folder`, `index` (its new place among the folders of the list, counted without those moved; 0: first), `with` (other folders of the list that follow it, in this order; default none) | `index` (its place after the move), `folders` (the list's folders in their order); undo step `Reorder Frame` (several: `Reorder 2 Folders`), none when the design keeps that order already; nothing recomputed |\n\n### Folders and order of occurrences > Folders of a component's occurrences\n\n```json\n{\"cmd\": \"reorder_folder\", \"component\": \"C0\", \"kind\": \"bodies\", \"folder\": \"Glass\", \"index\": 0}\n```\n\n- **The order of the folders** of a list is that of their first items until\n  `reorder_folder` gives them one. The design then keeps it by component and\n  list (`\"folder_order\": {\"C0\": {\"bodies\": [\"Glass\", \"Frame\"]}}` in the\n  design file, left out when no list was reordered; a build before it\n  refuses a design that has one), and the `components` query lists it on\n  the component (`\"folder_order\": {\"bodies\": [\"Glass\", \"Frame\"]}`). Folders\n  it does not name, such as new ones, come after those it names, in the\n  order of their first items. A renamed folder keeps its place; one that\n  loses its last item leaves the order. A copy of the component brings the\n  order. An exported script brings that of the folders it makes (sketches\n  and construction). Refused: a folder the list does not have, an index\n  past the end, and `components` of a component linked from another file.\n\n### Folders and order of occurrences > The order of sibling occurrences\n\n- The browser's folders keep their places: the application moves a row\n  within its folder by placing the folder's occurrences together where its\n  first one is (`with`), so that folders that were never reordered\n  (`reorder_folder` above) stay in the order of their first occurrences.\n\n### Visibility and display > Folders of the Bodies folder\n\n- The application's browser lists a component's folders under its Bodies\n  folder, before the bodies in no folder, in the order of their first\n  bodies or the one `reorder_folder` gave them ([Folders of a component's\n  occurrences](assemblies.md#folders-of-a-components-occurrences)), each with the bodies in it; a\n  folder's eye shows whether a body in it is shown and shows or hides\n  them all (their light bulbs, one undo step: `Hide Glass`; bodies that\n  follow Show When stay as they are).\n\n## Folders of sketches and construction\n\n- `reorder_folder` changes the order of the folders ([Folders of a\n  component's occurrences](assemblies.md#folders-of-a-components-occurrences)).\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_all_layers",
+    "path": "2D drafting > Layer delete, merge and states > `drafting_all_layers`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Thaws, turns on or unlocks every layer of a drawing's 2D drafting (mitcad#5224: Thaw All Layers, Turn All Layers On, Unlock All Layers) in one undo step, one change drafting_layer_previous gives back. Result: drawing, layers (the handles changed). Its reference: model_reference {\"command\": \"drafting_all_layers\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_all_layers",
+          "drawing": "D1",
+          "operation": "thaw"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_all_layers"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "thaw",
+            "on",
+            "unlock"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "operation"
+      ],
+      "title": "drafting_all_layers",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_all_layers`",
+    "sections": [
+      "`drafting_all_layers`"
+    ],
+    "text": "#### `drafting_all_layers`\n\n```json\n{\"cmd\": \"drafting_all_layers\", \"drawing\": \"D1\", \"operation\": \"thaw\"}\n```\n\nThaws (`thaw`), turns on (`on`) or unlocks (`unlock`) every layer: one\nchange `drafting_layer_previous` gives back (none when every layer is so\nalready). Answer: `drawing`, `layers` (the handles changed). Undo labels\n`Thaw all layers of Drawing1`, `Turn all layers on of Drawing1`,\n`Unlock all layers of Drawing1`.\n\n**On the command line** (`drafting_command_line`; the steps in\n`app/COMMANDS.md`, \"2D drafting: layer delete, merge, states and\ntools\"): **Layer** (`layer`, `LA`) offers `?`, Make, Set, New, Rename,\nOn, Off, Color, Line Type, Line Weight, Transparency, Plot, Freeze,\nThaw, Lock, Unlock, State (Save, Restore, Delete, Rename, Import, List)\nand Description, one option after another until Enter; layers are typed\nby name with the wildcards `*` and `?`, several separated by commas.\n**Thaw All Layers** (`laythw`) and **Turn All Layers On** (`layon`) run\nas they start. Of the selected entities' layers: **Layer Off**\n(`layoff`), **Layer Freeze** (`layfrz`; in a model space viewport frozen\nin that viewport only), **Layer Lock** (`laylck`), **Layer Unlock**\n(`layulk`, an entity of a locked layer picked), **Layer Delete**\n(`laydel`, erasing their entities after Yes), **Layer Merge** (`laymrg`,\ninto the layer of an entity picked, after Yes) and **Change to Current\nLayer** (`laycur`). Each change of the layers' states is one change Layer\nPrevious gives back. A state saved through the command line in a model\nspace viewport keeps that viewport's frozen layers, and one restored\nthere gives them back to it; the response's `viewport_layers` (`freeze`,\n`thaw`) says what a command froze and thawed in its viewport.\n\nCode: `core/drafting/src/layers/manage.rs`,\n`core/drafting/src/layers/states.rs`,\n`core/drafting/src/command/layer_cmds.rs`,\n`core/model-api/src/drafting_layers.rs`,\n`core/model-api/src/drafting_line.rs`,\n`core/mcp/src/schemas/drafting_layers.rs`. Tests:\n`core/drafting/src/layers/tests.rs` (with the files a strict reader's\nprobe opens, written with `MITCAD_DXF_PROBE_DIR` set under `5224/`),\n`core/model-tests/api/src/drafting_layers_5224_tests.rs`, the UI test\n`tools/ui-scripts/drafting-layer-states.mitcad-ui`.\n\n",
+    "truncated": false
+  }
+]

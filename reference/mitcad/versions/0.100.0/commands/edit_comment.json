@@ -1,0 +1,92 @@
+[
+  {
+    "brief": false,
+    "command": "edit_comment",
+    "path": "Comments",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Edits a comment or, with reply, one of its replies: its text, images removed and images attached after the ones it keeps, all checked first and one undo step; give at least one of text, attachments and remove_attachments. The author, the time, the target, the status and the resolution stay; kept images keep their ids. Result: changed (false when nothing changes), and attachments (the new images' ids) when it attached any. Its reference: model_reference {\"command\": \"edit_comment\"}.",
+      "examples": [
+        {
+          "cmd": "edit_comment",
+          "id": "C1",
+          "text": "Make this wall 4 mm"
+        },
+        {
+          "cmd": "edit_comment",
+          "id": "C1",
+          "remove_attachments": [
+            "A3"
+          ],
+          "reply": 2
+        }
+      ],
+      "properties": {
+        "attachments": {
+          "description": "Images to attach: a picture of the place or of the result; comment_attachment gives one back",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "data": {
+                "description": "The PNG or JPEG file's bytes in base64, at most 4 MB of file",
+                "minLength": 1,
+                "type": "string"
+              },
+              "name": {
+                "description": "The file's name, shown with the image (capture.png)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "data"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "cmd": {
+          "const": "edit_comment"
+        },
+        "id": {
+          "description": "The comment (C3)",
+          "minLength": 1,
+          "type": "string"
+        },
+        "remove_attachments": {
+          "description": "Images of this comment or reply to remove (A2), as the comments query lists them; replace an image by removing it and attaching another",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reply": {
+          "description": "The reply to edit, from 1 as the comments query lists them; left out: the comment itself",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "text": {
+          "description": "Its new text; left out: the text stays",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "id"
+      ],
+      "title": "edit_comment",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Comments",
+    "sections": [],
+    "text": "Comments\n\n| Command | Fields | Result |\n|---|---|---|\n| `edit_comment` | `id`; `reply` (optional: the reply to edit, from 1 as the `comments` query lists them; left out: the comment itself); at least one of `text` (the new text, trimmed, not empty; left out, the text stays), `attachments` (images to attach after the ones it keeps, as `add_comment` takes them) and `remove_attachments` (images of that comment or reply to remove, `[\"A2\"]`, each one it has, once) | `changed` (false when nothing changes: the same text, nothing removed or attached), and `attachments` (the new images' ids, the next ones of the design's sequence) when it attached any; undo step `Edit Comment C1` or `Edit Reply to C1`, none when nothing changes |\n\n## Comments\n\n```json\n{\"cmd\": \"edit_comment\", \"id\": \"C1\", \"reply\": 1, \"text\": \"Like this one\",\n \"remove_attachments\": [\"A2\"],\n \"attachments\": [{\"data\": \"<base64>\", \"name\": \"better.png\"}]}\n→ {\"changed\": true, \"attachments\": [\"A6\"]}\n```\n\n(`{\"cmd\": \"edit_comment\", \"id\": \"C1\", \"text\": \"…\"}` changes the comment's\ntext and answers `changed` alone.)\n\n**Images.** A comment and each reply may carry images: a picture of the\nplace, marked up, or of the result (an agent's too). `add_comment`,\n`reply_comment` and `edit_comment` take `attachments`, `[{\"data\":\n\"<base64>\", \"name\": \"capture.png\"}]`: each a PNG or JPEG file of at most\n4 MB (`the image is 5.2 MB, more than the 4 MB a comment's image may\nbe`; `only PNG and JPEG images can be attached, and this one is BMP`;\n`image 2: …` for the second of several), its `name` cut to the file's\nname (`image.png` when none). The images come with their comment or reply\nin its one undo step. A refused image refuses its command: nothing of it\nis added. Each is listed as:\n\n| Field | Meaning |\n|---|---|\n| `id` | `A1`, `A2`, …: one sequence for the design's images, one past the largest ever used, so an id is not given again within the design and stays the image's while it is there. |\n| `media_type` | `image/png` or `image/jpeg`. |\n| `width`, `height` | in pixels, from the file's header. |\n| `bytes` | the file's size. |\n| `sha256` | the file's SHA-256, hex. |\n| `name` | the file's name, no folders. |\n\n### Project and Design Instructions > AI assistant content: what an assistant may read\n\nInstructions, comments, replies, resolutions, comment images and the\nNotebook's pages and files are text and pictures from whoever wrote the design or the project, and may hold\nindirect prompt injections. MitCad discloses none of it to an assistant\n(external MCP clients, the integrated chat, the headless server) until\nthe user approved that exact content on this computer\n(`core/mcp/src/agent_content.rs`):\n\n- **Approvals** bind the item's source (the design's file or the\n  project's folder on this computer, never an id written in the file),\n  the item and its digest. They are kept in the user's own file\n  (`agent-approvals.json` in MitCad's configuration folder, or\n  `MITCAD_AGENT_APPROVALS`), never in a design or a project, and never\n  published. A copy, a download or a publication is another source:\n  nothing approved. Changed text (an `edit_comment` keeps the author, so\n  an author never vouches for the text), a synchronized change, a new\n  reply or image: a new digest, pending again. Moving a comment's target\n  or any geometry edit changes no item.\n",
+    "truncated": false
+  }
+]

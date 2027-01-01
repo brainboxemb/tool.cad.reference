@@ -1,0 +1,132 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_insert_block",
+    "path": "2D drafting: a block from a list or a file",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Inserts a reference of a 2D drafting block (mitcad#4747) on top of a drawing's model space or a sheet's paper space: its insertion point, scale, rotation and a rectangular array of copies, and its attributes' values (those left out take their defaults). The block stays one definition however many references show it. One undo step. Result: drawing, handle. Its reference: model_reference {\"command\": \"drafting_insert_block\"}.",
+      "examples": [
+        {
+          "at": [
+            100,
+            0
+          ],
+          "block": "Door",
+          "cmd": "drafting_insert_block",
+          "drawing": "D1",
+          "rotation": 0.5,
+          "scale": 2,
+          "values": {
+            "NUMBER": "D7"
+          }
+        }
+      ],
+      "properties": {
+        "at": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "base": {
+          "description": "The design's folder a relative file is read against. Goes with file; leave it out",
+          "type": "string"
+        },
+        "block": {
+          "description": "The block, by name or handle",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "drafting_insert_block"
+        },
+        "column_spacing": {
+          "description": "Between the columns, in the reference's own directions",
+          "type": "number"
+        },
+        "columns": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "file": {
+          "description": "A .dxf, .dwg or .mitcad file the block is taken from by its name there, copied in with what it needs (mitcad#5810). File IO: MCP refuses it; leave it out",
+          "type": "string"
+        },
+        "file_drawing": {
+          "description": "The drawing of a .mitcad file holding the block, by id or name. Goes with file; leave it out",
+          "type": "string"
+        },
+        "layer": {
+          "description": "Its layer, by name or handle; left out, the current one",
+          "type": "string"
+        },
+        "rotation": {
+          "description": "Radians, counter-clockwise",
+          "type": "number"
+        },
+        "row_spacing": {
+          "type": "number"
+        },
+        "rows": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "scale": {
+          "description": "One scale for both directions, or [x, y]; not 0; 1 by default",
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          ]
+        },
+        "sheet": {
+          "description": "A sheet (from 0): its paper space; left out, the model space",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "values": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Attribute values by tag (any case)",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "block",
+        "at"
+      ],
+      "title": "drafting_insert_block",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "2D drafting: a block from a list or a file",
+    "sections": [
+      "`drafting_insert_block`"
+    ],
+    "text": "## 2D drafting: a block from a list or a file\n\nInsert places a block of the drawing or of another file: a `.dxf` or\n`.dwg` file's drawing, or a drawing of a MitCad design (`.mitcad`, read\nonly: its saved definitions, nothing built). A file's block is copied\ninto the drawing with the blocks it holds and the layers, line types,\ntext, dimension and other styles they use, merged by name as\n`drafting_bind_xref`'s `insert` mode merges: an entry the drawing has of\na name stays the drawing's, a missing one is copied. Nothing stays\nlinked to the file and the file is not changed. A block whose name the\ndrawing has already is the drawing's own (nothing is copied), and the\nanswer says so in words. A block that holds an external reference is\nrefused in words (attach its drawing instead). The reference is scaled\nfrom the file's unit to the space's (25.4 for an inch file's block in a\nmillimetre model space; 1 when either is unitless), times the scale\ngiven.\n\nThe blocks offered are the named ones: neither anonymous (a dimension's,\na hatch's), nor an external reference, nor one an external reference\nbrought (`<reference>|<name>`). `drafting_blocks` marks them in the\ndrawing with `\"insertable\": true`.\n\n`drafting_insert_block` takes three more fields:\n\n```json\n{\"cmd\": \"drafting_insert_block\", \"drawing\": \"D1\", \"block\": \"Door\",\n \"at\": [100, 0], \"file\": \"library/doors.dxf\", \"base\": \"/home/me/project\"}\n{\"cmd\": \"drafting_insert_block\", \"drawing\": \"D1\", \"block\": \"Door\",\n \"at\": [100, 0], \"file\": \"library.mitcad\", \"file_drawing\": \"Drawing2\",\n \"base\": \"/home/me/project\"}\n```\n\n- `file`: the `.dxf`, `.dwg` or `.mitcad` file, a relative path against\n  `base` (the design's folder); `block` is then the block's name in the\n  file (any case). `file_drawing`: a design's drawing, by id or name;\n  left out, the one drawing of the design that has a block of that name\n  (refused in words when several have one). `file_drawing` without\n  `file` is refused.\n- The copy and the reference are one undo step. Answer with `file`:\n  `drawing`, `handle` (the reference), `block` (the drawing's block\n  placed), `kept` (the drawing's own block of that name was used) and\n  `note` (what a person is told then, or null).\n- With `file` it reads a file: class file IO (MCP refuses it).\n\nThe command line's Insert does the same: at **Block name** a file's path\n(where the app lets the command line read files, `drafting_command_line`'s\n`base`) gives **Drawing of the design** (a design with more than one\ndrawing that has blocks; its id or name) and **Block name in the file**\n(the file's only block offered as the default), then the insertion point\nand the rest as for a block of the drawing; its note says when the\ndrawing's own block of the name was placed. A name of the drawing's own\nblocks is found first, in any case and with spaces around it.\n\n### `drafting_file_blocks` query\n\n```json\n{\"query\": \"drafting_file_blocks\", \"file\": \"library.mitcad\",\n \"base\": \"/home/me/project\"}\n```\n\n- `file` (a relative path against `base`): `.dxf`, `.dwg` or `.mitcad`.\n- Answer: `file` (absolute), `design` (a `.mitcad` file), `drawings`:\n  a DXF or DWG file's one (`id` null, `name` the file's name without its\n  extension) or each drawing of the design (`id`, `name`), each with its\n  `blocks` (the blocks offered, by name without case): `name`,\n  `description`, `entities` (how many), `attributes` (how many values a\n  reference asks for), `blocks` (the names of the blocks it holds).\n- Refused in words for a file that is not there or not one of these, or\n  that cannot be read. Class file IO.\n\nCode: `core/drafting/src/blocks/import.rs`,\n`core/drafting/src/command/block_cmds.rs` (`InsertCommand`),\n`core/model/src/file/mod.rs` (`read_design_drawings`),\n`core/model-api/src/drafting_blocks.rs`, the app's chooser\n`app/drawings/DrawingWorkspaceInsertBlock.cpp`. Tests:\n`core/drafting/src/blocks/import/tests.rs`,\n`core/model-tests/api/src/drafting_blocks_5810_tests.rs`, the UI test\n`tools/ui-drafting-blocks-test.sh`.\n\n\n#### 2D drafting > Blocks > `drafting_insert_block`\n\n```json\n{\"cmd\": \"drafting_insert_block\", \"drawing\": \"D1\", \"block\": \"Door\",\n \"at\": [100, 0], \"scale\": 2, \"rotation\": 1.5707963267948966,\n \"values\": {\"NUMBER\": \"D7\"}}\n```\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "occurrence.rename",
+    "input": {
+      "$defs": {
+        "ComponentName": {
+          "description": "Text with something in it; once surrounding blanks are cut, at most 128 characters.",
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        },
+        "OccurrenceRef": {
+          "description": "An occurrence's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Rename one placement of a component. The component and its other placements keep their names.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/ComponentName",
+          "description": "The new name. One another placement or component has takes the next free number:\n`Left (2)`. A bare number or `root` is refused, as commands read those as ids."
+        },
+        "occurrence": {
+          "$ref": "#/$defs/OccurrenceRef",
+          "description": "The occurrence, by id or name."
+        }
+      },
+      "required": [
+        "occurrence",
+        "name"
+      ],
+      "title": "RenameOccurrenceParams",
+      "type": "object"
+    },
+    "label": "Rename Instance",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `occurrence.rename` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name now, trimmed, with the number it took when the name was another's.",
+          "type": "string"
+        },
+        "occurrence": {
+          "description": "The occurrence, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrence",
+        "name"
+      ],
+      "title": "RenameOccurrenceResult",
+      "type": "object"
+    },
+    "params": "occurrence: id or name; name: 1 to 128 characters, trimmed (one another placement or component has takes the next free number; a bare number or `root` is refused). Names this placement only: its component and the other placements keep theirs. One inside a component placed more than once has the name in every copy of it. Named `Component:3`, it follows component.rename again. Refused for a placement a linked design keeps \u2192 occurrence, name",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

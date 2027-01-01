@@ -1,0 +1,20 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "body": "F2.b0",
+      "cloud": "PointCloud1",
+      "query": "point_cloud_deviation",
+      "tolerance": 0.1,
+      "worst": 5
+    },
+    "path": "Point clouds",
+    "permitted": true,
+    "purpose": "Gives the statistics of how far a point cloud lies from the bodies.",
+    "query": "point_cloud_deviation",
+    "section": "Point clouds",
+    "sections": [],
+    "text": "Point clouds\n\n| Query | Fields | Result |\n|---|---|---|\n| `point_cloud_deviation` | as [Point Cloud Deviation](#point-cloud-deviation) below | the statistics |\n\n## Long live queries as model jobs\n\nA live `model_query` (docs/mcp.md) reads the window's document on its UI\nthread. The analyses that check exact geometry across many bodies or many\npositions run on the model's worker as a model job instead, as the\napplication's own analyses do: `interference`, `assembly_path`,\n`contact_check`, `print_overhangs`, `print_thickness`, `print_min_gap`,\n`draft_analysis`, `point_cloud_deviation`, `min_radius_analysis`,\n`accessibility_analysis`, `thickness_analysis` and `manufacturing_check`\n(unless its `check` is `false`)\n(`mitcad_mcp::query_jobs::JOB_QUERIES`; the bridge's `mcp_query_job`\nnames the job of a checked query, empty for one read inline). So does\n`sheet_folding` when it looks for a collision (`\"collision\": true`); a\nstage alone is read inline. Their\nresult is the same as read inline; quick reads stay inline, since a job\nstops the background evaluation while it runs.\n\n## Analyses\n\nAnalyses kept in the document (`core/model/src/document/analyses.rs`): the\nbrowser's Analysis folder. Each is a `def` with a `type`:\n\n| `type` | Default names | What it is | The `analyses` query adds |\n|---|---|---|---|\n| `section` | `Section1`, … | [Section Analysis](#section-analysis) | `section` {`origin`, `normal`} |\n| `print` | `Print1`, … | a [print analysis](printing.md#print-analysis): its bodies, bed face and settings | `down` (the print direction at the marker) |\n| `draft` | `Draft1`, … | a [draft analysis](#draft-analysis): its bodies, pull direction, flip, angle and refinement | `pull_direction` (the unit pull at the marker) |\n| `point_cloud_deviation` | `Deviation1`, … | a [point cloud deviation](import-export.md#point-cloud-deviation): its cloud, body, faces, tolerance, sample count, sign and colour limit | — |\n| `min_radius` | `MinRadius1`, … | a [minimum radius analysis](#minimum-radius-analysis) | — |\n| `minimum_distance` | `MinDistance1`, … | a [minimum distance](#minimum-distance): its two selections' picks and its clearance | — |\n| `zebra`, `curvature`, `isocurve`, `environment` | `Zebra1`, `Curvature1`, `Isocurves1`, `Environment1`, … | a [surface quality analysis](#surface-quality-analyses): its bodies and faces and its settings | a Zebra's `stripe_direction` |\n| `accessibility` | `Accessibility1`, … | an [accessibility analysis](#accessibility-analysis): its bodies, method, direction or plane, flip, tool radius and obstacles | `approach` (where the tool comes from at the marker) |\n| `interference` | `Interference1`, … | an [interference check](#interference) | — |\n| `thickness` | `Thickness1`, … | a [thickness analysis](#thickness-analysis) | `limits` |\n| `manufacturing` | `Manufacturing1`, … | a [manufacturing check](#manufacturing-check) | — |\n| `curvature_comb` | `CurvatureComb1`, … | a [curvature comb](#curvature-comb) | — |\n| `symmetry` | `Symmetry1`, … | a [symmetry check](#symmetry-check) | `plane` {`origin`, `normal`} |\n| `surface_type` | `SurfaceType1`, … | a [surface type analysis](#surface-type-analysis): its bodies and faces | — |\n| `tolerance_stack` | `ToleranceStack1`, … | a [tolerance stack](#tolerance-stack): its chain of dimensions, direction, gap and target | — |\n",
+    "truncated": false
+  }
+]

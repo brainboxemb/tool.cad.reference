@@ -1,0 +1,50 @@
+[
+  {
+    "brief": false,
+    "command": "set_datum_screen_size",
+    "path": "Feature definitions > construction_plane, construction_axis, construction_point > Display size and Keep Screen Size",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Draws a construction plane or axis at a size on the screen whatever the zoom (on), or in millimeters again (off); only the drawing changes, its display size is kept. Its reference: model_reference {\"command\": \"set_datum_screen_size\"}.",
+      "examples": [
+        {
+          "cmd": "set_datum_screen_size",
+          "on": true,
+          "uid": "F3"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_datum_screen_size"
+        },
+        "on": {
+          "description": "true: a size on the screen; false: its size in millimeters",
+          "type": "boolean"
+        },
+        "uid": {
+          "description": "The construction plane or axis",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid",
+        "on"
+      ],
+      "title": "set_datum_screen_size",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Display size and Keep Screen Size",
+    "sections": [],
+    "text": "Feature definitions > construction_plane, construction_axis, construction_point > Display size and Keep Screen Size\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_datum_screen_size` | `uid` (a construction plane or axis), `on` (true: drawn at a size on the screen; false: in millimetres) | undo step `Keep Screen Size Plane1` / `Model Size Plane1` unless nothing changes; nothing recomputed |\n\n#### Feature definitions > construction_plane, construction_axis, construction_point > Display size and Keep Screen Size\n\n- `set_datum_screen_size` changes only the drawing: the datum, what\n  sketches and features use, and its `display_size` (the size it is drawn\n  at when the switch goes off again) stay as they are; the `drawn` extent\n  is still the size in millimetres. It is off for every feature until\n  set. The design file keeps it on the feature (`\"screen_size\": true`,\n  left out when off; another value is refused, one on another feature type\n  reads without it), a copy of the feature keeps it, deleting the feature\n  forgets it, a design comparison lists it as a `screen_size` change and\n  an exported script sets it with `set_datum_screen_size`. Code:\n  `Document::set_datum_screen_size`, `DocState::datum_screen_sizes`.\n\n## Datum queries: datums and datum\n\nA coordinate system's or a joint origin's datum is a plane with its frame.\nWhere a feature wants a line or a point, a joint origin also gives its z axis\nthrough its origin, and its origin; a coordinate system does not.\n`display_size` is set by `set_datum_display_size` ([Display size of\nplanes and axes](app-and-agents.md#display-size-of-planes-and-axes))\nor with the feature, `screen_size` by `set_datum_screen_size` ([Display\nsize and Keep Screen Size](#display-size-and-keep-screen-size)).\n",
+    "truncated": false
+  }
+]

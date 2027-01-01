@@ -1,0 +1,103 @@
+[
+  {
+    "brief": false,
+    "command": "set_flat_pattern",
+    "path": "Commands > set_flat_pattern",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Creates or changes a sheet-metal body's Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {\"command\": \"set_flat_pattern\"}.",
+      "examples": [
+        {
+          "body": "F3.b0",
+          "cmd": "set_flat_pattern",
+          "reference_side": "front",
+          "stationary": {
+            "feature": "F3",
+            "slot": 0
+          }
+        }
+      ],
+      "properties": {
+        "body": {
+          "description": "The sheet-metal body (its uid, F2.b0)",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "set_flat_pattern"
+        },
+        "face": {
+          "description": "A lofted flange's or contour roll's own sheet: the face picked as the Fixed Face (a face name of either body), which the blank is laid in the plane of; null clears it",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reference_side": {
+          "default": "front",
+          "description": "The material side the drawing looks at, from outside the sheet; the other side mirrors it",
+          "enum": [
+            "front",
+            "back"
+          ],
+          "type": "string"
+        },
+        "shown": {
+          "description": "The view shows the developed solid in place of the body",
+          "type": "boolean"
+        },
+        "stationary": {
+          "description": "The panel that stays fixed and gives the 2D frame (as the sheet query names panels)",
+          "properties": {
+            "feature": {
+              "description": "The sheet feature (F3)",
+              "type": "string"
+            },
+            "slot": {
+              "description": "The panel's number in it",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "feature",
+            "slot"
+          ],
+          "type": "object"
+        },
+        "x_axis": {
+          "additionalProperties": false,
+          "description": "The 2D x axis: the fixed panel's own material x axis",
+          "properties": {
+            "type": {
+              "const": "panel_x"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "body"
+      ],
+      "title": "set_flat_pattern",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "set_flat_pattern",
+    "sections": [
+      "set_flat_pattern"
+    ],
+    "text": "### set_flat_pattern\n\nCreates or changes a sheet-metal body's Flat Pattern item\n([Flat Pattern items](#flat-pattern-items)). An MCP model command.\n\n```json\n{\"cmd\": \"set_flat_pattern\",\"body\":\"F3.b0\",\"stationary\":{\"feature\":\"F3\",\"slot\":0},\n \"x_axis\":{\"type\":\"panel_x\"},\"reference_side\":\"front\"}\n{\"cmd\": \"set_flat_pattern\",\"body\":\"F3.b0\",\"shown\":true}\n```\n\nArguments: `body` (uid or name), and any of `stationary` (the fixed panel),\n`x_axis` (`{\"type\":\"panel_x\"}`), `reference_side` (`front` or `back`, Seen\nFrom) and `shown` (show the developed solid in place of the folded body).\nOmitted fields keep their previous values; a new item fixes the body's first\npanel, the panel's own x axis and the front side, and is not shown. Where the\nfixed panel's feature gives the sheet no panel any more, a `set_flat_pattern`\nwithout `stationary` fixes the sheet's first panel. A call that gives\n`stationary`, `x_axis` or `reference_side` (Edit Flat Pattern's OK) gives the\nitem the frame of the Seen From side (`seen_side`) and moves what its drawings'\nFlat Pattern views keep with the blank in the same undo step; one that gives\nonly `shown` (Show Flat Pattern) keeps the frame and carries nothing\n([Seen From and the drawing's frame](#seen-from-and-the-drawings-frame)).\nOn a lofted flange's or a contour roll's sheet, `face` (a face name) is the\nface picked as the Fixed Face: the blank lies in the plane touching it (see\n[The Flat Pattern by the picked face](#the-flat-pattern-by-the-picked-face));\na call with `stationary` and no `face` drops the face kept, one with neither\nkeeps it.\n\nSetting the same values again is no undo step; each change is one undo step\n(`Edit Flat Pattern`, or `Show Flat Pattern` / `Show Folded Body` for `shown`)\nthat recomputes nothing. Refused for a body that has no sheet state at the\nmarker and for a panel the sheet does not have. The refusals a person reads\nname the body as the browser does, never by its uid (`the chosen fixed panel is\nnot a panel of Bracket`).\n\nCode: `core/model/src/document/flat_patterns.rs` (`set_flat_pattern`),\n`core/model-api/src/lib.rs` (`set_flat_pattern`).\n\n\n### Feature definitions > sheet_punch\n\n**The Flat Pattern.** The Flat Pattern keeps the blank flat and lists the\nforms (the `forms` of [flat_pattern](#flat_pattern)); the DXF draws them on\nthe layer `FORM`, as `flat` says. A\ncomponent's form draws its `outline` as `formed` (its footprint when it has\nno outline); `mark` is a cross of half its reach, at most 2.5 mm a side, as\nfor the built-in forms. A sheet without forms has no `FORM` layer and an\nempty `forms`. A sheet shown flat (`set_flat_pattern` with `shown`) shows\nits forms as each punch's `flat` says: the application draws\n`flat_pattern`'s `forms` on the pattern's viewed surface (`frame`), as the\nDXF's layer `FORM` does.\n\n### Flat Pattern > Seen From and the drawing's frame\n\nCode: `core/model/src/sheet/flat.rs` (`FlatPatternDef::seen_side`,\n`FlatPatternDef::keeps_frame`, `mirrors_chart`, the frame in `evaluate`),\n`core/model/src/document/flat_patterns.rs` (`set_flat_pattern`,\n`flat_settings`), `core/model/src/file/v2.rs` (`FlatPatternIn`),\n`core/model-api/src/drawing_annotations/flat_flip.rs`\n(`FlatFlipOps::fixed_panel_moves`), `core/model-api/src/cut_sheets.rs`,\n`core/model-api/src/sheet_process.rs`. Tests:\n`core/model-api/src/drawing_annotations/flat_flip_views_4967_tests.rs`\n(mock kernel: a Face seen from its front below and from its back above; an\nitem without `seen_side` keeps its frame, Show keeps it, Edit Flat Pattern\ngives the frame of the side and carries a drawn line and a detail mirrored,\nundo and redo; turned to its back it keeps its picture; projected and section\nviews of a Flat Pattern view refused), `sheet_flat_tests`,\n`flat_pattern_view_tests`, `flat_pattern_flip_4696_tests`, and\n`cli.drawing_flat_pattern_fixed_panel` (OCCT: an L with a Face and a Flange,\neach panel fixed, from each side: the frame on the named surface, its normal\naway from the material, the Face's chart the same way round in both blanks;\nthe Flat Pattern view's detail, circle and line following the Flange fixed, a\nhalf turn).\n\n### Sheet process profiles > The Flat Pattern by the picked face\n\nCode: `core/model/src/sheet/flat.rs` (`FlatPatternDef::face`,\n`picked_point`), `core/model/src/sheet/folded/lofted.rs` (`facet_frame`,\n`with_flanges`), `core/model/src/sheet/folded/curved.rs` (`developed`),\n`core/model/src/document/flat_patterns.rs` (`set_flat_pattern`). Tests:\n`cli.sheet_lofted_flange_across_bends` (a press brake lofted flange's Flat\nPattern by its second facet: the blank's normal and area worked out apart\nfrom the model), `cli.sheet_contour_roll_across_bends` (a U section rolled\nabout an axis, picked on a flat region).\n\n### Flat Pattern views > What a view keeps follows its blank\n\n**The other side.** A Flat Pattern view turns to the other side of its\nblank when its Flip changes (`edit_drawing_view` `flipped`) and when the\nSeen From of the body it shows changes (`set_flat_pattern`\n`reference_side`). It then looks along the reversed eye with its x axis\nreversed, and every point of the blank lies at its mirror image in the\nview's coordinates (about the view's origin, which stays at the view's\nplace). What the view keeps in its coordinates follows, so that it stays\non the same features:\n\n- each detail view of it keeps enlarging what it enlarged: its circle's\n  centre (in the view's coordinates) is mirrored; the detail's own place\n  on the sheet stays;\n\n- its breaks (and its details') take out the mirrored band;\n\n- each annotation of the view and of its details keeps its picks (model\n  topology of the developed blank and bend lines, found again on the\n  other side with the same names and values) and its places are\n  mirrored: where a leader's pick was clicked (`at`); a note's, a datum\n  label's, a feature control frame's, a surface finish symbol's, a\n  balloon's, a weld symbol's, an edge break symbol's and a hole callout's\n  text (or circle, or reference line) moves to the mirrored place by its\n  arrow; a dimension's line and text go to the mirrored places on the\n  features (its text on the same side of its line), a horizontal or\n  vertical dimension measuring along the mirrored direction (an ordinate\n  with `turn` 180, so that it gives the same value); a surface finish\n  symbol's rotation is mirrored and it stands on the other side of its\n  pick's own direction; a center mark's ends moved by hand swap left and\n  right. A dimension's line or text at its default place stays at its\n  default place; tables stay where they are on the sheet;\n\n- what is drawn in the view and in the views from it, and their local\n  sections, are mirrored with the projection: a line's ends and a hatch's\n  place are mirrored; an arc lies about its mirrored centre and runs\n  counter-clockwise from where its end went to where its start went (its\n  references of the centre, the start and the end with them); a text's\n  letters still read from left to right: its letters' box lies about the\n  mirrored middle of its box (its first line starting where that puts\n  it); a local section's corners and sides are mirrored, each side still\n  starting where the one before it ends, a sketched one staying linked to\n  the lines and arcs it runs along; its depth stays: it cuts as deep from\n  the side the view looks from.\n\nThe mirror is worked out from the view's axes before and after, as it is\ndrawn, so it holds for a view turned on the sheet too (a view with breaks\nturns by quarter turns only). A Flip edit is one undo step. A Seen From\nchange turns every Flat Pattern view of the body in every drawing,\nflipped or not, carrying their details and annotations, and the change\nand the drawings are one undo step (`Edit Flat Pattern`); a drawing the\ndesign cannot change (a linked component's) keeps its places. A\n`set_flat_pattern` that keeps the side and the fixed panel (Show Flat\nPattern) carries nothing.\n\n**Another fixed panel.** Another fixed panel (`set_flat_pattern`\n`stationary`; the x axis setting has one value, `panel_x`, so it never\nchanges) lays the blank elsewhere: the new fixed panel stays where it is\nand the rest of the blank, the old fixed panel too, unfolds from it. In a\nFlat Pattern view the blank turns in the view's plane and moves. How it\nmoves is worked out from where the new fixed panel lies in the view\nbefore and after (its chart's place in each Flat Pattern, on the side the\nview shows). Each Flat Pattern view of the body in every drawing and its\ndetail views carry along what they keep in their coordinates: their\ndetails' circles; their breaks (a quarter turn makes a band across x one\nacross y; a view with breaks whose blank would turn by another angle\nrefuses the change in words: Remove Breaks first); their annotations\n(turned as a view turned in its own plane turns them, then moved: where\na leader's pick was clicked); what is drawn in them (lines, arcs, texts\nby their letters' box, hatches) and their local sections. The view's\nstored direction becomes the one it is drawn along. The change and the\ndrawings are one undo step (`Edit Flat Pattern`); with a Seen From change\nin the same command the views turn to the other side first and then\nfollow the move. With a frame that looks from the Seen From side, both\npanels of an L are seen from that side and the Flange fixed turns the\nblank a half turn\n([A Flat Pattern seen from the side Seen From names](sheet-metal.md)).\n\nCode: `core/model-api/src/drawing_annotations/flat_flip.rs`\n(`FlatFlipOps::follow_flat_flip`, `seen_from_turns`, `drawn_carried`,\n`text_carried`, `FlatFlipOps::fixed_panel_moves`, `blank_moved`,\n`follow_blank`), `core/model-drawing/src/annotate.rs`\n(`mirrored_with_view`), `SketchItem::mirrored`\n(`core/model/src/drawing/annotate_def.rs`), `LocalSection::mirrored`\n(`core/model/src/drawing/def.rs`), `BoundarySide::mirrored`\n(`core/model-base/src/drawing_view.rs`), `Document::flat_pattern_with`\n(public, `core/model/src/document/flat_patterns.rs`),\n`core/model-api/src/drawings.rs` (`edit_view_command`),\n`core/model-api/src/lib.rs` (`set_flat_pattern`). Tests:\n`core/model-drawing/src/annotate_mirror_4781_tests.rs` (a note, a\nhorizontal and a vertical dimension, a dimension at its default place,\nan ordinate's value, a finish symbol, a center mark's ends, a broken\nnote), `core/model-tests/drawing-views/src/flat_pattern_flip_follow_4781_tests.rs`\n(mock kernel: a detail circle with Flip on and off, undo and redo; the\nSeen From changed with a plain and a flipped view in one undo step),\n`tools/cli/tests/drawing_flat_pattern_flip_follow.json`\n(`cli.drawing_flat_pattern_flip_follow`, OCCT: a dimension, a note and a\ndiameter on the developed blank's edges and hole keep their picks and\nvalues, their places mirrored, and a detail circle, through Flip on,\nundo, redo, Flip off and a Seen From change and its undo),\n`core/model-tests/drawing-views/src/flat_pattern_flip_drawn_4827_tests.rs`\n(mock kernel: a line, a quarter arc, a text, a hatch, a straight local\nsection and a sketched one through Flip on, undo, redo and Flip off, and\nthrough a Seen From change in one undo step),\n`core/model-api/src/drawing_annotations/flat_flip_move_4827_tests.rs`\n(the blank's quarter turn and move worked out from the fixed panel's\nplace before and after; a line, an arc, a text, a local section, a\ndetail circle and the view's direction carried with it; a break across\nthe other axis after a quarter turn, refused after a turn of 30 degrees;\nthe real kernel's L laid mirrored worked out as a mirror and a move, and\na line, an arc, a text, a local section, a break, a detail circle and the\nview's direction carried with a mirror) and\n`tools/cli/drawing-flat-pattern-fixed-panel-test.py`\n(`cli.drawing_flat_pattern_fixed_panel`, OCCT: an L's Flange panel made\nthe fixed one, which lays the blank mirrored; a detail circle and a drawn\ncircle stay about the hole and a drawn line on the blank's edge, through\nundo and redo).\n",
+    "truncated": false
+  }
+]

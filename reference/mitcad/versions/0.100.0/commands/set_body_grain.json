@@ -1,0 +1,62 @@
+[
+  {
+    "brief": false,
+    "command": "set_body_grain",
+    "path": "A body's grain direction",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets the way a body's wood grain runs: a direction in the body's own coordinates (the coordinates of the component its shape is modeled in), kept as a unit vector; without along it is cleared and the grain runs along each face's longest side again (or along a Build panel's own Grain). Textures laid along the grain (the woods, plywoods and panels) follow it in the views, the renders and the exports: faces within 60 degrees of it take it, the faces across it show end grain. A move or an align that turns the body turns it too. Nothing is recomputed; one undo step unless nothing changes. Result: grain (the body's own direction), null when cleared. Its reference: model_reference {\"command\": \"set_body_grain\"}.",
+      "examples": [
+        {
+          "along": [
+            0,
+            1,
+            0
+          ],
+          "cmd": "set_body_grain",
+          "uid": "F2.b0"
+        },
+        {
+          "cmd": "set_body_grain",
+          "uid": "F2.b0"
+        }
+      ],
+      "properties": {
+        "along": {
+          "description": "A direction (any length) in the body's own coordinates the grain runs along, e.g. [0, 1, 0]",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "set_body_grain"
+        },
+        "uid": {
+          "description": "The body (its uid, F2.b0)",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid"
+      ],
+      "title": "set_body_grain",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "A body's grain direction",
+    "sections": [],
+    "text": "A body's grain direction\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_body_grain` | `uid` (body), `along` ([x, y, z], any length, in the body's own coordinates); without `along` it is cleared | `grain`: the body's own direction after it (null when cleared); undo step `Set Grain Direction of Body1` / `Clear Grain Direction of Body1` unless nothing changes; it recomputes nothing |\n\n### Component libraries > Materials of inserted components\n\nA component inserted with `insert_component`, from a library (`library`)\nor a file (`path`), linked or as a copy, has the materials and\nappearances its source design gives its bodies, so that its masses,\nparts list and looks are those of the source:\n\n- **Grain directions** ([A body's grain\n  direction](build.md#a-bodys-grain-direction)): a body with one of its own\n  in the source design (`set_body_grain`) has it in the linked body too, in\n  the linked body's coordinates: turned, once, as the design places the body\n  where the linked component holds it turned, never moved. It is there after\n  an insert of the whole design, of chosen parts, with its components, with\n  options or from a library, and it runs the same way on the board however\n  the component is moved or turned. The base body's entry records it\n  (`grain`: `[x, y, z]`; a component linked with options in its link's\n  `given`), and it follows the source by the rule of the appearances: a\n  changed or cleared direction comes when the link is read again, while a\n  direction set on the linked body by hand, or cleared there, stays. A body\n  without one in the source has none here: its textures run along each\n  face's longest side. A linked Build panel's own Grain is not brought.\n\n### BUILD: profile assemblies > Classes\n\n- `build_remove`, `build_upgrade`, `build_end_cap`, `build_trim`,\n  `build_panel_joint`, `add_casework`, `set_body_grain` and the queries are\n  class `model`.\n\n## A body's grain direction\n\n```json\n{\"cmd\": \"set_body_grain\", \"uid\": \"F2.b0\", \"along\": [0, 300, 0]}\n→ {\"grain\": [0.0, 1.0, 0.0]}\n{\"cmd\": \"set_body_grain\", \"uid\": \"F2.b0\"}\n→ {\"grain\": null}\n```\n\nThe application: the Appearance tool's **Grain** and **Grain Direction**\nrows ([app/COMMANDS.md](../../../../app/COMMANDS.md), *Appearance tool:\ngrain direction*) send it in the tool's one undo step; the Browser's\ntooltip of a body with one says *Grain along a chosen direction*. MCP:\n`set_body_grain`.\n\n### Appearances > Textures\n\n- **Where it lies:** projected in the body's coordinates by `projection`:\n  `box` (the default) from the axis each point of the surface faces most,\n  `planar` along Z; one repeat of the image is `size`, turned by\n  `rotation` about the projection's axis. `uv` lays it by the body's own\n  texture coordinates (a mesh body imported with them, as a glTF file's),\n  once over 0 to 1 of each, without `size` and `rotation`; a body without\n  them is projected as by `box`. `grain` lays it along each face's grain,\n  each face from a plane of its own, the image's width along the face's\n  longest side\n  ([Built-in wood and panel textures](#built-in-wood-and-panel-textures)).\n  `rings` lays it around an axis, the body's grain direction\n  (`set_body_grain`) or its Z ([Built-in metal finishes](#built-in-metal-finishes)).\n",
+    "truncated": false
+  }
+]

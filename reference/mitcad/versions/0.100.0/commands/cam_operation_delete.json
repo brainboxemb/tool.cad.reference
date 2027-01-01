@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "cam_operation_delete",
+    "path": "CAM: setups, operations and machines > CAM setup and operation commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes a CAM operation. Its reference: model_reference {\"command\": \"cam_operation_delete\"}.",
+      "examples": [
+        {
+          "cmd": "cam_operation_delete",
+          "operation": 4
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "cam_operation_delete"
+        },
+        "operation": {
+          "description": "The operation's id",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "operation"
+      ],
+      "title": "cam_operation_delete",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "CAM setup and operation commands",
+    "sections": [],
+    "text": "CAM: setups, operations and machines > CAM setup and operation commands\n\n| Command | Fields | Result |\n|---|---|---|\n| `cam_operation_delete` | `operation` | `{}`; undo `Delete CAM Operation` |\n\n### CAM: manual G-code > Manual G-code in a lathe setup\n\n- **Places:** `cam_operation_delete`, and `cam_operation_move` into\n  another setup, leave the operation's blocks after the operation before\n  it (left out when it was the first); a move within the setup takes them\n  along. A suppressed operation's blocks stay where it would be.\n",
+    "truncated": false
+  }
+]

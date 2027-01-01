@@ -1,0 +1,502 @@
+[
+  {
+    "id": "timeline.move_many",
+    "input": {
+      "$defs": {
+        "FeatureList": {
+          "description": "Features, each by id or name.",
+          "items": {
+            "$ref": "#/$defs/FeatureRef"
+          },
+          "maxItems": 10000,
+          "minItems": 0,
+          "type": "array"
+        },
+        "FeatureRef": {
+          "description": "A feature by id (a whole number) or by name.",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "FolderId": {
+          "description": "A timeline folder, by id.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "FolderIds": {
+          "description": "Timeline folder ids.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        "SlotNumber": {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "after"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "before"
+                    ]
+                  }
+                ]
+              },
+              "required": [
+                "position"
+              ]
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "position"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "before"
+                    ]
+                  }
+                ]
+              },
+              "required": [
+                "after"
+              ]
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "position"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "after"
+                    ]
+                  }
+                ]
+              },
+              "required": [
+                "before"
+              ]
+            }
+          ]
+        }
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "features"
+          ]
+        },
+        {
+          "required": [
+            "groups"
+          ]
+        }
+      ],
+      "description": "Move features and folders (with everything in them) to a place in the timeline and into a\nfolder, together, as one block and one undo step. The block keeps the order its features had.\nGive at least one of `features` and `groups`. Refused when a feature that worked would fail,\nunless `allow_errors` is true.",
+      "properties": {
+        "active": {
+          "description": "True: the moved features end up before the history marker. False: behind it. Other\nfeatures keep their state. Default: the marker stays where it is. `null` is read as\nabsent.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "after": {
+          "$ref": "#/$defs/FeatureRef",
+          "description": "The block goes right after this feature, by id or name, found in the timeline as it is\nwhen the command runs. It can't be a feature the call moves."
+        },
+        "allow_errors": {
+          "description": "True: make the move even when it breaks features that worked; they are listed in `broken`.\nDefault: false, the move is refused. `null` is read as absent.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "before": {
+          "$ref": "#/$defs/FeatureRef",
+          "description": "The block goes right before this feature, as `after` reads it."
+        },
+        "features": {
+          "$ref": "#/$defs/FeatureList",
+          "description": "Features to move, by id or name. Default: none."
+        },
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FolderId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The folder to move them into, by id. Default: the top level, also when `null`."
+        },
+        "groups": {
+          "$ref": "#/$defs/FolderIds",
+          "description": "Folders to move, by id, with their features and nested folders. A folder can't go into\nitself or one of its own folders. Default: none."
+        },
+        "position": {
+          "$ref": "#/$defs/SlotNumber",
+          "description": "Where the block goes: the insertion slot among the timeline's features, counted before\nthe block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a\nnumber past the end is the end. Give exactly one of `position`, `after` and `before`."
+        }
+      },
+      "title": "TimelineMoveManyParams",
+      "type": "object"
+    },
+    "label": "Move Timeline Items",
+    "output": {
+      "$defs": {
+        "BrokenFeature": {
+          "description": "A feature a move broke, which worked before.",
+          "properties": {
+            "error": {
+              "description": "Why it fails now.",
+              "type": "string"
+            },
+            "feature": {
+              "description": "The feature's name.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "feature",
+            "error"
+          ],
+          "type": "object"
+        },
+        "ConflictJoint": {
+          "description": "A joint of a conflicting loop.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The joint, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "description": "Its name.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        "ConflictKind": {
+          "description": "What a conflict is.",
+          "oneOf": [
+            {
+              "const": "both_parts_held",
+              "description": "The joint joins two held parts (grounded, or the root): nothing can move to close it.",
+              "type": "string"
+            },
+            {
+              "const": "over_constrained_loop",
+              "description": "The joint closes a loop of joints that places its parts elsewhere: the loop is over-constrained.",
+              "type": "string"
+            },
+            {
+              "const": "loop_cannot_stay_closed",
+              "description": "The loop meets at the values but would have to come apart on the way to them.",
+              "type": "string"
+            }
+          ]
+        },
+        "ConflictOccurrence": {
+          "description": "An occurrence of a conflicting loop.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The occurrence, by id (0 is the root).",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "description": "Its name (`root` for the root).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        "ConflictOrigin": {
+          "description": "An origin of a conflicting loop's joint, with the persistent names it holds.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "joint": {
+              "description": "The joint the origin belongs to, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "occurrence": {
+              "description": "The occurrence the origin is on, by id (0 is the root).",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "occurrence_name": {
+              "description": "That occurrence's name.",
+              "type": "string"
+            },
+            "references": {
+              "description": "The faces and edges the origin is made on, by persistent name with the feature that made\neach: `Feature (F3:top)`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "side": {
+              "description": "The joint's side: `a` or `b`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "joint",
+            "side",
+            "occurrence",
+            "occurrence_name",
+            "references"
+          ],
+          "type": "object"
+        },
+        "JointProblem": {
+          "description": "A joint the solve reports: its id, name and why.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "joint": {
+              "description": "The joint, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "joints": {
+              "description": "For a conflict: the joints of the loop it closes, around it, the conflicting joint last.",
+              "items": {
+                "$ref": "#/$defs/ConflictJoint"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ConflictKind"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "For a conflict: what kind it is. Left out for an error, and in quiet replies."
+            },
+            "message": {
+              "description": "For a conflict: the joint's loop in words with the names of its joints and occurrences, and\nwhy it conflicts (`why` as before). Left out for an error, and in quiet replies.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "description": "The joint's name.",
+              "type": "string"
+            },
+            "occurrences": {
+              "description": "For a conflict: the occurrences of that loop, around it.",
+              "items": {
+                "$ref": "#/$defs/ConflictOccurrence"
+              },
+              "type": "array"
+            },
+            "origins": {
+              "description": "For a conflict: the origins of the loop's joints that hold persistent face or edge names,\nwith the feature that made each. Left out when they hold none.",
+              "items": {
+                "$ref": "#/$defs/ConflictOrigin"
+              },
+              "type": "array"
+            },
+            "why": {
+              "description": "Why it conflicts or could not be applied.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "joint",
+            "name",
+            "why"
+          ],
+          "type": "object"
+        },
+        "ReplyWarning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WarnedFeature",
+              "description": "A feature whose warning is another one now, or ended. One that is not built now\n(suppressed, or after the history marker) is not listed."
+            },
+            {
+              "description": "A text about the design.",
+              "type": "string"
+            }
+          ],
+          "description": "An entry of a reply's `warnings`."
+        },
+        "WarnedFeature": {
+          "description": "A feature whose warning a change changed: its name and its warning now.",
+          "properties": {
+            "feature": {
+              "description": "The feature's name.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "warning": {
+              "description": "Its warning after the change; `null` when the change ended the warning it had.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "feature",
+            "warning"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `timeline.move_many` returns.",
+      "properties": {
+        "broken": {
+          "description": "With `allow_errors`: the features the move broke; empty when it broke none. Absent\notherwise.",
+          "items": {
+            "$ref": "#/$defs/BrokenFeature"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "failing_joints": {
+          "description": "Joints and mates that solved before and cannot now (the face, edge or origin they hold went),\nwith why, as `joint.solve` lists them in `errors`. They stay in the design. Absent when there\nare none.",
+          "items": {
+            "$ref": "#/$defs/JointProblem"
+          },
+          "type": "array"
+        },
+        "features": {
+          "description": "The features moved, by id, in the order they now have: those given and those of the\nfolders, each once.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "group": {
+          "description": "The folder they are in now, by id; `null` at the top level.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "groups": {
+          "description": "The folders moved, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "position": {
+          "description": "The slot asked for, as a whole number of at least 0, or the one `after` or `before` named.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "warnings": {
+          "description": "The features whose warning the move gave, changed or ended, such as a joined wall left\nfloating. The entries that are a text are about the design: a body kept as it was saved, or the\npieces of a body to check. Absent when there is nothing to say.",
+          "items": {
+            "$ref": "#/$defs/ReplyWarning"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "features",
+        "groups",
+        "group",
+        "position"
+      ],
+      "title": "TimelineMoved",
+      "type": "object"
+    },
+    "params": "features?: [id|name], groups?: [folder ids], group?: folder id, position: insertion slot | after: id|name | before: id|name (exactly one; a feature that does not move, found in the timeline as it is when the command runs), active?: bool (true = the moved contents end up before the history marker, false = behind it; other features keep their state); atomically changes folder membership and moves all selected contents as one block; refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke \u2192 warnings?: [{feature, warning}] (the features whose warning the move gave, changed or ended: the warning now, null when it ended), failing_joints?: [{joint, name, why}] lists the joints and mates that solved before and cannot now, as joint.solve lists them in errors",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

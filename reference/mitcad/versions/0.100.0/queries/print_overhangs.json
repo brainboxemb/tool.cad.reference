@@ -1,0 +1,24 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "bodies": [
+        "F2.b0"
+      ],
+      "down": [
+        0,
+        0,
+        -1
+      ],
+      "query": "print_overhangs"
+    },
+    "path": "Print analysis",
+    "permitted": true,
+    "purpose": "Finds the faces of bodies that overhang more than an angle in a print direction, with their areas and triangles.",
+    "query": "print_overhangs",
+    "section": "Print analysis",
+    "sections": [],
+    "text": "Print analysis\n\n| Query | Fields | Result |\n|---|---|---|\n| `print_overhangs` | `bodies`, `down` ([x, y, z], any length) or `bed_face` (a face reference; not both; neither: the one analysed body's [print orientation](#a-bodys-print-orientation) when it is a direction, in design coordinates, else [0, 0, −1]), `angle` (45), `deviation` (mm; the 3MF export's 0.03 when left out) | `down` (unit), `angle`, `bodies`: [{`body`, `name`, `area` (mm²), `overhang_area` (mm²), `share` (0 to 1), `triangles`: [[x, y, z, x, y, z, x, y, z], …]}], `overhang_area`, `area` and `share` of all of them |\n\n## Long live queries as model jobs\n\nA live `model_query` (docs/mcp.md) reads the window's document on its UI\nthread. The analyses that check exact geometry across many bodies or many\npositions run on the model's worker as a model job instead, as the\napplication's own analyses do: `interference`, `assembly_path`,\n`contact_check`, `print_overhangs`, `print_thickness`, `print_min_gap`,\n`draft_analysis`, `point_cloud_deviation`, `min_radius_analysis`,\n`accessibility_analysis`, `thickness_analysis` and `manufacturing_check`\n(unless its `check` is `false`)\n(`mitcad_mcp::query_jobs::JOB_QUERIES`; the bridge's `mcp_query_job`\nnames the job of a checked query, empty for one read inline). So does\n`sheet_folding` when it looks for a collision (`\"collision\": true`); a\nstage alone is read inline. Their\nresult is the same as read inline; quick reads stay inline, since a job\nstops the background evaluation while it runs.\n\n## Print analysis\n\n- **Cancellation:** run inside a model job (`Document::attach_job`, the\n  job's `RecomputeMonitor`, [Progress and\n  cancellation](core.md#progress-and-cancellation)), `print_overhangs` and\n  `print_thickness` check the job between bodies and the rays check it\n  every 256 triangles; a canceled one is rejected with `the computation\n  was canceled` and keeps nothing. Without a job (`mitcad-cli`) they run\n  to the end.\n\n## A body's print orientation\n\n- **Where it is used**: wherever a print bed face lays a body on the bed,\n  a direction does the same: the export `on_bed` (3MF, STL and OBJ; a\n  piece turns so that the direction where its placement puts it points\n  straight down, its lowest point on the bed; `bed.face` and an object's\n  or choice's `face` are null for a direction, `body` names it), [Export\n  by occurrences](import-export.md#export-by-occurrences), [Print bed face\n  chosen](#print-bed-face-chosen) (`bed_face` names the body\n  and its placement, whichever it has), the [print plates](#print-plates)\n  and `plate_layout`, print-shaped and print-bridged holes (away from the\n  bed is against the direction), [splits for the print\n  bed](#split-for-the-print-bed-split_for_bed), filament changes, the\n  design review's `no-bed-face` and overhang checks, Save As Mesh's\n  on-the-bed choice and Print Analysis' render overlay (`model_render`).\n  Print Analysis takes it\n  when it is given no bed face: `print_overhangs` without `down` and\n  `bed_face`, and a kept print analysis whose `bed_face` is null, print\n  along the direction (in design coordinates, where the body is analysed\n  from) when the one analysed body with a usable print orientation has a\n  direction, else along the design's −Z; a face is the\n  analysis' own `bed_face`, which the application fills in from it.\n",
+    "truncated": false
+  }
+]

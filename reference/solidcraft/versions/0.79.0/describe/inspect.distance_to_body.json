@@ -1,0 +1,151 @@
+[
+  {
+    "id": "inspect.distance_to_body",
+    "input": {
+      "$defs": {
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Measure signed distances from world-space points to a closed, exact body.",
+      "properties": {
+        "body": {
+          "description": "The body's name (1\u2013512 UTF-8 bytes), including a placed copy's name for an occurrence.",
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        "points": {
+          "description": "One to 256 world-space points in mm. Coordinates must be finite and below 1e9 in size.",
+          "items": {
+            "$ref": "#/$defs/Point3"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "body",
+        "points"
+      ],
+      "title": "DistanceToBodyParams",
+      "type": "object"
+    },
+    "label": "Distance to Body",
+    "output": {
+      "$defs": {
+        "BodyDistance": {
+          "description": "Signed distance to the material boundary and a point attaining it.",
+          "properties": {
+            "closest": {
+              "description": "Closest point on the trimmed surface, in world-space mm.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "distance_mm": {
+              "description": "Negative in material, positive outside (including cavities), zero on the boundary at modelling tolerance.",
+              "format": "double",
+              "type": "number"
+            },
+            "face": {
+              "description": "Persistent name from model.faces of a face containing the closest point.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "distance_mm",
+            "closest",
+            "face"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Exact distances to the body's trimmed faces, in input order.",
+      "properties": {
+        "body": {
+          "description": "The body's world-space name.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "results": {
+          "description": "One answer per input point.",
+          "items": {
+            "$ref": "#/$defs/BodyDistance"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "body",
+        "results"
+      ],
+      "title": "DistanceToBodyResult",
+      "type": "object"
+    },
+    "params": "body: name of a closed exact body; points: 1\u2013256 world-space [x,y,z] in mm \u2192 results in input order: {distance_mm (negative inside material, zero on the boundary at modelling tolerance, positive outside), closest (world-space point on the trimmed surface), face (persistent name from model.faces)}",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

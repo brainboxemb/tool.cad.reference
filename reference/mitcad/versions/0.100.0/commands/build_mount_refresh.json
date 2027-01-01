@@ -1,0 +1,48 @@
+[
+  {
+    "brief": false,
+    "command": "build_mount_refresh",
+    "path": "Mount Component",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Brings a mounted component's holes along after a later timeline step moved it: its linked points and holes move to the marker, so that they are cut where it is now. One undo step. Result: component and, with set, refreshed (the components whose holes were moved). The build_mounts query says which mounts are out of date. model_reference {\"section\": \"Mount Component\"}. Its reference: model_reference {\"command\": \"build_mount_refresh\"}.",
+      "examples": [
+        {
+          "cmd": "build_mount_refresh",
+          "component": "Bracket"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "build_mount_refresh"
+        },
+        "component": {
+          "description": "The mounted component (uid or name)",
+          "type": "string"
+        },
+        "set": {
+          "default": false,
+          "description": "Every mount of its operation (build_mounts' operation) that is out of date, in the same undo step",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "component"
+      ],
+      "title": "build_mount_refresh",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Mount Component",
+    "sections": [],
+    "text": "Mount Component\n\n| Command | Fields | Result |\n|---|---|---|\n| `build_mount_refresh` | `component`, `set` (true: every mount of its operation that is out of date) | `component`, with `set` also `refreshed` (the components whose holes were moved); its points and holes moved to the marker, one undo step `Bring the holes of <name> along` |\n\n### Mount Component > Editing and keeping a mount up to date\n\n- **Holes out of date.** A timeline step added after the mount that moves\n  the component (a new joint, a Move feature) is not seen by its points.\n  `build_mounts` lists the mount `out_of_date` with the `message` in words\n  (`The holes of <name> are out of date: a later step moved it. Bring them\n  along to cut them where it is now.`); `build_mount_refresh`\n  (`component`) moves its points and holes to the marker, after that\n  step, one undo step `Bring the holes of <name> along`; with `\"set\":\n  true` those of every mount of its operation that is out of date (`Bring\n  the holes of <n> mounts of <name> along`). The application marks such\n  components and offers it (app/COMMANDS.md).\n\n### Mount Component > Replacing Build and mounted parts\n\nCode: `core/model/src/document/mount_setup.rs` (`mount_setup`,\n`mount_holes_on`, `mount_solid_check`, `has_mount_setup`),\n`core/model/src/features/joint.rs` (`MountSpec::diameter`),\n`core/model/src/build/mod.rs` (`BuildRole::Mounted`, `BuildRecord::mount`),\n`core/model/src/build/part_info.rs`, `core/model/src/library.rs`\n(`LinkResolver::build_parts`, `LibraryBuildPart`),\n`core/model-build/src/mount.rs` (`MountBuild`: `plan_mount_component`,\n`build_mount`, `build_mount_again`, `mounts_out_of_date`,\n`build_mount_refresh`, `build_follow_replace`, `build_follow_replace_later`,\n`build_mount_set_edit`, `build_mount_pattern`, `landing`; `screw_size_for`,\n`screw_length`, `slot_nut_for`; `ProfileHole::RivetNut`, `RivetNutInput`,\n`MountRivetNut`, `rivet_nut_for`, `plan_hole`, `past_end`,\n`copy_refusal`, `rivet_nut_piece`,\n`plan_hardware`'s reach, `hole_json`'s `rivet_nut`; `repeat_plans`,\nexported as `mount_repeat_plans`), `core/model-build/src/mount_dissolve.rs`,\n`core/model-build/src/mount_cell.rs` (`mount_folds`),\n`core/model-build/src/cut_list.rs`, `core/model-build/src/connect.rs`\n(`plan_remove`), `core/model-api/src/build.rs` (`mounts_json`,\n`mount_preview_json`, `build_mount_edit`'s `pattern`),\n`core/model-api/src/components.rs` (`replace_component`, `mount_setup`),\n`core/model-api/src/lib.rs` (the `feature` query),\n`core/vcs/src/library/mounts.rs`, `core/vcs/src/library/api.rs`\n(`build_parts`). The mock kernel's `square_tube_walls`\n(`core/model-testkit`) reads long boxes as square tubes for\n`segment_crossings`. Tests, in `core/model-tests/build-frames/src/`:\n`mount_component_4345_tests.rs` (a bracket with four 5.5 mm holes on a 40\nmm profile: the joint, linked points and holes in order, the record, the\nCut List; Tapped at M5's tap drill; the preview; an edit that moves the\nholes and keeps their uids; Remove; a repeat of three, each with its own\nholes, one removed; Replace by a bracket of 6.6 mm holes edits them in\nplace, by one without a setup refused with nothing changed; screws in\nevery hole; refusals in words; the screw size and length rules),\n`mount_rivet_nut_4373_tests.rs` (a bracket with four 5.5 mm holes on a 40\nx 40 tube with 2 mm walls: the preview, 7 mm holes 2 mm deep naming the\nrivet nut at points on the tube's face, four `M5 0.5-3 Steel` rivet nuts\nseated on the face under the bracket lying on their heads, four M5x20\nscrews, the mount not out of date; the reduced head and aluminum's rows\nand reach; an 8 mm wall refused in words with nothing changed; the screw\nlengths), `mount_component_4374_tests.rs` (a bracket of two 6.6 mm holes\nover a B8 profile's slot gets the test library's B8 T-nut in M6 under\neach, on an I8 profile the screws and the warning; three brackets 100\napart edited to four 120 apart, then two, and a copy's edit of the\ndistance; Replace by a plate without holes set up later, its holes added\nand the mount made again in place, without `later` refused; a Circular\nPattern about a standing p40's axis mounts one bracket on each side, the\nholes' middles at (±20, 0) and (0, ±20), 120 up, one undo step, its set\nnot edited as a repeat; a Mirror across YZ one on the x- side; a Pattern\non Path along the x+ side three 100 apart as Build's repeat, then edited\nas one set; a quarter turn about Y refused, nothing changed;\n`build_mounts`' joint and eight features, a point moved before the joint\nout of date until `build_mount_refresh`), `mount_edit_4533_tests.rs`,\n`mount_dissolve_4578_tests.rs`, `mount_cell_4578_tests.rs`,\n`mount_repeat_4606_tests.rs` (three from end A at 100, 100 apart: copies\nat 200 and 300, each moved 100 more along the standing profile; from end\nB at 300: 400 and 500, towards end A, as are the copies of a set's edit and\nof a pattern; a set stored with its copies towards end B stays there when\nedited; count 1 none; the mount then puts them there; 1001\nrefused), `mount_past_end_7311_tests.rs` (a plate 69.85 long on a tube\n1000 long: ten from end A at 50, 100 apart, and five from the middle, 200\napart, refused with the copy's number by the preview, the mount and the\nset's edit; the first past an end; a hole beside the tube),\n`mount_face_holes_6095_tests.rs` (a plate with two face frames,\nthe second with the holes, and a pin's hole frame: mounted, edited and\ntaken by Replace on the second with its four holes; `face` and `holes`\ngiven win; a component with one face as before; of a hinge's two leaves in\none plane the first with its own holes, all of them when the joint has no\ntravel);\n`cli.build_mount_end_b_sides` (three from end B on each of the four sides\nof a tube joined from another's side, the real kernel: centred on the side,\nevery hole through the near wall) and `cli.mount_end_b_reported` (the\nfifth tube of a reported frame);\n`cli.pneumatic_cylinders_library` (the library's foot and flange on a\nprofile without a setup step); `cli.build_mount_mesh_refused`\n(`tools/cli/tests/build_mount_mesh_refused.json`, the real kernel: a\nblock written to STL and read back into a component is a mesh, and its\nmount setup is refused in words).\n",
+    "truncated": false
+  }
+]

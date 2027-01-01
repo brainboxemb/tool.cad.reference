@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "sheet_rules_library.detach",
+    "path": "Insert Sheet Parts > The Sheet Rules Library",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Detach from Library: sheet rules of the design that came from a library forget where they came from and are never offered its changes. Their values stay. One undo step. Result: features. Its reference: model_reference {\"command\": \"sheet_rules_library.detach\"}.",
+      "examples": [
+        {
+          "cmd": "sheet_rules_library.detach",
+          "feature": "F2"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sheet_rules_library.detach"
+        },
+        "feature": {
+          "description": "The sheet_rules feature, by uid (F2)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "feature"
+      ],
+      "title": "sheet_rules_library.detach",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "The Sheet Rules Library",
+    "sections": [],
+    "text": "### The Sheet Rules Library\n\nSheet rules made once and used in every design: in **This\nproject** (`project`), **My library** (`user`) and **Built-in** (`built_in`:\ncommon thicknesses of steel, stainless steel and aluminum, read only).\n\n**Files.** One JSON file per item in `sheet-rules/` of the user's library\nfolder (`MITCAD_PRINT_LIBRARY_DIR` or the one the application sets) and in\n`print-library/sheet-rules/` of the project:\n\n```json\n{\"format\": \"mitcad-sheet-rules\", \"schema\": 1, \"rules\": [\n  {\"id\": \"t0123456789ab\", \"version\": 1, \"name\": \"Shop 1.5\",\n   \"category\": \"Brake\", \"material\": {\"id\": \"steel\", \"name\": \"Steel\"},\n   \"rules\": {\"thickness\": 1.5, \"bend_radius\": 2,\n             \"allowance\": {\"type\": \"bend_deduction\", \"deduction\": 2.9},\n             \"reference_side\": \"front\",\n             \"bend_relief\": {\"type\": \"round\", \"width\": 1.5, \"depth\": 3.5},\n             \"corner_relief\": {\"type\": \"round\", \"width\": 1.5, \"depth\": 3.5},\n             \"process\": \"metal\"}}]}\n```\n\n- `rules` has every field of a `sheet_rules` definition as fixed numbers in\n  mm. A bend table is its rows, a shipped table's too, never a path.\n- `id` is unique in its place and has nothing to do with the file's name.\n  `name` is unique in its place, one line of at most 100 characters.\n  `category` (free text) and `material` may be left out; the material is a\n  label that never sets a body's.\n- `version` is 1 when made and rises with each change of a value; another\n  name, category or material does not raise it.\n- A file that cannot be read, is of a newer `schema`, or holds an id or a\n  name another file of the place has is reported (`problems`) and left out;\n  the others load. The folders are read on every call. An exported file has\n  the same form with any number of items.\n\n**Choosing library rules.** The `rules` a sheet feature is added with (those\nthat take new rules inline: `sheet_face`, a sheet of its own from\n`sheet_contour_flange`, `sheet_contour_roll`, `sheet_lofted_flange`,\n`sheet_bump_bend` and `sheet_convert`) and a `sheet_rules` definition itself\nmay name them:\n\n```json\n{\"cmd\": \"add_feature\", \"def\": {\"type\": \"sheet_face\",\n \"profiles\": [{\"sketch\": \"F1\", \"region\": \"r{…}\"}],\n \"rules\": {\"library_rules\": {\"library\": \"user\", \"id\": \"t0123456789ab\",\n                             \"project\": \"<project folder>\"}}}}\n```\n\nSuch a command is of the file IO class. The model adds a `sheet_rules`\nfeature with a full copy before the feature, in its undo step, named as the\nlibrary's rules (`Shop 1.5 (2)` when the design has that name); for a\n`sheet_rules` definition the query `default_feature_name` says that name\nbeforehand ([The name a feature takes by\ndefault](core.md#the-name-a-feature-takes-by-default)). `library_rules` gives every value, so other fields\nbeside it are refused; `project` is needed only for `project`. The copy\nkeeps where it came from:\n\n```json\n\"origin\": {\"library\": \"user\", \"id\": \"t0123456789ab\", \"name\": \"Shop 1.5\",\n           \"version\": 1}\n```\n\nA design never reads a library to rebuild. `declined` in an origin is the\nnewer version the design kept its own values over. An `edit_feature` that\nchanges a value takes the origin away; one that changes none, whether it\nnames the origin or not, keeps it.\n\n**Queries** (class file IO; `project` is the project's folder):\n\n- `sheet_rules_library` (`project`, `body`): `places` in the order This\n  project, My library, Built-in, each with `library`, `title`, `folder` and\n  `rules` (`id`, `version`, `name`, `category`, `material`, `rules`,\n  `library`, `read_only`, `for_material`, and `file` and `stamp` but for\n  built-in ones), by category and name; `problems` (`library`, `file`,\n  `message`, `text`); `design`: the design's rules but a standard box's\n  (`feature`, `name`, `origin`, `rules` evaluated, and `update`, the newer\n  item offered); `material`: the material of `body`, or without it of new\n  bodies of the active component, which `for_material` compares with.\n- `sheet_rules_library_import` (`library`, `path`, `clashes`, `project`):\n  what Import… would do, nothing written.\n\n**Commands** (namespace `sheet_rules_library.`, class file IO; each that\nwrites a file or the design is one undo step that takes the file back too;\nthe values in `rules` may be expressions and are stored evaluated; `stamp`\nas the query gave it: refused when the file changed since):\n\n- `new` (`library`, `rules`: `name`, `category`, `material`, `rules`),\n  `edit` (`library`, `id`, `rules` with the fields that change, `stamp`;\n  `\"material\": null` takes the material away), `delete` (`library`, `id`,\n  `stamp`; designs keep their copies). Built-in rules are refused.\n- `duplicate` (`library`, `id`, `to`): a copy with an id of its own, version\n  1 and a free name in `to` (the same place when left out); built-in rules\n  too. **Duplicate** and a library item's **Copy to** in the interface.\n- `save` (`feature`, `library`, `rules`): the design's rules `feature` with\n  their values now as a new item, named as the feature or as `rules` says;\n  parameters they follow stay the design's. The design's rules then come\n  from that item. A standard box's rules are refused.\n- `export` (`library`, `ids`, `path`): all of the place without `ids`.\n  Answers `path` and `count`.\n- `import` (`library`, `path`, `clashes`: `keep_existing`, `replace` or\n  `keep_both`): the file is checked whole first; items the place has with\n  other values follow the one choice and are refused without it. Answers\n  `added`, `replaced`, `matched`, `kept`, `clashes`, `files`.\n- `update` (`features`, all offered when left out): the design's rules take\n  the newer values, all or none; their sheets recompute. `keep`\n  (`features`): they keep theirs, and that version is not offered again.\n- `sheet_rules_library.detach` (`feature`), of the class Model, as it reads\n  no file: the design's rules forget their origin and are offered no update.\n\n```json\n{\"cmd\": \"sheet_rules_library.detach\", \"feature\": \"F2\"}\n```\n\nThe design changes only by `save`, `update`, `keep` and `detach`: an edit in\nthe library changes none.\n\nCode: `core/model/src/sheet_rules_library.rs`,\n`core/model/src/document/sheet_rules_library.rs`,\n`core/model-api/src/sheet_rules_library.rs`. Tests:\n`core/model/src/sheet_rules_library_tests.rs`,\n`core/model-tests/sheet/src/sheet_rules_library_6984_tests.rs`.\n\n",
+    "truncated": false
+  }
+]
