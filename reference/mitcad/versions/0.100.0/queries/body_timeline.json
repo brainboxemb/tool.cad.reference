@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "Queries > body_timeline",
+    "permitted": true,
+    "purpose": "Lists the timeline steps of one body's history in order: the step that made it, the later steps that may change it, the step that moved it into a component, and what those steps use, across components; and the component it ends in. Nothing changes.",
+    "query": "body_timeline",
+    "section": "body_timeline",
+    "sections": [
+      "body_timeline"
+    ],
+    "text": "Queries > body_timeline\n\n| Query | Fields | Result |\n|---|---|---|\n| `body_timeline` | `body` | `body`, `name`, `features` (feature uids in timeline order), `component` (the component the body is in after the last of them) |\n\n### Commands > clone_body\n\n- [`body_timeline`](#body_timeline) lists the steps that make and change\n  the source and the clone.\n\n### Queries > body_timeline\n\n```json\n{\"query\": \"body_timeline\", \"body\": \"F4.b0\"}\n```\n\nIt lists, over the whole timeline (also after the marker): the step that\nmade the body; every later step that may change it, classified by\ndefinition as a recompute's final bodies classify them (the bodies a step\nnames, any body of its component, any body at all), following the body\ninto the component a `component_from_bodies` on it makes; and, step by step\nbackwards, what each of those uses (its referenced features: a sketch,\nconstruction geometry, the creator of a body it reads with that body's own\nsteps before it), in any component. After [`clone_body`](#clone_body) the\nsource's list holds the copy step (it names the source); the clone's holds\nthe source's steps through the copy, the copy and the component step. A\nbody that no step made is refused. The application's timeline filter on a\nbody (Show in Timeline Only on a body's row) shows these steps and the\njoints that place the body's component.\n",
+    "truncated": false
+  }
+]

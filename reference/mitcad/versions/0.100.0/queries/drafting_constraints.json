@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "2D drafting > Drafting constraints > `drafting_constraints`",
+    "permitted": true,
+    "purpose": "Lists the constraints of a drawing's 2D drafting space (or of the groups of the entities given) with the parts they hold and dimensional ones' names, expressions and values, and how each group stands: degrees of freedom, fully constrained entities, redundant and conflicting constraints.",
+    "query": "drafting_constraints",
+    "section": "`drafting_constraints`",
+    "sections": [
+      "`drafting_constraints`"
+    ],
+    "text": "#### `drafting_constraints`\n\n```json\n{\"query\": \"drafting_constraints\", \"drawing\": \"D1\", \"entities\": [\"2A\"]}\n```\n\n- The constraints of the space (`sheet`), or of the groups of the\n  `entities` given, and `groups`: `entities`, `constraints`, `dof`,\n  `fully_constrained` (entities), `redundant` and `conflicting`\n  (constraints), `solved`.\n\nCode: `core/drafting/src/constraint.rs` (store, groups, solving,\nfollowing edits and parameters), `core/drafting/src/constraint/build.rs`\n(the solver adapter), `core/drafting/src/constraint/expression.rs`,\n`core/drafting/src/command/constraint_cmds.rs`,\n`core/model/src/document/drawings.rs` (`set_drawing`,\n`follow_drafting_parameters`), `core/model-api/src/drafting_constraints.rs`,\n`core/mcp/src/schemas/drafting_constraints.rs`. Tests:\n`core/drafting/src/constraint/tests.rs`,\n`core/drafting/src/command/constraint_cmds_tests.rs`,\n`core/model-tests/api/src/drafting_constraints_4753_tests.rs`,\n`core/model-tests/drawing/src/copied_constraints_6726_tests.rs`,\n`core/model-tests/api/src/drafting_table_constraints_6715_tests.rs`, the UI test\n`tools/ui-scripts/drafting-constraints.mitcad-ui`.\n\n\n#### 2D drafting > Drafting constraints > `drafting_add_constraint`\n\n- One undo step, `Add Aligned constraint to Drawing1`. Answer: `drawing`,\n  `constraint` (`handle`, `kind`, `refs`, `dimensional` with `name`,\n  `expression`, `value`: drawing unit or radians, `form`), `groups` (as\n  `drafting_constraints`).\n\n## 2D drafting: Dimension on the Model tab\n\nThe constraint it adds is a dimensional constraint as Dimensional\nConstraint's (`dimensional_constraint`, `DCON`), named `d1`, `ang1`,\n`rad1`, `dia1` as those are, but always **annotational** (`\"form\":\n\"annotational\"` in `drafting_constraints`), the one exception to the\ndynamic form `DCON` and `drafting_add_constraint` give by default: it is\ndrawn as a dimension of the current dimension style, its label\n*name=value* (an expression as typed, `d1=2*6`), in the annotational\nconstraints' tile (`constraints-<n>`) that the Model tab, the sheets'\nmodel space views (`drafting_add_viewport`, a `model_space` view of\n`add_drawing_view`), Print and the exported PDF draw, once per view and\nat the view's scale, with the true value measured in the model space. A\nmodel space view never draws the constraints' marks (geometric symbols,\ndynamic constraints). `drafting_edit_constraint` changes its value, expression, name, form,\nstyle or label place; undo, redo, save and\nopen keep it as any constraint.\n",
+    "truncated": false
+  }
+]

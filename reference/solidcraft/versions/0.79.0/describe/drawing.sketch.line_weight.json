@@ -1,0 +1,164 @@
+[
+  {
+    "id": "drawing.sketch.line_weight",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What a sheet sketch's lines, or some of them, are drawn with (#25625).",
+      "properties": {
+        "curves": {
+          "default": null,
+          "description": "Its curves' local ids (drawing.sketch.inspect's `curves`); none for the whole sketch.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "line": {
+          "description": "A layer's name (`visible`, `hidden`, `tangent`, `centre`, `dimension`, `section_line`,\n`hatching`, `section_outline`, `sketch`), a width in millimetres from 0.05 to 2.11, text with `mm`, `in` or `\"`,\nor `null`: the curves follow the sketch's choice again, the sketch the `sketch` layer."
+        },
+        "sketch": {
+          "description": "Exact encoded sketch id in the open drawing.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sketch",
+        "line"
+      ],
+      "title": "LineWeight",
+      "type": "object"
+    },
+    "label": "Sketch Line Weight",
+    "output": {
+      "$defs": {
+        "Point": {
+          "properties": {
+            "at": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "fixed": {
+              "type": "boolean"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "at",
+            "fixed"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dof": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "drawing": {
+          "type": "string"
+        },
+        "editing": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "missing_parameters": {
+          "description": "Parameters its expressions name that the design doesn't have. The dimensions and points\nthat use them keep their last sizes; give those another expression, or add the parameters\nagain. Left out when there are none.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "type": "array"
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "sketch": {
+          "type": "string"
+        },
+        "sketching_view": {
+          "description": "Stable host Sheet tile; distinct from the drawing view owning the geometry.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "solved": {
+          "type": "boolean"
+        },
+        "view": {
+          "description": "The view it belongs to; left out for a sheet's own sketch.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weights": {
+          "description": "What its lines are drawn with, as saved: `line` (the whole sketch's: a layer's name or a\nwidth in millimetres) and `curves` (each curve's own, by id); empty when each line is on the\ndrawing's `sketch` layer."
+        }
+      },
+      "required": [
+        "drawing",
+        "sheet",
+        "sketch",
+        "name",
+        "editing",
+        "solved",
+        "dof",
+        "points",
+        "curves",
+        "constraints",
+        "weights"
+      ],
+      "title": "Reading",
+      "type": "object"
+    },
+    "params": "sketch: exact encoded sketch id in the open drawing, not being edited and not part of its sheet's format; curves?: [local curve ids] (none: the whole sketch); line: a layer's name (visible, hidden, tangent, centre, dimension, section_line, hatching, section_outline, sketch: drawn as the drawing's weight for it), a width of its own (a number of millimetres from 0.05 to 2.11, or text such as \"0.014 in\"), or null (a curve follows the sketch again, the sketch the drawing's sketch layer). A curve's own choice wins over the sketch's. \u2192 the sketch's reading. One drawing undo step, none when nothing changes.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

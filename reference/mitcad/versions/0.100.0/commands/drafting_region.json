@@ -1,0 +1,63 @@
+[
+  {
+    "brief": false,
+    "command": "drafting_region",
+    "path": "2D drafting > Drafting regions > `drafting_region`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Makes regions of closed objects (mitcad#5218), one undo step: each closed polyline, circle, full ellipse and closed spline, and each chain of lines, arcs, open polylines, elliptical arcs and open splines meeting end to end that closes, becomes a region on the current layer; the objects used are erased. Refused when nothing closes. Result: drawing, handles (the regions), erased, not_closed (how many objects form no closed loop). Its reference: model_reference {\"command\": \"drafting_region\"}.",
+      "examples": [
+        {
+          "cmd": "drafting_region",
+          "drawing": "D1",
+          "handles": [
+            "2A",
+            "2B"
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "drafting_region"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "handles": {
+          "description": "The objects, by their handles",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sheet": {
+          "description": "A sheet (from 0): its paper space; left out, the model space",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "handles"
+      ],
+      "title": "drafting_region",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`drafting_region`",
+    "sections": [
+      "`drafting_region`"
+    ],
+    "text": "#### `drafting_region`\n\n```json\n{\"cmd\": \"drafting_region\", \"drawing\": \"D1\", \"handles\": [\"2A\", \"2B\"]}\n```\n\nEach closed polyline (or one whose ends meet), circle, full ellipse and\nclosed spline among `handles`, and each chain of lines, arcs, open\npolylines, elliptical arcs and open splines meeting end to end that\ncloses, becomes a region on the current layer; the objects used are\nerased. One undo step (`Region in Drawing1`). Refused when nothing\ncloses (`The selected objects form no closed loop.`). Answer: `drawing`,\n`handles` (the regions), `erased`, `not_closed` (the objects that form\nno closed loop).\n\n",
+    "truncated": false
+  }
+]

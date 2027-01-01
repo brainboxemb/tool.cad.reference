@@ -1,0 +1,50 @@
+[
+  {
+    "brief": false,
+    "command": "set_analysis_visible",
+    "path": "Analyses",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Shows an analysis (hiding the others) or hides it; an interference check, a tolerance stack or a manufacturing check is never shown. Its reference: model_reference {\"command\": \"set_analysis_visible\"}.",
+      "examples": [
+        {
+          "cmd": "set_analysis_visible",
+          "name": "Section1",
+          "visible": false
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_analysis_visible"
+        },
+        "name": {
+          "description": "The analysis by its name",
+          "minLength": 1,
+          "type": "string"
+        },
+        "visible": {
+          "description": "Shown or hidden",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "name",
+        "visible"
+      ],
+      "title": "set_analysis_visible",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Analyses",
+    "sections": [],
+    "text": "Analyses\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_analysis_visible` | `name`, `visible` | undo step `Show Section1` / `Hide Section1` unless nothing changes; showing hides the others. Showing an interference check or a tolerance stack is refused in words, hiding it changes nothing |\n\n### Interference > Kept interference checks\n\nIt is not drawn in the view (`AnalysisDef::is_drawn`): `add_analysis`\nkeeps it not shown and leaves the shown analysis shown, `edit_analysis`\nwith `\"visible\": true` and `set_analysis_visible` showing it are refused\nin words (\"an interference check is not shown in the view: open it to run\nit\"), hiding it changes nothing. Its file form always has\n`\"visible\": false`; a file that leaves `visible` out loads it not shown,\nand a shown section after it stays shown. A body picked at an occurrence\nis stored as `{\"body\", \"occurrence\"}` (ids), a plain body as its uid.\n\n### Interference checks > Interference checks kept as analyses\n\n- **Not drawn.** It is not drawn in the view (`AnalysisDef::is_drawn`):\n  `add_analysis` keeps it not shown and leaves the shown analysis shown;\n  `edit_analysis` with `\"visible\": true` and `set_analysis_visible`\n  showing it are refused in words (`an interference check is not shown in\n  the view: open it to run it`); hiding it changes nothing. Its file form\n  always has `\"visible\": false`; a file that leaves `visible` out loads\n  it not shown, and a shown section after it stays shown.\n",
+    "truncated": false
+  }
+]

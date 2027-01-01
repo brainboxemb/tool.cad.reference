@@ -1,0 +1,134 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.edit_pattern",
+    "path": "3D sketch commands > Mirrors and patterns in a 3D sketch",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Changes a Mirror's plane, or a pattern's directions or axes, counts and values; what is left out stays. Its reference: model_reference {\"command\": \"sketch3d.edit_pattern\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.edit_pattern",
+          "directions": [
+            {
+              "count": 4
+            }
+          ],
+          "pattern": "k3",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "axes": {
+          "description": "One or two axes",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "angle": {
+                "description": "The total angle (\"360 deg\": a full turn when left out on a new axis; in an edit: kept): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "axis": {
+                "description": "The axis; the sketch's Z axis for the first when left out: {\"frame\": \"x\"|\"y\"|\"z\"} (the sketch's own axis, or for a mirror the plane square to it) or {\"reference\": …} (a plane or axis of the component as features take it: \"yz\", \"z\", \"F5\", {\"body\", \"edge\"}, {\"body\", \"face\"}, another sketch's {\"sketch\", \"curve\"})",
+                "type": "object"
+              },
+              "count": {
+                "description": "Instances about it, the originals' included",
+                "type": "number"
+              },
+              "symmetric": {
+                "default": false,
+                "description": "The originals in the middle of an odd count",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "count"
+            ],
+            "type": "object"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "sketch3d.edit_pattern"
+        },
+        "directions": {
+          "description": "One to three directions",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "along": {
+                "description": "The direction; the sketch's X, Y, Z axis for the first, second, third when left out: {\"frame\": \"x\"|\"y\"|\"z\"} (the sketch's own axis, or for a mirror the plane square to it) or {\"reference\": …} (a plane or axis of the component as features take it: \"yz\", \"z\", \"F5\", {\"body\", \"edge\"}, {\"body\", \"face\"}, another sketch's {\"sketch\", \"curve\"})",
+                "type": "object"
+              },
+              "count": {
+                "description": "Instances along it, the originals' included",
+                "type": "number"
+              },
+              "distance": {
+                "description": "The spacing, or with extent the first to last distance; negative against the direction (left out in an edit: kept): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "extent": {
+                "default": false,
+                "description": "The distance is from the first instance to the last",
+                "type": "boolean"
+              },
+              "symmetric": {
+                "default": false,
+                "description": "The originals in the middle of an odd count",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "count"
+            ],
+            "type": "object"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "type": "array"
+        },
+        "pattern": {
+          "description": "The Mirror or pattern (k<n>)",
+          "type": "string"
+        },
+        "plane": {
+          "description": "A Mirror's new plane: {\"frame\": \"x\"|\"y\"|\"z\"} (the sketch's own axis, or for a mirror the plane square to it) or {\"reference\": …} (a plane or axis of the component as features take it: \"yz\", \"z\", \"F5\", {\"body\", \"edge\"}, {\"body\", \"face\"}, another sketch's {\"sketch\", \"curve\"})",
+          "type": "object"
+        },
+        "sketch": {
+          "description": "The 3D sketch (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "pattern"
+      ],
+      "title": "sketch3d.edit_pattern",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Mirrors and patterns in a 3D sketch",
+    "sections": [],
+    "text": "3D sketch commands > Mirrors and patterns in a 3D sketch\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.edit_pattern` | `sketch`; `pattern` (`k<n>`); a Mirror's `plane`, or a rectangular pattern's `directions`, or a circular pattern's `axes`, as they are to be (a `distance` or `angle` left out keeps its parameter; nothing given changes nothing) | one undo step `Edit Pattern in 3DSketch1`: instances that stay keep their copies and ids (a deleted copy stays out, below), new ones get theirs, those gone take theirs with them |\n\n### 3D sketch commands > Mirrors and patterns in a 3D sketch\n\n```\n{\"cmd\": \"sketch3d.mirror\", \"sketch\": \"F1\", \"entities\": [\"c1\", \"c2\", \"p7\"],\n \"plane\": {\"frame\": \"x\"}}\n{\"cmd\": \"sketch3d.rectangular_pattern\", \"sketch\": \"F1\", \"entities\": [\"c1\"],\n \"directions\": [{\"along\": {\"reference\": \"z\"}, \"count\": 3, \"distance\": \"10 mm\"},\n                {\"along\": {\"frame\": \"x\"}, \"count\": 2, \"distance\": \"40 mm\", \"extent\": true}]}\n{\"cmd\": \"sketch3d.circular_pattern\", \"sketch\": \"F1\", \"entities\": [\"c3\"],\n \"axes\": [{\"axis\": {\"reference\": {\"body\": \"F2.b0\", \"edge\": \"E{…}\"}}, \"count\": 6, \"angle\": \"360 deg\"},\n          {\"axis\": {\"frame\": \"x\"}, \"count\": 3, \"angle\": \"90 deg\", \"symmetric\": true}]}\n→ {\"pattern\": \"k9\", \"entities\": [...], \"points\": [...], \"curves\": [...],\n   \"constraints\": [\"k9\"], \"parameters\": [...], \"status\": {...}}\n{\"cmd\": \"sketch3d.edit_pattern\", \"sketch\": \"F1\", \"pattern\": \"k9\",\n \"directions\": [{\"along\": {\"reference\": \"z\"}, \"count\": 5},\n                {\"along\": {\"frame\": \"x\"}, \"count\": 2, \"distance\": \"-25 mm\"}]}\n```\n\n- **Deleting.** Deleting an original deletes its copies; `sketch3d.remove`\n  of the pattern's `k<n>` removes the pattern and leaves its copies,\n  unbound. A copy deleted stays out of its instance: `copies[].deleted`\n  lists the originals whose copy there was deleted, and\n  `sketch3d.edit_pattern` does not make it again while the instance stays.\n  An instance whose copies were all deleted is kept with `deleted` alone,\n  and stays out after an edit too. An instance that the edit takes away\n  goes with its list; one that it makes anew is whole.\n",
+    "truncated": false
+  }
+]

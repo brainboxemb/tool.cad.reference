@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "set_body_visible",
+    "path": "Visibility and display",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Shows or hides a body, or makes its visibility follow a condition; one of visible and expression. Its reference: model_reference {\"command\": \"set_body_visible\"}.",
+      "examples": [
+        {
+          "cmd": "set_body_visible",
+          "uid": "F2.b0",
+          "visible": false
+        },
+        {
+          "cmd": "set_body_visible",
+          "expression": "Lid == 'Yes'",
+          "uid": "F2.b0"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_body_visible"
+        },
+        "expression": {
+          "description": "Instead of visible: a condition the visibility follows (Lid == 'Yes'); \"\" removes it",
+          "type": "string"
+        },
+        "uid": {
+          "description": "The body (its uid, F2.b0)",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "visible": {
+          "description": "Shown or hidden",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid"
+      ],
+      "title": "set_body_visible",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Visibility and display",
+    "sections": [],
+    "text": "Visibility and display\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_body_visible` | `uid`, `visible`, or `expression`: a condition of parameters, the body shown while it holds (Show When; [Bindings](core.md#bindings-values-from-expressions)) | undo step `Hide Body1` / `Show Body1`, `Show Body1 When` with `expression`; the body must exist at the marker |\n\n## Bindings: values from expressions\n\n| Set by | `expression` | Undo step |\n|---|---|---|\n| `set_body_appearance` | a text: an appearance id, else the name of one appearance (`switch(Color; 'Black'; 'paint_black'; 'White'; 'Paint - White'; 'plastic_white')`) | `Set Appearance of Body1` |\n| `set_face_appearance` | as above, for the faces given | `Set Appearance of Face of Body1` |\n| `set_body_material` | a text: a material id, else the name of one material | `Set Material of Body1` |\n| `set_body_visible` | a condition: shown while it holds | `Show Body1 When` |\n\n```json\n{\"cmd\": \"suppress_feature\", \"uid\": \"F3\", \"expression\": \"Holes == 'No'\"}\n{\"cmd\": \"set_body_visible\", \"uid\": \"F2.b0\", \"expression\": \"Lid == 'Yes'\"}\n{\"cmd\": \"set_occurrence_visible\", \"occurrence\": \"O1\", \"expression\": \"w > 40 mm\"}\n```\n\n#### Feature definitions > thicken > Hiding the thickened surface bodies\n\nA command that makes a `thicken` start to thicken a surface body\n(`add_feature` of a Thicken, or an `edit_feature` that gives one a body of\n`bodies` it did not thicken before) hides that body in the same undo step,\nso that the view shows the solid made of it, as a sketch hides when a\nfeature first uses it: the body's `visible` becomes false (the `bodies`\nquery lists it with `\"visible\": false`). The body stays in the design with\nits faces and their names; Undo shows it again, and `set_body_visible`\nshows it.\n\n## Thicken hides its surfaces\n\nA command that makes a `thicken` start to thicken a surface body (`add_feature` of a\nThicken, or an `edit_feature` that gives one a body of `bodies` it did not\nthicken before) hides that body in the same undo step, so that the view\nshows the solid made of it, as a\nsketch hides when a feature first uses it: the body's `visible` becomes\nfalse (the `bodies` query lists it with `\"visible\": false`). The body\nstays in the design with its faces and their names; Undo shows it again,\nand `set_body_visible` shows it. Which Thicken thickens which body is\ncompared before and after the command, so an edit that keeps them (another\nthickness, the operation), a recompute and a reopen leave a body shown by\nhand shown; another Thicken of the body hides it again. A body that is\nhidden already, or whose visibility follows a condition (`visible_when`),\nkeeps it. So does a body of which only some faces are thickened (`faces`);\none whose picked faces are all it has hides. The `participants`, and\nthe bodies a join, cut or intersection without participants works on,\nkeep their visibility; deleting or suppressing the Thicken later leaves\nthe body's visibility as it is. The `.solidcraft` import shows a\nthickened surface again unless the file names it among its hidden bodies.\n\n### Visibility and display > View › Show of the whole design\n\n- A hidden kind is left out of the view in every component, linked ones\n  included: `origins` the design's origin planes, axes and point and the\n  joint origins, `planes` the construction planes, `axes` the construction\n  axes and coordinate systems, `points` the construction points, `curves`\n  the Intersection Curves and the other curve features drawn with the\n  construction geometry, `planar_sketches` and `sketches_3d` the sketches,\n  `surface_bodies` and `mesh_bodies` the bodies of those kinds (by the\n  kernel's kind, the `bodies` query's `kind`: `sheet` and `mesh`), `joints`\n  the frames of joints and as-built joints, `annotations` the design's\n  annotations. A hidden surface or mesh body is not `visible` in the\n  `instances` query and not `shown`: File › Export's Visible bodies leaves\n  it out. No light bulb (`set_feature_visible`, `set_body_visible`,\n  `set_occurrence_visible`, `set_origin_visible`) changes: showing the kind\n  again shows what the light bulbs show.\n\n### Visibility and display > The eyes of a component's folders\n\n- A hidden folder leaves everything in it out of the view: `bodies` the\n  component's bodies (the `instances` query and what reads it, as an\n  occurrence's light bulb does; the command previews too), `sketches` its\n  sketches (planar and 3D), `construction` its construction planes, axes,\n  points and Intersection Curves, `origins` the component's origin and\n  joint origins. The component's folder is one for all its occurrences.\n  No item's own light bulb (`set_feature_visible`, `set_body_visible`)\n  and no body's Show When condition changes, and they can still be\n  changed while the folder is hidden: showing the folder again shows what\n  they show.\n",
+    "truncated": false
+  }
+]

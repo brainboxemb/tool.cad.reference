@@ -1,0 +1,146 @@
+[
+  {
+    "id": "timeline.add",
+    "input": {
+      "$defs": {
+        "RecordedFeature": {
+          "description": "A feature as the design file and timeline.inspect hold it: {type, name?, id?, \u2026}. The name is kept even when another feature has it; the id is kept, and refused when another feature has it. `design_units` (mm, cm, m, in or ft, as timeline.inspect gives it) says what arithmetic without a unit was typed in: `1/4` from a design in inches keeps its size in a design with other units. Without it, it is read in this design's units. Whether the rest is a feature is the command's to check.",
+          "type": "object"
+        },
+        "StepParams": {
+          "description": "Model parameters the feature's sketch dimensions use.",
+          "items": {
+            "properties": {
+              "comment": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expression": {
+                "anyOf": [
+                  {
+                    "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "description": "Its value: a number or an expression that is not blank."
+              },
+              "name": {
+                "description": "The parameter's name.",
+                "type": "string"
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "expression"
+            ],
+            "type": "object"
+          },
+          "maxItems": 40000,
+          "type": "array"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Append one recorded feature to the timeline, as the design file holds it, so every feature\nkind replays exactly: the same ids, names, parameter names and stored edge and face names (the\nsteps `timeline.export_script` writes). It goes at the timeline marker. One undo step.",
+      "properties": {
+        "feature": {
+          "$ref": "#/$defs/RecordedFeature",
+          "description": "The feature, as a design file or `timeline.inspect` has it."
+        },
+        "format": {
+          "description": "The design format the feature is written in, as a design file's `format` names it\n(`solidcraft/N`). The format steps between it and this build's run on the feature, as they\nrun on a design of that format as it opens, so a feature recorded by an older build keeps\nthe result it had there (#34235). A replayed script gives each step that names none its\n`about.format`. A format newer than this build's has no steps to run here, and the feature\nis read as this build reads its own. Default: this build's format.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "format_pending": {
+          "description": "The pending format changes the feature already has, as a design file's `format_pending`\nlists them (a replayed script's `about.format_pending`); only with `format`. Default: none.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1000,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "params": {
+          "$ref": "#/$defs/StepParams",
+          "description": "The model parameters its sketch dimensions use, each {name, expression, unit?, comment?}.\nDefault: none."
+        }
+      },
+      "required": [
+        "feature"
+      ],
+      "title": "AddParams",
+      "type": "object"
+    },
+    "label": "Add Recorded Feature",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `timeline.add` returns.",
+      "properties": {
+        "error": {
+          "description": "Why it did not build, or null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "feature": {
+          "description": "The new feature, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "warning": {
+          "description": "A warning from building it, or null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "feature",
+        "name",
+        "error",
+        "warning"
+      ],
+      "title": "AddResult",
+      "type": "object"
+    },
+    "params": "feature: a feature as the design file and timeline.inspect hold it ({type, name?, id?, \u2026}; the name is kept even when another feature has it, the id is kept and refused when another feature has it, so later steps can refer to them; design_units, which timeline.inspect gives, is the unit its arithmetic without one was typed in: 1/4 from a design in inches stays 1/4 in here); params?: [{name, expression, unit?, comment?}] (the model parameters its sketch dimensions use); format?: the design format the feature is written in (solidcraft/N, default this build's; the format steps from it run on the feature as they run on a design of that format as it opens; a replayed script gives each step its about.format; a newer format is read as this build's); format_pending?: [names] (the pending changes that format has, as a design file's format_pending; only with format); the feature goes at the marker \u2192 feature, name, error, warning",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

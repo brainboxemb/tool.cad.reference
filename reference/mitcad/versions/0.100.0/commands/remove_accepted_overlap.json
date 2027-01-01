@@ -1,0 +1,50 @@
+[
+  {
+    "brief": false,
+    "command": "remove_accepted_overlap",
+    "path": "Accepted overlaps",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Accepts overlaps no more: the interference query lists them under pairs again. Those accepted in a linked design are changed there. One undo step. Its reference: model_reference {\"command\": \"remove_accepted_overlap\"}.",
+      "examples": [
+        {
+          "cmd": "remove_accepted_overlap",
+          "ids": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "remove_accepted_overlap"
+        },
+        "ids": {
+          "description": "Their ids in the interference query's accepted",
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cmd",
+        "ids"
+      ],
+      "title": "remove_accepted_overlap",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Accepted overlaps",
+    "sections": [],
+    "text": "Accepted overlaps\n\n| Command | Fields | Result |\n|---|---|---|\n| `remove_accepted_overlap` | `ids` | none; undo step `Stop Accepting Overlap` / `Stop Accepting 3 Overlaps` |",
+    "truncated": false
+  }
+]

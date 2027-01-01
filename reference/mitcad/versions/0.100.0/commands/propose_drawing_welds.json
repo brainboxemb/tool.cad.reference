@@ -1,0 +1,96 @@
+[
+  {
+    "brief": false,
+    "command": "propose_drawing_welds",
+    "path": "Weld symbols on drawing views > `propose_drawing_welds`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Proposes a weld symbol for each BUILD joint of the given members (all the view shows when left out) whose parts the view shows: a fillet round the meeting part's section, all around where the joint closes, on an edge of the joint. Proposing again keeps edited proposals, adds new joints' and removes those of joints no longer there. One undo step. Its reference: model_reference {\"command\": \"propose_drawing_welds\"}.",
+      "examples": [
+        {
+          "cmd": "propose_drawing_welds",
+          "drawing": "D1",
+          "view": 1
+        },
+        {
+          "cmd": "propose_drawing_welds",
+          "drawing": "D1",
+          "members": [
+            "C2",
+            "C3"
+          ],
+          "view": 1,
+          "weld": {
+            "arrow_side": {
+              "size": 4,
+              "symbol": "fillet"
+            },
+            "tail": "135"
+          }
+        },
+        {
+          "cmd": "propose_drawing_welds",
+          "drawing": "D1",
+          "from_model": true,
+          "view": 1
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "propose_drawing_welds"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        },
+        "from_model": {
+          "description": "The symbols of the model's Weld features instead of BUILD's joints (mitcad#2644): each built weld whose first part the view shows, as its definition gives it; picks limit them to the welds of the parts picked; members and weld are refused",
+          "type": "boolean"
+        },
+        "members": {
+          "description": "The members (BUILD parts) by their components; every joint the view shows when left out",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "picks": {
+          "description": "Instead of members or with them: picks on the view (as an annotation's), each the member its body is of",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "view": {
+          "description": "The view by its id in the drawing (the drawing query lists them)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weld": {
+          "description": "The weld each new proposal gets (sizes, tail); a fillet on the arrow side when left out (model_reference {\"section\": \"Weld symbols on drawing views\"})",
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "view"
+      ],
+      "title": "propose_drawing_welds",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`propose_drawing_welds`",
+    "sections": [
+      "`propose_drawing_welds`"
+    ],
+    "text": "Weld symbols on drawing views > `propose_drawing_welds`\n\n| Command | Fields | Result |\n|---|---|---|\n| `propose_drawing_welds` | `drawing`, `view`, `members` (components of BUILD parts) and/or `picks` (annotation picks on the view, each the member its body is of); every joint the view shows when both are left out; `weld` (what each new proposal gets; a fillet on the arrow side when left out); `from_model` (the model's Weld features instead of BUILD's joints) | `annotations` (the new ids), `updated` (proposals whose edge was found again), `removed` (proposals of joints no longer there), `skipped` (`{\"joint\", \"why\"}`); one undo step `Propose weld symbol 3 in Drawing1`, `Propose 4 weld symbols in Drawing1`, `Update the proposed weld symbols of Drawing1`; nothing changed, no step |\n\n#### Feature definitions > weld > Weld symbols from the model's welds\n\nThe symbols proposed from the model's Weld features (`propose_drawing_welds`\nwith `\"from_model\": true`):\n[`propose_drawing_welds`](drawing-annotations.md#propose_drawing_welds).\nwelds that are not built or not in the design; all in one undo step.\n\n# Drawing annotations\n\nEach command and query of this topic has one entry, a heading with its\nname: [`add_annotation`](#add_annotation), [`edit_annotation`](#edit_annotation),\n[`delete_annotation`](#delete_annotation), [`annotations`](#annotations-1),\n[`next_datum_letter`](#next_datum_letter),\n[`geometric_characteristics`](#geometric_characteristics),\n[`set_annotation_text_height`](#set_annotation_text_height),\n[`annotation_text_height`](#annotation_text_height) (the model's\nannotations); [`add_drawing_annotation`](#add_drawing_annotation),\n[`edit_drawing_annotation`](#edit_drawing_annotation),\n[`delete_drawing_annotation`](#delete_drawing_annotation),\n[`propose_drawing_welds`](#propose_drawing_welds),\n[`drawing_pick`](#drawing_pick), [`drawing_snap`](#drawing_snap),\n[`drawing`](#drawing) (a drawing's annotations, picks and sheets);\n[`edit_drawing_sheet`](#edit_drawing_sheet),\n[`edit_drawing_title_block`](#edit_drawing_title_block) (sheets and title\nblocks); [`sheet_metal_list`](#sheet_metal_list). The sections before\nthe entries say what the entries share: the annotations' fields, the\npicks on a drawing's views, the annotation types and how they are drawn.\n\n## Weld symbols on drawing views\n\nA drawing annotation of the type `weld` on a view, drawn by the drawing's\nstandard (`edit_drawing`'s `standard`, a template's default): **ISO 2553**\nunder `iso`, **AWS A2.4** under `asme`. [`propose_drawing_welds`](#propose_drawing_welds)\nproposes them for BUILD's joints or the model's welds.\n",
+    "truncated": false
+  }
+]

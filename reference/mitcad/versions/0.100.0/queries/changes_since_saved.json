@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Queries",
+    "permitted": true,
+    "purpose": "Lists the changes made since the document was last saved, as the labels of their undo steps, or tells that they are not known.",
+    "query": "changes_since_saved",
+    "section": "Queries",
+    "sections": [],
+    "text": "Queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `changes_since_saved` | | `known` (the state last marked saved is on the undo or redo stack, or is this one), `steps`: oldest first, the labels of the undo steps made since (`Change d3`), or `Undo <label>` for those undone since, leaving out those that changed only what is isolated; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo) |\n\n### Commands > Undo, revisions and the saved state\n\n- A design that only its opening changed (`Document::mark_opened`,\n  `Document::only_opening_changed`: `mark_saved` with `names_replaced`)\n  is `modified`, as its file has the old names. Nobody edited it, and\n  opening the file again changes it the same way. An undo back to that\n  state is so again, and `changes_since_saved` counts the steps from it.\n",
+    "truncated": false
+  }
+]

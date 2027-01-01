@@ -1,0 +1,43 @@
+[
+  {
+    "brief": false,
+    "command": "import_configuration_rows_csv",
+    "path": "Configurations: options, rows and rules > Filling a closed table",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Imports the configuration table's rows from CSV text. Result: what it did (as the configuration_rows_csv_preview query), moves. Its reference: model_reference {\"command\": \"import_configuration_rows_csv\"}.",
+      "examples": [
+        {
+          "cmd": "import_configuration_rows_csv",
+          "csv": "size,d [mm],k [mm]\r\nM3,3,1.86\r\n"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "import_configuration_rows_csv"
+        },
+        "csv": {
+          "description": "The CSV text, read as a table CSV: the first column of values is the key option; Name, Designation, Part Number and Supplier URL fill the rows' fields",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "csv"
+      ],
+      "title": "import_configuration_rows_csv",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Filling a closed table",
+    "sections": [],
+    "text": "Configurations: options, rows and rules > Filling a closed table\n\n| Command | Fields | Result |\n|---|---|---|\n| `import_configuration_rows_csv` | `csv` | what it did, as the preview, and `moves` (the cascade's, as `generate_configuration_rows`'s; empty when nothing changed); one undo step `Import Configuration Rows`, none when the table is already as the file has it; nothing recomputed |\n\n### Configurations: options, rows and rules > Filling a closed table\n\n| Query | Fields | Result |\n|---|---|---|\n| `configuration_rows_csv` | none | `csv`: the rows as CSV, `rows`: their number |\n| `configuration_rows_csv_preview` | `csv` | what `import_configuration_rows_csv` would do (the answer below); nothing changes |\n\n```json\n{\"query\": \"configuration_rows_csv\"}\n{\"query\": \"configuration_rows_csv_preview\", \"csv\": \"size,d [mm],k [mm]\\r\\nM3,3,1.86\\r\\n\"}\n{\"cmd\": \"import_configuration_rows_csv\", \"csv\": \"size,d [mm],k [mm]\\r\\nM3,3,1.86\\r\\n\"}\n```\n\nThe file is read as a table CSV is ([Tables as CSV](#tables-as-csv): UTF-8,\nRFC 4180 quoting, semicolons, units in the header's brackets, decimal\ncommas, inferred columns, free names, at most 10 000 rows and 100\ncolumns).\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "brief": false,
+    "path": "2D drafting > Images and PDF underlays > `drafting_convert_pdf`, `drafting_pdf_conversion`",
+    "permitted": true,
+    "purpose": "Tells what converting a drawing's PDF underlay to entities would make, without changing anything: how many lines, polylines, fills and texts, how many texts stay as outlines, what is left out, and whether the page has more than is converted. A page with nothing to convert is refused with the reason.",
+    "query": "drafting_pdf_conversion",
+    "section": "`drafting_convert_pdf`, `drafting_pdf_conversion`",
+    "sections": [
+      "`drafting_convert_pdf`, `drafting_pdf_conversion`"
+    ],
+    "text": "#### `drafting_convert_pdf`, `drafting_pdf_conversion`\n\n```json\n{\"cmd\": \"drafting_convert_pdf\", \"drawing\": \"D1\", \"handle\": \"2B\"}\n{\"query\": \"drafting_pdf_conversion\", \"drawing\": \"D1\", \"handle\": \"2B\"}\n```\n\n- Replaces one PDF underlay with what it shows of its page, one undo step\n  (`Convert a PDF`); `sheet` as above. The entities take its place in the\n  draw order, on its layer, at its position, scale and rotation, in the\n  drawing's unit. Other underlays of the page stay, and the PDF file is not\n  touched; the page's definition goes with its last underlay.\n- Strokes become `LINE`s and `LWPOLYLINE`s (a closed one stays closed) with\n  the page's color and the nearest standard line weight, fills solid\n  `HATCH`es with their holes, texts `TEXT`s at their place, height and width\n  in a text style of their font's family. The letters a text was drawn with\n  are then left out.\n- Only what is visible: the layers the underlay shows, inside the page, its\n  clipping paths and the underlay's clip boundary, cut there. A white\n  background of the whole page is left out. The underlay's fade and contrast\n  are not kept; a monochrome one's entities have its own color.\n- Limits: curves are the polylines the reader makes of them (0.05 mm on the\n  page), each dash of a dashed line is a line, bold and italic are not kept,\n  and at most 200,000 entities are made. Images, shadings and patterns\n  MitCad does not draw, and texts in a font that is not embedded and not\n  read or that a clip cuts, are left out. A text whose letters the file does\n  not name, or drawn with outlines that a clip cuts, stays as outlines, and\n  so does an outlined text of a page attached before this conversion was\n  there: attach the page again.\n- Result: `drawing`, `handles`, `lines`, `polylines`, `closed` (of the\n  polylines), `fills`, `texts`, `texts_as_outlines`, `left_out` (`images`,\n  `texts`, `shadings`), `truncated` and `notes` (what is left out, in\n  sentences). The query gives the same without `handles` and changes\n  nothing.\n- Refused, with nothing changed: another entity, one on a locked layer, a\n  page that was not read, and a page with nothing to convert (`The PDF page\n  is an image, with no lines or texts to convert. The PDF is unchanged.`).\n\nCode: `core/drafting/src/underlay/convert.rs`; tests:\n`core/model-tests/api/src/drafting_convert_pdf_8119_tests.rs`.\n\n",
+    "truncated": false
+  }
+]

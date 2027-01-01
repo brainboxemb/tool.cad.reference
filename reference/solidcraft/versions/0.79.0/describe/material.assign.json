@@ -1,0 +1,116 @@
+[
+  {
+    "id": "material.assign",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "material"
+          ]
+        },
+        {
+          "required": [
+            "entry"
+          ]
+        }
+      ],
+      "description": "Give bodies a physical material (a built-in one, or one made with `material.create`), which\ntheir mass and density come from. One undo step.",
+      "not": {
+        "required": [
+          "material",
+          "entry"
+        ]
+      },
+      "properties": {
+        "bodies": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "minItems": 1,
+              "type": "array"
+            }
+          ],
+          "description": "The bodies, by name: one or a list, at least one, each an existing body."
+        },
+        "entry": {
+          "description": "A library material entry's id (`library.entry.list`), in place of `material`: it is copied\ninto the design with a receipt (`library.entry.status`) and assigned in the same undo step.\nOne of SolidCraft's old built-in materials (Steel, ...) is named, not copied.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "material": {
+          "description": "The material's name (Steel, Aluminum, ABS Plastic, \u2026, or one made with `material.create`;\n`material.list` lists them). Letter case and spaces at either end don't matter.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bodies"
+      ],
+      "title": "MaterialAssignParams",
+      "type": "object"
+    },
+    "label": "Physical Material",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `material.assign` returns.",
+      "properties": {
+        "bodies": {
+          "description": "The bodies that got the material.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "entry": {
+          "description": "The library entry given, when `entry` named the material.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "material": {
+          "description": "The material's name as the design has it.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reused": {
+          "description": "Whether an earlier copy of the entry was used; absent when nothing was copied (an old\nbuilt-in material is named, not copied).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "bodies",
+        "material"
+      ],
+      "title": "MaterialAssignResult",
+      "type": "object"
+    },
+    "params": "bodies: [names]; material: name (Steel, Aluminum, ABS Plastic, \u2026, or one made with material.create; `material.list`) | entry: a library entry's id (library.entry.list), copied into the design with its receipt in the same undo step (an old built-in material is named, not copied) \u2192 entry?, reused?",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

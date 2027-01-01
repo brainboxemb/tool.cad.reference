@@ -1,0 +1,194 @@
+[
+  {
+    "brief": false,
+    "command": "add_drawing_link",
+    "path": "Leaders and offsets between a sheet's views > `add_drawing_link`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Links what two views of a sheet show (mitcad#5816), one undo step (Add Linked Leader, Add Offset). A leader: a thin line from the second point to an arrowhead on the first, its text at the second, both ends following their views and drafted items whenever they move. An offset: drives the second point's view along the sheet's x or y so that the second point lies distance from the first (the distance there is now when left out), held after every later change; two offsets of a view along both axes hold it in place. Each point is a pick of a design view, a point of the drafting a model space view shows (a block reference's too), or a point of the sheet. Result: drawing, sheet, link (its id) and entry (as drawing_links lists it). Its reference: model_reference {\"command\": \"add_drawing_link\"}.",
+      "examples": [
+        {
+          "cmd": "add_drawing_link",
+          "drawing": "D1",
+          "first": {
+            "at": [
+              120,
+              140
+            ],
+            "view": 1
+          },
+          "second": {
+            "entity": "2A",
+            "point": [
+              10,
+              5
+            ],
+            "view": 2
+          },
+          "sheet": 0,
+          "type": "leader"
+        },
+        {
+          "axis": "x",
+          "cmd": "add_drawing_link",
+          "distance": 1000,
+          "drawing": "D1",
+          "first": {
+            "entity": "2A",
+            "point": [
+              0,
+              0
+            ],
+            "view": 2
+          },
+          "second": {
+            "at": [
+              120,
+              140
+            ],
+            "view": 1
+          },
+          "sheet": 0,
+          "type": "offset"
+        }
+      ],
+      "properties": {
+        "axis": {
+          "description": "An offset's axis on the sheet",
+          "enum": [
+            "x",
+            "y"
+          ],
+          "type": "string"
+        },
+        "cmd": {
+          "const": "add_drawing_link"
+        },
+        "distance": {
+          "description": "An offset's distance from the first point to the second along its axis, signed, in the first point's space: the drafting's unit on a model space view, model millimeters on a design view, paper millimeters on the sheet",
+          "type": "number"
+        },
+        "drawing": {
+          "description": "The drawing, by id (D1) or name",
+          "type": "string"
+        },
+        "first": {
+          "additionalProperties": false,
+          "description": "A leader's arrowhead; an offset's fixed point",
+          "properties": {
+            "at": {
+              "description": "A click on the view (sheet millimeters): the pick nearest it on a design view, the drafting's snap point on a model space view; without view, the point of the sheet",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "entity": {
+              "description": "On a model space view: a drafted item of the model space by its handle, with point",
+              "type": "string"
+            },
+            "pick": {
+              "description": "On a design view: a pick of its model, as the drawing_pick query answers it (a center line's point along it too)",
+              "type": "object"
+            },
+            "point": {
+              "description": "On a model space view: the item's point in the model space (the drawing's unit), with entity",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "view": {
+              "description": "The view the point is on; left out, a point of the sheet",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "second": {
+          "additionalProperties": false,
+          "description": "A leader's other end; the point whose view an offset moves",
+          "properties": {
+            "at": {
+              "description": "A click on the view (sheet millimeters): the pick nearest it on a design view, the drafting's snap point on a model space view; without view, the point of the sheet",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "entity": {
+              "description": "On a model space view: a drafted item of the model space by its handle, with point",
+              "type": "string"
+            },
+            "pick": {
+              "description": "On a design view: a pick of its model, as the drawing_pick query answers it (a center line's point along it too)",
+              "type": "object"
+            },
+            "point": {
+              "description": "On a model space view: the item's point in the model space (the drawing's unit), with entity",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "view": {
+              "description": "The view the point is on; left out, a point of the sheet",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "sheet": {
+          "description": "The sheet (from 0) both points are on",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "text": {
+          "description": "A leader's text at its second end; an empty one takes it away",
+          "type": "string"
+        },
+        "type": {
+          "description": "A linked leader or a driving offset",
+          "enum": [
+            "leader",
+            "offset"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "sheet",
+        "type",
+        "first",
+        "second"
+      ],
+      "title": "add_drawing_link",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "`add_drawing_link`",
+    "sections": [
+      "`add_drawing_link`"
+    ],
+    "text": "### `add_drawing_link`\n\n```json\n{\"cmd\": \"add_drawing_link\", \"drawing\": \"D1\", \"sheet\": 0, \"type\": \"leader\",\n \"first\": {\"view\": 1, \"at\": [120, 140]},\n \"second\": {\"view\": 2, \"entity\": \"2A\", \"point\": [10, 5]}, \"text\": \"V1\"}\n{\"cmd\": \"add_drawing_link\", \"drawing\": \"D1\", \"sheet\": 0, \"type\": \"offset\",\n \"first\": {\"view\": 2, \"entity\": \"2A\", \"point\": [0, 0]},\n \"second\": {\"view\": 1, \"at\": [120, 140]}, \"axis\": \"x\", \"distance\": 1000}\n```\n\n- `type`: `leader` or `offset`; `first` and `second` the two points as\n  above, on views of `sheet`.\n- A leader: `text` (optional), no `axis` or `distance`.\n- An offset: `axis` (`x` or `y`) and `distance`; left out, the distance\n  there is now (a view dropped in place and then held there). Its\n  second point is on the view it moves, not on the first point's view.\n- Refused in words: an offset of a view kept in line with its parent\n  along that axis (a projected view beside or above it: hold it along\n  the other axis or turn its alignment off), one held along that axis\n  by another offset already, an offset whose first point would move\n  with the view it moves (the view itself, a view from it, or one held\n  to it), a point that is not found (nothing to hold on to near a\n  click, an item gone, a point outside the view's window).\n- One undo step, `Add Linked Leader` or `Add Offset`; the view moved by\n  the offset with it. Answer: `drawing`, `sheet`, `link` (its id, the\n  drawing's own, apart from its annotations' and views') and `entry` (as\n  `drawing_links` lists it).\n\n\n### Leaders and offsets between a sheet's views > `edit_drawing_link`\n\n`first`, `second` (picked again), a leader's `text` (an empty one takes\nit away), an offset's `axis` and `distance`; at least one. The view\nmoves to hold the offset as edited. One undo step, `Edit Linked Leader`\nor `Edit Offset`. Refused as `add_drawing_link` is, and for an axis or a\ndistance of a leader, a text of an offset.\n\n### Leaders and offsets between a sheet's views > `drawing_link_distance` query\n\nAn offset's distance as the space it is measured in writes it, and one\ntyped as it is read there: of an offset of the drawing\n(`link`: the distance it holds), or of one to be made (`first`, `second`\nand `axis` as `add_drawing_link` takes them: the distance there is now).\nChanges nothing. Answer:\n\n- `distance`: in the offset's own measure, as the commands take it (the\n  drafting's unit from a plan, the model's millimetres from a design view,\n  paper millimetres from the sheet);\n\n- `shown`: written so that it can be typed again: from a plan in the\n  drawing's drafting unit and length format (`12'-6\"`), from a design view\n  in the design's length unit and Length Display, from the sheet as\n  decimals of the drawing's Paper Units, else the sheet's Units, else the\n  design's;\n\n- `unit`: the unit a plain number is typed in there (`inches`,\n  `millimeters`, …);\n\n- `typed`, with `text`: the distance typed, in the same measure as\n  `distance`; `null` for a text that is no length. Read as the drafting\n  commands read a length: a number or a fraction in that unit, or feet and\n  inches in any (`12'6\"`, `1'-6 1/2\"`, `6\"`), signed.\n",
+    "truncated": false
+  }
+]

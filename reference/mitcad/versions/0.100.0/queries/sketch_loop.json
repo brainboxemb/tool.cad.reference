@@ -1,0 +1,13 @@
+[
+  {
+    "brief": false,
+    "path": "Sketch-wide behaviour > The closed loop of a sketch curve",
+    "permitted": true,
+    "purpose": "Gives the closed loop of a sketch that a curve belongs to.",
+    "query": "sketch_loop",
+    "section": "The closed loop of a sketch curve",
+    "sections": [],
+    "text": "### The closed loop of a sketch curve\n\n`{\"query\": \"sketch_loop\", \"sketch\": \"F1\", \"curve\": \"c3\"}`\n(`core/model-api/src/sketch_loop.rs`, `mitcad_model::sketch::loops`)\nanswers `{\"curves\": [\"c3\", \"c6\", \"c8\", \"c10\"]}`: the curves of the\nsmallest closed loop the curve bounds, each once, in the loop's order;\nwhat a double-click on the curve selects in the app (app/COMMANDS.md,\n\"Chain selection by a double-click\"). The curves of the picked one's\nkind (construction or not; never both, the sketch's axes and texts left\nout) are arranged as profile regions are (`core/sketch/src/regions.rs`):\ncut at their crossings, dangling and bridging pieces dropped. Of the\nregions whose outer loop runs along the curve, the one whose outer loop\nencloses the least area (its holes counted in) gives the loop, so it\npasses points where more than two curves meet: on a rectangle with a\nline leaving one corner, a side gives the four sides. `curves` is empty\nwhen the curve bounds no loop (that line, an open polyline), and for a\npoint or an id the sketch's curves lack. The geometry is the `sketch`\nquery's: the last evaluation's solve, else solved by the query, linked\nprojections where their sources are; a sketch that does not solve is an\nerror.\n\nTests: `core/sketch/src/loops.rs` (a rectangle with a line leaving a\ncorner, an open polyline, a side two rectangles share, a loop with a\nlarge hole beside a smaller one, a lone circle) and\n`core/model-tests/sketch-points/src/sketch_loop_1541_tests.rs` (the query,\nwith a construction line that closes a triangle with normal sides).\n\n",
+    "truncated": false
+  }
+]

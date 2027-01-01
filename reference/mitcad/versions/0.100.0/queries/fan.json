@@ -1,0 +1,17 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "fan",
+      "uid": "F1"
+    },
+    "path": "Fan: axial, ducted and blower > A fan in numbers",
+    "permitted": true,
+    "purpose": "Gives what a Fan is, or the previewed one: its kind and bodies, where each blade stands, the hub, the opening and the gap round the rotor, the swept and the outlet area, a wheel's and a spiral housing's sizes, the ways it turns and the air goes, and notes such as blade counts with a common factor.",
+    "query": "fan",
+    "section": "A fan in numbers",
+    "sections": [],
+    "text": "### A fan in numbers\n\n```json\n{\"query\": \"fan\", \"uid\": \"F1\"}\n```\n\nWith `\"preview\": true` instead of `uid` it is of the previewed definition,\nwhose preview report has the same as `fan`. The blades' sections come from\n[`propeller_blade`](#the-blade-in-numbers), and the [station\ncommands](#station-commands) work on an axial and a ducted fan too.\n\n| Field | Meaning |\n|---|---|\n| `kind`, `rotation`, `parts`, `diameter`, `blades`, `hub_diameter`, `hub_length`, `tip_ring`, `stator_blades` | as defined (mm), and the bodies it makes |\n| `blade_angles_deg`, `evenly_spaced` | where each blade stands from the first one. Uneven ones are balanced: the blades' center of mass lies on the shaft |\n| `opening_diameter`, `tip_gap` | the opening the rotor turns in |\n| `swept_area`, `outlet_area` | mm²: between the hub and the diameter, and the free area at the end of a duct or a spiral's outlet |\n| `wheel`, `scroll` | a blower's sizes; `scroll.start_radius` and `end_radius` are the spiral's inside at the tongue and after its turn, `outlet` the middle of the outlet's end |\n| `center`, `axis`, `blade_direction`, `motion`, `back`, `front` | the middle of the hub, the way to where the air comes from, along the first blade, the way it moves, and the rotor's ends on the shaft, a spinner's as its whole tip even where the bore cuts it off |\n| `flow` | the way the air leaves; not there of a wheel without a housing |\n| `notes` | what is worth knowing and no error: rotor and stator blade counts with a common factor, which makes the tone louder |\n| `uid`, `name`, `status`, `error` | the feature |\n\n\n## Simulation: fan performance\n\nA study of the kind `fan` gives the pressure a modelled fan makes over its flow\nat a rotation speed, with its shaft power and efficiency, and the thrust with\nwhich a rotor in a duct stands. It takes axial rotors in a duct or a frame,\nducted fans and blowers, made by [Fan](solid-features.md#fan-axial-ducted-and-blower)\nor in any other way. Add the rotor and its housing: a blower's lid too.\n\n`fan` is the operating point and what may be set right about the fan found; the\nwhole object replaces the study's in `edit_simulation_study`. A study of another\nkind refuses it.\n\n`simulation_fan` tells the fan found before any solve, as `fan`; with `fan` in\nthe query it tells it for those values in place of the study's own:\n`{\"query\": \"simulation_fan\", \"study\": \"Fan1\", \"fan\": {\"gap\": 0.5}}`.\n\n`simulation_results` gives:\n\n- `fan` as above, `rotation_speed`, `air`, `tip_mach`, `units`, `warnings` and\n  `limits`.\n",
+    "truncated": false
+  }
+]

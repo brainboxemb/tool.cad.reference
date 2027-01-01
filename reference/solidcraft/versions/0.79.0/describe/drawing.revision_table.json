@@ -1,0 +1,100 @@
+[
+  {
+    "id": "drawing.revision_table",
+    "input": {
+      "$defs": {
+        "RowSet": {
+          "additionalProperties": false,
+          "description": "A row's texts as typed, and whether the table hides it: each left out stays as it is.",
+          "properties": {
+            "checker": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "designer": {
+              "type": "string"
+            },
+            "hidden": {
+              "description": "Hidden from the revision table; still the newest revision while it is the last row.",
+              "type": "boolean"
+            },
+            "revision": {
+              "description": "One line: a number, or letters when the drawing letters its revisions.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What `drawing.revision_table` takes.",
+      "properties": {
+        "first": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowSet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The texts of a first revision, added with the table when the drawing has no revision yet\n(its revision the drawing's first number unless given)."
+        },
+        "sheet": {
+          "description": "The sheet, by id or name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sheet"
+      ],
+      "title": "RevisionTableParams",
+      "type": "object"
+    },
+    "label": "Revision Table",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "A table on a sheet.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "record": {
+          "description": "The record, as the drawing saves it."
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "table": {
+          "type": "string"
+        },
+        "warnings": {
+          "description": "Its view's item numbers couldn't be saved, so they can still move, and why; an override just\ngiven that names no row.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "table",
+        "sheet",
+        "record"
+      ],
+      "title": "TableResult",
+      "type": "object"
+    },
+    "params": "sheet: id or name; first?: {revision?, description?, designer?, checker?, date?, hidden?}: when the drawing has no revision yet, its first row, added with the table (the revision, when not given, the drawing's first number) \u2192 as drawing.table.add with kind revision: the drawing's revision rows, at the sheet's bottom left. The ribbon's button gives the first row First Issue, today's date and Drawn the name last given. One undo step; no model is evaluated.",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

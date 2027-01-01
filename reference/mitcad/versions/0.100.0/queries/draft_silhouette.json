@@ -1,0 +1,19 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "bodies": [
+        "F2.b0"
+      ],
+      "query": "draft_silhouette"
+    },
+    "path": "Silhouette Curve from a draft analysis",
+    "permitted": true,
+    "purpose": "Gives the silhouette curve feature that the bodies and the pull direction of a draft analysis start, or why there is none.",
+    "query": "draft_silhouette",
+    "section": "Silhouette Curve from a draft analysis",
+    "sections": [],
+    "text": "Silhouette Curve from a draft analysis\n\n| Query | Fields | Result |\n|---|---|---|\n| `draft_silhouette` | `bodies` (at least one), `pull`, `occurrence`, `flip`, as a draft analysis has them | `left_out`: the bodies that are no solids, such as mesh bodies, and either `component` and `definition`, or `reason` |\n\n## Silhouette Curve from a draft analysis\n\n`draft_silhouette` tells which [`silhouette_curve`](sketch-3d.md#silhouette_curve)\nthe bodies and the pull of a [draft analysis](#draft-analysis) start. The\nanalysis colors triangles; the curve is computed on the exact faces, so the\nanalysis' `angle` and `refinement` have no part in it. The query changes\nnothing and reads no mesh.\n\n```json\n{\"query\": \"draft_silhouette\", \"bodies\": [\"F2.b0\", \"F4.b0\"], \"flip\": true}\n{\"component\": \"C0\", \"left_out\": [\"F4.b0\"],\n \"definition\": {\"type\": \"silhouette_curve\", \"bodies\": [\"F2.b0\"], \"direction\": \"z\", \"flip\": true}}\n```\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "brief": false,
+    "command": "reset_render_settings",
+    "path": "Render settings",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Gives the render settings their defaults. Result: changed. Its reference: model_reference {\"command\": \"reset_render_settings\"}.",
+      "examples": [
+        {
+          "cmd": "reset_render_settings"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "reset_render_settings"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "reset_render_settings",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Render settings",
+    "sections": [],
+    "text": "Render settings\n\n| Command | Fields | Result |\n|---|---|---|\n| `reset_render_settings` | | `changed`; the defaults, and no lights, undo step `Reset Render Settings` unless they are already; the shots stay |\n\n### Render settings > Render shots\n\n- At most 256 shots; ids and names are unique. Values out of range,\n  unknown fields, a camera that looks nowhere and unknown ids are refused\n  with the shot's place (``shots.shot1: up must not be along the line of\n  sight``); nothing changes then. `set_render_settings` has no `shots`,\n  and `reset_render_settings` keeps them: they are cameras, not settings.\n",
+    "truncated": false
+  }
+]

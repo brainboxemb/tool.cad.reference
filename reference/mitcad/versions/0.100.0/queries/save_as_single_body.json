@@ -1,0 +1,17 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "occurrence": "O1",
+      "query": "save_as_single_body"
+    },
+    "path": "Import and export > Saving an assembly as a single body",
+    "permitted": true,
+    "purpose": "Tells how many visible solid bodies saving the design or an occurrence as one body would take, the surface and mesh bodies it would leave out, and why nothing can be saved when that is so. Nothing changes.",
+    "query": "save_as_single_body",
+    "section": "Saving an assembly as a single body",
+    "sections": [],
+    "text": "Import and export > Saving an assembly as a single body\n\n| Query | Fields | Result |\n|---|---|---|\n| `save_as_single_body` | `occurrence` (as the command's) | `name`, `solids`, `surfaces`, `meshes`, `left_out`, `blocked` (why nothing can be saved, or null) |\n\n### Wing Structure: ribs and spars > Bodies, components and materials\n\n- **The reference wing** is left out of `properties` without `bodies`, of\n  parts lists, exports and prints that name no bodies; such an answer has\n  `left_out`, each with `body`, `name`, `reason`, `\"reference\": true` and\n  `reference_of`, the structure's name when it is in this design. An export of\n  the visible bodies, or of an occurrence, lists a wing that is among those\n  alone. `save_as_single_body` and a pack's component files list it too, and a\n  URDF package in `skipped`. In `bodies` and `instances` it has `reference`\n  and `reference_of`. Packs, title blocks, purge volumes, the build volume,\n  analyses and CAM setups that name no bodies, contact sets and a cable's\n  obstacles leave it out as well. A component picked as a whole stands for\n  its other bodies, and for the wing when it places nothing else. Named, it\n  is measured and written; a body item puts it\n  on a print plate, where it is printed and analysed. A design that links\n  this one takes it as a reference too. A copy of it (pasted, Move/Copy with\n  Copy, a Mirror or a pattern of bodies) is a reference when the same command\n  copies a body of its structure too, and a body as any other alone.\n\n### Import and export > Saving an assembly as a single body\n\n| Command | Fields | Result |\n|---|---|---|\n| `save_as_single_body` | `occurrence` (the occurrence path from the root, uids `O1/O4` or names `Arm:1/Pin:2`; empty or left out: the root), `path` (the design file to write), `name` (the body's name; left out: the design's root name, or the occurrence's component's name) | `path` (absolute), `occurrence`, `name`, `solids`, `surfaces`, `meshes`, `left_out` (below) |\n",
+    "truncated": false
+  }
+]

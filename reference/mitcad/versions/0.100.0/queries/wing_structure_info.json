@@ -1,0 +1,17 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "wing_structure_info",
+      "uid": "F2"
+    },
+    "path": "Wing Structure: ribs and spars > What does not fit",
+    "permitted": true,
+    "purpose": "Gives a wing structure's parts, of its feature or of a definition not made yet: each rib's place, outline and openings, each spar's axis, its edge stock, skins, joints and control surfaces, what does not fit and where, and which ribs a lost override can go to. It checks geometric fit, not strength.",
+    "query": "wing_structure_info",
+    "section": "What does not fit",
+    "sections": [],
+    "text": "Wing Structure: ribs and spars > What does not fit\n\n| Query | Fields | Answer |\n|---|---|---|\n| `wing_structure_info` | `uid`, a Wing Structure, or `def`, a definition not made yet; with both, `uid` is the feature that `def` edits | `counts`, `sides`, `ribs`, `spars`, `findings`, `unresolved` and `note`, below; for values that make no structure only `error`, a sentence, with `error_detail` and `places` where there are some, and `spars` (ids), `ribs` (the ids of rib groups) and `rib` (a rib's key) where it is about one of those. Nothing changes in the design |\n\n### Wing Structure: ribs and spars > Bodies, components and materials\n\n- **Bodies** have numbers made of what they are, so that names, materials and\n  later features stay with their rib when others come and go. `ribs[].body`\n  and `spars[].members[].body` of `wing_structure_info` give them:\n  `F2.b1000000` is the root rib of `r1`, `F2.b1001003` its rib `p1.3`,\n  `F2.b1000` the spar `s1`. A joined structure is `F2.b0`.\n\n### Wing Structure: ribs and spars > What does not fit\n\n```json\n{\"query\": \"wing_structure_info\", \"uid\": \"F2\"}\n```\n\n#### Wing edges, skins, joints > Joints\n\nAt a joint the station has two ribs, one on each side, and the spars, the edge\nstock and the skins end there, so that the two sides are bodies of their own;\nwith both halves a joint at the root gives each half its own root rib. The\njoiner's sockets are openings of the ribs with `joint` in place of `spar`. A\njoiner does not cut a spar: one in its way is told. `comes_off` of\n`wing_structure_info` is the direction in which the outer side leaves.\n\n#### Wing edges, skins, joints > Control surfaces\n\nThe surface is a body of its own with the wing's shape behind the hinge line;\nribs, skins and edge stock end in front of it. It keeps to one straight hinge\nline: one that would go over a bend of the wing is refused. Its two sides, the\nleaves and the pins stay separate bodies also in a `joined` structure, so that\na joint of the assembly can turn them. `motion` of `wing_structure_info` has\nthe angles and `ratio`, 1 or -1: how the side moves for one input.\n\n#### Wing edges, skins, joints > More findings\n\n`wing_structure_info` then also has `edges`, `skins`, `joints` and `controls`,\neach entry with its `members`: `key`, `name`, `body`, `uid`, `mirrored`,\n`material`, `stock`, and `outline`, `axis` or `hinge_line`. A rib has `stock`,\nand `lightening` (`id`, `width`, `height`, `outline`) when it has such\nopenings; a finding has `parts`, the ids of the edge stock, skins, openings,\njoints and control surfaces it is about, when there are some. `stock` is what a\npart is made from: `form` (`sheet`, `bar`, `rod`, `tube`, `rectangular_tube`,\n`block`, `shell`, `hardware`), its sizes, `length`, `end_angles` (radians, from\nsquare), `grain` and `flat`. A refusal names what it is about in `parts`.\n",
+    "truncated": false
+  }
+]
