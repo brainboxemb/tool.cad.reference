@@ -1,0 +1,37 @@
+[
+  {
+    "brief": false,
+    "command": "gravity.clear",
+    "path": "Gravity > Gravity commands and query",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Takes the design's direction of gravity away; an item that hangs is let go (put back as it was). Result: as the gravity query. model_reference {\"section\": \"Gravity\"}. Its reference: model_reference {\"command\": \"gravity.clear\"}.",
+      "examples": [
+        {
+          "cmd": "gravity.clear"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "gravity.clear"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "gravity.clear",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Gravity commands and query",
+    "sections": [],
+    "text": "Gravity > Gravity commands and query\n\n| Command | Fields | Result |\n|---|---|---|\n| `gravity.clear` | | the same; undo step `Clear Gravity` |\n\n### Gravity > Gravity commands and query\n\nA Flex item that hangs while the direction changes (the Let It Hang\npanel's Direction From) goes on hanging and settles again toward the new\ndirection, among the bodies as they are after the change;\n`gravity.clear` leaves no direction, so it is let go (put back as it\nwas). The change is an undo step of its own all the same; undoing it, as\nany other change of the design, ends the hanging ([The hanging\nsession](#the-hanging-session)).\n\n### Hanging cables > The hanging session\n\nRuntime state of the document, as a preview is: the design does not\nchange until the lock, and any change of it (an edit, an undo, another\nitem let hang) ends the session, but `gravity.set`: with a new direction\nthe item goes on hanging, awake, its gravity the new one and its\nobstacles the bodies as they are after the change\n(`Document::hang_follow_gravity`), so that a panel can turn gravity\nwhile the item hangs; `gravity.clear` lets it go. No simulation ever\nruns in a recompute. `flex.hang_step`, `flex.hang_set` and\n`flex.hang_cancel` change only the session: they run without a design\nchange's work (no undo step, no policy, failures or warnings before and\nafter, no comments' places, no `recomputed` or `error` in their\nanswers), so that a step can run many times a second. With no item\nhanging, `flex.hang_step`, `flex.hang_set` and `flex.hang_lock` are\nrefused (`no flex item hangs`; `flex.hang_cancel` answers `cancelled`\nfalse); the first of them after a change of the design that ended the\nsession is refused with `the design changed since the item was let hang;\nlet it hang again`.\n",
+    "truncated": false
+  }
+]

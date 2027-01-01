@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Paste: bodies the copy_bodies query copied (from this design or another) as the bodies of one new base feature in the active component, at the timeline marker, each placed in the active component's coordinates as it was in the copied design's, with its name, material, appearances, the filament materials of its painted faces, grain direction and print orientation. No link and no history. One undo step. Result: feature, feature_name, bodies, names, component. Its reference: model_reference {\"command\": \"paste_bodies\"}.",
+  "examples": [
+    {
+      "bodies": [],
+      "cmd": "paste_bodies",
+      "source": "Hardware"
+    }
+  ],
+  "properties": {
+    "bodies": {
+      "description": "The bodies as the copy_bodies query gives them (each with name, brep and what the design gave it; a wing with reference stays one only beside a body of its structure, which has the same wing number)",
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "cmd": {
+      "const": "paste_bodies"
+    },
+    "source": {
+      "description": "The name of the design copied from (copy_bodies' source), a label only",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "bodies"
+  ],
+  "title": "paste_bodies",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

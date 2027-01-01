@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Brings a mounted component's holes along after a later timeline step moved it: its linked points and holes move to the marker, so that they are cut where it is now. One undo step. Result: component and, with set, refreshed (the components whose holes were moved). The build_mounts query says which mounts are out of date. model_reference {\"section\": \"Mount Component\"}. Its reference: model_reference {\"command\": \"build_mount_refresh\"}.",
+  "examples": [
+    {
+      "cmd": "build_mount_refresh",
+      "component": "Bracket"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "build_mount_refresh"
+    },
+    "component": {
+      "description": "The mounted component (uid or name)",
+      "type": "string"
+    },
+    "set": {
+      "default": false,
+      "description": "Every mount of its operation (build_mounts' operation) that is out of date, in the same undo step",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "component"
+  ],
+  "title": "build_mount_refresh",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

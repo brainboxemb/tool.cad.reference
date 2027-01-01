@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets variables of a drawing's 2D drafting by name (mitcad#5543), each value typed and checked as the command line's Variable (setvar) takes it, in one undo step; one refused sets none. What new entities take: CLAYER, CECOLOR, CELTYPE, CELTSCALE, CELWEIGHT, CETRANSPARENCY, TEXTSTYLE, TEXTSIZE, DIMSTYLE, CPLOTSTYLE; drafting_layers' variables gives them. Result: drawing, variables (each set, its value as shown). Its reference: model_reference {\"command\": \"drafting_set_variables\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_set_variables",
+      "drawing": "D1",
+      "variables": {
+        "CECOLOR": "Red",
+        "CELWEIGHT": "0.35 mm"
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_set_variables"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "variables": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Each variable by its name without $ (any case), with its value as typed: CECOLOR ByLayer, ByBlock, a color's name, Color 30 or #rrggbb; CELWEIGHT ByLayer, ByBlock, Default or 0.35 mm; CETRANSPARENCY ByLayer, ByBlock or a percent 0 to 90; CPLOTSTYLE a named plot style in a drawing of named plot styles",
+      "minProperties": 1,
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "variables"
+  ],
+  "title": "drafting_set_variables",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

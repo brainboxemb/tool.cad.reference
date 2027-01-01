@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Save Format to Template (mitcad#5676): a Bill of Materials', a Hole Table's or a Bend Table's format (every setting but its place, its dock when docked, its letters' height) kept for its kind in its sheet's copy of its template (a sheet with the simple title block takes a copy of the ISO template first). A new table of that kind on the sheet then starts with it; save_drawing_template keeps it in the library. One undo step. Result: drawing, sheet, type, format. Its reference: model_reference {\"command\": \"save_drawing_table_format\"}.",
+  "examples": [
+    {
+      "annotation": 3,
+      "cmd": "save_drawing_table_format",
+      "drawing": "D1"
+    }
+  ],
+  "properties": {
+    "annotation": {
+      "description": "The table, by its annotation id",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "cmd": {
+      "const": "save_drawing_table_format"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "annotation"
+  ],
+  "title": "save_drawing_table_format",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

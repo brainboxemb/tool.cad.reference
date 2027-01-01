@@ -1,0 +1,920 @@
+[
+  {
+    "id": "sketch.create",
+    "input": {
+      "$defs": {
+        "AngleExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "An angle: a number of degrees, or an expression such as \"30 deg\" or \"a / 2\"."
+        },
+        "AttachmentAxis": {
+          "description": "Which in-plane axis to align with a direction.",
+          "enum": [
+            "x",
+            "y"
+          ],
+          "type": "string"
+        },
+        "AttachmentParams": {
+          "additionalProperties": false,
+          "description": "Place the local frame on its support after any offset and flip or reversal.",
+          "properties": {
+            "along": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/GeoRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Project a line or axis onto the support for the direction. Excludes toward."
+            },
+            "axis": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AttachmentAxis"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Which axis follows along or toward. Defaults to x."
+            },
+            "offset": {
+              "description": "Translate along local X, Y and Z before rotating.",
+              "items": {
+                "$ref": "#/$defs/LengthExpr"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "origin": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/GeoRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Project this point onto the support for the local origin."
+            },
+            "rotation": {
+              "description": "Rotate about successive local X, Y and Z axes at the translated origin, in that order.",
+              "items": {
+                "$ref": "#/$defs/AngleExpr"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "toward": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/GeoRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Aim from the local origin toward this point projected onto the support. Excludes along."
+            }
+          },
+          "type": "object"
+        },
+        "Direction3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A direction: [x, y, z] or {\"x\", \"y\", \"z\"}. Only which way it points counts, so it has no unit."
+        },
+        "Flip": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "pattern": "^[xXyY]$",
+              "type": "string"
+            }
+          ],
+          "description": "false keeps the plane's own side; true turns it about its y axis (about x when y does not point upward) so the sketch's y axis stays upward; \"x\" or \"y\" (any case) turns it about that axis of the plane."
+        },
+        "Frame": {
+          "description": "Which coordinates an explicit plane is in: `world` (the default) or the active component's\nown, `component`.",
+          "enum": [
+            "world",
+            "component"
+          ],
+          "type": "string"
+        },
+        "GeoRef": {
+          "anyOf": [
+            {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "point",
+                    "datum",
+                    "origin",
+                    "vertex",
+                    "edge",
+                    "face",
+                    "plane",
+                    "world",
+                    "axis",
+                    "construct_point",
+                    "sketch_point",
+                    "sketch_curve",
+                    "sketch_plane",
+                    "snap"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "required": [
+                  "type"
+                ]
+              },
+              "properties": {
+                "face": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "required": [
+                "face"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "required": [
+                  "type"
+                ]
+              },
+              "properties": {
+                "edge": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "required": [
+                "edge"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "required": [
+                  "type"
+                ]
+              },
+              "properties": {
+                "vertex": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "required": [
+                "vertex"
+              ],
+              "type": "object"
+            },
+            {
+              "anyOf": [
+                {
+                  "properties": {
+                    "point": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "point"
+                  ]
+                },
+                {
+                  "properties": {
+                    "curve": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "curve"
+                  ]
+                }
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "type"
+                    ]
+                  }
+                ]
+              },
+              "properties": {
+                "sketch": {
+                  "$ref": "#/$defs/SketchRef"
+                }
+              },
+              "required": [
+                "sketch"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "sketch"
+                    ]
+                  }
+                ]
+              },
+              "properties": {
+                "point": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "required": [
+                "point"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "sketch"
+                    ]
+                  }
+                ]
+              },
+              "properties": {
+                "plane": {
+                  "$ref": "#/$defs/Plane"
+                }
+              },
+              "required": [
+                "plane"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "sketch"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "plane"
+                    ]
+                  }
+                ]
+              },
+              "properties": {
+                "axis": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "axis"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "sketch"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "plane"
+                    ]
+                  }
+                ]
+              },
+              "properties": {
+                "construct_point": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "construct_point"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Geometry to build from, the first of these forms that fits: a reference as saved ({\"type\": \u2026}, as timeline.inspect gives one back); a point in mm on a face, edge or vertex of a body ({\"face\": [x, y, z]}, {\"edge\": \u2026} or {\"vertex\": \u2026}), kept by its persistent name; a sketch's point or curve ({\"sketch\": id or name, \"point\" or \"curve\": its id}); a fixed point {\"point\": [x, y, z]}; a plane {\"plane\": \u2026}; an axis {\"axis\": X, Y, Z or a construction axis's name}; a construction point {\"construct_point\": name}; or a plane's name."
+        },
+        "InsidePlane": {
+          "description": "Not taken here, in any form: the call is refused, and the message says where it belongs. Put it inside `plane`.",
+          "not": {}
+        },
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        },
+        "Plane": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "anyOf": [
+                {
+                  "properties": {
+                    "x_dir": {
+                      "$ref": "#/$defs/Direction3"
+                    },
+                    "y_dir": {
+                      "$ref": "#/$defs/Direction3"
+                    }
+                  },
+                  "required": [
+                    "x_dir",
+                    "y_dir"
+                  ]
+                },
+                {
+                  "properties": {
+                    "normal": {
+                      "$ref": "#/$defs/Direction3"
+                    }
+                  },
+                  "required": [
+                    "normal"
+                  ]
+                }
+              ],
+              "properties": {
+                "origin": {
+                  "$ref": "#/$defs/PointExpr3"
+                }
+              },
+              "type": "object"
+            }
+          ],
+          "description": "A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, or an explicit plane {\"origin\"?, \"x_dir\", \"y_dir\"} or {\"origin\"?, \"normal\"}: directions [x, y, z] (two that aren't parallel, or a normal that isn't zero; the two directions win over normal when both are points) and an origin in mm, each coordinate a number or a length expression (default: the origin)."
+        },
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        },
+        "PointExpr3": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LengthExpr"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "$ref": "#/$defs/LengthExpr"
+                },
+                "y": {
+                  "$ref": "#/$defs/LengthExpr"
+                },
+                "z": {
+                  "$ref": "#/$defs/LengthExpr"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point: [x, y, z] or {\"x\", \"y\", \"z\"}, each a number in mm or a length expression."
+        },
+        "SketchPlane": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "properties": {
+                "body": {
+                  "description": "Goes with `index`: give both or neither.",
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "face": {
+                  "$ref": "#/$defs/Point3"
+                },
+                "fixed": {
+                  "type": "boolean"
+                },
+                "index": {
+                  "description": "Goes with `body`: give both or neither.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "path": {
+                  "items": {
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "maxItems": 64,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "face"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "required": [
+                  "face"
+                ]
+              },
+              "properties": {
+                "origin": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/PointExpr3"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "x_dir": {
+                  "$ref": "#/$defs/Direction3"
+                },
+                "y_dir": {
+                  "$ref": "#/$defs/Direction3"
+                }
+              },
+              "required": [
+                "x_dir",
+                "y_dir"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, a picked planar face {\"face\": [x, y, z], \"body\"?, \"index\"?, \"path\"?, \"fixed\"?}, or an explicit plane {\"origin\"?, \"x_dir\", \"y_dir\"}: two directions [x, y, z] that aren't parallel and an origin in mm, each coordinate a number or a length expression (default: the origin); an origin with parameters in it is kept, and the sketch follows them."
+        },
+        "SketchRef": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "The keys of a `sketch.create` call.",
+      "properties": {
+        "activate_part": {
+          "default": null,
+          "description": "Only on a face of a body of another component than the active one: activate that\ncomponent at the picked placement first, as `component.activate` would, and make the\nsketch there. It stays active afterwards and the reply's `activated` names it. Default:\nfalse.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "attachment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AttachmentParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional local origin, axis alignment, offsets and rotations on the support."
+        },
+        "face": {
+          "$ref": "#/$defs/InsidePlane",
+          "description": "Refused: it belongs inside `plane`."
+        },
+        "flip": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Flip"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Not on a face: sketch the plane from its other side, so the normal and the default\nextrude direction are reversed. Default: false."
+        },
+        "frame": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Frame"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Which coordinates an explicit plane is in. Default: world. Only for an explicit plane\n`{origin, x_dir, y_dir}`; the reply's `frame` says which, with a `note` when the active\ncomponent is moved or turned."
+        },
+        "name": {
+          "default": null,
+          "description": "The sketch's name. Default: numbered.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Move the plane this far along its normal (mm or a length expression), before `flip`."
+        },
+        "origin": {
+          "$ref": "#/$defs/InsidePlane",
+          "description": "Refused: it belongs inside `plane`."
+        },
+        "plane": {
+          "$ref": "#/$defs/SketchPlane",
+          "description": "The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane's\nname or id, a picked planar face `{face: [x, y, z], body?, index?, path?, fixed?}`, or an\nexplicit plane `{origin?, x_dir, y_dir}` in mm. Default: XY. On XY, the sketch's x and y\nrun along world +X and +Y; on XZ, +X and -Z; on YZ, +Y and +Z. A face of a sheet metal\nbody attaches to its panel instead, in the flat pattern's coordinates; `fixed: true` keeps\nthe plane where the face is now. A named plane is the active component's own."
+        },
+        "project_edges": {
+          "default": null,
+          "description": "Only on a picked face: project the face's edges into the sketch. Default: the session's\nAuto Project setting.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "view": {
+          "default": null,
+          "description": "Open Model view to edit in; defaults to the focused or most recent Model view.",
+          "format": "uint64",
+          "maximum": 9007199254740992,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "x_dir": {
+          "$ref": "#/$defs/InsidePlane",
+          "description": "Refused: it belongs inside `plane`."
+        },
+        "y_dir": {
+          "$ref": "#/$defs/InsidePlane",
+          "description": "Refused: it belongs inside `plane`."
+        }
+      },
+      "title": "CreateParams",
+      "type": "object"
+    },
+    "label": "Create Sketch",
+    "output": {
+      "$defs": {
+        "Activated": {
+          "description": "The component `activate_part` made active.",
+          "properties": {
+            "component": {
+              "description": "The component, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "path": {
+              "description": "The placement's occurrence path (empty at the root).",
+              "items": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "component",
+            "path"
+          ],
+          "type": "object"
+        },
+        "Attachment": {
+          "description": "How a new sketch is attached to its plane: `exact_face`, `internal_legacy_face` or `fixed`.",
+          "enum": [
+            "exact_face",
+            "internal_legacy_face",
+            "fixed"
+          ],
+          "type": "string"
+        },
+        "Frame": {
+          "description": "Which coordinates an explicit plane is in: `world` (the default) or the active component's\nown, `component`.",
+          "enum": [
+            "world",
+            "component"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.create` returns.",
+      "properties": {
+        "activated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Activated"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "With `activate_part`, when it made another component active."
+        },
+        "attachment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Attachment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the sketch is attached to its plane."
+        },
+        "created": {
+          "description": "What the command added to its sketch: the ids the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "frame": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Frame"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For an explicit plane: which coordinates it was read in."
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "note": {
+          "description": "With a world `frame`, when the active component is moved or turned: that the plane was\nstored at its world place in the component.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "projected": {
+          "description": "On a face, the link id of the face's projected edges; null when none were projected.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sketch": {
+          "description": "The new sketch's feature id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sketching_view": {
+          "description": "The Model view owning this sketch edit. Runtime identity, not a design feature.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sketching_view",
+        "sketch",
+        "name",
+        "projected",
+        "attachment"
+      ],
+      "title": "CreateResult",
+      "type": "object"
+    },
+    "params": "plane: XY|XZ|YZ (sketch x, y along world +X, +Y on XY; +X, -Z on XZ; +Y, +Z on YZ) | construction plane name or id | {origin?: [x,y,z] in mm, default [0,0,0], each a number or a length expression (an origin whose expressions name parameters is kept, and the sketch follows them when they change), x_dir, y_dir} (in world coordinates unless frame says otherwise; a named plane is the active component's own) | {face: [world x,y,z], body?: exact world body, index?: face index, path?: complete occurrence ids, fixed?: bool}; new face attachments require a unique certified source (a flat face of a sheet metal body attaches to its panel instead, in the flat pattern's coordinates), fixed:true explicitly freezes the selected plane; attachment?: {origin?: point ref, along?: line ref or toward?: point ref, axis?: x|y, offset?: [dx,dy,dz], rotation?: [rx,ry,rz]} in local axes after flip; offset?: expr, flip?: bool | \"x\" | \"y\" (not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed; a half turn about the plane's own x or y axis, true picks the one keeping the sketch's y axis upward; offset still moves along the unflipped normal), frame?: world (default) | component (which coordinates an explicit plane is in; the reply's `frame` says which, with a `note` when the active component is moved or turned), view?: open Model view id (defaults to focused or most recent Model), project_edges?: bool, activate_part?: bool (default false; on a face of a body of another component than the active one: activate that component at the picked placement first, as component.activate would, and make the sketch there; it stays active afterwards and the reply's `activated` names it), name?. The new sketch is left open for editing: the drawing commands work in it until sketch.finish or sketch.cancel",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

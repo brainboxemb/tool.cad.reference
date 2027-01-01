@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Ends one placement of a component (with all placed below it) at the timeline marker, by a remove_component feature in the root: from there on it is in no tree, view, count or pick, while the component, its features and its other placements stay, so what was made from it before (a body transfer, a joint) still recomputes. delete_occurrence deletes instead. Result: uid and name (the feature's), occurrence (its path). Its reference: model_reference {\"command\": \"remove_component\"}.",
+  "examples": [
+    {
+      "cmd": "remove_component",
+      "occurrence": "O1"
+    },
+    {
+      "cmd": "remove_component",
+      "occurrence": "O1/O4"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "remove_component"
+    },
+    "occurrence": {
+      "description": "The placement: occurrence ids from the root, \"O1/O4\"; \"\" the root itself",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence"
+  ],
+  "title": "remove_component",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Thaws, turns on or unlocks every layer of a drawing's 2D drafting (mitcad#5224: Thaw All Layers, Turn All Layers On, Unlock All Layers) in one undo step, one change drafting_layer_previous gives back. Result: drawing, layers (the handles changed). Its reference: model_reference {\"command\": \"drafting_all_layers\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_all_layers",
+      "drawing": "D1",
+      "operation": "thaw"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_all_layers"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "thaw",
+        "on",
+        "unlock"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "operation"
+  ],
+  "title": "drafting_all_layers",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

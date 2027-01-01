@@ -1,0 +1,50 @@
+[
+  {
+    "brief": false,
+    "command": "apply_drawing_table_format",
+    "path": "Table formats kept in the sheet template",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Apply Template Format (mitcad#5676): a table placed before takes its sheet template's format for its kind, every setting and its letters' height, its rows from its own view; it stays where it is unless the format is docked. Refused when the template keeps no format for its kind. One undo step. Result: drawing, annotation. Its reference: model_reference {\"command\": \"apply_drawing_table_format\"}.",
+      "examples": [
+        {
+          "annotation": 3,
+          "cmd": "apply_drawing_table_format",
+          "drawing": "D1"
+        }
+      ],
+      "properties": {
+        "annotation": {
+          "description": "The table, by its annotation id",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "cmd": {
+          "const": "apply_drawing_table_format"
+        },
+        "drawing": {
+          "description": "The drawing: its id (D1) or name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "drawing",
+        "annotation"
+      ],
+      "title": "apply_drawing_table_format",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Table formats kept in the sheet template",
+    "sections": [],
+    "text": "Table formats kept in the sheet template\n\n| Command | Fields | Result |\n|---|---|---|\n| `apply_drawing_table_format` | `drawing`, `annotation` | `drawing`, `annotation`; the table takes the template's format for its kind, every setting and its letters' height (a column format the template lacks cleared), its rows from its own view; it keeps its place, its header row put on the other side keeping its grid's lower left corner as Header Row does, and is docked only when the format is; undo step `Apply template format to Bill of Materials 3 of Drawing1`. Refused when the sheet's template keeps no format for its kind (\"the sheet's template keeps no format for a Bill of Materials: …\") |\n\n## Table formats kept in the sheet template\n\n```json\n{\"cmd\": \"save_drawing_table_format\", \"drawing\": \"D1\", \"annotation\": 3}\n{\"cmd\": \"apply_drawing_table_format\", \"drawing\": \"D1\", \"annotation\": 1}\n```\n\n- **Unchanged.** Tables already on a sheet keep their settings when its\n  template's formats change or another template is chosen, until\n  `apply_drawing_table_format`. The built-in ISO, ANSI and Blank\n  templates keep no formats.\n\n## Inspection balloons and tables\n\n**Its format in the sheet template.** `save_drawing_table_format` and\n`apply_drawing_table_format`\n([Table formats](#table-formats-kept-in-the-sheet-template)) take an\ninspection table; the template keeps the format as `inspection_table`, with\nits `own_columns` and `sign_off`.\n",
+    "truncated": false
+  }
+]

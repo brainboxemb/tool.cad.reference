@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Convert Solids to Sheet Parts: a Convert to Sheet Metal step for each given solid that is a plate, in its own component, with that component's Sheet Rules of the same thickness or new ones that follow the parameter its thickness was made with. A body keeps its id, name and place; a repeated component is converted once. A body that cannot be converted stays as it was and is listed; sheet parts are left alone. One undo step. The query detect_sheet_parts lists the solids. Result: converted (body, name, feature, rules), failed (body, name, reason), already, rules. Its reference: model_reference {\"command\": \"convert_sheet_parts\"}.",
+  "examples": [
+    {
+      "bodies": [
+        "F3.b0",
+        "F4.b0"
+      ],
+      "cmd": "convert_sheet_parts"
+    }
+  ],
+  "properties": {
+    "bodies": {
+      "description": "The solids to convert, by uid (F3.b0)",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "convert_sheet_parts"
+    },
+    "limits": {
+      "additionalProperties": false,
+      "description": "What counts as a plate, as the query detect_sheet_parts takes it",
+      "properties": {
+        "max_thickness": {
+          "description": "The thickest plate; 50 mm when left out: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "min_thickness": {
+          "description": "The thinnest plate; 1 mm when left out: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "min_width_ratio": {
+          "description": "A plate's least shorter side in thicknesses; 3 when left out",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "bodies"
+  ],
+  "title": "convert_sheet_parts",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

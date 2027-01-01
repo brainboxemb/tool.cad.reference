@@ -1,0 +1,18 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "query": "detect_sheet_parts"
+    },
+    "path": "Solids that are plates: detect_sheet_parts and convert_sheet_parts",
+    "permitted": true,
+    "purpose": "Lists every solid of the design with whether it is a plate that convert_sheet_parts can make a sheet part: plate, uncertain, not_plate with the reason in words, or sheet_part already; with its size, thickness, quantity and material, and which are proposed. Nothing changes.",
+    "query": "detect_sheet_parts",
+    "section": "Solids that are plates: detect_sheet_parts and convert_sheet_parts",
+    "sections": [
+      "Solids that are plates: detect_sheet_parts and convert_sheet_parts"
+    ],
+    "text": "## Solids that are plates: detect_sheet_parts and convert_sheet_parts\n\nThe query `detect_sheet_parts` lists every solid of the design and says which\nare plates; it changes nothing. The command `convert_sheet_parts` makes sheet\nparts of the given ones, one [Convert to Sheet Metal](#sheet-metal) step for\neach in its own component, all in one undo step.\n\n```json\n{\"query\": \"detect_sheet_parts\", \"limits\": {\"min_thickness\": 1, \"max_thickness\": 50, \"min_width_ratio\": 3}}\n{\"cmd\": \"convert_sheet_parts\", \"bodies\": [\"F3.b0\", \"F4.b0\"]}\n```\n\nA solid is a plate when its largest flat face has flat parallel faces\nopposite, all at one distance, that together are as large, when the face's\narea times that distance is its volume with the center of mass halfway, when\nthat distance is within `min_thickness` (1 mm) and `max_thickness` (50 mm),\nand when its shorter side is at least `min_width_ratio` (3) thicknesses.\nHoles and openings straight through are allowed; a groove, a pocket, a step\nor a bevel makes it no plate.\n\nEach row has `body`, `name`, `component`, `component_name`, `quantity` (how\nmany the design places), `material`, `state` (`plate`, `uncertain`,\n`not_plate` with a `reason`, or `sheet_part` for one that is a sheet part\nalready), `convertible`, `proposed` (a certain plate, not imported),\n`imported`, `thickness`, `width` and `height` (the plate's sides) and\n`locked`, why a plate cannot be converted here (it is a linked design's).\n`to_convert` counts the proposed ones.\n\nA converted body keeps its uid, name and place. It gets its component's Sheet\nRules of the same thickness, or new ones; a thickness made with a parameter\ngives rules that follow the parameter. A repeated component is converted\nonce. The answer lists `converted` (`body`, `name`, `feature`, `rules`),\n`failed` (`body`, `name`, `reason`; the others are converted all the same),\n`already` (`body`, `name`) and the new `rules`.\n\nCode: `core/model/src/document/sheet_parts.rs`, `core/model-api/src/plates.rs`.\nTests: `core/model-tests/sheet/src/sheet_parts_detected_tests.rs`,\n`cli.saw_plan`.\n\n",
+    "truncated": false
+  }
+]

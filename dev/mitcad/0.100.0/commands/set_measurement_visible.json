@@ -1,0 +1,49 @@
+[
+  {
+    "brief": false,
+    "command": "set_measurement_visible",
+    "path": "Measurement objects",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Shows or hides a measurement (its light bulb). Its reference: model_reference {\"command\": \"set_measurement_visible\"}.",
+      "examples": [
+        {
+          "cmd": "set_measurement_visible",
+          "name": "Distance1",
+          "visible": false
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_measurement_visible"
+        },
+        "name": {
+          "description": "The annotation (measurement) by its name (Distance1)",
+          "minLength": 1,
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cmd",
+        "name",
+        "visible"
+      ],
+      "title": "set_measurement_visible",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Measurement objects",
+    "sections": [],
+    "text": "Measurement objects\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_measurement_visible` | `name`, `visible` | undo step `Show Distance1` / `Hide Distance1` unless nothing changes |\n\n### Visibility and display > The eyes of a component's folders\n\n- `annotations`: the root's Annotations folder in the Browser, which holds\n  all the design's annotations (the `annotations` query's). Hidden, the\n  application draws none of them in the view and none can be picked\n  there; each one's own light bulb (`set_measurement_visible`,\n  `edit_annotation`'s `visible`) stays as it is and can still be changed,\n  and the `annotations` query lists them with their own `visible`. A\n  drawing brings in the annotations by their own light bulbs\n  (`drawing_model_items`), as a hidden Bodies folder leaves a drawing's\n  bodies as they are. Kept in the file as `\"display\": {\"folders\": {\"C0\":\n  {\"annotations\": true}}}`.\n",
+    "truncated": false
+  }
+]

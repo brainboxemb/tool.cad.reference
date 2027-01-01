@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Removes duplicates among entities of a drawing's model space, or with sheet a sheet's paper space, as one undo step: entities agreeing within tolerance and in their properties (those ignored aside), the first in draw order staying; collinear lines and arcs of one circle within another erased, overlapping ones combined (overlaps), meeting ones too (end_to_end). Bound entities stay. Result: drawing, duplicates, combined, changed, message. Its reference: model_reference {\"command\": \"drafting_overkill\"}.",
+  "examples": [
+    {
+      "cmd": "drafting_overkill",
+      "drawing": "D1"
+    },
+    {
+      "cmd": "drafting_overkill",
+      "drawing": "D1",
+      "end_to_end": true,
+      "handles": [
+        "2A",
+        "2B"
+      ],
+      "ignore": [
+        "layer"
+      ],
+      "sheet": 0,
+      "tolerance": 0.01
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "drafting_overkill"
+    },
+    "drawing": {
+      "description": "The drawing, by id (D1) or name",
+      "type": "string"
+    },
+    "end_to_end": {
+      "description": "Whether lines and arcs meeting end to end are combined; left out, false",
+      "type": "boolean"
+    },
+    "handles": {
+      "description": "The entities to compare; left out, every entity of the space",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "ignore": {
+      "description": "Properties left out of the comparison",
+      "items": {
+        "enum": [
+          "color",
+          "layer",
+          "linetype",
+          "linetype_scale",
+          "lineweight",
+          "transparency",
+          "plot_style"
+        ]
+      },
+      "type": "array"
+    },
+    "overlaps": {
+      "description": "Whether partly overlapping lines and arcs are combined; left out, true",
+      "type": "boolean"
+    },
+    "sheet": {
+      "description": "A sheet (from 0): its paper space; left out, the model space",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "tolerance": {
+      "description": "How far numbers may be apart and agree, in the space's unit; left out, 0.000001",
+      "minimum": 0,
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing"
+  ],
+  "title": "drafting_overkill",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "brief": false,
+    "command": "set_policy",
+    "path": "Design policy",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets a component's design policy: a preset first, then settings changed (the others stay). Result: component, policy. Its reference: model_reference {\"command\": \"set_policy\"}.",
+      "examples": [
+        {
+          "cmd": "set_policy",
+          "preset": "part"
+        },
+        {
+          "cmd": "set_policy",
+          "component": "C0",
+          "policy": {
+            "components": true,
+            "reference_others": false
+          }
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_policy"
+        },
+        "component": {
+          "description": "The component: its uid (C2; C0 the root) or name",
+          "type": "string"
+        },
+        "policy": {
+          "additionalProperties": {
+            "type": [
+              "boolean",
+              "string"
+            ]
+          },
+          "description": "Settings to change, each true or false: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; and movement, how its components may be moved and kept moved: free (default), joints (only along their joints, assembly constraints and rigid groups) or play (no kept moves, poses only)",
+          "type": "object"
+        },
+        "preset": {
+          "description": "A preset applied first (defaults is hybrid)",
+          "enum": [
+            "hybrid",
+            "defaults",
+            "part",
+            "assembly"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "set_policy",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Design policy",
+    "sections": [],
+    "text": "Design policy\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_policy` | `component` (uid or name; the active one when left out), `preset` (optional, applied first), `policy` (optional: settings to change, the others stay) | `component`, `policy` |\n\n## Design policy\n\n**Linked designs.** A linked component follows its design's policy, with\nevery setting: the policy of the design's root, or of its one component\nwhen the link stands for that ([A one-component design\ninserted](assemblies.md#a-one-component-design-inserted)), whatever the link\nis (plain, with its components, with options, chosen parts, an envelope,\nsketches and construction geometry only, a library part). It takes it when\nit is inserted and whenever its changed file is read: Update Link, Update\nAll Links, opening the holding design, Edit in Place taken back, Choose\nLinked Parts, Show as Envelope; a library part when it is taken to another\nversion. A change of the policy alone in the design is a change of its\nfile: Update Link takes it as one undo step. A policy set on the linked\ncomponent here (`set_policy`) stays until then, when the design's takes\nits place. A linked component of the design itself brings the policy it has\nthere: when A links B and B links C, C's changed policy reaches A once B\nis updated and saved. A link saved before it followed the policy (no\n`policy` in its `link` in the design file) takes its unchanged design's\nonce, at the next opening or Update Link, with the line `<component> takes\nthe design policy of <file>`. A linked circuit board's file has no policy:\nits component keeps its own. Code:\n`core/model/src/document/linked_policy.rs`; tests:\n`core/model-tests/links/src/linked_policy_6600_tests.rs`.\n\n`set_policy` is one undo step named `Policy of <name>` that recomputes\nnothing.\n\nViolations list each object once per setting: for containment the\nobjects directly in the owner (not the whole subtree), for attachments and\nreferences the consumer sketch or feature (not each projected edge), with\nthe owners on the other side. The `components` query includes each\ncomponent's `policy`, and the design file stores `root_policy` and a\ncomponent's `policy` when they are not the general defaults (missing\nsettings are their general default, true; a stored policy has every\nsetting, except in an older file the two first-sketch settings, which\nthen read as on). The application leaves denied geometry\nout of sketch-plane picking and its hover highlight\n([app/COMMANDS.md](../../../../app/COMMANDS.md), \"Design policy\").\n`set_policy` is an MCP model command and the three queries are MCP\nread-only queries. Tests: `core/model-tests/assembly/src/policy_tests.rs`.\n\n### Design policy > Presets of new and closed designs\n\n**Changing a preset where it fits.** The `policy` query's `presets` give,\nfor each preset, the blocked settings the owner's present objects would\nbreak under it (`conflicts`, each `setting` and `count`). An empty list\nmeans the preset fits as it is: a Hybrid root with geometry of its own and\nno occurrence placed in it can take Component, one undo step with\n`set_policy` that changes no content, undone in one step. A root with\ncomponents placed in it lists `components` for Component; one with\nsketches or features of its own lists them for Assembly. The application\noffers only the presets that fit from the Browser Root's icon and says\nwhy the others do not ([app/COMMANDS.md](../../../../app/COMMANDS.md),\n\"Design presets' question and icons\"); the policy commands themselves keep\ntheir rules (a policy governs new work only).\n\n### Design policy > A project's policy and presets\n\n**Own presets.** An own preset is a set of the nine settings saved under a\nname: at most 80 characters, no control characters, never a built-in\npreset's id or label (`hybrid`, `assembly`, `part`, `defaults`, `Hybrid`,\n`Assembly`, `Component`, `Custom`, in any case). The application keeps\nthem (the user's own) and hands them to the model for the whole process\n(the bridge's `set_own_design_presets`, a JSON list of `{name, policy}`;\n`project_policy::set_own_presets`). Wherever a preset is named, an own\npreset's name (in any case) is taken too: `set_policy`'s and the `policy`\nquery's `preset`, `create_component`'s `policy`, the projects'\n`new_design`'s `preset` and the bridge's `new_design_document_with`. The\nproject's stored presets are looked up first, then the user's. The\n`policy` query's and `set_policy`'s `policy` gain `own_preset`: the name\nof the own preset whose settings it has exactly, or null; the `policy`\nquery's `presets` lists the own presets after the built-in ones, each with\n`own: true` and its `policy`. A new design of an own preset is the root\nalone, active, with its settings (as Assembly and Component start); an own\npreset with exactly a built-in preset's settings starts as that one.\n\n**`create_component`'s `policy`** takes, besides the built-in presets and\nthe user's own, the presets the project's design policy stores by value,\nby name in any case, as `set_policy` and `new_design` do; the\nnew component's policy is not held by the project's policy.\n\n## Drawing Only designs\n\n**The preset and the policy.** The preset's id is `drawing` (label\n*Drawing Only*), beside `hybrid`, `assembly` and `part`, wherever a\npreset is named: `DesignPreset::DrawingOnly`, a new design\n(`new_design_document_from_preset`, `new_design_document_with`, a\nproject's `new_design`), `set_policy` and the `policy` query's `preset`,\nthe `presets` the `policy` query lists, a project's design policy\n(`default`, `allowed`) and `project_policy::BUILT_IN`. A new design of it\nis the root alone, active, with `Policy::DRAWING_ONLY`: the nine settings\nfalse and `drawing_only` true. `drawing_only` is a field of the policy\noutside the nine settings, as `movement` is: the file and an own preset\nwrite it only while it is true; the `policy` query, the `policies` query\nand the `components` query give it always (`policy.drawing_only`), and\n`set_policy`'s `policy` takes it (`{\"drawing_only\": true}`). An owner with\nit allows no `sketches`, `features` or `components` whatever those say\n(`Policy::allows`): every sketch and feature placed in it is a violation,\nconstruction planes, axes and points and assembly features too (under\n`features`), and every component placed in it (under `components`). What\na linked Drawing Only design brings with its link (its base feature, its\nsketches and construction geometry read with it) belongs to the link. The\nrefusal says it in words: \"… holds drawings only (its policy): it takes\nno sketches, features, construction geometry or components. Add model\ngeometry in the design the drawings are for, or change …'s policy.\"\n\n```json\n{\"cmd\": \"set_policy\", \"component\": \"C0\", \"preset\": \"drawing\"}\n{\"query\": \"linked_drawing_views\", \"base\": \"/designs/cart\", \"file\": \"/designs/cart/wiring.mitcad\"}\n{\"cmd\": \"add_linked_drawing_view\", \"drawing\": \"D1\", \"source\": \"cart.mitcad\", \"containing\": true, \"source_drawing\": \"D1\", \"source_view\": 1}\n```\n\nCode: `core/model/src/policy.rs` (`Policy::drawing_only`,\n`DRAWING_ONLY`), `core/model/src/document/drawing_only.rs`,\n`core/model/src/document/components.rs` (`insert_file_reusing`),\n`core/model/src/document/bom.rs`, `bom_structure.rs`,\n`core/model/src/project_policy.rs`, `core/model-api/src/policy.rs`,\n`drawing_linked.rs`, `drawing_tables.rs`. Tests:\n`core/model-tests/links/src/drawing_only_5815_tests.rs` (the preset\nsaved and opened again, its refusals through the commands and a direct\ncall, undo and redo, a policy change that keeps a sketch, the schematic\nlinked twice with four ferrules in every view, on a drawing's parts list\nand in the exported rows, a quantity read with Update Link, a placement\nremoved, a source gone and back, an empty Component design still refused)\nand `core/model-tests/drawing/src/containing_views_5815_tests.rs` (two\nassemblies offered by their paths, a view of one placed, refreshed after a\nsaved edit, gone and back, undo and redo, saved and opened again). The\napplication: app/COMMANDS.md, \"Drawing Only designs\".\n\n## Save targets with a shared source\n\nThe design presets and the explicit source saves (File > New Design,\n`new_design_document_from_preset`, `finish_edit_in_place`'s `discard`\nand `keep_pending`, the holder's Save writing the holder only) on a\nsource shared by two assemblies, as the tests below check them:\n\n- **Machining one placement.** The Assembly preset's root refuses a sketch\n  until `set_policy` allows sketches and features; the assembly cut then\n  machines one placement only, the permission is saved with the assembly,\n  and the part's file and another assembly that links it have no cut.\n\n## Movement levels of components\n\n**The policy's setting.** `movement` is a string beside the nine\nbooleans (`set_policy`, `create_component`'s `policy`, own presets, a\nproject's design policy): `{\"movement\": \"joints\"}`; `full` is read as\n`free`, anything else is refused (\"`movement` must be free, joints or\nplay\"). A policy's JSON leaves it out while `free`; the `policy` query\nalways reports it (`\"policy\": {\"movement\": \"free\", …}`). The built-in\npresets do not set it: `preset_name` ignores it (a Hybrid root with\n`joints` is still `hybrid`), and `set_policy` with a built-in `preset`\nkeeps the component's movement; an own preset brings its own. A\nproject's design policy holds it as the other settings: `within` and\n`beyond` order it (`free` allows more than `joints`, `joints` more than\n`play`), and an enforced project policy refuses a looser movement for\nthe root in words (\"components in the root moved freely\").\n",
+    "truncated": false
+  }
+]

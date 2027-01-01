@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Simplify Spline: one open or closed spline (fit points, or control points, rational too) loses the points its shape does not need, changed in place (same id, kind, degree and rationality, no new point). Greedy: each step tries removing every point that may go with Remove Point's operation (sketch.remove_spline_point), takes the one nearest the original spline (deviation measured both ways by sampling) and keeps it while within tolerance. Kept: open ends and a closed control spline's closing point, points other curves use, a control spline's corner points with their knots and directions; with keep_constrained points with constraints or dimensions, fixed points and fit points with their own tangent (else they may go, their constraints and dimensions with them); with keep_end_directions an open spline's end directions (a fit point spline's ends get their own tangents). Solved once more at the end: further off than the tolerance or not solving is refused and nothing changes. Refused in words: no spline, a projected spline, a derived offset's, an equation curve, a fixed spline, a tolerance not above 0. A pattern's spline is freed from its pattern. One undo step; none when no point goes. Result: simplify {status (simplified or unchanged), unchanged (fewest_points, all_kept or none_within_tolerance), reason, points_before, points_after, removed_points, removed_conditions, deviation, tolerance (mm), original {type, geometry}}. Its reference: model_reference {\"command\": \"sketch.simplify_spline\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.simplify_spline",
+      "curve": "c12",
+      "sketch": "F1"
+    },
+    {
+      "cmd": "sketch.simplify_spline",
+      "curve": "c12",
+      "keep_constrained": false,
+      "sketch": "F1",
+      "tolerance": 0.05
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "sketch.simplify_spline"
+    },
+    "curve": {
+      "description": "The spline (c<n>)",
+      "type": "string"
+    },
+    "keep_constrained": {
+      "default": true,
+      "description": "Keep points with constraints or dimensions, fixed points and fit points with their own tangent",
+      "type": "boolean"
+    },
+    "keep_end_directions": {
+      "default": true,
+      "description": "Keep an open spline's end directions",
+      "type": "boolean"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "tolerance": {
+      "description": "How far the simplified spline may be from the original, mm; default 0.01",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "curve"
+  ],
+  "title": "sketch.simplify_spline",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

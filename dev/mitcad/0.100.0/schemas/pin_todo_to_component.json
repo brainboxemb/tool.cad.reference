@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Makes a to-do about a whole component; retarget_comment makes it about anything else. Its reference: model_reference {\"command\": \"pin_todo_to_component\"}.",
+  "examples": [
+    {
+      "cmd": "pin_todo_to_component",
+      "component": "C2",
+      "id": "C3"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "pin_todo_to_component"
+    },
+    "component": {
+      "description": "The component (C2)",
+      "type": "string"
+    },
+    "id": {
+      "description": "The to-do (C3)",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "id",
+    "component"
+  ],
+  "title": "pin_todo_to_component",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,221 @@
+[
+  {
+    "id": "inspect.section.list",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`inspect.section.list` takes no parameters.",
+      "title": "SectionListParams",
+      "type": "object"
+    },
+    "label": "List Saved Section Analyses",
+    "output": {
+      "$defs": {
+        "SectionBox": {
+          "description": "A box a section cuts to, in the world (mm).",
+          "properties": {
+            "around": {
+              "description": "The bodies it was put around, when `around` named some.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "max": {
+              "description": "Its highest corner.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "min": {
+              "description": "Its lowest corner.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "note": {
+              "description": "Why nothing shows, when no visible body reaches into the box.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "size": {
+              "description": "Its size along X, Y and Z.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "size"
+          ],
+          "type": "object"
+        },
+        "SectionEntry": {
+          "description": "One saved section, as `inspect.section.list` gives it.",
+          "properties": {
+            "box": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SectionBox"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The box it cuts to, when its planes are the three slices of one."
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "hatch": {
+              "type": "boolean"
+            },
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "planes": {
+              "items": {
+                "$ref": "#/$defs/SectionPlaneState"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "planes",
+            "hatch"
+          ],
+          "type": "object"
+        },
+        "SectionPlaneState": {
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "hidden": {
+              "type": "boolean"
+            },
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "normal": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "origin": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "slice": {
+              "description": "A slice's thickness.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "stale": {
+              "description": "Attached planes always report whether this is only their last known location.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "origin",
+            "normal",
+            "hidden"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `inspect.section.list` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "description": "The design's saved sections, in the order they were made.",
+          "items": {
+            "$ref": "#/$defs/SectionEntry"
+          },
+          "type": "array"
+        },
+        "shown": {
+          "description": "The saved section the planes on show are exactly those of, if any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "sections",
+        "shown"
+      ],
+      "title": "SectionListResult",
+      "type": "object"
+    },
+    "params": "no parameters \u2192 sections: [{name, planes: [{id, origin, normal, hidden, slice?}], box?: {min, max, size}, hatch}], the saved sections in the order they were made; shown: the name of the saved section that is on show exactly as saved (its planes shown and hidden, their slices and its hatch), or null, which it is also while the Analysis folder is hidden",
+    "state": {
+      "checked": null,
+      "pressed": false
+    }
+  }
+]

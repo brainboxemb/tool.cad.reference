@@ -1,0 +1,20 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "mesh": {
+        "max_size": 2
+      },
+      "query": "simulation_mesh_estimate",
+      "study": "Bracket"
+    },
+    "path": "Simulation: load cases, forces and reactions",
+    "permitted": true,
+    "purpose": "Tells before a study is meshed about how many elements its mesh sizes, or those you ask about, give each body, how much memory the solve needs and whether that fits; for a drop test also about how long it takes, at most when its time is found automatically. simulation_results has what a solve took.",
+    "query": "simulation_mesh_estimate",
+    "section": "Simulation: load cases, forces and reactions",
+    "sections": [],
+    "text": "Simulation: load cases, forces and reactions\n\n| Query | Fields | Result |\n|---|---|---|\n| `simulation_mesh_estimate` | `study`, `mesh` (mesh settings in place of the study's) | `study`, `elements`, `at_least`, `nodes`, `bodies` (`name`, `elements`, `at_least`, `refused`), `idealised`, `memory` (`needed`, `limit`, bytes), `fits` |\n\n## Simulation: the mesher's diagnosis\n\n`\"estimate\": true` adds what `simulation_mesh_estimate` would say of the body\nat these sizes before meshing it, beside the finished mesh's `elements`;\n`cli.mesher_reference` lists the two for each body it meshes and holds each\nestimate to how far off it may be (`tools/mesher-reference/estimates.txt`).\n\n## Simulation: load cases, forces and reactions\n\n```json\n{\"cmd\": \"edit_simulation_study\", \"name\": \"Bracket\",\n \"loads\": [{\"name\": \"Push\", \"faces\": [\"F1:side2\"], \"type\": \"force\", \"force\": [250, 0, 0],\n            \"direction\": {\"type\": \"normal\"}}],\n \"load_cases\": [{\"name\": \"Working\", \"loads\": [[\"Push\", 1]]},\n                {\"name\": \"Limit\", \"loads\": [[\"Push\", 1.5]]}]}\n{\"query\": \"simulation_mesh_estimate\", \"study\": \"Bracket\", \"mesh\": {\"max_size\": 2}}\n{\"cmd\": \"mesh_simulation_study\", \"name\": \"Bracket\"}\n```\n\n## Simulation: drop\n\n**How long it takes** is told before the solve: `simulation_mesh_estimate` has\n`solve`: `end` (s), `automatic`, `step` (s), `steps`, `linear_elements`,\n`seconds` and `in_words` (\"12 min\"); null for other studies. The step follows\nfrom the sizes the mesh is expected to have, its finer places included, and from\n`mass_scaling`; `steps` and `seconds` are for all of `end`. Without `time`\n`automatic` is true: the solve ends sooner when the impact is over, so they are\na cautious upper estimate, and `in_words` says \"up to about 12 min, if the\nwhole planned time is solved\". The clock is an estimate and no limit. It is a\nforecast from the study's settings and stays the same after a solve; what the\nsolve took is in its results.\n",
+    "truncated": false
+  }
+]

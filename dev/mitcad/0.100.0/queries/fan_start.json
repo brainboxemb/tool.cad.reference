@@ -1,0 +1,21 @@
+[
+  {
+    "brief": false,
+    "example": {
+      "keep": {
+        "count": 9
+      },
+      "kind": "axial",
+      "query": "fan_start",
+      "size": "120 mm"
+    },
+    "path": "Fan: axial, ducted and blower > A definition to begin with",
+    "permitted": true,
+    "purpose": "Gives a Fan definition that can be made as it is, from a kind (axial, ducted, blower) and a size, with the parts asked for: ready for add_feature with a plane. Values given in keep stay, and those no fan of the size has are listed in dropped with the reason. Nothing changes.",
+    "query": "fan_start",
+    "section": "A definition to begin with",
+    "sections": [],
+    "text": "### A definition to begin with\n\n```json\n{\"query\": \"fan_start\", \"kind\": \"axial\", \"size\": \"120 mm\"}\n{\"query\": \"fan_start\", \"kind\": \"blower\", \"size\": 60, \"blades\": \"forward\",\n \"with\": [\"shroud\"], \"without\": [\"ears\"], \"keep\": {\"count\": 30, \"scroll.wall\": \"2 mm\"}}\n```\n\n| Field | Meaning |\n|---|---|\n| `kind` | `axial`, `ducted` or `blower` |\n| `size` | the side of an axial fan's frame (without `housing` its rotor's diameter), or the diameter of a ducted fan's rotor or of a wheel, 25 to 2000 mm; left out: 120, 70 and 80 mm |\n| `hub` | `plain`, `cup` or `spinner`; left out: a cup, a spinner and a plain hub by the kind |\n| `blades` | a wheel's: `backward` (left out), `straight` or `forward` |\n| `with`, `without` | parts put in and left out: `bore`, `flat`, `screws`, `uneven_spacing`, `least_thickness`, `blend`, `ring`, `housing`; of an axial fan `holes`, `corners`, `inlet`, `mount`, `mount_bore`; of a ducted one `lip`, `nozzle`, `stator`, `tail`, `motor`, `wires`; of a blower `shroud`, `splitters`, `motor_hole`, `ears` |\n| `keep` | values that stay, by their slots (`count`, `frame.depth`, `stations[s1].chord`), numbers in mm, radians and fractions or expressions |\n\nThe answer: `definition`, ready for `add_feature` with a `plane`, `full`, the\nsame with every part the kind may have, `values`, the values of that by their\nslots, `options`, the parts in the definition, `size`, `hub`, and `dropped`: the\nkept values that no fan of this size has together with the others, by their\nslots, each with what is wrong with it. They have the size's values instead.\nNothing in the design changes.\n\n\n## Fan: axial, ducted and blower\n\nThe shortest way to a definition is to ask for one, by [`fan_start`](#a-definition-to-begin-with),\nand to add it with a plane.\n\n### Fan: axial, ducted and blower > A fan's housing\n\nThe square frames' usual hole spacings, which `fan_start` gives: 32 mm for a\n40 mm frame, 50 for 60, 71.5 for 80, 82.5 for 92, 105 for 120 and 124.5 for\n140.\n",
+    "truncated": false
+  }
+]

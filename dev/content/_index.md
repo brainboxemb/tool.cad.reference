@@ -17,7 +17,7 @@ Only the latest captured reference per backend is published, with changes from t
 
 | Version | Commands / schemas | Queries | Features | MCP tools | Native changes |
 | --- | --- | --- | --- | --- | --- |
-| [0.98.0](mitcad/0.98.0/_index.md) | 623 / 621 | 374 | 173 | 12 | [0.86.0: +331 / −0 / 812 changed](mitcad/0.98.0/changes.md) |
+| [0.100.0](mitcad/0.100.0/_index.md) | 662 / 660 | 405 | 182 | 12 | [0.98.0: +79 / −0 / 938 changed](mitcad/0.100.0/changes.md) |
 
 Native headless MCP coverage; changes count commands, queries, features and MCP tools together, including documentation changes. Baseline means no earlier captured release.
 
@@ -25,6 +25,6 @@ Native headless MCP coverage; changes count commands, queries, features and MCP 
 
 | Version | Commands | Schemas (in / out) | Registry changes from | Typed changes from |
 | --- | --- | --- | --- | --- |
-| [0.77.0](solidcraft/0.77.0/_index.md) | 1271 | 1213 / 1210 | [0.76.0: +3 / −0 / 16 changed](solidcraft/0.77.0/changes.md) | [0.76.0: +3 / −0 / 25 changed](solidcraft/0.77.0/changes.md) |
+| [0.79.0](solidcraft/0.79.0/_index.md) | 1304 | 1246 / 1243 | [0.77.0: +33 / −0 / 159 changed](solidcraft/0.79.0/changes.md) | [0.77.0: +33 / −0 / 387 changed](solidcraft/0.79.0/changes.md) |
 
 Changes compare captured native metadata, not verified compatibility. Baseline means no earlier captured release.

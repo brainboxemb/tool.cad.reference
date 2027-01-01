@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Paste New of components the copy_components query copied from another design: independent copies in the active component, at the timeline marker, with their nested components, names, placements, features and parameters, placed in the active component's coordinates as they were in the copied design's. A component placed more than once stays one component. No link. One undo step. Result: components (each component, occurrence, name), component (the active one); link_messages say what the copy does not have. Its reference: model_reference {\"command\": \"paste_components\"}.",
+  "examples": [
+    {
+      "cmd": "paste_components",
+      "copied": {
+        "design": "…",
+        "names": [
+          "Slide:1"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "paste_components"
+    },
+    "copied": {
+      "description": "The copy as the copy_components query gives it, unchanged",
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "copied"
+  ],
+  "title": "paste_components",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

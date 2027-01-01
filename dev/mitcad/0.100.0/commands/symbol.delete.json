@@ -1,0 +1,58 @@
+[
+  {
+    "brief": false,
+    "command": "symbol.delete",
+    "path": "The Symbol Library",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Deletes symbols of This Design or My Library; those placed stay. Result: deleted. Its reference: model_reference {\"command\": \"symbol.delete\"}.",
+      "examples": [
+        {
+          "cmd": "symbol.delete",
+          "ids": [
+            "a1b2"
+          ],
+          "library": "design"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "symbol.delete"
+        },
+        "ids": {
+          "description": "The symbols' ids, as the symbols query lists them",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "library": {
+          "description": "This Design's library (design) or My Library (my)",
+          "enum": [
+            "design",
+            "my"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "library",
+        "ids"
+      ],
+      "title": "symbol.delete",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"}, or inside a text as {\"ref\": \"<a.part>:mount(end_b)\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "The Symbol Library",
+    "sections": [],
+    "text": "The Symbol Library\n\n| Command | Fields | Does |\n|---|---|---|\n| `symbol.delete` | `library`, `ids` | Deletes them; the placed ones stay |\n\n## The Symbol Library\n\nResults: `symbol.add` gives `library`, `id`, `version`, `name`, `group`,\n`words`, `size`, `base`, `replaced` and `left_out`; `symbol.place` in a\ndrawing `drawing`, `handle`, `block`, `view_scale` (the scale of the view\nbeside it on a sheet, at which a True Size symbol is drawn) and `symbol`, in\na sketch the sketch edit's with `block`, `instance`, `left_out` and\n`symbol`; `symbol.update` `updated` (false when it was up to date) and\n`symbol`, in a sketch also `lost` (constraints and dimensions on geometry\nthe new form no longer has) and `left_out`; `symbol.edit` `symbols`;\n`symbol.delete` `deleted`; `symbol.copy` and `symbol.import` `added`,\n`replaced` and `skipped`; `symbol.export` `exported` and `path`.\n",
+    "truncated": false
+  }
+]
